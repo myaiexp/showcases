@@ -97,6 +97,30 @@ fails on them. Animate with the library itself or `element.animate()`.
 3. Fill `docs/SOURCE.json` ([vendoring.md](vendoring.md)), then `pnpm vendor-docs <slug>`.
 4. Set `sections` in `package.ts` to the docs' chapter order.
 
+## A package not on npm
+
+raylib is C, compiled from its own source to WebAssembly, so it bends the steps above.
+The pattern takes only these changes:
+
+- **`package.ts`** is written by hand (`new-package` reads the npm registry). It gives
+  `install` (the line the package page shows, e.g. `git clone --branch 6.2 …`) in place
+  of `npm`. The integrity test wants exactly one of the two.
+- **The library is pinned in the package**, not in `pnpm-lock.yaml`:
+  `packages/raylib/build.json` holds the source tag and commit, the compiler version and
+  every flag. Its tag matches the docs' `SOURCE.json` ref, so the docs and the compiled
+  library are one version.
+- **Builds are committed.** Each example's `main.c` compiles to `build/program.js` and
+  `build/program.wasm` through `pnpm raylib-build` (`scripts/raylib/`). It runs where
+  `emcc` is; on the VPS pass `--host desktop`, which syncs the sources over ssh, builds
+  there and copies `build/` back. CI and deploy never compile C. `build/stamp.json` holds a
+  hash of everything the build read, and `test/raylib-builds.test.ts` fails when the C
+  changed after the last build.
+- **The source the reader sees is the C.** The app's source view lists an example's
+  `.c`, `.h` and `.glsl` files (main.c first), and `main.ts` is the three-line loader
+  that hands the built files to the package's stage.
+- **The build machine fetches only the library's source** (raylib's `src/`), never its
+  `examples/`, so the purity rule holds there too.
+
 ## Adding an example
 
 1. Read the vendored docs for one feature, and only those (§ Purity).
@@ -153,6 +177,8 @@ The rule is in CLAUDE.md. Why it is shaped this way:
   inline snippets count as docs. A standalone gallery of demos counts as examples, even
   an official one (a repo's `examples/`, threejs.org/examples), so it isn't vendored, and
   an `examples/` or demo folder shipped inside the npm package is off limits the same way.
+  For a package not on npm, its own source at the pinned tag stands in for `node_modules`
+  (raylib: the `src/` that `pnpm raylib-build` checks out on the build machine).
 - **`docs` refs are a declaration, not proof.** The test checks only that they resolve.
   Whoever reviews a batch of new examples samples a few and confirms that each one's API
   usage appears in its cited docs.

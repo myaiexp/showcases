@@ -34,7 +34,7 @@ export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined):
         { class: 'sc-links' },
         h('a', { href: pkg.docsUrl, target: '_blank', rel: 'noopener' }, 'Docs'),
         h('a', { href: pkg.repo, target: '_blank', rel: 'noopener' }, 'Source'),
-        h('code', {}, `npm i ${pkg.npm}`),
+        h('code', {}, pkg.install ?? `npm i ${pkg.npm ?? ''}`),
       ),
       pkg.credit ? creditLine(pkg.credit) : null,
     ),

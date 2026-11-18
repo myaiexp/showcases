@@ -1,0 +1,3 @@
+# Compiled raylib programs (pnpm raylib-build): reviewed through their C source and stamp
+packages/raylib/examples/*/build/program.js -diff linguist-generated
+packages/raylib/examples/*/build/program.wasm binary linguist-generated

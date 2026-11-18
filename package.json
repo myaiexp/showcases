@@ -19,7 +19,8 @@
     "check:pkg": "node scripts/check.ts",
     "vendor-docs": "node scripts/vendor-docs.ts",
     "new-package": "node scripts/new-package.ts",
-    "new-example": "node scripts/new-example.ts"
+    "new-example": "node scripts/new-example.ts",
+    "raylib-build": "node scripts/raylib/build.ts"
   },
   "dependencies": {
     "3d-force-graph": "^1.80.2",

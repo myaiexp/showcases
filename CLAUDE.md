@@ -53,6 +53,8 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   [docs/pattern.md](docs/pattern.md) § Checking.
 - `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`.
 - `pnpm vendor-docs <pkg>`: (re)fetch a package's docs from its `docs/SOURCE.json`.
+- `pnpm raylib-build [--host desktop] [<slug>...]`: compile raylib examples' C to WebAssembly (stale ones
+  when no slugs). The VPS has no emsdk, so pass `--host desktop`. Commit each example's `build/`.
 
 ## Deploy
 
@@ -253,3 +255,6 @@ GitHub Pages. No service on the VPS.
   `stage.own(new Leafer({ view: stage.view, … }))` (or `App`), which destroys it synchronously. Cards drive input with
   `stage.ghost(engine)` (the engine's own `interaction.pointerDown/Move/Up`, never DOM events) and have document key
   events off. Images come from `shared/images.ts`; `test/leafer-ui-offline.test.ts` fails any non-data: `url:`.
+- raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
+  example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
+  `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

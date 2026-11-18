@@ -21,8 +21,16 @@ export type IsoDate = `${number}-${number}-${number}`;
 export interface PackageDef {
   /** Display name, e.g. "anime.js". */
   name: string;
-  /** npm package name the examples import, e.g. "animejs". */
-  npm: string;
+  /**
+   * npm package name the examples import, e.g. "animejs". Omitted for a package that is not
+   * on npm (raylib is C compiled to WebAssembly), which gives `install` instead.
+   */
+  npm?: string;
+  /**
+   * The install line the package page shows in place of `npm i <npm>`, for a package that
+   * is not on npm, e.g. "git clone --branch 6.2 https://github.com/raysan5/raylib".
+   */
+  install?: string;
   /** One line: what the package is for. */
   tagline: string;
   /** Optional paragraph for the package page: what sets it apart. */

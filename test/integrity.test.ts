@@ -22,6 +22,10 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     expect(new Set(def.sections).size).toBe(def.sections.length);
   });
 
+  it('names its npm package, or the install line of a package not on npm (one of the two)', () => {
+    expect(Boolean(def.npm?.trim()) !== Boolean(def.install?.trim()), 'set exactly one of npm and install').toBe(true);
+  });
+
   it('vendors docs only from official hosts', () => {
     const official = new Set([def.homepage, def.docsUrl, def.repo].map(hostOf));
     for (const url of sourceUrls(pkg.source)) {

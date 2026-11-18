@@ -1,0 +1,27 @@
+{
+  "license": "zlib/libpng (raysan5/raylib LICENSE covers the repo: README, FAQ, CHANGELOG and the API headers). The GitHub wiki states no licence, so it stays out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/raysan5/raylib",
+      "ref": "6.2",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "FAQ.md",
+        "CHANGELOG",
+        "CONVENTIONS.md",
+        "HISTORY.md",
+        "src/raylib.h",
+        "src/raymath.h",
+        "src/rlgl.h",
+        "src/rcamera.h",
+        "src/rgestures.h",
+        "src/config.h",
+        "src/shell.html",
+        "src/minshell.html"
+      ]
+    }
+  ]
+}
