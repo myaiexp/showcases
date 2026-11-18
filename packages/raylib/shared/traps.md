@@ -97,6 +97,57 @@ There are no asset files to load, and cards must never fetch. Make everything in
 `test/raylib-offline.test.ts` fails a `Load*("name")` call whose file is not embedded, any
 URL, and `emscripten_fetch`/wget.
 
+## raylib 6.2 and C surprises
+
+- Check every call against `docs/repo/src/raylib.h`: names moved across versions. 6.2 has
+  no `ImageDraw` (use `ImageDrawImage`, `ImageDrawImageRec`, `ImageDrawImagePro`), and
+  `DrawCircleGradient` takes a `Vector2` centre. `gcc -fsyntax-only -Wall -I
+  packages/raylib/docs/repo/src main.c` catches a wrong signature in seconds, before a build.
+- raylib.h `#define`s the colour names (`PINK`, `GOLD`, `LIME` …) and raymath.h defines
+  `Wrap`, `Clamp`, `Lerp`, `Remap`: a file-scope name that collides gives a bare parse
+  error or "too few arguments".
+- `DrawTriangleFan` and `DrawTriangle` draw only counter-clockwise points in screen space
+  (y down); a fan built from increasing angles is culled and draws nothing.
+- `DrawCircleGradient(…, BLANK)` fades to transparent black, a dark halo on a light or
+  coloured background: fade to the inner colour at alpha 0.
+- `GetMousePosition()` is (0,0) until the pointer first moves over the canvas; guard
+  mouse-following code with a "has moved" flag so it does not park in the corner.
+- `time(NULL)`/`localtime` give the browser's local time in whole seconds; interpolate
+  with `GetTime()` for anything smooth.
+- `rlEnableWireMode` and `DrawModelWires` draw nothing on WebGL (no `glPolygonMode`):
+  draw wireframes as `DrawLine3D` edges from `mesh.vertices`/`mesh.indices`.
+- No pointer lock in the gallery: first-person views look by dragging or by cursor at the
+  screen edge, not `DisableCursor`.
+- Immediate-mode 3D shapes (`DrawCubeV` …) reach a custom vertex shader already in world
+  space (rlgl applies the matrix stack on the CPU); face normals can come from
+  `dFdx`/`dFdy` of the position.
+- Additive billboards need `rlDisableDepthMask()` around them; alpha-blended
+  `DrawBillboardRec` sprites need a back-to-front sort.
+- `UpdateMeshBuffer` indices are `mesh.vboId` slots (0 positions, 2 normals, 3 colours);
+  allocate hand-filled mesh arrays with `MemAlloc` so `UnloadModel` can free them.
+- Automation events: `AutomationEventType` is private to rcore (KEY_UP=1, KEY_DOWN=2,
+  MOUSE_BUTTON_UP=5, MOUSE_BUTTON_DOWN=6, MOUSE_POSITION=7). Call
+  `SetAutomationEventBaseFrame(0)` before recording. `PlayAutomationEvent` leaves the
+  injected state in place, so a replayed key can stay down; replay mouse events only.
+- Gestures come from the mouse too. `GESTURE_TAP` and swipes last one frame,
+  `GESTURE_DRAG` needs ~0.3 s of holding first, `GetGestureDragVector` is in normalised
+  screen units and `GetGestureDragAngle` counts counter-clockwise with y up.
+- `ComputeMD5` returns little-endian words (swap bytes for the usual hex); the SHA words
+  print directly. Include `<stdio.h>` for `snprintf`.
+- `SetShaderValueTexture` binds only for batched draws (`DrawTexture*`, `DrawRectangle*`):
+  call it after `BeginShaderMode`, every frame. `DrawMesh`/`DrawModel` ignore it, so a
+  mesh's second texture (a shadow map) goes in a material map (`MATERIAL_MAP_EMISSION`,
+  with `shader.locs[SHADER_LOC_MAP_EMISSION]` set to its sampler).
+- `rlLoadTextureDepth(w, h, false)` is a samplable depth texture on WebGL 2; a hand-built
+  framebuffer wrapped as a `RenderTexture2D` works with `BeginTextureMode`.
+- `DrawMeshInstanced` needs `shader.locs[SHADER_LOC_MATRIX_MODEL] =
+  GetShaderLocationAttrib(shader, "instanceTransform")`; `mvp` is then view×projection.
+- A render texture's v axis runs up: flip one in the shader when sampling it beside a
+  normal texture. An index stored in a texture's `.r` needs the default nearest filter.
+- Include `<stddef.h>` when passing `NULL` (e.g. `LoadShader(NULL, …)`), for native builds.
+- In `meta.ts`, a summary with an apostrophe goes in double quotes. A syntax error in one
+  meta.ts stops the whole gallery loading, for every builder at once.
+
 ## Building and checking
 
 - `pnpm raylib-build --host desktop <slug>...` on the VPS (the desktop has emsdk;
