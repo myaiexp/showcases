@@ -53,6 +53,8 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   [docs/pattern.md](docs/pattern.md) § Checking.
 - `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`.
 - `pnpm vendor-docs <pkg>`: (re)fetch a package's docs from its `docs/SOURCE.json`.
+- `/dev/cards.html?pkg=<pkg>` in `pnpm dev`: mounts a page of cards with no frame-rate governor
+  and reports OK/EMPTY/THROW per card ([docs/pattern.md](docs/pattern.md) § Adding an example).
 
 ## Deploy
 

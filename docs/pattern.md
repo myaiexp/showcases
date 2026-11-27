@@ -107,7 +107,14 @@ fails on them. Animate with the library itself or `element.animate()`.
 4. `pnpm check:pkg <pkg>` (§ Checking). The integrity test (`test/integrity.test.ts`)
    checks the section, that each docs ref is in MANIFEST, that pure examples have refs,
    CSS scoping and unique titles.
-5. Look at the card and the full view in `pnpm dev`.
+5. Look at the card and the full view in `pnpm dev`. To check many cards at once, open
+   `/dev/cards.html?pkg=<pkg>` (`&slugs=a,b` or `&offset=16&limit=16`, `&settle=<ms>`).
+   It mounts each card with `preview: true` into a 280×200 box, one at a time and without
+   the gallery's frame-rate governor, so a slow headless browser (SwiftShader) shows every
+   card instead of blanking some. Each label reads OK / EMPTY / THROW and the mount time;
+   `window.__cards` has `results` (filled as cards land), `done`, and `unmount()`, which
+   runs every cleanup and reports CLEANUP-THROW. WebGL cards slow each other down under
+   SwiftShader, so poll `__cards.results.length` rather than awaiting `done` in one eval.
 
 A rich package aims at hundreds of examples. Aim for one example per documented feature
 or option, plus combinations the docs describe. Each example should show one idea

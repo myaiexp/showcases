@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Dev-only card check page (src/dev/cards.ts); `pnpm dev` serves it, the build never includes it -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cards</title>
+  <link rel="stylesheet" href="https://mase.fi/base.css">
+  <style>
+    .sc-dev-cards { display: grid; grid-template-columns: repeat(auto-fill, 280px); gap: 12px; }
+    .sc-dev-card { width: 280px; padding: 0; }
+    .sc-dev-card .sc-stage { height: 200px; }
+    .sc-dev-label { font-size: 12px; padding: 4px 6px; overflow-wrap: anywhere; }
+    .sc-dev-card[data-status='EMPTY'] .sc-dev-label, .sc-dev-card[data-status='THROW'] .sc-dev-label { color: var(--danger, #f66); }
+  </style>
+</head>
+<body>
+  <main id="app" class="container"></main>
+  <script type="module" src="/src/dev/cards.ts"></script>
+</body>
+</html>
