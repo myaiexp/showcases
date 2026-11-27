@@ -185,7 +185,7 @@ export async function createSpriteScene(
   { orthoHeight = 2.5, clear = '#14171f', height }: { orthoHeight?: number; clear?: string; height?: number } = {},
 ): Promise<SpriteScene> {
   const stage = await createStage(el, ctx, { height });
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', stage.app);
   camera.addComponent('camera', {
     projection: pc.PROJECTION_ORTHOGRAPHIC,
     orthoHeight,
@@ -198,7 +198,7 @@ export async function createSpriteScene(
 
 /** An entity with a sprite component, added to the app root. */
 export function addSprite(app: pc.AppBase, name: string, data: Record<string, unknown>, position: [number, number, number] = [0, 0, 0]): pc.Entity {
-  const e = new pc.Entity(name);
+  const e = new pc.Entity(name, app);
   e.addComponent('sprite', data);
   e.setLocalPosition(...position);
   app.root.addChild(e);

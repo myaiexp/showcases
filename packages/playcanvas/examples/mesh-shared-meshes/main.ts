@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
   // Four placements share one mesh, each with its own material: a mesh has no material of its own.
   const colours = ['#e8794a', '#f2c14e', '#4ab3e8', '#a78bfa'];
   const entities = colours.map((hex, i) => {
-    const entity = new pc.Entity(`shared-${i}`);
+    const entity = new pc.Entity(`shared-${i}`, app);
     entity.addComponent('render', { meshInstances: [new pc.MeshInstance(shared, colorMaterial(hex))] });
     entity.setLocalPosition(-3.6 + i * 2.4, 1, i % 2 ? 1 : -1);
     app.root.addChild(entity);
@@ -31,16 +31,16 @@ const mount: Mount = async (el, ctx) => {
 
   // The fifth entity gets a mesh of its own, so it is not touched.
   const own = pc.Mesh.fromGeometry(device, new pc.SphereGeometry({ radius: 0.8, latitudeBands: 32, longitudeBands: 32 }));
-  const loner = new pc.Entity('own-mesh');
+  const loner = new pc.Entity('own-mesh', app);
   loner.addComponent('render', { meshInstances: [new pc.MeshInstance(own, colorMaterial('#7bc67b'))] });
   loner.setLocalPosition(0, 1, 3.4);
   app.root.addChild(loner);
 
   // The primitive types share one mesh per device too: this entity's mesh is the same object as the next one's.
-  const boxA = new pc.Entity('box-a');
+  const boxA = new pc.Entity('box-a', app);
   boxA.addComponent('render', { type: 'box' });
   boxA.setLocalPosition(-2, 0.5, -3.6);
-  const boxB = new pc.Entity('box-b');
+  const boxB = new pc.Entity('box-b', app);
   boxB.addComponent('render', { type: 'box' });
   boxB.setLocalPosition(2, 0.5, -3.6);
   app.root.addChild(boxA);

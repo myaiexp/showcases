@@ -33,19 +33,19 @@ const mount: Mount = async (el, ctx) => {
     base = next;
     const { app } = next;
 
-    const camera = new pc.Entity('camera');
+    const camera = new pc.Entity('camera', app);
     camera.addComponent('camera', { clearColor: new pc.Color(0.1, 0.12, 0.2) });
     camera.setPosition(0, 1, 4);
     camera.lookAt(0, 0, 0);
     app.root.addChild(camera);
-    const light = new pc.Entity('light');
+    const light = new pc.Entity('light', app);
     light.addComponent('light');
     light.setEulerAngles(45, 40, 0);
     app.root.addChild(light);
 
     const idle = material('#4ab3e8');
     const active = material('#7bc67b');
-    const box = new pc.Entity('box');
+    const box = new pc.Entity('box', app);
     box.addComponent('render', { type: 'box', material: idle });
     app.root.addChild(box);
     // The box turns green while the left mouse button is held, and spins faster on Space.

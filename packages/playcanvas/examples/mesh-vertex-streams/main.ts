@@ -58,7 +58,7 @@ const mount: Mount = async (el, ctx) => {
   material.gloss = 0.7;
   material.update();
 
-  const gem = new pc.Entity('gem');
+  const gem = new pc.Entity('gem', app);
   gem.addComponent('render', { meshInstances: [new pc.MeshInstance(buildGem(device), material)] });
   app.root.addChild(gem);
 

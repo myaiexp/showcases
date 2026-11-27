@@ -77,7 +77,7 @@ const mount: Mount = async (el, ctx) => {
 
   const material = screenMaterial(texture);
   const screen = addScreen(app, material, [0, 0, 0], 8, 4);
-  const spinner = new pc.Entity('spinner');
+  const spinner = new pc.Entity('spinner', app);
   const spinnerMaterial = new pc.StandardMaterial();
   spinnerMaterial.emissive = new pc.Color(1, 0.8, 0.3);
   spinnerMaterial.useLighting = false;

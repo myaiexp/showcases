@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   cols.forEach((c, i) => addShape(app.root, i % 2 ? 'sphere' : 'box', material(c), [(i - 2) * 2.2, 0.6, 0], 1.2));
 
   // One entity whose light component changes type. A light shines along its -Y axis.
-  const lamp = new pc.Entity('lamp');
+  const lamp = new pc.Entity('lamp', app);
   lamp.addComponent('light', { type: 'omni', range: 12, intensity: 2, outerConeAngle: 40, innerConeAngle: 20, color: new pc.Color(1, 0.95, 0.85) });
   app.root.addChild(lamp);
   const bulb = addShape(lamp, 'sphere', material('#000000', { emissive: '#ffe9b0' }), [0, 0, 0], 0.3);

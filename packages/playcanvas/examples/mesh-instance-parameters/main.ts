@@ -47,7 +47,7 @@ const mount: Mount = async (el, ctx) => {
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < columns; c++) {
       const instance = new pc.MeshInstance(mesh, material);
-      const entity = new pc.Entity();
+      const entity = new pc.Entity(undefined, app);
       entity.addComponent('render', { meshInstances: [instance], castShadows: false });
       entity.setLocalPosition((c - (columns - 1) / 2) * 1.3, (r - 1) * 1.3, 0);
       app.root.addChild(entity);

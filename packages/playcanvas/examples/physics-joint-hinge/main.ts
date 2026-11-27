@@ -13,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
   const door = addBody(app, { name: 'door', size: [2, 3, 0.15], position: [1, 1.6, 0], colour: '#e8794a', body: { mass: 3, angularDamping: 0.2 } });
 
   // The joint lives on its own entity: its position is the pivot and its local X axis is the hinge axis.
-  const hinge = new pc.Entity('hinge');
+  const hinge = new pc.Entity('hinge', app);
   hinge.setPosition(0, 1.6, 0);
   hinge.setEulerAngles(0, 0, 90); // local X now points up
   app.root.addChild(hinge);

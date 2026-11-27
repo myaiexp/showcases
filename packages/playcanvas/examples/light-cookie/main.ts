@@ -29,7 +29,7 @@ const mount: Mount = async (el, ctx) => {
   // Clustered lighting is on by default and draws cookies from an atlas only when enabled.
   app.scene.lighting.cookiesEnabled = true;
 
-  const spot = new pc.Entity('spot');
+  const spot = new pc.Entity('spot', app);
   spot.addComponent('light', {
     type: 'spot',
     range: 20,

@@ -48,7 +48,7 @@ const mount: Mount = async (el, ctx) => {
   let models: Model[] = [];
 
   const build = (info: SourceInfo, x: number): Model => {
-    const root = new pc.Entity('controller');
+    const root = new pc.Entity('controller', app);
     app.root.addChild(root);
     root.setPosition(x, 1, -0.8);
     xrShape(root, 'box', xrMaterial(info.handedness === 'left' ? '#4ab3e8' : '#f2a14e'), [0, 0, 0], [0.05, 0.04, 0.16]);

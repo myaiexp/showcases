@@ -19,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
   addText(ui, ui.screen, 'moves a card to the front', { fontSize: 18, color: color(COL.dim) }, [-150, -112]);
 
   // Two screens: the one with the higher priority is drawn on top, whatever the hierarchy says.
-  const second = new pc.Entity('second screen');
+  const second = new pc.Entity('second screen', ui.app);
   second.addComponent('screen', { screenSpace: true, scaleMode: pc.SCALEMODE_BLEND, referenceResolution: [640, 400], scaleBlend: 1, priority: 0 });
   ui.app.root.addChild(second);
   ui.screen.screen!.priority = 0;

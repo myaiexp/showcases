@@ -9,7 +9,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // The original: a tagged entity with a render component and a child.
-  const original = new pc.Entity('totem');
+  const original = new pc.Entity('totem', app);
   original.tags.add('prop', 'cloned-from');
   original.addComponent('render', { type: 'cylinder', material: material('#4ab3e8'), castShadows: true });
   original.setLocalScale(0.8, 1.6, 0.8);

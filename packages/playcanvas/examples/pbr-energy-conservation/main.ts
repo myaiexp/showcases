@@ -10,7 +10,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = rig;
   app.scene.ambientLight = new pc.Color(0.03, 0.03, 0.04);
 
-  const light = new pc.Entity('light');
+  const light = new pc.Entity('light', app);
   light.addComponent('light', { type: 'omni', range: 30, intensity: 2.5, color: new pc.Color(1, 0.96, 0.9) });
   light.setPosition(-2, 4, 5);
   app.root.addChild(light);

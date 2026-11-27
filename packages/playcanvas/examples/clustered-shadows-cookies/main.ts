@@ -60,7 +60,7 @@ const mount: Mount = async (el, ctx) => {
     { colour: new pc.Color(0.5, 0.8, 1), cookie: grille, x: 5 },
     { colour: new pc.Color(1, 0.5, 0.8), cookie: null, x: 0 },
   ].map(({ colour, cookie, x }, i) => {
-    const entity = new pc.Entity(`spot-${i}`);
+    const entity = new pc.Entity(`spot-${i}`, app);
     entity.addComponent('light', {
       type: 'spot', color: colour, intensity: 5, range: 20, innerConeAngle: 25, outerConeAngle: 38,
       castShadows: true, shadowResolution: 1024, normalOffsetBias: 0.05, cookie, cookieIntensity: 1,
@@ -70,7 +70,7 @@ const mount: Mount = async (el, ctx) => {
     return entity;
   });
   // An omni light with its own cube shadow joins the same atlas.
-  const omni = new pc.Entity('omni');
+  const omni = new pc.Entity('omni', app);
   omni.addComponent('light', { type: 'omni', color: new pc.Color(1, 1, 0.8), intensity: 1.5, range: 10, castShadows: true, shadowResolution: 512 });
   app.root.addChild(omni);
 

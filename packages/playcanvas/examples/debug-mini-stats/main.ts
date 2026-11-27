@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
   const setCount = (n: number): void => {
     while (spheres.length < n) {
       const i = spheres.length;
-      const e = new pc.Entity('sphere');
+      const e = new pc.Entity('sphere', app);
       e.addComponent('render', { type: 'sphere', material: shared });
       e.setLocalPosition(((i % 10) - 4.5) * 0.9, 0.4, (Math.floor(i / 10) % 10 - 4.5) * 0.9 + 0.2);
       e.setLocalScale(0.5, 0.5, 0.5);

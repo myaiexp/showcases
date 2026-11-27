@@ -48,6 +48,16 @@ export function inScope(url: string, prefix: string): boolean {
   return url.startsWith(prefix) && !ASSET.test(new URL(url).pathname);
 }
 
+/**
+ * The directory URL for a link to its index file: `X/index.md` (mkdocs' raw-markdown
+ * twin of every page) and `X/index.html` are the page `X/`, so a crawl fetches it once.
+ */
+export function canonicalPage(url: string): string {
+  const u = new URL(url);
+  u.pathname = u.pathname.replace(/\/index\.(md|html?)$/i, '/');
+  return u.href;
+}
+
 /** One visited page: the URL it finally resolved to after redirects, and its links. */
 export interface CrawledPage {
   url: string;
@@ -79,7 +89,8 @@ export async function crawl(
       seen.add(page.url);
     }
     order.push(page.url);
-    for (const link of page.links) {
+    for (const raw of page.links) {
+      const link = canonicalPage(raw);
       if (!seen.has(link) && inScope(link, prefix)) {
         seen.add(link);
         queue.push(link);

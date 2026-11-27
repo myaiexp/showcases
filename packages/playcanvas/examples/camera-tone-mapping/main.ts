@@ -21,20 +21,20 @@ const mount: Mount = async (el, ctx) => {
 
   // Lighting is HDR: a strong sun on saturated materials pushes values past 1.
   const sun = addSun(app, 45, 35, { intensity: 3.5 });
-  const light = new pc.Entity('fill');
+  const light = new pc.Entity('fill', app);
   light.addComponent('light', { type: 'omni', range: 12, intensity: 6, color: new pc.Color(1, 0.7, 0.4) });
   light.setPosition(-3, 3, 3);
   app.root.addChild(light);
 
   const colours = ['#ff2d2d', '#ffb020', '#27d36b', '#2d9cff', '#b24bff', '#ffffff'];
   const spheres = colours.map((hex, i) => {
-    const s = new pc.Entity();
+    const s = new pc.Entity(undefined, app);
     s.addComponent('render', { type: 'sphere', material: colorMaterial(hex) });
     s.setLocalPosition((i - 2.5) * 1.15, 0, 0);
     app.root.addChild(s);
     return s;
   });
-  const floor = new pc.Entity();
+  const floor = new pc.Entity(undefined, app);
   floor.addComponent('render', { type: 'plane', material: colorMaterial('#d9d9d9') });
   floor.setLocalPosition(0, -0.5, 0);
   floor.setLocalScale(10, 1, 6);

@@ -10,7 +10,7 @@ const mount: Mount = async (el, ctx) => {
   for (let i = 0; i < 6; i++) addShape(app.root, i % 2 ? 'sphere' : 'box', material('#d8dce4'), [Math.cos(i * 1.05) * 3, 0.6, Math.sin(i * 1.05) * 3], 1.2);
 
   // Settings go in with the component, and stay readable and writable as properties.
-  const lamp = new pc.Entity('lamp');
+  const lamp = new pc.Entity('lamp', app);
   lamp.addComponent('light', { type: 'omni', color: new pc.Color(1, 0.8, 0.6), range: 10 });
   lamp.setPosition(0, 2.2, 0);
   app.root.addChild(lamp);

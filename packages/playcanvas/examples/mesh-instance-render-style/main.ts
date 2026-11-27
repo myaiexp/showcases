@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
   const materials = ['#e8794a', '#4ab3e8', '#7bc67b'].map((hex) => colorMaterial(hex, { emissive: new pc.Color().fromString(hex).mulScalar(0.25) }));
   const instances = materials.map((m) => new pc.MeshInstance(mesh, m));
   const entities = instances.map((instance, i) => {
-    const entity = new pc.Entity(STYLES[i]);
+    const entity = new pc.Entity(STYLES[i], app);
     entity.addComponent('render', { meshInstances: [instance], castShadows: true });
     entity.setLocalPosition((i - 1) * 2.6, 1.2, 0);
     app.root.addChild(entity);

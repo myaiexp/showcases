@@ -13,18 +13,18 @@ const mount: Mount = async (el, ctx) => {
   const { app } = stage;
   app.scene.ambientLight = new pc.Color(0.2, 0.22, 0.28);
 
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.08, 0.09, 0.12) });
   app.root.addChild(camera);
   const orbit = createOrbit(app, camera, { distance: 9, pitch: -28, interactive: !ctx.preview });
 
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional', castShadows: true, shadowDistance: 20, shadowResolution: 1024, normalOffsetBias: 0.05 });
   sun.setEulerAngles(50, 30, 0);
   app.root.addChild(sun);
 
   // The floor only receives shadows.
-  const floor = new pc.Entity('floor');
+  const floor = new pc.Entity('floor', app);
   floor.addComponent('render', { type: 'plane', castShadows: false, receiveShadows: true });
   floor.setLocalScale(10, 1, 8);
   app.root.addChild(floor);
@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
     const material = new pc.StandardMaterial();
     material.diffuse = new pc.Color().fromString(COLOURS[i]!);
     material.update();
-    const entity = new pc.Entity(type);
+    const entity = new pc.Entity(type, app);
     entity.addComponent('render', { type, material, castShadows: true, receiveShadows: true });
     entity.setLocalPosition((i % 3) * 2.4 - 2.4, 0.75, i < 3 ? -1.3 : 1.3);
     if (type === 'plane') entity.setLocalEulerAngles(60, 0, 0);

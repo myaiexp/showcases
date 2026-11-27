@@ -18,7 +18,7 @@ const mount: Mount = async (el, ctx) => {
 
   // One fixed joint per seam: block i to the block below it, and the first block to the static floor.
   const welds = blocks.map((block, i) => {
-    const e = new pc.Entity(`weld${i}`);
+    const e = new pc.Entity(`weld${i}`, app);
     e.setPosition(0, i, 0);
     app.root.addChild(e);
     e.addComponent('joint', { type: pc.JOINTTYPE_FIXED, entityA: block, entityB: i ? blocks[i - 1] : scene.floor!, breakImpulse });

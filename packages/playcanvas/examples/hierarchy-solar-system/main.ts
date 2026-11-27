@@ -9,7 +9,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   const sphere = (name: string, mat: pc.Material): pc.Entity => {
-    const e = new pc.Entity(name);
+    const e = new pc.Entity(name, app);
     e.addComponent('render', { type: 'sphere', material: mat, castShadows: false });
     return e;
   };
@@ -21,14 +21,14 @@ const mount: Mount = async (el, ctx) => {
   app.root.addChild(sun);
 
   // earthOrbit sits at the centre; earth is 6 units out along its X axis.
-  const earthOrbit = new pc.Entity('earthOrbit');
+  const earthOrbit = new pc.Entity('earthOrbit', app);
   app.root.addChild(earthOrbit);
   const earth = sphere('earth', material('#3373ff'));
   earth.setLocalPosition(6, 0, 0);
   earthOrbit.addChild(earth);
 
   // moonOrbit sits at the centre of the earth; the moon is 1.5 units out from it.
-  const moonOrbit = new pc.Entity('moonOrbit');
+  const moonOrbit = new pc.Entity('moonOrbit', app);
   earth.addChild(moonOrbit);
   const moon = sphere('moon', material('#c0c0c0'));
   moon.setLocalPosition(1.5, 0, 0);

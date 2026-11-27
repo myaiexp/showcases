@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, normalize } from 'node:path';
+import { withoutExcluded } from './pathspec.ts';
 
 export interface FetchedPage {
   url: string;
@@ -27,14 +28,16 @@ export function vendorGit(repo: string, ref: string, paths: readonly string[], d
     }
     git('sparse-checkout', 'set', '--no-cone', ...includes.map((p) => `/${p}`));
     const commit = git('rev-parse', 'HEAD').trim();
-    const excluded = excludes.map((x) => `:(exclude,glob)${x}`);
     for (const p of includes) {
       // A glob path (e.g. "docs/pages/*.md") copies only the tracked files it matches,
       // so a repo that ships each page in two formats can vendor just one of them.
       // Directories are listed through ls-files too whenever there are excludes to apply.
-      const listed = /[*?[]/.test(p) || excluded.length > 0;
+      // Excludes are filtered here rather than passed to ls-files: see ./pathspec.ts.
+      const listed = /[*?[]/.test(p) || excludes.length > 0;
       const pathspec = /[*?[]/.test(p) ? `:(glob)${p}` : p;
-      const files = listed ? git('ls-files', '-z', '--', pathspec, ...excluded).split('\0').filter(Boolean) : [p];
+      const files = listed
+        ? withoutExcluded(git('ls-files', '-z', '--', pathspec).split('\0').filter(Boolean), excludes)
+        : [p];
       if (files.length === 0) throw new Error(`${repo}@${ref} has nothing matching ${p}`);
       for (const f of files) {
         const from = join(tmp, f);

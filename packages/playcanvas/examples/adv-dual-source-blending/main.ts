@@ -57,7 +57,7 @@ const mount: Mount = async (el, ctx) => {
   backdrop.emissive = new pc.Color(1, 1, 1);
   backdrop.emissiveMap = checker;
   backdrop.update();
-  const back = new pc.Entity('backdrop');
+  const back = new pc.Entity('backdrop', app);
   back.addComponent('render', { type: 'plane', material: backdrop, castShadows: false });
   back.setLocalEulerAngles(90, 0, 0);
   back.setLocalScale(4, 1, 4);
@@ -79,7 +79,7 @@ const mount: Mount = async (el, ctx) => {
   };
   setFactor('ONE_MINUS_SRC1_COLOR');
 
-  const quad = new pc.Entity('quad');
+  const quad = new pc.Entity('quad', app);
   quad.addComponent('render', { type: 'plane', material, castShadows: false });
   quad.setLocalEulerAngles(90, 0, 0);
   quad.setLocalPosition(0, 0, 0.05);

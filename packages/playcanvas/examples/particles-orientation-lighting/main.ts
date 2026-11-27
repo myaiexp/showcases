@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
     { size: 128, name: 'tile', addressU: pc.ADDRESS_CLAMP_TO_EDGE, addressV: pc.ADDRESS_CLAMP_TO_EDGE },
   );
 
-  const emitter = new pc.Entity('emitter');
+  const emitter = new pc.Entity('emitter', app);
   emitter.setPosition(0, 1.4, 0);
   emitter.setEulerAngles(0, 0, 30); // tilts the emitter normal, for 'emitter' orientation
   emitter.addComponent('particlesystem', {

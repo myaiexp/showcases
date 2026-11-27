@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   let swing = 35;
 
   const arm = (x: number, colour: string, limits: Record<string, unknown> = {}): { body: pc.Entity; joint: pc.JointComponent; pivot: pc.Vec3 } => {
-    const body = new pc.Entity('arm');
+    const body = new pc.Entity('arm', app);
     body.addComponent('collision', { type: 'box', halfExtents: new pc.Vec3(0.15, LENGTH / 2, 0.15) });
     body.addComponent('rigidbody', { type: 'dynamic', mass: 2, angularDamping: 0.05 });
     addShape(body, 'box', material(colour), [0, 0, 0], [0.3, LENGTH, 0.3], 'rod');
@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
     app.root.addChild(body);
 
     // The joint entity marks the pivot; turned so its local X axis points down along the arm.
-    const joint = new pc.Entity('ball joint');
+    const joint = new pc.Entity('ball joint', app);
     joint.setPosition(x, PIVOT_Y, 0);
     joint.setEulerAngles(0, 0, -90);
     app.root.addChild(joint);

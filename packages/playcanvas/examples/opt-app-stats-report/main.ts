@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
   const setCount = (n: number): void => {
     while (boxes.length < n) {
       const i = boxes.length;
-      const e = new pc.Entity('box');
+      const e = new pc.Entity('box', app);
       e.addComponent('render', { type: 'box', material: mat });
       e.setLocalScale(0.6, 0.6, 0.6);
       e.setLocalPosition(((i % 12) - 5.5) * 0.9, 0.3, (Math.floor(i / 12) % 12 - 5.5) * 0.9);

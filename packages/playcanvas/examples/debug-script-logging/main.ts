@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
     while (out.childElementCount > LINES) out.firstElementChild!.remove();
   };
 
-  const target = new pc.Entity('RequiredTarget');
+  const target = new pc.Entity('RequiredTarget', app);
   target.addComponent('render', { type: 'cone', material: material('#7bc67b'), castShadows: true });
   target.setLocalScale(0.5, 0.7, 0.5);
   target.setLocalPosition(2.5, 0.35, 0);
@@ -38,7 +38,7 @@ const mount: Mount = async (el, ctx) => {
   let script: Mover | null = null;
   const spawn = (): void => {
     walker?.destroy();
-    walker = new pc.Entity('Walker');
+    walker = new pc.Entity('Walker', app);
     walker.addComponent('render', { type: 'box', material: material('#e8794a'), castShadows: true });
     walker.setLocalScale(0.5, 0.5, 0.5);
     walker.setLocalPosition(-3, 0.25, 0);

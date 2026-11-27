@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
 
   // A propeller: a bar with one bright tip, so the spin direction reads. Pinned in place by a zero linear factor.
   const propeller = (x: number, colour: string, name: string): pc.Entity => {
-    const e = new pc.Entity(name);
+    const e = new pc.Entity(name, app);
     e.addComponent('collision', { type: 'box', halfExtents: new pc.Vec3(1.2, 0.15, 0.3) });
     e.addComponent('rigidbody', { type: 'dynamic', mass: 1, gravityScale: 0, angularDamping: 0.35, linearFactor: new pc.Vec3(0, 0, 0) });
     addShape(e, 'box', material(colour), [0, 0, 0], [2.4, 0.3, 0.6], 'blade');

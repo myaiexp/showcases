@@ -106,7 +106,7 @@ const mount: Mount = async (el, ctx) => {
   });
 
   // some life in the scene too
-  const spinner = new pc.Entity('spinner');
+  const spinner = new pc.Entity('spinner', app);
   spinner.addComponent('render', { type: 'torus', material: colorMaterial('#f2c14e'), castShadows: false });
   spinner.setLocalPosition(0, 4.3, 0);
   spinner.setLocalScale(1.1, 1.1, 1.1);

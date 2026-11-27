@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
 
   // The trigger: shape and a translucent mesh, no rigidbody.
   const gateMaterial = material('#4cd685', { opacity: 0.22, emissive: '#1a5a38' });
-  const gate = new pc.Entity('gate');
+  const gate = new pc.Entity('gate', app);
   gate.addComponent('collision', { type: 'box', halfExtents: new pc.Vec3(width, 1.6, 1.6) });
   gate.addComponent('render', { type: 'box', material: gateMaterial, castShadows: false });
   gate.setLocalScale(width * 2, 3.2, 3.2);

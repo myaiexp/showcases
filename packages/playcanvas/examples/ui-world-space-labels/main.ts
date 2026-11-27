@@ -10,17 +10,17 @@ const mount: Mount = async (el, ctx) => {
   const { app, camera } = ui;
   const orbit = createOrbit(app, camera, { distance: 8, pitch: -18, yaw: 0, target: new pc.Vec3(0, 1, 0), autoRotate: 6, interactive: !ctx.preview });
 
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional' });
   sun.setEulerAngles(50, 30, 0);
   app.root.addChild(sun);
-  const floor = new pc.Entity('floor');
+  const floor = new pc.Entity('floor', app);
   floor.addComponent('render', { type: 'plane' });
   floor.setLocalScale(14, 1, 10);
   app.root.addChild(floor);
 
   const character = (name: string, x: number): pc.Entity => {
-    const e = new pc.Entity(name);
+    const e = new pc.Entity(name, app);
     e.addComponent('render', { type: 'capsule' });
     e.setLocalPosition(x, 1, 0);
     app.root.addChild(e);
@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
 
   // 1. A world-space screen, a child of the character: smaller in the distance, hidden by walls,
   //    and turned to the camera every frame so its text is never seen at an angle.
-  const tag = new pc.Entity('name tag');
+  const tag = new pc.Entity('name tag', app);
   tag.addComponent('screen', { screenSpace: false, resolution: [260, 70] });
   tag.setLocalScale(0.008, 0.008, 0.008);
   tag.setLocalPosition(0, 1.7, 0);

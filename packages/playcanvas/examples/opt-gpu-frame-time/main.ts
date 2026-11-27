@@ -10,7 +10,7 @@ const TINTS = ['#e8794a', '#4ab3e8', '#7bc67b', '#f2c14e', '#a78bfa'];
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { height: 380 });
   const { app, device } = stage;
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.05, 0.06, 0.09) });
   camera.setPosition(0, 0, 3);
   app.root.addChild(camera);
@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
       m.depthWrite = false;
       m.update();
       mats.push(m);
-      const e = new pc.Entity('layer');
+      const e = new pc.Entity('layer', app);
       e.addComponent('render', { type: 'plane', material: m, castShadows: false });
       e.setLocalEulerAngles(90, 0, 0);
       e.setLocalPosition(0, 0, -0.01 * i);

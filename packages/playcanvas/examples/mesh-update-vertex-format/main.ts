@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
   material.gloss = 0.6;
   material.update();
   const instance = new pc.MeshInstance(mesh, material);
-  const entity = new pc.Entity('torus');
+  const entity = new pc.Entity('torus', app);
   entity.addComponent('render', { meshInstances: [instance] });
   app.root.addChild(entity);
 

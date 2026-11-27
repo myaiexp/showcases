@@ -52,7 +52,7 @@ const mount: Mount = async (el, ctx) => {
   bowlMat.update();
   const bowlMeshData = bowlMesh(device);
   const bowlRender = renderOf(bowlMeshData);
-  const bowl = new pc.Entity('bowl');
+  const bowl = new pc.Entity('bowl', app);
   bowl.addComponent('render', { meshInstances: [new pc.MeshInstance(bowlMeshData, bowlMat)], castShadows: false });
   // The default is a triangle mesh: exact and concave, allowed on static bodies.
   bowl.addComponent('collision', { type: 'mesh', render: bowlRender });
@@ -63,7 +63,7 @@ const mount: Mount = async (el, ctx) => {
   const hullBody = (name: string, geometry: pc.Geometry, colour: string): pc.Entity => {
     const mesh = pc.Mesh.fromGeometry(device, geometry);
     const render = renderOf(mesh);
-    const e = new pc.Entity(name);
+    const e = new pc.Entity(name, app);
     e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, material(colour))], castShadows: true });
     e.addComponent('collision', { type: 'mesh', render, convexHull: true });
     e.addComponent('rigidbody', { type: 'dynamic', mass: 1, friction: 0.5, restitution: 0.3 });

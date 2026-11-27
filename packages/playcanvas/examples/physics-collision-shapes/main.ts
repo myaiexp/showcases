@@ -18,7 +18,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   const bodies = KINDS.map((kind, i) => {
-    const e = new pc.Entity(kind);
+    const e = new pc.Entity(kind, app);
     const shape: Record<string, unknown> = {
       box: { type: 'box', halfExtents: new pc.Vec3(0.55, 0.55, 0.55) },
       sphere: { type: 'sphere', radius: 0.6 },
@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
     }[kind]!;
     e.addComponent('collision', shape);
     e.addComponent('rigidbody', { type: 'dynamic', mass: 1, friction: 0.6, restitution: 0.2 });
-    const visual = new pc.Entity('visual');
+    const visual = new pc.Entity('visual', app);
     visual.addComponent('render', { type: kind, material: material(PALETTE[i]!), castShadows: true });
     // Collision shapes ignore scale; the render scale is only sized to match them.
     visual.setLocalScale(...({ box: [1.1, 1.1, 1.1], sphere: [1.2, 1.2, 1.2], capsule: [1, 1, 1], cylinder: [1, HEIGHT, 1], cone: [1, HEIGHT, 1] }[kind] as [number, number, number]));

@@ -71,7 +71,7 @@ const mount: Mount = async (el, ctx) => {
   material.setParameter('uView', 0);
   material.setParameter('uVirtual', 2.2);
   material.setParameter('uProbe', [0.5, 0.55]);
-  const quad = new pc.Entity('screen-quad');
+  const quad = new pc.Entity('screen-quad', app);
   quad.addComponent('render', { type: 'plane', material, castShadows: false });
   app.root.addChild(quad);
   quad.render!.meshInstances[0]!.cull = false;

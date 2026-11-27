@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
   const ball = make('#e8794a');
   ball.render!.layers = [offscreen.id];
   ball.setPosition(0, 50, 0);
-  const sun = new pc.Entity('offscreen-sun');
+  const sun = new pc.Entity('offscreen-sun', app);
   sun.addComponent('light', { type: 'directional', layers: [offscreen.id], intensity: 1.2 });
   sun.setEulerAngles(45, 35, 0);
   app.root.addChild(sun);
@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
     );
     const renderTarget = new pc.RenderTarget({ name, colorBuffer, depth: true });
     targets.push(renderTarget);
-    const cam = new pc.Entity(`${name}-camera`);
+    const cam = new pc.Entity(`${name}-camera`, app);
     cam.addComponent('camera', { layers: [offscreen.id], renderTarget, priority: -1, clearColor: new pc.Color(0.35, 0.4, 0.55), fov: 30 });
     cam.setPosition(0, 50, 3.4);
     app.root.addChild(cam);
@@ -47,7 +47,7 @@ const mount: Mount = async (el, ctx) => {
   const direct = make('#e8794a');
   direct.setPosition(0, -0.1, 0);
   direct.setLocalScale(2.4, 2.4, 2.4);
-  const light = new pc.Entity('sun');
+  const light = new pc.Entity('sun', app);
   light.addComponent('light', { type: 'directional', intensity: 1.2 });
   light.setEulerAngles(45, 35, 0);
   app.root.addChild(light);

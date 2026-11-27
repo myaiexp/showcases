@@ -8,7 +8,7 @@ const mount: Mount = async (el, ctx) => {
   const scene = await createScene(el, ctx, { sun: false, orbit: { distance: 11, pitch: -28, autoRotate: 0 }, floor: 16 });
   const { app } = scene;
 
-  const carrier = new pc.Entity('carrier');
+  const carrier = new pc.Entity('carrier', app);
   app.root.addChild(carrier);
   addShape(carrier, 'sphere', material('#000000', { emissive: '#ffd89a' }), [0, 0, 0], 0.4).render!.castShadows = false;
   carrier.addComponent('particlesystem', {

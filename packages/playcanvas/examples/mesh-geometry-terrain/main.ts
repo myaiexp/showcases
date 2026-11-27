@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
   const checker = checkerTexture(device, '#cfd5e1', '#6b8f71', 16);
   const material = colorMaterial('#ffffff', { diffuseMap: checker, cull: pc.CULLFACE_NONE });
   const instance = new pc.MeshInstance(buildTerrain(device, params), material);
-  const terrain = new pc.Entity('terrain');
+  const terrain = new pc.Entity('terrain', app);
   terrain.addComponent('render', { meshInstances: [instance] });
   app.root.addChild(terrain);
 

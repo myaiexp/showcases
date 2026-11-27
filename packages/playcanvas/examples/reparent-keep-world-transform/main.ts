@@ -9,10 +9,10 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // Two parents that move and turn: a car and a trailer.
-  const car = new pc.Entity('car');
+  const car = new pc.Entity('car', app);
   app.root.addChild(car);
   addShape(car, 'box', material('#e8794a'), [0, 0, 0], [2.4, 0.7, 1.2]);
-  const trailer = new pc.Entity('trailer');
+  const trailer = new pc.Entity('trailer', app);
   app.root.addChild(trailer);
   addShape(trailer, 'box', material('#4ab3e8'), [0, 0, 0], [2.4, 0.7, 1.2]);
 

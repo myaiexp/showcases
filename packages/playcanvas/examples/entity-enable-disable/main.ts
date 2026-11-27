@@ -9,7 +9,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // door (parent) with two children; each child also spins, so a disabled one visibly freezes.
-  const door = new pc.Entity('door');
+  const door = new pc.Entity('door', app);
   app.root.addChild(door);
   const frame = addShape(door, 'box', material('#8a6a4a'), [0, 1, 0], [2.6, 2, 0.3], 'frame');
   const knob = addShape(door, 'sphere', material('#f2c14e'), [0.9, 1, 0.3], 0.35, 'knob');

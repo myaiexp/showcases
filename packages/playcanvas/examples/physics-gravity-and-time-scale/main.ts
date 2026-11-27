@@ -17,18 +17,18 @@ const mount: Mount = async (el, ctx) => {
   const physics = app.systems.rigidbody!;
   app.scene.ambientLight = new pc.Color(0.25, 0.27, 0.32);
 
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.07, 0.08, 0.11) });
   app.root.addChild(camera);
   const orbit = createOrbit(app, camera, { distance: 14, pitch: -22, target: new pc.Vec3(0, 2, 0), autoRotate: 8, interactive: !ctx.preview });
 
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional', castShadows: true, shadowDistance: 30, normalOffsetBias: 0.05 });
   sun.setEulerAngles(55, 25, 0);
   app.root.addChild(sun);
 
   // A static floor: a box collision 10 x 1 x 10 (halfExtents 5, 0.5, 5) sitting just below y = 0.
-  const floor = new pc.Entity('floor');
+  const floor = new pc.Entity('floor', app);
   floor.addComponent('render', { type: 'box', castShadows: false });
   floor.addComponent('collision', { type: 'box', halfExtents: new pc.Vec3(5, 0.5, 5) });
   floor.addComponent('rigidbody', { type: 'static', restitution: 0.4 });
@@ -43,7 +43,7 @@ const mount: Mount = async (el, ctx) => {
     material.diffuse = new pc.Color().fromString(colours[i % colours.length]!);
     material.update();
     const ball = i % 2 === 0;
-    const e = new pc.Entity(`body${i}`);
+    const e = new pc.Entity(`body${i}`, app);
     e.addComponent('render', { type: ball ? 'sphere' : 'box', material, castShadows: true });
     e.addComponent('collision', ball ? { type: 'sphere', radius: 0.5 } : { type: 'box', halfExtents: new pc.Vec3(0.5, 0.5, 0.5) });
     e.addComponent('rigidbody', { type: 'dynamic', mass: 1, restitution: 0.5, friction: 0.5 });
