@@ -1,8 +1,8 @@
 // raylib build steps on this machine: check emcc, build the library, compile
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import {
   BUILD_DIR,
@@ -12,6 +12,7 @@ import {
   isEmbedded,
   packageDir,
   PROGRAM,
+  sha256File,
   STAMP,
   type Stamp,
   WASM,
@@ -138,7 +139,11 @@ export async function compileExample(repoRoot: string, slug: string, config: Bui
   if (existsSync(join(ex, 'assets')) && statSync(join(ex, 'assets')).isDirectory()) {
     embeds.push('--embed-file', `${join(ex, 'assets')}@/assets`);
   }
-  const tmp = mkdtempSync(join(tmpdir(), `raylib-${slug}-`));
+  // Hashed before compiling: a source edited during the compile then reads as stale.
+  const inputs = inputHash(repoRoot, slug);
+  // A sibling of build/, so the finished folder can be renamed into place (rename cannot
+  // cross file systems). The leading dot keeps it out of inputFiles().
+  const tmp = mkdtempSync(join(ex, '.build-new-'));
   try {
     const args = [
       ...sources,
@@ -155,12 +160,17 @@ export async function compileExample(repoRoot: string, slug: string, config: Bui
     ];
     const { code, output } = await run('emcc', args);
     if (code !== 0) return { slug, ok: false, output };
+    const stamp: Stamp = {
+      inputs,
+      emscripten: config.emscripten,
+      raylib: config.raylib.commit,
+      program: sha256File(join(tmp, PROGRAM)),
+      wasm: sha256File(join(tmp, WASM)),
+    };
+    writeFileSync(join(tmp, STAMP), `${JSON.stringify(stamp, null, 2)}\n`);
     const out = join(ex, BUILD_DIR);
     rmSync(out, { recursive: true, force: true });
-    mkdirSync(out, { recursive: true });
-    for (const f of [PROGRAM, WASM]) cpSync(join(tmp, f), join(out, f));
-    const stamp: Stamp = { inputs: inputHash(repoRoot, slug), emscripten: config.emscripten, raylib: config.raylib.commit };
-    writeFileSync(join(out, STAMP), `${JSON.stringify(stamp, null, 2)}\n`);
+    renameSync(tmp, out);
     return { slug, ok: true, output, wasmBytes: statSync(join(out, WASM)).size, jsBytes: statSync(join(out, PROGRAM)).size };
   } finally {
     rmSync(tmp, { recursive: true, force: true });

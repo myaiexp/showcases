@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { exampleSlugs, inputFiles, readConfig } from '../scripts/raylib/inputs.ts';
+import { embeddedPaths, exampleSlugs, inputFiles, readConfig } from '../scripts/raylib/inputs.ts';
 
 /**
  * A card must not touch the network. A raylib program reads files through Emscripten's
@@ -17,7 +17,11 @@ const slugs = exampleSlugs(root);
 /** C source with comments removed, so prose about URLs or files is not a false hit. */
 const stripComments = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
 
-/** File names in string literals passed to raylib's Load*() calls that read a file by name. */
+/**
+ * File names in string literals passed to raylib's Load*() calls that read a file by name.
+ * A heuristic: names built at run time (a variable, TextFormat, any string with `%`) are
+ * not seen, so those must be checked by hand.
+ */
 function loadedFiles(src: string): string[] {
   const names: string[] = [];
   for (const call of src.matchAll(/\b(Load[A-Z]\w*)\s*\(([^;]*?)\)\s*[;,)]/g)) {
@@ -44,6 +48,7 @@ describe('raylib examples make no network requests', () => {
 
   it.each(slugs)('%s', (slug) => {
     const dir = join(pkg, 'examples', slug);
+    const embedded = embeddedPaths(root, slug);
     for (const file of inputFiles(root, slug).filter((f) => /\.(c|h|glsl)$/.test(f))) {
       const code = stripComments(readFileSync(file, 'utf8'));
       expect(code, file).not.toMatch(/https?:\/\//i);
@@ -51,13 +56,15 @@ describe('raylib examples make no network requests', () => {
       expect(code, file).not.toMatch(/\bEM_(ASM|JS|ASYNC_JS)\b/);
       for (const name of loadedFiles(code)) {
         const path = name.replace(/^\//, '');
-        expect(existsSync(join(dir, path)), `${file} loads "${name}", which is not an embedded file of ${slug}`).toBe(true);
+        expect(embedded.has(path), `${file} loads "${name}", which is not embedded (only root .glsl files and assets/ are)`).toBe(true);
       }
     }
     const main = readFileSync(join(dir, 'main.ts'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
     expect(main).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|https?:\/\//);
     const glue = join(dir, 'build', 'program.js');
     if (existsSync(glue)) expect(readFileSync(glue, 'utf8'), 'a preload package fetches a .data file').not.toContain('REMOTE_PACKAGE_BASE');
-    for (const f of readdirSync(join(dir, 'build'))) expect(f, 'a .data file is fetched at run time').not.toMatch(/\.data$/);
+    const build = join(dir, 'build');
+    expect(existsSync(build), 'no build/: run pnpm raylib-build').toBe(true);
+    for (const f of readdirSync(build)) expect(f, 'a .data file is fetched at run time').not.toMatch(/\.data$/);
   });
 });

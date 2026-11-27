@@ -1,6 +1,8 @@
 // Compiles raylib examples' C to WebAssembly, here or on another machine over ssh
 // Usage: pnpm raylib-build [--host <ssh-host>] [--force] [<slug>...]
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { exampleSlugs, isFresh, readConfig } from './inputs.ts';
 import { checkEmcc, compileExample, compileSlots, ensureLibrary, pool } from './toolchain.ts';
@@ -64,30 +66,57 @@ const indent = (text: string): string =>
     .map((l) => `    ${l}`)
     .join('\n');
 
+/**
+ * ssh options for one build: every ssh and rsync call shares one master connection. A
+ * copy-back per example used to open ~90 connections in a row, and the link to the desktop
+ * (a tailnet with a reverse-tunnel fallback) dropped partway through.
+ */
+let sockDir = '';
+
+function sshOptions(): string[] {
+  sockDir = mkdtempSync(join(tmpdir(), 'raylib-ssh-'));
+  const sock = sockDir;
+  return ['-o', 'BatchMode=yes', '-o', 'ControlMaster=auto', '-o', `ControlPath=${sock}/master`, '-o', 'ControlPersist=120', '-o', 'ServerAliveInterval=15'];
+}
+
+let sshOpts: string[] = [];
+
 const ssh = (host: string, command: string): string =>
-  execFileSync('ssh', ['-o', 'BatchMode=yes', host, command], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  execFileSync('ssh', [...sshOpts, host, command], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+
+/** rsync over the shared connection, tried twice: a dropped link should not cost a whole build. */
+function rsync(args: string[], stdio: 'inherit' | 'pipe'): void {
+  const run = (): void => {
+    execFileSync('rsync', ['-e', `ssh ${sshOpts.join(' ')}`, ...args], { cwd: repoRoot, stdio: ['ignore', stdio, 'pipe'] });
+  };
+  try {
+    run();
+  } catch {
+    run();
+  }
+}
 
 /**
- * Sends build.json, shared/, this script and the named examples' sources to a fresh
+ * Sends build.json, shared/, scripts/raylib/ and the named examples' sources to a fresh
  * directory on `host`, builds there (sourcing ~/emsdk/emsdk_env.sh when it exists), and
  * copies each example's build/ back. Old builds stay out of the upload: the remote side
- * is told exactly what to build. The remote directory is removed afterwards.
+ * is told exactly what to build. A build counts only if it comes back fresh against the
+ * local sources. The remote directory is removed afterwards.
  */
 function buildOn(host: string, slugs: string[]): boolean {
+  sshOpts = sshOptions();
   const dir = ssh(host, 'mktemp -d').trim();
-  if (!/^\/[\w./-]+$/.test(dir)) throw new Error(`unexpected mktemp output from ${host}: ${dir}`);
+  if (!/^\/tmp\/[\w.-]+$/.test(dir) || dir.includes('..')) throw new Error(`unexpected mktemp output from ${host}: ${dir}`);
   try {
-    const paths = ['packages/raylib/build.json', 'packages/raylib/shared/', ...slugs.map((s) => `packages/raylib/examples/${s}/`)];
-    execFileSync('rsync', ['-a', '--relative', '--exclude=build/', '--exclude=*.ts', '--exclude=*.css', ...paths, `${host}:${dir}/`], {
-      cwd: repoRoot,
-      stdio: 'inherit',
-    });
-    // Sent on its own: the exclude above drops the examples' TypeScript, not this script's.
-    execFileSync('rsync', ['-a', '--relative', 'scripts/raylib/', `${host}:${dir}/`], { cwd: repoRoot, stdio: 'inherit' });
+    const paths = ['packages/raylib/build.json', 'packages/raylib/shared/', 'scripts/raylib/', ...slugs.map((s) => `packages/raylib/examples/${s}/`)];
+    // Anchored at the transfer root, so only each example's own build/, .build-new-* and
+    // gallery files (main.ts, meta.ts, style.css) stay behind, at no other depth.
+    const excludes = ['build/', '.build-new-*', '*.ts', '*.css'].map((p) => `--exclude=/packages/raylib/examples/*/${p}`);
+    rsync(['-a', '--relative', ...excludes, ...paths, `${host}:${dir}/`], 'inherit');
     const env = '[ -f "$HOME/emsdk/emsdk_env.sh" ] && . "$HOME/emsdk/emsdk_env.sh" >/dev/null 2>&1';
     let ok = true;
     try {
-      execFileSync('ssh', ['-o', 'BatchMode=yes', host, `cd ${dir} && { ${env}; true; } && node scripts/raylib/build.ts ${slugs.join(' ')}`], {
+      execFileSync('ssh', [...sshOpts, host, `cd ${dir} && { ${env}; true; } && node scripts/raylib/build.ts ${slugs.join(' ')}`], {
         stdio: 'inherit',
       });
     } catch {
@@ -95,17 +124,30 @@ function buildOn(host: string, slugs: string[]): boolean {
     }
     for (const s of slugs) {
       try {
-        execFileSync('rsync', ['-a', '--delete', `${host}:${dir}/packages/raylib/examples/${s}/build/`, `packages/raylib/examples/${s}/build/`], {
-          cwd: repoRoot,
-          stdio: ['ignore', 'ignore', 'ignore'],
-        });
+        rsync(['-a', '--delete', `${host}:${dir}/packages/raylib/examples/${s}/build/`, `packages/raylib/examples/${s}/build/`], 'pipe');
       } catch {
-        // No build/ came back: that example failed, and the remote log above says why.
+        // Nothing to copy when that example failed to build; the freshness check below decides.
       }
+    }
+    const config = readConfig(repoRoot);
+    const stale = slugs.filter((s) => !isFresh(repoRoot, s, config));
+    if (stale.length > 0) {
+      console.error(`not fresh after the build (failed, not copied back, or edited meanwhile): ${stale.join(' ')}`);
+      ok = false;
     }
     return ok;
   } finally {
-    ssh(host, `rm -rf -- ${dir}`);
+    try {
+      ssh(host, `rm -rf -- ${dir}`);
+    } catch (err) {
+      console.warn(`could not remove ${host}:${dir}: ${err instanceof Error ? err.message : err}`);
+    }
+    try {
+      execFileSync('ssh', [...sshOpts, '-O', 'exit', host], { stdio: 'ignore' });
+    } catch {
+      // The master connection may already be gone; ControlPersist ends it soon anyway.
+    }
+    rmSync(sockDir, { recursive: true, force: true });
   }
 }
 

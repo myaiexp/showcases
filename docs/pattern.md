@@ -113,8 +113,8 @@ The pattern takes only these changes:
   `build/program.wasm` through `pnpm raylib-build` (`scripts/raylib/`). It runs where
   `emcc` is; on the VPS pass `--host desktop`, which syncs the sources over ssh, builds
   there and copies `build/` back. CI and deploy never compile C. `build/stamp.json` holds a
-  hash of everything the build read, and `test/raylib-builds.test.ts` fails when the C
-  changed after the last build.
+  hash of everything the build read and of the two artefacts, and
+  `test/raylib-builds.test.ts` fails when the C changed after the last build.
 - **The source the reader sees is the C.** The app's source view lists an example's
   `.c`, `.h` and `.glsl` files (main.c first), and `main.ts` is the three-line loader
   that hands the built files to the package's stage.
