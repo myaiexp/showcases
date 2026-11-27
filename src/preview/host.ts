@@ -80,17 +80,22 @@ export class PreviewHost {
     this.#observer.observe(stage);
   }
 
+  /**
+   * Stops and forgets every card, for a page that replaces its whole grid (a new filter).
+   * The frame governor keeps what it learnt about this device.
+   */
+  clear(): void {
+    clearTimeout(this.#wake);
+    this.#wake = undefined;
+    this.#observer.disconnect();
+    for (const [stage, slot] of this.#slots) this.#unmount(stage, slot);
+    this.#slots.clear();
+  }
+
   dispose(): void {
     cancelAnimationFrame(this.#raf);
-    clearTimeout(this.#wake);
     document.removeEventListener('visibilitychange', this.#onVisibility);
-    this.#observer.disconnect();
-    for (const slot of this.#slots.values()) {
-      clearTimeout(slot.timer);
-      slot.running?.stop();
-      slot.running = undefined;
-    }
-    this.#slots.clear();
+    this.clear();
   }
 
   /** Frame probe: feeds the governor and acts on what it decides. */
