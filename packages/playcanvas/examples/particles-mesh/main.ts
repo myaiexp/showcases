@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   };
   const meshes = Object.fromEntries(Object.entries(geometries).map(([k, make]) => [k, pc.Mesh.fromGeometry(scene.stage.device, make())]));
 
-  const emitter = new pc.Entity('emitter');
+  const emitter = new pc.Entity('emitter', app);
   emitter.setPosition(0, -2.4, 0);
   emitter.addComponent('particlesystem', {
     numParticles: 80,

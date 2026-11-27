@@ -16,7 +16,7 @@ class HandView {
   constructor(app: pc.AppBase, joints: readonly JointLike[]) {
     this.app = app;
     this.joints = joints;
-    this.root = new pc.Entity('hand-view');
+    this.root = new pc.Entity('hand-view', app);
     app.root.addChild(this.root);
     for (const j of joints) {
       const colour = j.wrist ? '#e8ebf2' : FINGER_COLOURS[j.finger] ?? '#fff';
@@ -50,7 +50,7 @@ const mount: Mount = async (el, ctx) => {
   const state = { animate: true, curl: 0, pinch: 0, tracking: true };
 
   // The simulated hand hangs off an entity, so it can sway like a raised hand.
-  const handRoot = new pc.Entity('hand');
+  const handRoot = new pc.Entity('hand', app);
   app.root.addChild(handRoot);
   handRoot.setPosition(0, 1.1, -0.5);
   const sim = new SimHand(handRoot);

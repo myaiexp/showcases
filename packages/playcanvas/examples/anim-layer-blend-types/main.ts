@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
   // The lean clip is the same for both; only the blend type of its layer differs.
   const lean = leanClip('Lean', 1, 0.6);
   const layers = [pc.ANIM_LAYER_OVERWRITE, pc.ANIM_LAYER_ADDITIVE].map((blendType, i) => {
-    const creature = createCreature();
+    const creature = createCreature(app);
     creature.setLocalPosition(i ? 1.6 : -1.6, 0, 0);
     app.root.addChild(creature);
     addPad(creature);

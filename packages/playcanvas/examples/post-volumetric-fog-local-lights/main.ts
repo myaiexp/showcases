@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Two spot lights hung high, aimed down at the floor, and an omni lamp drifting between the boxes.
   const spotLight = (x: number, hex: string): pc.Entity => {
-    const e = new pc.Entity('spot');
+    const e = new pc.Entity('spot', app);
     e.addComponent('light', { type: 'spot', color: new pc.Color().fromString(hex), intensity: 6, range: 22, innerConeAngle: 12, outerConeAngle: 30, castShadows: true, shadowResolution: 1024 });
     e.setPosition(x, 9, 4);
     e.lookAt(x * 0.4, 0, -1);
@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
     return e;
   };
   const spots = [spotLight(-4, '#ffd9a0'), spotLight(4, '#a0c8ff')];
-  const lamp = new pc.Entity('lamp');
+  const lamp = new pc.Entity('lamp', app);
   lamp.addComponent('light', { type: 'omni', color: new pc.Color(1, 0.35, 0.7), intensity: 4, range: 9, castShadows: true, shadowResolution: 512 });
   app.root.addChild(lamp);
 

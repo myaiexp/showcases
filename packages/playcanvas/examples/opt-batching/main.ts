@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
         m.update();
         own.push(m);
       }
-      const e = new pc.Entity('box');
+      const e = new pc.Entity('box', app);
       e.addComponent('render', { type: 'box', material: m, batchGroupId: groupId(), castShadows: false });
       e.setLocalPosition(((i % 12) - 5.5) * 0.9, 0.3, (Math.floor(i / 12) - 5.5) * 0.9);
       e.setLocalScale(0.6, 0.6, 0.6);

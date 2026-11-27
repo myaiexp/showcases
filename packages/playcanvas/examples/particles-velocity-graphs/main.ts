@@ -33,9 +33,9 @@ const mount: Mount = async (el, ctx) => {
   );
 
   // The emitter entity spins, so velocity in its local space and in the world differ.
-  const holder = new pc.Entity('holder');
+  const holder = new pc.Entity('holder', app);
   app.root.addChild(holder);
-  const emitter = new pc.Entity('emitter');
+  const emitter = new pc.Entity('emitter', app);
   emitter.addComponent('particlesystem', {
     numParticles: 160,
     lifetime: 2.4,

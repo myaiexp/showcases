@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
     }
   }
 
-  const lamp = new pc.Entity('lamp');
+  const lamp = new pc.Entity('lamp', app);
   lamp.addComponent('light', { type: 'omni', range: 8, intensity: 3, falloffMode: pc.LIGHTFALLOFF_LINEAR, color: new pc.Color(1, 0.8, 0.55) });
   lamp.setPosition(0, 2.2, 0);
   app.root.addChild(lamp);

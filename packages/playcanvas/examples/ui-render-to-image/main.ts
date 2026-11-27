@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   const previewLayer = new pc.Layer({ name: 'Preview' });
   app.scene.layers.push(previewLayer);
 
-  const model = new pc.Entity('model');
+  const model = new pc.Entity('model', app);
   model.addComponent('render', { type: 'box', layers: [previewLayer.id] });
   const material = new pc.StandardMaterial();
   material.diffuse = new pc.Color().fromString(COL.accent);
@@ -25,13 +25,13 @@ const mount: Mount = async (el, ctx) => {
   model.setLocalPosition(0, 0, 0);
   app.root.addChild(model);
 
-  const light = new pc.Entity('light');
+  const light = new pc.Entity('light', app);
   light.addComponent('light', { type: 'directional', layers: [previewLayer.id] });
   light.setEulerAngles(40, 30, 0);
   app.root.addChild(light);
 
   // Priority -1 renders it before the main camera (0), so the texture is ready when the UI draws.
-  const previewCamera = new pc.Entity('preview camera');
+  const previewCamera = new pc.Entity('preview camera', app);
   previewCamera.addComponent('camera', { layers: [previewLayer.id], renderTarget, priority: -1, clearColor: new pc.Color(0, 0, 0, 0) });
   previewCamera.setPosition(0, 1, 3.2);
   previewCamera.lookAt(0, 0, 0);

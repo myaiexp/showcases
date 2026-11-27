@@ -15,7 +15,7 @@ export function colorMaterial(hex: string, props: Partial<pc.StandardMaterial> =
 
 /** Adds an entity with a camera component to the app root. */
 export function addCamera(app: pc.AppBase, options: Record<string, unknown> = {}, name = 'camera'): pc.Entity {
-  const camera = new pc.Entity(name);
+  const camera = new pc.Entity(name, app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.08, 0.09, 0.12), ...options });
   app.root.addChild(camera);
   return camera;
@@ -23,7 +23,7 @@ export function addCamera(app: pc.AppBase, options: Record<string, unknown> = {}
 
 /** Adds a directional light shining along the entity's -Y axis, tilted by the given angles. */
 export function addSun(app: pc.AppBase, pitch = 50, yaw = 30, options: Record<string, unknown> = {}): pc.Entity {
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional', ...options });
   sun.setEulerAngles(pitch, yaw, 0);
   app.root.addChild(sun);
@@ -41,7 +41,7 @@ export function addShape(
   scale: number | [number, number, number] = 1,
   renderProps: Record<string, unknown> = {},
 ): pc.Entity {
-  const entity = new pc.Entity(type);
+  const entity = new pc.Entity(type, app);
   entity.addComponent('render', { type, material: colorMaterial(hex), ...renderProps });
   entity.setLocalPosition(...position);
   if (Array.isArray(scale)) entity.setLocalScale(...scale);

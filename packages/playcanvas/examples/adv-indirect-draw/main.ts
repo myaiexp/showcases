@@ -49,7 +49,7 @@ const mount: Mount = async (el, ctx) => {
   }
   const buffer = new pc.VertexBuffer(device, pc.VertexFormat.getDefaultInstancingFormat(device), COUNT, { data: matrices });
   const material = colorMaterial('#6ad6c1', { gloss: 0.5 });
-  const holder = new pc.Entity('spiral');
+  const holder = new pc.Entity('spiral', app);
   holder.addComponent('render', { type: 'box', material, castShadows: false });
   app.root.addChild(holder);
   const meshInstance = holder.render!.meshInstances[0]!;

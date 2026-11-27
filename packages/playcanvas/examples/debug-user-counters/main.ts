@@ -30,7 +30,7 @@ const mount: Mount = async (el, ctx) => {
 
   const mat = material('#4ab3e8', { metalness: 0.3, gloss: 0.6 });
   const balls = Array.from({ length: 60 }, (_, i) => {
-    const e = new pc.Entity('ball');
+    const e = new pc.Entity('ball', app);
     e.addComponent('render', { type: 'sphere', material: mat });
     e.setLocalScale(0.4, 0.4, 0.4);
     e.setLocalPosition(((i % 10) - 4.5) * 0.8, 0.4, (Math.floor(i / 10) - 2.5) * 0.8);

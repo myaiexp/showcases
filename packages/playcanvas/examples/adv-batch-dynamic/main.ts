@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   const material = colorMaterial('#ff8a5c', { gloss: 0.7, emissive: new pc.Color(0.25, 0.08, 0.02) });
   const rand = rng(9);
   const bullets = Array.from({ length: COUNT }, (_, i) => {
-    const e = new pc.Entity(`bullet ${i}`);
+    const e = new pc.Entity(`bullet ${i}`, app);
     e.addComponent('render', { type: 'capsule', material, castShadows: false });
     e.setLocalScale(0.18, 0.18, 0.18);
     app.root.addChild(e);

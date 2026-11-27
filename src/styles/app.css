@@ -76,6 +76,13 @@ body {
 .sc-toolbar .select {
   width: auto;
 }
+/* Package page: the search sits above the first section heading. */
+.sc-example-tools .sc-toolbar {
+  margin-bottom: var(--space-2);
+}
+.sc-count {
+  font-size: var(--text-sm);
+}
 
 .sc-chips {
   display: flex;

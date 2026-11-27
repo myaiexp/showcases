@@ -37,7 +37,7 @@ const mount: Mount = async (el, ctx) => {
     { size: 512, name: 'sheet', addressU: pc.ADDRESS_CLAMP_TO_EDGE, addressV: pc.ADDRESS_CLAMP_TO_EDGE },
   );
 
-  const emitter = new pc.Entity('emitter');
+  const emitter = new pc.Entity('emitter', app);
   emitter.setPosition(0, -2.4, 0);
   emitter.addComponent('particlesystem', {
     numParticles: 40,

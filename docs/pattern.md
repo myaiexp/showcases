@@ -28,11 +28,13 @@ directory names: kebab-case, and permanent once published.
 
 - **`definePackage`**: `name`, `npm`, `tagline`, optional `about`, `category` (one of
   `CATEGORIES`), `homepage`, `docsUrl`, `repo`, `added`, and `sections`, the official docs'
-  chapter order. The package page groups examples by section in this order. Optional
+  chapter order. The package page groups examples by section in this order; past 24
+  examples it adds a search (title, summary, slug, section, tags) and a section picker. Optional
   `credit` (text, url, license, licenseUrl) is the attribution a CC BY docs licence asks
   for; the package page and every example's "Built from" list show it.
 - **`defineMeta`**:
-  - `title`, `summary`, `section` (one of the package's sections), `tags`, `added`.
+  - `title`, `summary`, `section` (one of the package's sections), `tags` (the API names
+    shown, which the package page's search matches), `added`.
   - `docs`: the vendored files used, as keys of `docs/MANIFEST.json`.
   - `provenance`: `'pure'` for examples built from the docs, `'legacy'` for the 15
     migrated pages.
@@ -129,7 +131,14 @@ The pattern takes only these changes:
 4. `pnpm check:pkg <pkg>` (§ Checking). The integrity test (`test/integrity.test.ts`)
    checks the section, that each docs ref is in MANIFEST, that pure examples have refs,
    CSS scoping and unique titles.
-5. Look at the card and the full view in `pnpm dev`.
+5. Look at the card and the full view in `pnpm dev`. To check many cards at once, open
+   `/dev/cards.html?pkg=<pkg>` (`&slugs=a,b` or `&offset=16&limit=16`, `&settle=<ms>`).
+   It mounts each card with `preview: true` into a 280×200 box, one at a time and without
+   the gallery's frame-rate governor, so a slow headless browser (SwiftShader) shows every
+   card instead of blanking some. Each label reads OK / EMPTY / THROW and the mount time;
+   `window.__cards` has `results` (filled as cards land), `done`, and `unmount()`, which
+   runs every cleanup and reports CLEANUP-THROW. WebGL cards slow each other down under
+   SwiftShader, so poll `__cards.results.length` rather than awaiting `done` in one eval.
 
 A rich package aims at hundreds of examples. Aim for one example per documented feature
 or option, plus combinations the docs describe. Each example should show one idea

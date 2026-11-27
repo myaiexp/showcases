@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // The source meshes: StandardMaterials whose emissive colour becomes the splat colour.
-  const source = new pc.Entity('source');
+  const source = new pc.Entity('source', app);
   const parts: ['box' | 'sphere' | 'torus', string, number[]][] = [
     ['box', '#ff7a45', [-1.1, 0, 0]],
     ['sphere', '#3fd0c9', [0.2, 0.2, 0.3]],
@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
     material.diffuse = new pc.Color().fromString(hex);
     material.emissive = new pc.Color().fromString(hex);
     material.update();
-    const part = new pc.Entity(type);
+    const part = new pc.Entity(type, app);
     part.addComponent('render', { type, material });
     part.setLocalPosition(pos[0]!, pos[1]!, pos[2]!);
     part.setLocalScale(type === 'torus' ? 1.4 : 1.2, type === 'torus' ? 1.4 : 1.2, type === 'torus' ? 1.4 : 1.2);
@@ -42,13 +42,13 @@ const mount: Mount = async (el, ctx) => {
   };
   showSource(false); // splats only, until the reader asks for the meshes
 
-  const light = new pc.Entity('light');
+  const light = new pc.Entity('light', app);
   light.addComponent('light', { type: 'directional' });
   light.setEulerAngles(40, 30, 0);
   app.root.addChild(light);
 
   // The script goes on the entity that will hold the splats.
-  const splats = new pc.Entity('splats');
+  const splats = new pc.Entity('splats', app);
   app.root.addChild(splats);
   splats.addComponent('script');
   const meshSplat = splats.script!.create(GSplatMesh) as unknown as MeshSplat;

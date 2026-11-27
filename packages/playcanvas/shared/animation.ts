@@ -33,11 +33,11 @@ const JOINTS: Joint[] = [
  * A jointed creature of boxes. Every joint is an entity named after its part, so a clip can
  * target `['Root', 'Hips', 'Spine', 'ArmR']` and so on. The returned entity is not yet in the scene.
  */
-export function createCreature(name = 'Root'): pc.Entity {
-  const root = new pc.Entity(name);
+export function createCreature(app: pc.AppBase, name = 'Root'): pc.Entity {
+  const root = new pc.Entity(name, app);
   const byName = new Map<string, pc.Entity>([[name, root]]);
   for (const j of JOINTS) {
-    const e = new pc.Entity(j.name);
+    const e = new pc.Entity(j.name, app);
     e.setLocalPosition(...j.at);
     byName.get(j.parent === 'Root' ? name : j.parent!)!.addChild(e);
     byName.set(j.name, e);
@@ -196,7 +196,7 @@ export async function creatureScene(
     orbit: { distance, yaw, pitch: -14, target: new pc.Vec3(0, 1.1, 0), autoRotate: ctx.preview ? 9 : 0 },
   });
   addPad(scene.app.root);
-  const creature = createCreature();
+  const creature = createCreature(scene.app);
   scene.app.root.addChild(creature);
   creature.addComponent('anim', { activate });
   return { scene, creature };

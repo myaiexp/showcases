@@ -46,10 +46,10 @@ const mount: Mount = async (el, ctx) => {
   const scene = await createScene(el, ctx, { floor: 16, sun: false, ambient: '#101218', orbit: { distance: 10, pitch: -35, target: new pc.Vec3(0, 1, 0) } });
   const { app } = scene;
 
-  const rig = new pc.Entity('rig');
+  const rig = new pc.Entity('rig', app);
   app.root.addChild(rig);
   spots.forEach((name, i) => {
-    const e = new pc.Entity(name);
+    const e = new pc.Entity(name, app);
     e.addComponent('light', { type: 'spot', range: 14, innerConeAngle: 18, outerConeAngle: 34, intensity: 2, color: new pc.Color(0.2, 1, 0.4) });
     e.setLocalPosition(i ? 2.2 : -2.2, 5, 0);
     rig.addChild(e);

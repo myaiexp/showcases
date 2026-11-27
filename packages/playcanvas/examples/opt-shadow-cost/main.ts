@@ -14,14 +14,14 @@ const mount: Mount = async (el, ctx) => {
   const mat = material('#7bc67b', { metalness: 0.1, gloss: 0.5 });
   const COUNT = 25;
   for (let i = 0; i < COUNT; i++) {
-    const e = new pc.Entity('box');
+    const e = new pc.Entity('box', app);
     e.addComponent('render', { type: 'box', material: mat, castShadows: true, receiveShadows: true });
     e.setLocalScale(0.8, 0.8 + (i % 3) * 0.5, 0.8);
     e.setLocalPosition(((i % 5) - 2) * 1.8, 0.4 + (i % 3) * 0.25, (Math.floor(i / 5) - 2) * 1.8);
     app.root.addChild(e);
   }
 
-  const light = new pc.Entity('light');
+  const light = new pc.Entity('light', app);
   app.root.addChild(light);
   const state = { kind: 'omni' as Kind, shadows: true };
   const configure = (): void => {

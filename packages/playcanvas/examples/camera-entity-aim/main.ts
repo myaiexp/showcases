@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   const target = addShape(app, 'cone', '#ffffff', [0, 1, 0], [1, 2, 1]);
 
   // new Entity + addComponent('camera') + addChild: the whole recipe.
-  const camera = new pc.Entity('Camera');
+  const camera = new pc.Entity('Camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.3, 0.3, 0.7) });
   app.root.addChild(camera);
 

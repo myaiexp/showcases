@@ -48,7 +48,7 @@ const mount: Mount = async (el, ctx) => {
   player.script!.create(Player);
   tracker.player = player;
 
-  const grid = new pc.Entity('markers');
+  const grid = new pc.Entity('markers', app);
   app.root.addChild(grid);
   for (let i = -3; i <= 3; i++) addBox(grid, `post ${i}`, '#5a6070', [i * 3, 0.4, -5], 0.8);
 

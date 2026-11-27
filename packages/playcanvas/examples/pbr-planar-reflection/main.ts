@@ -18,7 +18,7 @@ const mount: Mount = async (el, ctx) => {
   layers.push(floorLayer);
   rig.camera.camera!.layers = [...rig.camera.camera!.layers, floorLayer.id];
 
-  const reflection = new pc.Entity('reflection-camera');
+  const reflection = new pc.Entity('reflection-camera', app);
   reflection.addComponent('camera', { layers: [world.id, skybox.id], priority: -1, toneMapping: pc.TONEMAP_NEUTRAL });
   reflection.addComponent('script');
   const planar = reflection.script!.create(PlanarRenderer, {

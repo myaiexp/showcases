@@ -63,6 +63,27 @@ describe('vendor paths', () => {
     ]);
   });
 
+  it('follows X/index.md and X/index.html as the page X/, once', async () => {
+    const pages: Record<string, string[]> = {
+      'https://d.io/docs/': ['https://d.io/docs/index.md', 'https://d.io/docs/Map/', 'https://d.io/docs/Map/index.md'],
+      'https://d.io/docs/Map/': ['https://d.io/docs/Map/index.md', 'https://d.io/docs/Marker/index.html?v=1'],
+      'https://d.io/docs/Marker/?v=1': ['https://d.io/docs/Marker/index.md'],
+      'https://d.io/docs/Marker/': [],
+    };
+    const visited: string[] = [];
+    const visit = async (u: string): Promise<CrawledPage> => {
+      visited.push(u);
+      return { url: u, links: pages[u] ?? [] };
+    };
+    expect(await crawl('https://d.io/docs/', 'https://d.io/docs/', 10, visit)).toEqual([
+      'https://d.io/docs/',
+      'https://d.io/docs/Map/',
+      'https://d.io/docs/Marker/?v=1',
+      'https://d.io/docs/Marker/',
+    ]);
+    expect(visited).not.toContainEqual(expect.stringMatching(/index\./));
+  });
+
   it('keeps the start page even when it redirects outside the prefix', async () => {
     const visit = async (): Promise<CrawledPage> => ({ url: 'https://d.io/docs', links: [] });
     expect(await crawl('https://d.io/docs/', 'https://d.io/docs/', 10, visit)).toEqual(['https://d.io/docs']);

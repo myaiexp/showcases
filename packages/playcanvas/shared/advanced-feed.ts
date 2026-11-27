@@ -35,7 +35,7 @@ export function createFeed(app: pc.AppBase, offsetX = 200, hot = 1): Feed {
     blue: unlit('#6aa7ff'),
   };
   const add = (type: 'box' | 'sphere' | 'torus', material: pc.Material, pos: [number, number, number], scale: [number, number, number]): pc.Entity => {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material, layers: [layer.id], castShadows: false, receiveShadows: false });
     e.setLocalPosition(offsetX + pos[0], pos[1], pos[2]);
     e.setLocalScale(...scale);
@@ -49,7 +49,7 @@ export function createFeed(app: pc.AppBase, offsetX = 200, hot = 1): Feed {
   return {
     layer,
     addCamera(options = {}, distance = 7) {
-      const camera = new pc.Entity('feed camera');
+      const camera = new pc.Entity('feed camera', app);
       camera.addComponent('camera', { clearColor: new pc.Color(0.04, 0.07, 0.16), layers: [layer.id], fov: 45, ...options });
       camera.setLocalPosition(offsetX, 0, distance);
       app.root.addChild(camera);
@@ -68,7 +68,7 @@ export function createFeed(app: pc.AppBase, offsetX = 200, hot = 1): Feed {
 
 /** An unlit plane facing +Z showing `texture`, `width` by `height` world units, at `position`. */
 export function addScreen(app: pc.AppBase, material: pc.Material, position: [number, number, number], width: number, height: number): pc.Entity {
-  const screen = new pc.Entity('screen');
+  const screen = new pc.Entity('screen', app);
   screen.addComponent('render', { type: 'plane', material, castShadows: false, receiveShadows: false });
   screen.setLocalEulerAngles(90, 0, 0);
   screen.setLocalPosition(...position);

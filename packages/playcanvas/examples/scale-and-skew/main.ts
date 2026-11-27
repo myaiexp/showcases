@@ -9,14 +9,14 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // Left: scale on the leaf. The parent stays at scale 1, so the child keeps its own proportions.
-  const tidy = new pc.Entity('tidy-parent');
+  const tidy = new pc.Entity('tidy-parent', app);
   tidy.setPosition(-3, 1, 0);
   app.root.addChild(tidy);
   const leafBox = addShape(tidy, 'box', material('#7bc67b'), [0, 0, 0], [1, 2, 1], 'leaf');
   const leafChild = addShape(tidy, 'box', material('#f2c14e'), [1.4, 0, 0], 0.8, 'child');
 
   // Right: scale on the parent. A rotated child under a stretched parent is skewed.
-  const stretched = new pc.Entity('stretched-parent');
+  const stretched = new pc.Entity('stretched-parent', app);
   stretched.setPosition(3, 1, 0);
   app.root.addChild(stretched);
   const skewChild = addShape(stretched, 'box', material('#e8794a'), [1.4, 0, 0], 0.8, 'child');

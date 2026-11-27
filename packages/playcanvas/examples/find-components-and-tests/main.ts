@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Some lights, so findComponents('light') has something to find.
   for (const [i, x] of [-4, 4].entries()) {
-    const lamp = new pc.Entity(`lamp-${i + 1}`);
+    const lamp = new pc.Entity(`lamp-${i + 1}`, app);
     lamp.addComponent('light', { type: 'omni', range: 7, intensity: 1.4, color: new pc.Color(1, 0.85, 0.6) });
     lamp.setLocalPosition(x, 3, 3);
     town.root.addChild(lamp);

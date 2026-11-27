@@ -18,7 +18,7 @@ const mount: Mount = async (el, ctx) => {
   const out = createLog(el, ctx, 6);
 
   // Let the creature walk a circle: its parent moves, the clip only moves the limbs.
-  const walker = new pc.Entity('walker');
+  const walker = new pc.Entity('walker', app);
   app.root.addChild(walker);
   walker.addChild(creature);
 

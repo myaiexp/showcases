@@ -1,5 +1,6 @@
 // Package view: the package's examples grouped by docs section, as live previews
 
+import { ALL_SECTIONS, type ExampleFilter, filterExamples } from '../example-filter.ts';
 import { PreviewHost } from '../preview/host.ts';
 import {
   type ExampleEntry,
@@ -13,13 +14,18 @@ import type { ComparisonDef } from '../types.ts';
 import { creditLine } from '../ui/credit.ts';
 import { h } from '../ui/dom.ts';
 import { notFound } from './not-found.ts';
+import { packageToolbar } from './package-toolbar.ts';
 
 /** Cards added per batch as the reader nears the bottom, so a huge package starts fast. */
 const BATCH = 24;
 
+/** Each package's search and section, kept for the visit so Back restores them. */
+const filters = new Map<string, ExampleFilter>();
+
 export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined): () => void {
   if (!pkg) return notFound(root, 'No such package.');
   const host = new PreviewHost();
+  const tools = h('div', {});
   const body = h('div', { class: 'sc-sections' }, h('p', { class: 'dim' }, 'Loading examples…'));
   root.replaceChildren(
     h('a', { class: 'sc-back', href: formatRoute({ view: 'home' }) }, '← All packages'),
@@ -38,6 +44,7 @@ export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined):
       ),
       pkg.credit ? creditLine(pkg.credit) : null,
     ),
+    tools,
     body,
   );
 
@@ -46,9 +53,29 @@ export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined):
   loadExamples(pkg)
     .then((examples) => {
       if (stopped) return;
-      body.replaceChildren();
-      if (examples.length === 0) body.append(h('p', { class: 'dim' }, 'No examples yet.'));
-      sentinelObserver = renderInBatches(body, examples, host);
+      if (examples.length === 0) {
+        body.replaceChildren(h('p', { class: 'dim' }, 'No examples yet.'));
+        return;
+      }
+      const filter = filters.get(pkg.slug) ?? { query: '', section: ALL_SECTIONS };
+      filters.set(pkg.slug, filter);
+      // Search pays off only past one batch of cards; smaller galleries read at a glance.
+      const toolbar = examples.length > BATCH ? packageToolbar(examples, pkg.sections, filter, () => draw()) : null;
+      if (toolbar) tools.replaceChildren(toolbar.el);
+      const draw = (): void => {
+        sentinelObserver?.disconnect();
+        host.clear();
+        body.replaceChildren();
+        const shown = toolbar ? filterExamples(examples, filter) : examples;
+        toolbar?.setCount(shown.length);
+        if (shown.length === 0) {
+          sentinelObserver = undefined;
+          body.append(h('p', { class: 'dim' }, 'No examples match.'));
+          return;
+        }
+        sentinelObserver = renderInBatches(body, shown, host);
+      };
+      draw();
       // Comparisons are extra: a failure here is logged, never shown over the gallery.
       loadComparisons(pkg.slug)
         .then((list) => {

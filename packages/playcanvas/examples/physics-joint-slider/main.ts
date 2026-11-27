@@ -13,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
 
   // A slider joint on its own entity: translation along that entity's local X axis, from the start pose.
   const slider = (at: [number, number, number], euler: [number, number, number], body: pc.Entity, limits: [number, number], speed: number): pc.JointComponent => {
-    const e = new pc.Entity('slider');
+    const e = new pc.Entity('slider', app);
     e.setPosition(...at);
     e.setEulerAngles(...euler);
     app.root.addChild(e);

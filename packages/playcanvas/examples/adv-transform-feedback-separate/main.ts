@@ -98,7 +98,7 @@ const mount: Mount = async (el, ctx) => {
   material.setAttribute('aInstance', pc.SEMANTIC_ATTR12);
   material.getShaderChunks(pc.SHADERLANGUAGE_GLSL).set('transformInstancingVS', instancingGLSL);
   material.update();
-  const holder = new pc.Entity('swarm');
+  const holder = new pc.Entity('swarm', app);
   holder.addComponent('render', { type: 'cone', material, castShadows: false });
   app.root.addChild(holder);
   const meshInstance = holder.render!.meshInstances[0]!;

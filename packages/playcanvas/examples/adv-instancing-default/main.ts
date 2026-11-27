@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
   // Step 2: a vertex buffer in the default instancing format, enabled on the mesh instance.
   const buffer = new pc.VertexBuffer(device, pc.VertexFormat.getDefaultInstancingFormat(device), COUNT, { data: matrices });
   const material = colorMaterial('#f2c14e', { gloss: 0.6 });
-  const holder = new pc.Entity('instanced boxes');
+  const holder = new pc.Entity('instanced boxes', app);
   holder.addComponent('render', { type: 'box', material, castShadows: true, receiveShadows: true });
   app.root.addChild(holder);
   const meshInstance = holder.render!.meshInstances[0]!;

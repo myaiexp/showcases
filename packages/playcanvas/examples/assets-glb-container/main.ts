@@ -6,8 +6,8 @@ import { createPanel } from '../../shared/panel.ts';
 import { BlobUrls } from '../../shared/assets.ts';
 
 /** A small robot of primitives: named nodes in a hierarchy, each with its own material. */
-function buildRobot(): pc.Entity {
-  const robot = new pc.Entity('robot');
+function buildRobot(app: pc.AppBase): pc.Entity {
+  const robot = new pc.Entity('robot', app);
   addShape(robot, 'box', material('#8a90a0'), [0, 1, 0], [1, 1.2, 0.7], 'torso');
   addShape(robot, 'sphere', material('#e8794a'), [0, 2.0, 0], 0.7, 'head');
   addShape(robot, 'cylinder', material('#4ab3e8'), [-0.8, 1.1, 0], [0.25, 1, 0.25], 'left arm');
@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
   let disposed = false;
 
   // GltfExporter writes an entity hierarchy to GLB bytes; nothing leaves the browser.
-  const source = buildRobot();
+  const source = buildRobot(app);
   const bytes = await new pc.GltfExporter().build(source);
   source.destroy();
   if (disposed) return () => scene.dispose();

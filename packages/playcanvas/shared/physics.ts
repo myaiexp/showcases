@@ -42,7 +42,7 @@ export async function createPhysicsScene(el: HTMLElement, ctx: MountContext, o: 
   const size = o.floor ?? 14;
   let floor: pc.Entity | null = null;
   if (size > 0) {
-    floor = new pc.Entity('floor');
+    floor = new pc.Entity('floor', scene.app);
     floor.addComponent('render', { type: 'box', material: material(o.floorColour ?? '#2f3442'), castShadows: false });
     floor.addComponent('collision', { type: 'box', halfExtents: new pc.Vec3(size / 2, 0.5, size / 2) });
     floor.addComponent('rigidbody', { type: 'static', friction: o.floorFriction ?? 0.5, restitution: o.floorRestitution ?? 0 });
@@ -75,7 +75,7 @@ export function addBody(app: pc.AppBase, o: BodyOptions = {}): pc.Entity {
   const shape = o.shape ?? 'box';
   const s = o.size ?? 1;
   const dims: [number, number, number] = Array.isArray(s) ? s : [s, s, s];
-  const e = new pc.Entity(o.name ?? shape);
+  const e = new pc.Entity(o.name ?? shape, app);
   e.addComponent('render', { type: shape, material: material(o.colour ?? PALETTE[0]), castShadows: o.castShadows ?? true });
   const k = dims[0];
   const collision: Record<string, unknown> =
@@ -125,7 +125,7 @@ export function tint(e: pc.Entity, colour: string, emissive?: string): void {
 
 /** A purely visual marker (no physics): a small emissive sphere or box. */
 export function addMarker(app: pc.AppBase, colour: string, size = 0.2, type: 'sphere' | 'box' = 'sphere'): pc.Entity {
-  const e = new pc.Entity('marker');
+  const e = new pc.Entity('marker', app);
   e.addComponent('render', { type, material: material(colour, { emissive: colour }), castShadows: false });
   e.setLocalScale(size, size, size);
   app.root.addChild(e);

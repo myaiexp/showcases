@@ -59,7 +59,7 @@ const mount: Mount = async (el, ctx) => {
   water.depthWrite = false;
   water.setParameter('uFade', 0.6);
   water.setParameter('uTime', 0);
-  const surface = new pc.Entity('water');
+  const surface = new pc.Entity('water', app);
   surface.addComponent('render', { type: 'plane', material: water, castShadows: false, receiveShadows: false });
   surface.setLocalScale(30, 1, 30);
   surface.setLocalPosition(0, 0.1, 0);

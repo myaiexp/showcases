@@ -25,7 +25,7 @@ export async function createAdvScene(
   const scene = await createShaderScene(el, ctx, { sun: { angles: [50, 30, 0], shadows: true }, ...options });
   scene.app.scene.ambientLight = new pc.Color(0.25, 0.27, 0.33);
   if (options.floor !== false) {
-    const floor = new pc.Entity('floor');
+    const floor = new pc.Entity('floor', scene.app);
     floor.addComponent('render', { type: 'plane', material: colorMaterial(options.floor ?? '#3a4152'), castShadows: false });
     floor.setLocalScale(40, 1, 40);
     scene.app.root.addChild(floor);

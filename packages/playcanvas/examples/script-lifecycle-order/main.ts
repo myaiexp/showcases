@@ -42,7 +42,7 @@ const mount: Mount = async (el, ctx) => {
   const build = (): void => {
     group?.destroy();
     out.clear();
-    group = new pc.Entity('group');
+    group = new pc.Entity('group', app);
     ['A', 'B', 'C'].forEach((label, i) => {
       const box = addBox(group!, label, COLOURS[i]!, [(i - 1) * 2.4, 1, 0]);
       box.addComponent('script');

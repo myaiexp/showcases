@@ -46,11 +46,11 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // The beacon is the root of the hierarchy the clip animates: a glowing cube with a lamp inside.
-  const beacon = new pc.Entity('beacon');
+  const beacon = new pc.Entity('beacon', app);
   app.root.addChild(beacon);
   const glow = material('#ffffff', { emissive: '#ff8c33' });
   const cube = addShape(beacon, 'box', glow, [0, 0.4, 0], 0.9, 'cube');
-  const lamp = new pc.Entity('lamp');
+  const lamp = new pc.Entity('lamp', app);
   lamp.addComponent('light', { type: 'omni', color: new pc.Color(1, 0.55, 0.2), range: 7 });
   cube.addChild(lamp);
 

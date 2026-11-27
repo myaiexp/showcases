@@ -13,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
   // A bright box behind the cloud, so multiply and additive have something to act on.
   addShape(app.root, 'box', material('#f2c14e'), [0, 0, -2.4], [6, 3, 0.2]);
 
-  const emitter = new pc.Entity('emitter');
+  const emitter = new pc.Entity('emitter', app);
   emitter.addComponent('particlesystem', {
     numParticles: 120,
     lifetime: 3,

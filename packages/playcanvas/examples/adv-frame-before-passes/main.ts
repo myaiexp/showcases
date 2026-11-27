@@ -65,7 +65,7 @@ const mount: Mount = async (el, ctx) => {
 
   const material = screenMaterial(texture);
   const shapes = (['box', 'sphere', 'torus'] as const).map((type, i) => {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material, castShadows: true });
     e.setLocalPosition((i - 1) * 3.4, 1.2, 0);
     e.setLocalScale(2, 2, 2);

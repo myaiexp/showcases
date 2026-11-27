@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   // The "real world" a simulated hit test probes: the floor and a table top.
   const table = xrShape(app.root, 'box', xrMaterial('#6b5a49'), [0.6, 0.35, -1.8], [1.1, 0.7, 0.8]);
   const tableBox = table.render!.meshInstances[0]!;
-  const reticle = new pc.Entity('reticle');
+  const reticle = new pc.Entity('reticle', app);
   reticle.addComponent('render', { type: 'torus', material: xrMaterial('#ffffff', { emissive: new pc.Color(1, 1, 1) }), castShadows: false });
   reticle.setLocalScale(0.18, 0.18, 0.18);
   app.root.addChild(reticle);

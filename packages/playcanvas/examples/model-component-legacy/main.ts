@@ -12,12 +12,12 @@ const mount: Mount = async (el, ctx) => {
 
   // Same properties on both components: type, material, castShadows, receiveShadows.
   const mat = material('#a78bfa', { gloss: 0.6 });
-  const legacy = new pc.Entity('model');
+  const legacy = new pc.Entity('model', app);
   legacy.addComponent('model', { type: 'sphere', material: mat, castShadows: true, receiveShadows: true });
   legacy.setLocalPosition(-1.6, 0.9, 0);
   app.root.addChild(legacy);
 
-  const current = new pc.Entity('render');
+  const current = new pc.Entity('render', app);
   current.addComponent('render', { type: 'sphere', material: mat, castShadows: true, receiveShadows: true });
   current.setLocalPosition(1.6, 0.9, 0);
   app.root.addChild(current);

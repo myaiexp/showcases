@@ -55,7 +55,7 @@ const mount: Mount = async (el, ctx) => {
   const cameraComponent = scene.camera.camera!;
 
   (['sphere', 'torus', 'box', 'cone'] as const).forEach((type, i) => {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material: colorMaterial(['#e8794a', '#7bc67b', '#4ab3e8', '#f2c14e'][i]!), castShadows: true });
     e.setLocalPosition((i - 1.5) * 2.4, 1, 0);
     e.setLocalScale(1.7, 1.7, 1.7);

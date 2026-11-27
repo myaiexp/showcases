@@ -83,7 +83,7 @@ const mount: Mount = async (el, ctx) => {
 
   const material = new pc.ShaderMaterial(shaderDesc);
   material.setParameter('uBob', 0.15);
-  const holder = new pc.Entity('stars');
+  const holder = new pc.Entity('stars', app);
   holder.addComponent('render', { type: 'sphere', material, castShadows: false });
   app.root.addChild(holder);
   const meshInstance = holder.render!.meshInstances[0]!;

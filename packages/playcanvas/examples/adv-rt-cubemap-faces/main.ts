@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Things to reflect: coloured shapes circling the mirror.
   const shapes = (['box', 'cone', 'torus', 'sphere'] as const).map((type, i) => {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material: colorMaterial(['#e8794a', '#7bc67b', '#f2c14e', '#a78bfa'][i]!), castShadows: false });
     app.root.addChild(e);
     return e;
@@ -46,7 +46,7 @@ const mount: Mount = async (el, ctx) => {
     });
   });
 
-  const mirror = new pc.Entity('mirror');
+  const mirror = new pc.Entity('mirror', app);
   const mirrorMaterial = pbrMaterial('#ffffff', { metalness: 1, gloss: 1, useSkybox: false });
   mirror.addComponent('render', { type: 'sphere', material: mirrorMaterial, layers: [excluded.id], castShadows: false });
   mirror.setLocalPosition(0, 1.2, 0);
@@ -81,7 +81,7 @@ const mount: Mount = async (el, ctx) => {
     });
     FACE_ANGLES.forEach((angles, face) => {
       const renderTarget = new pc.RenderTarget({ colorBuffer: cubemap!, face, depth: true, origin: pc.RENDERTARGET_ORIGIN_TOP });
-      const camera = new pc.Entity(`face ${face}`);
+      const camera = new pc.Entity(`face ${face}`, app);
       camera.addComponent('camera', {
         fov: 90,
         nearClip: 0.2,

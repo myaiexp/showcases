@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // A tilted ship that points along its own -Z; the cone's tip marks the front.
-  const ship = new pc.Entity('ship');
+  const ship = new pc.Entity('ship', app);
   app.root.addChild(ship);
   const hull = addShape(ship, 'cone', material('#a78bfa'), [0, 0, 0], [1, 1.6, 1], 'hull');
   hull.setLocalEulerAngles(-90, 0, 0);

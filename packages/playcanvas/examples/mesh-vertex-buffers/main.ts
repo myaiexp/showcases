@@ -69,7 +69,7 @@ const mount: Mount = async (el, ctx) => {
   material.update();
 
   const make = (mesh: pc.Mesh, x: number): pc.Entity => {
-    const entity = new pc.Entity();
+    const entity = new pc.Entity(undefined, app);
     entity.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, material)], castShadows: false });
     entity.setLocalPosition(x, 0, 0);
     app.root.addChild(entity);

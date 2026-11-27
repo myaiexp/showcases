@@ -36,7 +36,7 @@ const mount: Mount = async (el, ctx) => {
     const mesh = pc.Mesh.fromGeometry(device, geometry);
     const instance = new pc.MeshInstance(mesh, colorMaterial(COLOURS[i]!, { cull: pc.CULLFACE_NONE }));
     instances.push(instance);
-    const entity = new pc.Entity(name);
+    const entity = new pc.Entity(name, app);
     entity.addComponent('render', { meshInstances: [instance] });
     entity.setLocalPosition(((i % 3) - 1) * 2, 1.6 - Math.floor(i / 3) * 1.8, 0);
     app.root.addChild(entity);

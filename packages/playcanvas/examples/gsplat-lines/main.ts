@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
   const scene = await createSplatScene(el, ctx, { distance: 7, pitch: -25, autoRotate: 18 });
   const { app } = scene;
 
-  const entity = new pc.Entity('lines');
+  const entity = new pc.Entity('lines', app);
   app.root.addChild(entity);
   entity.addComponent('script');
   const lines = entity.script!.create(GSplatLines) as unknown as Lines;

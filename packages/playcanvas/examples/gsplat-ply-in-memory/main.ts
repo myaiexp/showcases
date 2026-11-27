@@ -30,7 +30,7 @@ const mount: Mount = async (el, ctx) => {
     const loaded = asset;
     asset.ready(() => {
       if (mine !== token) return;
-      entity = new pc.Entity('ply splat');
+      entity = new pc.Entity('ply splat', app);
       entity.addComponent('gsplat', { asset: loaded });
       app.root.addChild(entity);
     });

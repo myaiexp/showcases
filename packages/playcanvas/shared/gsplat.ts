@@ -211,7 +211,7 @@ export interface SplatScene {
 export async function createSplatScene(el: HTMLElement, ctx: MountContext, options: SplatSceneOptions = {}): Promise<SplatScene> {
   const stage = await createStage(el, ctx, { ...options, deviceOptions: { antialias: false, ...options.deviceOptions } });
   const { app } = stage;
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: options.clearColor ?? new pc.Color(0.04, 0.05, 0.08), fov: options.fov ?? 45, farClip: 200 });
   app.root.addChild(camera);
   const orbit = createOrbit(app, camera, {
@@ -230,7 +230,7 @@ export async function createSplatScene(el: HTMLElement, ctx: MountContext, optio
     orbit,
     add(container, name = 'splat', components = {}) {
       if (!owned.includes(container)) owned.push(container);
-      const entity = new pc.Entity(name);
+      const entity = new pc.Entity(name, app);
       entity.addComponent('gsplat', { resource: container, ...components });
       app.root.addChild(entity);
       return entity;

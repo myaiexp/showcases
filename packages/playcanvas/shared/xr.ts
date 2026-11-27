@@ -1,6 +1,7 @@
 // XR chapter helpers: floor-level scene, Enter VR/AR buttons, support notice
 import * as pc from 'playcanvas';
 import type { MountContext } from '@/types.ts';
+import { appOf } from './app-of.ts';
 import { createOrbit, type Orbit } from './orbit.ts';
 import { showNotice } from './notice.ts';
 import type { Panel } from './panel.ts';
@@ -54,13 +55,13 @@ export async function createXrScene(el: HTMLElement, ctx: MountContext, options:
   const { app } = stage;
   app.scene.ambientLight = new pc.Color(0.3, 0.32, 0.38);
 
-  const rig = new pc.Entity('rig');
+  const rig = new pc.Entity('rig', app);
   app.root.addChild(rig);
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.07, 0.08, 0.11, options.transparent ? 0 : 1), nearClip: 0.05, farClip: 60, fov: 60 });
   rig.addChild(camera);
 
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional', intensity: 1, castShadows: true, shadowDistance: 14, shadowResolution: 1024, normalOffsetBias: 0.05 });
   sun.setEulerAngles(50, 30, 0);
   app.root.addChild(sun);
@@ -75,7 +76,7 @@ export async function createXrScene(el: HTMLElement, ctx: MountContext, options:
     material.useMetalness = true;
     material.metalness = 0;
     material.update();
-    const floor = new pc.Entity('floor');
+    const floor = new pc.Entity('floor', app);
     floor.addComponent('render', { type: 'plane', material, castShadows: false });
     floor.setLocalScale(10, 1, 10);
     app.root.addChild(floor);
@@ -226,7 +227,7 @@ export function xrMaterial(hex: string, props: Partial<pc.StandardMaterial> = {}
 
 /** A render entity of a primitive with a material, added to `parent`. */
 export function xrShape(parent: pc.GraphNode, type: string, material: pc.Material, pos: [number, number, number], scale: number | [number, number, number] = 1): pc.Entity {
-  const e = new pc.Entity(type);
+  const e = new pc.Entity(type, appOf(parent));
   e.addComponent('render', { type: type as pc.RenderComponent['type'], material });
   e.setLocalPosition(...pos);
   if (typeof scale === 'number') e.setLocalScale(scale, scale, scale);

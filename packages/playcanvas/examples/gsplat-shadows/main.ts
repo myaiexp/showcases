@@ -16,13 +16,13 @@ const mount: Mount = async (el, ctx) => {
   const material = new pc.StandardMaterial();
   material.diffuse = new pc.Color(0.75, 0.78, 0.85);
   material.update();
-  const ground = new pc.Entity('ground');
+  const ground = new pc.Entity('ground', app);
   ground.addComponent('render', { type: 'plane', material });
   ground.setLocalScale(9, 1, 9);
   app.root.addChild(ground);
 
   // The light has to cast shadows too.
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', {
     type: 'directional',
     castShadows: true,

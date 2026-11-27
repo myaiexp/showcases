@@ -36,7 +36,7 @@ const mount: Mount = async (el, ctx) => {
     return m;
   });
   const shapes = (['sphere', 'torus', 'box'] as const).map((type, i) => {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material: materials[i], castShadows: true });
     e.setLocalPosition((i - 1) * 2.8, 1, 0);
     e.setLocalScale(1.7, 1.7, 1.7);
@@ -64,7 +64,7 @@ const mount: Mount = async (el, ctx) => {
   const target = new pc.RenderTarget({ name: 'MRT', colorBuffers: textures, depth: true, origin: pc.RENDERTARGET_ORIGIN_TOP });
 
   // A second camera that follows the main one, negative priority so it renders first.
-  const mrtCamera = new pc.Entity('MRTCamera');
+  const mrtCamera = new pc.Entity('MRTCamera', app);
   mrtCamera.addComponent('camera', { priority: -1, renderTarget: target, clearColor: new pc.Color(0.1, 0.12, 0.2) });
   mrtCamera.camera!.setShaderPass('MyMRT');
   app.root.addChild(mrtCamera);

@@ -29,7 +29,7 @@ const mount: Mount = async (el, ctx) => {
   );
 
   // Particles fly out in a fan, fast, with gravity pulling them into arcs.
-  const emitter = new pc.Entity('emitter');
+  const emitter = new pc.Entity('emitter', app);
   emitter.setPosition(0, -2.6, 0);
   emitter.addComponent('particlesystem', {
     numParticles: 140,

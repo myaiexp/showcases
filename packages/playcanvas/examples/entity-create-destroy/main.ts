@@ -9,7 +9,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   const palette = ['#e8794a', '#f2c14e', '#7bc67b', '#4ab3e8', '#a78bfa'].map((c) => material(c));
-  const group = new pc.Entity('group');
+  const group = new pc.Entity('group', app);
   app.root.addChild(group);
   let count = 0;
   const log: string[] = [];
@@ -18,7 +18,7 @@ const mount: Mount = async (el, ctx) => {
   // A new entity joins the scene only when it is added to a parent that is in the scene.
   const spawn = (): pc.Entity => {
     const n = ++count;
-    const e = new pc.Entity(`cube-${n}`);
+    const e = new pc.Entity(`cube-${n}`, app);
     e.addComponent('render', { type: 'box', material: palette[n % palette.length] });
     e.setLocalPosition(((n * 7) % 9) - 4, 0.5 + (n % 3) * 0.1, ((n * 5) % 7) - 3);
     e.once('destroy', () => {

@@ -153,7 +153,7 @@ export interface Rig {
 export async function createRig(el: HTMLElement, ctx: MountContext, options: RigOptions = {}): Promise<Rig> {
   const stage = await createStage(el, ctx, options);
   const { app } = stage;
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', {
     clearColor: options.clearColor ?? new pc.Color(0.07, 0.08, 0.1),
     toneMapping: options.toneMapping ?? pc.TONEMAP_NEUTRAL,
@@ -175,7 +175,7 @@ export async function createRig(el: HTMLElement, ctx: MountContext, options: Rig
   }
   let sunLight: pc.Entity | null = null;
   if (options.sun !== false) {
-    sunLight = new pc.Entity('sun');
+    sunLight = new pc.Entity('sun', app);
     sunLight.addComponent('light', { type: 'directional', intensity: env ? 0.8 : 1.2, color: new pc.Color(1, 0.95, 0.85) });
     sunLight.setEulerAngles(50, 30, 0);
     app.root.addChild(sunLight);
@@ -214,7 +214,7 @@ export function pbrMaterial(hex: string, props: Partial<pc.StandardMaterial> = {
 export type PrimitiveType = 'box' | 'capsule' | 'cone' | 'cylinder' | 'plane' | 'sphere' | 'torus';
 
 export function addMesh(app: pc.AppBase, type: PrimitiveType, material: pc.Material, position: [number, number, number] = [0, 0, 0], scale: number | [number, number, number] = 1): pc.Entity {
-  const entity = new pc.Entity(type);
+  const entity = new pc.Entity(type, app);
   entity.addComponent('render', { type, material });
   entity.setLocalPosition(...position);
   if (Array.isArray(scale)) entity.setLocalScale(...scale);

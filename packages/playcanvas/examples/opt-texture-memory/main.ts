@@ -12,7 +12,7 @@ const kib = (bytes: number): string => (bytes >= 1048576 ? `${(bytes / 1048576).
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { height: 340 });
   const { app, device, canvas } = stage;
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.07, 0.08, 0.11), projection: pc.PROJECTION_ORTHOGRAPHIC, orthoHeight: 1.5 });
   camera.setPosition(0, 0, 5);
   app.root.addChild(camera);
@@ -59,7 +59,7 @@ const mount: Mount = async (el, ctx) => {
       m.diffuse = new pc.Color(0, 0, 0);
       m.emissiveMap = texture;
       m.update();
-      const tile = new pc.Entity(info.name);
+      const tile = new pc.Entity(info.name, app);
       tile.addComponent('render', { type: 'plane', material: m, castShadows: false });
       tile.setLocalEulerAngles(90, 0, 0);
       tile.setLocalPosition(i - 2, 0.2, 0);

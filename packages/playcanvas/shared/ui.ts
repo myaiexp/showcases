@@ -1,6 +1,7 @@
 // User Interface chapter helpers: a screen, a canvas font and element builders
 import * as pc from 'playcanvas';
 import type { MountContext } from '@/types.ts';
+import { appOf } from './app-of.ts';
 import { createStage, type Stage, type StageOptions } from './stage.ts';
 
 export const COL = {
@@ -54,11 +55,11 @@ export interface Ui {
 export async function createUi(el: HTMLElement, ctx: MountContext, options: UiOptions = {}): Promise<Ui> {
   const stage = await createStage(el, ctx, { elementInput: true, ...options });
   const { app } = stage;
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: color(options.clear ?? COL.bg) });
   app.root.addChild(camera);
 
-  const screen = new pc.Entity('screen');
+  const screen = new pc.Entity('screen', app);
   screen.addComponent('screen', {
     screenSpace: options.screenSpace ?? true,
     scaleMode: options.scaleMode === 'none' ? pc.SCALEMODE_NONE : pc.SCALEMODE_BLEND,
@@ -94,7 +95,7 @@ export interface ElementProps {
 
 /** An entity with an element component, centred on its parent unless props say otherwise. */
 export function addElement(parent: pc.Entity, name: string, props: ElementProps = {}, pos?: [number, number]): pc.Entity {
-  const e = new pc.Entity(name);
+  const e = new pc.Entity(name, appOf(parent));
   e.addComponent('element', { type: pc.ELEMENTTYPE_IMAGE, anchor: [0.5, 0.5, 0.5, 0.5], pivot: [0.5, 0.5], ...props });
   if (pos) e.setLocalPosition(pos[0], pos[1], 0);
   parent.addChild(e);

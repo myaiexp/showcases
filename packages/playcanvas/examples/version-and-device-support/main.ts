@@ -11,7 +11,7 @@ const mount: Mount = async (el, ctx) => {
 
   const cube = addShape(app.root, 'box', material('#a78bfa', { metalness: 0.4, gloss: 0.7 }));
   const ring = addShape(app.root, 'sphere', material('#f2c14e'), [1.6, 0, 0], 0.3);
-  const pivot = new pc.Entity('pivot');
+  const pivot = new pc.Entity('pivot', app);
   app.root.addChild(pivot);
   pivot.addChild(ring);
   app.on('update', (dt: number) => {

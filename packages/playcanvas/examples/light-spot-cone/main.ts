@@ -8,11 +8,11 @@ const mount: Mount = async (el, ctx) => {
   const scene = await createScene(el, ctx, { sun: false, orbit: { distance: 11, pitch: -35, autoRotate: 6 }, floor: 20, ambient: '#0c0e14' });
   const { app } = scene;
 
-  const spot = new pc.Entity('spot');
+  const spot = new pc.Entity('spot', app);
   spot.addComponent('light', { type: 'spot', range: 14, intensity: 4, innerConeAngle: 15, outerConeAngle: 35, castShadows: false, color: new pc.Color(1, 0.95, 0.85) });
   spot.setPosition(0, 6, 0);
   app.root.addChild(spot);
-  const housing = new pc.Entity('housing');
+  const housing = new pc.Entity('housing', app);
   housing.addComponent('render', { type: 'cone', material: material('#4a5164'), castShadows: false });
   housing.setLocalScale(0.7, 0.7, 0.7);
   housing.setLocalEulerAngles(180, 0, 0); // tip up, opening down the beam

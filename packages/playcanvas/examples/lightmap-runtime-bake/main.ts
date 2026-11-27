@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Static geometry gets lightmapped: it samples the baked textures instead of lighting at runtime.
   const staticShape = (type: 'box' | 'plane' | 'cylinder', hex: string, pos: [number, number, number], scale: [number, number, number]): pc.Entity => {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material: colorMaterial(hex), lightmapped: true, castShadows: true, receiveShadows: true });
     e.setLocalPosition(...pos);
     e.setLocalScale(...scale);
@@ -35,13 +35,13 @@ const mount: Mount = async (el, ctx) => {
   staticShape('box', '#9aa4b8', [0, 2.5, -6.2], [12, 5, 0.4]);
 
   // 1. A soft baked sun: bakeNumSamples and bakeArea (penumbra angle) soften its shadows.
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional', color: new pc.Color(1, 0.96, 0.9), intensity: 0.7, castShadows: true, shadowResolution: 1024, bake: true, affectDynamic: false, bakeNumSamples: 12, bakeArea: 8 });
   sun.setEulerAngles(55, 35, 0);
   app.root.addChild(sun);
 
   // 2. A baked cool spot light.
-  const spot = new pc.Entity('spot');
+  const spot = new pc.Entity('spot', app);
   spot.addComponent('light', { type: 'spot', color: new pc.Color(0.4, 0.6, 1), intensity: 3, range: 14, innerConeAngle: 25, outerConeAngle: 50, castShadows: true, shadowResolution: 1024, bake: true, affectDynamic: false });
   spot.setPosition(4, 6, 4);
   spot.lookAt(0, 0, 0);
@@ -49,7 +49,7 @@ const mount: Mount = async (el, ctx) => {
   app.root.addChild(spot);
 
   // 3. The key light, whose bake / affect flags the panel changes.
-  const key = new pc.Entity('key');
+  const key = new pc.Entity('key', app);
   key.addComponent('light', { type: 'omni', color: new pc.Color(1, 0.6, 0.3), intensity: 2.5, range: 10, castShadows: true, shadowResolution: 512 });
   key.setPosition(-4, 3, 3);
   app.root.addChild(key);
@@ -62,7 +62,7 @@ const mount: Mount = async (el, ctx) => {
   setMode('baked only');
 
   // A dynamic sphere: not lightmapped, lit at runtime by the lights that affect dynamic objects.
-  const ball = new pc.Entity('ball');
+  const ball = new pc.Entity('ball', app);
   ball.addComponent('render', { type: 'sphere', material: colorMaterial('#ffffff'), castShadows: true });
   ball.setLocalScale(1.4, 1.4, 1.4);
   app.root.addChild(ball);
