@@ -20,7 +20,7 @@ export function filterPackages(
   return list.filter(
     (p) =>
       (category === ALL || p.category === category) &&
-      (q === '' || `${p.name} ${p.npm} ${p.tagline}`.toLowerCase().includes(q)),
+      (q === '' || `${p.name} ${p.npm ?? ''} ${p.tagline}`.toLowerCase().includes(q)),
   );
 }
 
