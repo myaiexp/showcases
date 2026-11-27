@@ -41,8 +41,8 @@ import './stage.css';
  *   int node: shared/params.ts `int()` makes `uniform(n, 'int')`.
  * - Every param goes into a TSL Fn, so a uniform node works anywhere a number, Color or
  *   Vector is documented, and changing `.value` restyles with no shader rebuild.
- * - `renderer.dispose()` neither loses the WebGL2 context nor destroys the GPUDevice; with
- *   cards mounting and unmounting, the stage does both on cleanup.
+ * - `renderer.dispose()` loses the WebGL2 context and destroys the GPUDevice itself, but only
+ *   because the renderer makes its own canvas and device: pass neither to WebGPURenderer.
  */
 
 export interface StageOptions {
@@ -76,12 +76,6 @@ export interface Stage {
   /** Starts the render loop. Call once the scene is built. */
   start(): void;
   dispose(): Promise<void>;
-}
-
-/** The backend fields the cleanup reads; three's types keep them private. */
-interface BackendHandles {
-  gl?: WebGL2RenderingContext | null;
-  device?: { destroy(): void } | null;
 }
 
 export async function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Promise<Stage> {
@@ -140,13 +134,7 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
     controls?.dispose();
     for (const fn of disposers.splice(0).reverse()) fn();
     for (const item of owned.splice(0)) item.dispose();
-    const backend = renderer.backend as unknown as BackendHandles;
-    // Read the handles before dispose(), which may clear them.
-    const gl = backend.gl ?? null;
-    const device = backend.device ?? null;
     await renderer.dispose();
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    device?.destroy();
     root.remove();
   };
 
