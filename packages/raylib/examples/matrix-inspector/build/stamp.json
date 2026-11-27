@@ -1,0 +1,7 @@
+{
+  "inputs": "e943324efb2cbacec9fd8aaab4a895d1fd3b690677be6e8522273980c9c955bc",
+  "emscripten": "7.0.0",
+  "raylib": "02566453880e06bec97f5b8160fa6fe1e98397ca",
+  "program": "cd2bad99d091e7e2e22ac5b666c4755e675d8c2fab4a0bae9f474aa94fe2d65f",
+  "wasm": "9d17d2a9186d664f137fd6c8e4a8adef93ef87e787e39a6eef9cccfe61eb61ca"
+}

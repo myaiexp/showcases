@@ -8,8 +8,8 @@ from reading pages. A second 2026-11-14 pass added about 70 packages, chosen for
 new (most first released or re-lined in 2025–2026). Their "Line since" is the first
 stable npm release of the current major (minor for 0.x), computed from the registry.
 
-**Ranking.** Two packages are pinned at the top because Mase asked for them: anime.js
-and Pretext. Everything else is ordered by visual tier (5 = striking on screen). Within
+**Ranking.** Three packages are pinned at the top because Mase asked for them: anime.js,
+Pretext and raylib. Everything else is ordered by visual tier (5 = striking on screen). Within
 a tier, packages are ordered by how recent their current major line is (approximate where only the
 latest release date, in parentheses, was available). Only packages usable from
 plain TypeScript are ranked; React-, Vue- and Svelte-only packages are listed at the end.
@@ -36,6 +36,7 @@ the gallery today are marked *(legacy in gallery)*.
 |---|---|---|---|---|---|---|
 | 1 | **anime.js** (`animejs`) ✅ built | 4 | v4 2025-04 | site | 150 | Mase's favourite. Timeline, stagger, SVG, draggable, scroll observer, text split, WAAPI |
 | 2 | **Pretext** (`@chenglou/pretext`) ✅ built | 4 | 1.0 2026-10 | repo ✓ MIT | 25 | Text layout: reflow around shapes, shrink-wrap, masonry. Docs are README + CHANGELOG; `pages/demos/` stays out (pattern.md § Purity) |
+| 2b | **raylib** (C, not on npm) ✅ built | 5 | 6.0 2026 (6.2 2026-10) | repo ✓ zlib | 100 | C videogames library compiled from its own source to WebAssembly with Emscripten, not a JS port (pattern.md § A package not on npm). Docs are the repo's README, FAQ, CHANGELOG and API headers; its `examples/` stays out, and so does the wiki (no licence). Assets are generated in code |
 
 ## Tier 5: striking
 

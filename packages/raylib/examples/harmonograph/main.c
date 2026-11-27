@@ -51,7 +51,7 @@ static void Randomise(void)
 static Color PathColor(float f, float hueBase)
 {
     // f runs 0 at the oldest end to 1 at the pen, and the line brightens towards the pen
-    float a = 0.12f + 0.88f*f*f;
+    float a = preview? 0.3f + 0.7f*f : 0.12f + 0.88f*f*f;
     switch (palette)
     {
         case 1: return Fade(ColorFromHSV(fmodf(hueBase*0.15f, 360) + f*55.0f, 0.85f, 1.0f), a*fade);
@@ -89,11 +89,11 @@ static void UpdateDrawFrame(void)
                 int len = (s + CHUNK + 1 <= count)? CHUNK + 1 : count - s;
                 if (len < 2) break;
                 Color c = PathColor((float)s/MAX_POINTS, hueStart);
-                if (s + len < split) DrawLineStrip(&points[s], len, c);
-                else DrawSplineLinear(&points[s], len, preview? 2.5f : 1.8f, c);
+                if (!preview && s + len < split) DrawLineStrip(&points[s], len, c);
+                else DrawSplineLinear(&points[s], len, preview? 5.0f : 1.8f, c);
             }
         EndBlendMode();
-        if (count > 0) DrawCircleV(points[count - 1], 5, Fade(WHITE, 0.9f*fade));
+        if (count > 0) DrawCircleV(points[count - 1], preview? 10 : 5, Fade(WHITE, 0.9f*fade));
 
         if (preview) DrawText(paletteNames[palette], 14, 10, 24, Fade(WHITE, 0.4f));
         else

@@ -1,5 +1,7 @@
 {
-  "inputs": "3863d2469900152e460f423f5ca407987de8cd0758ad5e1c78d8d016e84c731c",
+  "inputs": "1745b4161f7f5bad9c789d350e1b56d54e435c2793228a9bf848bf83dfb81633",
   "emscripten": "7.0.0",
-  "raylib": "02566453880e06bec97f5b8160fa6fe1e98397ca"
+  "raylib": "02566453880e06bec97f5b8160fa6fe1e98397ca",
+  "program": "f1b67a39ba57b83e89ebfe20124a3aefaef19d950c5b0257b8ec8fd5cadc7d6a",
+  "wasm": "e7752fbcbc9fd0f981b7fe84dab7a9a240c7ba76f61ebe0a5abacc5e54b400c3"
 }

@@ -54,7 +54,7 @@ static void Explode(Vector2 at, int pieces, Color color)
 static void StartWave(void)
 {
     wave++;
-    for (int i = 0; i < 2 + wave; i++)
+    for (int i = 0; i < (preview? 6 : 2) + wave; i++)
     {
         Vector2 p;
         do p = (Vector2){ (float)GetRandomValue(0, SCREEN_WIDTH), (float)GetRandomValue(0, SCREEN_HEIGHT) };
@@ -164,31 +164,32 @@ static void UpdateDrawFrame(void)
         ClearBackground((Color){ 6, 8, 14, 255 });
         for (int i = 0; i < 50; i++)                     // Fixed star field
             DrawCircle((i*173)%SCREEN_WIDTH, (i*89 + i*i*7)%SCREEN_HEIGHT, (i%7 == 0)? 1.5f : 1, Fade(WHITE, 0.25f + (i%4)*0.1f));
-        float thick = preview? 3.0f : 2.0f;
+        float thick = preview? 6.0f : 2.0f;
         for (int i = 0; i < MAX_ROCKS; i++)
             if (rocks[i].alive)
             {
                 Color c = (rocks[i].radius > 30)? (Color){ 255, 170, 80, 255 } : (rocks[i].radius > 18)? (Color){ 255, 120, 140, 255 } : (Color){ 200, 130, 255, 255 };
                 DrawPolyLinesEx(rocks[i].pos, rocks[i].sides, rocks[i].radius, rocks[i].rot, thick, c);
-                DrawPolyLines(rocks[i].pos, rocks[i].sides, rocks[i].radius*0.55f, -rocks[i].rot, Fade(c, 0.4f));
+                DrawPolyLinesEx(rocks[i].pos, rocks[i].sides, rocks[i].radius*0.55f, -rocks[i].rot, preview? 3.0f : 1.0f, Fade(c, 0.4f));
             }
-        for (int b = 0; b < MAX_BULLETS; b++) if (bullets[b].life > 0) DrawCircleV(bullets[b].pos, 3, (Color){ 255, 255, 120, 255 });
+        for (int b = 0; b < MAX_BULLETS; b++) if (bullets[b].life > 0) DrawCircleV(bullets[b].pos, preview? 7 : 3, (Color){ 255, 255, 120, 255 });
         for (int i = 0; i < MAX_DEBRIS; i++)
             if (debris[i].life > 0)
             {
                 Vector2 e = { debris[i].pos.x + cosf(debris[i].angle)*7, debris[i].pos.y + sinf(debris[i].angle)*7 };
-                DrawLineEx(debris[i].pos, e, 2, Fade(debris[i].color, debris[i].life));
+                DrawLineEx(debris[i].pos, e, preview? 5 : 2, Fade(debris[i].color, debris[i].life));
             }
         if (shipAlive && (invulnerable <= 0 || ((int)(GetTime()*12))%2))
         {
-            Vector2 nose = { shipPos.x + cosf(shipAngle)*16, shipPos.y + sinf(shipAngle)*16 };
-            Vector2 l = { shipPos.x + cosf(shipAngle + 2.5f)*14, shipPos.y + sinf(shipAngle + 2.5f)*14 };
-            Vector2 r = { shipPos.x + cosf(shipAngle - 2.5f)*14, shipPos.y + sinf(shipAngle - 2.5f)*14 };
-            DrawTriangleLinesEx(nose, l, r, 2.5f, (Color){ 120, 220, 255, 255 });
+            float k = preview? 2.0f : 1.0f;     // Cards draw the ship twice as big
+            Vector2 nose = { shipPos.x + cosf(shipAngle)*16*k, shipPos.y + sinf(shipAngle)*16*k };
+            Vector2 l = { shipPos.x + cosf(shipAngle + 2.5f)*14*k, shipPos.y + sinf(shipAngle + 2.5f)*14*k };
+            Vector2 r = { shipPos.x + cosf(shipAngle - 2.5f)*14*k, shipPos.y + sinf(shipAngle - 2.5f)*14*k };
+            DrawTriangleLinesEx(nose, l, r, preview? 5.0f : 2.5f, (Color){ 120, 220, 255, 255 });
             if (thrust)
             {
-                Vector2 tail = { shipPos.x - cosf(shipAngle)*(14 + GetRandomValue(0, 10)), shipPos.y - sinf(shipAngle)*(14 + GetRandomValue(0, 10)) };
-                DrawLineEx(Vector2Lerp(l, r, 0.5f), tail, 3, ORANGE);
+                Vector2 tail = { shipPos.x - cosf(shipAngle)*(14 + GetRandomValue(0, 10))*k, shipPos.y - sinf(shipAngle)*(14 + GetRandomValue(0, 10))*k };
+                DrawLineEx(Vector2Lerp(l, r, 0.5f), tail, 3*k, ORANGE);
             }
         }
         DrawText(TextFormat("%05d", score), 14, 10, preview? 30 : 26, RAYWHITE);

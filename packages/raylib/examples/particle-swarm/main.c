@@ -55,15 +55,16 @@ static void UpdateDrawFrame(void)
         ClearBackground((Color){ 8, 10, 20, 255 });
 
         BeginBlendMode(BLEND_ADDITIVE);
-            for (int i = 0; i < MAX_PARTICLES; i++)
+            for (int i = 0; i < (preview? 450 : MAX_PARTICLES); i++)    // Cards: fewer, bigger, brighter
             {
                 float speed = Vector2Length(particles[i].velocity);
                 Color color = ColorFromHSV(particles[i].hue + speed*0.2f, 0.75f, 1.0f);
-                DrawCircleV(particles[i].position, 1.5f + fminf(speed*0.004f, 1.5f), ColorAlpha(color, 0.35f));
+                if (preview) DrawCircleV(particles[i].position, 5.0f + fminf(speed*0.01f, 4.0f), ColorAlpha(color, 0.75f));
+                else DrawCircleV(particles[i].position, 1.5f + fminf(speed*0.004f, 1.5f), ColorAlpha(color, 0.35f));
             }
         EndBlendMode();
 
-        DrawCircleLinesV(target, 6, scatter? RED : RAYWHITE);
+        DrawCircleLinesV(target, preview? 12 : 6, scatter? RED : RAYWHITE);
         if (!preview)
         {
             DrawText("Move the mouse to lead the swarm, hold the left button to scatter it", 12, 12, 16, LIGHTGRAY);

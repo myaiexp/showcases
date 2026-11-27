@@ -145,6 +145,28 @@ URL, and `emscripten_fetch`/wget.
 - A render texture's v axis runs up: flip one in the shader when sampling it beside a
   normal texture. An index stored in a texture's `.r` needs the default nearest filter.
 - Include `<stddef.h>` when passing `NULL` (e.g. `LoadShader(NULL, …)`), for native builds.
+- `rlScissor` counts y from the framebuffer's bottom, `BeginScissorMode` from the top, and
+  both replace the clip: nested regions need your own stack of intersected rects. Flush
+  with `rlDrawRenderBatchActive()` before changing it.
+- Raw `rlBegin` batches drop vertices past the batch size: call
+  `rlCheckRenderBatchLimit(4)` before each quad. rlgl has no depth-function setter, so
+  x-ray effects come from draw order with `rlDisableDepthTest`/`rlDisableDepthMask`.
+- `LoadFontFromImage`: write the sheet as a `Color` array (no `ImageDraw*` blending), key
+  colour on a 1 px border and between cells, cell background non-key. Its glyphs have
+  `advanceX == 0`, so pass `spacing` yourself.
+- The default font is 10 px and Latin-1 only: sizes in multiples of 10 stay crisp.
+  `GetGlyphInfo(font, cp).value != cp` finds a missing glyph.
+- `TextSplit`, `TextToLower`, `TextSubtext`, `TextFormat` and `CodepointToUTF8` return
+  static buffers (1023 bytes for the first two): copy results at once.
+- A `Sound` has no loop flag: restart it when `!IsSoundPlaying`, and give its Wave a whole
+  number of cycles so the seam is silent. `UnloadSound` does not free a hand-built Wave's
+  data: `UnloadWave` it too.
+- Stream callbacks and audio processors never run without a device, so a silent card
+  calls the same generator and effect functions from the main loop. Processors get
+  interleaved stereo floats, edited in place.
+- `MatrixToFloat(m)` is `.v` of a temporary: pass it straight to `rlMultMatrixf`, never
+  store the pointer (keep a `float16` from `MatrixToFloatV` instead).
+- Don't name file-scope variables `time` or `clock` (libc names under Emscripten).
 - In `meta.ts`, a summary with an apostrophe goes in double quotes. A syntax error in one
   meta.ts stops the whole gallery loading, for every builder at once.
 
