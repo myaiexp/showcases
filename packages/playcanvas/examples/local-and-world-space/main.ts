@@ -8,7 +8,7 @@ const mount: Mount = async (el, ctx) => {
   const scene = await createScene(el, ctx, { orbit: { distance: 12, pitch: -35, autoRotate: 6 }, floor: 20 });
   const { app } = scene;
 
-  const car = new pc.Entity('car');
+  const car = new pc.Entity('car', app);
   car.setPosition(3, 0.6, 0);
   app.root.addChild(car);
   addShape(car, 'box', material('#e8794a'), [0, 0, 0], [2.6, 0.8, 1.3], 'body');

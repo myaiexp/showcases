@@ -59,7 +59,7 @@ const mount: Mount = async (el, ctx) => {
   }
 
   // The image lies on the XZ plane; turning it -90 degrees about X stands it up facing +Z.
-  const entity = new pc.Entity('image');
+  const entity = new pc.Entity('image', app);
   entity.setLocalScale(2.6, 2.6, 2.6);
   entity.setEulerAngles(-90, 0, 0);
   app.root.addChild(entity);

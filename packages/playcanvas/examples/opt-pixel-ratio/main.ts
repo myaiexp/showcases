@@ -26,7 +26,7 @@ const mount: Mount = async (el, ctx) => {
   mat.diffuseMap = checker;
   mat.update();
   for (const [type, x] of [['box', -1.8], ['sphere', 0], ['cylinder', 1.8]] as const) {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material: mat });
     e.setLocalPosition(x, 0.6, 0);
     app.root.addChild(e);

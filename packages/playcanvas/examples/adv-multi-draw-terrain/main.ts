@@ -68,7 +68,7 @@ const mount: Mount = async (el, ctx) => {
   let culling = true;
   let t = 0;
   let readout: HTMLElement | null = null;
-  const marker = new pc.Entity('focus');
+  const marker = new pc.Entity('focus', app);
   const markerMaterial = new pc.StandardMaterial();
   markerMaterial.emissive = new pc.Color(1, 0.8, 0.3);
   markerMaterial.update();

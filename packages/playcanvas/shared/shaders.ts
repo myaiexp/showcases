@@ -29,7 +29,7 @@ export interface ShaderScene {
 export async function createShaderScene(el: HTMLElement, ctx: MountContext, options: ShaderSceneOptions = {}): Promise<ShaderScene> {
   const stage = await createStage(el, ctx, options);
   const { app } = stage;
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color().fromString(options.clear ?? '#10131a'), fov: 45 });
   app.root.addChild(camera);
   const orbit = createOrbit(app, camera, {
@@ -42,7 +42,7 @@ export async function createShaderScene(el: HTMLElement, ctx: MountContext, opti
   });
   let sun: pc.Entity | null = null;
   if (options.sun) {
-    sun = new pc.Entity('sun');
+    sun = new pc.Entity('sun', app);
     sun.addComponent('light', {
       type: 'directional',
       castShadows: options.sun.shadows ?? false,
@@ -81,7 +81,7 @@ export function addShape(
   scale: number | [number, number, number] = 1,
   renderProps: Record<string, unknown> = {},
 ): pc.Entity {
-  const entity = new pc.Entity(type);
+  const entity = new pc.Entity(type, app);
   entity.addComponent('render', { type, material, ...renderProps });
   entity.setLocalPosition(...position);
   if (Array.isArray(scale)) entity.setLocalScale(...scale);
@@ -99,7 +99,7 @@ export function addGeometry(
   renderProps: Record<string, unknown> = {},
 ): pc.Entity {
   const mesh = pc.Mesh.fromGeometry(app.graphicsDevice, geometry);
-  const entity = new pc.Entity('geometry');
+  const entity = new pc.Entity('geometry', app);
   entity.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, material)], ...renderProps });
   entity.setLocalPosition(...position);
   app.root.addChild(entity);

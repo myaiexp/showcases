@@ -29,17 +29,17 @@ const mount: Mount = async (el, { preview }) => {
   const resize = new ResizeObserver(() => app.updateCanvasSize());
   resize.observe(canvas);
 
-  const camera = new pc.Entity();
+  const camera = new pc.Entity(undefined, app);
   camera.addComponent('camera', { clearColor: new pc.Color(0.3, 0.3, 0.7) });
   camera.setPosition(0, 0, 3);
   app.root.addChild(camera);
 
-  const light = new pc.Entity();
+  const light = new pc.Entity(undefined, app);
   light.addComponent('light');
   light.setEulerAngles(45, 45, 0);
   app.root.addChild(light);
 
-  const box = new pc.Entity();
+  const box = new pc.Entity(undefined, app);
   box.addComponent('render', { type: 'box' });
   app.root.addChild(box);
 

@@ -26,14 +26,14 @@ const mount: Mount = async (el, ctx) => {
       const material = new pc.StandardMaterial();
       material.diffuse = new pc.Color(0.9, 0.55, 0.3);
       material.update();
-      const ball = new pc.Entity(`ball-${i}`);
+      const ball = new pc.Entity(`ball-${i}`, app);
       ball.addComponent('render', { type: 'sphere', material });
       ball.setPosition(x, 0, z);
       ball.setLocalScale(1.8, 1.8, 1.8);
       app.root.addChild(ball);
     }
   }
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional', intensity: 1.4 });
   sun.setEulerAngles(45, 30, 0);
   app.root.addChild(sun);

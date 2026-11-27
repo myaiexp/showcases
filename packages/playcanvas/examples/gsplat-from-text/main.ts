@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   sway(app, scene.orbit, 25, 0.5);
 
   // The text lies on the XZ plane (readable from +Y); -90 degrees about X stands it up.
-  const entity = new pc.Entity('label');
+  const entity = new pc.Entity('label', app);
   entity.setLocalScale(3.2, 3.2, 3.2);
   entity.setEulerAngles(-90, 0, 0);
   app.root.addChild(entity);

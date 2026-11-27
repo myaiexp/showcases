@@ -13,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
   // Soft particles compare their depth with the scene's, so the camera must render a depth map.
   camera.camera!.requestSceneDepthMap(true);
 
-  const smoke = new pc.Entity('smoke');
+  const smoke = new pc.Entity('smoke', app);
   smoke.setPosition(0, 0.55, 0);
   smoke.addComponent('particlesystem', {
     numParticles: 70,

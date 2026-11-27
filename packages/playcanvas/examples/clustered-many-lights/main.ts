@@ -37,7 +37,7 @@ const mount: Mount = async (el, ctx) => {
   const addBulbs = (count: number): void => {
     while (bulbs.length < count) {
       const i = bulbs.length;
-      const entity = new pc.Entity(`bulb-${i}`);
+      const entity = new pc.Entity(`bulb-${i}`, app);
       const colour = new pc.Color().fromString('#ffffff');
       const h = (i * 0.618) % 1;
       colour.set(0.5 + 0.5 * Math.cos(h * 6.283), 0.5 + 0.5 * Math.cos((h + 0.33) * 6.283), 0.5 + 0.5 * Math.cos((h + 0.67) * 6.283));

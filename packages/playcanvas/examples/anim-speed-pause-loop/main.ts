@@ -22,11 +22,11 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   const rigs = SETUPS.map((s, i) => {
-    const root = new pc.Entity('pend');
+    const root = new pc.Entity('pend', app);
     root.setLocalPosition((i - 1.5) * 2.4, 3.6, 0);
     app.root.addChild(root);
     addShape(root, 'sphere', material('#5a6070'), [0, 0, 0], 0.25, 'pivot');
-    const rod = new pc.Entity('rod');
+    const rod = new pc.Entity('rod', app);
     root.addChild(rod);
     addShape(rod, 'box', material('#aab0c0'), [0, -1.2, 0], [0.1, 2.4, 0.1], 'bar');
     addShape(rod, 'sphere', material(s.colour), [0, -2.5, 0], 0.7, 'bob');

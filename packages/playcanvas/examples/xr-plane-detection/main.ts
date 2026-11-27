@@ -82,7 +82,7 @@ const mount: Mount = async (el, ctx) => {
     material.blendType = pc.BLEND_NORMAL;
     material.cull = pc.CULLFACE_NONE;
     material.update();
-    const entity = new pc.Entity(xrPlane.label);
+    const entity = new pc.Entity(xrPlane.label, app);
     entity.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, material)], castShadows: false });
     app.root.addChild(entity);
     const place = (): void => {

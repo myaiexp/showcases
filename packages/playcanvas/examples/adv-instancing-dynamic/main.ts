@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
   const scl = new pc.Vec3();
 
   const material = colorMaterial('#4ab3e8', { gloss: 0.7 });
-  const holder = new pc.Entity('wave');
+  const holder = new pc.Entity('wave', app);
   holder.addComponent('render', { type: 'box', material, castShadows: true });
   app.root.addChild(holder);
   const meshInstance = holder.render!.meshInstances[0]!;

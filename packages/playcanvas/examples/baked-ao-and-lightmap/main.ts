@@ -46,7 +46,7 @@ const mount: Mount = async (el, ctx) => {
 
   const state = { ambient: 0.7, ao: true, lightmap: true };
   const floorMaterial = colorMaterial('#d8dce6', { aoMap: aoTexture, aoMapUv: 0, lightMap: lightTexture, lightMapUv: 1, lightMapChannel: 'rgb' });
-  const floor = new pc.Entity('floor');
+  const floor = new pc.Entity('floor', app);
   floor.addComponent('render', { type: 'plane', material: floorMaterial, castShadows: false });
   floor.setLocalScale(SIZE, 1, SIZE);
   app.root.addChild(floor);

@@ -8,17 +8,17 @@ const RAMP_TILT = -20;
 
 /** A capsule collider on a body whose mesh origin is at the feet, with a ghost showing the collider. */
 function character(app: pc.AppBase, name: string, x: number, colour: string, offset: pc.Vec3): pc.Entity {
-  const e = new pc.Entity(name);
+  const e = new pc.Entity(name, app);
   e.addComponent('collision', { type: 'capsule', radius: 0.5, height: 2, axis: 1, linearOffset: offset });
   e.addComponent('rigidbody', { type: 'dynamic', mass: 1, angularFactor: new pc.Vec3(0, 0, 0), friction: 0.5 });
   // The mesh: a capsule lifted by one metre so that the entity origin is at its feet.
-  const mesh = new pc.Entity('mesh');
+  const mesh = new pc.Entity('mesh', app);
   mesh.addComponent('render', { type: 'capsule', material: material(colour), castShadows: true });
   mesh.setLocalPosition(0, 1, 0);
   mesh.setLocalScale(0.9, 0.9, 0.9);
   e.addChild(mesh);
   // The collider, drawn as a translucent capsule at the same offset.
-  const ghost = new pc.Entity('collider');
+  const ghost = new pc.Entity('collider', app);
   ghost.addComponent('render', { type: 'capsule', material: material('#ffffff', { opacity: 0.22 }), castShadows: false });
   ghost.setLocalPosition(offset);
   e.addChild(ghost);
@@ -35,14 +35,14 @@ const mount: Mount = async (el, ctx) => {
   const grounded = character(app, 'linearOffset', -2, '#7bc67b', new pc.Vec3(0, 1, 0));
 
   // A static ramp: the entity is not rotated, only its box collider is, by angularOffset.
-  const ramp = new pc.Entity('ramp');
+  const ramp = new pc.Entity('ramp', app);
   ramp.addComponent('collision', {
     type: 'box',
     halfExtents: new pc.Vec3(3, 0.2, 1.8),
     angularOffset: new pc.Quat().setFromEulerAngles(0, 0, RAMP_TILT),
   });
   ramp.addComponent('rigidbody', { type: 'static', friction: 0.4 });
-  const slab = new pc.Entity('slab');
+  const slab = new pc.Entity('slab', app);
   slab.addComponent('render', { type: 'box', material: material('#59627a'), castShadows: true });
   slab.setLocalScale(6, 0.4, 3.6);
   slab.setLocalEulerAngles(0, 0, RAMP_TILT);

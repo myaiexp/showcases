@@ -40,7 +40,7 @@ const mount: Mount = async (el, ctx) => {
   material.diffuse = new pc.Color(0.5, 0.5, 0.5);
   relighting.configureMaterial(material); // makes it write the coverage mask
   const proxy = (type: 'box' | 'sphere', x: number, scale: number): pc.Entity => {
-    const entity = new pc.Entity(`proxy-${type}`);
+    const entity = new pc.Entity(`proxy-${type}`, app);
     entity.addComponent('render', { type, material, layers });
     entity.setPosition(x, 0, 0);
     entity.setLocalScale(scale, scale, scale);
@@ -51,11 +51,11 @@ const mount: Mount = async (el, ctx) => {
   proxy('sphere', 1.7, 2);
 
   // Any standard lights work, as long as they are on the same layer.
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional', layers, color: new pc.Color(1, 0.95, 0.85), intensity: 0.8 });
   sun.setEulerAngles(55, 120, 0);
   app.root.addChild(sun);
-  const lamp = new pc.Entity('lamp');
+  const lamp = new pc.Entity('lamp', app);
   lamp.addComponent('light', { type: 'omni', layers, color: new pc.Color(0.3, 0.6, 1), range: 6, intensity: 3 });
   app.root.addChild(lamp);
 

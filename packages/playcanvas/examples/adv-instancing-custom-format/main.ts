@@ -65,7 +65,7 @@ const mount: Mount = async (el, ctx) => {
   material.getShaderChunks(pc.SHADERLANGUAGE_WGSL).set('transformInstancingVS', chunkWGSL);
   material.update();
 
-  const holder = new pc.Entity('custom instances');
+  const holder = new pc.Entity('custom instances', app);
   holder.addComponent('render', { type: 'box', material, castShadows: false });
   app.root.addChild(holder);
   const meshInstance = holder.render!.meshInstances[0]!;

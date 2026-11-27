@@ -92,7 +92,7 @@ const mount: Mount = async (el, ctx) => {
   const materials = COLOURS.map((c) => material(c));
   tower.script!.create(Collector, { properties: { materials } });
 
-  const board = new pc.Entity('tally board');
+  const board = new pc.Entity('tally board', app);
   board.setLocalPosition(0, 0, -6);
   app.root.addChild(board);
   const columns = COLOURS.map((c, i) => addShape(board, 'box', materials[i]!, [(i - 1) * 1.2, 0.1, 0], [0.8, 0.2, 0.8], `column ${i}`));

@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
   markerMaterial.emissive = new pc.Color(1, 1, 1);
   markerMaterial.useLighting = false;
   markerMaterial.update();
-  const marker = new pc.Entity('marker');
+  const marker = new pc.Entity('marker', app);
   marker.addComponent('render', { type: 'sphere', material: markerMaterial });
   marker.setLocalScale(0.18, 0.18, 0.18);
   marker.enabled = false;

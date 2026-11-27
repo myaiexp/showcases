@@ -16,18 +16,18 @@ const mount: Mount = async (el, ctx) => {
   const wave = waveClip();
 
   // 1. A rig whose nodes all exist: the component sits on the root itself.
-  const full = createCreature();
+  const full = createCreature(app);
   full.setLocalPosition(-3.4, 0, 0);
 
   // 2. A rig with no right arm: curves for nodes it cannot find are ignored.
-  const missing = createCreature();
+  const missing = createCreature(app);
   missing.setLocalPosition(0, 0, 0);
   missing.findByName('ArmR')!.destroy();
 
   // 3. The same rig below a holder: the component is on the holder and rootBone points at the rig.
-  const holder = new pc.Entity('Holder');
+  const holder = new pc.Entity('Holder', app);
   holder.setLocalPosition(3.4, 0, 0);
-  const nested = createCreature();
+  const nested = createCreature(app);
   holder.addChild(nested);
 
   for (const e of [full, missing, holder]) {
@@ -45,10 +45,10 @@ const mount: Mount = async (el, ctx) => {
   const addArm = (): void => {
     if (missing.findByName('ArmR')) return;
     const spine = missing.findByName('Spine')!;
-    const arm = new pc.Entity('ArmR');
+    const arm = new pc.Entity('ArmR', app);
     arm.setLocalPosition(0.38, 0.5, 0);
     addShape(arm, 'box', material('#4ab3e8'), [0, -0.2, 0], [0.14, 0.42, 0.14], 'ArmR mesh');
-    const fore = new pc.Entity('ForeR');
+    const fore = new pc.Entity('ForeR', app);
     fore.setLocalPosition(0, -0.42, 0);
     addShape(fore, 'box', material('#7fd0f5'), [0, -0.18, 0], [0.12, 0.38, 0.12], 'ForeR mesh');
     arm.addChild(fore);

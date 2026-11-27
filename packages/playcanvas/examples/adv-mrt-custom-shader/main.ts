@@ -83,7 +83,7 @@ const mount: Mount = async (el, ctx) => {
       }),
   );
   const target = new pc.RenderTarget({ name: 'buffers', colorBuffers: textures, depth: true, origin: pc.RENDERTARGET_ORIGIN_TOP });
-  const bufferCamera = new pc.Entity('buffers');
+  const bufferCamera = new pc.Entity('buffers', app);
   bufferCamera.addComponent('camera', { priority: -1, renderTarget: target, clearColor: new pc.Color(0.06, 0.07, 0.1) });
   bufferCamera.camera!.setShaderPass('SceneBuffers');
   bufferCamera.camera!.setClearColor(1, new pc.Color(0.5, 0.5, 1, 1));

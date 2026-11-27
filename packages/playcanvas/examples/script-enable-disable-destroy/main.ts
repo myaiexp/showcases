@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
   const out = createLog(el, ctx, 8);
 
-  const parent = new pc.Entity('parent');
+  const parent = new pc.Entity('parent', app);
   app.root.addChild(parent);
   const child = addBox(parent, 'child', ON, [0, 1, 0], 1.6);
   child.addComponent('script');

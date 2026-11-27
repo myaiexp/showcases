@@ -8,7 +8,7 @@ const mount: Mount = async (el, ctx) => {
   const scene = await createScene(el, ctx, { sun: false, orbit: { distance: 9, pitch: -20, autoRotate: 14 } });
   const { app } = scene;
 
-  const emitter = new pc.Entity('emitter');
+  const emitter = new pc.Entity('emitter', app);
   emitter.addComponent('particlesystem', {
     numParticles: 900,
     lifetime: 1.6,

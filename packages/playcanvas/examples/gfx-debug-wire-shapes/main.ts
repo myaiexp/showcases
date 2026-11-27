@@ -17,10 +17,10 @@ const mount: Mount = async (el, ctx) => {
   xray.depthTest = false;
 
   // A camera that never renders (disabled) and a light, only to be drawn as wire shapes.
-  const observer = new pc.Entity('observer');
+  const observer = new pc.Entity('observer', app);
   observer.addComponent('camera', { enabled: false, fov: 45, nearClip: 0.4, farClip: 2.2 });
   app.root.addChild(observer);
-  const spot = new pc.Entity('spot');
+  const spot = new pc.Entity('spot', app);
   spot.addComponent('light', { type: 'spot', range: 2.2, outerConeAngle: 40, innerConeAngle: 25, color: new pc.Color(1, 0.8, 0.3), layers: [] });
   app.root.addChild(spot);
 

@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   // Weightless and lightly damped, so the push and spin are all that is left to look at. The body
   // entity keeps scale 1 (transformVector below would pick the scale up); a child draws the bar.
   const make = (x: number, colour: string, name: string): pc.Entity => {
-    const e = new pc.Entity(name);
+    const e = new pc.Entity(name, app);
     e.addComponent('collision', { type: 'box', halfExtents: new pc.Vec3(1.3, 0.2, 0.25) });
     e.addComponent('rigidbody', { type: 'dynamic', mass: 1, gravityScale: 0, linearDamping: 0.5, angularDamping: 0.4 });
     const bar = addShape(e, 'box', material(colour), [0, 0, 0], [2.6, 0.4, 0.5], 'bar');

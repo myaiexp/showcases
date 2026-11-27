@@ -51,7 +51,7 @@ const mount: Mount = async (el, ctx) => {
     material.cull = pc.CULLFACE_NONE;
     material.update();
 
-    const entity = new pc.Entity(def.name);
+    const entity = new pc.Entity(def.name, app);
     entity.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, material)], castShadows: false });
     const col = i < 4 ? i : i - 4;
     entity.setLocalPosition((col - 1.5) * 2.6, i < 4 ? 1.3 : -1.3, 0);

@@ -10,11 +10,11 @@ const mount: Mount = async (el, ctx) => {
 
   ui.camera.setPosition(0, 1.4, 5.5);
   ui.camera.lookAt(0, 0.9, 0);
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional' });
   sun.setEulerAngles(50, 30, 0);
   app.root.addChild(sun);
-  const floor = new pc.Entity('floor');
+  const floor = new pc.Entity('floor', app);
   floor.addComponent('render', { type: 'box' });
   floor.setLocalScale(8, 0.2, 4);
   floor.setLocalPosition(0, -0.1, 0);
@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   addText(ui, hud, 'HUD: screen space', { fontSize: 26 });
 
   // World space: a 400 x 240 unit screen, scaled to 1.6 x 0.96 metres and placed like any entity.
-  const sign = new pc.Entity('sign');
+  const sign = new pc.Entity('sign', app);
   sign.addComponent('screen', { screenSpace: false, resolution: [400, 240] });
   sign.setLocalScale(0.004, 0.004, 0.004);
   sign.setPosition(0, 1.3, 0);

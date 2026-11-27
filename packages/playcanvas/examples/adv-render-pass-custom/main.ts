@@ -123,7 +123,7 @@ const mount: Mount = async (el, ctx) => {
   material.gloss = 0.25;
   material.update();
   const shapes = (['box', 'sphere'] as const).map((type, i) => {
-    const e = new pc.Entity(type);
+    const e = new pc.Entity(type, app);
     e.addComponent('render', { type, material, castShadows: true });
     e.setLocalPosition(i ? 1.9 : -1.9, 1.2, 0);
     e.setLocalScale(2.6, 2.6, 2.6);

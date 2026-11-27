@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   const material = colorMaterial('#d9a066', { gloss: 0.3 });
   const rand = rng(3);
   const props = Array.from({ length: COUNT }, (_, i) => {
-    const e = new pc.Entity(`prop ${i}`);
+    const e = new pc.Entity(`prop ${i}`, app);
     e.addComponent('render', { type: i % 2 ? 'cylinder' : 'box', material, castShadows: false });
     const base = new pc.Vec3((rand() - 0.5) * 36, 0.5 + rand() * 0.6, (rand() - 0.5) * 36);
     e.setLocalPosition(base);

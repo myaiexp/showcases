@@ -13,7 +13,7 @@ export interface Town {
 
 /** Three houses with a door and a window each, and a few tagged creatures around them. */
 export function buildTown(app: pc.AppBase): Town {
-  const root = new pc.Entity('Root');
+  const root = new pc.Entity('Root', app);
   app.root.addChild(root);
   const base = new Map<pc.Entity, pc.Material>();
   const glow = material('#000000', { emissive: '#ffe066' });
@@ -26,11 +26,11 @@ export function buildTown(app: pc.AppBase): Town {
     return e;
   };
 
-  const town = new pc.Entity('town');
+  const town = new pc.Entity('town', app);
   root.addChild(town);
   const colours = ['#c9ced9', '#e8c8a0', '#a8c8e8'];
   colours.forEach((c, i) => {
-    const house = new pc.Entity(`house-${'ABC'[i]}`);
+    const house = new pc.Entity(`house-${'ABC'[i]}`, app);
     house.setLocalPosition((i - 1) * 3.4, 0, 0);
     town.addChild(house);
     piece(house, 'box', c, [0, 0.8, 0], [2, 1.6, 2], 'walls');
@@ -46,7 +46,7 @@ export function buildTown(app: pc.AppBase): Town {
     ['ogre', '#e8794a', ['enemy', 'boss'], [4, 3]],
     ['villager', '#f2c14e', ['friend'], [0, 3.6]],
   ];
-  const folk = new pc.Entity('folk');
+  const folk = new pc.Entity('folk', app);
   root.addChild(folk);
   for (const [name, colour, tags, [x, z]] of crew) piece(folk, name === 'ogre' ? 'capsule' : 'sphere', colour, [x, tags.includes('flying') ? 1.8 : 0.5, z], name === 'ogre' ? [0.9, 1.4, 0.9] : 0.8, name, tags);
 

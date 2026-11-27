@@ -49,7 +49,7 @@ const mount: Mount = async (el, ctx) => {
 
   // A script created with enabled: false initializes the first time it is enabled.
   const sleeper = (): pc.Entity => {
-    const box = addBox(new pc.Entity(), `sleeper ${++serial}`, '#f2c14e', [0, 1, 0]);
+    const box = addBox(new pc.Entity(undefined, app), `sleeper ${++serial}`, '#f2c14e', [0, 1, 0]);
     box.addComponent('script');
     box.script!.create(Pop, { enabled: false });
     place(box);

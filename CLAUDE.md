@@ -96,8 +96,9 @@ GitHub Pages. No service on the VPS.
   cleanup, or attaches per instance instead.
 - PlayCanvas: build on `packages/playcanvas/shared/stage.ts`, which frees the WebGL context on
   dispose and stops the frame loop if `app.destroy()` throws. Destroy an example's own textures,
-  meshes and targets before `stage.dispose()`, never after. Physics awaits `loadAmmo()` (sync-ammo,
-  global `Ammo`). An error thrown every frame floods the dev server's terminal and stalls it.
+  meshes and targets before `stage.dispose()`, never after. Build every entity as `new pc.Entity(name, app)`
+  (helpers: `appOf(parent)`): the default app is whichever card ticked last (`test/playcanvas-entity-app.test.ts`).
+  Physics awaits `loadAmmo()` (sync-ammo, global `Ammo`). An error thrown every frame floods the dev server's terminal and stalls it.
 - ECharts: read the trap list in `packages/echarts/shared/chart.ts` before building, and add
   to it. The option reference has one gallery section per series type (`Option: series.<type>`).
   Tags are option paths: `test/echarts-citations.test.ts` fails when a tag's name is not in the

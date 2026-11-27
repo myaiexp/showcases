@@ -10,12 +10,12 @@ const mount: Mount = async (el, ctx) => {
   camera.setPosition(0, 1.1, 3.2);
   camera.setEulerAngles(-20, 0, 0);
 
-  const light = new pc.Entity('light');
+  const light = new pc.Entity('light', app);
   light.addComponent('light');
   light.setEulerAngles(45, -30, 0);
   app.root.addChild(light);
 
-  const car = new pc.Entity('car');
+  const car = new pc.Entity('car', app);
   app.root.addChild(car);
   addShape(car, 'box', material('#e8794a'), [0, 0.1, 0], [1.4, 0.5, 0.8], 'body');
   const wheel = addShape(car, 'cylinder', material('#3a3f4c'), [0.5, -0.1, 0.45], [0.4, 0.15, 0.4], 'wheel');

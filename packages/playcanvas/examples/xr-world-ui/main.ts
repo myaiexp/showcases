@@ -13,13 +13,13 @@ const mount: Mount = async (el, ctx) => {
   const { app, camera, screen } = ui;
 
   // The camera under a rig: a session overwrites the camera pose, the rig is yours to move.
-  const rig = new pc.Entity('rig');
+  const rig = new pc.Entity('rig', app);
   app.root.addChild(rig);
   rig.addChild(camera);
   camera.camera!.fov = 60;
   camera.setPosition(0, 1.4, 0.5);
   camera.lookAt(0, 1.0, -1.2);
-  const sun = new pc.Entity('sun');
+  const sun = new pc.Entity('sun', app);
   sun.addComponent('light', { type: 'directional' });
   sun.setEulerAngles(50, 30, 0);
   app.root.addChild(sun);

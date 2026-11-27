@@ -73,11 +73,11 @@ const mount: Mount = async (el, ctx) => {
   const scene = await createScene(el, ctx, { floor: 16, orbit: { distance: 12, pitch: -40 } });
   const { app } = scene;
 
-  const base = new pc.Entity('Turret');
+  const base = new pc.Entity('Turret', app);
   app.root.addChild(base);
   addShape(base, 'cylinder', material('#5a6070'), [0, 0.6, 0], [1.4, 1.2, 1.4], 'plinth');
   const barrel = addShape(base, 'box', material('#8a90a0'), [0, 1.5, 0], [0.4, 0.4, 1.6], 'Barrel');
-  const muzzle = new pc.Entity('Muzzle');
+  const muzzle = new pc.Entity('Muzzle', app);
   muzzle.addComponent('light', { type: 'omni', range: 5, intensity: 0 });
   muzzle.setLocalPosition(0, 0, -0.65);
   barrel.addChild(muzzle);

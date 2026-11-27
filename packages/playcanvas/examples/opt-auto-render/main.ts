@@ -13,10 +13,10 @@ const mount: Mount = async (el, ctx) => {
 
   // A "product": three parts whose colour the user can change.
   const mats = [material(PARTS[0]!, { metalness: 0.3, gloss: 0.7 }), material('#d8dce4', { metalness: 0.8, gloss: 0.8 })];
-  const body = new pc.Entity('body');
+  const body = new pc.Entity('body', app);
   body.addComponent('render', { type: 'capsule', material: mats[0]!, castShadows: true });
   body.setLocalPosition(0, 1.0, 0);
-  const ring = new pc.Entity('ring');
+  const ring = new pc.Entity('ring', app);
   ring.addComponent('render', { type: 'torus', material: mats[1]!, castShadows: true });
   ring.setLocalPosition(0, 1.0, 0);
   ring.setLocalScale(1.6, 1.6, 1.6);

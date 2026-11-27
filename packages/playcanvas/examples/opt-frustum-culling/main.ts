@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   const N = 400;
   const boxes: pc.Entity[] = [];
   for (let i = 0; i < N; i++) {
-    const e = new pc.Entity('box');
+    const e = new pc.Entity('box', app);
     e.addComponent('render', { type: 'box', material: mat, castShadows: false });
     e.setLocalScale(0.7, 0.7, 0.7);
     app.root.addChild(e);

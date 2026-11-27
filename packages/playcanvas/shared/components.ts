@@ -1,6 +1,7 @@
 // Scene setup for the Engine, Components and ECS chapters: camera, orbit, sun
 import * as pc from 'playcanvas';
 import type { MountContext } from '@/types.ts';
+import { appOf } from './app-of.ts';
 import { createOrbit, type Orbit } from './orbit.ts';
 import { createStage, type Stage, type StageOptions } from './stage.ts';
 
@@ -58,7 +59,7 @@ export function addShape(
   scale: [number, number, number] | number = 1,
   name = type,
 ): pc.Entity {
-  const e = new pc.Entity(name);
+  const e = new pc.Entity(name, appOf(parent));
   e.addComponent('render', { type: type as pc.RenderComponent['type'], material: mat ?? undefined });
   e.setLocalPosition(...position);
   if (typeof scale === 'number') e.setLocalScale(scale, scale, scale);
@@ -73,7 +74,7 @@ export async function createScene(el: HTMLElement, ctx: MountContext, options: S
   const { app } = stage;
   app.scene.ambientLight = new pc.Color().fromString(options.ambient ?? '#383c48');
 
-  const camera = new pc.Entity('camera');
+  const camera = new pc.Entity('camera', app);
   camera.addComponent('camera', { clearColor: new pc.Color().fromString(options.clear ?? '#14161d') });
   app.root.addChild(camera);
 
@@ -85,7 +86,7 @@ export async function createScene(el: HTMLElement, ctx: MountContext, options: S
   let sun: pc.Entity | null = null;
   if (options.sun !== false) {
     const s = options.sun ?? {};
-    sun = new pc.Entity('sun');
+    sun = new pc.Entity('sun', app);
     sun.addComponent('light', {
       type: 'directional',
       intensity: s.intensity ?? 1,

@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Every axis of a 6dof joint starts locked. Open Y (linear) or Z (angular), then add a spring.
   const hang = (body: pc.Entity, k: number, axis: 'linear' | 'angular'): void => {
-    const e = new pc.Entity('6dof');
+    const e = new pc.Entity('6dof', app);
     e.setPosition(body.getPosition());
     app.root.addChild(e);
     e.addComponent(

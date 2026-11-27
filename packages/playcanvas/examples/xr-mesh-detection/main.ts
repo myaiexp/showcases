@@ -70,7 +70,7 @@ const mount: Mount = async (el, ctx) => {
     material.update();
     const instance = new pc.MeshInstance(mesh, material);
     instance.renderStyle = pc.RENDERSTYLE_WIREFRAME;
-    const entity = new pc.Entity(xrMesh.label);
+    const entity = new pc.Entity(xrMesh.label, app);
     entity.addComponent('render', { meshInstances: [instance], castShadows: false });
     app.root.addChild(entity);
     const place = (): void => {

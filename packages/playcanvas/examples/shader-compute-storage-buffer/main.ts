@@ -36,7 +36,7 @@ const mount: Mount = async (el, ctx) => {
   const material = new pc.StandardMaterial();
   material.diffuse = new pc.Color().fromString('#4ab3e8');
   material.update();
-  const light = new pc.Entity('light');
+  const light = new pc.Entity('light', app);
   light.addComponent('light', { type: 'directional', intensity: 1 });
   light.setEulerAngles(45, 20, 0);
   app.root.addChild(light);

@@ -9,7 +9,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // An arrow built from a cone: its nose points down -Z, the entity's forward.
-  const ship = new pc.Entity('ship');
+  const ship = new pc.Entity('ship', app);
   app.root.addChild(ship);
   const hull = addShape(ship, 'cone', material('#a78bfa'), [0, 0, 0], [1, 1.6, 1], 'hull');
   hull.setLocalEulerAngles(-90, 0, 0); // a cone points up +Y; turn its tip onto -Z

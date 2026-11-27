@@ -95,7 +95,7 @@ const mount: Mount = async (el, ctx) => {
   material.depthWrite = false;
   const meshInstance = new pc.MeshInstance(mesh, material, new pc.GraphNode('particles'));
   meshInstance.cull = false;
-  const holder = new pc.Entity('particles');
+  const holder = new pc.Entity('particles', app);
   holder.addComponent('render', { meshInstances: [meshInstance], castShadows: false });
   app.root.addChild(holder);
 

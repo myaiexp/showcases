@@ -9,7 +9,7 @@ const mount: Mount = async (el, ctx) => {
   const { app } = scene;
 
   // An entity starts as just a transform; its abilities come from components.
-  const thing = new pc.Entity('thing');
+  const thing = new pc.Entity('thing', app);
   thing.setLocalPosition(0, 1, 0);
   app.root.addChild(thing);
   const mat = material('#4ab3e8', { gloss: 0.6 });
