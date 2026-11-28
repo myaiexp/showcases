@@ -2,7 +2,8 @@
 // Parses every diagram definition each Mermaid example renders, so a syntax slip fails here, not in a browser
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { color } from 'd3';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Cleanup, Mount } from '../src/types.ts';
 
 /**
@@ -25,6 +26,11 @@ globalThis.Option ??= function Option(text = '', value?: string) {
 } as unknown as typeof Option;
 
 vi.mock('../packages/mermaid/shared/setup.ts', async () => {
+  // The real setup runs its page-wide initialize() on the real mermaid, so the colour
+  // check below resolves the same config the gallery draws with.
+  const actual = await vi.importActual<typeof import('../packages/mermaid/shared/setup.ts')>(
+    '../packages/mermaid/shared/setup.ts',
+  );
   const { default: real } = await import('mermaid');
   const record = (code: string): void => void seen.push(code);
   const mermaid = {
@@ -44,7 +50,7 @@ vi.mock('../packages/mermaid/shared/setup.ts', async () => {
     },
   };
   return {
-    BASE_CONFIG: { startOnLoad: false, theme: 'dark' },
+    BASE_CONFIG: actual.BASE_CONFIG,
     mermaid,
     nextId: () => 'mm-test',
     renderInto: async (_target: HTMLElement, code: string) => {
@@ -69,12 +75,56 @@ const slugs = readdirSync(EXAMPLES, { withFileTypes: true })
   .map((d) => d.name)
   .sort();
 
-describe.each(slugs)('mermaid/%s', (slug) => {
-  afterAll(() => {
-    document.body.replaceChildren();
-  });
+/** The gallery page background (base.css --bg): diagrams draw on it with no backdrop. */
+const PAGE_BG = '#09090b';
 
-  it('renders only definitions that parse', async () => {
+function luminance(css: string): number {
+  const c = color(css)?.rgb();
+  if (!c) throw new Error(`unparseable colour ${css}`);
+  const ch = (v: number): number => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+}
+const contrast = (a: string, b: string): number => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+/**
+ * Colours the dark theme leaves near black on this page, per diagram type, read from the
+ * config mermaid resolves for one definition (site config plus its frontmatter). treeView's
+ * fallbacks are its renderer's own defaults (styles.ts defaultTreeViewDiagramStyles).
+ * Graphics need 3:1 against the page, text 4.5:1 (WCAG 1.4.11, 1.4.3). A variable the
+ * definition sets itself is the example's choice (often the docs' own sample) and is skipped.
+ */
+async function unreadable(code: string): Promise<string[]> {
+  const { default: mermaid } = await import('mermaid');
+  const { diagramType } = await mermaid.parse(code);
+  const tv = (mermaid.mermaidAPI.getConfig().themeVariables ?? {}) as Record<string, unknown>;
+  const bad: string[] = [];
+  const need = (name: string, value: string, min: number): void => {
+    if (code.includes(`${name.split('.').pop()}:`)) return;
+    const r = contrast(value, PAGE_BG);
+    if (r < min) bad.push(`${name} ${value} is ${r.toFixed(2)}:1 on ${PAGE_BG}`);
+  };
+  if (diagramType === 'radar') {
+    const curves = code.split('\n').filter((l) => /^\s*curve\s/.test(l)).length;
+    for (let i = 0; i < curves; i++) need(`cScale${i}`, String(tv[`cScale${i}`]), 3);
+  }
+  if (diagramType === 'treeView') {
+    const t = (tv.treeView ?? {}) as Record<string, string>;
+    need('treeView.labelColor', t.labelColor ?? 'black', 4.5);
+    need('treeView.lineColor', t.lineColor ?? 'black', 3);
+  }
+  return bad;
+}
+
+describe.each(slugs)('mermaid/%s', (slug) => {
+  let codes: string[] = [];
+
+  beforeAll(async () => {
     const { default: mount } = (await import(join(EXAMPLES, slug, 'main.ts'))) as { default: Mount };
     seen.length = 0;
     parsedByExample = 0;
@@ -86,13 +136,24 @@ describe.each(slugs)('mermaid/%s', (slug) => {
       controller.abort();
       cleanup?.();
     }
+    codes = [...new Set(seen)].filter((c) => c.trim() !== '');
+  });
+
+  afterAll(() => {
+    document.body.replaceChildren();
+  });
+
+  it('renders only definitions that parse', async () => {
     // The real mermaid is imported only now, after the mocks: the example's own imports
     // (an external diagram such as ZenUML registering itself) have already run.
     const { default: mermaid } = await import('mermaid');
-    const codes = [...new Set(seen)].filter((c) => c.trim() !== '');
     expect(codes.length + parsedByExample, 'the example rendered no diagram').toBeGreaterThan(0);
     for (const code of codes) {
       await expect(mermaid.parse(code), code).resolves.toBeTruthy();
     }
+  });
+
+  it('draws radar curves and treeView labels in colours readable on the dark page', async () => {
+    for (const code of codes) expect(await unreadable(code), code).toEqual([]);
   });
 });

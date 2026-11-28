@@ -23,7 +23,7 @@ const PACK: IconLoader = {
   },
 };
 
-// The treeView labelColor and lineColor default to black, so each variant lifts them for this dark page.
+// Each variant sets treeView's labelColor and lineColor (setup.ts lifts both page-wide).
 // Registration is page-wide and permanent, so it happens once however often this mounts.
 let registered = false;
 function ensurePack(): void {
