@@ -13,7 +13,19 @@ export default definePackage({
   docsUrl: 'https://idl.uw.edu/mosaic/vgplot/',
   repo: 'https://github.com/uwdata/mosaic',
   added: '2026-11-28',
-  lead: ['crossfilter-flights'],
+  lead: [
+    'crossfilter-flights',
+    'normalized-stocks',
+    'weather-dashboard',
+    'flight-density',
+    'athletes-explorer',
+    'earthquake-globe',
+    'wnba-shot-chart',
+    'random-walk-density',
+    'overview-detail',
+    'penguin-regression',
+    'wind-field',
+  ],
   // The guide's order (docs/.vitepress/config.js): Core, SQL, Inputs, vgplot (plots and
   // attributes, marks, interactors, legends, layout), then the declarative spec.
   sections: [

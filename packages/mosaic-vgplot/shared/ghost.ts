@@ -41,6 +41,11 @@ export interface Ghost {
   items(plot: Element, mark?: number): Element[];
   /** A wheel turn at [fx, fy]: negative deltaY zooms in (panZoom). */
   wheel(plot: Element, fx: number, fy: number, deltaY: number): void;
+  /**
+   * Sets the <select> or <input> under a Mosaic input and fires 'input'. A menu reads its
+   * selectedIndex, so a number picks the n-th option and a string the option with that label.
+   */
+  pick(input: Element, value: string | number): void;
   dispose(): void;
 }
 
@@ -186,6 +191,19 @@ export function createGhost(root: HTMLElement, isDisposed: () => boolean): Ghost
       if (!p) return;
       show(p[0], p[1]);
       plot.dispatchEvent(new WheelEvent('wheel', { clientX: p[0], clientY: p[1], deltaY, bubbles: true, cancelable: true }));
+    },
+    pick(input, value) {
+      const field = input.matches('select, input') ? input : input.querySelector('select, input');
+      if (!(field instanceof HTMLSelectElement || field instanceof HTMLInputElement)) return;
+      if (field instanceof HTMLSelectElement) {
+        field.selectedIndex =
+          typeof value === 'number' ? value : [...field.options].findIndex((o) => o.textContent === String(value));
+      } else {
+        field.value = String(value);
+      }
+      const r = field.getBoundingClientRect();
+      show(r.left + r.width / 2, r.top + r.height / 2);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
     },
     dispose() {
       dot.remove();

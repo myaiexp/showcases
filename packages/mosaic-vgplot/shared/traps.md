@@ -31,6 +31,9 @@ Read before building an example. Add to it when you find a new one.
 - No JSON or spatial reader either (`loadJSON`, `loadSpatial`, `loadExtension` are extensions):
   load `data/countries-110m.json` or `data/us-counties-10m.json` with `dataJSON()` from
   `shared/data.ts` and pass GeoJSON features to `vg.geo(features, …)` directly.
+- `vg.geo(features, …)` draws nothing on its own, although marks.md says objects passed directly
+  are read as GeoJSON: vgplot splits the feature objects into columns (type, id, properties,
+  geometry). Name the column: `vg.geo(land, { geometry: 'geometry', … })`.
 - Any other SQL works: `vg.coordinator().exec(sql)` with `CREATE TEMP TABLE … AS SELECT … FROM
   range(…)`, or `vg.loadObjects(name, rows)`, for generated data.
 - DATE columns come back from queries as JS Dates; BIGINT columns as numbers.
@@ -52,6 +55,12 @@ Read before building an example. Add to it when you find a new one.
   - `ghost.hover(plot, fx, fy)` / `ghost.glide(...)`: nearestX/Y and Plot tips; `ghost.leave()`.
   - `ghost.tap(el)`: toggle clicks on `ghost.items(plot, markIndex)[i]` or a legend swatch.
   - `ghost.wheel(plot, fx, fy, deltaY)`: panZoom.
+  - `ghost.pick(input, indexOrLabel)`: a vg.menu/slider/search field, firing 'input'.
 - Or update a Param directly on a timer (`stage.every(ms, () => param.update(v))`): params are
   the docs' own way to change a view from code.
-- A card scales a whole dashboard down to 200px; keep card layouts to one or two plots.
+- A card scales a whole dashboard down to 200px; keep card layouts to one or two plots. Plot
+  legends sit beside the svg and are hidden in cards (stage.css).
+- A Param change re-runs the mark's query and redraws it. Thousands of marks redrawn every
+  frame ran caxi's Chrome out of memory: step such cards every 500 ms or more.
+- In `pnpm dev` the cards page alone takes ~900 MB in caxi's Chrome (cap 1.2 GB): check two or
+  three Mosaic cards per page.

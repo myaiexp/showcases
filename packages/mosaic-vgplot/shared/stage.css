@@ -123,3 +123,7 @@
   transition: opacity 0.2s;
   z-index: 2;
 }
+/* A plot's legends sit beside its svg (the plot is a flex row) and would halve a card's scale. */
+.mv-card .plot > :not(svg) {
+  display: none;
+}
