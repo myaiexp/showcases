@@ -1,6 +1,7 @@
 // Vite build and vitest config for the gallery SPA
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import { globInvalidate } from './scripts/dev/glob-invalidate.ts';
 import { packageWatcher } from './scripts/dev/package-watcher.ts';
 import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
 
@@ -24,8 +25,9 @@ const pizzicatoEntry = {
 
 export default defineConfig({
   // packageWatcher: packages/ is watched per directory and its vendored docs not at all,
-  // because chokidar's per-file watches ran the VPS out of inotify watches.
-  plugins: [threeAddonsOnWebgpu, pizzicatoEntry, packageWatcher()],
+  // because chokidar's per-file watches ran the VPS out of inotify watches. globInvalidate:
+  // a file added mid-transform of src/registry.ts no longer leaves it cached stale.
+  plugins: [threeAddonsOnWebgpu, pizzicatoEntry, packageWatcher(), globInvalidate],
   resolve: {
     alias: [
       { find: '@/', replacement: fileURLToPath(new URL('./src/', import.meta.url)) },
