@@ -123,7 +123,7 @@ GitHub Pages. No service on the VPS.
   instead. No network in cards or full views: tiles, terrain and glTF are generated in code.
   MVTLayer, tiled TerrainLayer, Tile3DLayer and WMSLayer read `https://tiles.example/...` from
   `shared/tile-server.ts` (bytes made in code) via `loadOptions: tileLoadOptions()`;
-  `test/deck-gl-tile-server.test.ts` fails any other URL in those examples.
+  `test/deck-gl-tile-offline.test.ts` fails a tiled layer without helper loadOptions, or any other URL.
 - Chart.js: build on `packages/chart-js/shared/stage.ts` (`createStage`, trap list); `shared/setup.ts`
   registers everything and sets dark `Chart.defaults` once, so an example that changes defaults or
   registries restores them. Re-read `chart.options.scales.*` after `update()` (it re-merges them).
