@@ -1,0 +1,99 @@
+# Paper.js traps (paper 0.17.0)
+
+Found while building this gallery. Add to it when you hit a new one.
+
+## Scope, stage and teardown
+
+- Every example is `const stage = createStage(el, ctx, { scene: [w, h] })`, then
+  `const scope = new paper.PaperScope(); scope.setup(stage.canvas); stage.own(scope);`, then
+  `return stage.dispose`. `own()` fits the scene into the canvas (`view.zoom`, `view.center`), so
+  full views and 280×200 cards draw the same scene in scene units; it also removes the scope's
+  views (frame loop, DOM listeners) and projects on cleanup. `test/paper-js-offline.test.ts`
+  fails a `setup()` without `stage.own()`, and any `paper.setup()` / `paper.install()`.
+- Lay out with `stage.scene`, never `view.size` / `view.bounds`: after the fit those are the
+  canvas in project units, which differs between cards and full views.
+- `new Path()` and every other item constructor inserts into the project of the **active**
+  scope, a page-wide variable. `setup()` and `own()` activate the scope, and Paper activates it
+  again before a view's `onFrame` and a tool's handlers. Timers, promises and DOM listeners do
+  not: use `stage.every/after/wait/repeat/run`, and the controls in `shared/controls.ts`, which
+  activate first. Otherwise a card's new items land in another card's project.
+- `paper.view`, `paper.project` and `paper.tool` belong to the page-wide default scope, which no
+  card owns. Use `scope.view`, `scope.project` and `new paper.Tool()` (it joins the active scope).
+  The classes are shared: `const { Path, Point } = paper` is fine.
+- `view.onFrame` runs only while the canvas is in the viewport and the page is visible.
+  Paper redraws by itself after changes (`autoUpdate`); no `view.draw()` needed.
+
+## PaperScript vs JavaScript
+
+- Tutorials and reference snippets are PaperScript: `point1 + point2`, `point * 2` and global
+  `onMouseDown` / `onFrame` functions. In TypeScript use `add`, `subtract`, `multiply`, `divide`,
+  and set `view.onFrame` / `tool.onMouseDown` (Getting Started › Using JavaScript Directly).
+- Items have no fill or stroke by default: set colours. The pane is dark ink (`INK`, CSS only,
+  so it never appears in exportSVG/rasterize); the docs' black strokes vanish on it.
+
+## Input (cards)
+
+- Paper keeps one set of mouse state for the whole page (pressed flag, hovered/dragged items,
+  last point) and listens for moves and releases on the document. Cards drive input with
+  `stage.ghost(scope.view)`: `hover`, `drag`, `click` through `View#dispatchMouseEvent`, one
+  gesture at a time page-wide, and `key` through `View#dispatchKeyEvent`. Never send DOM events.
+- Key events come from the document to the focused view: real typing only in full views.
+
+## Text
+
+- `fontVariations`, `features`, `justifySpacing`, `hyphenation` (except soft hyphens, U+00AD)
+  and `composer` are "kept for hosts": the canvas doesn't draw them. Don't build an example on them.
+- Text is measured with the canvas: `await loadFonts()` (`shared/fonts.ts`: Inter, Lora, Caveat)
+  before creating text in those families, then check `stage.disposed`, then `stage.run(...)` or
+  activate the scope, because the await lost it.
+
+## Page-wide registries
+
+- `new Effect({ type, … })` registers under `type` for the whole page, replacing any earlier one.
+  Custom effects use unique types (`showcase-<slug>`) and are left registered.
+
+## Offline (test/paper-js-offline.test.ts)
+
+- No URL literals, no `fetch`. `new Raster('…')`, `source = '…'` and `{ source: '…' }` take
+  canvases or data: URLs from `shared/images.ts`; `new Raster('id')` reads an element by id,
+  so pass the element. `importSVG('…')` with anything but markup fetches it: pass an SVG
+  string starting with `<` or an element.
+
+## Paths, booleans and styles
+
+- Boolean results copy the attributes of the first operand, `visible = false` included, and the
+  operands stay in the scene: remove them, or pass `insert: false` when building them.
+- A CompoundPath paints every child with its own one style, so a child's `fillColor` does nothing.
+  To colour the pieces (e.g. of `divide()`), clone each child out (`clone({ insert: false })`) into a Group.
+- `offset()`, `outline()` and `dash()` on curved segments are slow (~50 ms per offset of a smoothed
+  star under the VPS's software rendering): run them on polygons, or recompute every few frames.
+  Measure a card alone with the cards page or a mount probe; aim for ≥ 20 fps there.
+- `path.flatten(n)` takes a flatness tolerance, not a step length: resample with `getPointAt`.
+- `item.onDraw`'s `event.context` is in the item's own coordinates; a path without a matrix has
+  the project's origin, so draw at `item.bounds.center`, not (0, 0).
+
+## Typings (paper.d.ts 0.17.0)
+
+- `strokeProfile` is typed as `StrokeProfileStop[]`: write `new paper.StrokeProfileStop({ … })`
+  (plain objects work at runtime). `Matrix#rotate` needs a centre: `rotate(a, new Point(0, 0))`.
+  `Style` has no typed `set`: assign properties one by one. `EffectInstance` can't be constructed:
+  use `item.addEffect({ type, parameters })` or set `item.effects`.
+- `new AreaText({ … })` and `new PathText({ … })` take `textPath: path`; a bare Rectangle works
+  only as the positional argument (`new AreaText(rect)`).
+- `PathItem#resolveCrossings` exists in the source but is neither documented nor typed: skipped.
+
+## Transforms, tweens, rasters and PaperScript
+
+- With `applyMatrix` true (the default for paths), `scale()` and setting `scaling` bake into the
+  segments, so setting `scaling` every frame compounds: give items scaled per frame `applyMatrix: false`.
+- `item.position`, `item.rotation` and friends are live linked values: `clone()` them before
+  keeping them as a tween's `from` or a home position.
+- `Raster#smoothing` is a string (`'off'`), not a boolean. `setPixel()` per pixel per frame goes
+  through the canvas each time and churns memory: throttle it, or use `setImageData`.
+- In PaperScript an array on the left of an operator (`[280, 200] + p`) is not converted to a
+  Point: start with `new Point(…)`. `Rectangle` and `Point#rotate` want all their arguments in
+  the typings (`new Rectangle(0, 0, 0, 0)`, `rotate(deg, [0, 0])`).
+- Ghost gestures wait their turn page-wide: a card that clears its drawing before
+  `await ghost.drag()` shows an empty frame while it waits. Clear in `tool.onMouseDown` instead.
+- The tutorial's PaperScript interop shares `window.globals` between scripts, which would leak
+  between cards: not built. `paper.install()`/`paper.setup()` are banned (default scope).

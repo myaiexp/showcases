@@ -285,6 +285,12 @@ GitHub Pages. No service on the VPS.
   `<base>/cesium/`. Nothing touches ion: terrain is `CustomHeightmapTerrainProvider`, models are data: URLs from
   `shared/models.ts`, and `test/cesium-offline.test.ts` fails any widget without `baseLayer` or any remote URL;
   `test/cesium-citations.test.ts` wants every name imported from `cesium` in a cited docs file.
+- Paper.js (`packages/paper-js`): build on `shared/stage.ts` (`createStage`; traps in `shared/traps.md`):
+  `const scope = new paper.PaperScope(); scope.setup(stage.canvas); stage.own(scope);`, which fits the scene and removes the
+  scope's views and projects on cleanup. New items join the *active* scope, a page-wide variable: create them in timers,
+  promises and DOM callbacks only through `stage.run/every/after/repeat` or `shared/controls.ts`. Mouse state is page-wide too,
+  so cards drive input with `stage.ghost(scope.view)` (`View#dispatchMouseEvent`, one gesture at a time). Docs are pinned to
+  the site's 0.17.0 commit (main describes 1.0). `test/paper-js-offline.test.ts` fails URLs and a `setup()` without `own()`.
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

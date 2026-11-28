@@ -93,7 +93,7 @@ the gallery today are marked *(legacy in gallery)*.
 
 | # | Package | Vis | Line since | Docs | ~Ex | Note |
 |---|---|---|---|---|---|---|
-| 49 | Paper.js (`paper`) | 4 | 0.17 2026-11 | repo ✗lic | 100 | Vector path scripting, just revived |
+| 49 | Paper.js (`paper`) ✅ built | 4 | 0.17 2026-11 | repo ✗lic | 100 | Vector path scripting, just revived. Docs are the paperjs.org source (tutorials, class reference, features, FAQ) pinned to its 0.17.0 release commit, since main already describes the unreleased 1.0, plus the library's README and CHANGELOG; the site's Examples and Showcase pages stay out. Pictures are painted in code. 156 examples |
 | 50 | **Leaflet** (`leaflet`) ✅ built | 4 | 2.0 beta 2026-11 | repo ✓ BSD-2 | 60 | `latest` is still 1.9.4 (2023-05); built on 2.0.0-beta.4. Tiles come from a pretend tile server in the page, so nothing is fetched |
 | 51 | Mosaic vgplot (`@uwdata/vgplot`) | 4 | 0.35 2026-11 | repo ✓ BSD-3 | 60 | Cross-filtered plots on DuckDB-WASM. Heavy, and 0.x moves fast |
 | 52 | dotLottie (`@lottiefiles/dotlottie-web`) | 4 | 0.83 2026-11 | README MIT | 30 | Lottie with state machines and themes; needs assets |

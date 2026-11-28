@@ -512,6 +512,9 @@ importers:
       papaparse:
         specifier: ^5.7.1
         version: 5.7.1
+      paper:
+        specifier: 0.17.0
+        version: 0.17.0
       pixi.js:
         specifier: ^8.23.0
         version: 8.23.0
@@ -5288,6 +5291,10 @@ packages:
 
   papaparse@5.7.1:
     resolution: {integrity: sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==}
+
+  paper@0.17.0:
+    resolution: {integrity: sha512-AWHQVUNScPN/swbCg0wwb2bTerMieraol76Fpn1s+7Zw7R6mMyI0QltMkj/XOS3Jv+9785q0p4eLsYggn63ZQw==}
+    engines: {node: '>=8.0.0'}
 
   parenthesis@3.1.8:
     resolution: {integrity: sha512-KF/U8tk54BgQewkJPvB4s/US3VQY68BRDpH638+7O/n58TpnwiwnOtGIOsT2/i+M78s61BBpeC83STB88d8sqw==}
@@ -12144,6 +12151,8 @@ snapshots:
       mnemonist: 0.39.8
 
   papaparse@5.7.1: {}
+
+  paper@0.17.0: {}
 
   parenthesis@3.1.8: {}
 

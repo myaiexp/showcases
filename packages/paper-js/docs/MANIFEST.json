@@ -1,0 +1,374 @@
+{
+  "fetched": "2026-11-28T21:46:33.367Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/paperjs/paperjs.org",
+      "ref": "b3da6d7f1837a94f95e57b18ea9941f4413cccbd",
+      "paths": [
+        "content/01-About/**/*.txt",
+        "content/02-Features/page.txt",
+        "content/07-Tutorials/**/*.txt",
+        "content/08-Reference/**/*.txt",
+        "content/13-License/page.txt"
+      ],
+      "commit": "b3da6d7f1837a94f95e57b18ea9941f4413cccbd"
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/paperjs/paper.js",
+      "ref": "v0.17.0",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md"
+      ],
+      "commit": "72fa13a12af6af764e7f2c1c4f0564115d573479"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/paperjs/paper.js/blob/72fa13a12af6af764e7f2c1c4f0564115d573479/CHANGELOG.md",
+      "sha256": "a803c9539264901832a9ef3e9d2c13faf839a179292bf432a99b678b34690597"
+    },
+    "repo/content/01-About/FAQ/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/01-About/FAQ/tutorial.txt",
+      "sha256": "d8a22899409191df577059136811e54bc93000bf0b784f105196cb127686050a"
+    },
+    "repo/content/01-About/page.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/01-About/page.txt",
+      "sha256": "c06e80f928191d8796da974bd8b43e3814d5e43ddabdf81ae4a2fb7c3d93c009"
+    },
+    "repo/content/01-About/Roadmap/page.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/01-About/Roadmap/page.txt",
+      "sha256": "5cec5ebd1d41b269fb69a8d280e039d8790fa6c10b09e201e7c143bd9a860561"
+    },
+    "repo/content/02-Features/page.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/02-Features/page.txt",
+      "sha256": "6bb1fec41ec7f618fdd81b5f9c6aacb892627d1cb0d4f4a338befc0d1a42e9f8"
+    },
+    "repo/content/07-Tutorials/01-Getting Started/01-Working with Paper.js/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/01-Getting Started/01-Working with Paper.js/tutorial.txt",
+      "sha256": "ba378e92ac87a6182481a0c407cb3aa2a490a0805904ca01fdc3e47a8245f80a"
+    },
+    "repo/content/07-Tutorials/01-Getting Started/02-Using JavaScript Directly/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/01-Getting Started/02-Using JavaScript Directly/tutorial.txt",
+      "sha256": "642ba8f2f6232f9bed13d59e04c484abd83f480c316023a6e36775018af0c4e5"
+    },
+    "repo/content/07-Tutorials/01-Getting Started/03-PaperScript Interoperability/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/01-Getting Started/03-PaperScript Interoperability/tutorial.txt",
+      "sha256": "98332628c82d01547d34806d01b99a4a31ee8550703b7caaadd174a1565eceeb"
+    },
+    "repo/content/07-Tutorials/01-Getting Started/tutorial_category.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/01-Getting Started/tutorial_category.txt",
+      "sha256": "679a7a23e08c7488edfa53e9a263a4b8c97d192f96997b4337e1555dc8249e94"
+    },
+    "repo/content/07-Tutorials/02-Geometry/01-Point, Size and Rectangle/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/02-Geometry/01-Point, Size and Rectangle/tutorial.txt",
+      "sha256": "3a8fec00d68a2bf9674c19aea5782e84ac09424f7cb435b58e1035661a8d9a3b"
+    },
+    "repo/content/07-Tutorials/02-Geometry/02-Object Conversion/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/02-Geometry/02-Object Conversion/tutorial.txt",
+      "sha256": "9b7697ff2cfc19c24b98256a07efc528d52c9af3f4cd532bda6f2f3f8e73d9eb"
+    },
+    "repo/content/07-Tutorials/02-Geometry/03-Mathematical Operations/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/02-Geometry/03-Mathematical Operations/tutorial.txt",
+      "sha256": "6795c3286c038b556ca8ec1ff0da0c05191b3c29360afee20ebafbe360a328cf"
+    },
+    "repo/content/07-Tutorials/02-Geometry/04-Vector Geometry/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/02-Geometry/04-Vector Geometry/tutorial.txt",
+      "sha256": "d3e21fa194a76d745c5a700553d17d8f8e1197e2134ae251ae08df8505ddc3c4"
+    },
+    "repo/content/07-Tutorials/02-Geometry/tutorial_category.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/02-Geometry/tutorial_category.txt",
+      "sha256": "5f934c2b750ebcfd73887396e4b4a0effd1f90600a0f7fd731f250dcb3d360c3"
+    },
+    "repo/content/07-Tutorials/03-Paths/01-Working with Path Items/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/03-Paths/01-Working with Path Items/tutorial.txt",
+      "sha256": "11affb0434f426be4a4116c2e5b8b9df23100c2b2c00f7d659c2a2134fa77825"
+    },
+    "repo/content/07-Tutorials/03-Paths/02-Creating Predefined Shapes/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/03-Paths/02-Creating Predefined Shapes/tutorial.txt",
+      "sha256": "55c38bf3c535c844579789e8547bb3613ba7ae8c7b1e11445de32a3379d99f4a"
+    },
+    "repo/content/07-Tutorials/03-Paths/03-Using Color and Style/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/03-Paths/03-Using Color and Style/tutorial.txt",
+      "sha256": "8a0647192964665170d86414ef1255b324813237afe64b8a0de428d87f3c9ac7"
+    },
+    "repo/content/07-Tutorials/03-Paths/04-Smoothing, Simplifying & Flattening/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/03-Paths/04-Smoothing, Simplifying & Flattening/tutorial.txt",
+      "sha256": "f7b5caa4696f22c8cddcb12fa03b6f219baa05d78fd05360758d71f1693448b3"
+    },
+    "repo/content/07-Tutorials/03-Paths/tutorial_category.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/03-Paths/tutorial_category.txt",
+      "sha256": "e40651dec4b34b26728c6ad23ea27a689226ea9992ff08b9f3c25e453d5a1f95"
+    },
+    "repo/content/07-Tutorials/04-Interaction/01-Creating Mouse Tools/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/04-Interaction/01-Creating Mouse Tools/tutorial.txt",
+      "sha256": "306a6d29979f8aa9dec57e5e59ad5e0cadaec8727190b84e65d4e44050d9ed0e"
+    },
+    "repo/content/07-Tutorials/04-Interaction/02-Mouse Tool Events/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/04-Interaction/02-Mouse Tool Events/tutorial.txt",
+      "sha256": "283a0bdee95412a5578968aadda08bf945ecf94602f6fd951df10489ce19b9d8"
+    },
+    "repo/content/07-Tutorials/04-Interaction/03-Working with Mouse Vectors/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/04-Interaction/03-Working with Mouse Vectors/tutorial.txt",
+      "sha256": "e881b90eb8effa53e728b7e51ef7cfb1cb7274d4535751403f57c584abc061eb"
+    },
+    "repo/content/07-Tutorials/04-Interaction/04-Keyboard Interaction/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/04-Interaction/04-Keyboard Interaction/tutorial.txt",
+      "sha256": "c47a2298aa490df7b3de99ec757b38ac6d2261e89a506b9fa4ead65d5b57d0fa"
+    },
+    "repo/content/07-Tutorials/04-Interaction/tutorial_category.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/04-Interaction/tutorial_category.txt",
+      "sha256": "f9d0f10cba208eab2733c0a51b43acfbaca015146c5c7f61b1140b61cc43b6e3"
+    },
+    "repo/content/07-Tutorials/05-Project & Items/01-Working with Items/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/05-Project & Items/01-Working with Items/tutorial.txt",
+      "sha256": "e53ba7144f4bf4e0b4aa4e8130d355451b594617ee36466151c8a01338a35776"
+    },
+    "repo/content/07-Tutorials/05-Project & Items/02-Transforming Items/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/05-Project & Items/02-Transforming Items/tutorial.txt",
+      "sha256": "01fc196748f7a08c1614e76418e22fd7eab0639546314adf9f33d1e162fcf515"
+    },
+    "repo/content/07-Tutorials/05-Project & Items/03-Project Hierarchy/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/05-Project & Items/03-Project Hierarchy/tutorial.txt",
+      "sha256": "024c241e02c170e333a24f8be45c5db99791a2a9d0b92ef92d76caf105c0dc3f"
+    },
+    "repo/content/07-Tutorials/05-Project & Items/04-Working with Symbols/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/05-Project & Items/04-Working with Symbols/tutorial.txt",
+      "sha256": "d8615e9283736d7bbd2c2689ff2c1ec5738beb4ba8eee6e999b93921bd2f35e9"
+    },
+    "repo/content/07-Tutorials/05-Project & Items/tutorial_category.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/05-Project & Items/tutorial_category.txt",
+      "sha256": "80e250e199906b5281504b3850f41841f3d61b45a9f682f7bf3aeb9608f827de"
+    },
+    "repo/content/07-Tutorials/06-Images/01-Working with Rasters/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/06-Images/01-Working with Rasters/tutorial.txt",
+      "sha256": "55577111840bd34afd2f021f6c93412d0e750000e00b35428a54587e17eedeb4"
+    },
+    "repo/content/07-Tutorials/06-Images/02-Using Pixel Colors/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/06-Images/02-Using Pixel Colors/tutorial.txt",
+      "sha256": "69f4e3f06dc63f967e42517965bd7ea7ff2d228049cd292a6a0b3358b641d232"
+    },
+    "repo/content/07-Tutorials/06-Images/03-Color Averaging Image Areas/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/06-Images/03-Color Averaging Image Areas/tutorial.txt",
+      "sha256": "68db0f3bbe15d866b7b77880f3150e978a82ad608eb35fa6e9f956de3296226f"
+    },
+    "repo/content/07-Tutorials/06-Images/tutorial_category.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/06-Images/tutorial_category.txt",
+      "sha256": "2b1fd1b49b2e42125836a5077556d25693dea049816483bfee31694066d06847"
+    },
+    "repo/content/07-Tutorials/07-Animation/01-Creating Animations/tutorial.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/07-Animation/01-Creating Animations/tutorial.txt",
+      "sha256": "aedb8c6ab3c2453079e35d61de35f1160fa4cd52a1c4da8da56f4ee97870f27e"
+    },
+    "repo/content/07-Tutorials/07-Animation/tutorial_category.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/07-Animation/tutorial_category.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/content/07-Tutorials/tutorials.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/07-Tutorials/tutorials.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/content/08-Reference/AreaText/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/AreaText/class.txt",
+      "sha256": "e9883c6822823df9952fd1234ca5202acdb7e117f187742f1ad7f90c04247e9a"
+    },
+    "repo/content/08-Reference/ChangeFlag/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/ChangeFlag/class.txt",
+      "sha256": "641c9ef6f1f958eb05ff147627e313e45ad8556d76dfc87256538fb864139ec2"
+    },
+    "repo/content/08-Reference/classes.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/classes.txt",
+      "sha256": "866ff1176ce38d2ab18a60b2dd883b5325dacd4203e3f34b14bc66b051dd0f3e"
+    },
+    "repo/content/08-Reference/Color/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Color/class.txt",
+      "sha256": "422ba056aa54419cfd7ddf11316048f4ff8ba7f4e1604264873768fdd96ed64f"
+    },
+    "repo/content/08-Reference/CompoundPath/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/CompoundPath/class.txt",
+      "sha256": "8d9e48bbb9e7267e517b4d3c7f71bd2d4cac76eadac7844f1e11e98b43f772b5"
+    },
+    "repo/content/08-Reference/Curve/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Curve/class.txt",
+      "sha256": "5f460999498a53e3fb788aa96c306a0569609a3937ebeef7e36d6c7eadf10dde"
+    },
+    "repo/content/08-Reference/CurveLocation/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/CurveLocation/class.txt",
+      "sha256": "770302ed8e061a407da9a911e613a6a2711aba37dcac467a691d05f1a2db4ae3"
+    },
+    "repo/content/08-Reference/DrawEvent/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/DrawEvent/class.txt",
+      "sha256": "5cc49ddcf6dbb2293156dcc5b4ac09bf816687db22e8936273fff1c278e3aab8"
+    },
+    "repo/content/08-Reference/Effect/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Effect/class.txt",
+      "sha256": "d78d64fe81020fc310904207e7f0c1bcdc302329aa67b8454336c3075d110f32"
+    },
+    "repo/content/08-Reference/EffectInstance/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/EffectInstance/class.txt",
+      "sha256": "3b1879a6f00adf3ac92e63df27fdeaf35642fa16ae51b011ee2bb2b4d9cfab39"
+    },
+    "repo/content/08-Reference/Event/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Event/class.txt",
+      "sha256": "5c985c586b6c4d8a28eb7fb7d0ac7adb3a92b7bffb8542e1cbd58f382bbabb9d"
+    },
+    "repo/content/08-Reference/global/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/global/class.txt",
+      "sha256": "2d5c317742d3f85aca7fbd227f6ddb628a39ad987427ea918dea91a3a15dfe05"
+    },
+    "repo/content/08-Reference/Gradient/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Gradient/class.txt",
+      "sha256": "c1915818a108415dd50ef303cdb556ef50daa96f3898c8c76529890f88cfd595"
+    },
+    "repo/content/08-Reference/GradientStop/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/GradientStop/class.txt",
+      "sha256": "d2c5e6e07f97a1a33c2398fb16e780da05fc834f3f113a7859c402fac5b2f9a7"
+    },
+    "repo/content/08-Reference/Group/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Group/class.txt",
+      "sha256": "7297c8e0d9f472d9051b978838acae7d862b353302a0e8255de4471084aa3f4d"
+    },
+    "repo/content/08-Reference/HitResult/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/HitResult/class.txt",
+      "sha256": "f24e3cc55e26be7f974210808a1d4ac1d8cba54ed115a6b7aed535a2ebb70e7a"
+    },
+    "repo/content/08-Reference/HostItem/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/HostItem/class.txt",
+      "sha256": "ebb36609d96431d5d2effa2eedde3e035dbe0029da79497efe99bbae7c4ad5d4"
+    },
+    "repo/content/08-Reference/Item/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Item/class.txt",
+      "sha256": "cf86201cd0e93453f21bf37e4e7f5b50e58ec20b4106acd91b6828274b02a7e1"
+    },
+    "repo/content/08-Reference/Key/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Key/class.txt",
+      "sha256": "8ad4683dbd6e95a07aced2b2b92111822c97fee936c4eeac482f3a7f1051ca60"
+    },
+    "repo/content/08-Reference/KeyEvent/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/KeyEvent/class.txt",
+      "sha256": "664bed32ac46ac3cdde8d6604531a62789d2769eb1d582f8baeb6a8470cf113c"
+    },
+    "repo/content/08-Reference/Layer/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Layer/class.txt",
+      "sha256": "7f0fcac6ccfdcf6c8a7d7151cf38620410a80b893753e068e8848c258df1be24"
+    },
+    "repo/content/08-Reference/Matrix/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Matrix/class.txt",
+      "sha256": "488e23005c46471d2c3cfc2d46b5eeef84354180fa2188cd8f5071c7249d3a88"
+    },
+    "repo/content/08-Reference/MouseEvent/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/MouseEvent/class.txt",
+      "sha256": "8c2d74afb2187de62b1e2141df7d77104a72d71fede52ddb53bc97916650f490"
+    },
+    "repo/content/08-Reference/PaperScope/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/PaperScope/class.txt",
+      "sha256": "b1e3bec18a34ebf5d30e9460d2bd023efdfad3976189a5cc042f6ddfea0f9767"
+    },
+    "repo/content/08-Reference/PaperScript/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/PaperScript/class.txt",
+      "sha256": "2116e00a0bbd38adab0ffb31ec2a987c1af65f7472d81ad5132000d2fff6c5e3"
+    },
+    "repo/content/08-Reference/Path/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Path/class.txt",
+      "sha256": "8a3b4e92b4eaf9a3d3fa36fa20c7ea2b4fd10bb66bbdf27c60f08a242c7bf803"
+    },
+    "repo/content/08-Reference/PathItem/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/PathItem/class.txt",
+      "sha256": "b95d007b6703877518d5c3c18b62d0ea578fa02565b1a61b862001fa3474258f"
+    },
+    "repo/content/08-Reference/PathText/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/PathText/class.txt",
+      "sha256": "2f88b471a8069eacdbde5b30894149a451a4dff3ddade0342b798c4cab1e0833"
+    },
+    "repo/content/08-Reference/PatternDefinition/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/PatternDefinition/class.txt",
+      "sha256": "0d54cb5ae661e74ed0b48d19669ca3a6204d8f6ec8f89238875ac0592631183a"
+    },
+    "repo/content/08-Reference/Point/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Point/class.txt",
+      "sha256": "9c5a1eba804a2bfc6cb14d21036a8b26cfb1d5cac55ff4d835de58a10fe8f12d"
+    },
+    "repo/content/08-Reference/PointText/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/PointText/class.txt",
+      "sha256": "1888cd1c5ca443fce70cf3ec6f5ca84890cd77ab8631fa721760c09d251aba8c"
+    },
+    "repo/content/08-Reference/Project/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Project/class.txt",
+      "sha256": "a3a279125c1dc00af69efc4eabd1e65a1f69091997d259690bb44d75411e2db0"
+    },
+    "repo/content/08-Reference/Raster/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Raster/class.txt",
+      "sha256": "b251e35a7f5101327193612921210d5301a18622a76d97ef3a9be596cf992e18"
+    },
+    "repo/content/08-Reference/Rectangle/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Rectangle/class.txt",
+      "sha256": "6a6168b401e4aa61090c480424b3fd2510c37cbd116062f802f38e805c09a9af"
+    },
+    "repo/content/08-Reference/Segment/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Segment/class.txt",
+      "sha256": "a07f6afbc94cdc614f2490d003fc821d7c89fa69bb6b1eb00292251287143bcf"
+    },
+    "repo/content/08-Reference/Shape/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Shape/class.txt",
+      "sha256": "12a48a990b21ed9500f0e69ebc36a263e17f3abdc4698e3cd4f1b0358504d8d1"
+    },
+    "repo/content/08-Reference/Size/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Size/class.txt",
+      "sha256": "cc5740ddacf0af982025b58bbe9c46b0e0f499675c5b5e20d21248ae0f759eb2"
+    },
+    "repo/content/08-Reference/StrokeProfileStop/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/StrokeProfileStop/class.txt",
+      "sha256": "99677aed436f2ce9bd826571032e6fb852c97f9c167ac4320c4aff8ae3f7a21d"
+    },
+    "repo/content/08-Reference/Style/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Style/class.txt",
+      "sha256": "b215cd3ccfdc7d80dc8463f710609fa05a03fbf6102da3f23cd6e268f9ca86fc"
+    },
+    "repo/content/08-Reference/SymbolDefinition/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/SymbolDefinition/class.txt",
+      "sha256": "168cc72b650a79aac32064bb7cbe7201845772a679161d25046b3ce0ed8fa182"
+    },
+    "repo/content/08-Reference/SymbolItem/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/SymbolItem/class.txt",
+      "sha256": "0c3d09f66a92eb96a615583d07805c0aec3027f0e6c20a0303285e3e5a8856a5"
+    },
+    "repo/content/08-Reference/TextItem/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/TextItem/class.txt",
+      "sha256": "da597478798287f90daecf2ff2bc14c87afc41c49c8146a8dd94996b5ef1bd4a"
+    },
+    "repo/content/08-Reference/TextRange/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/TextRange/class.txt",
+      "sha256": "ee48877076b2157e5692c6bdc0424d718c1a3cc5d46d357d0129c598f8d51141"
+    },
+    "repo/content/08-Reference/TextStory/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/TextStory/class.txt",
+      "sha256": "bdbfc864d5cba4a4bb57df5f2e607c2d404d48630a230b3d25bc770dd317b31f"
+    },
+    "repo/content/08-Reference/Tool/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Tool/class.txt",
+      "sha256": "07cb675b12a157ccb27c43dd044c66c9a6d56474690c12f059845359fe745a03"
+    },
+    "repo/content/08-Reference/ToolEvent/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/ToolEvent/class.txt",
+      "sha256": "2538ae2754a8fe1b099dfd1df9d6eea0e8db7a61646aef31b03d60ab289979d4"
+    },
+    "repo/content/08-Reference/Tween/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/Tween/class.txt",
+      "sha256": "329fa7ad33fd702bbc44f8ee3cfb9b8d276a1e7c1589edcac079eddc4f3b2fcc"
+    },
+    "repo/content/08-Reference/View/class.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/08-Reference/View/class.txt",
+      "sha256": "e8f9cd0e71c67748359d40b3644d5193e9f88b92d90b8a155119d824b48098f0"
+    },
+    "repo/content/13-License/page.txt": {
+      "url": "https://github.com/paperjs/paperjs.org/blob/b3da6d7f1837a94f95e57b18ea9941f4413cccbd/content/13-License/page.txt",
+      "sha256": "983190b86e6f324ce2d160b79484ae751b3790cda55ee7a46c570781e978bf90"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/paperjs/paper.js/blob/72fa13a12af6af764e7f2c1c4f0564115d573479/README.md",
+      "sha256": "9c8ea922b8bbd8767e75b49c7cdd4caf19a33a26542f7b01048ec4a55d48e7e8"
+    }
+  }
+}
