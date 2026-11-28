@@ -1,9 +1,8 @@
 // PBRMaterial metallic and roughness across a grid of spheres, lit by plain lights
 import { ArcRotateCamera, Color3, HemisphericLight, MeshBuilder, PBRMaterial, PointLight, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addColor, addSlider, createPanel } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -39,13 +38,14 @@ const mount: Mount = (el, ctx) => {
     stage.run(() => (camera.alpha += 0.004));
   } else {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
-    addColor(panel, 'Albedo', '#f2a640', (hex) => {
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.color('Albedo', '#f2a640', (hex) => {
       for (const m of materials) m.albedoColor = Color3.FromHexString(hex);
     });
     // Override the grid with one metallic / roughness value on every sphere, or restore the grid.
-    addSlider(panel, 'Metallic (all)', [0, 1, 0.01], 0.5, (v) => materials.forEach((m) => (m.metallic = v)));
-    addSlider(panel, 'Roughness (all)', [0, 1, 0.01], 0.5, (v) => materials.forEach((m) => (m.roughness = v)));
+    controls.slider('Metallic (all)', 0, 1, 0.01, 0.5, (v) => materials.forEach((m) => (m.metallic = v)));
+    controls.slider('Roughness (all)', 0, 1, 0.01, 0.5, (v) => materials.forEach((m) => (m.roughness = v)));
     stage.run();
   }
 

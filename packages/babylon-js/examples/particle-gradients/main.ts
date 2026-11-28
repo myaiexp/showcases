@@ -1,8 +1,8 @@
 // ParticleSystem with colour and size gradients over each particle's lifetime
 import { ArcRotateCamera, Color4, HemisphericLight, ParticleSystem, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createFlareTexture } from '../../shared/flare.ts';
 import { createStage } from '../../shared/stage.ts';
-import { createFlareTexture } from './flare.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);

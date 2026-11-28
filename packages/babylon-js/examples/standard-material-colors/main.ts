@@ -1,9 +1,8 @@
 // StandardMaterial diffuse, specular and emissive colours under a point light
 import { ArcRotateCamera, Color3, HemisphericLight, MeshBuilder, PointLight, StandardMaterial, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addColor, addSlider, createPanel } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -36,11 +35,12 @@ const mount: Mount = (el, ctx) => {
     });
   } else {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
-    addColor(panel, 'Diffuse', '#ff00ff', (hex) => (material.diffuseColor = Color3.FromHexString(hex)));
-    addColor(panel, 'Specular', '#8099de', (hex) => (material.specularColor = Color3.FromHexString(hex)));
-    addColor(panel, 'Emissive', '#0d001a', (hex) => (material.emissiveColor = Color3.FromHexString(hex)));
-    addSlider(panel, 'Specular power', [1, 128, 1], 32, (v) => (material.specularPower = v));
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.color('Diffuse', '#ff00ff', (hex) => (material.diffuseColor = Color3.FromHexString(hex)));
+    controls.color('Specular', '#8099de', (hex) => (material.specularColor = Color3.FromHexString(hex)));
+    controls.color('Emissive', '#0d001a', (hex) => (material.emissiveColor = Color3.FromHexString(hex)));
+    controls.slider('Specular power', 1, 128, 1, 32, (v) => (material.specularPower = v));
     stage.run(() => {
       lamp.position.x = Math.sin(performance.now() / 1500) * 4;
     });

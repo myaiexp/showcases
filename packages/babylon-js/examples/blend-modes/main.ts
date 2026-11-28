@@ -1,9 +1,8 @@
 // alphaMode blend modes: one translucent sphere composited over a striped backdrop
 import { ArcRotateCamera, Color3, DynamicTexture, Engine, MeshBuilder, StandardMaterial, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addButton, createPanel } from './controls.ts';
-import './style.css';
 
 const MODES = [
   ['ALPHA_COMBINE', Engine.ALPHA_COMBINE],
@@ -51,7 +50,7 @@ const mount: Mount = (el, ctx) => {
   const buttons: HTMLButtonElement[] = [];
   const select = (index: number) => {
     material.alphaMode = MODES[index]![1];
-    buttons.forEach((b, i) => b.classList.toggle('active', i === index));
+    buttons.forEach((b, i) => b.classList.toggle('btn-primary', i === index));
   };
   if (ctx.preview) {
     // Cycle through the modes on a timer.
@@ -64,8 +63,9 @@ const mount: Mount = (el, ctx) => {
     stage.run(() => (sphere.position.x = Math.sin(performance.now() / 900) * 1.8));
   } else {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
-    MODES.forEach(([name], i) => buttons.push(addButton(panel!, name, () => select(i))));
+    const controls = createPanel(el);
+    panel = controls.el;
+    MODES.forEach(([name], i) => buttons.push(controls.button(name, () => select(i))));
     select(0);
     stage.run(() => (sphere.position.x = Math.sin(performance.now() / 1500) * 1.8));
   }

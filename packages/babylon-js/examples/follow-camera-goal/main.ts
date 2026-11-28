@@ -8,9 +8,8 @@ import {
   Vector3,
 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { slider } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -56,16 +55,13 @@ const mount: Mount = (el, ctx) => {
 
   let panel: HTMLElement | null = null;
   if (!ctx.preview) {
-    panel = document.createElement('div');
-    panel.className = 'panel sliders';
-    panel.append(
-      slider('radius', 2, 30, camera.radius, (v) => (camera.radius = v), 1).row,
-      slider('heightOffset', 0, 20, camera.heightOffset, (v) => (camera.heightOffset = v), 0.5).row,
-      slider('rotationOffset', 0, 360, camera.rotationOffset, (v) => (camera.rotationOffset = v), 5).row,
-      slider('cameraAcceleration', 0.002, 0.2, camera.cameraAcceleration, (v) => (camera.cameraAcceleration = v), 0.002).row,
-      slider('maxCameraSpeed', 1, 30, camera.maxCameraSpeed, (v) => (camera.maxCameraSpeed = v), 1).row,
-    );
-    el.append(panel);
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.slider('radius', 2, 30, 1, camera.radius, (v) => (camera.radius = v));
+    controls.slider('heightOffset', 0, 20, 0.5, camera.heightOffset, (v) => (camera.heightOffset = v));
+    controls.slider('rotationOffset', 0, 360, 5, camera.rotationOffset, (v) => (camera.rotationOffset = v));
+    controls.slider('cameraAcceleration', 0.002, 0.2, 0.002, camera.cameraAcceleration, (v) => (camera.cameraAcceleration = v));
+    controls.slider('maxCameraSpeed', 1, 30, 1, camera.maxCameraSpeed, (v) => (camera.maxCameraSpeed = v));
   }
 
   let t = 0;

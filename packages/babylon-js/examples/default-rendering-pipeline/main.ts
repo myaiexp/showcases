@@ -1,9 +1,8 @@
 // DefaultRenderingPipeline: toggle bloom, FXAA, chromatic aberration, grain and sharpen
 import { ArcRotateCamera, Color3, DefaultRenderingPipeline, HemisphericLight, type Mesh, MeshBuilder, StandardMaterial, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addSlider, addToggle, createPanel } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -44,14 +43,15 @@ const mount: Mount = (el, ctx) => {
   let panel: HTMLElement | undefined;
   if (!ctx.preview) {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
-    addToggle(panel, 'Bloom', true, (on) => (pipeline.bloomEnabled = on));
-    addToggle(panel, 'FXAA', false, (on) => (pipeline.fxaaEnabled = on));
-    addToggle(panel, 'Chromatic aberration', true, (on) => (pipeline.chromaticAberrationEnabled = on));
-    addToggle(panel, 'Grain', true, (on) => (pipeline.grainEnabled = on));
-    addToggle(panel, 'Sharpen', false, (on) => (pipeline.sharpenEnabled = on));
-    addSlider(panel, 'Bloom weight', [0, 1.5, 0.05], 0.5, (v) => (pipeline.bloomWeight = v));
-    addSlider(panel, 'Aberration', [0, 300, 5], 60, (v) => (pipeline.chromaticAberration.aberrationAmount = v));
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.check('Bloom', true, (on) => (pipeline.bloomEnabled = on));
+    controls.check('FXAA', false, (on) => (pipeline.fxaaEnabled = on));
+    controls.check('Chromatic aberration', true, (on) => (pipeline.chromaticAberrationEnabled = on));
+    controls.check('Grain', true, (on) => (pipeline.grainEnabled = on));
+    controls.check('Sharpen', false, (on) => (pipeline.sharpenEnabled = on));
+    controls.slider('Bloom weight', 0, 1.5, 0.05, 0.5, (v) => (pipeline.bloomWeight = v));
+    controls.slider('Aberration', 0, 300, 5, 60, (v) => (pipeline.chromaticAberration.aberrationAmount = v));
   }
 
   stage.run(() => {

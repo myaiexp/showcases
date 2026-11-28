@@ -1,9 +1,8 @@
 // ShaderMaterial with GLSL registered in Effect.ShadersStore and a time uniform
 import { ArcRotateCamera, Effect, MeshBuilder, ShaderMaterial, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addSlider, createPanel } from './controls.ts';
-import './style.css';
 
 // The vertex shader displaces the sphere along its normal; the fragment shader paints bands.
 Effect.ShadersStore['waveVertexShader'] = `
@@ -59,8 +58,9 @@ const mount: Mount = (el, ctx) => {
   let panel: HTMLElement | undefined;
   if (!ctx.preview) {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
-    addSlider(panel, 'Frequency', [1, 20, 0.5], 6, (v) => material.setFloat('frequency', v));
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.slider('Frequency', 1, 20, 0.5, 6, (v) => material.setFloat('frequency', v));
   }
 
   const start = performance.now();

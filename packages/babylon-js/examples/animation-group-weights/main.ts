@@ -10,9 +10,8 @@ import {
   Vector3,
 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { slider } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -58,15 +57,12 @@ const mount: Mount = (el, ctx) => {
   let panel: HTMLElement | null = null;
   let auto = ctx.preview;
   if (!ctx.preview) {
-    panel = document.createElement('div');
-    panel.className = 'panel sliders';
-    panel.append(
-      slider('horizontal.weight', 0, 1, 1, (v) => (horizontal.weight = v)).row,
-      slider('vertical.weight', 0, 1, 0.5, (v) => (vertical.weight = v)).row,
-      slider('horizontal.speedRatio', 0.25, 3, 1, (v) => (horizontal.speedRatio = v)).row,
-      slider('vertical.speedRatio', 0.25, 3, 1, (v) => (vertical.speedRatio = v)).row,
-    );
-    el.append(panel);
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.slider('horizontal.weight', 0, 1, 0.05, 1, (v) => (horizontal.weight = v));
+    controls.slider('vertical.weight', 0, 1, 0.05, 0.5, (v) => (vertical.weight = v));
+    controls.slider('horizontal.speedRatio', 0.25, 3, 0.05, 1, (v) => (horizontal.speedRatio = v));
+    controls.slider('vertical.speedRatio', 0.25, 3, 0.05, 1, (v) => (vertical.speedRatio = v));
   }
 
   let t = 0;

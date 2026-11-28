@@ -1,9 +1,8 @@
 // FresnelParameters on a StandardMaterial: emissive and opacity change with the viewing angle
 import { ArcRotateCamera, Color3, FresnelParameters, HemisphericLight, MeshBuilder, StandardMaterial, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addSlider, addToggle, createPanel } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -49,14 +48,15 @@ const mount: Mount = (el, ctx) => {
     stage.run(() => (camera.alpha += 0.005));
   } else {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
-    addToggle(panel, 'Emissive fresnel', true, (on) => (emissive.isEnabled = on));
-    addToggle(panel, 'Opacity fresnel', true, (on) => (opacity.isEnabled = on));
-    addSlider(panel, 'Power', [0.5, 8, 0.1], 3, (v) => {
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.check('Emissive fresnel', true, (on) => (emissive.isEnabled = on));
+    controls.check('Opacity fresnel', true, (on) => (opacity.isEnabled = on));
+    controls.slider('Power', 0.5, 8, 0.1, 3, (v) => {
       emissive.power = v;
       opacity.power = v;
     });
-    addSlider(panel, 'Bias', [0, 1, 0.01], 0.2, (v) => (emissive.bias = v));
+    controls.slider('Bias', 0, 1, 0.01, 0.2, (v) => (emissive.bias = v));
     stage.run();
   }
 
