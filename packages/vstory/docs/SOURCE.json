@@ -1,0 +1,19 @@
+{
+  "license": "MIT (VisActor/VStory LICENSE, which covers docs/). Pinned to the v0.0.26 tag, the installed version. English pages only; docs/assets/examples (the example gallery) and the contributing pages stay out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/VisActor/VStory",
+      "ref": "v0.0.26",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "docs/assets/guide/menu.json",
+        "docs/assets/guide/en",
+        "docs/assets/api/en",
+        "docs/assets/changelog/en/changelog.md"
+      ]
+    }
+  ]
+}
