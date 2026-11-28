@@ -1,0 +1,30 @@
+{
+  "license": "Apache-2.0 (LICENSE.md at the root of CesiumGS/cesium, which holds the Documentation/ guides and the JSDoc sources the API reference is generated from)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/CesiumGS/cesium",
+      "ref": "1.147",
+      "paths": [
+        "LICENSE.md",
+        "README.md",
+        "Documentation/README.md",
+        "Documentation/CustomShaderGuide/README.md",
+        "Documentation/FabricGuide/README.md",
+        "Documentation/OfflineGuide/README.md",
+        "packages/core/Source/*.js",
+        "packages/core/Source/*.ts",
+        "packages/gltf/Source/**/*.js",
+        "packages/engine/README.md",
+        "packages/widgets/README.md",
+        "packages/engine/Source/Core/*.js",
+        "packages/engine/Source/DataSources/*.js",
+        "packages/engine/Source/Scene/**/*.js",
+        "packages/engine/Source/Widget/*.js",
+        "packages/widgets/Source/**/*.js",
+        "!packages/widgets/Source/ThirdParty"
+      ]
+    }
+  ]
+}

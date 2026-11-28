@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { globInvalidate } from './scripts/dev/glob-invalidate.ts';
 import { packageWatcher } from './scripts/dev/package-watcher.ts';
+import { cesiumAssets } from './scripts/vite/cesium-assets.ts';
 import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
 
 /** `/packages/<pkg>/examples/<ex>/meta.ts` → `<pkg>`. */
@@ -27,7 +28,8 @@ export default defineConfig({
   // packageWatcher: packages/ is watched per directory and its vendored docs not at all,
   // because chokidar's per-file watches ran the VPS out of inotify watches. globInvalidate:
   // a file added mid-transform of src/registry.ts no longer leaves it cached stale.
-  plugins: [threeAddonsOnWebgpu, pizzicatoEntry, packageWatcher(), globInvalidate],
+  // cesiumAssets: CesiumJS's workers and imagery are loaded at run time, not imported.
+  plugins: [threeAddonsOnWebgpu, pizzicatoEntry, cesiumAssets(), packageWatcher(), globInvalidate],
   resolve: {
     alias: [
       { find: '@/', replacement: fileURLToPath(new URL('./src/', import.meta.url)) },
