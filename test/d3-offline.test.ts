@@ -39,7 +39,9 @@ describe('d3 examples make no network requests', () => {
     expect(code).not.toMatch(/https?:\/\//i);
     expect(code).not.toMatch(/['"`]\/\/[a-z0-9-]+\./i);
     // d3-fetch takes a URL made in the page (URL.createObjectURL, a data: URL), never a literal path.
-    expect(code).not.toMatch(/d3\.(?:csv|tsv|dsv|json|text|xml|svg|html|image|blob|buffer)\(\s*['"`](?!data:)/);
+    expect(code).not.toMatch(/d3\.(?:csv|tsv|json|text|xml|svg|html|image|blob|buffer)\(\s*['"`](?!data:)/);
+    // d3.dsv takes the delimiter first and the URL second.
+    expect(code).not.toMatch(/d3\.dsv\(\s*['"`][^'"`]*['"`]\s*,\s*['"`](?!data:)/);
     // Images and <image href> are data: URLs or blobs painted in code.
     expect(code).not.toMatch(/\b(?:src|href|xlink:href)['"]?\s*[,:=]\s*['"`](?!data:|#)/);
   });
