@@ -1,0 +1,60 @@
+# Paper.js traps (paper 0.17.0)
+
+Found while building this gallery. Add to it when you hit a new one.
+
+## Scope, stage and teardown
+
+- Every example is `const stage = createStage(el, ctx, { scene: [w, h] })`, then
+  `const scope = new paper.PaperScope(); scope.setup(stage.canvas); stage.own(scope);`, then
+  `return stage.dispose`. `own()` fits the scene into the canvas (`view.zoom`, `view.center`), so
+  full views and 280×200 cards draw the same scene in scene units; it also removes the scope's
+  views (frame loop, DOM listeners) and projects on cleanup. `test/paper-js-offline.test.ts`
+  fails a `setup()` without `stage.own()`, and any `paper.setup()` / `paper.install()`.
+- Lay out with `stage.scene`, never `view.size` / `view.bounds`: after the fit those are the
+  canvas in project units, which differs between cards and full views.
+- `new Path()` and every other item constructor inserts into the project of the **active**
+  scope, a page-wide variable. `setup()` and `own()` activate the scope, and Paper activates it
+  again before a view's `onFrame` and a tool's handlers. Timers, promises and DOM listeners do
+  not: use `stage.every/after/wait/repeat/run`, and the controls in `shared/controls.ts`, which
+  activate first. Otherwise a card's new items land in another card's project.
+- `paper.view`, `paper.project` and `paper.tool` belong to the page-wide default scope, which no
+  card owns. Use `scope.view`, `scope.project` and `new paper.Tool()` (it joins the active scope).
+  The classes are shared: `const { Path, Point } = paper` is fine.
+- `view.onFrame` runs only while the canvas is in the viewport and the page is visible.
+  Paper redraws by itself after changes (`autoUpdate`); no `view.draw()` needed.
+
+## PaperScript vs JavaScript
+
+- Tutorials and reference snippets are PaperScript: `point1 + point2`, `point * 2` and global
+  `onMouseDown` / `onFrame` functions. In TypeScript use `add`, `subtract`, `multiply`, `divide`,
+  and set `view.onFrame` / `tool.onMouseDown` (Getting Started › Using JavaScript Directly).
+- Items have no fill or stroke by default: set colours. The pane is dark ink (`INK`, CSS only,
+  so it never appears in exportSVG/rasterize); the docs' black strokes vanish on it.
+
+## Input (cards)
+
+- Paper keeps one set of mouse state for the whole page (pressed flag, hovered/dragged items,
+  last point) and listens for moves and releases on the document. Cards drive input with
+  `stage.ghost(scope.view)`: `hover`, `drag`, `click` through `View#dispatchMouseEvent`, one
+  gesture at a time page-wide, and `key` through `View#dispatchKeyEvent`. Never send DOM events.
+- Key events come from the document to the focused view: real typing only in full views.
+
+## Text
+
+- `fontVariations`, `features`, `justifySpacing`, `hyphenation` (except soft hyphens, U+00AD)
+  and `composer` are "kept for hosts": the canvas doesn't draw them. Don't build an example on them.
+- Text is measured with the canvas: `await loadFonts()` (`shared/fonts.ts`: Inter, Lora, Caveat)
+  before creating text in those families, then check `stage.disposed`, then `stage.run(...)` or
+  activate the scope, because the await lost it.
+
+## Page-wide registries
+
+- `new Effect({ type, … })` registers under `type` for the whole page, replacing any earlier one.
+  Custom effects use unique types (`showcase-<slug>`) and are left registered.
+
+## Offline (test/paper-js-offline.test.ts)
+
+- No URL literals, no `fetch`. `new Raster('…')`, `source = '…'` and `{ source: '…' }` take
+  canvases or data: URLs from `shared/images.ts`; `new Raster('id')` reads an element by id,
+  so pass the element. `importSVG('…')` with anything but markup fetches it: pass an SVG
+  string starting with `<` or an element.

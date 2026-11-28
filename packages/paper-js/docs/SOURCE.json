@@ -1,0 +1,24 @@
+{
+  "license": "none found: paperjs/paperjs.org (the Woods source of paperjs.org: tutorials, reference, features, FAQ) has no LICENSE; its License page states the MIT licence of the library. The paper.js repo files (README, CHANGELOG) are MIT, but one flag covers the folder",
+  "redistribute": false,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/paperjs/paperjs.org",
+      "ref": "b3da6d7f1837a94f95e57b18ea9941f4413cccbd",
+      "paths": [
+        "content/01-About/**/*.txt",
+        "content/02-Features/page.txt",
+        "content/07-Tutorials/**/*.txt",
+        "content/08-Reference/**/*.txt",
+        "content/13-License/page.txt"
+      ]
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/paperjs/paper.js",
+      "ref": "v0.17.0",
+      "paths": ["README.md", "CHANGELOG.md"]
+    }
+  ]
+}
