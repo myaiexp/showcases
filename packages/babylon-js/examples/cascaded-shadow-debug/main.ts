@@ -10,9 +10,8 @@ import {
   Vector3,
 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { slider } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -57,31 +56,21 @@ const mount: Mount = (el, ctx) => {
 
   let panel: HTMLElement | null = null;
   if (!ctx.preview) {
-    panel = document.createElement('div');
-    panel.className = 'panel sliders';
-    const dbg = document.createElement('button');
-    dbg.classList.add('btn');
-    dbg.textContent = 'debug: true';
-    dbg.onclick = () => {
+    const controls = createPanel(el);
+    panel = controls.el;
+    controls.slider('numCascades', 2, 4, 1, csm.numCascades, (v) => (csm.numCascades = v));
+    controls.slider('lambda', 0, 1, 0.05, csm.lambda, (v) => (csm.lambda = v));
+    controls.slider('cascadeBlendPercentage', 0, 0.3, 0.01, csm.cascadeBlendPercentage, (v) => (csm.cascadeBlendPercentage = v));
+    controls.slider('shadowMaxZ', 20, 120, 5, csm.shadowMaxZ, (v) => (csm.shadowMaxZ = v));
+    controls.row();
+    const dbg = controls.button('debug: true', () => {
       csm.debug = !csm.debug;
       dbg.textContent = `debug: ${csm.debug}`;
-    };
-    const stab = document.createElement('button');
-    stab.classList.add('btn');
-    stab.textContent = 'stabilizeCascades: false';
-    stab.onclick = () => {
+    });
+    const stab = controls.button('stabilizeCascades: false', () => {
       csm.stabilizeCascades = !csm.stabilizeCascades;
       stab.textContent = `stabilizeCascades: ${csm.stabilizeCascades}`;
-    };
-    panel.append(
-      slider('numCascades', 2, 4, csm.numCascades, (v) => (csm.numCascades = v), 1).row,
-      slider('lambda', 0, 1, csm.lambda, (v) => (csm.lambda = v), 0.05).row,
-      slider('cascadeBlendPercentage', 0, 0.3, csm.cascadeBlendPercentage, (v) => (csm.cascadeBlendPercentage = v), 0.01).row,
-      slider('shadowMaxZ', 20, 120, csm.shadowMaxZ, (v) => (csm.shadowMaxZ = v), 5).row,
-      dbg,
-      stab,
-    );
-    el.append(panel);
+    });
   }
 
   let t = 0;

@@ -1,10 +1,9 @@
 // Particle shape emitters: point, box, sphere, cone and cylinder regions for the same system
 import { ArcRotateCamera, Color4, ParticleSystem, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createFlareTexture } from '../../shared/flare.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addButton, createPanel } from './controls.ts';
-import { createFlareTexture } from './flare.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -53,14 +52,15 @@ const mount: Mount = (el, ctx) => {
     stage.run(() => (camera.alpha += 0.004));
   } else {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
+    const controls = createPanel(el);
+    panel = controls.el;
     const buttons = names.map((name) =>
-      addButton(panel!, name, () => {
+      controls.button(name, () => {
         apply(name);
-        buttons.forEach((b) => b.classList.toggle('active', b.textContent === name));
+        buttons.forEach((b) => b.classList.toggle('btn-primary', b.textContent === name));
       }),
     );
-    buttons[2]?.classList.add('active');
+    buttons[2]?.classList.add('btn-primary');
     stage.run();
   }
 

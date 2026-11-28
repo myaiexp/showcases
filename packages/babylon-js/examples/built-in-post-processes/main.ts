@@ -16,9 +16,8 @@ import {
 } from '@babylonjs/core';
 import type { PostProcess } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { addButton, createPanel } from './controls.ts';
-import './style.css';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
@@ -69,14 +68,15 @@ const mount: Mount = (el, ctx) => {
     stage.run(() => (camera.alpha += 0.005));
   } else {
     camera.attachControl(canvas, true);
-    panel = createPanel(el);
+    const controls = createPanel(el);
+    panel = controls.el;
     const buttons = names.map((name) =>
-      addButton(panel!, name, () => {
+      controls.button(name, () => {
         select(name);
-        buttons.forEach((b) => b.classList.toggle('active', b.textContent === name));
+        buttons.forEach((b) => b.classList.toggle('btn-primary', b.textContent === name));
       }),
     );
-    buttons[0]?.classList.add('active');
+    buttons[0]?.classList.add('btn-primary');
     stage.run(() => (knot.rotation.y += 0.01));
   }
 

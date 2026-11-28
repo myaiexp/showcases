@@ -1,8 +1,8 @@
 // Fireworks from SubEmitter: a rocket particle spawns a burst system where it dies
 import { ArcRotateCamera, Color4, ParticleSystem, SubEmitter, SubEmitterType, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createFlareTexture } from '../../shared/flare.ts';
 import { createStage } from '../../shared/stage.ts';
-import { createFlareTexture } from './flare.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);

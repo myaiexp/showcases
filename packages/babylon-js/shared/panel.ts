@@ -1,4 +1,4 @@
-// Control panel under the canvas: sliders, selects, buttons, checks, readouts
+// Control panel under the canvas: sliders, selects, buttons, checks, colour pickers, readouts
 //
 // Styled inline with base.css tokens, so an example needs no style.css just for its
 // controls. Previews skip panels (cards take no pointer input), so call this only when
@@ -11,6 +11,8 @@ export interface Panel {
   select<T extends string>(label: string, options: readonly T[], value: T, onChange: (v: T) => void): HTMLSelectElement;
   button(label: string, onClick: () => void): HTMLButtonElement;
   check(label: string, checked: boolean, onChange: (on: boolean) => void): HTMLInputElement;
+  /** A colour picker; onInput gets a '#rrggbb' string. */
+  color(label: string, value: string, onInput: (hex: string) => void): HTMLInputElement;
   /** A text line for live values; set its textContent. */
   readout(text?: string): HTMLElement;
   /** Starts a new row of controls. */
@@ -94,6 +96,15 @@ export function createPanel(el: HTMLElement): Panel {
       input.addEventListener('change', () => onChange(input.checked));
       wrap.prepend(input);
       wrap.append(label);
+      return input;
+    },
+    color(label, value, onInput) {
+      const wrap = labelled(label);
+      const input = document.createElement('input');
+      input.type = 'color';
+      input.value = value;
+      input.addEventListener('input', () => onInput(input.value));
+      wrap.append(input);
       return input;
     },
     readout(text = '') {

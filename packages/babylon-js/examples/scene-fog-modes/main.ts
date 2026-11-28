@@ -9,9 +9,8 @@ import {
   Vector3,
 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
+import { createPanel } from '../../shared/panel.ts';
 import { createStage } from '../../shared/stage.ts';
-import { slider } from './controls.ts';
-import './style.css';
 
 const MODES: [string, number][] = [
   ['FOGMODE_NONE', Scene.FOGMODE_NONE],
@@ -56,31 +55,23 @@ const mount: Mount = (el, ctx) => {
 
   let panel: HTMLElement | null = null;
   const buttons: HTMLButtonElement[] = [];
-  const mark = (): void => buttons.forEach((b, i) => b.classList.toggle('on', MODES[i]![1] === scene.fogMode));
+  const mark = (): void => buttons.forEach((b, i) => b.classList.toggle('btn-primary', MODES[i]![1] === scene.fogMode));
   let auto = ctx.preview;
   if (!ctx.preview) {
-    panel = document.createElement('div');
-    panel.className = 'panel sliders';
-    const row = document.createElement('div');
-    row.className = 'buttons';
+    const controls = createPanel(el);
+    panel = controls.el;
     MODES.forEach(([name, mode]) => {
-      const b = document.createElement('button');
-      b.classList.add('btn');
-      b.textContent = name;
-      b.onclick = () => {
-        scene.fogMode = mode;
-        mark();
-      };
-      buttons.push(b);
-      row.append(b);
+      buttons.push(
+        controls.button(name, () => {
+          scene.fogMode = mode;
+          mark();
+        }),
+      );
     });
-    panel.append(
-      row,
-      slider('fogDensity (EXP, EXP2)', 0.002, 0.1, scene.fogDensity, (v) => (scene.fogDensity = v), 0.002).row,
-      slider('fogStart (LINEAR)', 0, 100, scene.fogStart, (v) => (scene.fogStart = v), 1).row,
-      slider('fogEnd (LINEAR)', 20, 200, scene.fogEnd, (v) => (scene.fogEnd = v), 1).row,
-    );
-    el.append(panel);
+    controls.row();
+    controls.slider('fogDensity (EXP, EXP2)', 0.002, 0.1, 0.002, scene.fogDensity, (v) => (scene.fogDensity = v));
+    controls.slider('fogStart (LINEAR)', 0, 100, 1, scene.fogStart, (v) => (scene.fogStart = v));
+    controls.slider('fogEnd (LINEAR)', 20, 200, 1, scene.fogEnd, (v) => (scene.fogEnd = v));
     mark();
   }
 

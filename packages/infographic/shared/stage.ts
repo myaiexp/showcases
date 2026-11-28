@@ -37,7 +37,10 @@
 //   descLineNumber (not align-horizontal / desc-line-number), and do little; there is no
 //   chart-column-grouped-simple template (category is parsed, no built-in chart uses it);
 //   syntax `stylize` accepts only rough and pattern, so gradients need an options object.
-// - No `title` line in a design block means no title is drawn.
+// - No `title` line in a design block means no title is drawn. Built-in templates are the same:
+//   every hierarchy-tree-*, hierarchy-mindmap-* and chart-wordcloud-* template (112 of 276 in
+//   0.2.20) has no design.title, so the data's title is dropped in any theme. Check
+//   getTemplate(id).design.title before expecting one.
 // - render(options) merges onto the constructor's options, not the last render: render({svg})
 //   after render(syntax) drops the data ("Incomplete options"). update() merges design,
 //   themeConfig and svg one level deep and replaces everything else.

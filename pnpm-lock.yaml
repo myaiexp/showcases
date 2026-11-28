@@ -233,7 +233,13 @@ importers:
       '@loaders.gl/gltf':
         specifier: 4.5.4
         version: 4.5.4(@loaders.gl/core@4.5.4)(texture-compressor@1.0.2)
+      '@loaders.gl/mvt':
+        specifier: 4.5.4
+        version: 4.5.4(@loaders.gl/core@4.5.4)
       '@loaders.gl/terrain':
+        specifier: 4.5.4
+        version: 4.5.4(@loaders.gl/core@4.5.4)
+      '@loaders.gl/tiles':
         specifier: 4.5.4
         version: 4.5.4(@loaders.gl/core@4.5.4)
       '@luma.gl/core':
@@ -251,6 +257,12 @@ importers:
       '@luma.gl/webgl':
         specifier: 9.4.2
         version: 9.4.2(@luma.gl/core@9.4.2)
+      '@maplibre/geojson-vt':
+        specifier: 6.3.1
+        version: 6.3.1
+      '@maplibre/vt-pbf':
+        specifier: 4.3.3
+        version: 4.3.3
       '@math.gl/core':
         specifier: 4.1.0
         version: 4.1.0

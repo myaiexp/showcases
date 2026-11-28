@@ -121,6 +121,9 @@ GitHub Pages. No service on the VPS.
   `createStage`'s device (`new Deck({device: stage.device})`) and clean up with `stage.release(deck)`:
   `Deck.finalize()` never frees the WebGL context. MapLibre examples use `shared/base-maps.ts`
   instead. No network in cards or full views: tiles, terrain and glTF are generated in code.
+  MVTLayer, tiled TerrainLayer, Tile3DLayer and WMSLayer read `https://tiles.example/...` from
+  `shared/tile-server.ts` (bytes made in code) via `loadOptions: tileLoadOptions()`;
+  `test/deck-gl-tile-server.test.ts` fails any other URL in those examples.
 - Chart.js: build on `packages/chart-js/shared/stage.ts` (`createStage`, trap list); `shared/setup.ts`
   registers everything and sets dark `Chart.defaults` once, so an example that changes defaults or
   registries restores them. Re-read `chart.options.scales.*` after `update()` (it re-merges them).

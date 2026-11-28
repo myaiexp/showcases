@@ -12,8 +12,19 @@ import './mermaid.css';
  * initialize() is page-wide. An example about a site-level setting that frontmatter cannot
  * carry (securityLevel, say) calls initialize({ ...BASE_CONFIG, ... }) and restores
  * BASE_CONFIG in its cleanup.
+ *
+ * Site-level themeVariables apply under every theme, frontmatter ones included, so only
+ * variables a single diagram type reads belong here. treeView's label and line colours
+ * fall back to black in its renderer whatever the theme, so they are lifted for the dark
+ * page; frontmatter still overrides them. Radar curves take cScale0..n, which pie, mindmap,
+ * timeline and others share, so radar examples set their own (syntax/radar.md § Theme
+ * Variables). Sankey's multiply-blended links are fixed in mermaid.css.
  */
-export const BASE_CONFIG: MermaidConfig = { startOnLoad: false, theme: 'dark' };
+export const BASE_CONFIG: MermaidConfig = {
+  startOnLoad: false,
+  theme: 'dark',
+  themeVariables: { treeView: { labelColor: '#e5e7eb', lineColor: '#64748b' } },
+};
 mermaid.initialize(BASE_CONFIG);
 
 export { mermaid };

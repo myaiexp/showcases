@@ -16,6 +16,12 @@
   max-height: 560px;
   height: auto;
 }
+/* Sankey sets mix-blend-mode: multiply inline on every link, which darkens half-transparent
+   links to near black on this dark page and has no config option. Screen is its light-on-dark
+   counterpart: overlaps still blend, brighter instead of darker. */
+.mm-diagram svg[aria-roledescription='sankey'] .link {
+  mix-blend-mode: screen !important;
+}
 /* A card is 200px tall: the SVG keeps its viewBox and scales to fit the whole box. */
 .mm-diagram-card {
   height: 100%;
