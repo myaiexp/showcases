@@ -1,0 +1,125 @@
+/* Shared vgplot chrome: dark plot background, inputs, table, card fit, ghost dot */
+.mv-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--fg-1);
+  font-size: 12px;
+}
+.mv-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+.mv-card {
+  height: 200px;
+  overflow: hidden;
+  justify-content: center;
+}
+.mv-card .mv-view {
+  transform-origin: top center;
+  max-width: none;
+}
+/* Plot sets --plot-background: white through :where(), which any class selector outranks.
+   Tips, halos and the brush read it, so it follows the stage colour. */
+.mv-stage svg,
+.mv-stage figure {
+  --plot-background: var(--bg);
+}
+.mv-stage figure {
+  margin: 0;
+}
+/* d3-brush draws its selection rect as #777 at 0.3 opacity, a grey slab on a dark page. */
+.mv-stage .selection {
+  fill: var(--accent);
+  fill-opacity: 0.16;
+  stroke: var(--accent);
+}
+.mv-stage .legend {
+  color: var(--fg-1);
+}
+/* Mosaic inputs: label + control in a row, sized like base.css inputs. */
+.mv-stage .input {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 10px 4px 0;
+}
+.mv-stage .input label {
+  color: var(--fg-2);
+}
+.mv-stage .input select,
+.mv-stage .input input[type='text'] {
+  background: var(--bg-surface);
+  color: var(--fg-1);
+  border: 1px solid var(--border, #333a46);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font: inherit;
+}
+.mv-stage .input input[type='range'] {
+  accent-color: var(--accent);
+}
+.mv-stage .input output {
+  min-width: 3em;
+  font-variant-numeric: tabular-nums;
+}
+/* Mosaic's table: scrolls inside its own box; header row sticks. */
+.mv-stage .input table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.mv-stage .input th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-surface);
+  color: var(--fg-1);
+  cursor: pointer;
+  text-align: left;
+  padding: 3px 6px;
+}
+.mv-stage .input td {
+  padding: 2px 6px;
+  border-top: 1px solid var(--border, #2a303a);
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mv-stage .input tr:hover td {
+  background: var(--bg-surface);
+}
+.mv-hint,
+.mv-readout {
+  margin: 8px 0 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  width: 100%;
+  text-align: center;
+  white-space: pre-wrap;
+}
+.mv-card .mv-readout {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  margin: 0;
+  font-size: 10px;
+  pointer-events: none;
+}
+.mv-ghost {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 2;
+}

@@ -1,0 +1,40 @@
+{
+  "license": "BSD-3-Clause (LICENSE at the root of uwdata/mosaic, which holds the docs under docs/ and the datasets they load under data/)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/uwdata/mosaic",
+      "ref": "v0.35.0",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/.vitepress/config.js",
+        "docs/**/*.md",
+        "!docs/examples",
+        "!docs/public",
+        "data/athletes.parquet",
+        "data/berlin-covid.parquet",
+        "data/bls-metro-unemployment.parquet",
+        "data/ca55-south.parquet",
+        "data/countries-110m.json",
+        "data/driving.parquet",
+        "data/earthquakes.parquet",
+        "data/flights-200k.parquet",
+        "data/metros.parquet",
+        "data/penguins.parquet",
+        "data/random-walk.parquet",
+        "data/seattle-weather.parquet",
+        "data/stocks.parquet",
+        "data/travelers.parquet",
+        "data/us-counties-10m.json",
+        "data/us-county-unemployment.parquet",
+        "data/us-president-favorability.parquet",
+        "data/walmarts.parquet",
+        "data/wind.parquet",
+        "data/wnba-half-court.parquet",
+        "data/wnba-shots-2023.parquet"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "fetched": "2026-11-28T23:05:25.893Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/uwdata/mosaic",
+      "ref": "v0.35.0",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/.vitepress/config.js",
+        "docs/**/*.md",
+        "!docs/examples",
+        "!docs/public",
+        "data/athletes.parquet",
+        "data/berlin-covid.parquet",
+        "data/bls-metro-unemployment.parquet",
+        "data/ca55-south.parquet",
+        "data/countries-110m.json",
+        "data/driving.parquet",
+        "data/earthquakes.parquet",
+        "data/flights-200k.parquet",
+        "data/metros.parquet",
+        "data/penguins.parquet",
+        "data/random-walk.parquet",
+        "data/seattle-weather.parquet",
+        "data/stocks.parquet",
+        "data/travelers.parquet",
+        "data/us-counties-10m.json",
+        "data/us-county-unemployment.parquet",
+        "data/us-president-favorability.parquet",
+        "data/walmarts.parquet",
+        "data/wind.parquet",
+        "data/wnba-half-court.parquet",
+        "data/wnba-shots-2023.parquet"
+      ],
+      "commit": "423e56887d3af18f12ec0611e764402c998af3af"
+    }
+  ],
+  "files": {
+    "repo/data/athletes.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/athletes.parquet",
+      "sha256": "4cabea7a11e6f2df9ab3ae5ccddb3b9fa3033f3a2ddfd888d429957c549781ef"
+    },
+    "repo/data/berlin-covid.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/berlin-covid.parquet",
+      "sha256": "9555f68824a7df5855e7457b55195a51e4c9dc49137f474570dbc83a12452d81"
+    },
+    "repo/data/bls-metro-unemployment.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/bls-metro-unemployment.parquet",
+      "sha256": "e08f22c2d20361a7fabe0d0c35223d3771cca7cf5a87a10d9b590cdc898b29f6"
+    },
+    "repo/data/ca55-south.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/ca55-south.parquet",
+      "sha256": "0a026d2277a39cc4d601400b08c71178c750e72ae47d29335e3d135d64fb7805"
+    },
+    "repo/data/countries-110m.json": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/countries-110m.json",
+      "sha256": "cc301d10340aafd18e2d75510620cf34b9f4b22644d05d603d72c760824ad665"
+    },
+    "repo/data/driving.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/driving.parquet",
+      "sha256": "6ceb41019f6cc865bbaca431dcd26ec0de04f7a273ef933d77f655a5315ce883"
+    },
+    "repo/data/earthquakes.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/earthquakes.parquet",
+      "sha256": "c4c935baf8ce5315eb682e89489ea60cb50fc3ef5c78c86b04722d99edb8cae7"
+    },
+    "repo/data/flights-200k.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/flights-200k.parquet",
+      "sha256": "6057fc59877fa24f0b9ece1e1807ec2709348cc7e687a871293a96b1040f4976"
+    },
+    "repo/data/metros.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/metros.parquet",
+      "sha256": "fa95a98458905fdf04694679ac2f043916a14096a814b2e0fccb27ae35781d40"
+    },
+    "repo/data/penguins.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/penguins.parquet",
+      "sha256": "8b76b6d1033bffc14bae5bc21dd7cc733c257b020275e0914fa24a94a3366c15"
+    },
+    "repo/data/random-walk.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/random-walk.parquet",
+      "sha256": "72834d0729ea8f57efdeac7aee49564d673fd3c4ed9dcb70c35c1ed0bf07d4ea"
+    },
+    "repo/data/seattle-weather.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/seattle-weather.parquet",
+      "sha256": "054d29b59337d806bccf4e66d731020d3172c94c60cfd2e44d4086c6fc036a05"
+    },
+    "repo/data/stocks.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/stocks.parquet",
+      "sha256": "d7054f1518b986b11057b3f0a316bda066919cfb60f5b8975a0417a3ac589e48"
+    },
+    "repo/data/travelers.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/travelers.parquet",
+      "sha256": "30db33998b0c8852636076ade8714ddf3b5707fc75622d91454a1f4824f9205a"
+    },
+    "repo/data/us-counties-10m.json": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/us-counties-10m.json",
+      "sha256": "145aaf5d1433352a6a1d8e86b5f149c7c653f9171baf14aaf75ee66575def1b0"
+    },
+    "repo/data/us-county-unemployment.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/us-county-unemployment.parquet",
+      "sha256": "9b2a218115164bef5d7695a49b23278508f4d0ca9ad38d46712b3f92b30a0fd3"
+    },
+    "repo/data/us-president-favorability.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/us-president-favorability.parquet",
+      "sha256": "bb8272f1c1dedb37d4f9f5d51669dff4726618706b69fdd652820836cc590562"
+    },
+    "repo/data/walmarts.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/walmarts.parquet",
+      "sha256": "d5cd1e070760f61289e69595a9692620ea9c8849d97a54daf80dcb62e4e3782e"
+    },
+    "repo/data/wind.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/wind.parquet",
+      "sha256": "b6b92cb3dd15af70fc994aa58e5026bf2de7c4830f5573c526b0e6eee25c43c0"
+    },
+    "repo/data/wnba-half-court.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/wnba-half-court.parquet",
+      "sha256": "5b2d0be289fe6f9917bc8563fd972eccc12edf48a04f309ccc36c89421f4cab3"
+    },
+    "repo/data/wnba-shots-2023.parquet": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/data/wnba-shots-2023.parquet",
+      "sha256": "af8e3ed4aac54b4418756b746266b27f3bf8509d33a57e84cfabd2cbc96624ad"
+    },
+    "repo/docs/.vitepress/config.js": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/.vitepress/config.js",
+      "sha256": "10bcb515d7ed29f5b7bce2e52514fd4a9ba9b6b60d5f4ca9d03bef98bb4d03e5"
+    },
+    "repo/docs/api/core/client.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/core/client.md",
+      "sha256": "1e62d0d6a153643e548d8aa00f8b3f4e5f3af25e097d8e73d6c6d9930a2dadc2"
+    },
+    "repo/docs/api/core/connectors.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/core/connectors.md",
+      "sha256": "0e1061c6335ce37ac5bbe99f10a600af2e8b9dad47a7cf8ec0cae4b0ce32f114"
+    },
+    "repo/docs/api/core/coordinator.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/core/coordinator.md",
+      "sha256": "04e0cbe51271f9499b79b7087b2b7b1443d27c4c46dfe0df446bc2f034145b16"
+    },
+    "repo/docs/api/core/multi-database-support.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/core/multi-database-support.md",
+      "sha256": "d0753c10286972c196a90e634c7c2baab38fde31fa8841d73de75c45e933e027"
+    },
+    "repo/docs/api/core/param.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/core/param.md",
+      "sha256": "2d35df12628c4f65ffe8990f38aea9881ef43a234b4e1737524e0def05060934"
+    },
+    "repo/docs/api/core/selection.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/core/selection.md",
+      "sha256": "3be5ccea04175983148f5e2840837eba14bea903a573af94f096bf876f0c2561"
+    },
+    "repo/docs/api/duckdb/data-server.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/duckdb/data-server.md",
+      "sha256": "a11b6f8f94a96d5e7292e5d0e169dec0e9d5187123f5c62aa6d9e0764a4e1273"
+    },
+    "repo/docs/api/duckdb/duckdb.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/duckdb/duckdb.md",
+      "sha256": "cb8c7697a843817e42bf78c9d1f2b59ee54c78b721f238db1fd826043fe5b665"
+    },
+    "repo/docs/api/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/index.md",
+      "sha256": "3fdd1fac11f1be9260651434f93202de1cf9c6d4bc5ef99ddd053ea65881f51b"
+    },
+    "repo/docs/api/inputs/menu.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/inputs/menu.md",
+      "sha256": "e1dc6c6c6df479764718fd70847dfe3aa1ed4afba5ab95175649b7c7a643c43c"
+    },
+    "repo/docs/api/inputs/search.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/inputs/search.md",
+      "sha256": "c7259c19ea5974409ba2b94f2da9b4a90712613f3102b62b66948d0917c7213e"
+    },
+    "repo/docs/api/inputs/slider.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/inputs/slider.md",
+      "sha256": "3f28240553e4444613297bf4fa2084b5108e9b86584cf2d9f97f4d323e5c7397"
+    },
+    "repo/docs/api/inputs/table.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/inputs/table.md",
+      "sha256": "1aad62eb4b0a0119408097d1cfd274f58e9970f242122818e95010157a58daae"
+    },
+    "repo/docs/api/spec/format.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/spec/format.md",
+      "sha256": "bf80d6dc205840d1ee527b7411929dc044b8e0f28463eb90e21bb2ad46112f1d"
+    },
+    "repo/docs/api/spec/parser-generators.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/spec/parser-generators.md",
+      "sha256": "862a0e10c3c34c748dadb1d44e7705d2698294fc66912e80428efd7687d82d14"
+    },
+    "repo/docs/api/sql/aggregate-functions.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/sql/aggregate-functions.md",
+      "sha256": "829aab828a7172d222b45db0d17d2ba1b97762abd437b7021f28ec3c3d7bf9bd"
+    },
+    "repo/docs/api/sql/data-loading.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/sql/data-loading.md",
+      "sha256": "a647d759770498bb4a5d4779a7f40366d67b9920b53bdf496deb341cc8c9c7f4"
+    },
+    "repo/docs/api/sql/date-functions.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/sql/date-functions.md",
+      "sha256": "459d776565d79064feac0ef1da1b06704250d227d9d03f031abb33eb939f5191"
+    },
+    "repo/docs/api/sql/expressions.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/sql/expressions.md",
+      "sha256": "44c9ca71f517124ace29452fc2fda46b257ca18e73d67fdac53c278a9531ee40"
+    },
+    "repo/docs/api/sql/operators.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/sql/operators.md",
+      "sha256": "3c32266491b9f2a0546c8291a56751623d8cf2299bbaf4d380f38288ef2cf5f3"
+    },
+    "repo/docs/api/sql/queries.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/sql/queries.md",
+      "sha256": "e673036a491835336ef815f0cbd0cb5a652a333b24699f329bf661f5bfb07598"
+    },
+    "repo/docs/api/sql/window-functions.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/sql/window-functions.md",
+      "sha256": "2d88820099158910bc64103266f3b3c34fbcbf4cae62de4c96f5530f0be8a811"
+    },
+    "repo/docs/api/vgplot/attributes.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/vgplot/attributes.md",
+      "sha256": "1e5ac387e16c042abb0a99f6734cd96b8b9937d10d82cd61f0ec7b97d9fd70e3"
+    },
+    "repo/docs/api/vgplot/context.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/vgplot/context.md",
+      "sha256": "c7fd2845d6d8edadd1d94861ca5f58681eef713c4dd340838f1a10eb7c8f7639"
+    },
+    "repo/docs/api/vgplot/interactors.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/vgplot/interactors.md",
+      "sha256": "cca9c17b8832eb56e45b9ccc8a3a3f70c10317d6540dd4fcfdbcdad4705f18c6"
+    },
+    "repo/docs/api/vgplot/layout.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/vgplot/layout.md",
+      "sha256": "b57f9c6429ca8c6c7b0a93076e8662761abb196179989e0dfe736f8d8b83217e"
+    },
+    "repo/docs/api/vgplot/legends.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/vgplot/legends.md",
+      "sha256": "fc7970c110204abd5636ed816d3cf650eff0904be9cba471d67930d080e81aa3"
+    },
+    "repo/docs/api/vgplot/marks.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/vgplot/marks.md",
+      "sha256": "c86421b5e6880a7ccaafd4d2d0e50b4f70a2e45256a71f9203ba69a18056cacd"
+    },
+    "repo/docs/api/vgplot/plot.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/api/vgplot/plot.md",
+      "sha256": "cc6e3a3f3f853a296d3146968d66897798adbcba350442316da053c2b5eb7532"
+    },
+    "repo/docs/core/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/core/index.md",
+      "sha256": "f87050e6a9a09f058a921c9de4591203a9ea8d6077365d29364b915a1c1f708c"
+    },
+    "repo/docs/duckdb/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/duckdb/index.md",
+      "sha256": "b9f7cb37afce4252b46e831560d52478acc20594717e8110f8a9f4ccb8c16730"
+    },
+    "repo/docs/get-started/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/get-started/index.md",
+      "sha256": "0ca0bf783a2771db6534b68026c9b4757ee3f611c862dca112be9a677ebc1933"
+    },
+    "repo/docs/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/index.md",
+      "sha256": "78fdc5327c1091d3fd48f1cea31ebcf26ea4c07f8eaa345ab9ad1aa9fe1cbd12"
+    },
+    "repo/docs/inputs/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/inputs/index.md",
+      "sha256": "a0d693b94ad3e0c0ece1fdd02dccadebe478b8881b9295e6a61acd09b9e188db"
+    },
+    "repo/docs/jupyter/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/jupyter/index.md",
+      "sha256": "d2a83e33911182b130dad464528fc5419e2d26373ed0f64f76df8cae7a0c2819"
+    },
+    "repo/docs/plot/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/plot/index.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/docs/server/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/server/index.md",
+      "sha256": "375df79176c724940277916d239f11ec9375b4bd44282088dfe1d9644cc3c3de"
+    },
+    "repo/docs/spec/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/spec/index.md",
+      "sha256": "8be764722eb6f5e4935e8aa0444798025b380ab307132d2af5f3cc7cbb6e90e0"
+    },
+    "repo/docs/sql/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/sql/index.md",
+      "sha256": "4d399cc4206bb0968c02f622ba7d89f30cce1361f2ac8ddb12b0f360060158ab"
+    },
+    "repo/docs/vgplot/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/vgplot/index.md",
+      "sha256": "3d966db61011087a4aea182181182ae9ba40db81b6f44d8fbfcaabe805a54ce1"
+    },
+    "repo/docs/web-clients/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/web-clients/index.md",
+      "sha256": "21f5ae63c17151f4a59dfe8e4541e07f78f6b3f22f9aed2616f9899cc3153fc7"
+    },
+    "repo/docs/what-is-mosaic/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/what-is-mosaic/index.md",
+      "sha256": "4adaf731804a4d6017aee1e1afeaa33586c2229a115c9427c78fc7e8a46ae0f9"
+    },
+    "repo/docs/why-mosaic/index.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/docs/why-mosaic/index.md",
+      "sha256": "9e9a9ffc36a7eb9c14472ea0a1bce41a5afcb65a849fe814f91a3f0cdc107164"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/LICENSE",
+      "sha256": "1c0f0e462ae9a0c7688bb8c407a8bf3df990c3c0210390cc9ebcdab9242e18e0"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/uwdata/mosaic/blob/423e56887d3af18f12ec0611e764402c998af3af/README.md",
+      "sha256": "8d2bcce33b29929b0bc0fb8ae9fe6ae9def4ce1e504665ae235569d8320ffa02"
+    }
+  }
+}
