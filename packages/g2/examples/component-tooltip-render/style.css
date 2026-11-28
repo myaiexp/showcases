@@ -1,0 +1,27 @@
+/* Custom tooltip body: a dark card with one row per item */
+[data-example='g2/component-tooltip-render'] {
+  .penguin-tip {
+    padding: 8px 10px;
+    border: 1px solid #f4bb51;
+    border-radius: 6px;
+    background: #18181b;
+    color: var(--fg-1);
+    font-size: 12px;
+    display: grid;
+    gap: 3px;
+    min-width: 150px;
+  }
+  .penguin-tip div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .penguin-tip i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .penguin-tip b {
+    margin-left: auto;
+  }
+}

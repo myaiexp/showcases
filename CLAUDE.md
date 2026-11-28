@@ -269,6 +269,11 @@ GitHub Pages. No service on the VPS.
   fixed design size with `scaleX/scaleY: 'auto'` and loop it with `stage.play(player)`, which builds a fresh Story and Player
   from a copy of the DSL every loop (a replayed story keeps the last run's state), so read `stage.current()`, not a held
   `player`. It brings its own VChart 2.0; pictures come from `shared/images.ts` (`test/vstory-offline.test.ts`).
+- AntV G2: build on `packages/g2/shared/stage.ts` (`mountChart`; traps in `shared/traps.md`):
+  `stage.own(new Chart({ container: stage.container, autoFit: true, theme: 'classicDark' }))` and the whole
+  `chart.options({...})` in main.ts; keyframe children need their own theme. Data comes from `shared/data.ts`
+  (the repo's test datasets the docs fetch from their CDN); `test/g2-offline.test.ts` fails any URL. Cards drive
+  interactions with `chart.emit(...)` or `shared/ghost.ts` (PointerEvents on the canvas).
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

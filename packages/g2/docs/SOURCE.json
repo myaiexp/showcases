@@ -1,0 +1,20 @@
+{
+  "license": "MIT (LICENSE at the root of antvis/G2, which holds the docs under site/docs/ and the datasets under __tests__/data/)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/antvis/G2",
+      "ref": "v5.4.8",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "site/.dumirc.ts",
+        "site/docs/**/*.en.md",
+        "__tests__/data/*.csv",
+        "__tests__/data/*.json",
+        "__tests__/data/*.tsv"
+      ]
+    }
+  ]
+}
