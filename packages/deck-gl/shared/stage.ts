@@ -76,6 +76,28 @@ import type { MountContext } from '@/types.ts';
  *   getElevationValue or custom aggregator is set: pass gpuAggregation: false.
  * - A standalone Attribute (outside a layer) needs noAlloc: true plus setData(), and
  *   delete() on cleanup.
+ * - MVTLayer, tiled TerrainLayer, Tile3DLayer and WMSLayer load through the pretend server in
+ *   shared/tile-server.ts (tiles.example, bytes made in code): give them `loadOptions:
+ *   tileLoadOptions()` (shared/tile-loaders.ts; mvtLoadOptions() and terrainTileLoadOptions()
+ *   add the bundled loader worker, which would otherwise come from unpkg). The function goes
+ *   in twice, top-level `fetch` and `core.fetch`: a layer's default fetch prop rewrites
+ *   core.fetch to { signal } on every abortable request (tiles), and a WMS data source reads
+ *   only core.fetch. A request to any other host is refused, and a stray one shows in the
+ *   console as ERR_NAME_NOT_RESOLVED.
+ * - MVTLayer: getRenderedFeatures() is a pick, so the layer must be pickable, and with the
+ *   default binary: true it returns almost no polygons (lines and points are fine): use
+ *   binary: false. highlightedFeatureId matches every layer, so ids must be unique across
+ *   layers; tiles without feature ids need uniqueIdProperty.
+ * - TerrainLayer sets its own onViewportLoad on the inner TileLayer: count tiles with
+ *   onTileLoad / onTileUnload. A flat tile is wasted work: set `extent` to the data's bounds.
+ * - WMSLayer waits 500 ms after the last viewport change before asking for an image, so a view
+ *   that drifts every frame never gets one: a card steps the view (and the layers) on a timer.
+ *   Only the 'wms' service type exists in 9.4 (the docs' 'template' is not implemented). The
+ *   image arrives in the viewport's bounds, so layers paint on a transparent background.
+ * - Tile3DLayer: a tile's `transform` maps its local east-north-up metres to ECEF, glTF is
+ *   Y-up (x east, y up, -z north) and the loader rotates it, bounding volumes are boxes in
+ *   local metres. A pnts tile's POSITION reaches getPointColor as a bare Float32Array
+ *   (info.data.attributes.POSITION), and colours in the tile win over getPointColor.
  */
 
 /** Stage heights: a gallery card is 200px; the full view gets room to explore. */
