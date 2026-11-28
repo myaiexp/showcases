@@ -11,15 +11,15 @@ const mount: Mount = (el, ctx) => {
   stage.own(scope);
   const { Path, Color, Group } = paper;
 
-  // The source shape: a five-point star whose points breathe over time.
+  // The source shape: a seven-point star whose points breathe over time. It stays a polygon:
+  // offsetting curved segments costs several times more, and round joins smooth the rings anyway.
   const star = new Path.Star({ center: [280, 200], points: 7, radius1: 60, radius2: 120 });
-  star.smooth({ type: 'catmull-rom', factor: 0.4 });
   star.strokeColor = new Color('white');
   star.strokeWidth = 2.5;
   const base = star.segments.map((s) => s.point.clone());
 
   const rings = new Group();
-  const distances = [-40, -25, -12, 14, 30, 48, 68];
+  const distances = [-36, -18, 14, 32, 52, 74];
   let join: 'miter' | 'round' | 'bevel' = 'round';
 
   scope.view.onFrame = (event: { time: number }) => {

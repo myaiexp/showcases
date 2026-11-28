@@ -12,6 +12,18 @@ export default definePackage({
   docsUrl: 'http://paperjs.org/reference/',
   repo: 'https://github.com/paperjs/paper.js',
   added: '2026-11-28',
+  // The Showcase opens on what is new and striking in 0.17: text flow, stroke profiles, offsets.
+  lead: [
+    'text-around-a-moon',
+    'calligraphy-ribbon',
+    'boolean-mandala',
+    'living-pattern',
+    'words-on-a-wave',
+    'offset-contours',
+    'shattered-dashes',
+    'halftone-sunset',
+    'pointer-creature',
+  ],
   // Showcase first, then the tutorials' chapter order, then reference-only areas (most new in 0.17).
   sections: [
     'Showcase',
