@@ -1,5 +1,5 @@
 // PolygonGraphics: a hierarchy with two holes, extrudedHeight and an outline
-import { Cartesian3, CesiumWidget, Color, HeadingPitchRange, PolygonHierarchy } from 'cesium';
+import { Cartesian3, CesiumWidget, Color, ConstantProperty, HeadingPitchRange, PolygonHierarchy } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -31,9 +31,9 @@ const mount: Mount = (el, ctx) => {
   widget.camera.lookAt(Cartesian3.fromDegrees(10, 47), new HeadingPitchRange(0, -0.7, stage.preview ? 2.6e6 : 2.1e6));
   stage.loop((dt, t) => {
     widget.camera.rotateRight(dt * 0.15);
-    if (stage.preview) poly.polygon!.extrudedHeight = (120000 + 100000 * Math.sin(t)) as never;
+    if (stage.preview) poly.polygon!.extrudedHeight = new ConstantProperty(120000 + 100000 * Math.sin(t));
   });
-  if (stage.bar) slider(stage.bar, 'extrudedHeight (km)', [0, 500, 10], 200, (v) => (poly.polygon!.extrudedHeight = (v * 1000) as never));
+  if (stage.bar) slider(stage.bar, 'extrudedHeight (km)', [0, 500, 10], 200, (v) => (poly.polygon!.extrudedHeight = new ConstantProperty(v * 1000)));
   return () => stage.dispose();
 };
 

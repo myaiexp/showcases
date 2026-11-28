@@ -1,11 +1,14 @@
 // A custom imagery provider: requestImage paints a Mandelbrot tile to a canvas
-import { Cartesian3, CesiumWidget, Event, GeographicTilingScheme, Rectangle } from 'cesium';
+import { Cartesian3, CesiumWidget, Event, GeographicTilingScheme, ImageryProvider, Rectangle } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
 import { slider } from '../../shared/controls.ts';
 
 /** The members Cesium reads from any ImageryProvider; requestImage returns a canvas. */
+/** The typings model ImageryProvider as a class, so a hand-written provider needs this one cast. */
+const asProvider = (p: MandelbrotProvider): ImageryProvider => p as unknown as ImageryProvider;
+
 class MandelbrotProvider {
   readonly tilingScheme = new GeographicTilingScheme();
   readonly rectangle = Rectangle.fromDegrees(-180, -90, 180, 90);
@@ -15,7 +18,7 @@ class MandelbrotProvider {
   readonly maximumLevel = 6;
   readonly tileDiscardPolicy = undefined;
   readonly errorEvent = new Event();
-  readonly credit = undefined as never;
+  readonly credit = undefined;
   readonly proxy = undefined;
   readonly hasAlphaChannel = true;
   iterations = 40;
@@ -60,7 +63,7 @@ const mount: Mount = (el, ctx) => {
   const widget = stage.own(new CesiumWidget(stage.container, { baseLayer: naturalEarth(), creditContainer: stage.credits }));
   const provider = new MandelbrotProvider();
   // Any object with the provider's members works; the layer asks it for each tile.
-  widget.imageryLayers.addImageryProvider(provider as never);
+  widget.imageryLayers.addImageryProvider(asProvider(provider));
   widget.camera.setView({ destination: Cartesian3.fromDegrees(-20, 5, stage.preview ? 16e6 : 11e6) });
   stage.loop((_dt, t) => {
     if (stage.preview) widget.camera.setView({ destination: Cartesian3.fromDegrees(-20 + 25 * Math.sin(t * 0.3), 5, 9e6 + 5e6 * Math.sin(t * 0.2)) });
@@ -71,7 +74,7 @@ const mount: Mount = (el, ctx) => {
       provider.iterations = v;
       const old = layers.get(layers.length - 1);
       layers.remove(old);
-      layers.addImageryProvider(provider as never);
+      layers.addImageryProvider(asProvider(provider));
     });
   }
   return () => stage.dispose();

@@ -17,7 +17,7 @@ const mount: Mount = (el, ctx) => {
     const r = 100000 + 60000 * Math.sin(seconds(time) * 3);
     return Cartesian3.clone(new Cartesian3(r, r, r), result);
   }, false);
-  widget.entities.add({ position, ellipsoid: { radii: radii as never, material: Color.ORANGE.withAlpha(0.85) } });
+  widget.entities.add({ position, ellipsoid: { radii, material: Color.ORANGE.withAlpha(0.85) } });
   widget.camera.setView({ destination: Cartesian3.fromDegrees(10, 36, stage.preview ? 2.4e6 : 2e6), orientation: { heading: 0, pitch: -1.0, roll: 0 } });
   if (stage.bar) slider(stage.bar, 'speed', [0, 4, 0.1], speed, (v) => (speed = v));
   return () => stage.dispose();

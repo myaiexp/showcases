@@ -46,7 +46,9 @@ const mount: Mount = (el, ctx) => {
     stage.every(800, (i) => {
       const [type, modifier, key] = script[i % script.length]!;
       const at = new Cartesian2(w * (0.2 + 0.6 * ((i * 0.31) % 1)), 60 + ((i * 47) % 120));
-      handler.getInputAction(type, modifier)?.({ [key]: at } as never);
+      // The typings declare the action's argument as an intersection of every event shape: one cast to a plain callback.
+      const action = handler.getInputAction(type, modifier) as ((e: object) => void) | undefined;
+      action?.(key === 'endPosition' ? { startPosition: at, endPosition: at } : { position: at });
     });
   } else {
     hud.text('Move, click, shift-click,\nright-click or double-click');

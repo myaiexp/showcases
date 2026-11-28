@@ -1,5 +1,5 @@
 // GeoJsonDataSource.load of a TopoJSON topology: countries filled by id
-import { Cartesian3, CesiumWidget, Color, ConstantProperty, GeoJsonDataSource } from 'cesium';
+import { Cartesian3, CesiumWidget, Color, ColorMaterialProperty, ConstantProperty, GeoJsonDataSource } from 'cesium';
 import countries from 'world-atlas/countries-110m.json';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
@@ -29,7 +29,7 @@ const mount: Mount = (el, ctx) => {
       }
       if (!entity.polygon) continue;
       const n = [...String(entity.name ?? entity.id)].reduce((a, c) => a + c.charCodeAt(0), 0);
-      entity.polygon.material = Color.fromHsl((n % 36) / 36, 0.6, 0.5, 0.75) as never;
+      entity.polygon.material = new ColorMaterialProperty(Color.fromHsl((n % 36) / 36, 0.6, 0.5, 0.75));
       entity.polygon.extrudedHeight = new ConstantProperty(((n * 7919) % 12) * 40000);
     }
     widget.dataSources.add(ds);

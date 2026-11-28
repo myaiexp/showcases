@@ -1,5 +1,5 @@
 // requestRenderMode: the viewer draws only when the scene changes
-import { Cartesian3, Color, Viewer } from 'cesium';
+import { Cartesian3, Color, ConstantProperty, Viewer } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -35,7 +35,7 @@ const mount: Mount = (el, ctx) => {
   let flip = false;
   const blink = (): void => {
     flip = !flip;
-    dot.point!.color = (flip ? Color.LIME : Color.RED) as never;
+    dot.point!.color = new ConstantProperty(flip ? Color.LIME : Color.RED);
     viewer.scene.requestRender();
   };
   stage.every(1500, blink);

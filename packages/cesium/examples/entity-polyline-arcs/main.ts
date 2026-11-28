@@ -1,7 +1,5 @@
 // PolylineGraphics arcType and materials: geodesic
-import {
-  ArcType, Cartesian3, CesiumWidget, Color, PolylineArrowMaterialProperty, PolylineDashMaterialProperty, PolylineGlowMaterialProperty,
-} from 'cesium';
+import { ArcType, Cartesian3, CesiumWidget, Color, MaterialProperty, PolylineArrowMaterialProperty, PolylineDashMaterialProperty, PolylineGlowMaterialProperty } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -12,7 +10,7 @@ const mount: Mount = (el, ctx) => {
   const widget = stage.own(new CesiumWidget(stage.container, { baseLayer: naturalEarth(), creditContainer: stage.credits, shouldAnimate: true }));
   const london = [-0.13, 51.5] as const;
   const tokyo = [139.7, 35.7] as const;
-  const line = (arcType: ArcType, material: never): ReturnType<typeof widget.entities.add> =>
+  const line = (arcType: ArcType, material: MaterialProperty): ReturnType<typeof widget.entities.add> =>
     widget.entities.add({
       polyline: {
         positions: Cartesian3.fromDegreesArray([...london, ...tokyo]),
@@ -22,9 +20,9 @@ const mount: Mount = (el, ctx) => {
       },
     });
   // GEODESIC follows the great circle, RHUMB keeps a constant compass bearing, NONE is a straight chord through space.
-  const geodesic = line(ArcType.GEODESIC, new PolylineGlowMaterialProperty({ glowPower: 0.3, color: Color.ORANGE }) as never);
-  const rhumb = line(ArcType.RHUMB, new PolylineDashMaterialProperty({ color: Color.CYAN, dashLength: 20 }) as never);
-  const none = line(ArcType.NONE, new PolylineArrowMaterialProperty(Color.LIME) as never);
+  const geodesic = line(ArcType.GEODESIC, new PolylineGlowMaterialProperty({ glowPower: 0.3, color: Color.ORANGE }));
+  const rhumb = line(ArcType.RHUMB, new PolylineDashMaterialProperty({ color: Color.CYAN, dashLength: 20 }));
+  const none = line(ArcType.NONE, new PolylineArrowMaterialProperty(Color.LIME));
   const arcs = { GEODESIC: geodesic, RHUMB: rhumb, NONE: none };
   for (const [lon, lat] of [london, tokyo]) widget.entities.add({ position: Cartesian3.fromDegrees(lon, lat), point: { pixelSize: 9, color: Color.WHITE } });
   widget.camera.setView({ destination: Cartesian3.fromDegrees(65, 55, stage.preview ? 2.2e7 : 1.6e7) });

@@ -1,8 +1,6 @@
 // SampledPositionProperty.setInterpolationOptions: the same five samples
-import {
-  Cartesian3, CesiumWidget, ClockRange, Color, HermitePolynomialApproximation, JulianDate, LagrangePolynomialApproximation, LinearApproximation,
-  SampledPositionProperty,
-} from 'cesium';
+import { Cartesian3, CesiumWidget, ClockRange, Color, HermitePolynomialApproximation, JulianDate, LagrangePolynomialApproximation, LinearApproximation, SampledPositionProperty } from 'cesium';
+import type { InterpolationAlgorithm } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -16,11 +14,11 @@ const mount: Mount = (el, ctx) => {
 
   const lons = [0, 4, 8, 12, 16];
   const lats = [46, 50, 46, 50, 46];
-  const make = (algorithm: unknown, degree: number, color: Color, dy: number): void => {
+  const make = (algorithm: InterpolationAlgorithm, degree: number, color: Color, dy: number): void => {
     const position = new SampledPositionProperty();
     lons.forEach((lon, i) => position.addSample(JulianDate.addSeconds(start, i * 10, new JulianDate()), Cartesian3.fromDegrees(lon, lats[i]! + dy, 100000)));
     // Linear joins samples with straight lines; Lagrange and Hermite fit smooth polynomials through them.
-    position.setInterpolationOptions({ interpolationAlgorithm: algorithm as never, interpolationDegree: degree });
+    position.setInterpolationOptions({ interpolationAlgorithm: algorithm, interpolationDegree: degree });
     widget.entities.add({
       position,
       point: { pixelSize: 12, color },

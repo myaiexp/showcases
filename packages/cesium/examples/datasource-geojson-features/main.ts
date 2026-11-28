@@ -1,5 +1,5 @@
 // GeoJsonDataSource.load of an inline FeatureCollection: points
-import { Cartesian3, CesiumWidget, Color, ConstantProperty, GeoJsonDataSource, HeadingPitchRange } from 'cesium';
+import { Cartesian3, CesiumWidget, Color, ColorMaterialProperty, ConstantProperty, GeoJsonDataSource, HeadingPitchRange } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -35,7 +35,7 @@ const mount: Mount = (el, ctx) => {
       for (const e of ds.entities.values) {
         const color = e.properties?.color?.getValue();
         if (e.polygon && color) {
-          e.polygon.material = Color.fromCssColorString(color).withAlpha(0.8) as never;
+          e.polygon.material = new ColorMaterialProperty(Color.fromCssColorString(color).withAlpha(0.8));
           e.polygon.extrudedHeight = new ConstantProperty(e.properties?.height?.getValue());
         }
       }

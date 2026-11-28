@@ -1,5 +1,5 @@
 // CzmlDataSource.load of an inline CZML array: a document clock, a moving
-import { Cartesian3, CesiumWidget, CzmlDataSource } from 'cesium';
+import { Cartesian3, CesiumWidget, ConstantProperty, CzmlDataSource } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -40,7 +40,7 @@ const mount: Mount = (el, ctx) => {
     widget.clock.currentTime = ds.clock!.currentTime.clone();
     widget.clock.clockRange = ds.clock!.clockRange;
     widget.clock.multiplier = stage.preview ? 4 : 2;
-    if (stage.bar) toggle(stage.bar, 'Path', true, (v) => (ds.entities.getById('flight')!.path!.show = v as never));
+    if (stage.bar) toggle(stage.bar, 'Path', true, (v) => (ds.entities.getById('flight')!.path!.show = new ConstantProperty(v)));
   });
   return () => stage.dispose();
 };

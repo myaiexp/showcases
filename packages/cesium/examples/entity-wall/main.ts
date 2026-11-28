@@ -1,12 +1,5 @@
 // WallGraphics: a curtain with varying top and bottom heights and a stripe
-import {
-  Cartesian3,
-  CesiumWidget,
-  Color,
-  HeadingPitchRange,
-  StripeMaterialProperty,
-  StripeOrientation,
-} from 'cesium';
+import { Cartesian3, CesiumWidget, Color, ConstantProperty, HeadingPitchRange, StripeMaterialProperty, StripeOrientation } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -28,7 +21,7 @@ const mount: Mount = (el, ctx) => {
         oddColor: Color.fromCssColorString('#264653'),
         repeat: 12,
         orientation: StripeOrientation.HORIZONTAL,
-      }) as never,
+      }),
       outline: true,
       outlineColor: Color.WHITE,
     },
@@ -37,7 +30,7 @@ const mount: Mount = (el, ctx) => {
   // would circle the Earth's centre and carry the subject out of view).
   widget.camera.lookAt(Cartesian3.fromDegrees(3, 44), new HeadingPitchRange(0, -0.55, stage.preview ? 2.4e6 : 2e6));
   stage.loop((dt) => widget.camera.rotateRight(dt * 0.12));
-  if (stage.bar) slider(stage.bar, 'Floor (km)', [0, 80, 5], 20, (v) => (wall.wall!.minimumHeights = lons.map(() => v * 1000) as never));
+  if (stage.bar) slider(stage.bar, 'Floor (km)', [0, 80, 5], 20, (v) => (wall.wall!.minimumHeights = new ConstantProperty(lons.map(() => v * 1000))));
   return () => stage.dispose();
 };
 

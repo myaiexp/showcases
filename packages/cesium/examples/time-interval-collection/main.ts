@@ -23,7 +23,7 @@ const mount: Mount = (el, ctx) => {
   widget.entities.add({
     position: Cartesian3.fromDegrees(10, 46, 0),
     ellipse: { semiMajorAxis: 500000, semiMinorAxis: 500000, material: new ColorMaterialProperty(colour), height: 0, outline: true },
-    label: { text: word as never, font: 'bold 30px sans-serif', showBackground: true },
+    label: { text: word, font: 'bold 30px sans-serif', showBackground: true },
   });
   widget.camera.setView({ destination: Cartesian3.fromDegrees(10, 36, stage.preview ? 2.6e6 : 2.2e6), orientation: { heading: 0, pitch: -1.0, roll: 0 } });
   return () => stage.dispose();

@@ -1,5 +1,5 @@
 // LabelGraphics: fill and outline styles, background, scale, origin and font
-import { Cartesian2, Cartesian3, CesiumWidget, Color, HorizontalOrigin, LabelStyle, VerticalOrigin } from 'cesium';
+import { Cartesian2, Cartesian3, CesiumWidget, Color, ConstantProperty, HorizontalOrigin, LabelStyle, VerticalOrigin } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -15,7 +15,7 @@ const mount: Mount = (el, ctx) => {
     { text: 'BOTH', lon: 20, lat: 45, style: LabelStyle.FILL_AND_OUTLINE, fillColor: Color.GOLD, outlineColor: Color.BLACK, outlineWidth: 4 },
   ];
   for (const l of labels) {
-    widget.entities.add({ position: Cartesian3.fromDegrees(l.lon, l.lat), label: { ...base, font: 'bold 28px sans-serif', ...l } as never });
+    widget.entities.add({ position: Cartesian3.fromDegrees(l.lon, l.lat), label: { ...base, font: 'bold 28px sans-serif', ...l } });
   }
   const boxed = widget.entities.add({
     position: Cartesian3.fromDegrees(0, 30),
@@ -36,9 +36,9 @@ const mount: Mount = (el, ctx) => {
   });
   widget.camera.setView({ destination: Cartesian3.fromDegrees(0, 30, stage.preview ? 1.5e7 : 1.2e7) });
   stage.loop((_dt, t) => {
-    if (stage.preview) boxed.label!.scale = (1 + 0.3 * Math.sin(t * 2)) as never;
+    if (stage.preview) boxed.label!.scale = new ConstantProperty(1 + 0.3 * Math.sin(t * 2));
   });
-  if (stage.bar) toggle(stage.bar, 'showBackground', true, (v) => (boxed.label!.showBackground = v as never));
+  if (stage.bar) toggle(stage.bar, 'showBackground', true, (v) => (boxed.label!.showBackground = new ConstantProperty(v)));
   return () => stage.dispose();
 };
 

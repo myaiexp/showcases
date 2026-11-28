@@ -1,5 +1,5 @@
 // PathGraphics leadTime and trailTime: how much of an orbit is drawn behind
-import { Cartesian3, CesiumWidget, ClockRange, Color, JulianDate, PolylineGlowMaterialProperty, SampledPositionProperty } from 'cesium';
+import { Cartesian3, CesiumWidget, ClockRange, Color, ConstantProperty, JulianDate, PolylineGlowMaterialProperty, SampledPositionProperty } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -22,14 +22,14 @@ const mount: Mount = (el, ctx) => {
     position,
     point: { pixelSize: 10, color: Color.WHITE },
     // The path draws trailTime seconds behind and leadTime ahead of the current time.
-    path: { leadTime: 30, trailTime: 60, width: 6, resolution: 2, material: new PolylineGlowMaterialProperty({ glowPower: 0.25, color: Color.CYAN }) as never },
+    path: { leadTime: 30, trailTime: 60, width: 6, resolution: 2, material: new PolylineGlowMaterialProperty({ glowPower: 0.25, color: Color.CYAN }) },
   });
   widget.camera.setView({ destination: Cartesian3.fromDegrees(20, 15, stage.preview ? 3.2e7 : 2.5e7) });
   stage.loop((dt) => widget.camera.rotateRight(dt * 0.03));
   if (stage.bar) {
-    slider(stage.bar, 'trailTime (s)', [0, 120, 5], 60, (v) => (sat.path!.trailTime = v as never));
-    slider(stage.bar, 'leadTime (s)', [0, 120, 5], 30, (v) => (sat.path!.leadTime = v as never));
-    slider(stage.bar, 'width', [1, 14, 1], 6, (v) => (sat.path!.width = v as never));
+    slider(stage.bar, 'trailTime (s)', [0, 120, 5], 60, (v) => (sat.path!.trailTime = new ConstantProperty(v)));
+    slider(stage.bar, 'leadTime (s)', [0, 120, 5], 30, (v) => (sat.path!.leadTime = new ConstantProperty(v)));
+    slider(stage.bar, 'width', [1, 14, 1], 6, (v) => (sat.path!.width = new ConstantProperty(v)));
   }
   return () => stage.dispose();
 };
