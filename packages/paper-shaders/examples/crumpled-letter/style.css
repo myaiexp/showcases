@@ -1,0 +1,15 @@
+/* Crumpled letter: handwriting-like note over the paper */
+[data-example='paper-shaders/crumpled-letter'] {
+  .note {
+    position: absolute;
+    inset: 18% 14%;
+    color: #1d2a6b;
+    font: italic 500 clamp(18px, 3.2vw, 30px) / 1.6 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', cursive;
+    transform: rotate(-3deg);
+    mix-blend-mode: multiply;
+  }
+  .ps-card .note {
+    font-size: 15px;
+    inset: 16% 10%;
+  }
+}

@@ -1,0 +1,7 @@
+/* Two shaders layered: the dot grid's element fills the gradient's */
+[data-example='paper-shaders/layered-shaders'] {
+  .top {
+    position: absolute;
+    inset: 0;
+  }
+}

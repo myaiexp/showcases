@@ -1,0 +1,15 @@
+/* Loading blobs: the counter under the metaballs */
+[data-example='paper-shaders/loading-blobs'] {
+  .pct {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8%;
+    text-align: center;
+    font: 600 20px/1 var(--font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+  .ps-card .pct {
+    font-size: 12px;
+  }
+}

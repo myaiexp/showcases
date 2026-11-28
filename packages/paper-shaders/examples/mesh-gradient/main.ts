@@ -1,4 +1,4 @@
-// Mesh Gradient: colour spots drifting under organic and vortex distortion, with its presets
+// Mesh Gradient: drifting colour spots under distortion, with its presets
 import {
   ShaderMount,
   getShaderColorFromString,

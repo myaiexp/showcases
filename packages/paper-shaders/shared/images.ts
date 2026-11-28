@@ -5,7 +5,7 @@
 // (ShaderMount throws on an image that has not finished loading). Photos are JPEG, logos
 // PNG with a transparent background, which liquid metal, gem smoke and heatmap need.
 
-export type PictureName = 'landscape' | 'stillLife' | 'poster' | 'grid';
+export type PictureName = 'landscape' | 'stillLife' | 'poster' | 'grid' | 'tiles';
 export type LogoName = 'star' | 'ring' | 'drop' | 'bolt' | 'heart' | 'letter';
 
 const urls = new Map<string, string>();
@@ -23,8 +23,9 @@ export function logoUrl(name: LogoName): string {
 export const loadPicture = (name: PictureName): Promise<HTMLImageElement> => loadImage(pictureUrl(name));
 export const loadLogo = (name: LogoName): Promise<HTMLImageElement> => loadImage(logoUrl(name));
 
-/** Loads any local URL (data: or blob:) into a decoded <img>. */
+/** Loads a local URL (data: or blob:) into a decoded <img>; any other URL is refused. */
 export async function loadImage(url: string): Promise<HTMLImageElement> {
+  if (!/^(data|blob):/.test(url)) throw new Error(`Paper Shaders gallery loads no remote images: ${url.slice(0, 60)}`);
   const img = new Image();
   img.src = url;
   await img.decode();
@@ -54,7 +55,7 @@ function rng(seed: number): () => number {
   };
 }
 
-const PAINTERS: Record<PictureName, () => string> = { landscape, stillLife, poster, grid };
+const PAINTERS: Record<PictureName, () => string> = { landscape, stillLife, poster, grid, tiles };
 
 /** Sunset over mountains and a lake, 1200×800. */
 function landscape(): string {
@@ -216,6 +217,24 @@ function grid(): string {
   g.lineTo(1024, 512);
   g.stroke();
   return c.toDataURL('image/png');
+}
+
+/** Swimming-pool mosaic: small blue tiles with a darker lane line, 1024×1024. */
+function tiles(): string {
+  const [c, g] = canvas(1024, 1024);
+  const rand = rng(11);
+  const t = 32;
+  g.fillStyle = '#d8eef5';
+  g.fillRect(0, 0, 1024, 1024);
+  for (let y = 0; y < 1024; y += t) {
+    for (let x = 0; x < 1024; x += t) {
+      const lane = x >= 448 && x < 576;
+      const l = lane ? 22 + rand() * 6 : 62 + rand() * 14;
+      g.fillStyle = `hsl(${lane ? 222 : 192 + rand() * 12} 70% ${l}%)`;
+      g.fillRect(x + 2, y + 2, t - 4, t - 4);
+    }
+  }
+  return c.toDataURL('image/jpeg', 0.9);
 }
 
 function paintLogo(name: LogoName): string {

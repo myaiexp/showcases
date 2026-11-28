@@ -45,11 +45,35 @@ What surprised us while building the gallery. Read before writing an example; ad
 - An image uniform must be a fully loaded `<img>`: ShaderMount throws "must be fully loaded"
   otherwise. `shared/images.ts` paints every picture in code and resolves decoded images. Never
   load a URL: `test/paper-shaders-offline.test.ts` fails any.
-- For an image uniform `u_image`, ShaderMount also sets `u_imageAspectRatio` itself if the
-  shader declares it; don't pass it.
+- For an image uniform `u_image`, ShaderMount also sets `u_imageAspectRatio` itself. The shared
+  vertex shader declares `u_imageAspectRatio` for *every* shader, so `stage.own()` exempts
+  `…AspectRatio` names from its missing-uniform check; don't pass them.
+- An image shader used without a picture (paper texture or water as a plain texture) still needs a
+  loaded `u_image`: the React mount swaps an empty string for `emptyPixel`, so pass
+  `await loadImage(emptyPixel)` and set `u_isImage: false` where the shader has it.
 - Image shaders the React wrapper mounts with `mipmaps={['u_image']}` need the same 9th argument
   (`['u_image']`), or minified images alias.
 - Liquid metal, gem smoke and heatmap first turn a logo into a distance-like map with
   `toProcessedLiquidMetal(url)` / `toProcessedGemSmoke(url)` / `toProcessedHeatmap(url)`, which
   resolve a PNG blob; load `URL.createObjectURL(blob)` with `loadImage()` and revoke it on dispose.
-  The logo needs a transparent background (`loadLogo()` / `logoUrl()`).
+  The logo needs a transparent background (`loadLogo()` / `logoUrl()`). `toProcessedHeatmap` reads
+  luma over a white fill, so a white logo comes out solid black: paint it black first
+  (`processedLogo()` in `shared/noise.ts` does).
+
+## Colours
+
+- `getShaderColorFromString` takes `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`, comma-separated
+  `rgb()/rgba()/hsl()/hsla()` and 3- or 4-number arrays. Space-separated CSS (`rgb(0 160 255)`)
+  and named colours (`tomato`) return the fallback grey `[0.5, 0.5, 0.5, 1]` (named ones also log
+  an error). Colour lists are fixed-size GLSL arrays: stay within the shader's `…Meta.maxColorCount`.
+
+## Presets and checking
+
+- Wrapper presets change sizing too (`fit`, scale, rotation, offsets, object vs pattern sizing), so
+  switching presets must re-send all nine sizing uniforms, not only the shader's own.
+- `getShaderNoiseTexture()` returns a new `<img>` on every call. Load it once, pass it at
+  construction, and leave `u_noiseTexture` out of later `setUniforms()` calls (each new image is
+  re-uploaded).
+- Chrome keeps about 16 live WebGL contexts per page and silently loses the oldest. A
+  `/dev/cards.html` batch with more panes than that shows early cards black while they still read
+  OK; check in batches of about 12 panes. The gallery itself runs at most 6 cards at once.

@@ -1,4 +1,4 @@
-// Paper Shaders: zero-dependency WebGL2 shader effects for backgrounds, masks and images
+// Paper Shaders: zero-dependency WebGL2 shader effects
 import { definePackage } from '@/types.ts';
 
 export default definePackage({

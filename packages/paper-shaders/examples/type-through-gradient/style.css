@@ -1,0 +1,21 @@
+/* Type cut through a gradient: a multiplied black layer with white letters */
+[data-example='paper-shaders/type-through-gradient'] {
+  .words {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4%;
+    background: #000;
+    color: #fff;
+    mix-blend-mode: multiply;
+    font: 900 clamp(48px, 11vw, 150px) / 0.88 system-ui, sans-serif;
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: pre-line;
+    outline: none;
+  }
+  .ps-card .words {
+    font-size: 84px;
+  }
+}

@@ -1,0 +1,10 @@
+/* Scrubbing with setFrame: the time readout */
+[data-example='paper-shaders/scrub-with-setframe'] {
+  .clock {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    font: 600 14px/1 var(--font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+}

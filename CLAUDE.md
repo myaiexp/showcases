@@ -258,6 +258,10 @@ GitHub Pages. No service on the VPS.
   `stage.own(new Leafer({ view: stage.view, … }))` (or `App`), which destroys it synchronously. Cards drive input with
   `stage.ghost(engine)` (the engine's own `interaction.pointerDown/Move/Up`, never DOM events) and have document key
   events off. Images come from `shared/images.ts`; `test/leafer-ui-offline.test.ts` fails any non-data: `url:`.
+- Paper Shaders (`packages/paper-shaders`): read `shared/traps.md`. Every example writes `new ShaderMount(stage.box, frag,
+  uniforms, attrs, speed, frame, stage.minPixelRatio, stage.maxPixelCount)` with *every* uniform the GLSL declares (a missing one
+  reads as 0; `stage.own()` throws in dev naming it). Presets and prop-to-uniform maps come from the vendored React wrappers.
+  Images come from `shared/images.ts`, painted in code; `test/paper-shaders-offline.test.ts` fails any URL.
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

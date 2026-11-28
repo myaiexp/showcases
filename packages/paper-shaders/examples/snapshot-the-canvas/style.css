@@ -1,0 +1,21 @@
+/* Snapshots: a strip of stills along the bottom */
+[data-example='paper-shaders/snapshot-the-canvas'] {
+  .strip {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    gap: 6px;
+  }
+  .strip img {
+    width: 15%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 2px solid #fff;
+    border-radius: 4px;
+  }
+  .ps-card .strip img {
+    width: 28%;
+  }
+}

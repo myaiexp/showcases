@@ -1,0 +1,17 @@
+/* Retro dithered planet: a pixel-font HUD over the shader */
+[data-example='paper-shaders/retro-dither-planet'] {
+  .hud {
+    position: absolute;
+    inset: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: #9bbc0f;
+    font: 700 14px/1 var(--font-mono, monospace);
+    letter-spacing: 0.15em;
+  }
+  .ps-card .hud {
+    font-size: 9px;
+    inset: 8px 10px;
+  }
+}
