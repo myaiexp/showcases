@@ -262,6 +262,10 @@ GitHub Pages. No service on the VPS.
   uniforms, attrs, speed, frame, stage.minPixelRatio, stage.maxPixelCount)` with *every* uniform the GLSL declares (a missing one
   reads as 0; `stage.own()` throws in dev naming it). Presets and prop-to-uniform maps come from the vendored React wrappers.
   Images come from `shared/images.ts`, painted in code; `test/paper-shaders-offline.test.ts` fails any URL.
+- VStory: build on `packages/vstory/shared/stage.ts` (`createStage`; traps in `shared/traps.md`). Write each story at a
+  fixed design size with `scaleX/scaleY: 'auto'` and loop it with `stage.play(player)`, which builds a fresh Story and Player
+  from a copy of the DSL every loop (a replayed story keeps the last run's state), so read `stage.current()`, not a held
+  `player`. It brings its own VChart 2.0; pictures come from `shared/images.ts` (`test/vstory-offline.test.ts`).
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

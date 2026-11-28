@@ -1,4 +1,4 @@
-// VStory stage: a story container, transport controls, side panel and cleanup
+// VStory stage: a story container, looping playback, side panel and cleanup
 //
 // Traps found while building against @visactor/vstory 0.0.26 are in ./traps.md (add to it).
 // The ones every example meets:
@@ -6,11 +6,17 @@
 //   `scaleX: 'auto', scaleY: 'auto'`, scales the whole layer to fit its container. Write every
 //   story at a fixed design size with both set to 'auto', so a 260×200 card and a wide full view
 //   show the same composition. The container must already have its size: `stage.dom` does.
+// - A story played a second time is not the story played the first time: story.reset() leaves
+//   characters as the last run left them (a caption shows before its appear, a bar keeps its
+//   height). `stage.play()` therefore loops by building a new Story and Player from a copy of
+//   the DSL each time, so every run is a first run. Code that needs the live pair after the
+//   first loop reads `stage.current()`.
 // - `story.release()` releases its player and canvas; the stage releases owned stories on
-//   cleanup. Release the story, not only the player, or the canvas stage keeps rendering.
-import { registerAll, type IPlayer, type IStory } from '@visactor/vstory';
+//   cleanup.
+import { Player, Story, registerAll, VUtils, type IPlayer, type IStory, type IStoryDSL } from '@visactor/vstory';
 import { h } from '@/ui/dom.ts';
 import type { MountContext } from '@/types.ts';
+import { wireTransport, type Live } from './transport.ts';
 import './stage.css';
 
 export interface StageOptions {
@@ -38,18 +44,19 @@ export interface Stage {
   root: HTMLDivElement;
   /**
    * Call right after `new Story(...)`: released on cleanup. Pass the player as the second
-   * argument to wire it to the transport bar.
+   * argument to make this the stage's current story (transport bar, `play`, `current`).
    */
   own<T extends Releasable>(thing: T, player?: IPlayer): T;
-  /** Releases an owned story now, for examples that rebuild one. */
+  /** Releases an owned story now, for examples that rebuild one themselves. */
   release(thing: Releasable): void;
   /**
-   * Plays once (`player.play(0)`); on the player's 'end' event keeps advancing it with
-   * tickTo() for `hold` ms (so animations still running at totalTime finish), then plays
-   * again. play(1) restarts the moment the last action ends, so a looping card would never
-   * show the finished story.
+   * Plays the current story once; on the player's 'end' event keeps advancing it with tickTo()
+   * for `hold` ms (so animations still running at totalTime finish), then plays a fresh copy.
+   * player.play(1) would restart the moment the last action ends, on reset characters.
    */
   play(player: IPlayer, hold?: number): void;
+  /** The story and player playing now (a new pair after every loop). */
+  current(): { story: IStory; player: IPlayer } | null;
   every(ms: number, fn: () => void): void;
   after(ms: number, fn: () => void): void;
   onDispose(fn: () => void): void;
@@ -89,6 +96,55 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   const timers: number[] = [];
   const disposers: (() => void)[] = [];
   let disposed = false;
+  let live: Live | null = null;
+  let hold = 2500;
+  let raf = 0;
+
+  const setLive = (story: IStory, player: IPlayer, dsl: IStoryDSL | null): void => {
+    live = { story, player, dsl };
+    // For checks from a browser console: document.querySelector('.vs-stage').__vs
+    Object.assign(root, { __vs: live });
+  };
+
+  /** On 'end', keep ticking through the hold, then start a fresh copy. */
+  const loopOnEnd = (player: IPlayer): void => {
+    player.on('end', () => {
+      const endAt = player.currentTime;
+      const start = performance.now();
+      const step = (): void => {
+        if (disposed || live?.player !== player || player.state !== 'ended') return;
+        const held = performance.now() - start;
+        if (held >= hold) {
+          restart();
+          return;
+        }
+        player.tickTo(endAt + held);
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    });
+  };
+
+  /** Releases the current story and plays a new one built from a copy of its first DSL. */
+  const restart = (): void => {
+    if (!live) return;
+    const { story, dsl } = live;
+    if (!dsl) {
+      live.player.play(0);
+      return;
+    }
+    const option = story.option;
+    owned.delete(story);
+    story.release();
+    dom.replaceChildren();
+    const next = new Story(VUtils.cloneDeep(dsl), option);
+    const player = new Player(next);
+    owned.add(next);
+    next.init(player);
+    setLive(next, player, dsl);
+    loopOnEnd(player);
+    player.play(0);
+  };
 
   const stage: Stage = {
     preview,
@@ -98,34 +154,23 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     root,
     own(thing, player) {
       owned.add(thing);
-      if (player && bar) wireTransport(bar, player, stage);
-      // For checks from a browser console: document.querySelector('.vs-stage').__vs
-      if (player) Object.assign(root, { __vs: { story: thing, player } });
+      if (player) setLive(thing as unknown as IStory, player, null);
       return thing;
     },
     release(thing) {
-      if (owned.delete(thing)) thing.release();
+      if (!owned.delete(thing)) return;
+      if (live?.story === (thing as unknown)) live = null;
+      thing.release();
     },
-    play(player, hold = 2500) {
-      let raf = 0;
-      player.on('end', () => {
-        const endAt = player.currentTime;
-        const start = performance.now();
-        const step = (): void => {
-          if (disposed || player.state !== 'ended') return;
-          const held = performance.now() - start;
-          if (held >= hold) {
-            player.play(0);
-            return;
-          }
-          player.tickTo(endAt + held);
-          raf = requestAnimationFrame(step);
-        };
-        raf = requestAnimationFrame(step);
-      });
-      disposers.push(() => cancelAnimationFrame(raf));
+    play(player, holdMs = 2500) {
+      hold = holdMs;
+      if (!live || live.player !== player) return;
+      // The DSL as built, copied before the first run writes into its configs.
+      live.dsl = VUtils.cloneDeep(live.story.toDSL());
+      loopOnEnd(player);
       player.play(0);
     },
+    current: () => (live ? { story: live.story, player: live.player } : null),
     every(ms, fn) {
       timers.push(window.setInterval(() => !disposed && fn(), ms));
     },
@@ -138,6 +183,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     dispose() {
       if (disposed) return;
       disposed = true;
+      cancelAnimationFrame(raf);
       for (const t of timers) {
         clearInterval(t);
         clearTimeout(t);
@@ -154,69 +200,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       root.remove();
     },
   };
+  if (bar) wireTransport(bar, stage, () => live, restart);
   return stage;
-}
-
-/** Play/pause, restart and a scrubber that follows `player.currentTime` and seeks with tickTo(). */
-function wireTransport(bar: HTMLElement, player: IPlayer, stage: Stage): void {
-  bar.replaceChildren();
-  const toggle = h('button', { class: 'btn', type: 'button' }, 'Pause');
-  const restart = h('button', { class: 'btn', type: 'button' }, 'Restart');
-  const scrub = h('input', { type: 'range', min: '0', max: '1000', step: '1', value: '0' });
-  const time = h('output', {}, '0.0 s');
-  bar.append(toggle, restart, scrub, time);
-
-  let dragging = false;
-  const label = (): void => {
-    toggle.textContent = player.state === 'playing' ? 'Pause' : 'Play';
-  };
-  toggle.addEventListener('click', () => {
-    if (player.state === 'playing') player.pause();
-    else if (player.state === 'paused') player.resume();
-    else player.play(0);
-    label();
-  });
-  restart.addEventListener('click', () => {
-    player.play(0);
-    label();
-  });
-  scrub.addEventListener('pointerdown', () => {
-    dragging = true;
-    if (player.state === 'playing') player.pause();
-    label();
-  });
-  scrub.addEventListener('pointerup', () => (dragging = false));
-  let pending = -1;
-  scrub.addEventListener('input', () => {
-    if (player.state === 'playing') player.pause();
-    if (pending < 0) requestAnimationFrame(() => {
-      seek(player, pending);
-      pending = -1;
-      label();
-    });
-    pending = (scrub.valueAsNumber / 1000) * player.totalTime;
-  });
-  stage.every(100, () => {
-    const total = player.totalTime || 1;
-    if (!dragging) scrub.value = String(Math.round((Math.min(player.currentTime, total) / total) * 1000));
-    time.textContent = `${(player.currentTime / 1000).toFixed(1)} / ${(total / 1000).toFixed(1)} s`;
-    label();
-  });
-}
-
-/**
- * tickTo(t) applies every action that starts before t at once, and each one's animation then
- * starts at t, so one long jump lands mid-animation. Seeking replays from 0 in 30 ms steps, the
- * way playback reaches t (a backwards tickTo resets the story first).
- */
-function seek(player: IPlayer, t: number): void {
-  let from = player.currentTime;
-  if (t < from) {
-    player.tickTo(0);
-    from = 0;
-  }
-  for (let x = from + 30; x < t; x += 30) player.tickTo(x);
-  player.tickTo(t);
 }
 
 export type { IStory };

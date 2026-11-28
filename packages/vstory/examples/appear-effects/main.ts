@@ -60,7 +60,7 @@ const mount: Mount = (el, ctx) => {
       },
     );
   });
-  stage.play(player);
+  stage.play(player, 600); // it ends with every rect gone
 
   return () => stage.dispose();
 };
