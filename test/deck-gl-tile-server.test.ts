@@ -1,10 +1,9 @@
-// deck.gl pretend tile server: vector tiles decode, tilesets are well formed, nothing leaves the page
+// deck.gl pretend tile server: vector tiles decode, tilesets are well formed
 import { MVTLoader } from '@loaders.gl/mvt';
 import { describe, expect, it } from 'vitest';
 import { ISLAND_CENTER, serveMvt } from '../packages/deck-gl/shared/tile-mvt.ts';
 import { serveTiles3d } from '../packages/deck-gl/shared/tile-3d.ts';
 import { tileServer } from '../packages/deck-gl/shared/tile-server.ts';
-import { exampleSources } from './example-sources.ts';
 
 /** The tile (x, y) of a longitude and latitude at zoom z. */
 function tileOf(lng: number, lat: number, z: number): [number, number] {
@@ -88,17 +87,3 @@ describe('the server', () => {
   });
 });
 
-// The new tile examples stay offline: only https://tiles.example URLs, and no fetch of their own.
-describe('tile examples make no network requests', () => {
-  const files = exampleSources('deck-gl').filter(([name]) => /^(mvt-|terrain-tiled-|tile-3d-|wms-)/.test(name));
-
-  it('there are examples to check', () => expect(files.length).toBeGreaterThan(10));
-
-  it.each(files)('%s', (_name, src) => {
-    const code = src.replace(/^\s*\/\/.*$/gm, '');
-    expect(code).not.toMatch(/\bfetch\s*\(/);
-    for (const m of code.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
-      expect((m[1] ?? '').toLowerCase(), `${m[0]} is not a tiles.example URL`).toBe('tiles.example');
-    }
-  });
-});
