@@ -14,7 +14,8 @@ export default definePackage({
   repo: 'https://github.com/antvis/G2',
   added: '2026-11-28',
   // Showcase first, then the Chart Gallery nav, then the manual's sidebar order
-  // (site/.dumirc.ts), with its loose Core Concepts pages gathered in one section.
+  // (site/.dumirc.ts), with its loose Core Concepts pages gathered in one section. The 3D
+  // chapter is left out: under the VPS's software WebGL its marks rendered wrongly, unverifiable.
   sections: [
     'Showcase',
     'Chart Gallery',
@@ -31,7 +32,6 @@ export default definePackage({
     'Chart Component',
     'Graph',
     'Geo',
-    '3D',
     'Plugin',
     'Extra Topics',
   ],

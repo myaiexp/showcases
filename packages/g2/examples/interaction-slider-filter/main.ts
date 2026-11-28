@@ -30,8 +30,9 @@ const mount: Mount = (el, ctx) =>
       // The card slides a one-year window along the dates.
       const start = Date.UTC(2007, 4, 1);
       const year = 365 * 864e5;
-      stage.every(140, (i) => {
-        const from = start + ((i * 12 * 864e5) % (4 * year));
+      // Each step re-renders the chart with the filtered data, so steps are a third of a second apart.
+      stage.every(350, (i) => {
+        const from = start + ((i * 30 * 864e5) % (4 * year));
         chart.emit('sliderX:filter', { data: { selection: [[new Date(from), new Date(from + year)], undefined] } });
       });
     }

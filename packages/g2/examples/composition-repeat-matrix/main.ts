@@ -29,6 +29,8 @@ const mount: Mount = (el, ctx) =>
             encode: { color: 'location' },
             scale: { y: { zero: true } },
             style: { lineWidth: 2 },
+            axis: stage.preview ? { y: { title: false }, x: { title: false } } : undefined,
+            legend: stage.preview ? false : undefined,
           },
         ],
       });

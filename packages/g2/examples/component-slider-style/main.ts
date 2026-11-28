@@ -44,8 +44,8 @@ const mount: Mount = (el, ctx) =>
     if (stage.preview) {
       const start = Date.UTC(2007, 4, 1);
       const span = 600 * 864e5;
-      stage.every(150, (i) => {
-        const from = start + ((i * 9 * 864e5) % (1200 * 864e5));
+      stage.every(350, (i) => {
+        const from = start + ((i * 21 * 864e5) % (1200 * 864e5));
         chart.emit('sliderX:filter', { data: { selection: [[new Date(from), new Date(from + span)], undefined] } });
       });
     }

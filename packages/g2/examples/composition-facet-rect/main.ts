@@ -9,7 +9,8 @@ const mount: Mount = (el, ctx) =>
     el,
     ctx,
     async (stage) => {
-      const data = await csv('barley.csv'); // yield, variety, year, site
+      // year is a number in the file; as a string it gets a categorical colour, one per year.
+      const data = (await csv('barley.csv')).map((d) => ({ ...d, year: String(d.year) })); // yield, variety, year, site
       const small = stage.preview;
 
       const chart = stage.own(new Chart({ container: stage.container, autoFit: true, theme: 'classicDark' }));
@@ -28,7 +29,7 @@ const mount: Mount = (el, ctx) =>
             theme: 'classicDark',
             encode: { x: 'yield', y: 'variety', color: 'year', shape: 'point' },
             axis: small ? false : { x: { title: 'yield (bushels/acre)' }, y: { title: false } },
-            legend: false,
+            legend: small ? false : { color: { position: 'top' } },
             style: { r: small ? 2 : 3 },
           },
         ],

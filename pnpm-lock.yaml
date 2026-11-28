@@ -14,30 +14,18 @@ importers:
       3d-force-graph:
         specifier: ^1.80.2
         version: 1.80.2
-      '@antv/g-plugin-3d':
-        specifier: ^2.1.3
-        version: 2.1.3
       '@antv/g-plugin-a11y':
         specifier: 1.4.3
         version: 1.4.3
-      '@antv/g-plugin-control':
-        specifier: 2.1.3
-        version: 2.1.3
       '@antv/g-plugin-rough-canvas-renderer':
         specifier: 2.1.3
         version: 2.1.3
       '@antv/g-svg':
         specifier: 2.1.3
         version: 2.1.3
-      '@antv/g-webgl':
-        specifier: 2.1.3
-        version: 2.1.3
       '@antv/g2':
         specifier: 5.4.8
         version: 5.4.8
-      '@antv/g2-extension-3d':
-        specifier: 1.0.0
-        version: 1.0.0
       '@antv/g2-extension-plot':
         specifier: 0.2.2
         version: 0.2.2
@@ -694,17 +682,8 @@ packages:
   '@antv/g-math@3.1.0':
     resolution: {integrity: sha512-DtN1Gj/yI0UiK18nSBsZX8RK0LszGwqfb+cBYWgE+ddyTm8dZnW4tPUhV7QXePsS6/A5hHC+JFpAAK7OEGo5ZQ==}
 
-  '@antv/g-plugin-3d@2.1.3':
-    resolution: {integrity: sha512-iJnZdOKXzGU15kKJrykkjCFnyIDa04i4k6yqSniudXJWaga35ZxOwGr7LLp2fSfD28TnZQkDEfaZ7dONq4XpuQ==}
-
   '@antv/g-plugin-a11y@1.4.3':
     resolution: {integrity: sha512-n4/+PJSrnr54OemqelTsxWiWWiVPLU0GfvupBlWMaOSrMrAPCeiQQOd7vP4daG8zm3RCcMMH9BOQ7C/hbeULhA==}
-
-  '@antv/g-plugin-control@2.1.3':
-    resolution: {integrity: sha512-zkpdxu6FoknlXRCtnHtnsBxYUK8RA7TU+cjHMrXRWCJVsrqqM2d/UWRg5ZrpVc/RsfsDW3GY+r9I5HwLvGgG1A==}
-
-  '@antv/g-plugin-device-renderer@2.6.3':
-    resolution: {integrity: sha512-0Epqz7J0JfQKVwl+RnxOJEcQCKUyfXiFpuJJh6BUBR2hkLZgRqDtDASuRzS7VcS3a7lzWKO/9Kl6tbHqMImH2A==}
 
   '@antv/g-plugin-dragndrop@2.1.3':
     resolution: {integrity: sha512-rvPcHgLQX/oOomVcFPFkizbHOQ6mv2yXK1VNjLOEu7r+8y6zXslUNa+zkRyfH2rxGP/Fx9CGjyFlQPKfjaifOA==}
@@ -712,17 +691,8 @@ packages:
   '@antv/g-plugin-rough-canvas-renderer@2.1.3':
     resolution: {integrity: sha512-uNm5uoaHoeDeM722qTwHk/23eNTszc9GOs2a5WcuEGtM2y/+94pAZZOKTU74BifpmGY7GQXrMbiZv7o7EFvEyQ==}
 
-  '@antv/g-shader-components@2.0.0':
-    resolution: {integrity: sha512-qdUAz0ZZSrAFrBKxne7kUMWt2v+kncnpWwdDD7SGa7OCtcnWADl6lUUiL0r29gBMcoDtPXJijsjS/e/w9cVWuQ==}
-
   '@antv/g-svg@2.1.3':
     resolution: {integrity: sha512-3UO5+68jvxiud90SAyJEAHRbAIfWyYOOQ5WMZm4rL5sd8P9wtga4xlKbpMDB3KTx6vYIcLEnZGntd4bW6b27xg==}
-
-  '@antv/g-webgl@2.1.3':
-    resolution: {integrity: sha512-ea3bQoinVrSz7XZGiLoJR4u3wQcZhBnyrVsXaOHu/ZJz+RSQC8JZWFBypX0S8+/0mvv2DBQYCvoYHjCFNF/tjQ==}
-
-  '@antv/g2-extension-3d@1.0.0':
-    resolution: {integrity: sha512-38COWxp/1Rv6S1/obutuEw/W0lFw2hLHc8Ou67BbnXdUjBOqjhCV6naMpa5sRcApNS6oogcNffVhD/A44/1KGA==}
 
   '@antv/g2-extension-plot@0.2.2':
     resolution: {integrity: sha512-KJXCXO7as+h0hDqirGXf1omrNuYzQmY3VmBmp7lIvkepbQ7sz3pPwy895r1FWETGF3vTk5UeFcAF5yzzBHWgbw==}
@@ -3514,9 +3484,6 @@ packages:
   colord@2.12.0:
     resolution: {integrity: sha512-SpiONmQPZDqe50ivOTgkVikYsnp6l1HTFYqPRLNBCJJdA2Qympw2yYUzX99XlSbbKZswjiG6r+xsUpPPOHqY+Q==}
 
-  colormap@2.3.2:
-    resolution: {integrity: sha512-jDOjaoEEmA9AgA11B/jCSAvYE95r3wRoAyTf3LEHGiUVlNHJaL1mRkf5AyLSpQBVGfTEPwGEqCIzL+kgr2WgNA==}
-
   comlink@4.4.2:
     resolution: {integrity: sha512-OxGdvBmJuNKSCMO4NTl1L47VRp6xn2wG4F/2hYzB6tiCb709otOxtEYCSvK80PtjODfXXZu8ds+Nw5kVCjqd2g==}
 
@@ -3649,9 +3616,6 @@ packages:
   culori@4.0.2:
     resolution: {integrity: sha512-1+BhOB8ahCn4O0cep0Sh2l9KCOfOdY+BXJnKMHFFzDEouSr/el18QwXEMRlOj9UY5nCeA8UN3a/82rUWRBeyBw==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
-
-  cwise-compiler@1.1.3:
-    resolution: {integrity: sha512-WXlK/m+Di8DMMcCjcWr4i+XzcQra9eCdXIJrgh4TUgh0pIS/yJduLxS9JgefsHJ/YVLdgPtXm9r62W92MvanEQ==}
 
   cytoscape-cose-bilkent@4.1.0:
     resolution: {integrity: sha512-wgQlVIUJF13Quxiv5e1gstZ08rnZj2XaLHGoFMYXz7SkNfCDOOteKBE6SYRfA9WxxI/iBc3ajfDoc6hb/MRAHQ==}
@@ -4662,9 +4626,6 @@ packages:
   interval-tree-1d@1.0.4:
     resolution: {integrity: sha512-wY8QJH+6wNI0uh4pDQzMvl+478Qh7Rl4qLmqiluxALlNvl+I+o5x38Pw3/z7mDPTPS1dQalZJXsmbvxx5gclhQ==}
 
-  iota-array@1.0.0:
-    resolution: {integrity: sha512-pZ2xT+LOHckCatGQ3DcG/a+QuEqvoxqkiL7tvE8nn3uuu+f6i1TtpB5/FtWFbxUuVr5PZCx8KskuGatbJDXOWA==}
-
   is-any-array@3.0.0:
     resolution: {integrity: sha512-o4h+tylWykC4BD1vaejp6gDxoM13bwW8FGuNs4yIKpj8xbBJcRxJx8vZpq0dCr7ZDEfeKjmsi/euolKhX6f/ww==}
 
@@ -4867,9 +4828,6 @@ packages:
 
   leb128@0.0.5:
     resolution: {integrity: sha512-elbNtfmu3GndZbesVF6+iQAfVjOXW9bM/aax9WwMlABZW+oK9sbAZEXoewaPHmL34sxa8kVwWsru8cNE/yn2gg==}
-
-  lerp@1.0.3:
-    resolution: {integrity: sha512-70Rh4rCkJDvwWiTsyZ1HmJGvnyfFah4m6iTux29XmasRiZPDBpT9Cfa4ai73+uLZxnlKruUS62jj2lb11wURiA==}
 
   lie@3.3.0:
     resolution: {integrity: sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==}
@@ -5176,18 +5134,6 @@ packages:
 
   native-promise-only@0.8.1:
     resolution: {integrity: sha512-zkVhZUA3y8mbz652WrL5x0fB0ehrBkulWT3TomAQ9iDtyXZvzKeEA6GPxAItBYeNYl5yngKRX612qHOhvMkDeg==}
-
-  ndarray-gradient@1.0.1:
-    resolution: {integrity: sha512-+xONVi7xxTCGL6KOb11Yyoe0tPNqAUKF39CvFoRjL5pdOmPd2G2pckK9lD5bpLF3q45LLnYNyiUSJSdNmQ2MTg==}
-
-  ndarray-ops@1.2.2:
-    resolution: {integrity: sha512-BppWAFRjMYF7N/r6Ie51q6D4fs0iiGmeXIACKY66fLpnwIui3Wc3CXiD/30mgLbDjPpSLrsqcp3Z62+IcHZsDw==}
-
-  ndarray-pack@1.2.1:
-    resolution: {integrity: sha512-51cECUJMT0rUZNQa09EoKsnFeDL4x2dHRT0VR5U2H5ZgEcm95ZDWcMA5JShroXjHOejmAD/fg8+H+OvUnVXz2g==}
-
-  ndarray@1.1.1:
-    resolution: {integrity: sha512-AsE8w/M2MS+0pD3nP5qbRRtJFeJJJaJ+qXZaZr0XjVGXhy6LIj2TERTlkpdK2AI3WufoOP+pwPk3q2ilAJcZ9g==}
 
   nearley@2.20.1:
     resolution: {integrity: sha512-+Mc8UaAebFzgV+KpI5n7DasuuQCHA89dmwm7JXw3TV43ukfNQ9DnBH3Mdb2g/I4Fdxc26pwimBWvjIw0UAILSQ==}
@@ -6075,9 +6021,6 @@ packages:
     resolution: {integrity: sha512-tJfXmxMeWYnczCVs7XAEvIV7ieppALdyepWMkHkwciRpZraG/xwT+s2JN8+pr1+8jCRf80FFzvr+MpQeeoF4Xg==}
     engines: {node: '>=0.10.0'}
 
-  uniq@1.0.1:
-    resolution: {integrity: sha512-Gw+zz50YNKPDKXs+9d+aKAjVwpjNwqzvNpLigIruT4HA9lMZNdMqs9x07kKHB/L9WRzqp4+DlTU5s4wG2esdoA==}
-
   unquote@1.1.1:
     resolution: {integrity: sha512-vRCqFv6UhXpWxZPyGDh/F3ZpNv8/qo7w6iufLpQg9aKnQ71qM4B5KiI7Mia9COcjEhrO9LueHpMYjYzsWH3OIg==}
 
@@ -6525,41 +6468,10 @@ snapshots:
       gl-matrix: 3.4.4
       tslib: 2.9.1
 
-  '@antv/g-plugin-3d@2.1.3':
-    dependencies:
-      '@antv/g-device-api': 1.6.13
-      '@antv/g-lite': 2.7.2
-      '@antv/g-plugin-device-renderer': 2.6.3
-      '@antv/g-shader-components': 2.0.0
-      '@babel/runtime': 7.29.14
-      gl-matrix: 3.4.4
-      tslib: 2.9.1
-
   '@antv/g-plugin-a11y@1.4.3':
     dependencies:
       '@antv/g-lite': 2.7.2
       '@babel/runtime': 7.29.14
-      tslib: 2.9.1
-
-  '@antv/g-plugin-control@2.1.3':
-    dependencies:
-      '@antv/g-lite': 2.7.2
-      '@babel/runtime': 7.29.14
-      hammerjs: 2.0.8
-      tslib: 2.9.1
-
-  '@antv/g-plugin-device-renderer@2.6.3':
-    dependencies:
-      '@antv/g-device-api': 1.6.13
-      '@antv/g-lite': 2.7.2
-      '@antv/g-math': 3.1.0
-      '@antv/g-shader-components': 2.0.0
-      '@antv/util': 3.3.11
-      '@babel/runtime': 7.29.14
-      '@webgpu/types': 0.1.74
-      earcut: 2.2.4
-      eventemitter3: 5.0.4
-      gl-matrix: 3.4.4
       tslib: 2.9.1
 
   '@antv/g-plugin-dragndrop@2.1.3':
@@ -6578,8 +6490,6 @@ snapshots:
       roughjs: 4.6.6
       tslib: 2.9.1
 
-  '@antv/g-shader-components@2.0.0': {}
-
   '@antv/g-svg@2.1.3':
     dependencies:
       '@antv/g-lite': 2.7.2
@@ -6587,30 +6497,6 @@ snapshots:
       '@babel/runtime': 7.29.14
       gl-matrix: 3.4.4
       tslib: 2.9.1
-
-  '@antv/g-webgl@2.1.3':
-    dependencies:
-      '@antv/g-device-api': 1.6.13
-      '@antv/g-lite': 2.7.2
-      '@antv/g-plugin-device-renderer': 2.6.3
-      '@antv/util': 3.3.11
-      '@babel/runtime': 7.29.14
-      gl-matrix: 3.4.4
-      tslib: 2.9.1
-
-  '@antv/g2-extension-3d@1.0.0':
-    dependencies:
-      '@antv/coord': 0.4.7
-      '@antv/g': 6.3.3
-      '@antv/g-plugin-3d': 2.1.3
-      '@antv/g2': 5.4.8
-      '@antv/util': 3.3.11
-      colormap: 2.3.2
-      d3-array: 3.2.5
-      ndarray: 1.1.1
-      ndarray-gradient: 1.0.1
-      ndarray-ops: 1.2.2
-      ndarray-pack: 1.2.1
 
   '@antv/g2-extension-plot@0.2.2':
     dependencies:
@@ -10193,10 +10079,6 @@ snapshots:
 
   colord@2.12.0: {}
 
-  colormap@2.3.2:
-    dependencies:
-      lerp: 1.0.3
-
   comlink@4.4.2: {}
 
   command-line-args@5.2.1:
@@ -10327,10 +10209,6 @@ snapshots:
   csstype@3.2.3: {}
 
   culori@4.0.2: {}
-
-  cwise-compiler@1.1.3:
-    dependencies:
-      uniq: 1.0.1
 
   cytoscape-cose-bilkent@4.1.0(cytoscape@3.35.0):
     dependencies:
@@ -11483,8 +11361,6 @@ snapshots:
     dependencies:
       binary-search-bounds: 2.0.5
 
-  iota-array@1.0.0: {}
-
   is-any-array@3.0.0: {}
 
   is-arguments@1.2.0:
@@ -11667,8 +11543,6 @@ snapshots:
     dependencies:
       bn.js: 5.2.5
       buffer-pipe: 0.0.3
-
-  lerp@1.0.3: {}
 
   lie@3.3.0:
     dependencies:
@@ -12032,25 +11906,6 @@ snapshots:
     optional: true
 
   native-promise-only@0.8.1: {}
-
-  ndarray-gradient@1.0.1:
-    dependencies:
-      cwise-compiler: 1.1.3
-      dup: 1.0.0
-
-  ndarray-ops@1.2.2:
-    dependencies:
-      cwise-compiler: 1.1.3
-
-  ndarray-pack@1.2.1:
-    dependencies:
-      cwise-compiler: 1.1.3
-      ndarray: 1.1.1
-
-  ndarray@1.1.1:
-    dependencies:
-      iota-array: 1.0.0
-      is-buffer: 1.1.6
 
   nearley@2.20.1:
     dependencies:
@@ -13172,8 +13027,6 @@ snapshots:
       get-value: 2.0.6
       is-extendable: 0.1.1
       set-value: 2.0.1
-
-  uniq@1.0.1: {}
 
   unquote@1.1.1: {}
 
