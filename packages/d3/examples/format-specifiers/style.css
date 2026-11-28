@@ -1,0 +1,6 @@
+/* Format specifiers, decoded: monospaced output so padding and alignment show */
+[data-example='d3/format-specifiers'] {
+  svg text {
+    font-family: ui-monospace, monospace;
+  }
+}
