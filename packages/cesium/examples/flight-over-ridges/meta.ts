@@ -8,6 +8,7 @@ export default defineMeta({
   section: 'Showcase',
   tags: [
     'CustomHeightmapTerrainProvider',
+    'createElevationBandMaterial',
     'SampledPositionProperty',
     'VelocityOrientationProperty',
     'PathGraphics',
@@ -17,6 +18,7 @@ export default defineMeta({
   ],
   docs: [
     'repo/packages/engine/Source/Core/CustomHeightmapTerrainProvider.js',
+    'repo/packages/engine/Source/Scene/createElevationBandMaterial.js',
     'repo/packages/engine/Source/DataSources/SampledPositionProperty.js',
     'repo/packages/engine/Source/DataSources/VelocityOrientationProperty.js',
     'repo/packages/engine/Source/DataSources/PathGraphics.js',

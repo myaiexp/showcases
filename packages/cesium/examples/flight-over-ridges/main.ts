@@ -5,6 +5,7 @@ import {
   ClockRange,
   Color,
   CustomHeightmapTerrainProvider,
+  createElevationBandMaterial,
   HeightReference,
   JulianDate,
   Math as CesiumMath,
@@ -17,19 +18,19 @@ import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
 import { airplane, windTurbine } from '../../shared/models.ts';
 
-/** Ridged hills in metres at a longitude/latitude in degrees: sums of sines, folded at zero. */
+/** Ridged hills in metres at a longitude/latitude in degrees: folded sines a few km apart. */
 function ridges(lon: number, lat: number): number {
-  const a = Math.abs(Math.sin(lon * 9.1 + Math.sin(lat * 6.3) * 1.7));
-  const b = Math.abs(Math.sin(lat * 11.7 + Math.cos(lon * 4.9) * 2.1));
-  const c = Math.sin(lon * 23 + lat * 19) * 0.15;
-  return Math.max(0, (1 - a) * 1400 + (1 - b) * 1000 + c * 600);
+  const a = Math.abs(Math.sin(lon * 70 + Math.sin(lat * 45) * 1.7));
+  const b = Math.abs(Math.sin(lat * 95 + Math.cos(lon * 38) * 2.1));
+  const c = Math.sin(lon * 230 + lat * 190) * 0.12;
+  return Math.max(0, (1 - a) ** 2 * 1700 + (1 - b) ** 2 * 1100 + c * 500 + 400);
 }
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
 
   // Terrain computed per tile: the callback returns a width × height grid of heights for tile (x, y, level).
-  const size = 32;
+  const size = 64;
   const terrainProvider = new CustomHeightmapTerrainProvider({
     width: size,
     height: size,
@@ -56,6 +57,22 @@ const mount: Mount = (el, ctx) => {
     }),
   );
   widget.scene.globe.enableLighting = true;
+  // Computed terrain has no vertex normals, so sunlight cannot shade it: colour it by height instead.
+  widget.scene.globe.material = createElevationBandMaterial({
+    scene: widget.scene,
+    layers: [
+      {
+        entries: [
+          { height: 400, color: Color.fromCssColorString('#35603a') },
+          { height: 1300, color: Color.fromCssColorString('#7b7448') },
+          { height: 2100, color: Color.fromCssColorString('#8d8a86') },
+          { height: 2600, color: Color.fromCssColorString('#f4f6f8') },
+        ],
+        extendDownwards: true,
+        extendUpwards: true,
+      },
+    ],
+  });
   widget.scene.globe.depthTestAgainstTerrain = true;
 
   // One lap of a 6 km circle in 80 s, sampled every 5 s; the clock loops it.
@@ -73,14 +90,14 @@ const mount: Mount = (el, ctx) => {
     const angle = (s / 80) * 2 * Math.PI;
     const lon = centre.lon + 0.08 * Math.cos(angle);
     const lat = centre.lat + 0.055 * Math.sin(angle);
-    position.addSample(JulianDate.addSeconds(start, s, new JulianDate()), Cartesian3.fromDegrees(lon, lat, 2900 + 250 * Math.sin(angle * 2)));
+    position.addSample(JulianDate.addSeconds(start, s, new JulianDate()), Cartesian3.fromDegrees(lon, lat, 3600 + 300 * Math.sin(angle * 2)));
   }
 
   const plane = widget.entities.add({
     position,
     orientation: new VelocityOrientationProperty(position),
     // The tracking camera starts at this offset (metres, east/north/up of the plane).
-    viewFrom: new Cartesian3(-900, -900, 450),
+    viewFrom: new Cartesian3(-700, -700, 300),
     model: { uri: airplane(), minimumPixelSize: 48, scale: 4 },
     path: {
       leadTime: 0,

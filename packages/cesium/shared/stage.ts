@@ -26,7 +26,7 @@ export interface Stage {
   signal: AbortSignal;
   width: number;
   height: number;
-  /** Call right after construction: caps a card's frame rate, destroys it and frees its WebGL context. */
+  /** Call right after construction: caps a card's frame rate and memory, destroys it and frees its WebGL context. */
   own<W extends Widget>(widget: W): W;
   /** Calls `frame(dt, t)` (seconds) every animation frame until dispose. */
   loop(frame: (dt: number, t: number) => void): void;
@@ -107,6 +107,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       widgets.push(widget);
       if (preview) {
         widget.targetFrameRate = CARD_FPS;
+        // Memory: 4× MSAA render targets and a 100-tile terrain cache add up across six cards.
+        widget.scene.msaaSamples = 1;
+        if (widget.scene.globe) widget.scene.globe.tileCacheSize = 24;
         // Cards take no pointer input; this also keeps a stray wheel event from moving the camera.
         widget.scene.screenSpaceCameraController.enableInputs = false;
       }

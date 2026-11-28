@@ -31,16 +31,27 @@ Found while building this gallery. Add to it when you hit a new one.
 - Terrain is computed: `CustomHeightmapTerrainProvider({ width, height, callback(x, y, level) })`. The
   callback returns heights row-major from the tile's north edge; get the tile's extent with
   `provider.tilingScheme.tileXYToRectangle(x, y, level)` (radians).
+- `CustomHeightmapTerrainProvider` makes no vertex normals, so `enableLighting` cannot shade its relief:
+  under flat Natural Earth imagery a mountain is invisible except on the horizon. Colour computed
+  terrain by height (`createElevationBandMaterial`, or an ElevationRamp/Contour globe material).
 - Models come from `shared/models.ts` as data: URLs: `airplane()`, `windTurbine()` (animation
   `rotor-spin`), `tower(h)`, `sphere()`, `crate()`. They face +X with Y up, which is the nose direction
   `VelocityOrientationProperty` and `Transforms.headingPitchRollQuaternion` use.
+
+## Geometry
+
+- Extruded GeoJSON country polygons (world-atlas) made a worker throw "All attribute lists must have
+  the same number of attributes" and stopped rendering. `scene3DOnly: true` fixes it (no 2D copies of
+  the geometry); style polygons before `dataSources.add()`. Leave Antarctica out of extrusions: a
+  polar polygon extruded hundreds of km is a huge mesh.
 
 ## Docs references
 
 - 1.146 moved the math and time classes (Cartesian3, Matrix4, Color, JulianDate, Clock, Rectangle,
   Transforms, the geometries…) into `@cesium/core`. Their JSDoc is in `repo/packages/core/Source/*.js`;
   `repo/packages/engine/Source/Core/Deprecated/` only forwards. Cite the core file. `cesium` still
-  exports them all.
+  exports them all. Not everything moved: `Transforms` and `CustomHeightmapTerrainProvider` are in
+  `engine/Source/Core`. Check `docs/MANIFEST.json` before citing.
 - Engine classes: `repo/packages/engine/Source/{Core,Scene,DataSources,Widget}/`; Viewer and the
   widgets: `repo/packages/widgets/Source/`. Guides: `repo/Documentation/{CustomShaderGuide,FabricGuide,OfflineGuide}/README.md`.
 
@@ -55,4 +66,7 @@ Found while building this gallery. Add to it when you hit a new one.
 
 - The dev server's first load of Cesium takes ~25 s (dependency transform); later loads are fast.
 - Under the VPS's SwiftShader every card is CPU-rendered: keep particle counts, polygon counts and
-  post-process stacks small in cards.
+  post-process stacks small in cards. caxi's Chrome is capped at 1.2 GB and one Cesium card costs
+  roughly 0.5–1 GB there, so check cards two at a time; `stage.own()` already drops MSAA and shrinks
+  the terrain tile cache in cards.
+- When `caxi open` times out on a cards page, `caxi pages` then `caxi selectpage <id>` reattaches.
