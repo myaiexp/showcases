@@ -1,4 +1,4 @@
-// Shared D3 mount: sized box, control bar, timers, card replays, teardown that stops D3
+// Shared D3 mount: sized box, control bar, timers, card replays, teardown
 import * as d3 from 'd3';
 import type { Cleanup, MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';

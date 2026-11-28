@@ -1,4 +1,4 @@
-// Scripted pointer for cards: the mouse events D3's behaviours read, shown as a dot
+// Scripted pointer for cards: the mouse events D3's behaviours read, as a dot
 
 /**
  * Cards take no pointer input, so a card that shows d3-drag, d3-zoom, d3-brush or a
@@ -27,7 +27,9 @@ export interface Ghost {
   glide(target: Element, points: [number, number][], ms: number): Promise<void>;
   /**
    * Presses at points[0] on `target`, moves through the rest in `ms` with the button held
-   * (moves go to the window, as for a real drag), and releases. Queued page-wide.
+   * (moves go to the window, as for a real drag), and releases. Queued page-wide. Points are
+   * in the target's coordinates as they were at the press, so a target that moves with the drag
+   * (a dragged circle) can be dragged.
    */
   drag(target: Element, points: [number, number][], ms: number): Promise<void>;
   dispose(): void;
@@ -35,17 +37,27 @@ export interface Ghost {
 
 let queue: Promise<unknown> = Promise.resolve();
 
-/** Client coordinates of (x, y) in `target`'s own coordinate system. */
-function toClient(target: Element, x: number, y: number): { clientX: number; clientY: number } {
+type Client = { clientX: number; clientY: number };
+
+/**
+ * Maps (x, y) in `target`'s own coordinate system, as it is now, to client coordinates. A drag
+ * takes this once at the press: an element that moves with the drag would otherwise shift its
+ * own coordinate system every frame and run away from the pointer.
+ */
+function frameOf(target: Element): (x: number, y: number) => Client {
   if (target instanceof SVGGraphicsElement || target instanceof SVGSVGElement) {
     const ctm = target.getScreenCTM();
     if (ctm) {
-      const p = new DOMPoint(x, y).matrixTransform(ctm);
-      return { clientX: p.x, clientY: p.y };
+      return (x, y) => {
+        const p = new DOMPoint(x, y).matrixTransform(ctm);
+        return { clientX: p.x, clientY: p.y };
+      };
     }
   }
   const r = target.getBoundingClientRect();
-  return { clientX: r.left + target.clientLeft + x, clientY: r.top + target.clientTop + y };
+  const left = r.left + target.clientLeft;
+  const top = r.top + target.clientTop;
+  return (x, y) => ({ clientX: left + x, clientY: top + y });
 }
 
 export function createGhost(root: HTMLElement, alive: () => boolean): Ghost {
@@ -54,15 +66,15 @@ export function createGhost(root: HTMLElement, alive: () => boolean): Ghost {
   let disposed = false;
   const live = (): boolean => !disposed && alive();
 
-  const place = (target: Element, x: number, y: number) => {
-    const c = toClient(target, x, y);
+  const place = (target: Element | ((x: number, y: number) => Client), x: number, y: number): Client => {
+    const c = (typeof target === 'function' ? target : frameOf(target))(x, y);
     const r = root.getBoundingClientRect();
     if (!dot.isConnected) root.append(dot);
     dot.style.left = `${c.clientX - r.left}px`;
     dot.style.top = `${c.clientY - r.top}px`;
     return c;
   };
-  const init = (c: { clientX: number; clientY: number }, extra: MouseEventInit = {}): PointerEventInit => ({
+  const init = (c: Client, extra: MouseEventInit = {}): PointerEventInit => ({
     ...c,
     bubbles: true,
     cancelable: true,
@@ -73,7 +85,7 @@ export function createGhost(root: HTMLElement, alive: () => boolean): Ghost {
     pointerType: 'mouse',
     ...extra,
   });
-  const fire = (target: EventTarget, type: string, c: { clientX: number; clientY: number }, extra: MouseEventInit = {}) => {
+  const fire = (target: EventTarget, type: string, c: Client, extra: MouseEventInit = {}) => {
     const opts = init(c, extra);
     if (type.startsWith('pointer')) target.dispatchEvent(new PointerEvent(type, opts));
     else target.dispatchEvent(new MouseEvent(type, opts));
@@ -156,13 +168,14 @@ export function createGhost(root: HTMLElement, alive: () => boolean): Ghost {
       const run = async (): Promise<void> => {
         if (!live() || points.length === 0) return;
         const [x0, y0] = points[0] ?? [0, 0];
-        let c = place(target, x0, y0);
+        const frame = frameOf(target); // fixed for the whole gesture
+        let c = place(frame, x0, y0);
         dot.dataset.down = '';
         fire(target, 'pointerdown', c, { button: 0, buttons: 1 });
         fire(target, 'mousedown', c, { button: 0, buttons: 1 });
         await frames(ms, (t) => {
           const [x, y] = along(points, t);
-          c = place(target, x, y);
+          c = place(frame, x, y);
           fire(target, 'pointermove', c, { buttons: 1 });
           fire(window, 'mousemove', c, { buttons: 1 });
         });

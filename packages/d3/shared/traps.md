@@ -27,6 +27,8 @@ Found while building this gallery. Add to it when you hit a new one.
   the events. Coordinates are the target's own (what `d3.pointer(event, target)` reports).
   `ghost.drag(target, points, ms)` presses on the target and moves on the window, like a real drag; it
   runs one at a time per page, because d3-drag, d3-zoom and d3-brush follow `mousemove` on `window`.
+  Its points stay in the target's coordinates as they were at the press, so dragging an element
+  that moves with the drag works.
 - d3-brush decides what a press does from `event.target.__data__.type`: drag the `.overlay` rect to
   start a new selection, or the `.selection` rect to move one. Pass that rect as the ghost's target,
   not the brush's `<g>`.
@@ -71,3 +73,32 @@ Found while building this gallery. Add to it when you hit a new one.
 - `timeParse`/`utcParse` return null only when the string does not match the pattern. Matched fields
   out of range roll over through `Date` (`utcParse('%Y-%m-%d')('2023-02-29')` is 1 March 2023), and
   `%Y` accepts fewer than four digits ("24" is the year 24). Validate ranges yourself.
+
+## API details the docs leave implicit
+
+- `transition.transition()` takes no name: a chained transition inherits its parent's name.
+- `dispatch.call(type, that, …args)` wants an object for `that`: pass `{}`, not `null`.
+- `d3.shuffle` takes no random source; for a seeded shuffle use `d3.shuffler(random)`.
+- A `scaleLinear` tag needs `d3-scale/linear.md` in `meta.docs` when the other cited pages do not
+  mention it (`test/d3-citations.test.ts`).
+- `contours.thresholds(fn)` calls `fn` with the values only: `thresholdScott` and
+  `thresholdFreedmanDiaconis` also need min and max, so wrap them or they give zero levels.
+- `node.copy()` keeps no summed values: call `.sum()` again on the copy.
+- `d3.stratify().path()` gives the folder nodes it imputes `data: null`, and its root is the
+  deepest common ancestor of the paths, not "/".
+
+## Geography
+
+- Polygon rings must wind clockwise (in lon/lat as d3-geo reads them). A counter-clockwise ring
+  is the rest of the sphere: it fills everything and breaks `fitExtent` and clipping.
+- A `geoTransform` has no sphere: `path({type: 'Sphere'})` throws through one. Draw
+  `d3.geoGraticule().outline()` instead.
+
+## More types that disagree with the docs
+
+- `d3.interpolateZoom.rho` is missing from `@types/d3-interpolate`: cast to reach it.
+- Quadtree leaf nodes' `data` and `next` are reachable only through a cast.
+- `d3.scaleSequentialQuantile<string>(interpolator).domain(data)` is the form that type-checks.
+- One shared `Transition` passed to `.transition(t)` on selections of different element types fails
+  to type-check: give each selection its own `.transition().duration(…)`, or make `t` with
+  `d3.transition()` as above.
