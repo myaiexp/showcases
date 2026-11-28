@@ -1,0 +1,9 @@
+/* The shared noise texture: the tile shown pixelated at full pane size */
+[data-example='paper-shaders/noise-texture'] {
+  .tile {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+}

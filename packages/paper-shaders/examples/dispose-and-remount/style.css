@@ -1,0 +1,12 @@
+/* dispose() and remount: status line */
+[data-example='paper-shaders/dispose-and-remount'] {
+  .ps-box {
+    background: repeating-linear-gradient(45deg, #15151c 0 12px, #1b1b24 12px 24px);
+  }
+  .status {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    font: 12px/1.4 var(--font-mono, monospace);
+  }
+}

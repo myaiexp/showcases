@@ -263,6 +263,9 @@ importers:
       '@observablehq/plot':
         specifier: ^0.6.19
         version: 0.6.19
+      '@paper-design/shaders':
+        specifier: 0.0.82
+        version: 0.0.82
       '@penrose/core':
         specifier: 3.3.1
         version: 3.3.1
@@ -1898,6 +1901,9 @@ packages:
 
   '@oxc-project/types@0.156.0':
     resolution: {integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==}
+
+  '@paper-design/shaders@0.0.82':
+    resolution: {integrity: sha512-eCxYQrrCxRVc4KG8sLSQecsq8Ymstbaq/FqZjq/fhOa6UiR1ZZfdMO5IJpHmwL0GYmfzvZVQ4l8ZOLux0uLVdg==}
 
   '@penrose/core@3.3.1':
     resolution: {integrity: sha512-QofvV/91aZg10nMMIR05asWkFLlDTmn+As5yo4DIpG4/eQDbeZZmJeAu/vC9hvjyOG8eomq0JXL5596KGAw+qQ==}
@@ -8135,6 +8141,8 @@ snapshots:
   '@open-wc/dedupe-mixin@1.4.0': {}
 
   '@oxc-project/types@0.156.0': {}
+
+  '@paper-design/shaders@0.0.82': {}
 
   '@penrose/core@3.3.1':
     dependencies:

@@ -1,0 +1,22 @@
+/* Transparent colours: page content sits under the shader box */
+[data-example='paper-shaders/transparent-backgrounds'] {
+  .ps-cell {
+    position: relative;
+  }
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12%;
+    border-radius: 8px;
+    background: repeating-linear-gradient(-45deg, #f3efe6 0 14px, #e9e3d6 14px 28px);
+    color: #222;
+    font: 700 clamp(16px, 3vw, 28px) / 1.25 var(--font);
+    text-align: center;
+  }
+  .ps-card .page {
+    font-size: 14px;
+  }
+}

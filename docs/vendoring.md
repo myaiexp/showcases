@@ -19,7 +19,8 @@ Purity rule).
 ```
 
 - **`git`**: docs that live in a repo as markdown or MDX. This does a shallow sparse
-  clone at `ref` (a tag matching the installed version, ideally) and copies `paths` into
+  clone at `ref` (a tag matching the installed version, ideally; a full 40-character
+  commit SHA for a repo that tags no releases) and copies `paths` into
   `docs/repo/`. A path may be a glob (`docs/pages/*.md`, `**` for any depth) to take one
   format when the repo ships each page twice. A path starting with `!` excludes what it
   matches from every other path (`"!src/**/*.test.ts"`, `"!docs/drafts"`), with git's glob

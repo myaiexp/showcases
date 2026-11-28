@@ -1,0 +1,26 @@
+/* Chrome logo: the shader mark and its wordmark in a row */
+[data-example='paper-shaders/chrome-logo'] {
+  .ps-box {
+    background: radial-gradient(circle at 30% 40%, #2a2d36, #0c0d10 70%);
+  }
+  .brand {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4%;
+  }
+  .mark {
+    height: 80%;
+    aspect-ratio: 1;
+  }
+  .word {
+    font: 800 clamp(40px, 9vw, 110px) / 1 system-ui, sans-serif;
+    letter-spacing: -0.05em;
+    color: #e8e9ee;
+  }
+  .ps-card {
+    .mark { height: 62%; }
+    .word { font-size: 40px; }
+  }
+}

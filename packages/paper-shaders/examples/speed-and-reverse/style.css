@@ -1,0 +1,12 @@
+/* Speed, pause and reverse: the speed readout */
+[data-example='paper-shaders/speed-and-reverse'] {
+  .readout {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgb(0 0 0 / 0.55);
+    font: 12px/1.4 var(--font-mono, monospace);
+  }
+}

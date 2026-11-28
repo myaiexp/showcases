@@ -1,0 +1,34 @@
+/* Colour strings to uniforms: the conversion table */
+[data-example='paper-shaders/color-formats'] {
+  .table {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    align-items: center;
+    column-gap: 8px;
+    font-size: 12px;
+  }
+  .row i {
+    grid-row: span 2;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--border, #444);
+  }
+  .row span {
+    color: var(--fg-3);
+    font-family: var(--font-mono, monospace);
+  }
+  .ps-card .table {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.65);
+  }
+}

@@ -1,0 +1,28 @@
+/* Sunrise behind a title: centred serif title over the rays */
+[data-example='paper-shaders/sunrise-title'] {
+  .title {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-shadow: 0 2px 24px rgb(40 10 0 / 0.6);
+  }
+  h1 {
+    margin: 0;
+    font: 600 clamp(36px, 8vw, 92px) / 1 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 10px 0 0;
+    font: 500 13px/1 var(--font-mono, monospace);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .ps-card {
+    h1 { font-size: 40px; }
+    p { font-size: 9px; margin-top: 6px; }
+  }
+}

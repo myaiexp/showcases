@@ -1,0 +1,27 @@
+{
+  "license": "Apache-2.0 (paper-design/shaders LICENSE and NOTICE, which cover the READMEs, CHANGELOG, the docs site source under docs/ and both packages). Pinned to the 'Publish 0.0.82' commit, since the repo tags no releases. The docs site's shader pages (docs/src/app/(shaders)/*) are playgrounds and docs/registry/*-example.tsx are example components: both stay out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/paper-design/shaders",
+      "ref": "71be01576e8402c62ac76386bb4a7c59092e24c7",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "NOTICE",
+        "packages/shaders/README.md",
+        "packages/shaders/src",
+        "packages/shaders-react/README.md",
+        "packages/shaders-react/src/shaders",
+        "packages/shaders-react/src/shader-mount.tsx",
+        "packages/shaders-react/src/set-min-image-size.tsx",
+        "docs/src/shader-defs",
+        "docs/src/components/shader-details.tsx",
+        "docs/src/app/paper-texture-migration/page.tsx",
+        "!packages/shaders/src/**/*.test.ts"
+      ]
+    }
+  ]
+}

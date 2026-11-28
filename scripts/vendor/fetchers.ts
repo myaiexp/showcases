@@ -20,13 +20,24 @@ export function vendorGit(repo: string, ref: string, paths: readonly string[], d
   try {
     const git = (...args: string[]): string =>
       execFileSync('git', args, { cwd: tmp, env: cleanGitEnv(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
-    git('clone', '--quiet', '--depth=1', '--filter=blob:none', '--sparse', '--branch', ref, '--', repo, '.');
     const includes = paths.filter((p) => !p.startsWith('!'));
     const excludes = paths.filter((p) => p.startsWith('!')).map((p) => p.slice(1));
     for (const p of [...includes, ...excludes]) {
       if (isAbsolute(p) || normalize(p).startsWith('..')) throw new Error(`path escapes the repo: ${p}`);
     }
-    git('sparse-checkout', 'set', '--no-cone', ...includes.map((p) => `/${p}`));
+    const sparse = ['sparse-checkout', 'set', '--no-cone', ...includes.map((p) => `/${p}`)];
+    if (/^[0-9a-f]{40}$/.test(ref)) {
+      // A full commit SHA, for repos that tag no releases: clone --branch takes only
+      // branches and tags, so fetch the one commit and check it out sparsely.
+      git('init', '--quiet', '.');
+      git('remote', 'add', 'origin', repo);
+      git('fetch', '--quiet', '--depth=1', '--filter=blob:none', 'origin', ref);
+      git(...sparse);
+      git('checkout', '--quiet', 'FETCH_HEAD');
+    } else {
+      git('clone', '--quiet', '--depth=1', '--filter=blob:none', '--sparse', '--branch', ref, '--', repo, '.');
+      git(...sparse);
+    }
     const commit = git('rev-parse', 'HEAD').trim();
     for (const p of includes) {
       // A glob path (e.g. "docs/pages/*.md") copies only the tracked files it matches,

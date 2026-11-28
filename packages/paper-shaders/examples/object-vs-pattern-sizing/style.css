@@ -1,0 +1,9 @@
+/* Object vs pattern sizing: boxes shrink and grow inside their cells */
+[data-example='paper-shaders/object-vs-pattern-sizing'] {
+  .ps-cell {
+    align-items: center;
+  }
+  .ps-box {
+    width: 100%;
+  }
+}

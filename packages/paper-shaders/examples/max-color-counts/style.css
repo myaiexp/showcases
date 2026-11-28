@@ -1,0 +1,16 @@
+/* Colour limits per shader: counter and meta listing */
+[data-example='paper-shaders/max-color-counts'] {
+  .counter {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    font: 12px/1.4 var(--font-mono, monospace);
+  }
+  .metas {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--fg-2);
+  }
+}

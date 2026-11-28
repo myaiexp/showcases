@@ -1,0 +1,24 @@
+/* Follows its element's size: a user-resizable shader box */
+[data-example='paper-shaders/follows-its-element'] {
+  .ps-box {
+    background: var(--bg-surface);
+  }
+  .resizable {
+    width: 60%;
+    height: 70%;
+    min-width: 80px;
+    min-height: 60px;
+    max-width: 100%;
+    max-height: 100%;
+    resize: both;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .size {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+    font: 11px/1.4 var(--font-mono, monospace);
+    text-shadow: 0 1px 3px #000;
+  }
+}

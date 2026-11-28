@@ -1,0 +1,481 @@
+{
+  "fetched": "2026-11-28T09:32:12.353Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/paper-design/shaders",
+      "ref": "71be01576e8402c62ac76386bb4a7c59092e24c7",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "NOTICE",
+        "packages/shaders/README.md",
+        "packages/shaders/src",
+        "packages/shaders-react/README.md",
+        "packages/shaders-react/src/shaders",
+        "packages/shaders-react/src/shader-mount.tsx",
+        "packages/shaders-react/src/set-min-image-size.tsx",
+        "docs/src/shader-defs",
+        "docs/src/components/shader-details.tsx",
+        "docs/src/app/paper-texture-migration/page.tsx",
+        "!packages/shaders/src/**/*.test.ts"
+      ],
+      "commit": "71be01576e8402c62ac76386bb4a7c59092e24c7"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/CHANGELOG.md",
+      "sha256": "9f67747584d5b60a75c0f810c7ff15ec9e02dd471cd1973249c312ae14a1832c"
+    },
+    "repo/docs/src/app/paper-texture-migration/page.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/app/paper-texture-migration/page.tsx",
+      "sha256": "e8c9f3955ea727ef7a23b7fda2b2f78a6df3429bbdbe6e92d7e97a9e48afedd5"
+    },
+    "repo/docs/src/components/shader-details.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/components/shader-details.tsx",
+      "sha256": "067871b064084d2447f307d56f6bc763240776935df7abee85e7228a55da9aa9"
+    },
+    "repo/docs/src/shader-defs/color-panels-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/color-panels-def.ts",
+      "sha256": "ad16793b87a1438e33175316994358ae61c1b7ac690024c0ae722d79c3edf214"
+    },
+    "repo/docs/src/shader-defs/common-param-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/common-param-def.ts",
+      "sha256": "256b3abd5a7443955e9cd17502b0fc30a3b8fa398df660b13265358aa32528d7"
+    },
+    "repo/docs/src/shader-defs/dithering-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/dithering-def.ts",
+      "sha256": "427a87792f5a1f9051e621e5dc484aa6befaf2c28cbeaaeaf20156781d056440"
+    },
+    "repo/docs/src/shader-defs/dot-grid-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/dot-grid-def.ts",
+      "sha256": "beb3258e6196daa63962679239df9dbde2eabf786c4ab6231ed930e0630cdc8f"
+    },
+    "repo/docs/src/shader-defs/dot-orbit-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/dot-orbit-def.ts",
+      "sha256": "614f58f56534cb65da4e3218e9befbf725e6d704e8b6d2799b8c8a7f27ddf79d"
+    },
+    "repo/docs/src/shader-defs/fluted-glass-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/fluted-glass-def.ts",
+      "sha256": "8b1beef12c8962526eade62a6f38877afa843765205ed51d8163f7030c73bc29"
+    },
+    "repo/docs/src/shader-defs/gem-smoke-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/gem-smoke-def.ts",
+      "sha256": "aae44f6ca8b8c85d69b278ee8ee8dc3608d651bde250cf2b88b574bc1db04605"
+    },
+    "repo/docs/src/shader-defs/god-rays-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/god-rays-def.ts",
+      "sha256": "3c76662d928020d8787c9150545e5d7fa6092fb3b1399a2a5b9fc5ea08786e6e"
+    },
+    "repo/docs/src/shader-defs/grain-gradient-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/grain-gradient-def.ts",
+      "sha256": "3735c1c853808b003196f3055d974669f427878d2a618d29d35d8f26b9ddaef1"
+    },
+    "repo/docs/src/shader-defs/halftone-cmyk-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/halftone-cmyk-def.ts",
+      "sha256": "37e0a4d3eb893ce2d9d05867ad12052d84cf504b12e32d33ceb53cc192e0c9e6"
+    },
+    "repo/docs/src/shader-defs/halftone-dots-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/halftone-dots-def.ts",
+      "sha256": "b5d5130b0c93f08483e63491a4a533d912ef3e05b68fa09ad97ae6900f8236b0"
+    },
+    "repo/docs/src/shader-defs/heatmap-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/heatmap-def.ts",
+      "sha256": "04848f1ab238d5bc1e60d7340fb62b2f507cb7ff764a77959f05f8b3b8c89e6f"
+    },
+    "repo/docs/src/shader-defs/image-dithering-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/image-dithering-def.ts",
+      "sha256": "2eafabaa8fea6b78f8ea43378978f30b446c269ee600d4278d55ffa81a1fca69"
+    },
+    "repo/docs/src/shader-defs/lens-distortion-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/lens-distortion-def.ts",
+      "sha256": "355d35c40cac111dc136c29698f733c84dfe9b8b8b2ddc9942128adbfc7fc3df"
+    },
+    "repo/docs/src/shader-defs/liquid-metal-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/liquid-metal-def.ts",
+      "sha256": "e3112fb5def5defbeafa0e9978e3f93aac81ed72a492d7f6386320637f68bc5f"
+    },
+    "repo/docs/src/shader-defs/mesh-gradient-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/mesh-gradient-def.ts",
+      "sha256": "63b4f6614d2755451b9086fe7eb85f62908e0c2c7e4f240976a1b7ae67bb75ea"
+    },
+    "repo/docs/src/shader-defs/metaballs-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/metaballs-def.ts",
+      "sha256": "71fc72f076cb6b8d17b33c13eeecf49ec31746caa5d2b41e62d1e60881140067"
+    },
+    "repo/docs/src/shader-defs/neuro-noise-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/neuro-noise-def.ts",
+      "sha256": "bf400ea9949249b2be7791d90edbd75dcd1f402105f916f7bfe0a746e272598e"
+    },
+    "repo/docs/src/shader-defs/paper-texture-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/paper-texture-def.ts",
+      "sha256": "31370ea07ad4a0f9e20286688e9bcee70b72fa817a5cbcfc65e3e9fad1714cdb"
+    },
+    "repo/docs/src/shader-defs/perlin-noise-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/perlin-noise-def.ts",
+      "sha256": "7dc4c6bd5edc3dfd328b75f40a870728157d07aea4665e9f6c6a476fd0b0cf2c"
+    },
+    "repo/docs/src/shader-defs/pulsing-border-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/pulsing-border-def.ts",
+      "sha256": "cd4133582f393a33d901a214b15801a2590453e04840cb83fcd99e877767df5e"
+    },
+    "repo/docs/src/shader-defs/shader-def-types.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/shader-def-types.ts",
+      "sha256": "f44e3c401aefb687aa10644f8a348eec2716d4dcd985722dfe0aca5533cddb0f"
+    },
+    "repo/docs/src/shader-defs/shader-defs.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/shader-defs.ts",
+      "sha256": "af333678894d378eb94574ec52de9016432f5a572ce868b4e245635da850df70"
+    },
+    "repo/docs/src/shader-defs/simplex-noise-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/simplex-noise-def.ts",
+      "sha256": "56f4582575c2f4f4bb4f0355e221eccbc29cef3b0b34471fe6f9b5d73f6d5802"
+    },
+    "repo/docs/src/shader-defs/smoke-ring-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/smoke-ring-def.ts",
+      "sha256": "7314245111e097b700f88c664c44f9588c945fe025d84a3061bd1717f9af1d73"
+    },
+    "repo/docs/src/shader-defs/spiral-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/spiral-def.ts",
+      "sha256": "03c5673d5da5a2f36f5379f3480ca68303673a17f090e1f226b21c7b5c542fda"
+    },
+    "repo/docs/src/shader-defs/static-mesh-gradient-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/static-mesh-gradient-def.ts",
+      "sha256": "0721de475be32bcfeb001b1432064ae3e0d799b7e077a621af30186e01af4194"
+    },
+    "repo/docs/src/shader-defs/static-radial-gradient-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/static-radial-gradient-def.ts",
+      "sha256": "07dc462f4e9c2b70cef3fcd7c3b2b2b45120e5a81cce6d261c917cf2212799a3"
+    },
+    "repo/docs/src/shader-defs/swirl-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/swirl-def.ts",
+      "sha256": "b33f8b5434975b5dde7d7357ebbd3ef0f909430a52c383485436d6972908df9f"
+    },
+    "repo/docs/src/shader-defs/voronoi-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/voronoi-def.ts",
+      "sha256": "575533d9423ea1027fb3bf2dd51ac7ef261639f51c5f2df25f9bf9f7a43c53b9"
+    },
+    "repo/docs/src/shader-defs/warp-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/warp-def.ts",
+      "sha256": "d58dc764b20f0fd6588a7cd2c6c1a196b1029deb1b6aff02a2a5f1891ac7850a"
+    },
+    "repo/docs/src/shader-defs/water-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/water-def.ts",
+      "sha256": "59f529787f248b5916860cdf43cfeff3f965467da7a1317153e5f0fa01b3bcba"
+    },
+    "repo/docs/src/shader-defs/waves-def.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/docs/src/shader-defs/waves-def.ts",
+      "sha256": "6311e212c5825dce88d4b2ec5b2dbf8cbea89c02073593d7a73a9fd410c4169b"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repo/NOTICE": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/NOTICE",
+      "sha256": "c3155d6a359d9841d63f7feb4938d2c99bb4ef681fa20be1eb4bfa71307f746b"
+    },
+    "repo/packages/shaders-react/README.md": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/README.md",
+      "sha256": "01cc1cc4889a12e7d294dab7f614958294f981811505d31f8648f08d3d492ca5"
+    },
+    "repo/packages/shaders-react/src/set-min-image-size.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/set-min-image-size.tsx",
+      "sha256": "2a828df5a90ae3eb60eda675a86c07071e4f7a86e6592e97b323a0548f70c748"
+    },
+    "repo/packages/shaders-react/src/shader-mount.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shader-mount.tsx",
+      "sha256": "804c799afea956a72f221ab1df6f78bf9a6ee35e0e0533e637c7b805ebbe2226"
+    },
+    "repo/packages/shaders-react/src/shaders/color-panels.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/color-panels.tsx",
+      "sha256": "5ca976e9e3cd33c665e1c4f3dcd83ffe02999d79c1e078d9b132400486b43ce3"
+    },
+    "repo/packages/shaders-react/src/shaders/dithering.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/dithering.tsx",
+      "sha256": "01c86ec3f8b7079bb04b741cf82454399f0790b4aef2516bd10a2357cc916da7"
+    },
+    "repo/packages/shaders-react/src/shaders/dot-grid.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/dot-grid.tsx",
+      "sha256": "367dd4acd2686140d88f16a5bc93ec02d0a23a8b825ed1412602779b336432a1"
+    },
+    "repo/packages/shaders-react/src/shaders/dot-orbit.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/dot-orbit.tsx",
+      "sha256": "812423d7187ea942bfa6f16514af997884ca8dc24cf38757c3842fcf2a975c91"
+    },
+    "repo/packages/shaders-react/src/shaders/fluted-glass.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/fluted-glass.tsx",
+      "sha256": "45d071017343d2a22517b7aa965a4d2b97458b2f492fc2cc09bb7b1b8db7daed"
+    },
+    "repo/packages/shaders-react/src/shaders/gem-smoke.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/gem-smoke.tsx",
+      "sha256": "0887a748e843ca3127d747f1f959f6eef84d5dbb6973ab02b14b7ee33ae3ffb3"
+    },
+    "repo/packages/shaders-react/src/shaders/god-rays.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/god-rays.tsx",
+      "sha256": "8e630e766c7f613e43e096bdea4b503e95619e135d97aa0ea6d32b70a6afd933"
+    },
+    "repo/packages/shaders-react/src/shaders/grain-gradient.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/grain-gradient.tsx",
+      "sha256": "2effd86f3ea6ab8825b30973a50038455982bed0a62753b9947a2d6b8974b3a9"
+    },
+    "repo/packages/shaders-react/src/shaders/halftone-cmyk.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/halftone-cmyk.tsx",
+      "sha256": "8770c9b098ee2637ce0cb522f0397db4bdd320a973d224d94ff11b0edf700a93"
+    },
+    "repo/packages/shaders-react/src/shaders/halftone-dots.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/halftone-dots.tsx",
+      "sha256": "9248004edf800a4c40f18fa7215b5d6b753a9516976f64ad3b65ed0e3fcd6b39"
+    },
+    "repo/packages/shaders-react/src/shaders/heatmap.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/heatmap.tsx",
+      "sha256": "728d3cc0670f811cfdb3b5486f8d0d978ba7b36f58e0cd8d7f318b4aa1a23a39"
+    },
+    "repo/packages/shaders-react/src/shaders/image-dithering.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/image-dithering.tsx",
+      "sha256": "caefd94c0eba0348caae064717c11d64783278f0b6dfe2e70a16978254905dd3"
+    },
+    "repo/packages/shaders-react/src/shaders/lens-distortion.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/lens-distortion.tsx",
+      "sha256": "dd6bef99c1c1690240387e278ea5410a91061a4161367ff978dd5375ccd76191"
+    },
+    "repo/packages/shaders-react/src/shaders/liquid-metal.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/liquid-metal.tsx",
+      "sha256": "8917927d1b5c1de4eed9dc25c3f3217e8473222ceef2f5fe6eb8a25c2d238988"
+    },
+    "repo/packages/shaders-react/src/shaders/mesh-gradient.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/mesh-gradient.tsx",
+      "sha256": "84510b61595d9ecbea49fe713d716f8292b58feb6c8ce2400abf4c574ff07a3f"
+    },
+    "repo/packages/shaders-react/src/shaders/metaballs.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/metaballs.tsx",
+      "sha256": "97105cd78ae95173f5299dea42b5275e392dad874ef473ac0d285fc0940f4e10"
+    },
+    "repo/packages/shaders-react/src/shaders/neuro-noise.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/neuro-noise.tsx",
+      "sha256": "e487824932022cd6d861f34a30b32c8b2d60733d48e9be262b0298c064ce7bb5"
+    },
+    "repo/packages/shaders-react/src/shaders/paper-texture.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/paper-texture.tsx",
+      "sha256": "27b97ae5d692fb3e901426981c550aa3037ec079992a98042d3403e124023e06"
+    },
+    "repo/packages/shaders-react/src/shaders/perlin-noise.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/perlin-noise.tsx",
+      "sha256": "16f5813b1a8b4f155c2b4eeabacf3623678d27361fa22cd7f62ba868f20a77f1"
+    },
+    "repo/packages/shaders-react/src/shaders/pulsing-border.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/pulsing-border.tsx",
+      "sha256": "68e7c7edbae17340250cc707df0a6aaf25f5a6e6f272e9f502c6637c2bfd3ba7"
+    },
+    "repo/packages/shaders-react/src/shaders/simplex-noise.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/simplex-noise.tsx",
+      "sha256": "008291d0bc8fa15d689795f0782754d635eed8c5797decd600792d9283743019"
+    },
+    "repo/packages/shaders-react/src/shaders/smoke-ring.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/smoke-ring.tsx",
+      "sha256": "9216956a16d9c8f5a3a318e19cae8c3597097dd1d7af4e8ff92a55f4d916dcef"
+    },
+    "repo/packages/shaders-react/src/shaders/spiral.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/spiral.tsx",
+      "sha256": "bff5db727d5dc82811cdaeeeb0e54f019b81f6f3598a0113f8802715a3d40f00"
+    },
+    "repo/packages/shaders-react/src/shaders/static-mesh-gradient.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/static-mesh-gradient.tsx",
+      "sha256": "41f64b79e5aa5fba8925dc56fbcb80fdd84ded7cd98536be10a35bf6114d912f"
+    },
+    "repo/packages/shaders-react/src/shaders/static-radial-gradient.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/static-radial-gradient.tsx",
+      "sha256": "382cbda113f3181da83fce6aa0e74ffccac9608a5986584874cedc41f8dca41b"
+    },
+    "repo/packages/shaders-react/src/shaders/swirl.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/swirl.tsx",
+      "sha256": "d31452ba6b4b10df3cbe080a2225ab63051394269bb724136e7b49fa5c776111"
+    },
+    "repo/packages/shaders-react/src/shaders/voronoi.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/voronoi.tsx",
+      "sha256": "8906c890dfbd4ea77eb9c431144d1dfbd6616db77251fa8863b0085fd44f4a83"
+    },
+    "repo/packages/shaders-react/src/shaders/warp.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/warp.tsx",
+      "sha256": "27f1345d4abc183a46a5f8abaf451807ddb4e81cccb764d029ce9f744cfd2e6e"
+    },
+    "repo/packages/shaders-react/src/shaders/water.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/water.tsx",
+      "sha256": "775831bf76ff30fb1ed1809979a5f34627de1829f8e397e57ffa25b9ac999662"
+    },
+    "repo/packages/shaders-react/src/shaders/waves.tsx": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders-react/src/shaders/waves.tsx",
+      "sha256": "5f5be1c9f14183dac063ca59f68223776e63e78cb21415a90e76f69b9cf644ad"
+    },
+    "repo/packages/shaders/README.md": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/README.md",
+      "sha256": "02934d07bcccfaf20d66598610a7d98ada9ff4863e1a1091daccd1bd712f22e6"
+    },
+    "repo/packages/shaders/src/empty-pixel.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/empty-pixel.ts",
+      "sha256": "53be51a065786523fdda5c76e9d7323d299b4400154e2648c5b9dfb726c99ea1"
+    },
+    "repo/packages/shaders/src/get-shader-color-from-string.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/get-shader-color-from-string.ts",
+      "sha256": "20fdc1a154ce9cc7d2d5b369150954e10b4845a0c5a764b814e2561e803deedd"
+    },
+    "repo/packages/shaders/src/get-shader-noise-texture.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/get-shader-noise-texture.ts",
+      "sha256": "c5d36911326153219bd450def1e5e84250a37968d79b29d4d7b11eff7bf5ecf9"
+    },
+    "repo/packages/shaders/src/index.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/index.ts",
+      "sha256": "5be9cba6c52c787feec0a8a1d7a8390c53da5af9bea99c453aa5f7f5caee429f"
+    },
+    "repo/packages/shaders/src/shader-color-spaces.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shader-color-spaces.ts",
+      "sha256": "712bad6836eef03f79e5f1a5cb9229c47e8dbf78d3acf417af4b334d81d7ba03"
+    },
+    "repo/packages/shaders/src/shader-mount.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shader-mount.ts",
+      "sha256": "7e0383f642aa4613bf521d089c5df55751726cc47af37d998216e4994d70dd31"
+    },
+    "repo/packages/shaders/src/shader-sizing.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shader-sizing.ts",
+      "sha256": "b4579aa325c6e662b271bed812415e5aed7cf8ff066a7940045f422458b7abeb"
+    },
+    "repo/packages/shaders/src/shader-utils.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shader-utils.ts",
+      "sha256": "5805b80c74323b0a8fce8c8c3628b17372014f7417d0c7de3346fa532c6c903a"
+    },
+    "repo/packages/shaders/src/shaders/color-panels.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/color-panels.ts",
+      "sha256": "56e23b70b6372d2619d933a39fa0c4e17319647afb6d221b1fe276d6b12f9fa8"
+    },
+    "repo/packages/shaders/src/shaders/dithering.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/dithering.ts",
+      "sha256": "f5c98ec694e1d2ff4a58fe27034f0502f553543295428d4e994fdadc917fc6fb"
+    },
+    "repo/packages/shaders/src/shaders/dot-grid.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/dot-grid.ts",
+      "sha256": "664151f490f4c33d0b029588ea8af9fbc0a4643f33a4b340be514a1227a289d6"
+    },
+    "repo/packages/shaders/src/shaders/dot-orbit.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/dot-orbit.ts",
+      "sha256": "f49560c1d3dc689b2daacc2632bdcb2e13cd70e85800bcd4f24632338fed82c2"
+    },
+    "repo/packages/shaders/src/shaders/fluted-glass.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/fluted-glass.ts",
+      "sha256": "2c81d0880a05e7b0264844ac329ac63413d5da35b434562feae654a584d71c59"
+    },
+    "repo/packages/shaders/src/shaders/gem-smoke.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/gem-smoke.ts",
+      "sha256": "4ffc07610d55af889ebcc7b93832fe975681084adf083623152166fc3a3e7dfc"
+    },
+    "repo/packages/shaders/src/shaders/god-rays.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/god-rays.ts",
+      "sha256": "ff83a859c2a88fff80866f1619a9c58f8c7385c068e98e79f901b23fd3887ba6"
+    },
+    "repo/packages/shaders/src/shaders/grain-gradient.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/grain-gradient.ts",
+      "sha256": "5d0064f32fb2b53985667e69e39742d6781efcecbe12e299115b7d1c1de11dab"
+    },
+    "repo/packages/shaders/src/shaders/halftone-cmyk.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/halftone-cmyk.ts",
+      "sha256": "3da41e42d9c3bfa515bbea0a107563078168b0f99726f29b826e6dca591148fd"
+    },
+    "repo/packages/shaders/src/shaders/halftone-dots.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/halftone-dots.ts",
+      "sha256": "dbad07deb49915256ea7939eb6c897955d8667dc44fe4605afad18bcf9231adb"
+    },
+    "repo/packages/shaders/src/shaders/heatmap.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/heatmap.ts",
+      "sha256": "3b25944245a506b750335b4007bc66af49c51cee55e767757aea2b4ee7e1e55f"
+    },
+    "repo/packages/shaders/src/shaders/image-dithering.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/image-dithering.ts",
+      "sha256": "e088485879381a79abd3653b764a5f37073f9b06477da6bf9832aa627a0da201"
+    },
+    "repo/packages/shaders/src/shaders/lens-distortion.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/lens-distortion.ts",
+      "sha256": "c9720ac47e23c0d54b3924a921c2a006387d334a22d175d128c9fc634e0e4f4a"
+    },
+    "repo/packages/shaders/src/shaders/liquid-metal.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/liquid-metal.ts",
+      "sha256": "626419e92474cacbfb4f77bc8be6a80414bd2a10bf3e4da4f05ab8d591e64e4d"
+    },
+    "repo/packages/shaders/src/shaders/mesh-gradient.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/mesh-gradient.ts",
+      "sha256": "4745a5f7198947a6ad22e54ab8d9b61aa7d68a51082120e744b5dc1b33b99e1e"
+    },
+    "repo/packages/shaders/src/shaders/metaballs.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/metaballs.ts",
+      "sha256": "9ce5b3d1329fbf55a0c90cc4610f69879fc81e7d059b44818af5c2b333fb912d"
+    },
+    "repo/packages/shaders/src/shaders/neuro-noise.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/neuro-noise.ts",
+      "sha256": "a62121e70d78feb55232a2de242d78e0ff9cb5beffa67be5e0ae91bf584c50b2"
+    },
+    "repo/packages/shaders/src/shaders/paper-texture.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/paper-texture.ts",
+      "sha256": "f4cd17caf41566099cc2ca43c2d5df43dac4f1e47ef28a266d0056902daba2bb"
+    },
+    "repo/packages/shaders/src/shaders/perlin-noise.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/perlin-noise.ts",
+      "sha256": "7ebdb61ef3c7471303214f64c73c83694857bdd95d7108b7d83673d1814d559f"
+    },
+    "repo/packages/shaders/src/shaders/pulsing-border.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/pulsing-border.ts",
+      "sha256": "d48abc1994322112ca5d5622d0c80e9c37bdc137293c1739145469ed71388ac6"
+    },
+    "repo/packages/shaders/src/shaders/simplex-noise.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/simplex-noise.ts",
+      "sha256": "77672a62d483dbcef02bebfb8322094c40170187a137f570ac8a191a0aab9c70"
+    },
+    "repo/packages/shaders/src/shaders/smoke-ring.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/smoke-ring.ts",
+      "sha256": "7a9b5694491b05612b470fa0fb51a06bb957dade3b65cf278530efa9e640ed96"
+    },
+    "repo/packages/shaders/src/shaders/spiral.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/spiral.ts",
+      "sha256": "31ca6cf07e210db55c7605da4018936f54db498c5a7f8b85fff481cc93469141"
+    },
+    "repo/packages/shaders/src/shaders/static-mesh-gradient.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/static-mesh-gradient.ts",
+      "sha256": "751ea04b98c20a4fce625cdc7d1edd1b8e833b94d8f6ea9b80deea4f735829f5"
+    },
+    "repo/packages/shaders/src/shaders/static-radial-gradient.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/static-radial-gradient.ts",
+      "sha256": "b91bc8bcd327d0405732962eb0cd13e81c5f37a7ee371edc91d0420dedf1bec7"
+    },
+    "repo/packages/shaders/src/shaders/swirl.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/swirl.ts",
+      "sha256": "6f813eccce1c3c1f1ee7dad4b058cf1a222845f344394437dc04daf54d8821d0"
+    },
+    "repo/packages/shaders/src/shaders/voronoi.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/voronoi.ts",
+      "sha256": "775b06471d4198bd25ad9cda51eb213b1b979342bdd8eebcdc3fd63a75fca6fd"
+    },
+    "repo/packages/shaders/src/shaders/warp.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/warp.ts",
+      "sha256": "4a650f3cf0baccd6dd04d2b4d62da0fc876d7cf7761a3b3e5318012b3d75d63e"
+    },
+    "repo/packages/shaders/src/shaders/water.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/water.ts",
+      "sha256": "54b9d38134266a7a3818fd8829f5f6985900e9c277354e62e7225311b0ab4442"
+    },
+    "repo/packages/shaders/src/shaders/waves.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/shaders/waves.ts",
+      "sha256": "8160de74fc15b0f172c32d33decc1e8599cb8ae50c856a4e6e14cb667ba46811"
+    },
+    "repo/packages/shaders/src/types.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/types.ts",
+      "sha256": "7d726479d24cdccd0a77a47b7203a4dd231ae8c97035c12c568dc6966ddb6a64"
+    },
+    "repo/packages/shaders/src/vertex-shader.ts": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/packages/shaders/src/vertex-shader.ts",
+      "sha256": "b2f8121916f21674ccb53174efa88f19e53287893035333bc65f6228a4bfd136"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/paper-design/shaders/blob/71be01576e8402c62ac76386bb4a7c59092e24c7/README.md",
+      "sha256": "173ce4c0ca3a3891e5f6dd9d5891c7c6392c3bffbfe4d0a7bef5bdb9ed26a85f"
+    }
+  }
+}
