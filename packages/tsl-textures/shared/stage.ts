@@ -43,6 +43,11 @@ import './stage.css';
  *   Vector is documented, and changing `.value` restyles with no shader rebuild.
  * - `renderer.dispose()` loses the WebGL2 context and destroys the GPUDevice itself, but only
  *   because the renderer makes its own canvas and device: pass neither to WebGPURenderer.
+ * - staticNoise calls `clamp(0, 1, noise(...))`: value 0 between bounds 1 and the noise.
+ *   GLSL leaves clamp undefined when min > max, and SwiftShader returns 1, so headless
+ *   Chrome draws the bare base colour with no grain (balance/contrast still shift it).
+ *   WGSL returns min(max(e, low), high) or the median of the three, and both follow the
+ *   noise, so judge static-noise on a real GPU (WebGPU), not in a headless check.
  */
 
 export interface StageOptions {
