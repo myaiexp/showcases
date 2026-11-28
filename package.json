@@ -140,6 +140,7 @@
     "@vfx-js/transitions": "0.1.2",
     "@visactor/vchart": "2.2.2",
     "@visactor/vchart-extension": "2.2.2",
+    "@visactor/vstory": "0.0.26",
     "@zephyr3d/backend-webgl": "^0.2.0",
     "@zephyr3d/base": "^0.2.11",
     "@zephyr3d/device": "^0.3.0",

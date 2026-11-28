@@ -1,0 +1,145 @@
+{
+  "fetched": "2026-11-28T11:19:04.020Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/VisActor/VStory",
+      "ref": "v0.0.26",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "docs/assets/guide/menu.json",
+        "docs/assets/guide/en",
+        "docs/assets/api/en",
+        "docs/assets/changelog/en/changelog.md"
+      ],
+      "commit": "68f3abf32c5b35e77527badafcc9b0f057406f7e"
+    }
+  ],
+  "files": {
+    "repo/docs/assets/api/en/api.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/api.md",
+      "sha256": "047bf3689e7d944d65850fda0f0d99b1ddfa16a153366dc8c60014480093eaf2"
+    },
+    "repo/docs/assets/api/en/common/attribute.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/common/attribute.md",
+      "sha256": "025599c8e47edd5f8218d7d3a50f0a2730e6814e9139b167bf443b2d5e65cd2b"
+    },
+    "repo/docs/assets/api/en/common/graphic.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/common/graphic.md",
+      "sha256": "2b9b843e887f24af8b8657c4c49f7f4b9a9f9b24d472faac09af0fe64934b8c3"
+    },
+    "repo/docs/assets/api/en/common/text.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/common/text.md",
+      "sha256": "4820d46c65d95d80a57242dd351bfd235ae04ac56d656df1924b15b98f3a6762"
+    },
+    "repo/docs/assets/api/en/graphic/arc.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/arc.md",
+      "sha256": "665fc3c7f65ef7b1b7a6da7d66495fde4e0070201c5f13b526a41056b7e9f86a"
+    },
+    "repo/docs/assets/api/en/graphic/area.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/area.md",
+      "sha256": "177cfc078f22800ca09bce8a38e5a42959057c1def22be7359a3be30651dd302"
+    },
+    "repo/docs/assets/api/en/graphic/circle.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/circle.md",
+      "sha256": "c94d2241b2d91784aee5b1f9c529552f5a69ce2c566b535fa6530e00b1c64193"
+    },
+    "repo/docs/assets/api/en/graphic/group.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/group.md",
+      "sha256": "f4361d6475a0d6d77da3fdb6aed4783ca59a9738414b61238bb8b599d4d4ca30"
+    },
+    "repo/docs/assets/api/en/graphic/image.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/image.md",
+      "sha256": "a88dd42a5cc2699cb03f44abc63810c52f75a5dab136f6dc34f6bf6f394cb6e6"
+    },
+    "repo/docs/assets/api/en/graphic/line.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/line.md",
+      "sha256": "568a81da8a3bac6326496b8a9682741b36018772aa0b17a19a15c76f657668ca"
+    },
+    "repo/docs/assets/api/en/graphic/path.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/path.md",
+      "sha256": "054a338c6410a45b97b9b1af216a4ab54eb230f37aa9be56a3c1bea74721eed8"
+    },
+    "repo/docs/assets/api/en/graphic/polygon.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/polygon.md",
+      "sha256": "4c16e37498fca6872785cdb764753f5d2b54f493fecbade73d27939359b00c1d"
+    },
+    "repo/docs/assets/api/en/graphic/rect.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/rect.md",
+      "sha256": "853650e4a597f8d23f1c869c5fbf827938a967b82db3df4f640c4cc7960c9cda"
+    },
+    "repo/docs/assets/api/en/graphic/richtext.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/richtext.md",
+      "sha256": "d68b80145057af716a56aa907024eabe4eeb301c4cde6596259df54fdeacc5ba"
+    },
+    "repo/docs/assets/api/en/graphic/symbol.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/symbol.md",
+      "sha256": "69900ca60dad3df14ed828c0486190fdb4a391396a45a183cf73e8a38a836ad4"
+    },
+    "repo/docs/assets/api/en/graphic/text.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/api/en/graphic/text.md",
+      "sha256": "fb68437ff4db698a22f8281965c8aa3dfcb11c007bf96544d5a6652bad1fbc8e"
+    },
+    "repo/docs/assets/changelog/en/changelog.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/changelog/en/changelog.md",
+      "sha256": "866c3a9213b74be075bdae7cc49e5c0c1fbd0328e837a2a0b4b8261906226572"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/Basic/A_Basic_DSL.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/Basic/A_Basic_DSL.md",
+      "sha256": "fc0227db27f3d48760097865c477efa90fdf15439606345489dec695903e4c17"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/Basic/How_to_Get_VStory.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/Basic/How_to_Get_VStory.md",
+      "sha256": "f9c2ee3687a1ee9cbc5c07c632cb36c3e39b4ec069c0573cd0df3a5e4b366810"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/Basic/How_to_Import_VStory.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/Basic/How_to_Import_VStory.md",
+      "sha256": "f2b5a96e1cbcdfbcbf1fb8979754b3b79930055d3b622963ba4e20f6b9f1d93a"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/Basic/Quickly_Get_Started_with_VisActor_Using_Trae_Context_Doc.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/Basic/Quickly_Get_Started_with_VisActor_Using_Trae_Context_Doc.md",
+      "sha256": "bb64aecf340a96d8800bf38e40c1227dcb902db16452ecf393cf0d33d7b12f53"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/extend/Custom_Character.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/extend/Custom_Character.md",
+      "sha256": "20a8319eeae1a5809e3bd3781687613f0cac02b72abed2a9b62226cddcaaf758"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/Getting_Started.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/Getting_Started.md",
+      "sha256": "cc787ed9537626b3992425767143bc5a2eebf9501d162d88a61df4e34573a1b4"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/VStory_Concepts/action.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/VStory_Concepts/action.md",
+      "sha256": "4c4a3d320707e5c97ef6ce3f0b2ab4ac85944c5b3a74a0f8ae64c7ec48e82422"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/VStory_Concepts/character.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/VStory_Concepts/character.md",
+      "sha256": "dc351646c23be594bf9a2f7252f67f0566aa882a40ac7cc058836ce977aabb6c"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/VStory_Concepts/dsl.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/VStory_Concepts/dsl.md",
+      "sha256": "4c7f367bc5ee5a05c3e893abb4aea7c2f608e4d62b83db3244f265b356a5b00b"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/VStory_Concepts/story-player.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/VStory_Concepts/story-player.md",
+      "sha256": "33110b2dc7af9b7ee57994a9c30e4306c85094240c2a49bd3ef816991e8d9221"
+    },
+    "repo/docs/assets/guide/en/tutorial_docs/VStory_Website_Guide.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/en/tutorial_docs/VStory_Website_Guide.md",
+      "sha256": "190d47aa51f747a4ed8e7dd19deebfd43962136ed9928e553dc40b88a0ed46b8"
+    },
+    "repo/docs/assets/guide/menu.json": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/docs/assets/guide/menu.json",
+      "sha256": "bde8477b52d9826005161df92c30de970cef412b3ff1745f4f66bba28326c1ba"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/LICENSE",
+      "sha256": "c938403ee99774c305d734fe77774527fb20a90a5e896de4a83e2e513555b757"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/VisActor/VStory/blob/68f3abf32c5b35e77527badafcc9b0f057406f7e/README.md",
+      "sha256": "14b3d2b0089c5b0d7daf1d58574dc83b87732f58ff4219e7444a41c87c83e316"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+/* toDSL as text: the JSON printout over the right of the story */
+[data-example='vstory/to-dsl-text'] {
+  .vs-main {
+    position: relative;
+  }
+  .dsl-text {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    margin: 0;
+    padding: 6px 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 0 8px 8px 0;
+    background: rgba(15, 23, 42, 0.92);
+    color: #a5f3fc;
+    font-family: var(--font-mono, monospace);
+    font-size: 6px;
+    line-height: 1.15;
+  }
+  .vs-full .dsl-text {
+    bottom: 44px;
+    font-size: 11px;
+    overflow: auto;
+  }
+}

@@ -1,0 +1,7 @@
+/* VTable adds an editor <div class="input-container"> inside the story box; as a flex sibling it shoves the canvas aside */
+.vs-story > .input-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
