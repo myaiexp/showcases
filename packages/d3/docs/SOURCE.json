@@ -1,0 +1,23 @@
+{
+  "license": "ISC (LICENSE at the root of d3/d3, which holds the d3js.org docs under docs/)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/d3/d3",
+      "ref": "v7.9.2",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "CHANGES.md",
+        "API.md",
+        "docs/.vitepress/config.ts",
+        "docs/*.md",
+        "docs/d3-*/*.md",
+        "docs/public/data/*",
+        "docs/data/*",
+        "!docs/community.md"
+      ]
+    }
+  ]
+}
