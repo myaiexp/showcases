@@ -65,3 +65,9 @@ Found while building this gallery. Add to it when you hit a new one.
 
 - `test/d3-citations.test.ts` checks that each identifier-like tag's last segment appears in the cited
   docs files: tag with the docs' names (`geoOrthographic`, `arc.cornerRadius`, `selection.join`).
+
+## Parsing dates
+
+- `timeParse`/`utcParse` return null only when the string does not match the pattern. Matched fields
+  out of range roll over through `Date` (`utcParse('%Y-%m-%d')('2023-02-29')` is 1 March 2023), and
+  `%Y` accepts fewer than four digits ("24" is the year 24). Validate ranges yourself.
