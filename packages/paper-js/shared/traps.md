@@ -81,3 +81,19 @@ Found while building this gallery. Add to it when you hit a new one.
 - `new AreaText({ … })` and `new PathText({ … })` take `textPath: path`; a bare Rectangle works
   only as the positional argument (`new AreaText(rect)`).
 - `PathItem#resolveCrossings` exists in the source but is neither documented nor typed: skipped.
+
+## Transforms, tweens, rasters and PaperScript
+
+- With `applyMatrix` true (the default for paths), `scale()` and setting `scaling` bake into the
+  segments, so setting `scaling` every frame compounds: give items scaled per frame `applyMatrix: false`.
+- `item.position`, `item.rotation` and friends are live linked values: `clone()` them before
+  keeping them as a tween's `from` or a home position.
+- `Raster#smoothing` is a string (`'off'`), not a boolean. `setPixel()` per pixel per frame goes
+  through the canvas each time and churns memory: throttle it, or use `setImageData`.
+- In PaperScript an array on the left of an operator (`[280, 200] + p`) is not converted to a
+  Point: start with `new Point(…)`. `Rectangle` and `Point#rotate` want all their arguments in
+  the typings (`new Rectangle(0, 0, 0, 0)`, `rotate(deg, [0, 0])`).
+- Ghost gestures wait their turn page-wide: a card that clears its drawing before
+  `await ghost.drag()` shows an empty frame while it waits. Clear in `tool.onMouseDown` instead.
+- The tutorial's PaperScript interop shares `window.globals` between scripts, which would leak
+  between cards: not built. `paper.install()`/`paper.setup()` are banned (default scope).
