@@ -32,6 +32,26 @@ Found while building this gallery. Add to it when you hit a new one.
   not the brush's `<g>`.
 - Synthetic mouse events need `view: window` (ghost.ts sets it): d3-drag reads `event.view`.
 
+## Transitions
+
+- `selection.transition(t)` finds `t` by walking up from each element to an ancestor that holds it,
+  and throws "transition 1 not found" otherwise. Append the SVG to `stage.root` before the first
+  step, and make `t` with `d3.transition()` (on the document element, so every element in the page
+  is below it). `@types/d3` also only accepts a `Transition<BaseType, …>` there: `svg.transition()`
+  fails to type-check, `d3.transition()` passes.
+- Zoom and brush behaviours are typed by datum: on `d3.create('svg')` (datum `undefined`) write
+  `d3.zoom<SVGSVGElement, undefined>()` / `d3.brushX<undefined>()`, or `svg.call(zoom)` fails to type-check.
+
+## Types that disagree with the docs
+
+- `d3.geoProjectionMutator(factory)` returns `mutate(...args)`, but `@types/d3-geo` types `mutate`
+  with no parameters: cast it (`as (t: number) => d3.GeoProjection`).
+- `delaunay.points` is typed `ArrayLike<number>` (read-only), but the docs' `update()` reads the
+  points back after you modify them in place: cast it to `Float64Array` to write.
+- Of the raw projections, `geoAzimuthalEqualAreaRaw` is exported and typed but not named in the
+  docs; the docs name the equidistant, gnomonic, orthographic and stereographic raws, the
+  cylindrical ones and the conic factories (`geoConicEqualAreaRaw(φ0, φ1)`, in radians).
+
 ## Data
 
 - No network anywhere (`test/d3-offline.test.ts`). The docs load data from Observable and CDNs; here
