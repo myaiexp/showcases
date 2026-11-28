@@ -279,6 +279,12 @@ GitHub Pages. No service on the VPS.
   transition under the root. Data comes from `shared/data.ts` (the docs' RIAA and volcano files, world-atlas) and
   `shared/api.ts` (the docs' API index as a tree); `test/d3-offline.test.ts` fails any URL. Cards drive drag, zoom and
   brush with their own API or `stage.ghost()`, whose drags queue page-wide; `test/d3-citations.test.ts` checks tags.
+- CesiumJS: build on `packages/cesium/shared/stage.ts` (`createStage`; traps in `shared/traps.md`):
+  `stage.own(new CesiumWidget(stage.container, { baseLayer: naturalEarth(), creditContainer: stage.credits, … }))`,
+  which frees the WebGL context `destroy()` keeps. `scripts/vite/cesium-assets.ts` serves Cesium's Workers/Assets at
+  `<base>/cesium/`. Nothing touches ion: terrain is `CustomHeightmapTerrainProvider`, models are data: URLs from
+  `shared/models.ts`, and `test/cesium-offline.test.ts` fails any widget without `baseLayer` or any remote URL;
+  `test/cesium-citations.test.ts` wants every name imported from `cesium` in a cited docs file.
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

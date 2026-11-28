@@ -1,0 +1,53 @@
+/* Shared CesiumJS chrome: globe box, credits, control bar, readout */
+.cz-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.cz-box-card {
+  gap: 0;
+}
+.cz-globe {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+}
+.cz-box-card .cz-globe {
+  border-radius: 0;
+}
+.cz-credits {
+  font-size: 11px;
+  color: var(--fg-3);
+}
+.cz-credits img {
+  vertical-align: middle;
+  max-height: 20px;
+}
+.cz-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  width: 100%;
+  font-size: 13px;
+}
+.cz-bar:empty {
+  display: none;
+}
+.cz-bar label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.cz-readout {
+  margin: 0;
+  font-size: 12px;
+  white-space: pre-wrap;
+  width: 100%;
+  max-height: 200px;
+  overflow: auto;
+  color: var(--fg-2);
+}
