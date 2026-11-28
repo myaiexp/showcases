@@ -1,0 +1,8 @@
+/* Zooming through 40,000 points: the SVG axes and pointer layer sit over the canvas */
+[data-example='d3/zoomable-scatter'] {
+  .d3-stage > svg.overlay {
+    position: absolute;
+    inset: 0;
+    cursor: grab;
+  }
+}
