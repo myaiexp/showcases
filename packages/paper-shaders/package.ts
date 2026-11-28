@@ -25,4 +25,5 @@ export default definePackage({
     'Sizing',
     'Colors & utilities',
   ],
+  lead: ['landing-hero'],
 });

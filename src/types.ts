@@ -48,6 +48,11 @@ export interface PackageDef {
    */
   sections: readonly string[];
   /**
+   * Example slugs that open their section, in this order, so a gallery leads with its
+   * strongest work without renaming permanent slugs. The rest of a section follows by title.
+   */
+  lead?: readonly string[];
+  /**
    * Attribution the docs licence requires (CC BY and similar), shown on the package page
    * and under every example's "Built from" list.
    */

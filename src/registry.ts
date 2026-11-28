@@ -1,4 +1,5 @@
 // Discovers packages and examples from the packages/ tree (no hand-kept list)
+import { sortExamples } from './example-order.ts';
 import type { ComparisonDef, DocsManifest, ExampleMeta, Mount, PackageDef } from './types.ts';
 
 export interface PackageEntry extends PackageDef {
@@ -71,7 +72,7 @@ export function findPackage(slug: string): PackageEntry | undefined {
   return packages.find((p) => p.slug === slug);
 }
 
-/** Loads every example's metadata for one package, ordered by docs section, then title. */
+/** Loads every example's metadata for one package, in gallery order (`sortExamples`). */
 export async function loadExamples(pkg: PackageEntry): Promise<ExampleEntry[]> {
   const prefix = `/packages/${pkg.slug}/examples/`;
   const entries = await Promise.all(
@@ -82,13 +83,7 @@ export async function loadExamples(pkg: PackageEntry): Promise<ExampleEntry[]> {
         return { ...meta, pkg: pkg.slug, slug: slugsOf(path).example ?? '' };
       }),
   );
-  const order = (section: string): number => {
-    const i = pkg.sections.indexOf(section);
-    return i === -1 ? pkg.sections.length : i;
-  };
-  return entries.sort(
-    (a, b) => order(a.section) - order(b.section) || a.title.localeCompare(b.title),
-  );
+  return sortExamples(pkg, entries);
 }
 
 export function loadMount(pkg: string, example: string): Promise<Mount> {

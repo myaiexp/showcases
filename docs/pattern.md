@@ -29,7 +29,9 @@ directory names: kebab-case, and permanent once published.
 - **`definePackage`**: `name`, `npm`, `tagline`, optional `about`, `category` (one of
   `CATEGORIES`), `homepage`, `docsUrl`, `repo`, `added`, and `sections`, the official docs'
   chapter order. The package page groups examples by section in this order; past 24
-  examples it adds a search (title, summary, slug, section, tags) and a section picker. Optional
+  examples it adds a search (title, summary, slug, section, tags) and a section picker. Within
+  a section examples run by title, after any slugs in the optional `lead` list (in its order),
+  so a gallery can open on its strongest example. Optional
   `credit` (text, url, license, licenseUrl) is the attribution a CC BY docs licence asks
   for; the package page and every example's "Built from" list show it.
 - **`defineMeta`**:

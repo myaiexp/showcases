@@ -64,6 +64,13 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     }
   });
 
+  it('leads with examples that exist, each named once', () => {
+    const slugs = new Set(pkg.examples.map((e) => e.slug));
+    const lead = def.lead ?? [];
+    for (const s of lead) expect(slugs, `lead → ${s}`).toContain(s);
+    expect(new Set(lead).size).toBe(lead.length);
+  });
+
   it('has unique example titles', () => {
     const titles = pkg.examples.map((e) => e.meta.title);
     expect(new Set(titles).size).toBe(titles.length);
