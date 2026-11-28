@@ -16,6 +16,7 @@ export default defineMeta({
     'repo/packages/core/Source/Clock.js',
     'repo/packages/core/Source/JulianDate.js',
     'repo/packages/engine/Source/Scene/Camera.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

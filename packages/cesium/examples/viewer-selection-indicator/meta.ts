@@ -10,7 +10,9 @@ export default defineMeta({
   docs: [
     "repo/packages/widgets/Source/Viewer/Viewer.js",
     "repo/packages/widgets/Source/SelectionIndicator/SelectionIndicator.js",
-    "repo/packages/engine/Source/DataSources/SampledPositionProperty.js"
+    "repo/packages/engine/Source/DataSources/SampledPositionProperty.js",
+    "repo/packages/core/Source/ClockRange.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

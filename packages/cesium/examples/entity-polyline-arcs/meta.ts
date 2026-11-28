@@ -12,7 +12,8 @@ export default defineMeta({
     "repo/packages/core/Source/ArcType.js",
     "repo/packages/engine/Source/DataSources/PolylineGlowMaterialProperty.js",
     "repo/packages/engine/Source/DataSources/PolylineDashMaterialProperty.js",
-    "repo/packages/engine/Source/DataSources/PolylineArrowMaterialProperty.js"
+    "repo/packages/engine/Source/DataSources/PolylineArrowMaterialProperty.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

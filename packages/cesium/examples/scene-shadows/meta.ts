@@ -12,6 +12,8 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/ShadowMap.js',
     'repo/packages/engine/Source/Scene/ShadowMode.js',
     'repo/packages/engine/Source/Scene/Globe.js',
+    'repo/packages/core/Source/ClockRange.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

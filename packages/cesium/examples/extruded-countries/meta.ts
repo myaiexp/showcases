@@ -15,6 +15,7 @@ export default defineMeta({
     'repo/packages/engine/Source/DataSources/DataSourceCollection.js',
     'repo/packages/core/Source/Rectangle.js',
     'repo/packages/core/Source/Color.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

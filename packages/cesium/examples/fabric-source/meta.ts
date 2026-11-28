@@ -11,6 +11,7 @@ export default defineMeta({
     'repo/Documentation/FabricGuide/README.md',
     'repo/packages/engine/Source/Scene/Material.js',
     'repo/packages/engine/Source/Scene/EllipsoidSurfaceAppearance.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

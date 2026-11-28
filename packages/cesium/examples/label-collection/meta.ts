@@ -12,6 +12,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Label.js',
     'repo/packages/engine/Source/Scene/LabelStyle.js',
     'repo/packages/core/Source/NearFarScalar.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

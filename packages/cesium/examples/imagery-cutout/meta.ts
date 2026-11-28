@@ -10,7 +10,8 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/Scene/ImageryLayer.js",
     "repo/packages/engine/Source/Scene/GridImageryProvider.js",
-    "repo/packages/core/Source/Rectangle.js"
+    "repo/packages/core/Source/Rectangle.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

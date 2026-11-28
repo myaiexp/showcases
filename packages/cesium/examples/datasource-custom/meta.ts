@@ -9,7 +9,9 @@ export default defineMeta({
   tags: ["CustomDataSource","DataSourceCollection","DataSource.show"],
   docs: [
     "repo/packages/engine/Source/DataSources/CustomDataSource.js",
-    "repo/packages/engine/Source/DataSources/DataSourceCollection.js"
+    "repo/packages/engine/Source/DataSources/DataSourceCollection.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

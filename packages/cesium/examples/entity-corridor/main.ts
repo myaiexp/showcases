@@ -1,5 +1,5 @@
 // CorridorGraphics: a road-like strip along a path
-import { Cartesian3, CesiumWidget, Color, ConstantProperty, CornerType } from 'cesium';
+import { Cartesian3, CesiumWidget, Color, ConstantProperty, CornerType, HeadingPitchRange } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -23,9 +23,10 @@ const mount: Mount = (el, ctx) => {
   });
   // The centre line, to show where the corridor's corners come from.
   widget.entities.add({ polyline: { positions: path, width: 2, material: Color.WHITE } });
-  widget.camera.setView({ destination: Cartesian3.fromDegrees(5.5, 38, stage.preview ? 3.2e6 : 2.4e6), orientation: { heading: 0, pitch: -0.9, roll: 0 } });
+  // Aim at the middle of the path; a setView from the south looked past it.
+  widget.camera.lookAt(Cartesian3.fromDegrees(5.5, 45), new HeadingPitchRange(0, -0.9, stage.preview ? 2.6e6 : 2.2e6));
   const corners = [CornerType.ROUNDED, CornerType.MITERED, CornerType.BEVELED];
-  if (stage.preview) stage.every(1800, (i) => (corridor.corridor!.cornerType = new ConstantProperty(corners[i % 3]!)));
+  if (stage.preview) stage.every(3000, (i) => (corridor.corridor!.cornerType = new ConstantProperty(corners[i % 3]!)));
   if (stage.bar) {
     select(stage.bar, 'cornerType', ['ROUNDED', 'MITERED', 'BEVELED'] as const, 'ROUNDED', (v) => (corridor.corridor!.cornerType = new ConstantProperty(CornerType[v])));
   }

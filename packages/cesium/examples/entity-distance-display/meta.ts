@@ -10,7 +10,8 @@ export default defineMeta({
   docs: [
     "repo/packages/core/Source/DistanceDisplayCondition.js",
     "repo/packages/engine/Source/DataSources/BoxGraphics.js",
-    "repo/packages/engine/Source/DataSources/LabelGraphics.js"
+    "repo/packages/engine/Source/DataSources/LabelGraphics.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

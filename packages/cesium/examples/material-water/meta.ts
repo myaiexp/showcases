@@ -12,6 +12,8 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Material.js',
     'repo/packages/engine/Source/Core/buildModuleUrl.js',
     'repo/packages/engine/Source/Scene/EllipsoidSurfaceAppearance.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

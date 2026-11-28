@@ -12,6 +12,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/PointPrimitive.js',
     'repo/packages/core/Source/NearFarScalar.js',
     'repo/packages/core/Source/Color.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

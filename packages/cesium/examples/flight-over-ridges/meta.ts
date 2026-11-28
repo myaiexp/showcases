@@ -26,6 +26,7 @@ export default defineMeta({
     'repo/packages/engine/Source/DataSources/PolylineGlowMaterialProperty.js',
     'repo/packages/engine/Source/DataSources/Entity.js',
     'repo/packages/engine/Source/Widget/CesiumWidget.js',
+    'repo/packages/core/Source/ClockRange.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

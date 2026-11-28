@@ -11,6 +11,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Model/Model.js',
     'repo/packages/core/Source/HeadingPitchRoll.js',
     'repo/packages/engine/Source/Core/Transforms.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

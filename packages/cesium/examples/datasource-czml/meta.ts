@@ -10,7 +10,8 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/DataSources/CzmlDataSource.js",
     "repo/packages/engine/Source/DataSources/DataSource.js",
-    "repo/packages/core/Source/Clock.js"
+    "repo/packages/core/Source/Clock.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

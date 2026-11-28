@@ -9,7 +9,8 @@ export default defineMeta({
   tags: ["Viewer.requestRenderMode","Scene.requestRender","maximumRenderTimeChange"],
   docs: [
     "repo/packages/widgets/Source/Viewer/Viewer.js",
-    "repo/packages/engine/Source/Scene/Scene.js"
+    "repo/packages/engine/Source/Scene/Scene.js",
+    "repo/packages/engine/Source/DataSources/ConstantProperty.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

@@ -12,6 +12,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Model/ModelNode.js',
     'repo/packages/core/Source/Matrix4.js',
     'repo/packages/core/Source/Quaternion.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

@@ -10,7 +10,10 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/DataSources/WallGraphics.js",
     "repo/packages/engine/Source/DataSources/StripeMaterialProperty.js",
-    "repo/packages/engine/Source/DataSources/StripeOrientation.js"
+    "repo/packages/engine/Source/DataSources/StripeOrientation.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/engine/Source/DataSources/ConstantProperty.js",
+    "repo/packages/core/Source/HeadingPitchRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

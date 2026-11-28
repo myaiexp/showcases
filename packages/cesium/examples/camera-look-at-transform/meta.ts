@@ -9,7 +9,8 @@ export default defineMeta({
   tags: ["Camera.lookAtTransform","Transforms.eastNorthUpToFixedFrame"],
   docs: [
     "repo/packages/engine/Source/Scene/Camera.js",
-    "repo/packages/engine/Source/Core/Transforms.js"
+    "repo/packages/engine/Source/Core/Transforms.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

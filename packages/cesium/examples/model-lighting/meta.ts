@@ -10,6 +10,7 @@ export default defineMeta({
   docs: [
     'repo/packages/engine/Source/Scene/Model/Model.js',
     'repo/packages/engine/Source/Scene/ImageBasedLighting.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

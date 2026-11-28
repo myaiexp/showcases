@@ -1,4 +1,4 @@
-// Canvas helpers: paint an image in code and hand it to Cesium as a data: URL or canvas
+// Canvas helpers: images painted in code, as a canvas or a data: URL
 /** A canvas of the given size, drawn by `draw`. */
 export function paint(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void): HTMLCanvasElement {
   const canvas = document.createElement('canvas');

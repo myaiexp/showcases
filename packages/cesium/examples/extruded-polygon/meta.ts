@@ -12,6 +12,7 @@ export default defineMeta({
     'repo/packages/core/Source/PolygonHierarchy.js',
     'repo/packages/core/Source/PolygonOutlineGeometry.js',
     'repo/packages/engine/Source/Scene/PerInstanceColorAppearance.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

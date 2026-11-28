@@ -10,7 +10,8 @@ export default defineMeta({
   docs: [
     "repo/packages/widgets/Source/HomeButton/HomeButton.js",
     "repo/packages/widgets/Source/HomeButton/HomeButtonViewModel.js",
-    "repo/packages/engine/Source/Scene/Camera.js"
+    "repo/packages/engine/Source/Scene/Camera.js",
+    "repo/packages/widgets/Source/Viewer/Viewer.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

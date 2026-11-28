@@ -8,7 +8,10 @@ export default defineMeta({
   section: "Entities",
   tags: ["EntityCollection.suspendEvents","EntityCollection.resumeEvents","collectionChanged"],
   docs: [
-    "repo/packages/engine/Source/DataSources/EntityCollection.js"
+    "repo/packages/engine/Source/DataSources/EntityCollection.js",
+    "repo/packages/core/Source/Cartesian3.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

@@ -11,6 +11,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Core/ScreenSpaceEventHandler.js',
     'repo/packages/engine/Source/Core/ScreenSpaceEventType.js',
     'repo/packages/engine/Source/Core/KeyboardEventModifier.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

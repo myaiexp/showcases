@@ -8,7 +8,8 @@ export default defineMeta({
   section: "Viewer and widgets",
   tags: ["Viewer.ConstructorOptions","animation","timeline","infoBox"],
   docs: [
-    "repo/packages/widgets/Source/Viewer/Viewer.js"
+    "repo/packages/widgets/Source/Viewer/Viewer.js",
+    "repo/packages/core/Source/Cartesian2.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

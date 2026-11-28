@@ -13,6 +13,8 @@ export default defineMeta({
     'repo/packages/core/Source/Matrix3.js',
     'repo/packages/core/Source/Matrix4.js',
     'repo/packages/engine/Source/Core/Transforms.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
+    'repo/packages/core/Source/Color.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

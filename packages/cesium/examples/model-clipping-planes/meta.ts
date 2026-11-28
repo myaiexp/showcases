@@ -11,6 +11,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Model/Model.js',
     'repo/packages/engine/Source/Scene/ClippingPlane.js',
     'repo/packages/engine/Source/Scene/ClippingPlaneCollection.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

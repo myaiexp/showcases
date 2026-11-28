@@ -14,6 +14,8 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/BoxEmitter.js',
     'repo/packages/engine/Source/Scene/SphereEmitter.js',
     'repo/packages/engine/Source/Scene/ParticleEmitter.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
+    'repo/packages/engine/Source/Core/Transforms.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

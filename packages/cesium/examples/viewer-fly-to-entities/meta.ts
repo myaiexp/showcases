@@ -9,7 +9,8 @@ export default defineMeta({
   tags: ["Viewer.flyTo","Viewer.zoomTo","HeadingPitchRange"],
   docs: [
     "repo/packages/widgets/Source/Viewer/Viewer.js",
-    "repo/packages/core/Source/HeadingPitchRange.js"
+    "repo/packages/core/Source/HeadingPitchRange.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

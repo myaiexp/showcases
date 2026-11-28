@@ -10,7 +10,8 @@ export default defineMeta({
   docs: [
     "repo/packages/widgets/Source/Timeline/Timeline.js",
     "repo/packages/widgets/Source/Timeline/TimelineHighlightRange.js",
-    "repo/packages/widgets/Source/Viewer/Viewer.js"
+    "repo/packages/widgets/Source/Viewer/Viewer.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

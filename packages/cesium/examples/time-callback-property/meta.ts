@@ -11,7 +11,9 @@ export default defineMeta({
     "repo/packages/engine/Source/DataSources/CallbackProperty.js",
     "repo/packages/engine/Source/DataSources/CallbackPositionProperty.js",
     "repo/packages/engine/Source/DataSources/Property.js",
-    "repo/packages/engine/Source/DataSources/EllipsoidGraphics.js"
+    "repo/packages/engine/Source/DataSources/EllipsoidGraphics.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/HeadingPitchRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

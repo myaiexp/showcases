@@ -9,7 +9,8 @@ export default defineMeta({
   tags: ["Camera.lookAt","HeadingPitchRange"],
   docs: [
     "repo/packages/engine/Source/Scene/Camera.js",
-    "repo/packages/core/Source/HeadingPitchRange.js"
+    "repo/packages/core/Source/HeadingPitchRange.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

@@ -9,7 +9,9 @@ export default defineMeta({
   tags: ["CorridorGraphics","CornerType","extrudedHeight"],
   docs: [
     "repo/packages/engine/Source/DataSources/CorridorGraphics.js",
-    "repo/packages/core/Source/CornerType.js"
+    "repo/packages/core/Source/CornerType.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/HeadingPitchRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

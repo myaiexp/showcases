@@ -9,7 +9,9 @@ export default defineMeta({
   tags: ["PerspectiveFrustum.fov","PerspectiveFrustum.near","Camera.frustum"],
   docs: [
     "repo/packages/engine/Source/Scene/Camera.js",
-    "repo/packages/core/Source/PerspectiveFrustum.js"
+    "repo/packages/core/Source/PerspectiveFrustum.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

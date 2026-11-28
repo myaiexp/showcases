@@ -9,7 +9,10 @@ export default defineMeta({
   tags: ["EntityCluster","clusterEvent","pixelRange","minimumClusterSize"],
   docs: [
     "repo/packages/engine/Source/DataSources/EntityCluster.js",
-    "repo/packages/engine/Source/DataSources/CustomDataSource.js"
+    "repo/packages/engine/Source/DataSources/CustomDataSource.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/Color.js",
+    "repo/packages/engine/Source/Scene/VerticalOrigin.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

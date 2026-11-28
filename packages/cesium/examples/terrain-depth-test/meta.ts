@@ -8,7 +8,8 @@ export default defineMeta({
   section: "Terrain",
   tags: ["Globe.depthTestAgainstTerrain"],
   docs: [
-    "repo/packages/engine/Source/Scene/Globe.js"
+    "repo/packages/engine/Source/Scene/Globe.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

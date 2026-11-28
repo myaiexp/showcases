@@ -29,10 +29,10 @@ const mount: Mount = (el, ctx) => {
   // lookAt aims the camera at the subject, so rotateRight below circles it (from a plain setView it
   // would circle the Earth's centre and carry the subject out of view).
   widget.camera.lookAt(Cartesian3.fromDegrees(10, 47), new HeadingPitchRange(0, -0.7, stage.preview ? 2.6e6 : 2.1e6));
-  stage.loop((dt, t) => {
-    widget.camera.rotateRight(dt * 0.15);
-    if (stage.preview) poly.polygon!.extrudedHeight = new ConstantProperty(120000 + 100000 * Math.sin(t));
-  });
+  stage.loop((dt) => widget.camera.rotateRight(dt * 0.15));
+  // A new extrudedHeight rebuilds the geometry in a worker, so a card changes it every few seconds,
+  // not every frame (per-frame changes never finish building and nothing is drawn).
+  if (stage.preview) stage.every(3000, (i) => (poly.polygon!.extrudedHeight = new ConstantProperty(i % 2 ? 320000 : 120000)));
   if (stage.bar) slider(stage.bar, 'extrudedHeight (km)', [0, 500, 10], 200, (v) => (poly.polygon!.extrudedHeight = new ConstantProperty(v * 1000)));
   return () => stage.dispose();
 };

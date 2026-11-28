@@ -13,6 +13,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Moon.js',
     'repo/packages/engine/Source/Scene/SkyBox.js',
     'repo/packages/engine/Source/Scene/SkyAtmosphere.js',
+    'repo/packages/core/Source/HeadingPitchRange.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

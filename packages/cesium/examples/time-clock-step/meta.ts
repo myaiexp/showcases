@@ -9,7 +9,11 @@ export default defineMeta({
   tags: ["Clock.clockStep","ClockStep","Clock.multiplier"],
   docs: [
     "repo/packages/core/Source/Clock.js",
-    "repo/packages/core/Source/ClockStep.js"
+    "repo/packages/core/Source/ClockStep.js",
+    "repo/packages/engine/Source/DataSources/CallbackProperty.js",
+    "repo/packages/core/Source/Cartesian3.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

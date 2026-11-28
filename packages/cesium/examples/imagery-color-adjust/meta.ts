@@ -8,7 +8,9 @@ export default defineMeta({
   section: "Imagery",
   tags: ["ImageryLayer.brightness","ImageryLayer.contrast","ImageryLayer.hue","ImageryLayer.saturation","ImageryLayer.gamma"],
   docs: [
-    "repo/packages/engine/Source/Scene/ImageryLayer.js"
+    "repo/packages/engine/Source/Scene/ImageryLayer.js",
+    "repo/packages/core/Source/Cartesian3.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

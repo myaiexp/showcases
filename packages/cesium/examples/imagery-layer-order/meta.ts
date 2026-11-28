@@ -10,7 +10,9 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/Scene/ImageryLayerCollection.js",
     "repo/packages/engine/Source/Scene/ImageryLayer.js",
-    "repo/packages/engine/Source/Scene/SingleTileImageryProvider.js"
+    "repo/packages/engine/Source/Scene/SingleTileImageryProvider.js",
+    "repo/packages/core/Source/Cartesian3.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

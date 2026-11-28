@@ -11,6 +11,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/PolylineCollection.js',
     'repo/packages/engine/Source/Scene/Polyline.js',
     'repo/packages/engine/Source/Scene/Material.js',
+    'repo/packages/core/Source/Ellipsoid.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

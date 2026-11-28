@@ -11,6 +11,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/SkyAtmosphere.js',
     'repo/packages/engine/Source/Scene/Globe.js',
     'repo/packages/engine/Source/Scene/Scene.js',
+    'repo/packages/core/Source/HeadingPitchRange.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

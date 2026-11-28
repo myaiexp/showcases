@@ -9,7 +9,10 @@ export default defineMeta({
   tags: ["Camera.computeViewRectangle","Rectangle"],
   docs: [
     "repo/packages/engine/Source/Scene/Camera.js",
-    "repo/packages/core/Source/Rectangle.js"
+    "repo/packages/core/Source/Rectangle.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/Color.js",
+    "repo/packages/engine/Source/DataSources/ConstantProperty.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

@@ -11,7 +11,9 @@ export default defineMeta({
     "repo/packages/engine/Source/Scene/ImageryProvider.js",
     "repo/packages/engine/Source/Scene/ImageryLayer.js",
     "repo/packages/engine/Source/Scene/ImageryLayerCollection.js",
-    "repo/packages/engine/Source/Core/GeographicTilingScheme.js"
+    "repo/packages/engine/Source/Core/GeographicTilingScheme.js",
+    "repo/packages/core/Source/Cartesian3.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

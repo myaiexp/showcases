@@ -9,7 +9,7 @@ import { drift } from '../../shared/b-view.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
   const widget = stage.own(new CesiumWidget(stage.container, { baseLayer: naturalEarth(), creditContainer: stage.credits, shouldAnimate: false }));
-  widget.clock.currentTime = JulianDate.fromIso8601('2026-06-21T09:00:00Z');
+  widget.clock.currentTime = JulianDate.fromIso8601('2026-06-21T21:00:00Z');
   const { globe } = widget.scene;
   const skyAtmosphere = widget.scene.skyAtmosphere!;
   globe.enableLighting = true;

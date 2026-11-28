@@ -10,7 +10,9 @@ export default defineMeta({
   docs: [
     "repo/packages/core/Source/Clock.js",
     "repo/packages/core/Source/ClockRange.js",
-    "repo/packages/engine/Source/Scene/Globe.js"
+    "repo/packages/engine/Source/Scene/Globe.js",
+    "repo/packages/engine/Source/DataSources/CallbackProperty.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

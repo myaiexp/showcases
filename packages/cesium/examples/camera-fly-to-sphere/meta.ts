@@ -10,7 +10,9 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/Scene/Camera.js",
     "repo/packages/core/Source/BoundingSphere.js",
-    "repo/packages/core/Source/HeadingPitchRange.js"
+    "repo/packages/core/Source/HeadingPitchRange.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/Color.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

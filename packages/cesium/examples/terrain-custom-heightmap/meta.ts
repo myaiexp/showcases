@@ -9,7 +9,9 @@ export default defineMeta({
   tags: ["CustomHeightmapTerrainProvider","tilingScheme.tileXYToRectangle","CesiumWidget.terrainProvider"],
   docs: [
     "repo/packages/engine/Source/Core/CustomHeightmapTerrainProvider.js",
-    "repo/packages/engine/Source/Scene/Globe.js"
+    "repo/packages/engine/Source/Scene/Globe.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/HeadingPitchRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

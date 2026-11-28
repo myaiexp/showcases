@@ -11,6 +11,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/CloudCollection.js',
     'repo/packages/engine/Source/Scene/CumulusCloud.js',
     'repo/packages/engine/Source/Scene/CloudType.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

@@ -10,7 +10,8 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/DataSources/GeoJsonDataSource.js",
     "repo/packages/engine/Source/DataSources/DataSourceCollection.js",
-    "repo/packages/engine/Source/DataSources/PolygonGraphics.js"
+    "repo/packages/engine/Source/DataSources/PolygonGraphics.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

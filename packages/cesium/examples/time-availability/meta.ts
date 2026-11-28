@@ -10,7 +10,9 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/DataSources/Entity.js",
     "repo/packages/core/Source/TimeInterval.js",
-    "repo/packages/core/Source/TimeIntervalCollection.js"
+    "repo/packages/core/Source/TimeIntervalCollection.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/ClockRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

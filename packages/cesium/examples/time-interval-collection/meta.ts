@@ -11,7 +11,9 @@ export default defineMeta({
     "repo/packages/engine/Source/DataSources/TimeIntervalCollectionProperty.js",
     "repo/packages/core/Source/TimeInterval.js",
     "repo/packages/core/Source/TimeIntervalCollection.js",
-    "repo/packages/engine/Source/DataSources/ColorMaterialProperty.js"
+    "repo/packages/engine/Source/DataSources/ColorMaterialProperty.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/ClockRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

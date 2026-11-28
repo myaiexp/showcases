@@ -1,4 +1,4 @@
-// The Cesium asset plugin maps /cesium/<folder>/… to the package's Build/Cesium and nothing else
+// The Cesium asset plugin serves only Build/Cesium's four static folders
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

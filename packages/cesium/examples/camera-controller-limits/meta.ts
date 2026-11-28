@@ -8,7 +8,8 @@ export default defineMeta({
   section: "Camera",
   tags: ["ScreenSpaceCameraController.minimumZoomDistance","maximumZoomDistance","enableTilt","enableRotate"],
   docs: [
-    "repo/packages/engine/Source/Scene/ScreenSpaceCameraController.js"
+    "repo/packages/engine/Source/Scene/ScreenSpaceCameraController.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

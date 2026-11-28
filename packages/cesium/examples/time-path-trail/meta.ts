@@ -10,7 +10,10 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/DataSources/PathGraphics.js",
     "repo/packages/engine/Source/DataSources/SampledPositionProperty.js",
-    "repo/packages/engine/Source/DataSources/PolylineGlowMaterialProperty.js"
+    "repo/packages/engine/Source/DataSources/PolylineGlowMaterialProperty.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/ClockRange.js",
+    "repo/packages/engine/Source/DataSources/ConstantProperty.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

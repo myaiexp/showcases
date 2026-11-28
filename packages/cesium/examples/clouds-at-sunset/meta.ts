@@ -14,6 +14,8 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Camera.js',
     'repo/packages/engine/Source/Core/CustomHeightmapTerrainProvider.js',
     'repo/packages/engine/Source/Scene/createElevationBandMaterial.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

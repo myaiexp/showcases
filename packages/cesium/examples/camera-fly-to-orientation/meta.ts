@@ -8,7 +8,8 @@ export default defineMeta({
   section: "Camera",
   tags: ["Camera.flyTo","orientation","complete","cancel"],
   docs: [
-    "repo/packages/engine/Source/Scene/Camera.js"
+    "repo/packages/engine/Source/Scene/Camera.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

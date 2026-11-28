@@ -10,6 +10,7 @@ export default defineMeta({
   docs: [
     'repo/Documentation/CustomShaderGuide/README.md',
     'repo/packages/engine/Source/Scene/Model/Model.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

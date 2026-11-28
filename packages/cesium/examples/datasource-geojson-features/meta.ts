@@ -10,7 +10,9 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/DataSources/GeoJsonDataSource.js",
     "repo/packages/engine/Source/DataSources/Entity.js",
-    "repo/packages/engine/Source/DataSources/PropertyBag.js"
+    "repo/packages/engine/Source/DataSources/PropertyBag.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/HeadingPitchRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

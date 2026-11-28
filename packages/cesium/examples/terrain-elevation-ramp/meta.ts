@@ -10,7 +10,9 @@ export default defineMeta({
   docs: [
     "repo/packages/engine/Source/Scene/Material.js",
     "repo/Documentation/FabricGuide/README.md",
-    "repo/packages/engine/Source/Scene/Globe.js"
+    "repo/packages/engine/Source/Scene/Globe.js",
+    "repo/packages/engine/Source/Widget/CesiumWidget.js",
+    "repo/packages/core/Source/HeadingPitchRange.js",
   ],
   provenance: 'pure',
   added: '2026-11-28',

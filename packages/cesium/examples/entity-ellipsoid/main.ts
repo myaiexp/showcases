@@ -39,9 +39,10 @@ const mount: Mount = (el, ctx) => {
     },
   });
   widget.camera.setView({ destination: Cartesian3.fromDegrees(0, -5, stage.preview ? 4.2e6 : 3.4e6), orientation: { heading: 0, pitch: CesiumMath.toRadians(-55), roll: 0 } });
-  stage.loop((_dt, t) => {
-    if (stage.preview) slice.ellipsoid!.maximumClock = new ConstantProperty(CesiumMath.toRadians(90 + 250 * (0.5 + 0.5 * Math.sin(t * 0.8))));
-  });
+  // Each new maximumClock rebuilds the geometry in a worker: step it every few seconds, not every frame.
+  if (stage.preview) {
+    stage.every(2500, (i) => (slice.ellipsoid!.maximumClock = new ConstantProperty(CesiumMath.toRadians([120, 220, 320][i % 3]!))));
+  }
   if (stage.bar) slider(stage.bar, 'maximumClock (°)', [10, 360, 5], 250, (v) => (slice.ellipsoid!.maximumClock = new ConstantProperty(CesiumMath.toRadians(v))));
   return () => stage.dispose();
 };

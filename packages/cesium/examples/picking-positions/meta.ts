@@ -12,6 +12,7 @@ export default defineMeta({
     'repo/packages/engine/Source/Scene/Globe.js',
     'repo/packages/engine/Source/Scene/Scene.js',
     'repo/packages/engine/Source/Core/ScreenSpaceEventHandler.js',
+    'repo/packages/engine/Source/Scene/PointPrimitiveCollection.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

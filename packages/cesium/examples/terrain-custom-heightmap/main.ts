@@ -38,7 +38,7 @@ const mount: Mount = (el, ctx) => {
     new CesiumWidget(stage.container, { baseLayer: false, terrainProvider: provider, creditContainer: stage.credits }),
   );
   // Computed terrain has no normals, so lighting cannot show relief: tint the globe by height instead.
-  widget.scene.globe.material = reliefMaterial(widget.scene, 2000);
+  widget.scene.globe.material = reliefMaterial(widget.scene, 3300);
   widget.scene.globe.enableLighting = true;
   // lookAt aims the camera at the subject, so rotateRight below circles it (from a plain setView it
   // would circle the Earth's centre and carry the subject out of view).

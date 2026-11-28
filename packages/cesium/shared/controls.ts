@@ -1,4 +1,4 @@
-// Full-view inputs for CesiumJS examples: selects, sliders, toggles, buttons, readout
+// Full-view inputs for CesiumJS examples: selects, sliders, toggles, readout
 /** The row above the drawing that holds an example's controls. Never built in a card. */
 export function controlBar(el: HTMLElement): HTMLDivElement {
   const bar = document.createElement('div');

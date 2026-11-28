@@ -9,6 +9,7 @@ export default defineMeta({
   tags: ['Model.minimumPixelSize', 'Model.maximumScale'],
   docs: [
     'repo/packages/engine/Source/Scene/Model/Model.js',
+    'repo/packages/core/Source/JulianDate.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

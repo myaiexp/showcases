@@ -14,6 +14,7 @@ export default defineMeta({
     'repo/packages/core/Source/EllipseGeometry.js',
     'repo/packages/engine/Source/Scene/Primitive.js',
     'repo/packages/engine/Source/DataSources/CallbackProperty.js',
+    'repo/packages/core/Source/HeadingPitchRange.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

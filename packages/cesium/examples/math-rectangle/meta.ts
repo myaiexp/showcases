@@ -10,6 +10,9 @@ export default defineMeta({
   docs: [
     'repo/packages/core/Source/Rectangle.js',
     'repo/packages/core/Source/Cartesian3.js',
+    'repo/packages/engine/Source/Widget/CesiumWidget.js',
+    'repo/packages/core/Source/Color.js',
+    'repo/packages/engine/Source/Scene/PointPrimitiveCollection.js',
   ],
   provenance: 'pure',
   added: '2026-11-28',

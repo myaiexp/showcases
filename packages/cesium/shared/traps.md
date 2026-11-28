@@ -34,6 +34,7 @@ Found while building this gallery. Add to it when you hit a new one.
 - `CustomHeightmapTerrainProvider` makes no vertex normals, so `enableLighting` cannot shade its relief:
   under flat Natural Earth imagery a mountain is invisible except on the horizon. Colour computed
   terrain by height (`createElevationBandMaterial`, or an ElevationRamp/Contour globe material).
+  SlopeRamp and AspectRamp read the normals, so they draw one flat colour on it: no slope examples.
 - Models come from `shared/models.ts` as data: URLs: `airplane()`, `windTurbine()` (animation
   `rotor-spin`), `tower(h)`, `sphere()`, `crate()`. They face +X with Y up, which is the nose direction
   `VelocityOrientationProperty` and `Transforms.headingPitchRollQuaternion` use.
