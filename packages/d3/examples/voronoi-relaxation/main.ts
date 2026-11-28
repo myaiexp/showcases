@@ -1,4 +1,4 @@
-// Voronoi cells relaxing toward their centroids, pushed around by one moving seed
+// Voronoi cells relaxing toward their centroids around one moving seed
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

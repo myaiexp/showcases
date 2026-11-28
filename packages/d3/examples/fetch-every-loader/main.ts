@@ -1,4 +1,4 @@
-// Each d3-fetch loader reading a blob: URL made in the page, and what it returns
+// Each d3-fetch loader reading a blob: URL made in the page
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

@@ -1,4 +1,4 @@
-// Focus + context: a brushX on an overview chart sets the detail chart's time domain
+// Focus + context: brushX on an overview sets the detail chart's domain
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { walk, type WalkPoint } from '../../shared/data.ts';

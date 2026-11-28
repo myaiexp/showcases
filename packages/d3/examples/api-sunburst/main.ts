@@ -1,4 +1,4 @@
-// D3's API index as a sunburst: partition + arc, zoomed by tweening two scale domains
+// D3's API index as a sunburst, zoomed by tweening two scale domains
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { apiOutline, apiTree, type ApiNode } from '../../shared/api.ts';

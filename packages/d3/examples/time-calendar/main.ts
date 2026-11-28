@@ -1,4 +1,4 @@
-// A calendar of daily values: utcDays for cells, utcSunday.count for their columns
+// A calendar of daily values: utcDays for cells, utcSunday.count for columns
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { walk } from '../../shared/data.ts';

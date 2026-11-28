@@ -1,4 +1,4 @@
-// RIAA revenue as a bar chart race: keyed joins and transitions, one year per step
+// RIAA revenue as a bar chart race: keyed joins and transitions
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { riaa } from '../../shared/data.ts';

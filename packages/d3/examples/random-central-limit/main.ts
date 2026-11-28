@@ -1,4 +1,4 @@
-// randomBates(n) for growing n: the mean of n uniforms narrows into a bell curve
+// randomBates(n) for growing n: the mean of n uniforms becomes a bell
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { slider } from '../../shared/controls.ts';

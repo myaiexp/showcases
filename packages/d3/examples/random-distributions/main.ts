@@ -1,4 +1,4 @@
-// Twelve d3-random distributions, each filling its own histogram as samples arrive
+// Twelve d3-random distributions filling their histograms as samples arrive
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { button } from '../../shared/controls.ts';

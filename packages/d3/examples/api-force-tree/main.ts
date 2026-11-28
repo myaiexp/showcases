@@ -1,4 +1,4 @@
-// D3's API index as a force-directed tree on canvas: drag any node, hover to read it
+// D3's API index as a force-directed tree on canvas: drag nodes, hover to read
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
 import { apiOutline, apiTree, type ApiNode } from '../../shared/api.ts';
