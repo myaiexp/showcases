@@ -1,0 +1,52 @@
+// D3: data-driven documents, a toolkit of modules for bespoke data graphics
+import { definePackage } from '@/types.ts';
+
+export default definePackage({
+  name: 'D3',
+  npm: 'd3',
+  tagline:
+    'The low-level toolkit for bespoke data graphics: selections, scales, shapes, layouts, projections and transitions you compose into SVG or canvas yourself.',
+  about:
+    'D3 has no chart types. It is thirty small modules (selections that join data to elements, scales, axes, shape generators, force, hierarchy and geographic layouts, contours, Voronoi, colour, interpolators, transitions, and drag, zoom and brush behaviours), and every graphic is assembled from them by hand. Each example here writes its whole drawing in its own main.ts on D3 7.9.2, into SVG or canvas on a dark page. Data comes from the docs’ own files (the RIAA revenue table and the Maunga Whau volcano grid), from world-atlas for maps, from the docs’ API index, or is generated with d3-random’s seeded generators, so nothing is fetched. The docs link a gallery of Observable notebooks; it is off limits here, so these examples are built from the documentation pages alone.',
+  category: 'Data/Viz',
+  homepage: 'https://d3js.org',
+  docsUrl: 'https://d3js.org/what-is-d3',
+  repo: 'https://github.com/d3/d3',
+  added: '2026-11-28',
+  // Showcase first, then the docs' sidebar order (docs/.vitepress/config.ts): Introduction,
+  // then the Visualization, Animation, Interaction and Data groups, one section per module.
+  sections: [
+    'Showcase',
+    'Introduction',
+    'd3-axis',
+    'd3-chord',
+    'd3-color',
+    'd3-interpolate',
+    'd3-contour',
+    'd3-delaunay',
+    'd3-force',
+    'd3-geo',
+    'd3-hierarchy',
+    'd3-path',
+    'd3-polygon',
+    'd3-quadtree',
+    'd3-scale',
+    'd3-scale-chromatic',
+    'd3-selection',
+    'd3-shape',
+    'd3-ease',
+    'd3-timer',
+    'd3-transition',
+    'd3-brush',
+    'd3-dispatch',
+    'd3-drag',
+    'd3-zoom',
+    'd3-array',
+    'd3-dsv',
+    'd3-fetch',
+    'd3-format',
+    'd3-random',
+    'd3-time',
+    'd3-time-format',
+  ],
+});

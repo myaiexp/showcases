@@ -1,0 +1,517 @@
+{
+  "fetched": "2026-11-28T15:24:04.357Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/d3/d3",
+      "ref": "v7.9.2",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "CHANGES.md",
+        "API.md",
+        "docs/.vitepress/config.ts",
+        "docs/*.md",
+        "docs/d3-*/*.md",
+        "docs/public/data/*",
+        "docs/data/*",
+        "!docs/community.md"
+      ],
+      "commit": "db118c93a429e82b83f091dbaa18fd0a82c06130"
+    }
+  ],
+  "files": {
+    "repo/API.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/API.md",
+      "sha256": "3686f7fe9349b81be2382ae68ef49f1f55934c9b33df4b61e1f62659c8b13b2a"
+    },
+    "repo/CHANGES.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/CHANGES.md",
+      "sha256": "60e131534a27e44de514d162938abaa63af439d1e2e22709f953edff16e9bfd5"
+    },
+    "repo/docs/.vitepress/config.ts": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/.vitepress/config.ts",
+      "sha256": "b3f35cc49c38fd4660a87c8280105f489a8af317f22a878b57fdb6cdfd7a04fb"
+    },
+    "repo/docs/api.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/api.md",
+      "sha256": "0b95d08f69208ef440ae516171c44b460fea97b6610ee11f85d48a70bf944ced"
+    },
+    "repo/docs/d3-array.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array.md",
+      "sha256": "7bd5a6568586d78801b3d5bef65dcf17eb456e4740328a6df8fdf703e59e35e2"
+    },
+    "repo/docs/d3-array/add.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/add.md",
+      "sha256": "888096a59a056337ece8ebdd7f11acf29ecc584a0a1be50a9d1ede5bb59b4a70"
+    },
+    "repo/docs/d3-array/bin.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/bin.md",
+      "sha256": "e7c5b8f95661b727c2379495c0bff26a89f640f0fc6b15f269a6d7b1d28ec585"
+    },
+    "repo/docs/d3-array/bisect.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/bisect.md",
+      "sha256": "e00c0e93fc6a78231b8dc6e1fbf4ebb8d3102abb63d12b8920f594bb6bf62280"
+    },
+    "repo/docs/d3-array/blur.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/blur.md",
+      "sha256": "2cfe08bfbd853fb69534002de7d982c90a320829db8f0cecdd262958bb3eba60"
+    },
+    "repo/docs/d3-array/group.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/group.md",
+      "sha256": "36a810c0272ebdc79364f03e43673f18ccb67028f2903ae9358556208b2aafaf"
+    },
+    "repo/docs/d3-array/intern.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/intern.md",
+      "sha256": "85561b4c3eaaa18869ef6bdf6e9619e1711c815329d9d6e514f66b805e416ba2"
+    },
+    "repo/docs/d3-array/sets.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/sets.md",
+      "sha256": "f3a7f5c4b93163e0ae5e2cfbcb1da26383f3a335a6cfdc8b355eca52d489dfc1"
+    },
+    "repo/docs/d3-array/sort.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/sort.md",
+      "sha256": "40a314779ccc82328ec0947d7e53ea78c1c3e2bd2fb4c46d0169f043dc3a6127"
+    },
+    "repo/docs/d3-array/summarize.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/summarize.md",
+      "sha256": "b35494ec5c19ab161ca32893134aee8776a113c130cd6f5b9af0a3fc7fe3aadd"
+    },
+    "repo/docs/d3-array/ticks.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/ticks.md",
+      "sha256": "728883f5266670f4abbccf6ef8ea57a9e4b15f5cec02969b3d48f24843fba531"
+    },
+    "repo/docs/d3-array/transform.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-array/transform.md",
+      "sha256": "aaf6371d398702977b76f45af896b275bc485736793fcffd6cd509633727c286"
+    },
+    "repo/docs/d3-axis.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-axis.md",
+      "sha256": "96358eb20182f3ba59a445d9704a4ca9be4c91789d6b0bae4039a25a31ea7ae9"
+    },
+    "repo/docs/d3-brush.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-brush.md",
+      "sha256": "dea9310ce3c7898f761346965d01cb47857bcc90e718a6c80045bbf0e997e47c"
+    },
+    "repo/docs/d3-chord.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-chord.md",
+      "sha256": "245ea699f54bb9c599ba7051bfbb0acc3a7d698f67018984524d215104845f90"
+    },
+    "repo/docs/d3-chord/chord.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-chord/chord.md",
+      "sha256": "0896feda4d2b6921e2c9dc39e70c91b8ad6ff67d603f0ba366be66dced982ef2"
+    },
+    "repo/docs/d3-chord/ribbon.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-chord/ribbon.md",
+      "sha256": "5fc182ee6401c4cc4a7d153b89a2f028edd6d9f23ae11eb8c8fbb0907e5b4137"
+    },
+    "repo/docs/d3-color.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-color.md",
+      "sha256": "25e4ab714f8c2fbe0d9ba1edf829691b949a2dae57630023c01283de5cd2818f"
+    },
+    "repo/docs/d3-contour.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-contour.md",
+      "sha256": "7ed9e802c3d5b3e162178aaa1febcc803bc3c05b147b9a238021e58a983879be"
+    },
+    "repo/docs/d3-contour/contour.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-contour/contour.md",
+      "sha256": "9a4d89b798053e76c6ffbf0174450def27141c84c54511235f5a6e69f16f150e"
+    },
+    "repo/docs/d3-contour/density.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-contour/density.md",
+      "sha256": "aaa551a0d76aa3feb05d7f76f6f5b9b4b6c57f49c661d948fcc60685b73a2565"
+    },
+    "repo/docs/d3-delaunay.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-delaunay.md",
+      "sha256": "dd62638da25d6f4781ea9706b4efd116d27718d229fc3ce982549bfc6c64804f"
+    },
+    "repo/docs/d3-delaunay/delaunay.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-delaunay/delaunay.md",
+      "sha256": "b360459a753bf77ac93cf9c5a4748c732461d903174918effd991e7b5ba5dc5f"
+    },
+    "repo/docs/d3-delaunay/voronoi.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-delaunay/voronoi.md",
+      "sha256": "e789b7d98b8d5dbb6d301f1ad166b19e9c9adbfb2e0f579f626ea605271158ca"
+    },
+    "repo/docs/d3-dispatch.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-dispatch.md",
+      "sha256": "3c6cacc09bef05f025c9966a08e38effe7f6d9902306ba0dedd2e6e96a59590c"
+    },
+    "repo/docs/d3-drag.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-drag.md",
+      "sha256": "881e8051b92fbdc2315c8d19329a752fb22785e9d892a91b5e537efcdc2c86bb"
+    },
+    "repo/docs/d3-dsv.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-dsv.md",
+      "sha256": "3e90875fd0033364e67f99a769582b39a4269719df45b1b29353343976928b2d"
+    },
+    "repo/docs/d3-ease.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-ease.md",
+      "sha256": "4819a6aec5a23f6f9db52002c165d25da911eebfcfe4a0877a82a6b03bad1e56"
+    },
+    "repo/docs/d3-fetch.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-fetch.md",
+      "sha256": "e5ffd02774d054c309f8261d1e39bbc5b1631f07650e4cff6104020985916865"
+    },
+    "repo/docs/d3-force.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-force.md",
+      "sha256": "e7976a5cdaa0719c8ef63b9950d94a6c52254f198cb626b5bac82e84d3a333bd"
+    },
+    "repo/docs/d3-force/center.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-force/center.md",
+      "sha256": "dff1fda17fdefd01686948eb8689e4f1aa033d55e1cccff09808c10f99a8c76f"
+    },
+    "repo/docs/d3-force/collide.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-force/collide.md",
+      "sha256": "c30f94f00db49b616c03ce2b2a603d629afb55bc1fcedc11ff7e3fa9c39ca3fa"
+    },
+    "repo/docs/d3-force/link.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-force/link.md",
+      "sha256": "3b1db8ad1bf122c14fc9fe4e2aed39de0270f9f39d7f83c702e63aefeeb31fc8"
+    },
+    "repo/docs/d3-force/many-body.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-force/many-body.md",
+      "sha256": "3af9d3dab38b4fea06e44b9546b908390438491d7ab86cd95b3afae6113b0062"
+    },
+    "repo/docs/d3-force/position.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-force/position.md",
+      "sha256": "b182f50c7de8aa903850e4d3b3da9061569bbc00fd89a51106bf7a8c2a5f4678"
+    },
+    "repo/docs/d3-force/simulation.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-force/simulation.md",
+      "sha256": "cdfb27e589061c42a5a3a3efbdfd0e54fb8083af31c86ff3d0e72cd695d39d23"
+    },
+    "repo/docs/d3-format.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-format.md",
+      "sha256": "175f2398a49ce628850321598b2eea7c6ff8a250164d113f65ff84925392890e"
+    },
+    "repo/docs/d3-geo.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo.md",
+      "sha256": "3f5a1af68a1aba99ba51ca819c08e4d046e988205c5ee4baba574cc859edf20c"
+    },
+    "repo/docs/d3-geo/azimuthal.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/azimuthal.md",
+      "sha256": "40345516ad63d0b9a39360ab10b2e217b5cf45a250eed82dc0827b48f6d23371"
+    },
+    "repo/docs/d3-geo/conic.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/conic.md",
+      "sha256": "1374753ac8ebfa792174ea2e976be51aa5dbf0f13a347c593193770f74797431"
+    },
+    "repo/docs/d3-geo/cylindrical.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/cylindrical.md",
+      "sha256": "cb8ef16593f3697ac01b35e7326d64c79baedce0195afeb28f61104764c3c751"
+    },
+    "repo/docs/d3-geo/math.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/math.md",
+      "sha256": "63aea5a3655c90282dbbc345c0ac03726831f85325e777315e7179287f53cf30"
+    },
+    "repo/docs/d3-geo/path.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/path.md",
+      "sha256": "381dc0f18c7289a763a92b4293b6f686bb4455685ded8cf1d0ae1343ef732d72"
+    },
+    "repo/docs/d3-geo/projection.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/projection.md",
+      "sha256": "d1f45e75bfb196d17167beb797d76674022296d76fd8e8410cdee87a3c1a4c9a"
+    },
+    "repo/docs/d3-geo/shape.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/shape.md",
+      "sha256": "c0ddea87d4c9063c362b762b7b08b5afe4ab58444bb0ce6c5b735e73fa767ac4"
+    },
+    "repo/docs/d3-geo/stream.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-geo/stream.md",
+      "sha256": "beacfcaa24abfee9f5a54250f90c8711cc530871cbc113578d418b9cb3ec37e3"
+    },
+    "repo/docs/d3-hierarchy.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy.md",
+      "sha256": "e8c4a5df5a669d6c767c72130249613ff5f913a31a2efc708c662d4db45b17db"
+    },
+    "repo/docs/d3-hierarchy/cluster.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy/cluster.md",
+      "sha256": "50842934268e7786d404575c52a49680605c269a06fe69f1413be4471b241496"
+    },
+    "repo/docs/d3-hierarchy/hierarchy.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy/hierarchy.md",
+      "sha256": "88c80498bd272b4175a9257323050e8a6d41a6068ef64d0d9a7c06827760616f"
+    },
+    "repo/docs/d3-hierarchy/pack.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy/pack.md",
+      "sha256": "74a5ca5a6936ad526520be068b0ce3ba5ebf7c45c3e9c4596990b2a17ad1205b"
+    },
+    "repo/docs/d3-hierarchy/partition.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy/partition.md",
+      "sha256": "ad8e660961bf2c87bf7dc0d5ff754261e369795f6c700116c50866ed69ec3c3e"
+    },
+    "repo/docs/d3-hierarchy/stratify.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy/stratify.md",
+      "sha256": "1c8e54db4eaf2339d29e3e7db77ea2605dce3684c8c3a5ef584b08641481dcce"
+    },
+    "repo/docs/d3-hierarchy/tree.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy/tree.md",
+      "sha256": "716f61ebe522c6f5eeee5c4e3fffcca05e0978fad1b3b9402d09980f1c75f9bc"
+    },
+    "repo/docs/d3-hierarchy/treemap.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-hierarchy/treemap.md",
+      "sha256": "e2dd666644385dc57b2e590e1c94a7b50324c194dcabe9ef2ed3eb82f4d4fbce"
+    },
+    "repo/docs/d3-interpolate.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-interpolate.md",
+      "sha256": "47f8a9547789a11dd9e38112580cc98dfa2d3620eb1ffb63497d47c3341e49fe"
+    },
+    "repo/docs/d3-interpolate/color.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-interpolate/color.md",
+      "sha256": "e9e461eebe3f2d842457b9566fc017a16ab4a64f3249155d650aabc446138fcd"
+    },
+    "repo/docs/d3-interpolate/transform.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-interpolate/transform.md",
+      "sha256": "1e2786c66f2754aacb377831adbfb653dcd118b96744509ce8f888750f81dd2d"
+    },
+    "repo/docs/d3-interpolate/value.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-interpolate/value.md",
+      "sha256": "62150bee96f8e336357229ded002d8c573b88f4107aab7f1b306a74b39860f99"
+    },
+    "repo/docs/d3-interpolate/zoom.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-interpolate/zoom.md",
+      "sha256": "77b62fe35721b6447a80eaa30c0910636e6548aeb4250de7b903c926c31df7ca"
+    },
+    "repo/docs/d3-path.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-path.md",
+      "sha256": "206d8581aae56741e5022f4fbca4e56b37f31925b3b6f0402b08fa1b66f549e8"
+    },
+    "repo/docs/d3-polygon.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-polygon.md",
+      "sha256": "742d4a4eb9826b71c911abb10f80a99e4a733370eb73e97fae8eb56fc265da81"
+    },
+    "repo/docs/d3-quadtree.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-quadtree.md",
+      "sha256": "73e2fb6da3bf4a2035e85c9949c226f2d126af1ac9501a1b12bd527e17f1fcb0"
+    },
+    "repo/docs/d3-random.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-random.md",
+      "sha256": "bfedd42a37aeabd010e5b3d040b8e5ef931f904ae9445df7d3cdc868b1a660d1"
+    },
+    "repo/docs/d3-scale-chromatic.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale-chromatic.md",
+      "sha256": "1a9d6492fc5e650c12c38484225df01b869e5c3901cf8018f0d682f621461728"
+    },
+    "repo/docs/d3-scale-chromatic/categorical.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale-chromatic/categorical.md",
+      "sha256": "e230b2fc805bf96252f9c9afb2e2a0e9c2ccd80e50b5ab4e54d9654e0a1bc67e"
+    },
+    "repo/docs/d3-scale-chromatic/cyclical.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale-chromatic/cyclical.md",
+      "sha256": "05594ba277dc81dafe3eecbe3127cc0c2b4a6ac6c5348eaac2563fb7f9e83b9b"
+    },
+    "repo/docs/d3-scale-chromatic/diverging.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale-chromatic/diverging.md",
+      "sha256": "a1b02d16d5c939bba361ad38a755699e037014bc9d7d387c9677772c84764f3b"
+    },
+    "repo/docs/d3-scale-chromatic/sequential.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale-chromatic/sequential.md",
+      "sha256": "d03b28716fa2854b9d8b728e6e1204b45c2b0eb833124b2801f873169d77771f"
+    },
+    "repo/docs/d3-scale.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale.md",
+      "sha256": "e34e8e6d0803b79767429101a51520d4328dd2bbb483b83977d2094dae4ecbf2"
+    },
+    "repo/docs/d3-scale/band.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/band.md",
+      "sha256": "4cdff0c749b15772ed9fd2153f4e88ffcfe4c8a1633904bc3167f42e763548e3"
+    },
+    "repo/docs/d3-scale/diverging.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/diverging.md",
+      "sha256": "6aead56c3b7f03dad541a3cc2774fd8fc2dbf9550701da35d8d9ee885765a85e"
+    },
+    "repo/docs/d3-scale/linear.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/linear.md",
+      "sha256": "0f9efbc1a4eda4723e58f7a2125070e45aab327c9dba8b284b3e90dc961d3040"
+    },
+    "repo/docs/d3-scale/log.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/log.md",
+      "sha256": "66160976567df3ab0a1b27ef7c2435c8f34867b838686862635e6eb10f5652a3"
+    },
+    "repo/docs/d3-scale/ordinal.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/ordinal.md",
+      "sha256": "3eb6d6f5f65664bc19bba049f7e503cf3dc9f8c89b3a3c9586f5d4d4e1832273"
+    },
+    "repo/docs/d3-scale/point.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/point.md",
+      "sha256": "22350a2cb71cc6fb3b9e52a1f1a3429f2d868cf896bb699f592bf198c9458bc4"
+    },
+    "repo/docs/d3-scale/pow.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/pow.md",
+      "sha256": "58a5efa46ea52c818627169b3959cc784aa0d0eff760863d45e65b753eb771a3"
+    },
+    "repo/docs/d3-scale/quantile.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/quantile.md",
+      "sha256": "90de6e36d2d13b3cdba558347c170f7b6cc69104283b7e60047d5e9931258b1b"
+    },
+    "repo/docs/d3-scale/quantize.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/quantize.md",
+      "sha256": "52409dc37ae1a6b3b8b0f5c1c8601ae260717e5bcfbc0f687e7439c9ba06e2bf"
+    },
+    "repo/docs/d3-scale/sequential.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/sequential.md",
+      "sha256": "f10b3625e20d69bbe9717dad62b172c3656d3b70a376c692e650f4d336600b80"
+    },
+    "repo/docs/d3-scale/symlog.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/symlog.md",
+      "sha256": "67c00c1af5071c27f40002a37d7c64cc04f82e8690863307c49f7426a027a620"
+    },
+    "repo/docs/d3-scale/threshold.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/threshold.md",
+      "sha256": "dfe60e95e3148168b63675b90ac2cdf785ac2c4a0be4b0c3d6eaa1357ccc9bbf"
+    },
+    "repo/docs/d3-scale/time.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-scale/time.md",
+      "sha256": "b346af6b7a6ac191fff6c503412f074a2b13a7ab2827fda87df4545266f686f8"
+    },
+    "repo/docs/d3-selection.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection.md",
+      "sha256": "a11bcd828591b0c6aabb24a946e843af5735fd42802f4dba10b23d2385179ec2"
+    },
+    "repo/docs/d3-selection/control-flow.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection/control-flow.md",
+      "sha256": "f01b84b57b462848cce95cb644a1c1bcc09c22f7964d45e2d3e4cedbf31831cd"
+    },
+    "repo/docs/d3-selection/events.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection/events.md",
+      "sha256": "6d7778a69555205a344be737eba7f3a0b6f04469de11c5d2160583601efe46bf"
+    },
+    "repo/docs/d3-selection/joining.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection/joining.md",
+      "sha256": "7d5104f1b642d9cc7fe304afd942736f830da42d0674621263468413b036e729"
+    },
+    "repo/docs/d3-selection/locals.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection/locals.md",
+      "sha256": "95ee83d0dca3f4af1ad106eff25a37203a56344f97dbde1d16ccf44b2cdd08b0"
+    },
+    "repo/docs/d3-selection/modifying.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection/modifying.md",
+      "sha256": "8c50b5e48c48be4004554bcb596932b85c032513a37da838ad98bf3bc8d4d09f"
+    },
+    "repo/docs/d3-selection/namespaces.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection/namespaces.md",
+      "sha256": "7cc0f54fbfb3e745e379a5dbd4f41d4f308359ac8d56fb21af1c91f85ad20d40"
+    },
+    "repo/docs/d3-selection/selecting.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-selection/selecting.md",
+      "sha256": "36b7df86f4ab366fc414aac3fc5a3a8674094e9e795134f08262af0f68e7a092"
+    },
+    "repo/docs/d3-shape.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape.md",
+      "sha256": "b225d3a2568635867ba6e8f11ca302b9611ec11e30c92f5c4373d407443a9a9d"
+    },
+    "repo/docs/d3-shape/arc.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/arc.md",
+      "sha256": "cf6c2bea73dfd402339754e52b1ff4dc40e3aee99722739afeebb0cc15112b17"
+    },
+    "repo/docs/d3-shape/area.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/area.md",
+      "sha256": "5b4f748ff920ed5b5415e9baf6a719476d880328e62f8b0a12a9ac5f074afd34"
+    },
+    "repo/docs/d3-shape/curve.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/curve.md",
+      "sha256": "06ad1aa968ceaf7ae6f5ab4b226767832685be3c7512f52078392ba782108be5"
+    },
+    "repo/docs/d3-shape/line.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/line.md",
+      "sha256": "9557a926fe6d5176f574d655d5fd8273645fca5b4fb684363d902aa1144271f6"
+    },
+    "repo/docs/d3-shape/link.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/link.md",
+      "sha256": "8e7402cae036959fc4d27ba2422b073fe38a41c48ee3de7ce5d2e356008c3f51"
+    },
+    "repo/docs/d3-shape/pie.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/pie.md",
+      "sha256": "84587707e2ed99c5da574cd22dbdfa66d2af939147873ebc360c61ed22243a2c"
+    },
+    "repo/docs/d3-shape/radial-area.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/radial-area.md",
+      "sha256": "8a73a3ab7a9cb8e3d6bfd6624a1d038b82218dfd06e36b9ae56661e431666e8d"
+    },
+    "repo/docs/d3-shape/radial-line.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/radial-line.md",
+      "sha256": "e6f30af54ee5809a899fc80b7149f312d0500a69705f736a9bb01d467936d4b5"
+    },
+    "repo/docs/d3-shape/radial-link.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/radial-link.md",
+      "sha256": "b1141db877fac05a1a727f6373067fa9b90b03b9f2826ef169b080b27b105dc9"
+    },
+    "repo/docs/d3-shape/stack.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/stack.md",
+      "sha256": "c98dfbd46aa2be61313a202b429106461765c03a03d09f32d70a7665f900cf66"
+    },
+    "repo/docs/d3-shape/symbol.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-shape/symbol.md",
+      "sha256": "72a4750b6678f7cbe5f1d3817a46e63602a1233673d36cebde2c331450f3c85f"
+    },
+    "repo/docs/d3-time-format.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-time-format.md",
+      "sha256": "f23b014cfe0577d4e2a41f8b68caf603dab310b6c844e0c6d37fd3f74d942204"
+    },
+    "repo/docs/d3-time.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-time.md",
+      "sha256": "64c0231dd24d12984f35e1bb88c769164ad23b85baba59b0f77b11ffac8a0941"
+    },
+    "repo/docs/d3-timer.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-timer.md",
+      "sha256": "c818f4073b76b144e24d85839326579895f97a74a600162b94f89d6ffd8e6244"
+    },
+    "repo/docs/d3-transition.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-transition.md",
+      "sha256": "4c24e9a411cf39a9b54ec38d8303035dc972f0e66f8b31415f537be1147adc9e"
+    },
+    "repo/docs/d3-transition/control-flow.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-transition/control-flow.md",
+      "sha256": "0c701b5c9cf07c7c941a71466f6d5b88a4158b7ffdb2e1dd327f3020c4bb0bed"
+    },
+    "repo/docs/d3-transition/modifying.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-transition/modifying.md",
+      "sha256": "6d1d4503810842934d7ee1685ad73f1355c9de620157b6dec9dd8a925f95f8d2"
+    },
+    "repo/docs/d3-transition/selecting.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-transition/selecting.md",
+      "sha256": "a55530a58c34df9fcc3a0cd2b40bdeb7008defe3be936d36042a366afcbce186"
+    },
+    "repo/docs/d3-transition/timing.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-transition/timing.md",
+      "sha256": "e0fd699627ac0b18ceb6cf5e7cdb9822fc3ad2674391d3f02d5a6a19ed74bb64"
+    },
+    "repo/docs/d3-zoom.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/d3-zoom.md",
+      "sha256": "73a279d6b5f7e4f23b0989517da033ffa66994f90d69a65ccc864ab7878a696b"
+    },
+    "repo/docs/data/volcano.data.js": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/data/volcano.data.js",
+      "sha256": "a91c344b9a2cc04312c70de8c00555726380f74565ebf44d427a1f204c88e6cc"
+    },
+    "repo/docs/getting-started.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/getting-started.md",
+      "sha256": "4e76393725bd5015a61c9ecaaeac7cccf9f33c9949172993614caad82c2ff208"
+    },
+    "repo/docs/index.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/index.md",
+      "sha256": "0fba5a20bbe6b634881e9077090846e21c89413c2d5a38ce919c7f5a9a82fa50"
+    },
+    "repo/docs/public/data/riaa-us-revenue.csv": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/public/data/riaa-us-revenue.csv",
+      "sha256": "cce255a9eb860cd30786984e0636a24e9cf51aa232fc1f08a5fac383ee8170c8"
+    },
+    "repo/docs/public/data/volcano.json": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/public/data/volcano.json",
+      "sha256": "f5223ec98032634f121adef600c947fab5ab9389d689a0bb1e21d6a877d21178"
+    },
+    "repo/docs/what-is-d3.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/docs/what-is-d3.md",
+      "sha256": "86f6cfa13672076ff586304ab239cf3e705a8d6bc0e4d5d248dd5e017e3979d0"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/d3/d3/blob/db118c93a429e82b83f091dbaa18fd0a82c06130/README.md",
+      "sha256": "1a0ae703426b282df2102bb5944ed3dd56940759dadc416cf45dad83b1cd6f40"
+    }
+  }
+}

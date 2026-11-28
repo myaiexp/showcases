@@ -274,6 +274,11 @@ GitHub Pages. No service on the VPS.
   `chart.options({...})` in main.ts; keyframe children need their own theme. Data comes from `shared/data.ts`
   (the repo's test datasets the docs fetch from their CDN); `test/g2-offline.test.ts` fails any URL. Cards drive
   interactions with `chart.emit(...)` or `shared/ghost.ts` (PointerEvents on the canvas).
+- D3: build on `packages/d3/shared/stage.ts` (`createStage`; traps in `shared/traps.md`); each main.ts writes its whole
+  drawing at `stage.width` × `stage.height`. Own timers and simulations with `stage.own()`; teardown interrupts every
+  transition under the root. Data comes from `shared/data.ts` (the docs' RIAA and volcano files, world-atlas) and
+  `shared/api.ts` (the docs' API index as a tree); `test/d3-offline.test.ts` fails any URL. Cards drive drag, zoom and
+  brush with their own API or `stage.ghost()`, whose drags queue page-wide; `test/d3-citations.test.ts` checks tags.
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

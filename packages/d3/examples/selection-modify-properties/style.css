@@ -1,0 +1,41 @@
+/* Selection modifiers example: panel, swatch and form controls under its own selector */
+[data-example='d3/selection-modify-properties'] {
+  .sel-panel {
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    color: var(--fg-1);
+  }
+  .sel-code {
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: #ffffff10;
+    color: #ffd60a;
+    font-size: 12px;
+    min-height: 1.6em;
+  }
+  h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .sel-swatch {
+    width: 120px;
+    height: 56px;
+    border-radius: 6px;
+    background: #4cc9f0;
+    transition: border-radius 0.4s, background 0.4s, box-shadow 0.4s;
+  }
+  .sel-swatch.glow {
+    box-shadow: 0 0 0 3px #ffd60a, 0 0 24px #ffd60a;
+  }
+  .sel-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .sel-field {
+    width: 200px;
+  }
+}
