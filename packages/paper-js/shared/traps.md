@@ -58,3 +58,26 @@ Found while building this gallery. Add to it when you hit a new one.
   canvases or data: URLs from `shared/images.ts`; `new Raster('id')` reads an element by id,
   so pass the element. `importSVG('…')` with anything but markup fetches it: pass an SVG
   string starting with `<` or an element.
+
+## Paths, booleans and styles
+
+- Boolean results copy the attributes of the first operand, `visible = false` included, and the
+  operands stay in the scene: remove them, or pass `insert: false` when building them.
+- A CompoundPath paints every child with its own one style, so a child's `fillColor` does nothing.
+  To colour the pieces (e.g. of `divide()`), clone each child out (`clone({ insert: false })`) into a Group.
+- `offset()`, `outline()` and `dash()` on curved segments are slow (~50 ms per offset of a smoothed
+  star under the VPS's software rendering): run them on polygons, or recompute every few frames.
+  Measure a card alone with the cards page or a mount probe; aim for ≥ 20 fps there.
+- `path.flatten(n)` takes a flatness tolerance, not a step length: resample with `getPointAt`.
+- `item.onDraw`'s `event.context` is in the item's own coordinates; a path without a matrix has
+  the project's origin, so draw at `item.bounds.center`, not (0, 0).
+
+## Typings (paper.d.ts 0.17.0)
+
+- `strokeProfile` is typed as `StrokeProfileStop[]`: write `new paper.StrokeProfileStop({ … })`
+  (plain objects work at runtime). `Matrix#rotate` needs a centre: `rotate(a, new Point(0, 0))`.
+  `Style` has no typed `set`: assign properties one by one. `EffectInstance` can't be constructed:
+  use `item.addEffect({ type, parameters })` or set `item.effects`.
+- `new AreaText({ … })` and `new PathText({ … })` take `textPath: path`; a bare Rectangle works
+  only as the positional argument (`new AreaText(rect)`).
+- `PathItem#resolveCrossings` exists in the source but is neither documented nor typed: skipped.
