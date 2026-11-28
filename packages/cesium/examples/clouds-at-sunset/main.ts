@@ -22,7 +22,7 @@ const CENTRE = { lon: 8.2, lat: 46.4 };
 function ridges(lon: number, lat: number): number {
   const a = Math.abs(Math.sin(lon * 70 + Math.sin(lat * 45) * 1.7));
   const b = Math.abs(Math.sin(lat * 95 + Math.cos(lon * 38) * 2.1));
-  return (1 - a) ** 2 * 1700 + (1 - b) ** 2 * 1100 + 400;
+  return (1 - a) ** 2 * 1000 + (1 - b) ** 2 * 700 + 400;
 }
 
 /** A small seeded generator, so the sky is the same on every visit. */
@@ -82,12 +82,12 @@ const mount: Mount = (el, ctx) => {
   for (let i = 0; i < count; i++) {
     const lon = CENTRE.lon - 0.07 + rand() * 0.14;
     const lat = CENTRE.lat - 0.05 + rand() * 0.1;
-    const height = 3600 + rand() * 900;
+    const height = 4200 + rand() * 1200;
     const w = 1500 + rand() * 1500;
     const cloud = clouds.add({
       position: Cartesian3.fromDegrees(lon, lat, height),
       scale: new Cartesian2(w, w * 0.45),
-      maximumSize: new Cartesian3(50, 20, 15),
+      maximumSize: new Cartesian3(w, w * 0.45, w * 0.4), // the cloud's volume inside its billboard, metres
       slice: 0.3 + rand() * 0.3,
       brightness: 1,
     });
@@ -95,7 +95,7 @@ const mount: Mount = (el, ctx) => {
   }
 
   let wind = 1;
-  const target = Cartesian3.fromDegrees(CENTRE.lon, CENTRE.lat, 2000);
+  const target = Cartesian3.fromDegrees(CENTRE.lon, CENTRE.lat, 3800);
   let heading = 0;
   stage.loop((dt) => {
     for (const d of drifting) {
@@ -104,7 +104,7 @@ const mount: Mount = (el, ctx) => {
       d.cloud.position = Cartesian3.fromDegrees(d.lon, d.lat, d.height);
     }
     heading += dt * 0.05;
-    widget.camera.lookAt(target, new HeadingPitchRange(heading, CesiumMath.toRadians(-22), 16000));
+    widget.camera.lookAt(target, new HeadingPitchRange(heading, CesiumMath.toRadians(-4), 17000));
   });
 
   if (stage.bar) {

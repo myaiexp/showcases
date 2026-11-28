@@ -13,6 +13,17 @@ export default definePackage({
   docsUrl: 'https://cesium.com/learn/cesiumjs/ref-doc/',
   repo: 'https://github.com/CesiumGS/cesium',
   added: '2026-11-28',
+  lead: [
+    'flight-over-ridges',
+    'smoking-volcano',
+    'satellite-orbits',
+    'city-pulse',
+    'extruded-countries',
+    'radar-sweep',
+    'flight-routes',
+    'clouds-at-sunset',
+    'night-and-day',
+  ],
   // Showcase first. The API reference is one flat class list, so the sections follow the
   // engine's own source areas (Widget, Scene, DataSources, Core) in the order a reader meets them.
   sections: [
