@@ -39,7 +39,7 @@ const mount: Mount = (el, ctx) =>
         encode: { x: 'date', y: 'low', y1: 'high', shape: 'smooth' },
         style: { fill: '#4ea1ff', fillOpacity: 0.35 },
         axis: {
-          x: { ...axis, title: parts.title ? 'date' : false, labelFormatter: '%b' },
+          x: { ...axis, title: parts.title ? 'date' : false, labelFormatter: (d: Date) => d.toLocaleString('en', { month: 'short', timeZone: 'UTC' }) },
           y: { ...axis, title: parts.title ? 'temperature (°F)' : false },
         },
       });

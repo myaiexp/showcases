@@ -20,9 +20,10 @@ const mount: Mount = (el, ctx) =>
         style: { r: 2 },
         axis: { y: { title: 'high (°C)' }, x: { title: false } },
         legend: false,
-        slider: { x: true, y: true },
+        // A card keeps only the x slider, without its labels, so the plot has room.
+        slider: stage.preview ? { x: { showLabel: false } } : { x: true, y: true },
         // Scrolling over the plot zooms both sliders around the pointer.
-        interaction: { sliderWheel: { wheelSensitivity, minRange: 0.02 } },
+        interaction: { sliderWheel: { wheelSensitivity, minRange: 0.02, y: !stage.preview } },
       });
       return chart.render();
     };
@@ -33,9 +34,10 @@ const mount: Mount = (el, ctx) =>
       // Wheel in for a while, then back out, over a spot in the summer of 2013.
       const pointer = ghost(stage);
       pointer.move(0.4, 0.35);
-      stage.every(110, (i) => {
-        const t = i % 50;
-        pointer.wheel(0.4, 0.35, t < 25 ? -60 : 60);
+      // Each wheel step re-renders the chart, so steps are 600 ms apart.
+      stage.every(600, (i) => {
+        const t = i % 10;
+        pointer.wheel(0.4, 0.35, t < 5 ? -250 : 250);
       });
     }
   });

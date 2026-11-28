@@ -31,8 +31,8 @@ const mount: Mount = (el, ctx) =>
         },
         axis: { x: { title: false }, y: { title: 'high (°C)' } },
         legend: {
-          color: type === 'color' ? { position: 'top', block, length: stage.preview ? 180 : 320, title: 'high (°C)' } : false,
-          size: type === 'size' ? { position: 'top', block, length: stage.preview ? 180 : 320, title: 'rain (mm)' } : false,
+          color: type === 'color' ? { position: 'top', block, length: stage.preview ? 180 : 320, title: 'high (°C)', titleFill: '#d4d4d8' } : false,
+          size: type === 'size' ? { position: 'top', block, length: stage.preview ? 180 : 320, title: 'rain (mm)', titleFill: '#d4d4d8' } : false,
         },
       });
       return chart.render();

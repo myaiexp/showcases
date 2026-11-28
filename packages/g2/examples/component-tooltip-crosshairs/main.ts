@@ -43,8 +43,8 @@ const mount: Mount = (el, ctx) =>
     if (stage.preview) {
       // Cards pick dates for the tooltip with tooltip:show, walking through the year.
       const dates = [...new Set(data.map((d) => +d.date))];
-      stage.every(160, (i) => {
-        const x = new Date(dates[(i * 3) % dates.length]!);
+      stage.every(300, (i) => {
+        const x = new Date(dates[(i * 6) % dates.length]!);
         chart.emit('tooltip:show', { data: { data: { x } } });
       });
     }

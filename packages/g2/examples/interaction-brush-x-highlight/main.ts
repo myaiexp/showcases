@@ -24,11 +24,13 @@ const mount: Mount = (el, ctx) =>
     await chart.render();
 
     if (stage.preview) {
+      // A selection names both axes in data units, so the brush spans the whole y domain.
+      const yDomain = (chart.getScale() as any).y.getOptions().domain;
       const day = 864e5;
       const start = Date.UTC(2014, 0, 1);
-      stage.every(100, (i) => {
-        const from = start + ((i * 3) % 300) * day;
-        chart.emit('brush:highlight', { data: { selection: [[new Date(from), new Date(from + 60 * day)], undefined] } });
+      stage.every(250, (i) => {
+        const from = start + ((i * 8) % 300) * day;
+        chart.emit('brush:highlight', { data: { selection: [[new Date(from), new Date(from + 60 * day)], yDomain] } });
       });
     }
   });

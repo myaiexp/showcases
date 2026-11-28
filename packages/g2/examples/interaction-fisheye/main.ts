@@ -8,7 +8,7 @@ import { mountChart } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) =>
   mountChart(el, ctx, async (stage) => {
-    const data = (await csv('athletes.csv')).filter((d) => d.weight !== null && d.height !== null && d.id % 2 === 0);
+    const data = (await csv('athletes.csv')).filter((d) => d.weight !== null && d.height !== null && d.id % (stage.preview ? 10 : 2) === 0);
 
     const chart = stage.own(new Chart({ container: stage.container, autoFit: true, theme: 'classicDark' }));
     const draw = (distortion: number) => {

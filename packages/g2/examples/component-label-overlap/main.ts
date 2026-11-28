@@ -19,7 +19,8 @@ const mount: Mount = (el, ctx) =>
         data,
         insetLeft: 30,
         insetRight: 30,
-        encode: { x: (d: any) => d.date.getFullYear(), y: 'price', color: 'symbol' },
+        // stocks.csv writes dates as text (Jan 1 2000), which autoType leaves as strings.
+        encode: { x: (d: any) => new Date(d.date).getFullYear(), y: 'price', color: 'symbol' },
         transform: [{ type: 'groupX', y: 'mean' }],
         axis: { x: { title: false }, y: { title: 'mean price ($)' } },
         legend: stage.preview ? false : { color: { position: 'top' } },

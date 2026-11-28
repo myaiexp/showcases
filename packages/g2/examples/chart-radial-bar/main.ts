@@ -26,7 +26,7 @@ const mount: Mount = (el, ctx) =>
         scale: { color: { range: ['#e0457b', '#f08aa8'] }, y: { domain: [0, 1] } },
         style: { radiusTopLeft: 4, radiusTopRight: 4 },
         labels: stage.preview ? [] : [{ text: 'percent', position: 'inside', fontWeight: 'bold', fill: '#fff', fontSize: 10, formatter: '.0%' }],
-        axis: { x: stage.preview ? { label: false } : { label: { autoRotate: true, autoEllipsis: true, style: { fontSize: 9 } } }, y: { label: false, grid: false } },
+        axis: { x: { title: false, labelFontSize: stage.preview ? 7 : 10 }, y: { title: false } },
         legend: false,
       });
       await chart.render();

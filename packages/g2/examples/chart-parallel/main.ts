@@ -22,7 +22,8 @@ const mount: Mount = (el, ctx) =>
         style: { lineWidth: 1.5, strokeOpacity: 0.4 },
         scale: { color: { palette: 'turbo' } },
         legend: false,
-        axis: stage.preview ? false : undefined,
+        // A parallel chart has one axis per field, named position, position1, position2…
+        axis: stage.preview ? Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((i) => [`position${i || ''}`, false])) : undefined,
       });
       await chart.render();
     },

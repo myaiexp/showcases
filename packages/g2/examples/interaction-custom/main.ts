@@ -36,9 +36,10 @@ const mount: Mount = (el, ctx) =>
     chart.options({
       type: 'interval',
       data,
-      encode: { x: (d: any) => d.date.getUTCMonth() + 1, y: 'precipitation', color: 'weather' },
-      transform: [{ type: 'groupX', y: 'sum' }, { type: 'dodgeX' }],
-      axis: { x: { title: 'month of 2015' }, y: { title: 'rain (mm)' } },
+      encode: { x: (d: any) => d.date.getUTCMonth() + 1, color: 'weather' },
+      // groupX counts the days of each weather type in each month; dodgeX sets them side by side.
+      transform: [{ type: 'groupX', y: 'count' }, { type: 'dodgeX' }],
+      axis: { x: { title: 'month of 2015' }, y: { title: 'days' } },
       legend: stage.preview ? false : { color: { position: 'top' } },
       interaction: { tooltip: false, showcaseOutline: true },
     });

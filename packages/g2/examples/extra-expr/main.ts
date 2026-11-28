@@ -26,7 +26,7 @@ const mount: Mount = (el, ctx) =>
       legend: stage.preview ? false : { color: { position: 'top' } },
       labels: [
         {
-          text: '{b % 2 === 0 ? (a.value / 1e6).toFixed(1) + "M" : ""}',
+          text: '{a.value > 20000000 ? "★" : ""}',
           position: 'top',
           fill: '#e4e4e7',
           fontSize: stage.preview ? 7 : 10,

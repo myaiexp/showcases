@@ -33,8 +33,8 @@ const mount: Mount = (el, ctx) =>
     if (stage.bar) toggle(stage.bar, 'reverse', false, (v) => draw(v));
     if (stage.preview) {
       // Cards slide a brush across the plot by emitting selections in data coordinates.
-      stage.every(120, (i) => {
-        const x = 34 + 14 * (0.5 + 0.5 * Math.sin(i / 12));
+      stage.every(250, (i) => {
+        const x = 34 + 14 * (0.5 + 0.5 * Math.sin(i / 5));
         chart.emit('brush:highlight', { data: { selection: [[x, x + 6], [3200, 5200]] } });
       });
     }

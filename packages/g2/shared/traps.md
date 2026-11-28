@@ -27,6 +27,8 @@ Found while building this gallery. Add to it when you hit a new one.
   Interactions with no event to emit (elementHoverScale, fisheye, chartIndex, poptip,
   sliderWheel, custom ones) answer `shared/ghost.ts`: real PointerEvents and WheelEvents
   dispatched on the chart canvas, which G reads like a mouse.
+- A `brush:highlight` selection must name both axes (`[[x0, x1], [y0, y1]]` in data units, a band axis as its
+  first and last category); an `undefined` half, as the brushX/Y pages' prose suggests, highlights nothing.
 - `legend:highlight` and `legend:filter` act through the legend component: with `legend: false`
   the emit does nothing, so a card that drives them keeps a small legend.
 - Heavy marks cost memory in every rebuild: a card with thousands of shapes (the wind vector
@@ -61,6 +63,20 @@ Found while building this gallery. Add to it when you hit a new one.
   `@antv/g-pattern` is not installed (it pins an older g-lite than G2 uses).
 - `tooltip.title: false`, a `valueFormatter` inside `tooltip.title` and an array
   `scale.color.palette` are not in the types: use `range` for a colour list.
+- `@antv/expr` strings cannot call methods: `'{(a.value / 1e6).toFixed(1)}'` throws "Expected closing
+  parenthesis" at render. Keep expressions to operators, comparisons and ternaries.
+- `register('palette.name', fn)` must run before `new Chart()`, or render fails with "Unknown
+  Component": register at module top level under a prefixed name.
+- `chart.emit('element:select', …)` takes `data: { data: [datum] }` (an array);
+  `element:highlight` takes a plain object.
+- A y scale's default range is `[1, 0]`; setting `range: [0, 1]` flips the axis.
+- `sortX` has no `channel` option, though the jitterX page passes one; `dodgeX.orderBy` takes
+  'value', 'sum', 'series', 'maxIndex', a string array or a function, not 'y'.
+- A polar chart with `axis: { y: false, x: { label: false } }` collapses to a tiny plot in a card;
+  keep the x labels and shrink them with `labelFontSize`. A parallel chart's axes are named
+  `position`, `position1`, `position2`…, so `axis: false` leaves them: switch each off by name.
+- An axis `labelFormatter` string is a d3-format specifier; a time format such as '%b' throws
+  "invalid format". Format dates with a function.
 
 ## Marks, layouts and data shapes
 
@@ -72,6 +88,8 @@ Found while building this gallery. Add to it when you hit a new one.
 - `population-flow.json` contains a cycle, so the sankey layout throws "circular link".
   `heatmap.json` renders as one flat block. Several docs word lists are Chinese, and the VPS has
   no CJK fonts to check them with.
+- `stocks.csv` writes dates as text (`Jan 1 2000`), which autoType leaves as strings: encode
+  `x: (d) => new Date(d.date)`.
 - `cars.csv` is not the docs' cars file: the one with Horsepower, Miles_per_Gallon and
   Weight_in_lbs is `cars2.csv`.
 - In radial coordinates `axis: { x: false }` left the card blank: hide the labels with
