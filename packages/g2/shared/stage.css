@@ -1,0 +1,37 @@
+/* Shared G2 chrome: chart box, card fit, control bar, readout */
+.g2-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-surface);
+}
+.g2-stage-card {
+  border-radius: 0;
+}
+.g2-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  width: 100%;
+  padding: 0 0 10px;
+  font-size: 13px;
+}
+.g2-bar:empty {
+  display: none;
+}
+.g2-bar label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.g2-readout {
+  margin: 8px 0 0;
+  font-size: 12px;
+  white-space: pre-wrap;
+  width: 100%;
+  max-height: 160px;
+  overflow: auto;
+  color: var(--fg-2);
+}

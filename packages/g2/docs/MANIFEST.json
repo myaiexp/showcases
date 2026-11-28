@@ -1,0 +1,1286 @@
+{
+  "fetched": "2026-11-28T13:32:05.023Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/antvis/G2",
+      "ref": "v5.4.8",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "site/.dumirc.ts",
+        "site/docs/**/*.en.md",
+        "__tests__/data/*.csv",
+        "__tests__/data/*.json",
+        "__tests__/data/*.tsv"
+      ],
+      "commit": "c5b1887408f951f59f8263e7e1a306dbdae50660"
+    }
+  ],
+  "files": {
+    "repo/__tests__/data/aapl.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/aapl.csv",
+      "sha256": "7f55855b19fc399fffd176cab932d6d0362385be7821b17c7cb64bf15dbe1d01"
+    },
+    "repo/__tests__/data/aapl2.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/aapl2.csv",
+      "sha256": "17b1001f4f961cc0e412d8541c211ba58efa57f34de10074c8540ca6489948d7"
+    },
+    "repo/__tests__/data/ages.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/ages.csv",
+      "sha256": "2fcba416949906c817167ec8a1db4832b01f6472a7e4bf3231a505a30b3cf05c"
+    },
+    "repo/__tests__/data/airports.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/airports.csv",
+      "sha256": "903c7169e6d558eefb95295fe2947ec8503135fbb855ea5c737cf4a90ea603ad"
+    },
+    "repo/__tests__/data/alphabet.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/alphabet.csv",
+      "sha256": "1e57692fa8d46983c08ba2391b765df7d420e0536892b9518792f40e322755ab"
+    },
+    "repo/__tests__/data/anscombe.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/anscombe.csv",
+      "sha256": "136943112c4dbaebddb3f69f72612c0a4c9d4354b74ea54d98f6d16d01be9913"
+    },
+    "repo/__tests__/data/athletes.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/athletes.csv",
+      "sha256": "29ff8d6298da8961d264be2849701614cce6ef939d6e52fb413f2071ec30f7ec"
+    },
+    "repo/__tests__/data/barley.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/barley.csv",
+      "sha256": "28de1045ff98615f055c7f7ecaa96047ef367d46fcb2ccb57b7579ef38760c50"
+    },
+    "repo/__tests__/data/bee.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/bee.json",
+      "sha256": "2c323f37ad19454587210de8174705ac8b826b564366236ac80ba5d349576e54"
+    },
+    "repo/__tests__/data/blockchain.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/blockchain.json",
+      "sha256": "17572151a16365d8468431c75ab6d212d3c863f38d08ccedfcf57917eb5b9bb0"
+    },
+    "repo/__tests__/data/body.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/body.json",
+      "sha256": "807c7778e19e985335fdc6b5deb74149c9da0691d2de796aaa12a591c315c10b"
+    },
+    "repo/__tests__/data/cars.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/cars.csv",
+      "sha256": "80da324dddc1ba7833d50ba73c04adf27f0e41e7a23c7d8a5f21a4751e224114"
+    },
+    "repo/__tests__/data/cars2.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/cars2.csv",
+      "sha256": "e706172b22c9c64454c891e0a26d809e9f6559a259e54e50213c1a67d1ddc28f"
+    },
+    "repo/__tests__/data/cars3.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/cars3.csv",
+      "sha256": "9ba6b4c835143f440da8b4aba522aa01e20e175d04cf8d80f1fad709123dc4c7"
+    },
+    "repo/__tests__/data/cassette.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/cassette.json",
+      "sha256": "8d5a32b754e332485482361b757f71189a9f0f08982155d4cd67a2a89e6b5e4a"
+    },
+    "repo/__tests__/data/commits.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/commits.csv",
+      "sha256": "8b6ee3b03d91a68d01da746b6ea04448af153106d485e2d41f83417516ac2c05"
+    },
+    "repo/__tests__/data/countries-50m.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/countries-50m.json",
+      "sha256": "c087b86c1b18b50c81d4626a819c8c8a4332b52542b470c0160f4b1202e97182"
+    },
+    "repo/__tests__/data/countries.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/countries.json",
+      "sha256": "3d9b842f5ae8dadd412ce15f0a996b6c41218b77481a32d0b1f1baef3570357d"
+    },
+    "repo/__tests__/data/deaths.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/deaths.json",
+      "sha256": "38c849b86aea074d08816b7183e158e87e3d9a095eef716e3b8893509e014d17"
+    },
+    "repo/__tests__/data/diamond.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/diamond.csv",
+      "sha256": "13d1fe04938beac84101f56ec85835c5a0f3284e6200e22c1782307b85e0092c"
+    },
+    "repo/__tests__/data/disasters.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/disasters.csv",
+      "sha256": "36d151b50da0aeb82e86b152f91b8cf912a0e4cb50fe32744cf33f22463847d9"
+    },
+    "repo/__tests__/data/doughnut-purchases.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/doughnut-purchases.json",
+      "sha256": "ca6488ad3e21f719f7d17c4812292965b9ee428d9b0e4ecb1f820e7d561cf5ec"
+    },
+    "repo/__tests__/data/energy.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/energy.csv",
+      "sha256": "283c8f9e7255a55ac4dab41e4e1ecad81ca222c73b51c14df2d5086488c3f05d"
+    },
+    "repo/__tests__/data/flare.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/flare.csv",
+      "sha256": "704349b51b709f2357ea6a4ef01f46e0ccbe0917dc08e4a44c1cbe0b954b8c13"
+    },
+    "repo/__tests__/data/flare.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/flare.json",
+      "sha256": "323d735ee14bad557e1f2c43b16cf2f9fb26c6795748649001e37f3e0b92707b"
+    },
+    "repo/__tests__/data/flights-airport.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/flights-airport.csv",
+      "sha256": "f9f66bc27adebf459e39fbdb6d71402c4355584f27ea1062606219d771ea4bcf"
+    },
+    "repo/__tests__/data/forecast-range.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/forecast-range.json",
+      "sha256": "0d22b21074fb15be25889c91b1509a09b67a909c5d3069d584724adcd6655833"
+    },
+    "repo/__tests__/data/fuel.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/fuel.json",
+      "sha256": "13325525501c8b8009a8df233166fd32225915d25a30dec2e7e9e339294a41ec"
+    },
+    "repo/__tests__/data/gain-lost.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/gain-lost.json",
+      "sha256": "3765ba65508f888128987f55c1b401164b4da8aa2fbc8330cd295de185920ad8"
+    },
+    "repo/__tests__/data/gamma-random.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/gamma-random.json",
+      "sha256": "11ae89b846cb657d2c862a80c70d18b936121c24f0fd7e6e5d8f764377055c90"
+    },
+    "repo/__tests__/data/gdp.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/gdp.csv",
+      "sha256": "78690fdb6d19dbce5b893252bd3cf478682502f1dbe35bd52a48bd95e7d7eb6f"
+    },
+    "repo/__tests__/data/gdp2.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/gdp2.csv",
+      "sha256": "c99bb290a7a67d388116041b13d9d0054c8219fa4fa17daa634ce0989051dd96"
+    },
+    "repo/__tests__/data/hale.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/hale.csv",
+      "sha256": "35e2904bd6c2ab224f47e72647876925b4e456a1d5bba5ec898701c5563d3aa1"
+    },
+    "repo/__tests__/data/heatmap.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/heatmap.json",
+      "sha256": "c456861d24a8f17eea8d3dfa60def70ae6c8f1cbe490967c15ba8299ae82040d"
+    },
+    "repo/__tests__/data/house-price-area.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/house-price-area.json",
+      "sha256": "839ec45eca637d16348763f626e3decb476914ab9393c4b9132f05b97564f6c8"
+    },
+    "repo/__tests__/data/indices.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/indices.csv",
+      "sha256": "945eb57e6c97da812e1b214117e3ec48d0903b55afebc84f61c9e8d50448ab7c"
+    },
+    "repo/__tests__/data/iris.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/iris.csv",
+      "sha256": "907b9babe0a7574e38c68ae00b5ed4a31db98cac4bf3aea15e1f1419b4fa164c"
+    },
+    "repo/__tests__/data/londonBoroughs.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/londonBoroughs.json",
+      "sha256": "2dfeae7dd8123c57cf652938717ca27470c3684a1671d7f39d8afe518187a80a"
+    },
+    "repo/__tests__/data/londonCentroids.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/londonCentroids.json",
+      "sha256": "97cf9bfbc701f2fc2bad9ce5bc25df4646e8902eac0fe5adc1a2a8a6ba60e231"
+    },
+    "repo/__tests__/data/londonTubeLines.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/londonTubeLines.json",
+      "sha256": "4f5ac0dd520d6e4663293230db095a4c7730b271f577fe6dd9ca3e1000c13527"
+    },
+    "repo/__tests__/data/market.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/market.csv",
+      "sha256": "ecf8a26645070a637dc32c18eb645480879f0b6f1353c900f430a23cda41840a"
+    },
+    "repo/__tests__/data/metros.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/metros.json",
+      "sha256": "1511bba7f3062a02a6f85ce7402bce8d2bf7783e7a3e3a70d599302452019f39"
+    },
+    "repo/__tests__/data/miserable.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/miserable.json",
+      "sha256": "8c14a6da4f68d9b70c79ed0f8cd160266692d396433e71ccd4e78e00861f88d0"
+    },
+    "repo/__tests__/data/miserableDisjoint.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/miserableDisjoint.json",
+      "sha256": "ba118ce89205c2d009f9fbc51dd19c3210fa3314635b3642a421219777091ad2"
+    },
+    "repo/__tests__/data/morley.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/morley.csv",
+      "sha256": "934423ee44f1e20a2e9235263f408aee5d75db97136ad8412402094fdf48860f"
+    },
+    "repo/__tests__/data/movies.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/movies.csv",
+      "sha256": "08f883cba943745ef79e5296654de6828f2d38a056183c1ef1d40c6dfbdefa4f"
+    },
+    "repo/__tests__/data/os.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/os.json",
+      "sha256": "854594fa6844d60fd4b2bea025b23e7eed125059142aa881af389d37ee2e9053"
+    },
+    "repo/__tests__/data/partition.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/partition.json",
+      "sha256": "f4d5a417ef0f31775658a60d4f220a48f90bcc2309c019326909a2198d4aa4aa"
+    },
+    "repo/__tests__/data/penguins.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/penguins.csv",
+      "sha256": "e6bd2a65b160da55c4e5e9707cf5d21e440634e4633634a2709c35ae1bcc35ba"
+    },
+    "repo/__tests__/data/people.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/people.csv",
+      "sha256": "39539ec7f027a885eb06aa3e197226cbd45e850c1907c1284717a9fe38f2fead"
+    },
+    "repo/__tests__/data/people.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/people.json",
+      "sha256": "259e7320ea36fdcd12d9ff0e443c8768af4425b1a5949a9d17b9a8dcac0e447d"
+    },
+    "repo/__tests__/data/philosophyWord.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/philosophyWord.json",
+      "sha256": "ae1f03363987da2969876e2b63810d7638cad73c3eedae6dcf9c67af9fff2b48"
+    },
+    "repo/__tests__/data/polio.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/polio.json",
+      "sha256": "daacf1e7d2a6b68c6efd3c2c3868003934646c9f1fbcdb9f823790d845184f60"
+    },
+    "repo/__tests__/data/population-by-state.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/population-by-state.csv",
+      "sha256": "c3ceeaab7622fc746878a16ea8a227c18299d1892a21d06d4c27b3ac18dd6e71"
+    },
+    "repo/__tests__/data/population-flow.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/population-flow.json",
+      "sha256": "8670b337646a2de54530429bbf9b8a267749600a52f9feb6673d65f7feddaff2"
+    },
+    "repo/__tests__/data/population.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/population.csv",
+      "sha256": "d7fc5db0e5f9219c64d4274c89b78ebfb64afd05669655fb862f3b7458b2394c"
+    },
+    "repo/__tests__/data/population2015.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/population2015.csv",
+      "sha256": "9ba02a2ccc9d1365fadaa97a2fc1307b6afee899fb89d6f5119f0637c2122366"
+    },
+    "repo/__tests__/data/product.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/product.csv",
+      "sha256": "c470598434d75c6a769ca79899e55eeadb27fc466db22c82ad22610d2a51ef8d"
+    },
+    "repo/__tests__/data/questions.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/questions.csv",
+      "sha256": "9b3ba1df80b9df47195a37501a431f79b25d9bff8d2b978e19f46f8559f59a8f"
+    },
+    "repo/__tests__/data/receipts.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/receipts.csv",
+      "sha256": "1ae34dba9af838bf795a4711e283958687b3cd2403963d8539c6619007dfc55d"
+    },
+    "repo/__tests__/data/salary.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/salary.json",
+      "sha256": "eab3c39bf92aaf27a2b637c02315a20c7e8aa1dbf86ec32fea2558080173b938"
+    },
+    "repo/__tests__/data/seasonal-weather.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/seasonal-weather.csv",
+      "sha256": "432b35aefe7dc95f09228269edb135c8043635c691c917c64fc92d9d9f5a499d"
+    },
+    "repo/__tests__/data/seattle-weather.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/seattle-weather.csv",
+      "sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be"
+    },
+    "repo/__tests__/data/species.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/species.json",
+      "sha256": "68a03f7fd6771e5e85fe75ade946bbc498798c8b315d50c33bbd8f8dd4217e2c"
+    },
+    "repo/__tests__/data/stateage-percentage.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/stateage-percentage.csv",
+      "sha256": "3fb638900f85bf6b61758c590483473f80ff7da34a67c7c4aaf48cf039744f8e"
+    },
+    "repo/__tests__/data/stateages.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/stateages.csv",
+      "sha256": "ed5331f543cd4664169fb41dedebf269afc4d7ceb4d4d90685ff6447b0960c6b"
+    },
+    "repo/__tests__/data/stocks.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/stocks.csv",
+      "sha256": "f9953ac6693e587476b4ebf2f0b00d9bb95371ca8c39da4cc6155077b3e417cd"
+    },
+    "repo/__tests__/data/stocks2.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/stocks2.csv",
+      "sha256": "7eaa55bb442674d540a92bc93ec186ca7e6be45ced6dfe2966aa742d079e1b67"
+    },
+    "repo/__tests__/data/temperature-compare.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/temperature-compare.csv",
+      "sha256": "89e2e3ce7df470b39fb2397ca833c0fa66e04a720de92934bacacf600edfc43f"
+    },
+    "repo/__tests__/data/temperatures.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/temperatures.csv",
+      "sha256": "93c5b25b92beb707ee424c5f8ca8e3355202d94d80f11abf16bfdbba9a758d88"
+    },
+    "repo/__tests__/data/temperatures1.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/temperatures1.csv",
+      "sha256": "9a2df4357332fc2b31705a81ecf9dd9d81e902b6e87a0449b255188e7db6c1ff"
+    },
+    "repo/__tests__/data/temperatures2.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/temperatures2.csv",
+      "sha256": "6c7b6f46a75814f7ef11e68b046d143e00268f0b7b2aa0017ba590da21a18fa0"
+    },
+    "repo/__tests__/data/temperatures3.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/temperatures3.csv",
+      "sha256": "72560ac58981e56623d8fb082276f5c2446dde8d9d6a1d39772707f4ee98b70a"
+    },
+    "repo/__tests__/data/titanic.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/titanic.csv",
+      "sha256": "7201ca4d0336cb6078fb1e26828f0a0014a2dc93c8e6807d6c933ce5c6a9831c"
+    },
+    "repo/__tests__/data/titanic2.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/titanic2.csv",
+      "sha256": "406cf07a7de2b4ec7a8101ebb541ed90f1910cd78f40b80cb576cd76b09be4cd"
+    },
+    "repo/__tests__/data/train.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/train.csv",
+      "sha256": "8e335bf6fb414da5fe1ddeee1af1494d38bc7a392085aec0d89f333c0a9a65d8"
+    },
+    "repo/__tests__/data/unemployment-by-industry.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/unemployment-by-industry.csv",
+      "sha256": "4cfc13b6ebe0f8c231b52895cee5f67670e5a1bad86460a8982716c3d86d835f"
+    },
+    "repo/__tests__/data/unemployment.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/unemployment.csv",
+      "sha256": "26c6067a6dd5fd85933945de954f925fc846ab6cb486ff9e5c6952d1b4d39c74"
+    },
+    "repo/__tests__/data/unemployment.tsv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/unemployment.tsv",
+      "sha256": "f82bff0a9745cc9e9997c0b83a02ecc77cea7b1d6acbbc4b404bff293e95bb6e"
+    },
+    "repo/__tests__/data/unemployment2.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/unemployment2.csv",
+      "sha256": "0fe26fe29078fd00f01ed4d3c06eb36b86ddbc618dda7436ee88bfe5f86c1916"
+    },
+    "repo/__tests__/data/us-10m.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/us-10m.json",
+      "sha256": "1f20340f18e02998937e1b086405ca6a16e6529e50af75d397452b695180164d"
+    },
+    "repo/__tests__/data/vaccines.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/vaccines.csv",
+      "sha256": "d14d73e4af16c1477d7e055f4e1c1a0bf39a2143b38e6bd753385fcb6b0b95b2"
+    },
+    "repo/__tests__/data/waffle.json": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/waffle.json",
+      "sha256": "6c386f4b06925159823e43b0bcee64f6b6e951e5a6fb54786c3aaace6d83c997"
+    },
+    "repo/__tests__/data/weather.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/weather.csv",
+      "sha256": "27219f1ca8dbd94c9b6f4b9f4f52ab2f1eb33dfdcf719cd9fc6481ed50b74549"
+    },
+    "repo/__tests__/data/wind.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/wind.csv",
+      "sha256": "f406c4b36fa447a6f2b77a341ed9201fdbf2638174677564d0971aa068f6a7d5"
+    },
+    "repo/__tests__/data/world-history.csv": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/__tests__/data/world-history.csv",
+      "sha256": "e44ebfaa237ea062cc91baa92c5d49561849b6067163c40ca66f708c87516cfe"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/LICENSE",
+      "sha256": "98edde832138822906fb3f365b59a9a54b3abf6e85e52de0f5f1fd804ff83ab7"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/README.md",
+      "sha256": "9dcf9707533c278e21394ae38a5e80c781baab1d27e51300baf2b3e23158f518"
+    },
+    "repo/site/.dumirc.ts": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/.dumirc.ts",
+      "sha256": "fb7aa31837e34dbebe5e2baab9e62993db48d3ebc43727e3dab39e766654774f"
+    },
+    "repo/site/docs/charts/arcdiagram.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/arcdiagram.en.md",
+      "sha256": "3bcf724be41c70f736fcd6df203b2a81a3debab046d7aa2ec4e645f684cb6d9c"
+    },
+    "repo/site/docs/charts/area.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/area.en.md",
+      "sha256": "b3eccb3a4607a6668816ac21f1357bbec37adc1cae5bddc03fd5af4d8a230941"
+    },
+    "repo/site/docs/charts/bar.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/bar.en.md",
+      "sha256": "ef28a41dd389172cbc489f36534fd9b43b0af6b1cb07be728fd008baf53dcf6e"
+    },
+    "repo/site/docs/charts/bi-directional-bar.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/bi-directional-bar.en.md",
+      "sha256": "e957091ece9a99ac6dbf623d9ac22a774ee3fb3cd9fbed6d2868e9683e1e159c"
+    },
+    "repo/site/docs/charts/boxplot.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/boxplot.en.md",
+      "sha256": "97a116d79bd23df409f2d1cb4d6eacfe9ea459782aa8d84ffd6756612a751087"
+    },
+    "repo/site/docs/charts/bubble-chart.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/bubble-chart.en.md",
+      "sha256": "fa452f231b92d423b9232bb1a0498cde759feba59b446b2982c5ef0e38eb312a"
+    },
+    "repo/site/docs/charts/bubble-map.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/bubble-map.en.md",
+      "sha256": "6eaafd2806d395b61e7b7dcfe468760c7e4815448792ce703adc0006526b2b6c"
+    },
+    "repo/site/docs/charts/bullet.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/bullet.en.md",
+      "sha256": "03d93b18a1a252459cd83240f0770eb80b00554f21a6e0a5992e58e13048ac15"
+    },
+    "repo/site/docs/charts/chord.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/chord.en.md",
+      "sha256": "167ea1bba6de99f74f92e206ab026f2cf6ea65ddb1477ce2c817b79eb2f81ee3"
+    },
+    "repo/site/docs/charts/choropleth-map.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/choropleth-map.en.md",
+      "sha256": "c95788bfddbb6a1627f247ff7a029bfca63367987166b0eefd77e748347c2dc7"
+    },
+    "repo/site/docs/charts/color-map.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/color-map.en.md",
+      "sha256": "93de0ef79f426cf61284d564c7d833321070e8661f966f6e4571fb8c0407b67c"
+    },
+    "repo/site/docs/charts/contourline.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/contourline.en.md",
+      "sha256": "0fac95bd65b19d117660fd23def96a0cb59d3d6ebbd121d55e63b16b0118ee1d"
+    },
+    "repo/site/docs/charts/distributioncurve.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/distributioncurve.en.md",
+      "sha256": "e4a3a5e23f847afaae6e4f8ab0828a4c43997ee8e3360e81c6b3608cf3cc7cd2"
+    },
+    "repo/site/docs/charts/donut-chart.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/donut-chart.en.md",
+      "sha256": "d54a3a3cab073aa76957ce3f38375ab5339a43b310920c6ac7d07e420e4913bb"
+    },
+    "repo/site/docs/charts/dot-map.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/dot-map.en.md",
+      "sha256": "6e56395043732ce812baf3142b76ac1f4326ac04bb417e8a76c29ba82d34251b"
+    },
+    "repo/site/docs/charts/funnel.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/funnel.en.md",
+      "sha256": "2cd85e2f81e5d664b6c8bb958437e3ddf6b413e056348724940aae64a36365b0"
+    },
+    "repo/site/docs/charts/gantt.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/gantt.en.md",
+      "sha256": "c230e88515171fd5b3fd89668e9d1c03a3844ef8cfb97658bb49df8ad8ea8813"
+    },
+    "repo/site/docs/charts/gauge.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/gauge.en.md",
+      "sha256": "fad798edeb2121d423ce6f988e4dcf532a89dce15e35157338a13e256f866d76"
+    },
+    "repo/site/docs/charts/heatmap.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/heatmap.en.md",
+      "sha256": "25d08ea72ca710eb0b0bfb88360a334d7dab951010c09e939ce6231f5d306418"
+    },
+    "repo/site/docs/charts/histogram.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/histogram.en.md",
+      "sha256": "dd012d183c3d057840165fe03f00b4822be735d34586d02dc3ae53366156a250"
+    },
+    "repo/site/docs/charts/k-chart.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/k-chart.en.md",
+      "sha256": "df772623f455a28bb39e1a19294d4f6b2e14b603468397ff9d9e309e8522d89f"
+    },
+    "repo/site/docs/charts/kagi.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/kagi.en.md",
+      "sha256": "dd904bb2375ecc81c4d71f34c478c2894a6e79a4bfd29a276264168f389aecb1"
+    },
+    "repo/site/docs/charts/line.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/line.en.md",
+      "sha256": "6b26da43cf28b8ab0b3a2402a5a1f1e2db003d32720ea6dfa888466da9590edc"
+    },
+    "repo/site/docs/charts/mosaic.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/mosaic.en.md",
+      "sha256": "8c0ab82dd7265a40fc984b3d6d47bf1a98f059a466d724d38de15f7f550a7f2e"
+    },
+    "repo/site/docs/charts/multi-set-bar.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/multi-set-bar.en.md",
+      "sha256": "dbf4c54ade056d4f176c64cd26d8f7462d016442757c7b6c08331ca366610afa"
+    },
+    "repo/site/docs/charts/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/overview.en.md",
+      "sha256": "641cec518f7c0b27ec773fd29ad48e83a532f9952b2fce605b516dab4be9c206"
+    },
+    "repo/site/docs/charts/pack.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/pack.en.md",
+      "sha256": "40c5d0737e10a2577909e7ef0edb5dba4616dd926316e34e4d0c1e82530ebfd6"
+    },
+    "repo/site/docs/charts/parallel.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/parallel.en.md",
+      "sha256": "f0f6e785f839ad0275278fddb6c8da1e2ae5a87b5cb12794bdcdb274c55efec8"
+    },
+    "repo/site/docs/charts/pie.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/pie.en.md",
+      "sha256": "51848b755a407ed9f007ec8ac0d3e0fd2768f66d567cae723f222fb664e16842"
+    },
+    "repo/site/docs/charts/radar-chart.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/radar-chart.en.md",
+      "sha256": "90f5f32b38ef1f1722a56cf1055cfdb56d0c112dd6ef4d4dc04e6a9d21163eef"
+    },
+    "repo/site/docs/charts/radial-bar.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/radial-bar.en.md",
+      "sha256": "166edd7a35e545e9b64e9914eef168df046844cd18fe85c96fb5ad6075141369"
+    },
+    "repo/site/docs/charts/regressioncurve.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/regressioncurve.en.md",
+      "sha256": "fa72285f8d3f702c693dcfaf4bfba32b11d4d4a7f5d387436430b6d3d8d5c37b"
+    },
+    "repo/site/docs/charts/rose.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/rose.en.md",
+      "sha256": "cb6c811d51831944f9fcfd788eb4cd4fb0b921609c455ab4afe3fa31ed427b8e"
+    },
+    "repo/site/docs/charts/sankey.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/sankey.en.md",
+      "sha256": "fedd8b41f33cb2f9c0b2160238514853285d18b8eb162042ba32b54d25a01f62"
+    },
+    "repo/site/docs/charts/scatter-plot.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/scatter-plot.en.md",
+      "sha256": "363750644581fadccee85619aa9cc2a79e1c32e650309cc9595930a1ac8e6a7b"
+    },
+    "repo/site/docs/charts/spiral.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/spiral.en.md",
+      "sha256": "f123e421e03c4dbaf98ac8de1104de76c701fbb2cf9f411da6b1b5a8339d5c57"
+    },
+    "repo/site/docs/charts/stacked-area.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/stacked-area.en.md",
+      "sha256": "5125c1faac606620a3ce2e859a922400f199f19ae8399ef692c85e0af3078e36"
+    },
+    "repo/site/docs/charts/stacked-bar.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/stacked-bar.en.md",
+      "sha256": "fd5a60e6703af9525f9092e15ed112caa2829f150f3e72d5ec7e0d022ecc50d4"
+    },
+    "repo/site/docs/charts/stem-leaf.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/stem-leaf.en.md",
+      "sha256": "7737eb0490192a01e112a2b49ba09d84ab660b7d5313343949c35dc2a677e6e7"
+    },
+    "repo/site/docs/charts/sunburst.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/sunburst.en.md",
+      "sha256": "7aeb607f47843add3efc50ff85cc2773fc166c9a3af0f6524aed5e80539b7f42"
+    },
+    "repo/site/docs/charts/treemap.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/treemap.en.md",
+      "sha256": "339a9790325d04caf331aed94fa5631ae4d71107e919b908acdf8e44a0991467"
+    },
+    "repo/site/docs/charts/venn.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/venn.en.md",
+      "sha256": "5021f716eca95a3ff3b76ca2086bcc3a36a8ca623e0f15a59f9a07b845b67077"
+    },
+    "repo/site/docs/charts/violin.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/violin.en.md",
+      "sha256": "4db6054d1b1b0947f4c55f7dda73174d88562c08e57edec337e09895c229952f"
+    },
+    "repo/site/docs/charts/wordcloud.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/charts/wordcloud.en.md",
+      "sha256": "04c2090f35d1bde8ad481d531f84ab47ab15d746ce1eaf891eef92006ad5f0f5"
+    },
+    "repo/site/docs/manual/api/index.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/api/index.en.md",
+      "sha256": "21aa0a4e19e9afbfa69551641be47c30f73e8c5b1ada15be0b58668e91dfb6d8"
+    },
+    "repo/site/docs/manual/component/axis.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/component/axis.en.md",
+      "sha256": "2d7cdd75f2346d120a196039c45fa607e904dbb1dd2e831f6395388c2ee7f2c7"
+    },
+    "repo/site/docs/manual/component/label.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/component/label.en.md",
+      "sha256": "f370e846f37fa2f9ee3528fa5a5d1f73cd0d2ba52fc165456718e7d34290deef"
+    },
+    "repo/site/docs/manual/component/legend.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/component/legend.en.md",
+      "sha256": "b38a67e3df9616b04780fcaf996e6b7f9f4352c8e34938238d92f1ec309af259"
+    },
+    "repo/site/docs/manual/component/scrollbar.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/component/scrollbar.en.md",
+      "sha256": "a9c85490f07aa209880f90d2abfe7514cd486c965e952fc00fbd7e1bbe5c9f18"
+    },
+    "repo/site/docs/manual/component/slider.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/component/slider.en.md",
+      "sha256": "009cfd8edc62255a9f81bbd5b726deead6de031c17ddfc0782ae1ffd7a302e76"
+    },
+    "repo/site/docs/manual/component/title.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/component/title.en.md",
+      "sha256": "f7722199086d2d39ddc59d6931dca799f2c964170831ac6fd833bd0d23768484"
+    },
+    "repo/site/docs/manual/component/tooltip.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/component/tooltip.en.md",
+      "sha256": "c7cc9ca51bd212d3cc75ae092c3e6287073dcd4330abcd166f2b08e7c5698502"
+    },
+    "repo/site/docs/manual/core/animate/fadeIn.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/fadeIn.en.md",
+      "sha256": "8fc6d9557458341d5fc6f683acd9db6a28e4a1f0d721acc613fe4cf0dfbff834"
+    },
+    "repo/site/docs/manual/core/animate/fadeOut.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/fadeOut.en.md",
+      "sha256": "d4e50a2358abfa742ff9dfe1dafff634a575bcb9cc6110a788ee23d82fbb1507"
+    },
+    "repo/site/docs/manual/core/animate/growInX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/growInX.en.md",
+      "sha256": "b747417dbbd1dbba5f64a3b4b4cab7d203aabd2c77945305b1e637f61d0e951d"
+    },
+    "repo/site/docs/manual/core/animate/growInY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/growInY.en.md",
+      "sha256": "ccea9226fb62f66cadd306a256ad079555d6f1157162ef4f76679bb3f7d87c23"
+    },
+    "repo/site/docs/manual/core/animate/morphing.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/morphing.en.md",
+      "sha256": "d3b190bb0d8590617712360c9aedb5638d8c77ceac2f76ef697dbbf8fd9a69c1"
+    },
+    "repo/site/docs/manual/core/animate/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/overview.en.md",
+      "sha256": "a1dbaaa2ba186fa46bf515d62fbe2fa3b5f8c2eab9d66b7fe792319b6a31b159"
+    },
+    "repo/site/docs/manual/core/animate/pathIn.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/pathIn.en.md",
+      "sha256": "4199f9c81d5c5d8881ff793ec29ac3bdafc6a3b8a7098dc1dcac3eaf6fd0d1de"
+    },
+    "repo/site/docs/manual/core/animate/scaleInX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/scaleInX.en.md",
+      "sha256": "2648939cbc604f05b9d5e1fdd5b99fa3a4b7a88938f0e59bcbd765a7bae1f4ea"
+    },
+    "repo/site/docs/manual/core/animate/scaleInY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/scaleInY.en.md",
+      "sha256": "c031ca6808ada3ffb396ba1bfbc1b37de8caae478ac50ab73fc173d0125ce21c"
+    },
+    "repo/site/docs/manual/core/animate/scaleOutX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/scaleOutX.en.md",
+      "sha256": "0a95aab366c1d57449f06e51464d4b6ebfdddc9c403f87552d7784f9aae22848"
+    },
+    "repo/site/docs/manual/core/animate/scaleOutY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/scaleOutY.en.md",
+      "sha256": "a8ea1b18c42753d15d1dc67d55f4f9b401fd76a6f0feb064650076b30c7d5dc2"
+    },
+    "repo/site/docs/manual/core/animate/waveIn.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/waveIn.en.md",
+      "sha256": "0fc0160672f0e2a792744f287b5ac008b880e9e0c3b9898fb57419a7a2940b0d"
+    },
+    "repo/site/docs/manual/core/animate/zoomIn.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/zoomIn.en.md",
+      "sha256": "a85161d4219738c5db8d07545f8fed322f2a8745a0a417329920b3298eb7ba01"
+    },
+    "repo/site/docs/manual/core/animate/zoomOut.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/animate/zoomOut.en.md",
+      "sha256": "fe3646e2c0009ea3f3cbab7197e71a33470b06c2f171b9fbc5b47ffae7d23f37"
+    },
+    "repo/site/docs/manual/core/chart/chart-component.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/chart/chart-component.en.md",
+      "sha256": "9fcab5a206aa74defe20b34fa8c02e8a1cb18eccdc79cc3408d30cc13ec482b1"
+    },
+    "repo/site/docs/manual/core/chart/chart-lifecycle.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/chart/chart-lifecycle.en.md",
+      "sha256": "c6135952634538cf2b4051b62a7d5187430c87c68d253a5b9175a23ab4b02946"
+    },
+    "repo/site/docs/manual/core/color.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/color.en.md",
+      "sha256": "0e8abfd8bc72c996f58035f11676fb79c6d744fb04d009c8451d57e2cb8664ae"
+    },
+    "repo/site/docs/manual/core/composition/facetCircle.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/composition/facetCircle.en.md",
+      "sha256": "d97c74612d36f8f2ce9c748eed53799d10f55ea048e9d4b783f276f81d01bc1d"
+    },
+    "repo/site/docs/manual/core/composition/facetRect.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/composition/facetRect.en.md",
+      "sha256": "2087bf27c0d42641669be09c4a0d6a50ad9b04b1550491b0f4d352278960af34"
+    },
+    "repo/site/docs/manual/core/composition/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/composition/overview.en.md",
+      "sha256": "23e8266819e11bfb665a16c98393ab6956b43932e7ec8f8d6833b73206d9e458"
+    },
+    "repo/site/docs/manual/core/composition/repeatMatrix.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/composition/repeatMatrix.en.md",
+      "sha256": "ceba28f4936742264aba2d2de70343af5ce2f9b7e3c7553fc513f4c062e9d3f4"
+    },
+    "repo/site/docs/manual/core/composition/spaceFlex.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/composition/spaceFlex.en.md",
+      "sha256": "b6331a611f458cd52d2c0ab3b3ec7eb1eb49dffc06b10c892249f259a2a2392f"
+    },
+    "repo/site/docs/manual/core/composition/spaceLayer.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/composition/spaceLayer.en.md",
+      "sha256": "ecad6f2679524326f5d474391b71906563300992331935b519971cf83de83a07"
+    },
+    "repo/site/docs/manual/core/composition/timingKeyframe.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/composition/timingKeyframe.en.md",
+      "sha256": "1f05e11129cd09dd250c5e48843e4cc5fa7f9b8d8674349b16e23093e7bdcda4"
+    },
+    "repo/site/docs/manual/core/configuration.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/configuration.en.md",
+      "sha256": "7cd3d81564600a8af9c8b68ebc7c429a064a06e94d21311b50852687ddd3280e"
+    },
+    "repo/site/docs/manual/core/coordinate/cartesian3D.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/cartesian3D.en.md",
+      "sha256": "3cff6c51c485a1d1bcebf1c0d1cba67bedbd7dd4d010a707d6a605f8b696c964"
+    },
+    "repo/site/docs/manual/core/coordinate/fisheye.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/fisheye.en.md",
+      "sha256": "607e07940d60a1e14843cdb7d972d615f579dc18f48e61caef69c053e9672927"
+    },
+    "repo/site/docs/manual/core/coordinate/helix.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/helix.en.md",
+      "sha256": "0e5150d9c75949087d72e20f3a7951045929a6fc6f0de2835ee659baf1fee4ef"
+    },
+    "repo/site/docs/manual/core/coordinate/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/overview.en.md",
+      "sha256": "8634008e0f69ddb50dd93f55f93b3310022b7d64c12785fa2181d1a5f74b9619"
+    },
+    "repo/site/docs/manual/core/coordinate/parallel.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/parallel.en.md",
+      "sha256": "fc769a8e65471d6bd59b9a48d61dc3645f787c7651616099584130aaf7ee16ba"
+    },
+    "repo/site/docs/manual/core/coordinate/polar.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/polar.en.md",
+      "sha256": "b140ed1443ef78bbfad3b4519e37f927a49b49411c56e038e417901c50cc8799"
+    },
+    "repo/site/docs/manual/core/coordinate/radial.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/radial.en.md",
+      "sha256": "45c02b3825280818b520a8689a8a23513757f2250a001a3f89f3e6120a993d1c"
+    },
+    "repo/site/docs/manual/core/coordinate/theta.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/theta.en.md",
+      "sha256": "178f0b879c1b5e7911344c2cc61047942dc5452be0afc7cee5413c2865f24ff1"
+    },
+    "repo/site/docs/manual/core/coordinate/transpose.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/coordinate/transpose.en.md",
+      "sha256": "40aa531d812a1b7cc475f389135a663066216b7f9839fe3704047584d236e18e"
+    },
+    "repo/site/docs/manual/core/data/custom.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/custom.en.md",
+      "sha256": "42d1d30ae6c0d2d50898258dfa8110597d8c2a4c448d2a731fb08c1c67210b28"
+    },
+    "repo/site/docs/manual/core/data/ema.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/ema.en.md",
+      "sha256": "8a28513bb2044c08e29790cde28e6c4a6ce5f967ac0cdf5667ceed0219b36092"
+    },
+    "repo/site/docs/manual/core/data/fetch.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/fetch.en.md",
+      "sha256": "794f732f6ea7c36fb5d1acbf1729229527ea79da956f75d1f5fdc72bd2832c16"
+    },
+    "repo/site/docs/manual/core/data/filter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/filter.en.md",
+      "sha256": "bf9586b067892538818662da9edc27c2d1e2f6b8b40f4c50c1492eb466a05087"
+    },
+    "repo/site/docs/manual/core/data/fold.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/fold.en.md",
+      "sha256": "2a486442b59d73a6e6dd105029ded7b4f67bb77036abdc3b14b3d81a8beb6a14"
+    },
+    "repo/site/docs/manual/core/data/inline.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/inline.en.md",
+      "sha256": "0106ae33643caedf75c67fa362b9d9dcd7c1f33e9b5a0348b0158695b2c1f072"
+    },
+    "repo/site/docs/manual/core/data/join.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/join.en.md",
+      "sha256": "bee52aa9035b928939a0cd3560cdb623842d881bc72741e12afffd89462353ae"
+    },
+    "repo/site/docs/manual/core/data/kde.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/kde.en.md",
+      "sha256": "05993bdc917c8573eedaa5ed39cdfcc4a8c6585b192d383963e5e6e4a23bcc62"
+    },
+    "repo/site/docs/manual/core/data/log.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/log.en.md",
+      "sha256": "95519c268e8a9f80f8cd27ddffa81be26a956ad5da27fa119cf1115a75ec5a83"
+    },
+    "repo/site/docs/manual/core/data/map.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/map.en.md",
+      "sha256": "5cd87992c2e92bc6dcdb9039d7050907e719b76ea4aeac748e03de8e46f75e40"
+    },
+    "repo/site/docs/manual/core/data/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/overview.en.md",
+      "sha256": "d796fdf085b1969ce20a1cdd7eee97d3b32b9837986cd3fe12ee1dd6b639c992"
+    },
+    "repo/site/docs/manual/core/data/pick.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/pick.en.md",
+      "sha256": "01817a09bf0d3f509adc9729993c178d7058eeb6ee9d7618b10cf5d73d2cc8e0"
+    },
+    "repo/site/docs/manual/core/data/rename.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/rename.en.md",
+      "sha256": "210dbfbc040ec0c9364ef7d9ed8e93f40ec83e9faad9a0fe7dd750091fc68990"
+    },
+    "repo/site/docs/manual/core/data/slice.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/slice.en.md",
+      "sha256": "6e5e71555fed1397ad64cf70681ee1492ede3132f86b30428a1d950dd6d23905"
+    },
+    "repo/site/docs/manual/core/data/sort.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/sort.en.md",
+      "sha256": "007921aa271a7376bc930810f5a17f0868216b4eac0799bbe8fc0061cf71162b"
+    },
+    "repo/site/docs/manual/core/data/sortBy.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/data/sortBy.en.md",
+      "sha256": "537fb8aad821972d83fe9933dac6f5c585ab653f1c3218afbaad10e450abeabe"
+    },
+    "repo/site/docs/manual/core/encode.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/encode.en.md",
+      "sha256": "01ed5327f961753d6d2facfbe6b6b9b440db9d680c3319b8c96b0ae27016abd1"
+    },
+    "repo/site/docs/manual/core/event.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/event.en.md",
+      "sha256": "f28b3416ae5a024c7d7ee706c056b22cbc8dfede0b82df90897e525fd0defdce"
+    },
+    "repo/site/docs/manual/core/interaction/brushAxisHighlight.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/brushAxisHighlight.en.md",
+      "sha256": "cca3aa3a519cf00265eba34d054e8c07e546f8682b6015904f9bc765bae8190b"
+    },
+    "repo/site/docs/manual/core/interaction/brushFilter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/brushFilter.en.md",
+      "sha256": "04283d79c9975fd8e2b163360042e8d556009c93351e100d8be058d6ace2f1da"
+    },
+    "repo/site/docs/manual/core/interaction/brushHighlight.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/brushHighlight.en.md",
+      "sha256": "706350d91bbcd71c55e70ef5530b5e13c84f49918d4e5aa9b936601c87537828"
+    },
+    "repo/site/docs/manual/core/interaction/brushXFilter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/brushXFilter.en.md",
+      "sha256": "56a35f92066f88967a1e103b0eeb040915ad01bdca12d7213f721e90775df087"
+    },
+    "repo/site/docs/manual/core/interaction/brushXHighlight.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/brushXHighlight.en.md",
+      "sha256": "527a3498269dde0d95bb2cb4d2b4789849827aef486ae4b1d395ea0bc6e64a8c"
+    },
+    "repo/site/docs/manual/core/interaction/brushYFilter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/brushYFilter.en.md",
+      "sha256": "096162b72fe6a4897666f0e0a8d51a63dd4743e2506a432940052012e0d4c0ca"
+    },
+    "repo/site/docs/manual/core/interaction/brushYHighlight.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/brushYHighlight.en.md",
+      "sha256": "03335cf83c292dd34c0d0fb69e8ab595d652380f2d63e127a3ea6a5729bed50e"
+    },
+    "repo/site/docs/manual/core/interaction/chartIndex.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/chartIndex.en.md",
+      "sha256": "4372fd5feeb3ef47093543c09eaaeb2c7cd3187bbdf41499815f8a8866634d9d"
+    },
+    "repo/site/docs/manual/core/interaction/elementHighlight.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/elementHighlight.en.md",
+      "sha256": "400299220e4aae9355445631de3eb69cf0018aca1c3b8b8be30bc0e598f4f104"
+    },
+    "repo/site/docs/manual/core/interaction/elementHighlightByColor.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/elementHighlightByColor.en.md",
+      "sha256": "39fc4c58cf73ffe8df5186bd3fbcd5087a45171ae4284bf0139245e151d57dd1"
+    },
+    "repo/site/docs/manual/core/interaction/elementHighlightByX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/elementHighlightByX.en.md",
+      "sha256": "7ab3f526bb4be31d5aba315b1c2a07414979bd8f4d17c807bd5e7d6e2428a64d"
+    },
+    "repo/site/docs/manual/core/interaction/elementHoverScale.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/elementHoverScale.en.md",
+      "sha256": "62ccd3d192ae09367f2e73dadd3e439a0b2a03c749f4063994707623219619af"
+    },
+    "repo/site/docs/manual/core/interaction/elementSelect.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/elementSelect.en.md",
+      "sha256": "51019b0952b9a36ae875256d332caa054818d684d0055906153a12b29a6cd1f6"
+    },
+    "repo/site/docs/manual/core/interaction/elementSelectByColor.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/elementSelectByColor.en.md",
+      "sha256": "e0ac6969d3b97c0e16017d83ef5215b5910c779e32418098c56e3f50f7886246"
+    },
+    "repo/site/docs/manual/core/interaction/elementSelectByX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/elementSelectByX.en.md",
+      "sha256": "77c3875285d92ca8db2315cafd169b61b4a523c3a0f909c30c44ccdefc61d156"
+    },
+    "repo/site/docs/manual/core/interaction/fisheye.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/fisheye.en.md",
+      "sha256": "7679b7e49df6ecacc0a4c47964de76a1e86af5a40fd16c06de4ecf2ded457548"
+    },
+    "repo/site/docs/manual/core/interaction/legendFilter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/legendFilter.en.md",
+      "sha256": "3666091b2afaeb080db946ab5581180608a96b6552c1158c23d0cf366aaba781"
+    },
+    "repo/site/docs/manual/core/interaction/legendHighlight.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/legendHighlight.en.md",
+      "sha256": "297c89690350452ff4dd9c68a9cd36e08e70b61d76906a8da5f09419550cb4a2"
+    },
+    "repo/site/docs/manual/core/interaction/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/overview.en.md",
+      "sha256": "1a1dfa8bc032d352781c3ac0fea58f279b795aa8926804a403e75b2bec1256e3"
+    },
+    "repo/site/docs/manual/core/interaction/poptip.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/poptip.en.md",
+      "sha256": "16b93e1b3c2aa7d5ac3044cfb1ded9f907fd1913e5cc9cd12c33c22375366837"
+    },
+    "repo/site/docs/manual/core/interaction/scrollbarFilter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/scrollbarFilter.en.md",
+      "sha256": "8fab2506665647f6ef9272cf4ff2efce0dec2b5b8b4adb1236e042593e2b30a0"
+    },
+    "repo/site/docs/manual/core/interaction/sliderFilter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/sliderFilter.en.md",
+      "sha256": "342d0e3184850aec2fe8c062c1c18b11ad1895e46a2191db421cc9c82eecb2a2"
+    },
+    "repo/site/docs/manual/core/interaction/sliderWheel.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/interaction/sliderWheel.en.md",
+      "sha256": "d4bbfc083e309cd0388215a6dba80a1e714d22022daa6d4d9576f65f61e7544f"
+    },
+    "repo/site/docs/manual/core/mark/area.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/area.en.md",
+      "sha256": "f63b1ea5bf90cd48bff684f4c5f5c1f084219309a4770aa3dd1fc94520844afe"
+    },
+    "repo/site/docs/manual/core/mark/beeswarm.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/beeswarm.en.md",
+      "sha256": "b07f2f854ad9dc803027a811a35bea63c84d96483ce16ea635c61a3061da25f7"
+    },
+    "repo/site/docs/manual/core/mark/box.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/box.en.md",
+      "sha256": "1ef1f5ffc0c17262f06389e26c93b3751e94d9bda99761e397148216c723e753"
+    },
+    "repo/site/docs/manual/core/mark/boxplot.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/boxplot.en.md",
+      "sha256": "2338736eaeb620e4a870830c9e2dc0c70b623984a3dbfb7826e26e003b1bb637"
+    },
+    "repo/site/docs/manual/core/mark/cell.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/cell.en.md",
+      "sha256": "2b248277ea7341fec18a9594350881db6a46d29f3e2a83c845849ad46bec2164"
+    },
+    "repo/site/docs/manual/core/mark/chord.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/chord.en.md",
+      "sha256": "efa530ec11489d00c3626ada84f0229284381f26393dd9a983279d0124bb3fa4"
+    },
+    "repo/site/docs/manual/core/mark/connector.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/connector.en.md",
+      "sha256": "9e74d37b5309118f40da954adb3f8c76c4ae14a5fb8d9d39d371e69d32884131"
+    },
+    "repo/site/docs/manual/core/mark/density.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/density.en.md",
+      "sha256": "e775cc84ee8400f5f0c01c798efc5f5c4b4e8af49e88ab5023bb3057640aa620"
+    },
+    "repo/site/docs/manual/core/mark/gauge.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/gauge.en.md",
+      "sha256": "a9e6cb8429b117077bed06c7191cec06dbdb85b869c890f036c68dd9efb08405"
+    },
+    "repo/site/docs/manual/core/mark/heatmap.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/heatmap.en.md",
+      "sha256": "caf65c62aa90d8133ca78a00e2c7009b09050e3f9c1831e9d6ccdb80892a69c1"
+    },
+    "repo/site/docs/manual/core/mark/image.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/image.en.md",
+      "sha256": "ec1d82133c7c052efbbbf1c534b80a62d886207f63eb25f2649886bf3eb2e435"
+    },
+    "repo/site/docs/manual/core/mark/interval.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/interval.en.md",
+      "sha256": "9504beb0cc3f46265a3eec53adf2bf718c7a43e63cbe5b52f62f092ec435e851"
+    },
+    "repo/site/docs/manual/core/mark/line.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/line.en.md",
+      "sha256": "e7d878f349ae42070630eb97aa427df5b8bf25b4e2964f9096a5b452ab90b7a7"
+    },
+    "repo/site/docs/manual/core/mark/lineX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/lineX.en.md",
+      "sha256": "dcc44175d33487dc69990915a7b88f8bb2e0cf479018033d8dbfa8186bb82c71"
+    },
+    "repo/site/docs/manual/core/mark/lineY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/lineY.en.md",
+      "sha256": "5a54deaf3c2d400fc8bd2e0d4c4125fb7931fbc3bfa50c84c8dae4ae520b8c51"
+    },
+    "repo/site/docs/manual/core/mark/link.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/link.en.md",
+      "sha256": "dd1d74d2133368cb3943abe5c1e2411c8e45a9d841e3f213cd75158a58e5c1ed"
+    },
+    "repo/site/docs/manual/core/mark/liquid.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/liquid.en.md",
+      "sha256": "039b03b9a3cf826389980c67a0beb55fbf27249c2af5404fbbfc35944b080b31"
+    },
+    "repo/site/docs/manual/core/mark/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/overview.en.md",
+      "sha256": "ee5145b1e56a178dcba0cb752a9a1801f64a8b519e4ba665448e62d7883aa9a9"
+    },
+    "repo/site/docs/manual/core/mark/point.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/point.en.md",
+      "sha256": "9d5b14d50f921c27a9f32d8ae3fcdd76b579d122ecdfbce0f16de56196227473"
+    },
+    "repo/site/docs/manual/core/mark/polygon.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/polygon.en.md",
+      "sha256": "555c490d0a39e32dee0143b1183c32f208ed96e9042b4d8a5fbdc75ed97a2951"
+    },
+    "repo/site/docs/manual/core/mark/range.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/range.en.md",
+      "sha256": "dea73cd1e216070efeb644cf880b28bf8a4d977e93d094107b026067a107224a"
+    },
+    "repo/site/docs/manual/core/mark/rangeX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/rangeX.en.md",
+      "sha256": "52026dfa6c970bd5f357e4d5b0d4541bf9404dbe97ec1c3e40e75ab6020cff59"
+    },
+    "repo/site/docs/manual/core/mark/rangeY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/rangeY.en.md",
+      "sha256": "b2eefe7c9fe5670ed1e8e90f34f310abcad2ea8b52ce2f78e4e02eb79b4c67af"
+    },
+    "repo/site/docs/manual/core/mark/rect.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/rect.en.md",
+      "sha256": "b51512982cc4d9643703927eb30d551f108d2c4699f85017f28340b9cf44a66e"
+    },
+    "repo/site/docs/manual/core/mark/shape.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/shape.en.md",
+      "sha256": "2b491fa0e214b6b807b0cb49b78872c1ae9f0fab56efbd2fd01fbc7848fa3ee8"
+    },
+    "repo/site/docs/manual/core/mark/sunburst.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/sunburst.en.md",
+      "sha256": "9f3ccd43b32cd53ffac2b697ad41554163940c678f5be2a00dc4a7905c0d2d2d"
+    },
+    "repo/site/docs/manual/core/mark/text.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/text.en.md",
+      "sha256": "534181f3a3067fc443c671430406408b77f010d307b933a9f6c317429d4eb77e"
+    },
+    "repo/site/docs/manual/core/mark/vector.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/vector.en.md",
+      "sha256": "a9a1597278ef896193dca30ff8cb9228d8b93d158b17383792ae9121be480ce9"
+    },
+    "repo/site/docs/manual/core/mark/wordcloud.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/mark/wordcloud.en.md",
+      "sha256": "297d681623325ae2517af211d7dbf020da96e65dce4a5c504cb7c144f9913719"
+    },
+    "repo/site/docs/manual/core/scale/band.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/band.en.md",
+      "sha256": "4b073d5718a3911cdea21a20eab9cad12d81c70d41ed2e767e8d65b9f6092325"
+    },
+    "repo/site/docs/manual/core/scale/linear.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/linear.en.md",
+      "sha256": "c8bfc87513c10044ead1030ac7fbee0ebb91cd59622bc6666e84be8dd8b77f30"
+    },
+    "repo/site/docs/manual/core/scale/log.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/log.en.md",
+      "sha256": "9a33f34fea3192c1adf7e5e95da574e37cbe7a9726b947383be2504d2e19307b"
+    },
+    "repo/site/docs/manual/core/scale/ordinal.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/ordinal.en.md",
+      "sha256": "5e58d69202fa7d0ee1af7cd0d6a1df9cc2afc449f6e25dd2b1ddede53384c288"
+    },
+    "repo/site/docs/manual/core/scale/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/overview.en.md",
+      "sha256": "d8d44d1124c8ee5b78b5932451b4c1a8b96814d3e6b7c6e59a1f2df8ef84d2ad"
+    },
+    "repo/site/docs/manual/core/scale/point.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/point.en.md",
+      "sha256": "21495a6232c6b7d11bdfa3d8bad28b86a8cec3c93d1848ccc831337dc7b9a46c"
+    },
+    "repo/site/docs/manual/core/scale/pow.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/pow.en.md",
+      "sha256": "7fc8ee3a815220b2d13a759f1dc0a3ce50bd7abbcbcb55746d236ff5385a9ed1"
+    },
+    "repo/site/docs/manual/core/scale/quantile.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/quantile.en.md",
+      "sha256": "5a7de41be54ab823f8664f4c44a7d006a50a0725d4da5c7cd17ad995e035b4ba"
+    },
+    "repo/site/docs/manual/core/scale/quantize.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/quantize.en.md",
+      "sha256": "88cc07d064d10146d93da76cac106e7490774e7d5a26ab4a7b18c895312d48b6"
+    },
+    "repo/site/docs/manual/core/scale/sqrt.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/sqrt.en.md",
+      "sha256": "485079983a25870834396572e9b4da8e4c6a4194c8c669f2856f0bec79773a91"
+    },
+    "repo/site/docs/manual/core/scale/threshold.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/threshold.en.md",
+      "sha256": "dc01e91ec4b16d6d1e21d685cf1d42d02fab032ce3c27f172c74fb48818f1252"
+    },
+    "repo/site/docs/manual/core/scale/time.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/scale/time.en.md",
+      "sha256": "dfcfb04591b8fa04e38aaa59c45d15f080bbed5864ffd81d993a367e27f8a957"
+    },
+    "repo/site/docs/manual/core/state.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/state.en.md",
+      "sha256": "75f261dc521912318bfda0a684f9664104a9dd9ed2e02ab314cb8091db0348dc"
+    },
+    "repo/site/docs/manual/core/style.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/style.en.md",
+      "sha256": "a6eeab72ba67ff6c6fc5211701de4cec2b60abf81d9f7f33d4b43ba44776611f"
+    },
+    "repo/site/docs/manual/core/theme/academy.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/theme/academy.en.md",
+      "sha256": "7395289de2c6860cd2f2ad5beffc285364943d79cf1b2a8826b91158a46af647"
+    },
+    "repo/site/docs/manual/core/theme/classic.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/theme/classic.en.md",
+      "sha256": "a22073b7be3ac28e3cd24abc6e89dd5572535ab5691a985dc1a5bf5103975526"
+    },
+    "repo/site/docs/manual/core/theme/classicDark.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/theme/classicDark.en.md",
+      "sha256": "2e5efbad8a96dcdfe6543344655ad6c73b01a8194938e59c74510927ba20030b"
+    },
+    "repo/site/docs/manual/core/theme/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/theme/overview.en.md",
+      "sha256": "6d6419d5987a02a45ae83a4b2471498b73c55a8fd98fcf69319e3af85662f6ee"
+    },
+    "repo/site/docs/manual/core/transform/bin.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/bin.en.md",
+      "sha256": "c743f7b499c54a22e4a0ac26fdb373b091e0f32f04dcba20748fad76bc4fb6a7"
+    },
+    "repo/site/docs/manual/core/transform/binX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/binX.en.md",
+      "sha256": "09ea483d104760f49bf7441c41b899f59fbec10bdf26c0492a71f0ccf3c652b8"
+    },
+    "repo/site/docs/manual/core/transform/diffY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/diffY.en.md",
+      "sha256": "4e8c58a7aba3f9d2afe5a38e46f2131a741aeae033fd19b4be9db3315f0dac6b"
+    },
+    "repo/site/docs/manual/core/transform/dodgeX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/dodgeX.en.md",
+      "sha256": "448bab21a6e1e75fdea52ddcd73f8c5d11db53264cfc75c2fd087629f57fc665"
+    },
+    "repo/site/docs/manual/core/transform/flexX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/flexX.en.md",
+      "sha256": "cf4d4feee282027e8ac15943f037994f7842a21c88cbdb31fe7c7df6fdb3c5e3"
+    },
+    "repo/site/docs/manual/core/transform/group.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/group.en.md",
+      "sha256": "fb2caf32d3b72f7efbec15792374b7b7161679bd7a1ad8a52866e11ac29899c8"
+    },
+    "repo/site/docs/manual/core/transform/groupColor.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/groupColor.en.md",
+      "sha256": "d223361704ebe7a93693b275331b013ce9eeaf563bdedc1f32ca5fc7dec299e6"
+    },
+    "repo/site/docs/manual/core/transform/groupX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/groupX.en.md",
+      "sha256": "803abe05f3d2f11afb1d9760bb8c6ccebba73a2268b9c78a44706b2c4ae69f6d"
+    },
+    "repo/site/docs/manual/core/transform/groupY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/groupY.en.md",
+      "sha256": "b9fb9bf4eaa53a2de13af10ce71fb000499af07c5ad3e399bd5926b6daef1d8a"
+    },
+    "repo/site/docs/manual/core/transform/jitter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/jitter.en.md",
+      "sha256": "4380bec6a5d3326ca3b44c3de7f2ffa74b9d1eb494b926f3b6b748b57a27e855"
+    },
+    "repo/site/docs/manual/core/transform/jitterX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/jitterX.en.md",
+      "sha256": "1e5f7db42d8cd00c49329089e5a95f7352d861b266916d1de6ef0f46c9579ecd"
+    },
+    "repo/site/docs/manual/core/transform/jitterY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/jitterY.en.md",
+      "sha256": "f5f8e6dd34cbf19801f7141b322fc06aee4539b4f02c43f0c515e6465c7b86c3"
+    },
+    "repo/site/docs/manual/core/transform/normalizeY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/normalizeY.en.md",
+      "sha256": "70007bbc55f233251a49a2bc1af85bb78f1135ca61adbb7fad323574da52be86"
+    },
+    "repo/site/docs/manual/core/transform/overview.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/overview.en.md",
+      "sha256": "243facb5e608809ccc5f06b30b8f4d4c51d38df4ee45451d015b95091368e570"
+    },
+    "repo/site/docs/manual/core/transform/pack.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/pack.en.md",
+      "sha256": "7f4bd5b05b87e55d7c67579b743403fdc0c5deaf9803d5fe6a721a057e68f756"
+    },
+    "repo/site/docs/manual/core/transform/sample.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/sample.en.md",
+      "sha256": "41de45630d642ea713ce02f2840968ecef63f07fc626979d1a876cf7ccdc1442"
+    },
+    "repo/site/docs/manual/core/transform/select.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/select.en.md",
+      "sha256": "d7f297d71f42b32075cc32f1b51d52a53f6732e0e5067c17047065b16baa0a2b"
+    },
+    "repo/site/docs/manual/core/transform/selectX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/selectX.en.md",
+      "sha256": "0254e23d6e921dba03b6a45127fca55748d821787485f56fa36969f8ddbbe817"
+    },
+    "repo/site/docs/manual/core/transform/selectY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/selectY.en.md",
+      "sha256": "75f273eeeebdc724d64f1b04889fd72df79c9ddb9ddd7f642b8117cc4b047c21"
+    },
+    "repo/site/docs/manual/core/transform/sortColor.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/sortColor.en.md",
+      "sha256": "991681b9dcad99016a77685c79e377025ecc0da9f29828a354dbde8e417c2323"
+    },
+    "repo/site/docs/manual/core/transform/sortX.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/sortX.en.md",
+      "sha256": "43e6a4395e38db9dd4a91a749a0260c3f59a6d7afbc9d982319daa3ea3ff0290"
+    },
+    "repo/site/docs/manual/core/transform/sortY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/sortY.en.md",
+      "sha256": "a06750e6116c6816fc2ff16439df612c6b0c7fe38cd2527608bf112adbbc7705"
+    },
+    "repo/site/docs/manual/core/transform/stackEnter.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/stackEnter.en.md",
+      "sha256": "49614b02bda94fc5614b4e63b5885782d9bf90027d2c85f05bb8df2c167570c0"
+    },
+    "repo/site/docs/manual/core/transform/stackY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/stackY.en.md",
+      "sha256": "5480ae8b43d65e50ca7769e8c0dd99f1a5c54e6e2ece04a2f00731f72818551d"
+    },
+    "repo/site/docs/manual/core/transform/symmetryY.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/transform/symmetryY.en.md",
+      "sha256": "a4d0379d872a45520194640654dc37b993c8efe8e1932ef6de20d1725add8503"
+    },
+    "repo/site/docs/manual/core/view.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/core/view.en.md",
+      "sha256": "03cae8d194bac52fe0c1a21adfbd10868874ec6bc65616e053c5fdde00180ddb"
+    },
+    "repo/site/docs/manual/extra-topics/bundle.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/bundle.en.md",
+      "sha256": "95835ec7ed9836362e2dc946a7fbbfa825a5b48d16e6a2d273c2993e42007578"
+    },
+    "repo/site/docs/manual/extra-topics/expr.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/expr.en.md",
+      "sha256": "34fa0f074aa83f3df2fcd372221c5a0bb318f217e746aa6a4519bc6a041a020e"
+    },
+    "repo/site/docs/manual/extra-topics/geo/geoPath.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/geo/geoPath.en.md",
+      "sha256": "bf0c78d8823e3e1163c7dfffbc47f6a9d4ab305f0cbaf370bcbcbcd994756ab8"
+    },
+    "repo/site/docs/manual/extra-topics/geo/geoView.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/geo/geoView.en.md",
+      "sha256": "900f249929c3976b10a3ea7963963a34c57a3f128f30df2697d462f401637723"
+    },
+    "repo/site/docs/manual/extra-topics/graph/forceGraph.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/graph/forceGraph.en.md",
+      "sha256": "829f1e0fc1f98a89ac2f33a8a44c8c69b0815d232180f50b9a961347f34b12fa"
+    },
+    "repo/site/docs/manual/extra-topics/graph/pack.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/graph/pack.en.md",
+      "sha256": "c9cf0c431384575c15d6cd7931480c99049528121b517d9bbe3bb63e674b1ee0"
+    },
+    "repo/site/docs/manual/extra-topics/graph/sankey.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/graph/sankey.en.md",
+      "sha256": "e3de1f1a457a367b33a601546a7cf0c1fd66be5ddbaa2909c8b48348cf535255"
+    },
+    "repo/site/docs/manual/extra-topics/graph/tree.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/graph/tree.en.md",
+      "sha256": "40e5335e92ee04f9d05c9bf018314d2af2efc928f826eb8c06040ac589338db2"
+    },
+    "repo/site/docs/manual/extra-topics/graph/treemap.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/graph/treemap.en.md",
+      "sha256": "4610615e7d887265df43da646090e1a79fc5412789e4ff8747e2628deb734756"
+    },
+    "repo/site/docs/manual/extra-topics/pattern.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/pattern.en.md",
+      "sha256": "b445491cea01f91a844d6f8d399b70c06f6482ca18378eed4ad0eff143b4e52e"
+    },
+    "repo/site/docs/manual/extra-topics/plugin/a11y.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/plugin/a11y.en.md",
+      "sha256": "46f6c06b2245d97fcdbd650f6783658dedbeda8f05ca69f0e1c284fbb4270965"
+    },
+    "repo/site/docs/manual/extra-topics/plugin/lottie.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/plugin/lottie.en.md",
+      "sha256": "c8b92a8886e4a8094991dab96740b5000cfb10d3165c9cfd00c68b7696380806"
+    },
+    "repo/site/docs/manual/extra-topics/plugin/renderer.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/plugin/renderer.en.md",
+      "sha256": "061bebb8a963a12dc704009121ea2b3a313459bb23ea3c5d13afdd086fba1256"
+    },
+    "repo/site/docs/manual/extra-topics/plugin/rough.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/plugin/rough.en.md",
+      "sha256": "b11bb978995d988a21ed560245fc54d07b4a547053f5219b07700b9d36f627f4"
+    },
+    "repo/site/docs/manual/extra-topics/ssr.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/ssr.en.md",
+      "sha256": "cad15e02a06bc4aac363b82fb521bffc24f165ff55c6182f5a9e5342233e127a"
+    },
+    "repo/site/docs/manual/extra-topics/three-dimensional/draw-threed-chart.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/three-dimensional/draw-threed-chart.en.md",
+      "sha256": "121b069be480aa1d1ae468ca8255bcb24bf306eb9cae7d6d2fe09ce23a701299"
+    },
+    "repo/site/docs/manual/extra-topics/three-dimensional/intervalThreed.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/three-dimensional/intervalThreed.en.md",
+      "sha256": "c269d6d41420702e7dd3d4b3745a334a739f8e56e6744424d1dd4effc225e5ac"
+    },
+    "repo/site/docs/manual/extra-topics/three-dimensional/lineThreed.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/three-dimensional/lineThreed.en.md",
+      "sha256": "48bcced96c38661fe62d57b0a5c1c2bf6b6e8e353599dc3adc03d652ed1f32c6"
+    },
+    "repo/site/docs/manual/extra-topics/three-dimensional/pointThreed.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/three-dimensional/pointThreed.en.md",
+      "sha256": "76967144dbaadff3914c5c19662d4206658cfeb5af22314eb5ae1385bf5828da"
+    },
+    "repo/site/docs/manual/extra-topics/three-dimensional/surfaceThreed.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/extra-topics/three-dimensional/surfaceThreed.en.md",
+      "sha256": "472482241e7bb1f0997e93c2cee230c51591de03c09f1ccf30e161bcb1e0d2c3"
+    },
+    "repo/site/docs/manual/FAQ/index.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/FAQ/index.en.md",
+      "sha256": "5f3ec0c013315c63b13f0899b358395aab9b7b52d6b4902279e76caf1533bac0"
+    },
+    "repo/site/docs/manual/introduction/experimental-spec-api.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/introduction/experimental-spec-api.en.md",
+      "sha256": "3ff233801712ef6998317cd3b812da6420d6b1841c7804260f5e7ced7e395ac1"
+    },
+    "repo/site/docs/manual/introduction/use-in-framework.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/introduction/use-in-framework.en.md",
+      "sha256": "c792fe65e55187d880d39cbbec929f02a88e8cfaf6252c078d90a7561771485a"
+    },
+    "repo/site/docs/manual/introduction/what-is-g2.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/introduction/what-is-g2.en.md",
+      "sha256": "e2c54b3199e9ddfaff2dd1cf4963f2505a7da18a4a707cc18132a1d8795b26ee"
+    },
+    "repo/site/docs/manual/quick-start/index.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/quick-start/index.en.md",
+      "sha256": "db093fa5ea03f27d190d9e4d2255602c56071aed88d04c045dd869033e572313"
+    },
+    "repo/site/docs/manual/whats-new/migration-from-g2v4.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/whats-new/migration-from-g2v4.en.md",
+      "sha256": "e4db4831bb5b38aaa8f3fd7a9611c0d827dcaffbca751215acc5d1b356052691"
+    },
+    "repo/site/docs/manual/whats-new/new-version-features.en.md": {
+      "url": "https://github.com/antvis/G2/blob/c5b1887408f951f59f8263e7e1a306dbdae50660/site/docs/manual/whats-new/new-version-features.en.md",
+      "sha256": "c2429ff8798695baa6a65a58256959d9d3c60dd96927993aa80357972b36c96f"
+    }
+  }
+}
