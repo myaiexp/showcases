@@ -35,3 +35,21 @@
   overflow: auto;
   color: var(--fg-2);
 }
+.g2-ghost {
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  z-index: 5;
+  transition: transform 0.12s;
+}
+.g2-ghost[data-down] {
+  transform: scale(0.7);
+  background: rgba(255, 255, 255, 0.7);
+}
