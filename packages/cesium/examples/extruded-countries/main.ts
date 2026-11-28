@@ -1,4 +1,4 @@
-// World-atlas TopoJSON loaded as a data source, every country extruded and coloured by its size
+// World-atlas TopoJSON loaded as a data source, every country extruded
 import {
   Cartesian3,
   CesiumWidget,
@@ -68,7 +68,7 @@ const mount: Mount = async (el, ctx) => {
   await widget.dataSources.add(source);
 
   widget.camera.setView({
-    destination: Cartesian3.fromDegrees(15, 10, stage.preview ? 24e6 : 20e6),
+    destination: Cartesian3.fromDegrees(15, 10, stage.preview ? 17e6 : 20e6),
   });
   stage.loop((dt) => widget.camera.rotateRight(dt * 0.06));
 

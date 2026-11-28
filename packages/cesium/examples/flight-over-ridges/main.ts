@@ -1,4 +1,4 @@
-// An airliner loops over computed mountains while wind turbines turn on the ridges below
+// An airliner loops over computed mountains while wind turbines turn
 import {
   Cartesian3,
   CesiumWidget,

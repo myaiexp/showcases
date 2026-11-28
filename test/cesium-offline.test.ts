@@ -69,7 +69,8 @@ describe('cesium examples make no network requests', () => {
     expect(code).not.toMatch(/['"`]\/\/[a-z0-9-]+\./i);
     expect(code).not.toMatch(ION);
     // URLs handed to Cesium are data: URLs made in the page, or buildModuleUrl(...) for its own assets.
-    expect(code).not.toMatch(/\b(?:url|uri|image|sources?|href)\s*:\s*['"`](?!data:|#)/);
+    // `sources` (sky box faces) are URLs; a Fabric `source` is GLSL, so the singular is not checked.
+    expect(code).not.toMatch(/\b(?:url|uri|image|sources|href)\s*:\s*['"`](?!data:|#)/);
     expect(code).not.toMatch(/\b(?:fromUrl|fromGltfAsync|load|fromUrlAsync|fetch\w*)\(\s*['"`](?!data:)/);
     for (const args of [...constructorArgs(code, 'CesiumWidget'), ...constructorArgs(code, 'Viewer')]) {
       expect(args, 'every widget sets baseLayer (the default is ion imagery)').toMatch(/\bbaseLayer\s*:/);

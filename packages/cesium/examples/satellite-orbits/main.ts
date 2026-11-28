@@ -1,4 +1,4 @@
-// Five satellites on circular orbits, sampled in Earth's rotating frame with trailing paths
+// Five satellites on circular orbits, sampled in Earth's rotating frame
 import {
   Cartesian2,
   Cartesian3,

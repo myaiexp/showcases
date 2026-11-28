@@ -1,4 +1,4 @@
-// A grid of towers drawn as one Primitive; a wave recolours them per instance under bloom
+// A grid of towers drawn as one Primitive; a wave recolours them per instance
 import {
   BoxGeometry,
   Cartesian3,

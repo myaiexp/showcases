@@ -38,12 +38,36 @@ Found while building this gallery. Add to it when you hit a new one.
   `rotor-spin`), `tower(h)`, `sphere()`, `crate()`. They face +X with Y up, which is the nose direction
   `VelocityOrientationProperty` and `Transforms.headingPitchRollQuaternion` use.
 
+## Camera
+
+- `camera.rotateRight/Left` rotate about the centre of the camera's reference frame. After a plain
+  `setView` that is the Earth's centre, so a close-up card flies off over the ocean within seconds.
+  Aim with `camera.lookAt(target, new HeadingPitchRange(...))` first; then rotateRight circles the target.
+- `Camera.DEFAULT_VIEW_RECTANGLE` and `DEFAULT_VIEW_FACTOR` are page-wide statics: restore them on dispose.
+- `mapProjection`, `mapMode2D` and `sceneMode` are constructor options; to switch, build a new widget
+  (full view only: each widget holds a WebGL context until dispose).
+
 ## Geometry
 
 - Extruded GeoJSON country polygons (world-atlas) made a worker throw "All attribute lists must have
   the same number of attributes" and stopped rendering. `scene3DOnly: true` fixes it (no 2D copies of
   the geometry); style polygons before `dataSources.add()`. Leave Antarctica out of extrusions: a
   polar polygon extruded hundreds of km is a huge mesh.
+- Primitive, GroundPrimitive and entity geometry are built in workers. Rebuilding one every few seconds
+  (or reassigning an entity's geometry every frame) means it never finishes drawing: build each variant
+  once and toggle `show`. Per-instance colour/show attributes update cheaply
+  (`primitive.getGeometryInstanceAttributes(id)`).
+- All instances of one `ClassificationPrimitive` must share a colour; use one primitive per colour.
+- A graphics `material` that is already a Property (a `TimeIntervalCollectionProperty` of colours) must
+  be wrapped, `new ColorMaterialProperty(prop)`, or rendering stops with "getType is not a function".
+  Plain Colors are wrapped by the setter.
+- A custom Fabric `type` is cached page-wide under its name on first `new Material`: give each example
+  its own type name (`ShowcaseCesium…`).
+- `ModelAnimation.multiplier` is read-only: `removeAll()` and `add()` again to change speed. Models are
+  lit by the clock's sun, so fix `clock.currentTime` to daytime.
+- Clouds: a `CumulusCloud`'s `maximumSize` is the cloud's volume inside its billboard, in metres; keep it
+  close to `scale` or the cloud is a speck.
+- `KmlDataSource.load` needs `{ camera, canvas }` from the scene.
 
 ## Docs references
 
@@ -60,7 +84,10 @@ Found while building this gallery. Add to it when you hit a new one.
 - `buildModuleUrl.setBaseUrl` exists but is missing from the typings; setup.ts sets the
   `CESIUM_BASE_URL` global instead.
 - Entity options take plain values where the class fields are `Property` (`viewFrom`,
-  `orientation`): pass them in `entities.add({...})` rather than assigning to the field.
+  `orientation`): pass them in `entities.add({...})`, or assign `new ConstantProperty(v)` /
+  `new ColorMaterialProperty(c)` to the field. `Entity.position` needs `CallbackPositionProperty`.
+- Missing from the typings: `Timeline.addHighlightRange`, `Billboard.imageId`; `ImageryLayerCollection.add`
+  returns void (keep the layer you built); `Spline.evaluate` returns a union (cast).
 
 ## Running it
 

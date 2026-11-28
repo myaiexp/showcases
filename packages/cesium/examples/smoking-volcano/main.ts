@@ -1,4 +1,4 @@
-// A volcano computed as terrain, with a smoke plume and ember bursts from particle systems
+// A volcano computed as terrain, with a smoke plume and ember bursts
 import {
   Cartesian2,
   Cartesian3,

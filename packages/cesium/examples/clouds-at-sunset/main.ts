@@ -1,4 +1,4 @@
-// Cumulus clouds drift over computed ridges while a low sun lights the terrain and the sky
+// Cumulus clouds drift over computed ridges while a low sun lights the
 import {
   Cartesian2,
   Cartesian3,

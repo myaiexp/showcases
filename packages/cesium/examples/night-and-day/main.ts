@@ -1,4 +1,4 @@
-// Sunlight sweeps the globe: a fast clock moves the terminator and the night side dims
+// Sunlight sweeps the globe: a fast clock moves the terminator
 import { Cartesian3, CesiumWidget, ClockRange, JulianDate } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
@@ -33,7 +33,7 @@ const mount: Mount = (el, ctx) => {
   const base = widget.imageryLayers.get(0);
   base.nightAlpha = 0.25;
 
-  widget.camera.setView({ destination: Cartesian3.fromDegrees(10, 20, stage.preview ? 26e6 : 20e6) });
+  widget.camera.setView({ destination: Cartesian3.fromDegrees(10, 20, stage.preview ? 17e6 : 20e6) });
   // Turn the camera with the clock so the sunlit side drifts across the view.
   stage.loop((dt) => widget.camera.rotateRight(dt * 0.05));
 

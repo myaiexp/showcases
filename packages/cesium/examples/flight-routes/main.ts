@@ -1,4 +1,4 @@
-// Arcing great-circle routes from Helsinki, flown by dots, while the scene morphs 3D → Columbus → 2D
+// Arcing great-circle routes from Helsinki, flown by dots
 import {
   Cartesian3,
   Cartographic,

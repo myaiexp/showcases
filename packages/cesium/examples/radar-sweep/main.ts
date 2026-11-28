@@ -1,4 +1,4 @@
-// A radar sweep written as a Fabric material on an ellipse; contacts flash as the beam passes
+// A radar sweep written as a Fabric material on an ellipse; contacts flash
 import {
   CallbackProperty,
   Cartesian3,
