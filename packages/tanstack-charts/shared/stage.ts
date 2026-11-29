@@ -74,6 +74,7 @@
 // - `focus: false` (or focusDisabled) still leaves a tab stop until `keyboard: false`.
 // - A first visit to a new subpath (polar, hierarchy/*, spatial/*) makes Vite re-optimise and
 //   reload the dev page: a blank chart for a while is that, not a bug.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import './stage.css';
 
@@ -112,8 +113,10 @@ export interface Stage {
   say(text: string): void;
   /** A monospace panel under the chart for values the example reads back. */
   readout(): HTMLPreElement;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /**
    * Shows `items` one by one: in a card every `ms` for ever, in the full view once (the
    * first item) unless `loop` is set. Returns a function that shows item `i`.
@@ -160,11 +163,13 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
   el.append(wrap);
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const intervals = new Set<ReturnType<typeof setInterval>>();
-  const cleanups: (() => void)[] = [];
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  const life = createLifecycle({
+    label: 'tanstack-charts stage',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`tanstack-charts stage ${what} failed`, err),
+  });
+  // Registered first, so it runs last: owned charts and the example's cleanups (LIFO), then the wrapper.
+  life.onDispose(() => wrap.remove());
 
   const stage: Stage = {
     box,
@@ -172,15 +177,15 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     preview,
     bar,
     height: preview ? 196 : (opts.height ?? 380),
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     id(name = 'c') {
       return `tc${n}-${name}-`;
     },
     own(thing) {
-      cleanups.push(() => thing.destroy());
+      life.onDispose(() => thing.destroy());
       return thing;
     },
     addBox() {
@@ -198,21 +203,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       wrap.insertBefore(pre, caption.nextSibling);
       return pre;
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      intervals.add(id);
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
+    every: life.every,
+    after: life.after,
     cycle(items, ms, show, loop = preview) {
       let i = 0;
       const at = (k: number): void => {
@@ -245,25 +237,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         stage.every(70, () => fire('pointermove'));
       });
     },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      for (const id of timers) clearTimeout(id);
-      for (const id of intervals) clearInterval(id);
-      timers.clear();
-      intervals.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('tanstack-charts stage cleanup failed', err);
-        }
-      }
-      wrap.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }
