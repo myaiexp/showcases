@@ -3,6 +3,7 @@
 // Every example: `const stage = createStage(el, ctx)`, then its own
 // `const dotLottie = stage.own(new DotLottie({ canvas: stage.canvas, data, ... }))`, then the
 // library calls it is about, then `return stage.dispose`. Traps are in shared/traps.md.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost, type GhostTarget } from './ghost.ts';
 import './setup.ts';
@@ -48,9 +49,9 @@ export interface Stage {
   own<T extends Owned>(player: T): T;
   /** A fake pointer for a card: posts state-machine pointer events and shows a dot. */
   ghost(target: GhostTarget, canvas?: HTMLCanvasElement): Ghost;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
-  /** Resolves after `ms` (never rejects; check `stage.disposed` after awaiting). */
+  every(ms: number, fn: () => void): () => void;
+  after(ms: number, fn: () => void): () => void;
+  /** Resolves after `ms`; rejects STOPPED on dispose, so await it inside `repeat` (which swallows that). */
   wait(ms: number): Promise<void>;
   /** Runs an async card script again and again until dispose, `gap` ms apart. */
   repeat(script: () => Promise<unknown>, gap?: number): void;
@@ -96,10 +97,18 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
   const players: Owned[] = [];
-  let disposed = false;
+  const life = createLifecycle({
+    label: 'dotlottie',
+    parent: ctx.signal,
+    onError: (err, what) =>
+      console.error(what === 'script' ? 'dotlottie card script failed' : 'dotlottie stage cleanup failed', err),
+  });
+  // Registered first, so it runs last: the example's own cleanups, then the players, then the box.
+  life.onDispose(() => {
+    for (const player of players.splice(0)) free(player);
+    box.remove();
+  });
 
   const stage: Stage = {
     canvas: canvases[0]!,
@@ -111,71 +120,30 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     bar,
     box,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     own(player) {
       players.push(player);
-      if (disposed) queueMicrotask(() => free(player));
+      if (life.disposed) queueMicrotask(() => free(player));
       return player;
     },
     ghost(target, canvas = canvases[0]!) {
-      return createGhost(target, canvas, frame, () => !disposed, stage.onDispose);
+      return createGhost(target, canvas, frame, () => !life.disposed, stage.onDispose);
     },
-    every(ms, fn) {
-      if (disposed) return;
-      timers.add(window.setInterval(fn, ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise((resolve) => {
-        if (disposed) resolve();
-        else stage.after(ms, resolve);
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
+    repeat(script, gap = 600) {
+      life.play(async () => {
+        while (!life.disposed) {
+          await script();
+          await life.wait(gap);
+        }
       });
     },
-    repeat(script, gap = 600) {
-      const run = async (): Promise<void> => {
-        while (!disposed) {
-          try {
-            await script();
-          } catch (err) {
-            if (!disposed) console.error('dotlottie card script failed', err);
-            return;
-          }
-          await stage.wait(gap);
-        }
-      };
-      void run();
-    },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('dotlottie stage cleanup failed', err);
-        }
-      }
-      for (const player of players.splice(0)) free(player);
-      box.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
 
