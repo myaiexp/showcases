@@ -1,4 +1,4 @@
-// Shared D2 stage: diagram box, caption, control bar, side panel, timers, cleanup
+// Shared D2 stage: diagram box, caption, control bar, side panel (lifecycle from src/stage)
 //
 // Traps found while building the gallery (add to this list):
 // - Never `new D2()` in an example: each instance starts a worker and unpacks a 22 MB WASM.
@@ -37,8 +37,10 @@
 // - Custom fonts do nothing here: fontRegular etc. (as a number array or base64; a Uint8Array
 //   fails as "invalid JSON input") set diagram.fontFamily to "custom", but the SVG still embeds
 //   Source Sans Pro. The Fonts page has no example for that reason.
+import { createLifecycle, isStopped } from '@/stage/lifecycle.ts';
+import { button, select, toggle } from '@/ui/controls.ts';
 import type { MountContext } from '@/types.ts';
-import { loadD2, STOPPED, type D2Api } from './engine.ts';
+import { loadD2, type D2Api } from './engine.ts';
 import { d2ErrorText } from './errors.ts';
 import { putSvg, svgSize, type LinkHandlers } from './svg.ts';
 import './stage.css';
@@ -78,8 +80,8 @@ export interface Stage {
   button(label: string, onClick: () => void): HTMLButtonElement | null;
   select(label: string, options: readonly (string | [value: string, text: string])[], value: string, onChange: (v: string) => void): HTMLSelectElement | null;
   toggle(label: string, value: boolean, onChange: (v: boolean) => void): HTMLInputElement | null;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  every(ms: number, fn: () => void): () => void;
+  after(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`, or rejects with STOPPED when the stage is disposed first. */
   wait(ms: number): Promise<void>;
   onDispose(fn: () => void): void;
@@ -111,11 +113,13 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
   el.append(wrap);
 
-  const abort = new AbortController();
-  const timers = new Set<number>();
-  const waiters = new Set<(reason: unknown) => void>();
-  const cleanups: (() => void)[] = [];
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  const life = createLifecycle({
+    label: 'd2',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`d2 stage ${what} failed`, err),
+  });
+  // Registered first, so it runs last: the example's own cleanups, then the wrapper.
+  life.onDispose(() => wrap.remove());
 
   // In the full view the box takes the diagram's shape: as wide as the scene allows and
   // as tall as that width implies, but never past its own size × 1.5 or maxHeight.
@@ -128,23 +132,16 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.style.height = `${Math.max(160, Math.round(tall))}px`;
   };
 
-  const control = <T extends HTMLElement>(label: string, input: T): T => {
-    const l = document.createElement('label');
-    l.append(`${label} `, input);
-    bar!.append(l);
-    return input;
-  };
-
   const stage: Stage = {
     preview,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     root,
     box,
     bar,
-    d2: () => loadD2(abort.signal),
+    d2: () => loadD2(life.signal),
     show(svg, links) {
       const node = putSvg(box, svg, links);
       if (!links?.raw) fit(node);
@@ -163,7 +160,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       caption.dataset['tone'] = tone;
     },
     fail(err) {
-      if (err === STOPPED || stage.disposed) return;
+      if (isStopped(err) || stage.disposed) return;
       stage.say(d2ErrorText(err), 'bad');
     },
     side(title) {
@@ -178,83 +175,23 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       root.append(panel);
       return body;
     },
-    button(label, onClick) {
-      if (!bar) return null;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      b.addEventListener('click', onClick, { signal: abort.signal });
-      bar.append(b);
-      return b;
-    },
-    select(label, options, value, onChange) {
-      if (!bar) return null;
-      const sel = document.createElement('select');
-      for (const o of options) {
-        const [v, t] = typeof o === 'string' ? [o, o] : o;
-        sel.append(new Option(t, v));
-      }
-      sel.value = value;
-      sel.addEventListener('change', () => onChange(sel.value), { signal: abort.signal });
-      return control(label, sel);
-    },
-    toggle(label, value, onChange) {
-      if (!bar) return null;
-      const box = document.createElement('input');
-      box.type = 'checkbox';
-      box.checked = value;
-      box.addEventListener('change', () => onChange(box.checked), { signal: abort.signal });
-      return control(label, box);
-    },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = window.setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      cleanups.push(() => clearInterval(id));
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) {
-          reject(STOPPED);
-          return;
-        }
-        const id = window.setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
-      });
-    },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      for (const id of timers) clearTimeout(id);
-      for (const reject of waiters) reject(STOPPED);
-      timers.clear();
-      waiters.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('d2 stage cleanup failed', err);
-        }
-      }
-      wrap.remove();
-    },
+    button: (label, onClick) => (bar ? button(bar, { label, onClick, signal: life.signal }) : null),
+    select: (label, options, value, onChange) =>
+      bar
+        ? select(bar, {
+            label,
+            options: options.map((o) => (typeof o === 'string' ? { value: o, label: o } : { value: o[0], label: o[1] })),
+            value,
+            onChange,
+            signal: life.signal,
+          }).input
+        : null,
+    toggle: (label, checked, onChange) => (bar ? toggle(bar, { label, checked, onChange, signal: life.signal }).input : null),
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }

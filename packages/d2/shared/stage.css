@@ -27,11 +27,6 @@
 .dd-bar:empty {
   display: none;
 }
-.dd-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .dd-bar button,
 .dd-pre {
   font-variant-ligatures: none;
