@@ -88,6 +88,7 @@
 //   and `camera.antiAliasing` (FXAA) only.
 import { Camera, type Entity, type Scene, WebGLEngine, type WebGLEngineConfiguration } from '@galacean/engine';
 import { ShaderLab } from '@galacean/engine-shaderlab';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 
 export interface Stage {
@@ -124,6 +125,8 @@ export interface StageOptions {
 export const shaderLab = new ShaderLab();
 
 export async function createStage(el: HTMLElement, { preview, signal }: MountContext, options: StageOptions = {}): Promise<Stage> {
+  // Before the first await, so an abort while the engine loads still disposes the stage.
+  const life = createLifecycle({ label: 'galacean', parent: signal });
   const canvas = document.createElement('canvas');
   Object.assign(canvas.style, {
     display: 'block',
@@ -156,13 +159,10 @@ export async function createStage(el: HTMLElement, { preview, signal }: MountCon
   scene.background.solidColor.set(...(options.background ?? [0.012, 0.015, 0.024, 1]));
   const root = scene.createRootEntity('root');
 
-  const owned: (() => void)[] = [];
-  let disposed = false;
-  const dispose = (): void => {
-    if (disposed) return;
-    disposed = true;
+  // Registered first, so it runs last: the example's cleanups (newest first), then the engine.
+  // Already aborted during the awaits above: this runs at once, and the stage is still returned.
+  life.onDispose(() => {
     observer.disconnect();
-    for (const fn of owned.splice(0).reverse()) fn();
     const gl = (engine as unknown as { _hardwareRenderer: { gl: WebGLRenderingContext } })._hardwareRenderer.gl;
     try {
       engine.destroy();
@@ -171,14 +171,10 @@ export async function createStage(el: HTMLElement, { preview, signal }: MountCon
       canvas.remove();
       bar.remove();
     }
-  };
-  if (signal.aborted) {
-    dispose();
-  } else if (!options.manualRun) {
-    engine.run();
-  }
+  });
+  if (!life.disposed && !options.manualRun) engine.run();
 
-  return { canvas, engine, scene, root, preview, bar, onDispose: (fn) => void owned.push(fn), dispose };
+  return { canvas, engine, scene, root, preview, bar, onDispose: life.onDispose, dispose: life.dispose };
 }
 
 /** A camera entity under `parent` at `position`, looking at `target`. */
