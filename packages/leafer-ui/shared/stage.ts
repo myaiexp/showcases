@@ -1,6 +1,7 @@
 // Leafer UI stage: panes on paper, engines freed on unmount, fake pointer
 //
 // Traps are listed in ./traps.md (add to it).
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import type { ILeaferBase } from 'leafer-ui';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -48,16 +49,20 @@ export interface Stage extends Pane {
   ghost(engine: Engine, pane?: Pane): Ghost;
   /** Calls `frame(dt, t)` every animation frame (seconds) until dispose. */
   loop(frame: (dt: number, t: number) => void): void;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Calls `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
-  /** Resolves after `ms`, or rejects with an AbortError once disposed: lets a card script await steps. */
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
+  /** Resolves after `ms`, or rejects with STOPPED once disposed: lets a card script await steps. */
   wait(ms: number): Promise<void>;
+  /** Runs a script that awaits `wait()`; STOPPED and errors after dispose are silent. */
+  play(script: () => unknown): void;
   onDispose(fn: () => void): void;
   readonly disposed: boolean;
   dispose(): void;
 }
+
+export { STOPPED } from '@/stage/lifecycle.ts';
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
@@ -110,13 +115,26 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  let raf = 0;
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
   const owned = new Map<Engine, () => void>();
   const paneOf = new Map<Engine, Pane>();
   const ghosts: Ghost[] = [];
-  let disposed = false;
+  const life = createLifecycle({
+    label: 'leafer-ui',
+    parent: ctx.signal,
+    onError(err, what) {
+      const msg =
+        what === 'cleanup' ? 'leafer-ui stage: a dispose callback threw' : what === 'script' ? 'leafer-ui card script' : `leafer-ui ${what} failed`;
+      console.error(msg, err);
+    },
+  });
+  // Ghosts go first, before the example's own cleanups: the abort event fires ahead of every onDispose.
+  life.signal.addEventListener('abort', () => ghosts.forEach((g) => g.dispose()), { once: true });
+  // Registered first, so it runs last: engines are freed after the example's cleanups, then the box goes.
+  life.onDispose(() => {
+    for (const free of owned.values()) free();
+    owned.clear();
+    box.remove();
+  });
 
   const stage: Stage = {
     ...panes[0]!,
@@ -125,7 +143,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     bar,
     box,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     own(engine, pane = panes[0]!) {
       paneOf.set(engine, pane);
@@ -133,7 +151,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       // keys), so a card would react to the reader's typing. Cards send keys through the ghost.
       if (preview && engine.interaction) engine.interaction.config.keyEvent = false;
       // A mount that awaited can get here after unmount: free it at once.
-      if (disposed) queueMicrotask(() => freeEngine(engine, pane));
+      if (life.disposed) queueMicrotask(() => freeEngine(engine, pane));
       else owned.set(engine, () => freeEngine(engine, pane));
       return engine;
     },
@@ -143,85 +161,31 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       free?.();
     },
     ghost(engine, pane) {
-      const g = createGhost(engine, pane ?? paneOf.get(engine) ?? panes[0]!, () => !disposed && owned.has(engine));
+      const g = createGhost(engine, pane ?? paneOf.get(engine) ?? panes[0]!, () => !life.disposed && owned.has(engine));
       ghosts.push(g);
       return g;
     },
     loop(frame) {
-      let last = performance.now();
-      const start = last;
-      const tick = (now: number): void => {
-        if (disposed) return;
-        const dt = Math.min(0.1, (now - last) / 1000);
-        last = now;
-        frame(dt, (now - start) / 1000);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+      const start = performance.now();
+      life.frame((now, dt) => frame(Math.min(0.1, dt), (now - start) / 1000));
     },
-    every(ms, fn) {
-      if (!disposed) timers.add(window.setInterval(fn, ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise((resolve, reject) => {
-        if (disposed) return reject(new DOMException('stage disposed', 'AbortError'));
-        const id = window.setTimeout(() => {
-          timers.delete(id);
-          if (disposed) reject(new DOMException('stage disposed', 'AbortError'));
-          else resolve();
-        }, ms);
-        timers.add(id);
-        disposers.push(() => reject(new DOMException('stage disposed', 'AbortError')));
-      });
-    },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      timers.clear();
-      for (const g of ghosts) g.dispose();
-      for (const fn of disposers.splice(0)) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('leafer-ui stage: a dispose callback threw', err);
-        }
-      }
-      for (const free of owned.values()) free();
-      owned.clear();
-      box.remove();
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
+    play: life.play,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
 
 /**
  * Runs a card script (an async function of awaited steps) in a loop until dispose. The
- * stage's `wait()` rejects once disposed, which ends the script quietly.
+ * stage's `wait()` rejects with STOPPED once disposed, which ends the script quietly.
  */
 export function script(stage: Stage, run: () => Promise<void>): void {
-  const go = async (): Promise<void> => {
+  stage.play(async () => {
     while (!stage.disposed) await run();
-  };
-  go().catch((err: unknown) => {
-    if (!(err instanceof DOMException && err.name === 'AbortError')) console.error('leafer-ui card script', err);
   });
 }
 
