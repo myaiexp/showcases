@@ -12,6 +12,7 @@
 //   `isolation: isolate` parent, so children of `stage.box` draw on top of the shader.
 import { ShaderMount } from '@paper-design/shaders';
 import { h } from '@/ui/dom.ts';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import './stage.css';
 
@@ -61,7 +62,7 @@ const MOUNT_UNIFORMS = new Set(['u_time', 'u_resolution', 'u_pixelRatio']);
 const DEFAULT_MAX_PIXEL_COUNT = 1920 * 1080 * 4;
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
-  const { preview, signal } = ctx;
+  const { preview } = ctx;
   const root = h('div', { class: `ps-stage ${preview ? 'ps-card' : 'ps-full'}` });
   const row = h('div', { class: 'ps-row' });
   root.append(row);
@@ -89,15 +90,18 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   el.append(root);
 
   const owned = new Set<ShaderMount>();
-  const timers: number[] = [];
-  const disposers: (() => void)[] = [];
-  let raf = 0;
-  let disposed = false;
+  const life = createLifecycle({ label: 'Paper Shaders', parent: ctx.signal });
+  // Registered first, so it runs last: the example's own cleanups, then the mounts, then the root.
+  life.onDispose(() => {
+    for (const m of owned) m.dispose();
+    owned.clear();
+    root.remove();
+  });
 
   const stage: Stage = {
     ...panes[0]!,
     preview,
-    signal,
+    signal: life.signal,
     panes,
     panel,
     root,
@@ -109,7 +113,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         checkUniforms(mount);
       } catch (err) {
         // A throwing mount() returns no cleanup, so free the WebGL context here.
-        stage.dispose();
+        life.dispose();
         throw err;
       }
       return mount;
@@ -120,36 +124,15 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     loop(frame) {
       const start = performance.now();
       let last = start;
-      const tick = (now: number): void => {
-        if (disposed) return;
+      life.frame((now) => {
         frame((now - start) / 1000, (now - last) / 1000);
         last = now;
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+      });
     },
-    every(ms, fn) {
-      timers.push(window.setInterval(() => !disposed && fn(), ms));
-    },
-    after(ms, fn) {
-      timers.push(window.setTimeout(() => !disposed && fn(), ms));
-    },
-    onDispose(fn) {
-      disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) fn();
-      for (const m of owned) m.dispose();
-      owned.clear();
-      root.remove();
-    },
+    every: (ms, fn) => void life.every(ms, () => fn()),
+    after: (ms, fn) => void life.after(ms, fn),
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }
