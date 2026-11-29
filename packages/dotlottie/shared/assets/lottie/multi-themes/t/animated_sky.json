@@ -1,0 +1,1 @@
+{"rules":[{"id":"bg_color","type":"Color","keyframes":[{"frame":0,"value":[0.2275,0.5255,1],"outTangent":{"x":0,"y":0}},{"frame":89,"value":[0.7294,0.2275,1],"inTangent":{"x":1,"y":1},"outTangent":{"x":0,"y":0}}]},{"id":"check_color","type":"Color","value":[1,1,1]}]}

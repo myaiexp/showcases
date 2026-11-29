@@ -105,6 +105,7 @@
     "@loaders.gl/mvt": "4.5.4",
     "@loaders.gl/terrain": "4.5.4",
     "@loaders.gl/tiles": "4.5.4",
+    "@lottiefiles/dotlottie-web": "0.83.2",
     "@luma.gl/core": "9.4.2",
     "@luma.gl/effects": "9.4.2",
     "@luma.gl/engine": "9.4.2",

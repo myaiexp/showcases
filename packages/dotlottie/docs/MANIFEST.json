@@ -1,0 +1,945 @@
+{
+  "fetched": "2026-11-29T00:51:10.133Z",
+  "sources": [
+    {
+      "kind": "pages",
+      "urls": [
+        "https://docs.lottiefiles.com/en/format.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines/specification.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming/specification.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/specification.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/structure.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/why-dotlottie.md",
+        "https://docs.lottiefiles.com/en/format/lottie-json.md",
+        "https://docs.lottiefiles.com/en/format/lottie-json/specification.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/gpu-rendering.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/performance.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/web-worker.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api/reference.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/layout-styling.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/loading-animations.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/multi-animation.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/playback-control.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/slots.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/theming.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/basic-usage.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/examples.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/installation.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines/examples.md"
+      ]
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/LottieFiles/dotlottie-web",
+      "ref": "@lottiefiles/dotlottie-web@0.83.2",
+      "paths": [
+        "README.md",
+        "SKILL.md",
+        "references/dynamic-slots.md",
+        "packages/web/README.md",
+        "packages/web/CHANGELOG.md",
+        "packages/web/BUILD_SYSTEM.md"
+      ],
+      "commit": "fa48788eb7d16887fe38b783da14fb6e394c2f63"
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/LottieFiles/lottie-docs",
+      "ref": "960b404c2e1147e1d4024caa417eadddc9145319",
+      "paths": [
+        "docs/*.md",
+        "docs/breakdown/*.md",
+        "schema/**/*.json",
+        "COPYING"
+      ],
+      "commit": "960b404c2e1147e1d4024caa417eadddc9145319"
+    }
+  ],
+  "files": {
+    "pages/docs-lottiefiles-com/en/format-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format.md",
+      "sha256": "75102627315a27b8e5c82a1ad1e31ee81859fb0cd871fd000be90bd1db0d839a"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie.md",
+      "sha256": "e7e16714d383b89d9973f8eeafab9385520673ad9545a2289bc69278978d6b2e"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity.md",
+      "sha256": "e5f1109b1a0fe8bf9b76e589630b7f496caa730d1f090a34de4e23e644153443"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/state-machines-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines.md",
+      "sha256": "585ff5c761087597ec1abc500cfdf300ced8b88439cfbce589ff5d55b4557469"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/state-machines/specification-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines/specification.md",
+      "sha256": "915cdd8eb8e85d408470f6a5189795ce76892453b74fb53de51aac9ca7429933"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/theming-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming.md",
+      "sha256": "075ff111cfab554160a526eb4441a7559d1b6c60dda90ae0494c33dd6b70cd27"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/theming/specification-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming/specification.md",
+      "sha256": "5f069f7533e1db6d9c0615ce0b1ad210effd3387f28bc6979163fd7fa73458ba"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/specification-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/specification.md",
+      "sha256": "b681353ab32e85b8cd355b46129959beef3f1cabf16222c5994bd9c2b0e669fe"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/structure-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/structure.md",
+      "sha256": "77b88ee4f4f6fa6b09344daaf04bc8684a368297512929245a192c43ee6dd521"
+    },
+    "pages/docs-lottiefiles-com/en/format/dotlottie/why-dotlottie-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/why-dotlottie.md",
+      "sha256": "9ff1759da62feb8956dba4f92c0d4b3fc59bb0942fb7425d64209199768325f2"
+    },
+    "pages/docs-lottiefiles-com/en/format/lottie-json-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/lottie-json.md",
+      "sha256": "f7e4ebfe64225691ece8cb0f892a684d4d9e9b18100c481c647a713585ccab72"
+    },
+    "pages/docs-lottiefiles-com/en/format/lottie-json/specification-md.md": {
+      "url": "https://docs.lottiefiles.com/en/format/lottie-json/specification.md",
+      "sha256": "c9351ef9cc81e0fdd68d9ce91a418000320a77688de3fd478a0e05e6fea46b90"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x.md",
+      "sha256": "b007a00ac6a7fc8f178c677e1dbcc7da7ec7d0bbe398a4826371cfb86d12e099"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced.md",
+      "sha256": "183084a300f24747efeced365e3feefc500ab90a72b271afb0067d500ba390ec"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced/gpu-rendering-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/gpu-rendering.md",
+      "sha256": "7f2ba86c7613f16fe5ea27fc0ed8f8c3b53fa3689fb7aced6d9a4f0b719e0f3b"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced/performance-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/performance.md",
+      "sha256": "4f47bfec47f4e55dac6798e788b5643bac3b3d90e577c51f059fdf4eceb3b114"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced/web-worker-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/web-worker.md",
+      "sha256": "577f573fccc72d9a4b42964171b5fdde27a3090f3aa7524d336eb3bc9c6d3405"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/api-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api.md",
+      "sha256": "b4e3af1a97142da1ad8e63fff7f800aa94b1153a20a78daa21abd1bb16f93f7a"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/api/reference-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api/reference.md",
+      "sha256": "d22fba4a125a69e3a2c3554e571ef5355967b5d83e4cf54961df862339cc2cd7"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts.md",
+      "sha256": "6a1196f5f32e1e8bbe7c8210d7371f23c3d2fecc3d17d99dc89ee47b7aa461dd"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/layout-styling-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/layout-styling.md",
+      "sha256": "99279e467cc1dc40cb112fcddcf35675ad3922b6dc09797b4569afa7f6d306c6"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/loading-animations-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/loading-animations.md",
+      "sha256": "872d66e230011b96c65f3ea061668a011d6cf4eb27b0746340a2f088ce537c62"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/multi-animation-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/multi-animation.md",
+      "sha256": "8ac69af82ac2dbaf0da3a2daabbab76ff1a8c2c79997e0a3b5b9e48782985b52"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/playback-control-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/playback-control.md",
+      "sha256": "072edc9b52582cdf5653c9acef92c4d5f925717f1e053f7a45e3b11ef57d9ecf"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/slots-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/slots.md",
+      "sha256": "d8f2ce0af1a25b359d3c95fc0bb1593ac730b2b931c5d83027badbc7c8399043"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/theming-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/theming.md",
+      "sha256": "6ad9f600321a043d3f4a42410ae96edf62a3d7c3424a2dce861f16ec111a7c2c"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/getting-started/basic-usage-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/basic-usage.md",
+      "sha256": "b43efde555ce9a2cb91ff07621e5b007c05d6110f60c4e2fe99fbb52e82b51e2"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/getting-started/examples-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/examples.md",
+      "sha256": "9e5cef3f03820fb627bc91f0a5a0b5b11725bdf2f61beb310ee1a97909b1ba26"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/getting-started/installation-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/installation.md",
+      "sha256": "30e7b9589a94763947d1fec36fb6035cfd49265c433f58c05a71aabdc357dfd8"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/state-machines-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines.md",
+      "sha256": "4db236f370f05cee07cee6d2867bad7c2ca34fd1bc71de18e6e5a9f441e66d6c"
+    },
+    "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/state-machines/examples-md.md": {
+      "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines/examples.md",
+      "sha256": "0b0da94f77bb94c5253e4ef4aed802a9b5aa242af1dba8b3d88de29ef88616e5"
+    },
+    "repo/COPYING": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/COPYING",
+      "sha256": "b0795076b6787cb92063ffd73df82a6930705dca321b249e10a9ad5175428fff"
+    },
+    "repo/docs/advanced_interactions.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/advanced_interactions.md",
+      "sha256": "d75a491ba4b459671d357d255786f7f97ae980919d03597c6d67ab5a13357b90"
+    },
+    "repo/docs/assets.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/assets.md",
+      "sha256": "7e4fc6414bbf6747f4abae311753a4f8ac040d9da0e506f0ef62338b14b953af"
+    },
+    "repo/docs/breakdown/bezier.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/breakdown/bezier.md",
+      "sha256": "99ba57d6935fb03f346813574643fd9b08226f96f0b2e559a66da83acf6807ae"
+    },
+    "repo/docs/breakdown/bouncy_ball.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/breakdown/bouncy_ball.md",
+      "sha256": "606548dcb35660fc3b432040b92c155cbc14d7dee540aff5537462df5eb805cb"
+    },
+    "repo/docs/breakdown/lottie_from_scratch.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/breakdown/lottie_from_scratch.md",
+      "sha256": "b0df8adb64806c577acfb1b76f4a11d03407846177cf568027409f75f2a27a23"
+    },
+    "repo/docs/breakdown/precomps.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/breakdown/precomps.md",
+      "sha256": "542d5d68d336ec7b60e88ac2e0ea50da2f7c76646f71d017f90027e8903d7d6b"
+    },
+    "repo/docs/compat.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/compat.md",
+      "sha256": "d1664f31a2869e86ae9077a76f8b93fc29f15df49d3c0e2d36f7077902161f53"
+    },
+    "repo/docs/composition.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/composition.md",
+      "sha256": "c66cf440bcedb34e1867b3684bdd4523fd219ae0b95bf873c4ae58a40f449d41"
+    },
+    "repo/docs/constants.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/constants.md",
+      "sha256": "ea683f5592c4d3277d91523aaf17a7adb536f023a73536c322da7c23dd9d6672"
+    },
+    "repo/docs/effects.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/effects.md",
+      "sha256": "c4d4dd43593710ca1a849d41b0c86c6493d318fff286cb955d47265aecf3b468"
+    },
+    "repo/docs/expressions.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/expressions.md",
+      "sha256": "e57518e1d9aae52efec16631746d46307e31e1c4b7615fb6d149edf45bf8cf7f"
+    },
+    "repo/docs/helpers.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/helpers.md",
+      "sha256": "211a4c38bdb072839af8d33d5b55728fa556c642a10d42f5e87dad23cfac28b8"
+    },
+    "repo/docs/index.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/index.md",
+      "sha256": "9a0dcb6b4ca4ba2219dd67eed46812f17c1a6fb64a1c2085ee7c2fb13a3af2c1"
+    },
+    "repo/docs/Introduction.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/Introduction.md",
+      "sha256": "ebc7d6b926751127698b88eca5aa6f2d5feab39ac8396a2efda4d3789b6deb76"
+    },
+    "repo/docs/layers.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/layers.md",
+      "sha256": "2c2abeea6500d21d07eb6ada4564efbb00323c2f974826ffd837bfcf9ddb1534"
+    },
+    "repo/docs/properties.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/properties.md",
+      "sha256": "008f31891207d0d58caab04873166101a89ed492165c08ce540aae7721beb711"
+    },
+    "repo/docs/rendering.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/rendering.md",
+      "sha256": "7088aff62ad1b6342a34cc736c8074a2433209dcf03f720160d01d9ee09993b5"
+    },
+    "repo/docs/schema.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/schema.md",
+      "sha256": "9f163e4fd16ebd63a840e921940c7c954b5e04a5f287d6fa763326393b5bca69"
+    },
+    "repo/docs/shapes.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/shapes.md",
+      "sha256": "851696b20e7e7f4e3c9cf3c75d4df06bde6988fad17e09cfea4a7d4bbbcae9bc"
+    },
+    "repo/docs/text.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/text.md",
+      "sha256": "81a2ac4c66c6c2019d7fd4ffbf0b4739f98f670c420bc2ba1dc0cebe2b57eb9b"
+    },
+    "repo/docs/values.md": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/docs/values.md",
+      "sha256": "8dc5f477f7c04a795ccdaed5b2cc77ac34f861fba7f50861c2e77768f44b2d83"
+    },
+    "repo/packages/web/BUILD_SYSTEM.md": {
+      "url": "https://github.com/LottieFiles/dotlottie-web/blob/fa48788eb7d16887fe38b783da14fb6e394c2f63/packages/web/BUILD_SYSTEM.md",
+      "sha256": "77d428ebc7ba0aca7acf38a30cd026e85366582e9200a3f349d4aa4f563cbf7e"
+    },
+    "repo/packages/web/CHANGELOG.md": {
+      "url": "https://github.com/LottieFiles/dotlottie-web/blob/fa48788eb7d16887fe38b783da14fb6e394c2f63/packages/web/CHANGELOG.md",
+      "sha256": "2b8462bdfbd59ab4401a67b4bf5aca61062954115540f947a28c50d4fc741de3"
+    },
+    "repo/packages/web/README.md": {
+      "url": "https://github.com/LottieFiles/dotlottie-web/blob/fa48788eb7d16887fe38b783da14fb6e394c2f63/packages/web/README.md",
+      "sha256": "497161918f8f19d307f7c8d299c36d6066c5f97b98dfed11318bf749ab35af76"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/LottieFiles/dotlottie-web/blob/fa48788eb7d16887fe38b783da14fb6e394c2f63/README.md",
+      "sha256": "e7d69a113aca3d59655d4f085e6c790f1ff9c5cc87077176a9eabd9b1c9ab0c3"
+    },
+    "repo/references/dynamic-slots.md": {
+      "url": "https://github.com/LottieFiles/dotlottie-web/blob/fa48788eb7d16887fe38b783da14fb6e394c2f63/references/dynamic-slots.md",
+      "sha256": "8c13d3fc785ab1d30212510c93573bbb8c7c16044919d46da28fc425b6221ad1"
+    },
+    "repo/schema/assets/all-assets.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/assets/all-assets.json",
+      "sha256": "2b383d744c522af6ebce9aeb3056c9de3e9df0d1078a52e5c6cda625aac237bd"
+    },
+    "repo/schema/assets/asset.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/assets/asset.json",
+      "sha256": "a753c882b11683eef1b9086c6b68980c7505f902ad2a6ed2ec0f46c95f39ecef"
+    },
+    "repo/schema/assets/data-source.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/assets/data-source.json",
+      "sha256": "c4ded959b25fc81519881591d5d0a8c0d26a266ba69e07f4c538a442e52e921b"
+    },
+    "repo/schema/assets/file-asset.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/assets/file-asset.json",
+      "sha256": "e5e309833a07f8096a2dc336a69e70c4b9fda78eda5db479ba3a915b814ef0d9"
+    },
+    "repo/schema/assets/image.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/assets/image.json",
+      "sha256": "128d3caa1d351876c00e4ae418c6b7d91fd1ffcb84a1e935f03fd126916007d3"
+    },
+    "repo/schema/assets/precomposition.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/assets/precomposition.json",
+      "sha256": "f5ef4566e80bbe2d9982f13c620d2cc333a5aa8d9b59bb5191eb16aa6127fe61"
+    },
+    "repo/schema/assets/sound.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/assets/sound.json",
+      "sha256": "59b2ecae8a6d269321cc726c631d5342865523fe6c7b6f4e1f6e2ceeb5e8a68f"
+    },
+    "repo/schema/composition/animation.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/composition/animation.json",
+      "sha256": "28e4a4f212030820c612e8d0c20c467f59ef273190a6e024813b5436393bcd8c"
+    },
+    "repo/schema/composition/composition.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/composition/composition.json",
+      "sha256": "e0092f7cb4214f22fe6026a2b502e7fbcc010861eb208e03376820cc71a3450a"
+    },
+    "repo/schema/composition/metadata.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/composition/metadata.json",
+      "sha256": "28cd6aa35399493cc7ef22625021d61bac6bf96975f40390dc6a80294a9833cb"
+    },
+    "repo/schema/composition/motion-blur.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/composition/motion-blur.json",
+      "sha256": "d80f039c911e57a43e035a6eb4d2e8179db430fc74acc138bc1bd916c6ec0a5e"
+    },
+    "repo/schema/composition/user-metadata.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/composition/user-metadata.json",
+      "sha256": "45c1681c9ed3f9b36837003f32f83debb61798bccbc3d588032c2ac31909489f"
+    },
+    "repo/schema/constants/blend-mode.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/blend-mode.json",
+      "sha256": "f4eec4b1d296854ad5e3aacc21db28e258bb3798f0457fe709e917029df2bb4e"
+    },
+    "repo/schema/constants/composite.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/composite.json",
+      "sha256": "37abc540080a27558ac8291a061de9c88fe91fcb7d104d967c24deb764a38b97"
+    },
+    "repo/schema/constants/fill-rule.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/fill-rule.json",
+      "sha256": "493392e587ef19b53e70178f137d7e3c0a5257cac2a573d3e7a8d63e494d49c9"
+    },
+    "repo/schema/constants/font-path-origin.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/font-path-origin.json",
+      "sha256": "b508d9930be6e512fe712e530f23344a7ef8c46ad2fd7b85076155656c6d696d"
+    },
+    "repo/schema/constants/gradient-type.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/gradient-type.json",
+      "sha256": "1ddd9c7f6f5dd8057c67372cffcae94633eace4640e33806505481faf4923871"
+    },
+    "repo/schema/constants/line-cap.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/line-cap.json",
+      "sha256": "550a836e08a22ad9c907c8d2af84ef58248969cdad150c11d89b557573101a33"
+    },
+    "repo/schema/constants/line-join.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/line-join.json",
+      "sha256": "d0ae1fe700a560ffeca400f741b08bfd3a9fb4e33f1f2a32fb2d285e691a0490"
+    },
+    "repo/schema/constants/mask-mode.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/mask-mode.json",
+      "sha256": "3cc6fe62b2b975c070e92285c8bb0bdd6c6940217430d6312bf23d543d6605df"
+    },
+    "repo/schema/constants/matte-mode.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/matte-mode.json",
+      "sha256": "a145b876de44a36b1933f43ee638d7fce29982fb0b5091c219cfe669474a38b5"
+    },
+    "repo/schema/constants/merge-mode.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/merge-mode.json",
+      "sha256": "98939dda77b16fd0c3eae953f75a2a3fb81a57095bfd736046dd59e406c49c7f"
+    },
+    "repo/schema/constants/shape-direction.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/shape-direction.json",
+      "sha256": "baca6b0291dbe34ada6f576886dda4a4cb46aa87d48c59f1426d95ad02cf5966"
+    },
+    "repo/schema/constants/star-type.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/star-type.json",
+      "sha256": "5a2959e14b80c0cd2673bc165dad8ca3e69ec676ce2e69a4d3e835729de21d75"
+    },
+    "repo/schema/constants/stroke-dash-type.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/stroke-dash-type.json",
+      "sha256": "1c23589f01a98ba96720fc664e4483b2b7309970d6dbd892b45951e531e8458f"
+    },
+    "repo/schema/constants/text-based.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/text-based.json",
+      "sha256": "8b024bf30fce7d4a44fc6c74aac839e330e5b20715e3a713411ea303a8cfc7b6"
+    },
+    "repo/schema/constants/text-caps.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/text-caps.json",
+      "sha256": "c1aed4874be5c999097cff59db7ccf22e6a388b24d1ea73b88eb9fcfc006b40e"
+    },
+    "repo/schema/constants/text-grouping.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/text-grouping.json",
+      "sha256": "023ce9218dd5fcc3dc95f9f69bbe86f3cf30a0761e96239c3c86a81e76dae2c3"
+    },
+    "repo/schema/constants/text-justify.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/text-justify.json",
+      "sha256": "2bd2b644e8cd58d4ff4e904b25065ae2ce0656e1403eaf52d267eb77dfccebe2"
+    },
+    "repo/schema/constants/text-range-units.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/text-range-units.json",
+      "sha256": "2efd72cdbd22c246e0161308062ac749b690e69d6f9f07e15e093b9bde80d76e"
+    },
+    "repo/schema/constants/text-shape.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/text-shape.json",
+      "sha256": "8034121178137526525f352b7af4e34a2a4eb99c962ce72a5f256b4849298f09"
+    },
+    "repo/schema/constants/trim-multiple-shapes.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/constants/trim-multiple-shapes.json",
+      "sha256": "eec5707418cf635882137da5f01caadbf243c846d4aa165f807a45a5dcafff69"
+    },
+    "repo/schema/effect-values/all-effect-values.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/all-effect-values.json",
+      "sha256": "348b49841aa42a430e820724ab23e9d73e11e5d07a5e7b71295df8659bdae3e8"
+    },
+    "repo/schema/effect-values/angle.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/angle.json",
+      "sha256": "ceae3a4fb26f4d607e21619be4aef167e32aa7e0da92e7cea97e01750fb3e8a3"
+    },
+    "repo/schema/effect-values/checkbox.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/checkbox.json",
+      "sha256": "fd9f7b6a6967e73a385a539971ff7d7d8ece1951a4277dd5912173cebd92ae6f"
+    },
+    "repo/schema/effect-values/color.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/color.json",
+      "sha256": "7874680d615c21d31dd65def5062b1b89003e129875ad43825d571fdf3103a42"
+    },
+    "repo/schema/effect-values/drop-down.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/drop-down.json",
+      "sha256": "97c5eaaf89f36c960a305c863be6976d3735f2a31a5e4c3254eb9ed74dc3ccef"
+    },
+    "repo/schema/effect-values/effect-value.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/effect-value.json",
+      "sha256": "0c948b895f97cf0e6ea9d090e423e1d35ad945fa903fd191b3a19ca9a0284f89"
+    },
+    "repo/schema/effect-values/ignored.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/ignored.json",
+      "sha256": "6fcf2aa5ab1b3bb9a4ebe7cf20a63772b78c9c53752389b493684fc0a7d21aa3"
+    },
+    "repo/schema/effect-values/layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/layer.json",
+      "sha256": "9166c058b9ad77d1547bd2625906466a636030d9375a9caf7b867510c2ffe48a"
+    },
+    "repo/schema/effect-values/no-value.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/no-value.json",
+      "sha256": "90e707cfb93873e030f20e9625303eca796e0197bb8e2a07126e127b8705e7a0"
+    },
+    "repo/schema/effect-values/point.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/point.json",
+      "sha256": "6e1e9fb927ee98e208db4525b7acc5f455f0524ea9c7905ec8a671aa49d6fb94"
+    },
+    "repo/schema/effect-values/slider.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effect-values/slider.json",
+      "sha256": "009108148d4cde1944542f4b3edcc5b79651e13598c43c65ef265cc1584f66a1"
+    },
+    "repo/schema/effects/all-effects.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/all-effects.json",
+      "sha256": "4b93401369559881208771f9a755484f17cbdceadf4323b07b40b4e08d7a6d5b"
+    },
+    "repo/schema/effects/custom-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/custom-effect.json",
+      "sha256": "bdb62a53c61df26a7008204a0e80eec5dfb43e97101c880d4e39dbe77dbd7063"
+    },
+    "repo/schema/effects/displacement-map-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/displacement-map-effect.json",
+      "sha256": "17b7b6c6b45bb29750ee15a51cdd57af3c7661783300d041a202a0aa7cfdca61"
+    },
+    "repo/schema/effects/drop-shadow-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/drop-shadow-effect.json",
+      "sha256": "6fdbeb0011c0bda6ad2c0e6f170bcecafbea72e1059cbf3eb303486b774cafc1"
+    },
+    "repo/schema/effects/effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/effect.json",
+      "sha256": "ba0d76cdae78ed3763cf2d43db9a64ec7a6ef0acef43d3d7df4baeedd0627e20"
+    },
+    "repo/schema/effects/fill-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/fill-effect.json",
+      "sha256": "3053c8a3e0aeffc08458a37f8c110fbdb9a71798592884c23ad533e68b1c1c8b"
+    },
+    "repo/schema/effects/gaussian-blur-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/gaussian-blur-effect.json",
+      "sha256": "2753dc0db61a96adbc8d9ed9d70e0e22534ea8d9aa2577dd61aa45af1d0867c3"
+    },
+    "repo/schema/effects/matte3-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/matte3-effect.json",
+      "sha256": "696e531e0713366a724293ff194b296dd3deffd11259bbdfc971fcc58c1a53d5"
+    },
+    "repo/schema/effects/mesh-warp-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/mesh-warp-effect.json",
+      "sha256": "2e8d341c71951588b19bfbe32ba859df46df31f1937923e5405aeefd2aa7ed36"
+    },
+    "repo/schema/effects/pro-levels-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/pro-levels-effect.json",
+      "sha256": "8b4c26ccd3771dbc88834788a67b399ab6f4da00cc2f09a3e5247b749a40afd1"
+    },
+    "repo/schema/effects/puppet-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/puppet-effect.json",
+      "sha256": "454e82e790a7365f726c36b949837909445cf442e55068d95abbcb9aa2059609"
+    },
+    "repo/schema/effects/radial-wipe-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/radial-wipe-effect.json",
+      "sha256": "6a64b26c889341e8d7899911124ca1e59d9119db5bd9b111c0bc2b690bdd647b"
+    },
+    "repo/schema/effects/spherize-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/spherize-effect.json",
+      "sha256": "54a4fddbf945ab91bb09e927de2cc6e8930747fc0ae69d3c523330a303d6bcde"
+    },
+    "repo/schema/effects/stroke-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/stroke-effect.json",
+      "sha256": "6260acfb2942f45a97b69cc66d586b84f1d79cde81002f7b658f7d71dbd203d6"
+    },
+    "repo/schema/effects/tint-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/tint-effect.json",
+      "sha256": "28dacb6732a6c34249488d64101145c55cabc852a6dc3fcebc4ead5bb8b93c91"
+    },
+    "repo/schema/effects/tritone-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/tritone-effect.json",
+      "sha256": "ad403f3292d14e7152771970a3bdcdfedf3a2d0efd5f25229ec0a0e28f0bb2f4"
+    },
+    "repo/schema/effects/twirl-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/twirl-effect.json",
+      "sha256": "4ba83b9224c87ef07c1e4a619ac69b3c262eb434aac4436c35aa8617e78fe172"
+    },
+    "repo/schema/effects/wavy-effect.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/effects/wavy-effect.json",
+      "sha256": "eb074375c8431eb6263d26e2ea73a0a66c5d93565f8e41226390e871bb8bf937"
+    },
+    "repo/schema/helpers/marker.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/helpers/marker.json",
+      "sha256": "64519b92cae9dfe849f2433816b673fd35741ed2465500096b4a21ecd44bf674"
+    },
+    "repo/schema/helpers/mask.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/helpers/mask.json",
+      "sha256": "6c2490e7777c073da125edb15253d5e99ef3c35f51f36a5db2356b765715d04b"
+    },
+    "repo/schema/helpers/slot.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/helpers/slot.json",
+      "sha256": "a0cc3399d1feb17695b519bd694a05d604a23ad2d14951d292486ac924617d20"
+    },
+    "repo/schema/helpers/slottable-object.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/helpers/slottable-object.json",
+      "sha256": "b6a7d3b14a97c63fa7942efa3f6d0e5a8eaa18dcf59798aecccc7279640f81ff"
+    },
+    "repo/schema/helpers/transform.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/helpers/transform.json",
+      "sha256": "dcc66fbcf40b24f7efbd9cc174671c08aed7b27687c91120e41f8c36828383f4"
+    },
+    "repo/schema/helpers/visual-object.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/helpers/visual-object.json",
+      "sha256": "f999a1ef46c7cbc1fca4be51785fc2b832cc49b4c670b1d110da671375433eef"
+    },
+    "repo/schema/layers/all-layers.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/all-layers.json",
+      "sha256": "d7a0a057445c3183e0e71d197de2ac24dded69c5fdeccf86aec97cc57dcc2205"
+    },
+    "repo/schema/layers/audio-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/audio-layer.json",
+      "sha256": "60dd4620a56d09838cb240c89d6ff7f01256d6e5e4d35fd9a3271eb084eee597"
+    },
+    "repo/schema/layers/audio-settings.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/audio-settings.json",
+      "sha256": "e3d5784ef08381cb9f4a6a7e6fa0dfecb633b856bd3023a43fd357bea75ab401"
+    },
+    "repo/schema/layers/camera-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/camera-layer.json",
+      "sha256": "75d3db6265e39489fbc2899f37cb5125c048a5a362ecd6d5ab10d42a2a0dfced"
+    },
+    "repo/schema/layers/data-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/data-layer.json",
+      "sha256": "15f5a21d20ca7000093ffdb21d836372c8a2148de6c5a39999db8b867f85fa93"
+    },
+    "repo/schema/layers/image-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/image-layer.json",
+      "sha256": "4463d0d5a74a49d6ca1b4afa07105df609a1df7da14bb7c7d18949f5b9896aa9"
+    },
+    "repo/schema/layers/layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/layer.json",
+      "sha256": "a9491cf88752591a85d88c9c88d1c760422ed0fcb4ef2bdbce75795058a17d76"
+    },
+    "repo/schema/layers/null-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/null-layer.json",
+      "sha256": "f42c7be3547d51df982c3a0b58024a13edfc68b3bc2cb0b549d20c8253a5d0d9"
+    },
+    "repo/schema/layers/precomposition-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/precomposition-layer.json",
+      "sha256": "49a16c357cde7e63c80a5bd60ca885e87a2e2a64fd94bcbfbf8c41da45840830"
+    },
+    "repo/schema/layers/shape-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/shape-layer.json",
+      "sha256": "8a155147d3cbdc661bbfdd1072603773cb9ddddcf19e29f7f928212cbaebde5b"
+    },
+    "repo/schema/layers/solid-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/solid-layer.json",
+      "sha256": "ef929b0ec3d2767852c0c867d469f2873977baf05815954357a48ee5fe71cc1e"
+    },
+    "repo/schema/layers/text-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/text-layer.json",
+      "sha256": "e1d34442fec521eddbdaacadd4365301533d5848b705814dda13de4b98109495"
+    },
+    "repo/schema/layers/unknown-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/unknown-layer.json",
+      "sha256": "b900b3a4887deaaa78a75d2591d0c8a3b8ced80d22f8c665ccee4a68d2cade5b"
+    },
+    "repo/schema/layers/visual-layer.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/layers/visual-layer.json",
+      "sha256": "b4cf126578ea441687f6f503d6e9fb46632411a85cf9f90edcb24151a33cea21"
+    },
+    "repo/schema/properties/base-keyframe.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/base-keyframe.json",
+      "sha256": "998898d9e8ca0924419e22a3e1b9515b22a289ffdd7a22e3dc0d1a909e185f9e"
+    },
+    "repo/schema/properties/bezier-keyframe.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/bezier-keyframe.json",
+      "sha256": "e45bb896d51d8d9e95a1a4c2b147f55b01b69e0592fbc6d6e477f3f782da98dc"
+    },
+    "repo/schema/properties/bezier-property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/bezier-property.json",
+      "sha256": "a1ca278aa63873490c4697697beb907ad33abd76f490045b5d9c62267748b708"
+    },
+    "repo/schema/properties/color-keyframe.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/color-keyframe.json",
+      "sha256": "d10147f74d4097acaa12fd855cb0a99ab86fe4817e7f06d3addcf4de2c597d6a"
+    },
+    "repo/schema/properties/color-property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/color-property.json",
+      "sha256": "a676511f85e2aa8a28745baf723a2fe80f32063729efbf38752ebdedf78c8bf8"
+    },
+    "repo/schema/properties/easing-handle.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/easing-handle.json",
+      "sha256": "1ee75e7f256acbe63b4d418b537c26ff040f0456ce3584dccf7f05756b9ea42d"
+    },
+    "repo/schema/properties/gradient-keyframe.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/gradient-keyframe.json",
+      "sha256": "f7a9ae209dc55cb22290464f8c25d40e74dcd9a9883ab1f796ad7f8ee2927274"
+    },
+    "repo/schema/properties/gradient-property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/gradient-property.json",
+      "sha256": "2337455c2ee8fcb2574497feb72ecf171e9689fe44eac5b7ae31afa70edcc05f"
+    },
+    "repo/schema/properties/gradient-stops.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/gradient-stops.json",
+      "sha256": "b925dd7df35e024991352e2e839d031850660709e3fc89101656b4e04410953e"
+    },
+    "repo/schema/properties/position-keyframe.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/position-keyframe.json",
+      "sha256": "ec19a48f197bd44632e78727876311d0a370e8cccbfd3cd2dd545ae84eb17294"
+    },
+    "repo/schema/properties/position-property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/position-property.json",
+      "sha256": "e00ea6ecd3b95359b6fd4f9e9b4ede98ed22da12ca5d393174868c0593267a03"
+    },
+    "repo/schema/properties/property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/property.json",
+      "sha256": "f2d46f009af174e7159593b28c521f8f4081cf194acec94d9b7f0a96e22bebe3"
+    },
+    "repo/schema/properties/scalar-property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/scalar-property.json",
+      "sha256": "cd1659987bb64f7f44cf7dbfd96cb77f2343a83e42f8ecb8f0642d4a62e469b4"
+    },
+    "repo/schema/properties/split-position.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/split-position.json",
+      "sha256": "14ef8a8875aa753f52af875acc53b252c33573e9088a30d83a9b3621de501bb6"
+    },
+    "repo/schema/properties/splittable-position-property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/splittable-position-property.json",
+      "sha256": "a6524b16d864e4c295b5f95f74ba7659d324a8aad751a3efb3be14cdd5b08ede"
+    },
+    "repo/schema/properties/vector-keyframe.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/vector-keyframe.json",
+      "sha256": "bd344efe75e560756132e57cecc36c2241208953ba63608fc61eac5486433688"
+    },
+    "repo/schema/properties/vector-property.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/properties/vector-property.json",
+      "sha256": "bcfc8715ce1cfb5d5fef740bdba8a2c5afe2f84530bc901452f56229ddda2555"
+    },
+    "repo/schema/root.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/root.json",
+      "sha256": "1cc10ea70eefe48a8eed378d5af98865d2d208ccd8ce7f109c77de7a63d80563"
+    },
+    "repo/schema/shapes/all-graphic-elements.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/all-graphic-elements.json",
+      "sha256": "fd1c566cd8d2a12776b30ff447bee65a5393630bb1efed7275622984a4d27a95"
+    },
+    "repo/schema/shapes/base-gradient.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/base-gradient.json",
+      "sha256": "9e910c4091cbf7c686e20a4962f7414336901d790d2b91b32b49c618ceecbe20"
+    },
+    "repo/schema/shapes/base-stroke.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/base-stroke.json",
+      "sha256": "86c5ccc2331f812f61b17416715a7790d7c16fcaa1cd1ba0be6d02b398b575a4"
+    },
+    "repo/schema/shapes/ellipse.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/ellipse.json",
+      "sha256": "4130b9e6ee1c9a817d208fbe087218f0fbed3e207dbe3a20ba58444977b05ec1"
+    },
+    "repo/schema/shapes/fill.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/fill.json",
+      "sha256": "e13e48d73c9204902aaca0bba585cd1c7abd3e82e2ea2f706121dd9acae41943"
+    },
+    "repo/schema/shapes/gradient-fill.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/gradient-fill.json",
+      "sha256": "58b3e607c50e2a3ef4721000da42bb6f805532768e22b311d81975784aa678ba"
+    },
+    "repo/schema/shapes/gradient-stroke.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/gradient-stroke.json",
+      "sha256": "637509a36d7345c36eb8b56f70fca3a5070ca008a5143e46398c43e0b0aeb231"
+    },
+    "repo/schema/shapes/graphic-element.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/graphic-element.json",
+      "sha256": "e84795189b62f4474f80336c679250fb0d103949def95f76275161497a7021f6"
+    },
+    "repo/schema/shapes/group.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/group.json",
+      "sha256": "395011f95036799a86d964916fef7fbf8e1d74fcbd2ff39a8256cf7e7c1558cb"
+    },
+    "repo/schema/shapes/merge.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/merge.json",
+      "sha256": "c6401c12d7ee7c255ecca488f23940b2e0ec1e51a0a663ca5ceab35d2f75c04c"
+    },
+    "repo/schema/shapes/modifier.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/modifier.json",
+      "sha256": "d508b7d60ef107d846545ed8769619440f4bfae40bc02aad13d8708d413f4f89"
+    },
+    "repo/schema/shapes/no-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/no-style.json",
+      "sha256": "bdbd7beb7426c20b44ba9fb3e4bac8884120cd2ff12b8f38c265f88e8f3107d8"
+    },
+    "repo/schema/shapes/offset-path.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/offset-path.json",
+      "sha256": "aae2006fb5ae750ca43d44cc2cb69d845ed01569ac35f2a3d46825b8c6479cdc"
+    },
+    "repo/schema/shapes/path.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/path.json",
+      "sha256": "3e79aa2e8975df44624d8e19d2f9970206d3cbc2ea322fb3bcb2a8e07750a424"
+    },
+    "repo/schema/shapes/polystar.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/polystar.json",
+      "sha256": "72b2b8167c980976480801ba56ee5189fa2693f025c7ac5b46d78e6625624e2c"
+    },
+    "repo/schema/shapes/pucker-bloat.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/pucker-bloat.json",
+      "sha256": "9fef7ffc00d06135b9638785fdb3b7b4c153e8707564da049c71dd8b3fb6d675"
+    },
+    "repo/schema/shapes/rectangle.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/rectangle.json",
+      "sha256": "c20aef90edbf70435f3492f3bae4a3ea4c9acecf505859527cf22d2d2f097a62"
+    },
+    "repo/schema/shapes/repeater-transform.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/repeater-transform.json",
+      "sha256": "a3d5c6c9326462bc4a1171f50a1fe943bc955e0add62d28beb1be4df5b7711d0"
+    },
+    "repo/schema/shapes/repeater.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/repeater.json",
+      "sha256": "006ab4b727439938bd72081db112d0096c89908ba033d1bc9d8587d506837740"
+    },
+    "repo/schema/shapes/rounded-corners.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/rounded-corners.json",
+      "sha256": "23014244a884c094362f4a8e89173ec15a72430419097a82e5c25b1c912bdfb8"
+    },
+    "repo/schema/shapes/shape-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/shape-style.json",
+      "sha256": "6db50030fd9b6d53f3d530cfc1da7dda748ef3f4f7314c6cab70a3519ebdd19e"
+    },
+    "repo/schema/shapes/shape.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/shape.json",
+      "sha256": "6ee138a3c9071a0f772cbf7009329c9724e3413459958f2457ac9972226cd8e1"
+    },
+    "repo/schema/shapes/stroke-dash.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/stroke-dash.json",
+      "sha256": "4118cf808fd2b1f99d04fc1d4f8a18bf07ff4847313882159d4014ff4a2f8775"
+    },
+    "repo/schema/shapes/stroke.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/stroke.json",
+      "sha256": "ed48070977852e5fc5db114be8603b5a09866149bbc006112de5e1efd96a95e5"
+    },
+    "repo/schema/shapes/transform.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/transform.json",
+      "sha256": "c53580a42dcef0fda39339e2309a9542bb84d82695fc067c56bf7fd0a6c98caf"
+    },
+    "repo/schema/shapes/trim-path.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/trim-path.json",
+      "sha256": "1a184bb0692824ac649e3d1dbdb7509883e586c3842d7022378a294d4fc10fc0"
+    },
+    "repo/schema/shapes/twist.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/twist.json",
+      "sha256": "e41987c6761cf6abe8bb2d759ffde9643418ea3bf377ae7967d3367f22466efd"
+    },
+    "repo/schema/shapes/unknown-shape.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/unknown-shape.json",
+      "sha256": "930ac8c3564b497d0daa69ae21821c0efb87dc6f20cbb1c760c48cbe95709708"
+    },
+    "repo/schema/shapes/zig-zag.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/shapes/zig-zag.json",
+      "sha256": "ee2572521030903b0470ec9ece278bdacb989ef52403e093d5ca257c9606d765"
+    },
+    "repo/schema/styles/all-layer-styles.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/all-layer-styles.json",
+      "sha256": "e07b7e05418d08ebf213540082804641ff18b57a65f9e8d818d2406ceba93f14"
+    },
+    "repo/schema/styles/bevel-emboss-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/bevel-emboss-style.json",
+      "sha256": "f9d3ed93d750e59e827fbced0b4f605abf89d90a061ece1cec767e8bac70d217"
+    },
+    "repo/schema/styles/color-overlay-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/color-overlay-style.json",
+      "sha256": "5f511dcc593bc93a964be14eea497f92639ae4d38771fd34071eedcd83a2fa1d"
+    },
+    "repo/schema/styles/drop-shadow-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/drop-shadow-style.json",
+      "sha256": "20d80468304eba7a2f5e65d4fbc504ee876f7d59339947a6ec5dc1a6894dcd28"
+    },
+    "repo/schema/styles/gradient-overlay-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/gradient-overlay-style.json",
+      "sha256": "b12c3820bfb742d16db7981e4212c5405bbd94cceef03da5f6e83430f534aacd"
+    },
+    "repo/schema/styles/inner-glow-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/inner-glow-style.json",
+      "sha256": "918fbb3cae9080a5a92797e26bdd15b2bded732b131e6ecd1d9df97d77ea8e7e"
+    },
+    "repo/schema/styles/inner-shadow-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/inner-shadow-style.json",
+      "sha256": "0a304a700d589a00c05b027f33516a22f6a6a5a33dae6683e85b8efbe03c9815"
+    },
+    "repo/schema/styles/layer-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/layer-style.json",
+      "sha256": "07229a37b467c4df6c01140e74b8c5356bb0481ac335733c2ae93bd144b35ac6"
+    },
+    "repo/schema/styles/outer-glow-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/outer-glow-style.json",
+      "sha256": "ee92cf403f66e92d2709a1d7f56fe8b0175240afb25a02b865b8782847e5a123"
+    },
+    "repo/schema/styles/satin-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/satin-style.json",
+      "sha256": "47930d27bc3a7f939cac435be06a061077f3e1aac1dec36a73748d5e2b225207"
+    },
+    "repo/schema/styles/stroke-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/styles/stroke-style.json",
+      "sha256": "3eed3080963976ffeae9827e0b3f7c081f165e4dca6500e3e11c0cfc5500672d"
+    },
+    "repo/schema/text/animated-text-document.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/animated-text-document.json",
+      "sha256": "0ec1b966207b09108c5f194f7fc5f04e71f6d0faca0293ace55cbe5e38825059"
+    },
+    "repo/schema/text/character-data.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/character-data.json",
+      "sha256": "fd04ef2d6433d536cfcec46c213d35cf7a9c2a165f2f2ef09324a77314fb6b11"
+    },
+    "repo/schema/text/character-precomp.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/character-precomp.json",
+      "sha256": "a865e02ce69a90bcc4afbc7e25fcdb8047a471e9bd7cd6066ed903af6b135c69"
+    },
+    "repo/schema/text/character-shapes.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/character-shapes.json",
+      "sha256": "4e69614913dbaa0dd33f0cc7996e0eb36fa2a0e2b2344144639c39022ccee49c"
+    },
+    "repo/schema/text/font-list.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/font-list.json",
+      "sha256": "26284bdf3301876938320de61b211771ba2c52074e8c142e46ceb617302aa898"
+    },
+    "repo/schema/text/font.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/font.json",
+      "sha256": "852b0fe60cb55242a402957dd422f9f250fe592a00dbd34dcfb271e39f473380"
+    },
+    "repo/schema/text/text-alignment-options.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-alignment-options.json",
+      "sha256": "1a535e00c227573694ea3da3556a499347663b534293c2ad666263fe4aa385e4"
+    },
+    "repo/schema/text/text-data.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-data.json",
+      "sha256": "2ea4063f2f8688cad849dd65c4f4c11b9621875a8950f899d0dd3c10221ae92e"
+    },
+    "repo/schema/text/text-document-keyframe.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-document-keyframe.json",
+      "sha256": "12f8e3930b9c469d5b82e852d45b5f93be1efdfc45fab32d25f3e58d6f115f0c"
+    },
+    "repo/schema/text/text-document.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-document.json",
+      "sha256": "2247f286fb2c3fee2f7482462110f098ddc7b606ca80a1ae839b0673014b29a7"
+    },
+    "repo/schema/text/text-follow-path.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-follow-path.json",
+      "sha256": "d450706cbf6959528e09ee7c4bd2da100c4e55fa5b1a101a43d95c2d4fc22f7a"
+    },
+    "repo/schema/text/text-range-selector.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-range-selector.json",
+      "sha256": "531a0d4bf3fa2dcb67b823209dac6574235ec9fe665d5b242cb22923f860d384"
+    },
+    "repo/schema/text/text-range.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-range.json",
+      "sha256": "0da7c76a0192ccd3095645fb2d6d13ceeaa831de4b16f0a2b09374b187cc8d1d"
+    },
+    "repo/schema/text/text-style.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/text/text-style.json",
+      "sha256": "1913badabdc06d39ce96f1fe24cfa7a5cf6ae7572dff038444359b6c620d5267"
+    },
+    "repo/schema/values/bezier.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/values/bezier.json",
+      "sha256": "ccf70794876ee79614d1a86dd37b3dfcf4bf27b3ca3b5cb22a31c1782167d8b2"
+    },
+    "repo/schema/values/color.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/values/color.json",
+      "sha256": "a03b3085c7292d877b50d6058ba572a89bdf495860488eddc809ec0d78a0245a"
+    },
+    "repo/schema/values/data-url.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/values/data-url.json",
+      "sha256": "f40cb036943e93baa4247cf838dbe14515060044e974872612fd8edc16e2d78b"
+    },
+    "repo/schema/values/gradient.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/values/gradient.json",
+      "sha256": "39354b5bbc9feb5b82157f8a4e9f90aac1f265012727c33fd3568c71e595bca4"
+    },
+    "repo/schema/values/hexcolor.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/values/hexcolor.json",
+      "sha256": "8d3c5e6d4bc0e148af4b5e515b00e480edcf7f1a139838225b16c130db6846ce"
+    },
+    "repo/schema/values/int-boolean.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/values/int-boolean.json",
+      "sha256": "f72969a24a854681bd24bf10c0bd814ec021ea372760a1b3be63c72245059570"
+    },
+    "repo/schema/values/vector.json": {
+      "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/schema/values/vector.json",
+      "sha256": "cacb06e840dc7c9a771784ee6985695dcafdd79b23dab8716ec216c7ccaeb8a9"
+    },
+    "repo/SKILL.md": {
+      "url": "https://github.com/LottieFiles/dotlottie-web/blob/fa48788eb7d16887fe38b783da14fb6e394c2f63/SKILL.md",
+      "sha256": "48599fbb92c06c1d1b36c147252013df674d2d8eb3c9a91fb155273ada68df9c"
+    }
+  }
+}

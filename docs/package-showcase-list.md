@@ -96,7 +96,7 @@ the gallery today are marked *(legacy in gallery)*.
 | 49 | Paper.js (`paper`) ✅ built | 4 | 0.17 2026-11 | repo ✗lic | 100 | Vector path scripting, just revived. Docs are the paperjs.org source (tutorials, class reference, features, FAQ) pinned to its 0.17.0 release commit, since main already describes the unreleased 1.0, plus the library's README and CHANGELOG; the site's Examples and Showcase pages stay out. Pictures are painted in code. 156 examples |
 | 50 | **Leaflet** (`leaflet`) ✅ built | 4 | 2.0 beta 2026-11 | repo ✓ BSD-2 | 60 | `latest` is still 1.9.4 (2023-05); built on 2.0.0-beta.4. Tiles come from a pretend tile server in the page, so nothing is fetched |
 | 51 | Mosaic vgplot (`@uwdata/vgplot`) ✅ built | 4 | 0.35 2026-11 | repo ✓ BSD-3 | 60 | Cross-filtered plots on DuckDB-WASM. Docs are `docs/` in uwdata/mosaic at v0.35.0 plus the `data/` files they load; the examples gallery and `docs/public/specs` stay out. DuckDB-WASM's parquet and json readers are downloaded extensions, so the gallery decodes the bundled parquet with hyparquet |
-| 52 | dotLottie (`@lottiefiles/dotlottie-web`) | 4 | 0.83 2026-11 | README MIT | 30 | Lottie with state machines and themes; needs assets |
+| 52 | dotLottie (`@lottiefiles/dotlottie-web`) ✅ built | 4 | 0.83 2026-11 | site + repo ✓ MIT | 30 | Lottie with state machines, themes and slots, on a WASM renderer (CPU, WebGL2, worker). Docs are the docs.lottiefiles.com JS player v0.x and dotLottie format pages (no licence found, gitignored), the repo's READMEs and the CC BY lottie-docs format reference with its schema. Animations are the player repo's MIT test fixtures (`.lottie` files stored unpacked) or Lottie JSON written in code; several documented methods are absent in 0.83.2 (traps.md). 133 examples |
 | 53 | party.js (`party-js`) | 4 | 3.0 2026-11 | repo ✓ MIT | 15 | Confetti and sparkles from shapes, samplers and behaviours; v3 is a rewrite. Docs are `docs/src/content/docs` (13 pages). Thin |
 | 54 | HyperFrames (`hyperframes`, `@hyperframes/player`) | 4 | 0.9 2026-11 | repo ✓ Apache | 30 | HeyGen's HTML-to-video compositions: timelines, GSAP and CSS frame adapters, shader transitions. First release 2026-03. Docs are `docs/{concepts,guides,packages,sdk,reference}` (~90 pages); `docs/catalog`, `registry/` and `examples/` stay out. The renderer needs Chrome and ffmpeg, so in-page examples are limited to `<hyperframes-player>`; unverified that it plays without the render server |
 | 55 | Charming (`charmingjs`) | 4 | 0.1 2026-11 | repo ✓ MIT | 40 | Data-driven creative coding: flow API, canvas and WebGL/GLSL helpers, an ASCII terminal renderer in WASM. First release 2025-01. Docs are ~18 prose pages in `docs/`; `docs/examples` and `docs/gallery` stay out |
@@ -331,9 +331,10 @@ These are better as compact, text-output examples. Build them after the visual t
   TresJS (Vue), xyflow, tldraw, Excalidraw, kepler.gl, NgDiagram (Angular), Waveform
   Playlist v5 (React). React-first with a thin vanilla path: `@pmndrs/uikit`,
   `@ssgoi/core`; LikeC4 needs React at build time.
-- **Asset-dependent.** Rive, Lottie/dotLottie and Spark need content files (`.riv`,
-  `.lottie`, splats), as do model-viewer (glTF), NiiVue (NIfTI), That Open (IFC) and
-  SpessaSynth (`.sf2`, `.mid`). Use only assets the official docs ship or link.
+- **Asset-dependent.** Rive, Lottie and Spark need content files (`.riv`, `.json`,
+  splats), as do model-viewer (glTF), NiiVue (NIfTI), That Open (IFC) and
+  SpessaSynth (`.sf2`, `.mid`). Use only assets the official docs ship or link. dotLottie
+  used its player repo's MIT test fixtures and animations written in code as Lottie JSON.
 - **Model downloads.** MediaPipe and Transformers.js fetch models (megabytes to hundreds
   of megabytes) at run time: full views only, with a drawn stand-in in cards. WebLLM and
   wllama were skipped for their 100 MB–4 GB models.
