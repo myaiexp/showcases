@@ -79,6 +79,7 @@
 //   It returns the same schema for async refines, .catch(fn) and recursion.
 // - Never wrap stage.wait() in a promise a sync call may abandon: it rejects unhandled at
 //   dispose. Use new Promise((r) => stage.after(ms, r)) for pretend servers.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import './zod.css';
 
@@ -100,10 +101,10 @@ export interface Stage {
   readonly disposed: boolean;
   /** Sets the plain-English line under the scene. */
   say(text: string, tone?: Tone): void;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Calls `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`; rejects (ending a `play` script) when the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Runs `script` over and over until dispose. */
@@ -116,8 +117,6 @@ export interface Stage {
   onDispose(fn: () => void): void;
   dispose(): void;
 }
-
-const STOPPED = Symbol('stage disposed');
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
@@ -141,61 +140,32 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
   el.append(wrap);
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const intervals = new Set<ReturnType<typeof setInterval>>();
-  const waiters = new Set<(reason: unknown) => void>();
-  const cleanups: (() => void)[] = [];
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  const life = createLifecycle({
+    label: 'zod stage',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`zod stage ${what} failed`, err),
+  });
+  // Registered first, so it runs last: the example's own cleanups, then the wrapper.
+  life.onDispose(() => wrap.remove());
 
   const stage: Stage = {
     root,
     preview,
     bar,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     say(text, tone = 'info') {
       caption.textContent = text;
       caption.dataset['tone'] = tone;
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      intervals.add(id);
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) {
-          reject(STOPPED);
-          return;
-        }
-        const id = setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
-      });
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
     play(script) {
-      const run = async (): Promise<void> => {
-        while (!stage.disposed) await script(stage.wait);
-      };
-      run().catch((err: unknown) => {
-        if (err !== STOPPED && !stage.disposed) console.error('zod stage script failed', err);
+      life.play(async () => {
+        while (!life.disposed) await script(life.wait);
       });
     },
     cycle(items, ms, show, loop = preview) {
@@ -208,27 +178,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       if (loop && items.length > 1) stage.every(ms, () => at(i + 1));
       return at;
     },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      for (const id of timers) clearTimeout(id);
-      for (const id of intervals) clearInterval(id);
-      for (const reject of waiters) reject(STOPPED);
-      timers.clear();
-      intervals.clear();
-      waiters.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('zod stage cleanup failed', err);
-        }
-      }
-      wrap.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }

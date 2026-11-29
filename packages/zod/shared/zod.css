@@ -27,11 +27,6 @@
 .zd-bar:empty {
   display: none;
 }
-.zd-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .zd-bar input[type='text'] {
   font: inherit;
   background: var(--bg-surface);
