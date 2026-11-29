@@ -63,8 +63,10 @@
 //   exported. Use <linearGradient> in <Defs>, getThemeColors, and Items[level].
 // - createStage waits only for the bundled fonts: await a FontFace you add before rendering.
 import type { Infographic } from '@antv/infographic';
+import { createLifecycle } from '@/stage/lifecycle.ts';
+import { button, select } from '@/ui/controls.ts';
 import type { MountContext } from '@/types.ts';
-import { runCycle, STOPPED, type Step } from './cycle.ts';
+import { runCycle, type Step } from './cycle.ts';
 import { infographicReady } from './setup.ts';
 import './stage.css';
 
@@ -94,8 +96,10 @@ export interface Stage {
   say(text: string, tone?: Tone): void;
   /** Runs `steps` in order, holding each, and loops for ever (full view: with a pause button). */
   cycle(steps: readonly Step[], hold?: number): void;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until disposed. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms` unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`; rejects with STOPPED once the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** A titled text panel beside the box (full view only), or null in a card. */
@@ -120,6 +124,16 @@ const describe = (payload: unknown): string => {
 
 export async function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Promise<Stage> {
   const { preview } = ctx;
+  // Wired before the await, so an unmount while the fonts load still disposes the stage.
+  const life = createLifecycle({
+    label: 'infographic',
+    parent: ctx.signal,
+    // Only cycle() runs a script: say what stopped it, in the caption as well as the log.
+    onError(err, what) {
+      console.error(`infographic ${what} failed`, err);
+      if (what === 'script') stage.say(`Stopped: ${err instanceof Error ? err.message : String(err)}`, 'bad');
+    },
+  });
   await infographicReady();
   const wrap = document.createElement('div');
   wrap.className = preview ? 'ig-wrap ig-card' : 'ig-wrap ig-full';
@@ -145,22 +159,27 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
   }
   el.append(wrap);
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const intervals = new Set<ReturnType<typeof setInterval>>();
-  const waiters = new Set<(reason: unknown) => void>();
   const owned: Infographic[] = [];
-  const cleanups: (() => void)[] = [];
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  // Registered first, so it runs last: the example's own cleanups, then the infographics, then the wrapper.
+  life.onDispose(() => {
+    for (const ig of owned) {
+      try {
+        ig.destroy();
+      } catch (err) {
+        console.error('infographic destroy failed', err);
+      }
+    }
+    wrap.remove();
+  });
 
   const stage: Stage = {
     box,
     root,
     preview,
     bar,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     own(ig) {
       owned.push(ig);
@@ -173,38 +192,11 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
       caption.dataset['tone'] = tone;
     },
     cycle(steps, hold) {
-      runCycle(stage, steps, hold);
+      runCycle({ preview, say: stage.say, play: life.play, wait: life.wait, button: stage.button, get disposed() { return life.disposed; } }, steps, hold);
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      intervals.add(id);
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) {
-          reject(STOPPED);
-          return;
-        }
-        const id = setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
-      });
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
     side(title) {
       if (preview) return null;
       const panel = document.createElement('div');
@@ -220,54 +212,13 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
       root.append(panel);
       return pre;
     },
-    button(label, onClick) {
-      if (!bar) return null;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      b.addEventListener('click', onClick, { signal: abort.signal });
-      bar.append(b);
-      return b;
-    },
-    select(label, options, value, onChange) {
-      if (!bar) return null;
-      const wrapLabel = document.createElement('label');
-      wrapLabel.textContent = label;
-      const sel = document.createElement('select');
-      for (const o of options) sel.add(new Option(o, o, false, o === value));
-      sel.addEventListener('change', () => onChange(sel.value), { signal: abort.signal });
-      wrapLabel.append(sel);
-      bar.append(wrapLabel);
-      return sel;
-    },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      for (const id of timers) clearTimeout(id);
-      for (const id of intervals) clearInterval(id);
-      for (const reject of waiters) reject(STOPPED);
-      timers.clear();
-      intervals.clear();
-      waiters.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('infographic stage cleanup failed', err);
-        }
-      }
-      for (const ig of owned) {
-        try {
-          ig.destroy();
-        } catch (err) {
-          console.error('infographic destroy failed', err);
-        }
-      }
-      wrap.remove();
-    },
+    button: (label, onClick) => (bar ? button(bar, { label, onClick, signal: life.signal }) : null),
+    select: (label, options, value, onChange) =>
+      bar
+        ? select(bar, { label, options: options.map((o) => ({ value: o, label: o })), value, onChange, signal: life.signal }).input
+        : null,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }
