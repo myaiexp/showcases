@@ -15,6 +15,7 @@
 //   cleanup.
 import { Player, Story, registerAll, VUtils, type IPlayer, type IStory, type IStoryDSL } from '@visactor/vstory';
 import { h } from '@/ui/dom.ts';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { wireTransport, type Live } from './transport.ts';
 import './stage.css';
@@ -73,7 +74,7 @@ function ensureRegistered(): void {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   ensureRegistered();
-  const { preview, signal } = ctx;
+  const { preview } = ctx;
   const root = h('div', { class: `vs-stage ${preview ? 'vs-card' : 'vs-full'}` });
   const main = h('div', { class: 'vs-main' });
   const dom = h('div', { class: 'vs-story' });
@@ -93,12 +94,22 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   el.append(root);
 
   const owned = new Set<Releasable>();
-  const timers: number[] = [];
-  const disposers: (() => void)[] = [];
-  let disposed = false;
+  const life = createLifecycle({ label: 'VStory', parent: ctx.signal });
+  // Registered first, so it runs last: the example's own cleanups, then owned stories (newest
+  // first), then the root.
+  life.onDispose(() => {
+    for (const thing of [...owned].reverse()) {
+      try {
+        thing.release();
+      } catch (err) {
+        console.warn('VStory stage: release threw', err);
+      }
+    }
+    owned.clear();
+    root.remove();
+  });
   let live: Live | null = null;
   let hold = 2500;
-  let raf = 0;
 
   const setLive = (story: IStory, player: IPlayer, dsl: IStoryDSL | null): void => {
     live = { story, player, dsl };
@@ -111,17 +122,16 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     player.on('end', () => {
       const endAt = player.currentTime;
       const start = performance.now();
-      const step = (): void => {
-        if (disposed || live?.player !== player || player.state !== 'ended') return;
+      const stop = life.frame(() => {
+        if (live?.player !== player || player.state !== 'ended') return stop();
         const held = performance.now() - start;
         if (held >= hold) {
+          stop();
           restart();
           return;
         }
         player.tickTo(endAt + held);
-        raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
+      });
     });
   };
 
@@ -148,7 +158,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
 
   const stage: Stage = {
     preview,
-    signal,
+    signal: life.signal,
     dom,
     panel,
     root,
@@ -171,34 +181,10 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       player.play(0);
     },
     current: () => (live ? { story: live.story, player: live.player } : null),
-    every(ms, fn) {
-      timers.push(window.setInterval(() => !disposed && fn(), ms));
-    },
-    after(ms, fn) {
-      timers.push(window.setTimeout(() => !disposed && fn(), ms));
-    },
-    onDispose(fn) {
-      disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) fn();
-      for (const thing of [...owned].reverse()) {
-        try {
-          thing.release();
-        } catch (err) {
-          console.warn('VStory stage: release threw', err);
-        }
-      }
-      owned.clear();
-      root.remove();
-    },
+    every: (ms, fn) => void life.every(ms, () => fn()),
+    after: (ms, fn) => void life.after(ms, fn),
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   if (bar) wireTransport(bar, stage, () => live, restart);
   return stage;
