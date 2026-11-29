@@ -1,4 +1,6 @@
 // Control-bar inputs shared by the examples: buttons, selects, a log, a timer
+import * as ui from '@/ui/controls.ts';
+
 /** A row for an example's controls, placed above the viewer. Not used in previews. */
 export function controlBar(el: HTMLElement): HTMLDivElement {
   const bar = document.createElement('div');
@@ -16,23 +18,11 @@ export function controlBar(el: HTMLElement): HTMLDivElement {
 }
 
 export function button(bar: HTMLElement, label: string, onClick: () => void): HTMLButtonElement {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  bar.append(b);
-  return b;
+  return ui.button(bar, { label, onClick });
 }
 
 export function select(bar: HTMLElement, label: string, values: readonly string[], onChange: (v: string) => void): HTMLSelectElement {
-  const wrap = document.createElement('label');
-  Object.assign(wrap.style, { display: 'flex', gap: '6px', alignItems: 'center' });
-  const sel = document.createElement('select');
-  for (const v of values) sel.add(new Option(v, v));
-  sel.addEventListener('change', () => onChange(sel.value));
-  wrap.append(label, sel);
-  bar.append(wrap);
-  return sel;
+  return ui.select(bar, { label, options: values.map((v) => ({ value: v, label: v })), onChange }).input;
 }
 
 /** A monospace box for printing results, events or JSON below the viewer. */
