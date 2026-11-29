@@ -162,6 +162,7 @@
     "aframe": "1.8.0",
     "animejs": "^4.5.0",
     "cesium": "1.147.0",
+    "charmingjs": "0.1.0",
     "chart.js": "^4.6.1",
     "cobe": "2.0.1",
     "css-doodle": "0.69.0",
