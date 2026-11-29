@@ -1,5 +1,6 @@
 // Shared D3 mount: sized box, control bar, timers, card replays, teardown
 import * as d3 from 'd3';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { Cleanup, MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -30,10 +31,10 @@ export interface Stage {
   readonly alive: boolean;
   /** Stops `thing` on unmount (a d3.timer, d3.interval or force simulation). Returns it. */
   own<T extends Stoppable>(thing: T): T;
-  /** Calls `fn` every `ms` while mounted (i counts from 1); errors after unmount are dropped. */
-  every(ms: number, fn: (i: number) => unknown): void;
+  /** Calls `fn` every `ms` while mounted (i counts from 1); errors after unmount are dropped. Returns a cancel. */
+  every(ms: number, fn: (i: number) => unknown): () => void;
   /** Calls `fn` once after `ms` unless the mount is gone by then. */
-  after(ms: number, fn: () => unknown): void;
+  after(ms: number, fn: () => unknown): () => void;
   /** Runs `fn` on unmount, before D3's transitions and timers are stopped. */
   onCleanup(fn: () => void): void;
   /** A canvas at width × height, scaled for the screen's pixel ratio, appended to root. */
@@ -73,7 +74,7 @@ export async function createStage(
   setup: (stage: Stage) => unknown,
   options: StageOptions = {},
 ): Promise<Cleanup> {
-  const { preview, signal } = ctx;
+  const { preview } = ctx;
   const bar = preview ? null : controlBar(el);
   const root = document.createElement('div');
   root.className = preview ? 'd3-stage d3-stage-card' : 'd3-stage';
@@ -83,21 +84,29 @@ export async function createStage(
   root.style.height = `${height}px`;
   const width = Math.max(240, Math.round(root.clientWidth || (preview ? 280 : 720)));
 
-  let alive = true;
   let owned: Stoppable[] = [];
   let cleanups: (() => void)[] = [];
   let ghosts: Ghost[] = [];
-  const timers: ReturnType<typeof setTimeout>[] = [];
-  const quiet = (err: unknown): void => {
-    if (alive) console.error(err);
-  };
+  let timerCount = 0;
+  const life = createLifecycle({
+    label: 'd3 stage',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`d3 stage: ${what} failed`, err),
+  });
+  // Registered first, so it runs last: the example's cleanups, ghosts, owned things and
+  // transitions, then the boxes.
+  life.onDispose(() => {
+    teardown();
+    root.remove();
+    bar?.remove();
+  });
+  // A timer body may be async: its rejection counts as a failed timer, unless unmounted by then.
   const guard = (fn: () => unknown): void => {
-    if (!alive) return;
-    try {
-      const out = fn();
-      if (out instanceof Promise) out.catch(quiet);
-    } catch (err) {
-      quiet(err);
+    const out = fn();
+    if (out instanceof Promise) {
+      out.catch((err: unknown) => {
+        if (!life.disposed) console.error('d3 stage: timer failed', err);
+      });
     }
   };
 
@@ -107,20 +116,21 @@ export async function createStage(
     height,
     preview,
     bar,
-    signal,
+    signal: life.signal,
     get alive() {
-      return alive;
+      return !life.disposed;
     },
     own(thing) {
       owned.push(thing);
       return thing;
     },
     every(ms, fn) {
-      let i = 0;
-      timers.push(setInterval(() => guard(() => fn(++i)), ms));
+      timerCount++;
+      return life.every(ms, (i) => guard(() => fn(i + 1)));
     },
     after(ms, fn) {
-      timers.push(setTimeout(() => guard(fn), ms));
+      timerCount++;
+      return life.after(ms, () => guard(fn));
     },
     onCleanup(fn) {
       cleanups.push(fn);
@@ -139,18 +149,18 @@ export async function createStage(
       return { canvas, context };
     },
     ghost() {
-      const g = createGhost(root, () => alive);
+      const g = createGhost(root, () => !life.disposed);
       ghosts.push(g);
       return g;
     },
   };
 
-  const teardown = (): void => {
+  function teardown(): void {
     for (const fn of cleanups.reverse()) {
       try {
         fn();
       } catch (err) {
-        console.error(err);
+        console.error('d3 stage: cleanup failed', err);
       }
     }
     for (const g of ghosts) g.dispose();
@@ -158,7 +168,7 @@ export async function createStage(
       try {
         t.stop();
       } catch (err) {
-        console.error(err);
+        console.error('d3 stage: stop failed', err);
       }
     }
     interruptAll(root);
@@ -166,39 +176,31 @@ export async function createStage(
     cleanups = [];
     ghosts = [];
     root.replaceChildren();
-  };
-
-  const cleanup = (): void => {
-    alive = false;
-    for (const t of timers) clearInterval(t);
-    teardown();
-    root.remove();
-    bar?.remove();
-  };
+  }
 
   try {
     await setup(stage);
   } catch (err) {
-    cleanup();
+    life.dispose();
     throw err;
   }
   // A card that started no timer, loop or simulation of its own is rebuilt, which replays
   // its entering transitions.
-  if (preview && timers.length === 0 && owned.length === 0 && options.replay !== false) {
+  if (preview && timerCount === 0 && owned.length === 0 && options.replay !== false) {
     let busy = false;
-    timers.push(
-      setInterval(() => {
-        if (!alive || busy) return;
-        busy = true;
-        teardown();
-        Promise.resolve()
-          .then(() => setup(stage))
-          .catch(quiet)
-          .finally(() => {
-            busy = false;
-          });
-      }, options.replay ?? 6000),
-    );
+    life.every(options.replay ?? 6000, () => {
+      if (busy) return;
+      busy = true;
+      teardown();
+      Promise.resolve()
+        .then(() => setup(stage))
+        .catch((err: unknown) => {
+          if (!life.disposed) console.error('d3 stage: replay failed', err);
+        })
+        .finally(() => {
+          busy = false;
+        });
+    });
   }
-  return cleanup;
+  return life.dispose;
 }

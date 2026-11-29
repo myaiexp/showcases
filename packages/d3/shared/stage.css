@@ -27,11 +27,6 @@
 .d3-bar:empty {
   display: none;
 }
-.d3-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .d3-readout {
   margin: 8px 0 0;
   font-size: 12px;
