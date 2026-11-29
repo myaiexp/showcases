@@ -45,6 +45,7 @@
 // - `showPointerCursor` only matters for objects with a matching `on…Click` handler: the canvas gets a `clickable` class.
 // - `nodeCanvasObject` draws in graph coordinates under the zoom transform: divide pixel sizes
 //   (font size, line width) by `globalScale` to keep them constant on screen.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import type { ForceGraphGeneric } from 'force-graph';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -89,11 +90,13 @@ export interface Stage extends Pane {
   ghost(graph: AnyGraph): Ghost;
   /** Calls `frame(dt, t)` every animation frame (seconds) until dispose. */
   loop(frame: (dt: number, t: number) => void): void;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Calls `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   onDispose(fn: () => void): void;
+  /** Aborts on dispose: pass it to listeners and fetches. */
+  readonly signal: AbortSignal;
   readonly disposed: boolean;
   dispose(): void;
 }
@@ -149,12 +152,15 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  let raf = 0;
-  const timers: number[] = [];
-  const disposers: (() => void)[] = [];
   const owned = new Map<AnyGraph, () => void>();
   const paneOf = new Map<AnyGraph, Pane>();
-  let disposed = false;
+  const life = createLifecycle({ label: 'force-graph', parent: ctx.signal });
+  // Registered first, so it runs last: the example's own cleanups, then the graphs, then the box.
+  life.onDispose(() => {
+    for (const free of owned.values()) free();
+    owned.clear();
+    box.remove();
+  });
 
   const stage: Stage = {
     ...panes[0]!,
@@ -162,15 +168,16 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     preview,
     bar,
     box,
+    signal: life.signal,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     own(graph, pane = panes[0]!) {
       graph.width(pane.width).height(pane.height);
       // Cards have no pointer: skip the per-frame hover lookup until a ghost asks for it.
       if (preview) graph.enablePointerInteraction(false);
       // A mount that awaited can get here after unmount: free it at once.
-      if (disposed) queueMicrotask(() => freeGraph(graph, pane));
+      if (life.disposed) queueMicrotask(() => freeGraph(graph, pane));
       else owned.set(graph, () => freeGraph(graph, pane));
       paneOf.set(graph, pane);
       return graph;
@@ -183,45 +190,18 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     ghost(graph) {
       graph.enablePointerInteraction(true);
       const pane = paneOf.get(graph) ?? panes[0]!;
-      return createGhost(graph, pane.container, () => !disposed && owned.has(graph));
+      return createGhost(graph, pane.container, () => !life.disposed && owned.has(graph));
     },
     loop(frame) {
-      let last = performance.now();
-      const start = last;
-      const tick = (now: number): void => {
-        if (disposed) return;
-        const dt = Math.min(0.1, (now - last) / 1000);
-        last = now;
-        frame(dt, (now - start) / 1000);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+      // life.frame gives (t ms, dt s) unclamped, the first dt 0: swap the args, clamp dt.
+      const start = performance.now();
+      life.frame((t, dt) => frame(Math.min(0.1, dt), (t - start) / 1000));
     },
-    every(ms, fn) {
-      if (!disposed) timers.push(window.setInterval(fn, ms));
-    },
-    after(ms, fn) {
-      if (!disposed) timers.push(window.setTimeout(fn, ms));
-    },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) fn();
-      for (const free of owned.values()) free();
-      owned.clear();
-      box.remove();
-    },
+    every: life.every,
+    after: life.after,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
 

@@ -59,11 +59,6 @@
   padding: 0 0 10px;
   font-size: 13px;
 }
-.z3s-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .z3s-readout {
   margin: 8px 0 0;
   font-size: 12px;

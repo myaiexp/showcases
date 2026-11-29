@@ -50,6 +50,7 @@
 //   { offset, color } (fade with rgba). Coords and transforms pivot at the object's top left.
 // - Shadow.affectStroke defaults to false; use one new Shadow per object.
 import { Canvas, StaticCanvas } from 'fabric';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 
@@ -98,13 +99,13 @@ export interface Stage extends Pane {
   ghost(canvas: Canvas): Ghost;
   /** Calls `frame(dt, t)` every animation frame (seconds) until dispose. */
   loop(frame: (dt: number, t: number) => void): void;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Calls `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Runs an async card script again and again until dispose, with `gap` ms between runs. */
   repeat(script: () => Promise<unknown>, gap?: number): void;
-  /** Resolves after `ms` (rejects never; check `stage.disposed` after awaiting). */
+  /** Resolves after `ms`; rejects STOPPED on dispose, so await it inside `repeat` (which swallows that). */
   wait(ms: number): Promise<void>;
   onDispose(fn: () => void): void;
   readonly disposed: boolean;
@@ -166,11 +167,19 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  const rafs = new Set<number>();
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
   const owned = new Map<AnyCanvas, Pane>();
-  let disposed = false;
+  const life = createLifecycle({
+    label: 'fabric',
+    parent: ctx.signal,
+    onError: (err, what) =>
+      console.error(what === 'script' ? 'fabric card script failed' : 'fabric stage cleanup failed', err),
+  });
+  // Registered first, so it runs last: the example's own cleanups, then the canvases, then the box.
+  life.onDispose(() => {
+    for (const canvas of owned.keys()) freeCanvas(canvas);
+    owned.clear();
+    box.remove();
+  });
 
   const stage: Stage = {
     ...panes[0]!,
@@ -180,7 +189,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     bar,
     box,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     own(canvas, pane = panes[0]!) {
       if (opts.scene) {
@@ -189,83 +198,33 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         canvas.setViewportTransform([z, 0, 0, z, (pane.width - sw * z) / 2, (pane.height - sh * z) / 2]);
       }
       // A mount that awaited can get here after unmount: free it at once.
-      if (disposed) queueMicrotask(() => freeCanvas(canvas));
+      if (life.disposed) queueMicrotask(() => freeCanvas(canvas));
       else owned.set(canvas, pane);
       return canvas;
     },
     ghost(canvas) {
       const pane = owned.get(canvas) ?? panes[0]!;
-      return createGhost(canvas, pane.frame, () => !disposed && !canvas.disposed);
+      return createGhost(canvas, pane.frame, () => !life.disposed && !canvas.disposed);
     },
     loop(frame) {
-      let last = performance.now();
-      const start = last;
-      let id = 0;
-      const tick = (now: number): void => {
-        rafs.delete(id);
-        if (disposed) return;
-        const dt = Math.min(0.1, (now - last) / 1000);
-        last = now;
-        frame(dt, (now - start) / 1000);
-        id = requestAnimationFrame(tick);
-        rafs.add(id);
-      };
-      id = requestAnimationFrame(tick);
-      rafs.add(id);
+      // life.frame gives (t ms, dt s) unclamped, the first dt 0: swap the args, clamp dt.
+      const start = performance.now();
+      life.frame((t, dt) => frame(Math.min(0.1, dt), (t - start) / 1000));
     },
-    every(ms, fn) {
-      if (!disposed) timers.add(window.setInterval(fn, ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise((resolve) => stage.after(ms, resolve));
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
     repeat(script, gap = 600) {
-      const run = async (): Promise<void> => {
-        while (!disposed) {
-          try {
-            await script();
-          } catch (err) {
-            if (!disposed) console.error('fabric card script failed', err);
-            return;
-          }
-          await new Promise((r) => setTimeout(r, gap));
+      life.play(async () => {
+        while (!life.disposed) {
+          await script();
+          await life.wait(gap);
         }
-      };
-      void run();
+      });
     },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const id of rafs) cancelAnimationFrame(id);
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('fabric stage cleanup failed', err);
-        }
-      }
-      for (const canvas of owned.keys()) freeCanvas(canvas);
-      owned.clear();
-      box.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
 

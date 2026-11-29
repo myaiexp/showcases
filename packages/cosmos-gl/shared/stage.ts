@@ -1,4 +1,4 @@
-// Shared cosmos.gl stage: graph box, own GPU device, caption, controls (lifecycle from src/stage)
+// Shared cosmos.gl stage: graph box, own GPU device, caption, controls
 // Read shared/traps.md (cosmos.gl traps found while building the gallery) first.
 import type { Device } from '@luma.gl/core';
 import { luma } from '@luma.gl/core';

@@ -27,11 +27,6 @@
 .ig-bar:empty {
   display: none;
 }
-.ig-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .ig-scene {
   display: flex;
   gap: 12px;

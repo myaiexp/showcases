@@ -22,11 +22,6 @@
   padding: 0 0 10px;
   font-size: 13px;
 }
-.vg-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .vg-bindings {
   width: 100%;
   padding-top: 10px;

@@ -43,6 +43,8 @@
 // - plot.overflow 'visible' → 'hidden' does not clip again, so it cannot loop.
 // - Tooltips need a real pointer over the canvas: synthetic events and caxi hovers show none.
 import type Vizzu from 'vizzu';
+import { createLifecycle } from '@/stage/lifecycle.ts';
+import { button } from '@/ui/controls.ts';
 import type { MountContext } from '@/types.ts';
 import { vizzuReady } from './setup.ts';
 import { runStory, type Step, type StoryOptions } from './story.ts';
@@ -77,8 +79,10 @@ export interface Stage {
    * animating back to the state the story started from before each repeat.
    */
   story(chart: Vizzu, steps: readonly Step[], opts?: StoryOptions): void;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until disposed. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms` unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`; rejects when the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Adds a text panel beside the chart (full view only); returns its <pre>, or null in a card. */
@@ -89,10 +93,20 @@ export interface Stage {
   dispose(): void;
 }
 
-export const STOPPED = Symbol('stage disposed');
+export { STOPPED } from '@/stage/lifecycle.ts';
 
 export async function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Promise<Stage> {
   const { preview } = ctx;
+  // Wired before the await, so an unmount while the WASM loads still disposes the stage.
+  const life = createLifecycle({
+    label: 'vizzu',
+    parent: ctx.signal,
+    // Only story() runs a script: say what stopped it, in the caption as well as the log.
+    onError(err, what) {
+      console.error(`vizzu ${what === 'script' ? 'story' : `stage ${what}`} failed`, err);
+      if (what === 'script') stage.say(`The story stopped: ${err instanceof Error ? err.message : String(err)}`, 'bad');
+    },
+  });
   await vizzuReady();
   const wrap = document.createElement('div');
   wrap.className = preview ? 'vz-wrap vz-card' : 'vz-wrap vz-full';
@@ -118,22 +132,27 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
   }
   el.append(wrap);
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const intervals = new Set<ReturnType<typeof setInterval>>();
-  const waiters = new Set<(reason: unknown) => void>();
   const charts: Vizzu[] = [];
-  const cleanups: (() => void)[] = [];
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  // Registered first, so it runs last: the example's own cleanups, then the charts, then the wrapper.
+  life.onDispose(() => {
+    for (const chart of charts) {
+      try {
+        chart.detach();
+      } catch (err) {
+        console.error('vizzu detach failed', err);
+      }
+    }
+    wrap.remove();
+  });
 
   const stage: Stage = {
     element,
     root,
     preview,
     bar,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     own(chart) {
       charts.push(chart);
@@ -144,42 +163,11 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
       caption.dataset['tone'] = tone;
     },
     story(chart, steps, storyOpts = {}) {
-      runStory(stage, chart, steps, storyOpts).catch((err: unknown) => {
-        if (err === STOPPED || stage.disposed) return;
-        console.error('vizzu story failed', err);
-        stage.say(`The story stopped: ${err instanceof Error ? err.message : String(err)}`, 'bad');
-      });
+      life.play(() => runStory(stage, chart, steps, storyOpts));
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      intervals.add(id);
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) {
-          reject(STOPPED);
-          return;
-        }
-        const id = setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
-      });
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
     side() {
       if (preview) return null;
       const panel = document.createElement('div');
@@ -189,43 +177,9 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
       root.append(panel);
       return pre;
     },
-    button(label, onClick) {
-      if (!bar) return null;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      b.addEventListener('click', onClick, { signal: abort.signal });
-      bar.append(b);
-      return b;
-    },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      for (const id of timers) clearTimeout(id);
-      for (const id of intervals) clearInterval(id);
-      for (const reject of waiters) reject(STOPPED);
-      timers.clear();
-      intervals.clear();
-      waiters.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('vizzu stage cleanup failed', err);
-        }
-      }
-      for (const chart of charts) {
-        try {
-          chart.detach();
-        } catch (err) {
-          console.error('vizzu detach failed', err);
-        }
-      }
-      wrap.remove();
-    },
+    button: (label, onClick) => (bar ? button(bar, { label, onClick, signal: life.signal }) : null),
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }

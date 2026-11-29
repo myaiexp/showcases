@@ -3,8 +3,10 @@
 // Coordinates are px inside the stage's root. Events go to the target element only (see
 // the trap list in stage.ts for why never to the document).
 
+import { STOPPED } from '@/stage/lifecycle.ts';
+
 /** Thrown by the stage's `wait` and the ghost's moves after dispose; `play` swallows it. */
-export const STOPPED = Symbol('stage stopped');
+export { STOPPED };
 
 export type Point = { x: number; y: number };
 type Target = Element | Point;

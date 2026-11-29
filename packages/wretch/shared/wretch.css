@@ -27,11 +27,6 @@
 .wr-bar:empty {
   display: none;
 }
-.wr-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .wr-bar input[type='text'] {
   font: inherit;
   background: var(--bg-surface);

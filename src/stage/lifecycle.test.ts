@@ -263,10 +263,20 @@ describe('onDispose / dispose', () => {
     expect(life.disposed).toBe(true);
   });
 
-  it('an already-aborted parent disposes during creation', () => {
+  it('an already-aborted parent disposes on the next microtask, after synchronous setup', async () => {
     const parent = new AbortController();
     parent.abort();
-    expect(createLifecycle({ label: 'test', parent: parent.signal }).disposed).toBe(true);
+    const life = createLifecycle({ label: 'test', parent: parent.signal });
+    // The stage finishes wiring first: a callback reading a later const, and an abort
+    // listener added after creation, both see the dispose as if the abort came a tick later.
+    expect(life.disposed).toBe(false);
+    const order: string[] = [];
+    life.onDispose(() => order.push(`cleanup reads ${stage.name}`));
+    const stage = { name: 'stage' };
+    life.signal.addEventListener('abort', () => order.push('abort listener'));
+    await Promise.resolve();
+    expect(life.disposed).toBe(true);
+    expect(order).toEqual(['abort listener', 'cleanup reads stage']);
   });
 
   it('a parent aborted during an await after creation leaves it disposed', async () => {

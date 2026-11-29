@@ -1,7 +1,12 @@
 // Full-view inputs for dotLottie examples: sliders, selects, buttons, logs
+import {
+  button as coreButton,
+  color as coreColor,
+  select as coreSelect,
+  slider as coreSlider,
+  toggle,
+} from '@/ui/controls.ts';
 import type { Stage } from './stage.ts';
-
-const ROW = 'display:flex;gap:6px;align-items:center;font-size:13px';
 
 /** A range input in the control bar. Null in cards. */
 export function slider(
@@ -15,24 +20,7 @@ export function slider(
   format: (v: number) => string = String,
 ): HTMLInputElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const text = document.createElement('span');
-  text.style.cssText = 'font-variant-numeric:tabular-nums;min-width:9ch';
-  const input = document.createElement('input');
-  Object.assign(input, { type: 'range', min: String(min), max: String(max), step: String(step) });
-  input.value = String(value);
-  const show = (): void => {
-    text.textContent = `${label} ${format(Number(input.value))}`;
-  };
-  input.addEventListener('input', () => {
-    show();
-    onInput(Number(input.value));
-  });
-  show();
-  wrap.append(text, input);
-  stage.bar.append(wrap);
-  return input;
+  return coreSlider(stage.bar, { label, min, max, step, value, format, onInput }).input;
 }
 
 export function select<T extends string>(
@@ -43,53 +31,23 @@ export function select<T extends string>(
   value: T = options[0]!,
 ): HTMLSelectElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const sel = document.createElement('select');
-  for (const o of options) sel.add(new Option(o, o));
-  sel.value = value;
-  sel.addEventListener('change', () => onChange(sel.value as T));
-  wrap.append(label, sel);
-  stage.bar.append(wrap);
-  return sel;
+  return coreSelect(stage.bar, { label, options: options.map((o) => ({ value: o, label: o })), value, onChange }).input;
 }
 
 export function checkbox(stage: Stage, label: string, checked: boolean, onChange: (v: boolean) => void): HTMLInputElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.checked = checked;
-  input.addEventListener('change', () => onChange(input.checked));
-  wrap.append(input, label);
-  stage.bar.append(wrap);
-  return input;
+  return toggle(stage.bar, { label, checked, onChange }).input;
 }
 
 export function button(stage: Stage, label: string, onClick: () => void): HTMLButtonElement | null {
   if (!stage.bar) return null;
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'btn';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  stage.bar.append(b);
-  return b;
+  return coreButton(stage.bar, { label, onClick });
 }
 
 /** A colour input in the control bar. Null in cards. */
 export function color(stage: Stage, label: string, value: string, onInput: (hex: string) => void): HTMLInputElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const input = document.createElement('input');
-  input.type = 'color';
-  input.value = value;
-  input.addEventListener('input', () => onInput(input.value));
-  wrap.append(label, input);
-  stage.bar.append(wrap);
-  return input;
+  return coreColor(stage.bar, { label, value, onInput }).input;
 }
 
 /** A line of monospace text under the canvas in the full view; null in cards. */

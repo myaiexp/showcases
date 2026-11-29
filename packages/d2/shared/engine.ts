@@ -1,4 +1,5 @@
 // One D2.js engine per page: loads the WASM worker once, runs calls in turn
+import { STOPPED } from '@/stage/lifecycle.ts';
 import type { CompileOptions, CompileRequest, CompileResponse, D2 as D2Class, Diagram, RenderOptions } from '@terrastruct/d2';
 
 /**
@@ -28,8 +29,8 @@ type Instance = D2Class & {
   jsVersion(): Promise<string>;
 };
 
-/** Rejection for a call whose stage was disposed before the call's turn came. */
-export const STOPPED = new Error('stopped');
+/** Rejection for a call whose stage was disposed before the call's turn came (the core's STOPPED). */
+export { STOPPED };
 
 // A worker that has not answered for this long is taken as stuck (a layout that never
 // ends): it is terminated and the next call starts a fresh one.

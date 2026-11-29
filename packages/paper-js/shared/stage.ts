@@ -4,6 +4,7 @@
 // `const scope = new paper.PaperScope(); scope.setup(stage.canvas); stage.own(scope);`, then the
 // drawing in scene units, then `return stage.dispose`. Traps are in shared/traps.md; read them first.
 import paper from 'paper';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 
@@ -44,10 +45,10 @@ export interface Stage {
   /** Runs `fn` with the stage's scope active (DOM callbacks, promises). */
   run<T>(fn: () => T): T;
   /** Calls `fn` every `ms` with the scope active, until dispose. */
-  every(ms: number, fn: () => void): void;
+  every(ms: number, fn: () => void): () => void;
   /** Calls `fn` once after `ms` with the scope active, unless disposed first. */
-  after(ms: number, fn: () => void): void;
-  /** Resolves after `ms` (never rejects; check `stage.disposed` after awaiting). */
+  after(ms: number, fn: () => void): () => void;
+  /** Resolves after `ms` with the scope active; rejects STOPPED on dispose, so await it inside `repeat`. */
   wait(ms: number): Promise<void>;
   /** Runs an async card script again and again until dispose, `gap` ms apart. */
   repeat(script: () => Promise<unknown>, gap?: number): void;
@@ -90,10 +91,18 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
   const scopes: paper.PaperScope[] = [];
-  let disposed = false;
+  const life = createLifecycle({
+    label: 'paper',
+    parent: ctx.signal,
+    onError: (err, what) =>
+      console.error(what === 'script' ? 'paper card script failed' : 'paper stage cleanup failed', err),
+  });
+  // Registered first, so it runs last: the example's own cleanups, then the scopes, then the box.
+  life.onDispose(() => {
+    for (const scope of scopes.splice(0)) freeScope(scope);
+    box.remove();
+  });
   const activate = (): void => scopes[0]?.activate();
 
   const stage: Stage = {
@@ -106,10 +115,10 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     bar,
     box,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     own(scope) {
-      if (disposed) {
+      if (life.disposed) {
         queueMicrotask(() => freeScope(scope));
         return scope;
       }
@@ -124,69 +133,39 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return scope;
     },
     ghost(view) {
-      return createGhost(view, frame, () => !disposed, stage.onDispose);
+      return createGhost(view, frame, () => !life.disposed, stage.onDispose);
     },
     run(fn) {
       activate();
       return fn();
     },
-    every(ms, fn) {
-      if (disposed) return;
-      timers.add(window.setInterval(() => {
+    // Timers and awaits lose the active scope, so each one activates it before the example's code.
+    every: (ms, fn) =>
+      life.every(ms, () => {
         activate();
         fn();
-      }, ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
+      }),
+    after: (ms, fn) =>
+      life.after(ms, () => {
         activate();
         fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise((resolve) => stage.after(ms, resolve));
+      }),
+    async wait(ms) {
+      await life.wait(ms);
+      activate();
     },
     repeat(script, gap = 600) {
-      const run = async (): Promise<void> => {
-        while (!disposed) {
-          try {
-            activate();
-            await script();
-          } catch (err) {
-            if (!disposed) console.error('paper card script failed', err);
-            return;
-          }
+      life.play(async () => {
+        while (!life.disposed) {
+          activate();
+          await script();
           await stage.wait(gap);
         }
-      };
-      void run();
+      });
     },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('paper stage cleanup failed', err);
-        }
-      }
-      for (const scope of scopes.splice(0)) freeScope(scope);
-      box.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
 

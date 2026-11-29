@@ -1,5 +1,6 @@
 // Full-view panel controls: sliders, selects, toggles, colour lists, presets
 import { h } from '@/ui/dom.ts';
+import * as core from '@/ui/controls.ts';
 
 const fmt = (v: number, step: number): string =>
   step >= 1 ? String(Math.round(v)) : v.toFixed(step >= 0.1 ? 1 : step >= 0.01 ? 2 : 3);
@@ -32,28 +33,34 @@ export interface Range {
   value: number;
 }
 
+/**
+ * Puts a core control into the panel's 3-column grid (label, input, output): the label first,
+ * and an empty <output> filler after every control that has none of its own.
+ */
+function row(wrap: HTMLLabelElement, label: string): void {
+  wrap.classList.add('vs-row-ctl');
+  const name = wrap.querySelector('.ctl-name');
+  if (name instanceof HTMLElement) {
+    name.title = label;
+    wrap.prepend(name);
+  }
+  if (!wrap.querySelector('output')) wrap.append(h('output'));
+}
+
 export function slider(panel: Panel, label: string, range: Range, onInput: (v: number) => void): Row<number> {
   if (!panel) return noRow;
   const step = range.step ?? (range.max - range.min > 20 ? 1 : 0.01);
-  const input = h('input', {
-    type: 'range',
-    min: String(range.min),
-    max: String(range.max),
-    step: String(step),
-    value: String(range.value),
+  const c = core.slider(panel, {
+    label,
+    min: range.min,
+    max: range.max,
+    step,
+    value: range.value,
+    format: (v) => fmt(v, step),
+    onInput,
   });
-  const out = h('output', {}, fmt(range.value, step));
-  input.addEventListener('input', () => {
-    out.textContent = fmt(input.valueAsNumber, step);
-    onInput(input.valueAsNumber);
-  });
-  panel.append(h('label', { class: 'vs-row-ctl' }, h('span', { title: label }, label), input, out));
-  return {
-    set(v) {
-      input.value = String(v);
-      out.textContent = fmt(v, step);
-    },
-  };
+  row(c.wrap, label);
+  return { set: c.set };
 }
 
 export function select<T extends string>(
@@ -64,29 +71,24 @@ export function select<T extends string>(
   onChange: (v: T) => void,
 ): Row<T> {
   if (!panel) return noRow;
-  const el = h('select', {}, ...options.map((o) => h('option', { value: o }, o)));
-  el.value = value;
-  el.addEventListener('change', () => onChange(el.value as T));
-  panel.append(h('label', { class: 'vs-row-ctl' }, h('span', { title: label }, label), el, h('output')));
-  return { set: (v) => void (el.value = v) };
+  const c = core.select<T>(panel, { label, options: options.map((o) => ({ value: o, label: o })), value, onChange });
+  row(c.wrap, label);
+  return { set: c.set };
 }
 
 export function toggle(panel: Panel, label: string, checked: boolean, onChange: (on: boolean) => void): Row<boolean> {
   if (!panel) return noRow;
-  const input = h('input', { type: 'checkbox' });
-  input.checked = checked;
-  input.addEventListener('change', () => onChange(input.checked));
-  panel.append(h('label', { class: 'vs-row-ctl' }, h('span', { title: label }, label), input, h('output')));
-  return { set: (v) => void (input.checked = v) };
+  const c = core.toggle(panel, { label, checked, onChange });
+  row(c.wrap, label);
+  return { set: c.set };
 }
 
 /** One colour picker; values are '#rrggbb' strings, as the docs write colours. */
 export function colour(panel: Panel, label: string, value: string, onInput: (v: string) => void): Row<string> {
   if (!panel) return noRow;
-  const input = h('input', { type: 'color', value: value.slice(0, 7) });
-  input.addEventListener('input', () => onInput(input.value));
-  panel.append(h('label', { class: 'vs-row-ctl' }, h('span', { title: label }, label), input, h('output')));
-  return { set: (v) => void (input.value = v.slice(0, 7)) };
+  const c = core.color(panel, { label, value: value.slice(0, 7), onInput });
+  row(c.wrap, label);
+  return { set: (v) => c.set(v.slice(0, 7)) };
 }
 
 /**

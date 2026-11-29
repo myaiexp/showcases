@@ -1,6 +1,7 @@
 // Shared Plotly stage: sized graph div, dark template, card loop, resize, teardown
 import Plotly from 'plotly.js';
 import type { Config, PlotlyHTMLElement, Template } from 'plotly.js';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';
 import { darkTemplate } from './theme.ts';
@@ -79,8 +80,9 @@ export interface Stage {
    * so it never fights the full view's controls.
    */
   every(ms: number, fn: (i: number) => void): void;
-  /** Registers a teardown that runs before the plot is purged. */
+  /** Registers a teardown (last registered runs first) that runs before the plot is purged. */
   onDispose(fn: () => void): void;
+  readonly disposed: boolean;
   /** Purges the plot, frees its WebGL contexts and removes everything the stage added. */
   dispose(): void;
 }
@@ -93,24 +95,30 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   div.style.height = `${preview ? (opts.previewHeight ?? 200) : (opts.height ?? 480)}px`;
   el.append(div);
 
-  const stops: (() => void)[] = [];
   let animated = false;
-  let disposed = false;
-
-  const every = (ms: number, fn: (i: number) => void): void => {
-    animated = true;
-    let i = 0;
-    const timer = setInterval(() => {
-      if (!disposed) fn(++i);
-    }, ms);
-    stops.push(() => clearInterval(timer));
-  };
+  const life = createLifecycle({
+    label: 'plotly-js stage',
+    parent: ctx.signal,
+    onError(err, what) {
+      const names: Record<string, string> = { timer: 'a timed step', cleanup: 'a teardown' };
+      console.error(`plotly-js stage: ${names[what] ?? what} failed`, err);
+    },
+  });
+  // Registered first, so it runs last: the example's own teardowns, then the plot is
+  // purged, then the WebGL contexts it left behind are lost.
+  life.onDispose(() => {
+    const canvases = [...div.querySelectorAll('canvas')];
+    Plotly.purge(div);
+    for (const canvas of canvases) loseContext(canvas);
+    div.remove();
+    bar?.remove();
+  });
 
   // A card whose example never animates gets a slow wipe, started once the first frame
   // has had time to draw.
   if (preview) {
-    const first = setTimeout(() => {
-      if (animated || disposed) return;
+    life.after(400, () => {
+      if (animated) return;
       const wipe = (): void => {
         div.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], {
           duration: 1400,
@@ -118,12 +126,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         });
       };
       wipe();
-      const timer = setInterval(wipe, 4800);
-      stops.push(() => clearInterval(timer));
-    }, 400);
-    stops.push(() => clearTimeout(first));
+      life.every(4800, wipe);
+    });
   } else {
     // The graph follows its box: Plots.resize re-reads the div's size (autosize).
+    // A debounce on one rAF, not a loop, so it stays here beside the observer.
     let frame = 0;
     let lastWidth = 0;
     const ro = new ResizeObserver(() => {
@@ -137,7 +144,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       });
     });
     ro.observe(div);
-    stops.push(() => {
+    life.onDispose(() => {
       cancelAnimationFrame(frame);
       ro.disconnect();
     });
@@ -152,24 +159,16 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       ? { displayModeBar: false, displaylogo: false, scrollZoom: false, showSendToCloud: false }
       : { displaylogo: false, showSendToCloud: false },
     bar,
-    every,
-    onDispose: (fn) => stops.push(fn),
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const stop of stops.splice(0)) {
-        try {
-          stop();
-        } catch (err) {
-          console.error('plotly-js stage: a teardown failed', err);
-        }
-      }
-      const canvases = [...div.querySelectorAll('canvas')];
-      Plotly.purge(div);
-      for (const canvas of canvases) loseContext(canvas);
-      div.remove();
-      bar?.remove();
+    every(ms, fn) {
+      animated = true;
+      // The gallery's loops count from 1; the core counts from 0.
+      life.every(ms, (i) => fn(i + 1));
     },
+    onDispose: life.onDispose,
+    get disposed() {
+      return life.disposed;
+    },
+    dispose: life.dispose,
   };
 }
 

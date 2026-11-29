@@ -4,6 +4,8 @@
 // controls. Previews skip panels (cards take no pointer input), so call this only when
 // !ctx.preview. Everything is removed with the panel element.
 
+import * as core from '@/ui/controls.ts';
+
 export interface Panel {
   /** The panel element, already appended to the mount element. */
   el: HTMLElement;
@@ -17,7 +19,12 @@ export interface Panel {
   row(): void;
 }
 
-const decimals = (step: number): number => (step >= 1 ? 0 : Math.min(4, String(step).split('.')[1]?.length ?? 2));
+/** Panel layout over a core control: the label's own inline spacing, and a tabular readout. */
+const tidy = (wrap: HTMLLabelElement): void => {
+  Object.assign(wrap.style, { display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' });
+  const out = wrap.querySelector('output');
+  if (out) Object.assign(out.style, { minWidth: '3.5em', fontVariantNumeric: 'tabular-nums' });
+};
 
 export function createPanel(el: HTMLElement): Panel {
   const panel = document.createElement('div');
@@ -42,59 +49,29 @@ export function createPanel(el: HTMLElement): Panel {
   };
   row();
 
-  const labelled = (text: string): HTMLLabelElement => {
-    const label = document.createElement('label');
-    Object.assign(label.style, { display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' });
-    label.append(text);
-    current.append(label);
-    return label;
-  };
-
   return {
     el: panel,
     row,
     slider(label, min, max, step, value, onInput) {
-      const wrap = labelled(label);
-      const input = document.createElement('input');
-      const out = document.createElement('output');
-      Object.assign(input, { type: 'range', min: String(min), max: String(max), step: String(step), value: String(value) });
-      input.style.accentColor = 'var(--accent)';
-      out.style.minWidth = '3.5em';
-      out.style.fontVariantNumeric = 'tabular-nums';
-      out.textContent = value.toFixed(decimals(step));
-      input.addEventListener('input', () => {
-        const v = Number(input.value);
-        out.textContent = v.toFixed(decimals(step));
-        onInput(v);
-      });
-      wrap.append(input, out);
-      return input;
+      const c = core.slider(current, { label, min, max, step, value, onInput });
+      c.input.style.accentColor = 'var(--accent)';
+      return tidy(c.wrap), c.input;
     },
     select(label, options, value, onChange) {
-      const wrap = labelled(label);
-      const sel = document.createElement('select');
-      for (const o of options) sel.add(new Option(o, o, o === value, o === value));
-      sel.addEventListener('change', () => onChange(sel.value as (typeof options)[number]));
-      wrap.append(sel);
-      return sel;
+      const c = core.select<(typeof options)[number]>(current, {
+        label,
+        options: options.map((o) => ({ value: o, label: o })),
+        value,
+        onChange,
+      });
+      return tidy(c.wrap), c.input;
     },
     button(label, onClick) {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', onClick);
-      current.append(b);
-      return b;
+      return core.button(current, { label, onClick });
     },
     check(label, checked, onChange) {
-      const wrap = labelled('');
-      const input = document.createElement('input');
-      input.type = 'checkbox';
-      input.checked = checked;
-      input.addEventListener('change', () => onChange(input.checked));
-      wrap.prepend(input);
-      wrap.append(label);
-      return input;
+      const c = core.toggle(current, { label, checked, onChange });
+      return tidy(c.wrap), c.input;
     },
     readout(text = '') {
       const span = document.createElement('span');

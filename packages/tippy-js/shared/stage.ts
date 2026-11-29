@@ -43,8 +43,9 @@
 //   demonstrates delay hovers with the ghost instead of calling show().
 // - Destroy instances before their reference elements leave the page: `stage.own(...)`
 //   destroys everything it holds, in reverse order, before the scene is removed.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
-import { createGhost, STOPPED, type Ghost } from './ghost.ts';
+import { createGhost, type Ghost } from './ghost.ts';
 
 export interface StageOptions {
   /** Height of the full view's scene in px. Cards are always 200px tall. */
@@ -67,10 +68,13 @@ export interface Stage {
   readonly ghost: Ghost;
   /** Destroys `item` (an instance, an array of them, a singleton, a delegate) on dispose. */
   own<T extends Destroyable | readonly Destroyable[]>(item: T): T;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Calls `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
+  /** Aborts when the stage is disposed. */
+  readonly signal: AbortSignal;
+  readonly disposed: boolean;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Runs `script` over and over until dispose; `wait` throws once the stage is gone. */
   play(script: (wait: (ms: number) => Promise<void>) => Promise<void>): void;
   /** Resolves after `ms`; rejects (stopping a `play` script) when the stage is disposed. */
@@ -79,7 +83,7 @@ export interface Stage {
   dispose(): void;
 }
 
-export { STOPPED };
+export { STOPPED } from '@/stage/lifecycle.ts';
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
@@ -118,31 +122,22 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
 
   const owned: Destroyable[] = [];
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
-  const waiters = new Set<() => void>();
-  let disposed = false;
   let ghost: Ghost | null = null;
-
-  const wait = (ms: number): Promise<void> =>
-    new Promise((resolve, reject) => {
-      if (disposed) return reject(STOPPED);
-      const stop = (): void => reject(STOPPED);
-      waiters.add(stop);
-      const t = window.setTimeout(() => {
-        timers.delete(t);
-        waiters.delete(stop);
-        resolve();
-      }, ms);
-      timers.add(t);
-    });
+  const life = createLifecycle({ label: 'tippy-js', parent: ctx.signal });
+  // Registered first, so it runs last: the example's cleanups, then the owned tips (newest
+  // first, while their reference elements are still on the page), then the pointer and scene.
+  life.onDispose(() => {
+    for (const item of owned.splice(0).reverse()) item.destroy();
+    ghost?.remove();
+    outer.remove();
+  });
 
   const stage: Stage = {
     root,
     preview,
     bar,
     get ghost() {
-      ghost ??= createGhost(root, wait, () => disposed);
+      ghost ??= createGhost(root, life.wait, () => life.disposed);
       return ghost;
     },
     own(item) {
@@ -150,42 +145,20 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       else owned.push(item as Destroyable);
       return item;
     },
-    every(ms, fn) {
-      timers.add(window.setInterval(fn, ms));
+    signal: life.signal,
+    get disposed() {
+      return life.disposed;
     },
-    after(ms, fn) {
-      const t = window.setTimeout(() => {
-        timers.delete(t);
-        fn();
-      }, ms);
-      timers.add(t);
-    },
+    every: life.every,
+    after: life.after,
     play(script) {
-      const run = async (): Promise<void> => {
-        while (!disposed) await script(wait);
-      };
-      run().catch((err: unknown) => {
-        if (err !== STOPPED) throw err;
+      life.play(async () => {
+        while (!life.disposed) await script(life.wait);
       });
     },
-    wait,
-    onDispose(fn) {
-      disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const t of timers) {
-        clearTimeout(t);
-        clearInterval(t);
-      }
-      for (const stop of waiters) stop();
-      for (const fn of disposers.splice(0)) fn();
-      for (const item of owned.splice(0).reverse()) item.destroy();
-      ghost?.remove();
-      outer.remove();
-    },
+    wait: life.wait,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }

@@ -4,6 +4,7 @@
 // effects as `stage.own(confetti(target, { canvas: stage.canvas, ... }))`, and returns
 // `stage.dispose`. Traps are in shared/traps.md.
 import type { Effect } from 'party-js';
+import { createLifecycle, isStopped } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 
@@ -56,9 +57,9 @@ export interface Stage {
   ghost: Ghost;
   /** A caption line under the scene (also shown in cards, small). */
   say(text: string, tone?: 'info' | 'warn'): void;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
-  /** Resolves after `ms` (never rejects; check `stage.disposed` after awaiting). */
+  every(ms: number, fn: () => void): () => void;
+  after(ms: number, fn: () => void): () => void;
+  /** Resolves after `ms`; never settles once the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Runs an async card script again and again until dispose, `gap` ms apart. */
   repeat(script: () => Promise<unknown>, gap?: number): void;
@@ -111,19 +112,26 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
   const live = new Set<Effect>();
-  let disposed = false;
-
-  const guard = (fn: () => void) => (): void => {
-    if (disposed) return;
-    try {
-      fn();
-    } catch (err) {
-      console.error('party-js example timer failed', err);
-    }
-  };
+  const life = createLifecycle({
+    label: 'party-js',
+    parent: ctx.signal,
+    onError: (err, what) =>
+      console.error(
+        what === 'script'
+          ? 'party-js card script failed'
+          : what === 'cleanup'
+            ? 'party-js stage cleanup failed'
+            : 'party-js example timer failed',
+        err,
+      ),
+  });
+  // Registered first, so it runs last, after the example's own cleanups.
+  life.onDispose(() => {
+    // A provided canvas keeps its animation loop and ResizeObserver until its last effect ends.
+    stage.stopAll();
+    box.remove();
+  });
 
   const stage: Stage = {
     canvas,
@@ -135,10 +143,10 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     bar,
     box,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     own(effect) {
-      if (disposed) {
+      if (life.disposed) {
         effect.stop();
         return effect;
       }
@@ -183,73 +191,26 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       caption.textContent = text;
       caption.style.color = tone === 'warn' ? 'var(--orange, #f0a040)' : 'var(--fg-2)';
     },
-    every(ms, fn) {
-      if (disposed) return;
-      timers.add(window.setInterval(guard(fn), ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        guard(fn)();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise((resolve) => {
-        if (disposed) resolve();
-        else {
-          const id = window.setTimeout(() => {
-            timers.delete(id);
-            resolve();
-          }, ms);
-          timers.add(id);
+    every: life.every,
+    after: life.after,
+    // Never settles once stopped (it used to resolve at once or hang), not rejects: an example
+    // awaits it in a click handler (pause-skips-time), where a rejection would go unhandled.
+    wait: (ms) => life.wait(ms).catch((e: unknown) => (isStopped(e) ? new Promise<void>(() => {}) : Promise.reject(e))),
+    repeat(script, gap = 600) {
+      life.play(async () => {
+        while (!life.disposed) {
+          await script();
+          await life.wait(gap);
         }
       });
     },
-    repeat(script, gap = 600) {
-      const run = async (): Promise<void> => {
-        while (!disposed) {
-          try {
-            await script();
-          } catch (err) {
-            if (!disposed) console.error('party-js card script failed', err);
-            return;
-          }
-          await stage.wait(gap);
-        }
-      };
-      void run();
-    },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      timers.clear();
-      for (const fn of disposers.splice(0)) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('party-js stage cleanup failed', err);
-        }
-      }
-      // A provided canvas keeps its animation loop and ResizeObserver until its last effect ends.
-      stage.stopAll();
-      box.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   stage.ghost = createGhost(scene, frame);
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     stage.say('Your system asks for reduced motion, so party.js skips these effects (reducedMotion: "skip").', 'warn');
   }
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }

@@ -37,11 +37,6 @@
 .cz-bar:empty {
   display: none;
 }
-.cz-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .cz-readout {
   margin: 0;
   font-size: 12px;

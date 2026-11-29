@@ -1,4 +1,6 @@
-// Small DOM helpers for example controls and readouts: elements, buttons, checkboxes, sliders
+// DOM helpers for example controls: elements, buttons, checkboxes, sliders
+import * as core from '@/ui/controls.ts';
+
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   cls = '',
@@ -13,18 +15,14 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 export function btn(text: string, fn: () => void, parent: HTMLElement): HTMLButtonElement {
-  const b = h('button', 'btn', text, parent);
-  b.addEventListener('click', fn);
-  return b;
+  return core.button(parent, { label: text, onClick: fn });
 }
 
+// The examples' CSS styles label.chk, so the core's label keeps that class beside .ctl.
 export function check(text: string, fn: (on: boolean) => void, parent: HTMLElement): HTMLInputElement {
-  const label = h('label', 'chk', '', parent);
-  const input = h('input', '', '', label);
-  input.type = 'checkbox';
-  input.addEventListener('change', () => fn(input.checked));
-  label.append(text);
-  return input;
+  const c = core.toggle(parent, { label: text, checked: false, onChange: fn });
+  c.wrap.classList.add('chk');
+  return c.input;
 }
 
 export function slider(
@@ -36,13 +34,7 @@ export function slider(
   fn: (v: number) => void,
   parent: HTMLElement,
 ): HTMLInputElement {
-  const label = h('label', 'chk', text, parent);
-  const input = h('input', '', '', label);
-  input.type = 'range';
-  input.min = String(min);
-  input.max = String(max);
-  input.step = String(step);
-  input.value = String(value);
-  input.addEventListener('input', () => fn(Number(input.value)));
-  return input;
+  const c = core.slider(parent, { label: text, min, max, step, value, onInput: fn });
+  c.wrap.classList.add('chk');
+  return c.input;
 }

@@ -40,6 +40,7 @@
 // - Cards have no pointer: drag examples animate what the drag would do on a timer.
 // - Dragger listens for pointerdown on its startElement and adds its move/up listeners to
 //   window only while a drag runs, so removing the element is enough to clean it up.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 
 export interface StageOptions<K extends Kind> {
@@ -118,10 +119,9 @@ export function createStage<K extends Kind = 'canvas'>(
     box.append(bar);
   }
 
-  let raf = 0;
-  const timers: number[] = [];
-  const disposers: (() => void)[] = [];
-  let disposed = false;
+  const life = createLifecycle({ label: 'Zdog', parent: ctx.signal });
+  // Registered first, so it runs last: the example's own cleanups, then the box.
+  life.onDispose(() => box.remove());
 
   const stage: Stage<ElementOf<K>> = {
     element,
@@ -133,35 +133,20 @@ export function createStage<K extends Kind = 'canvas'>(
     loop(frame) {
       let last = performance.now();
       const start = last;
-      const tick = (now: number): void => {
-        if (disposed) return;
+      life.frame((now) => {
         const dt = Math.min(0.1, (now - last) / 1000);
         last = now;
         frame(dt, (now - start) / 1000);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+      });
     },
-    every(ms, fn) {
-      timers.push(window.setInterval(fn, ms));
-    },
-    onDispose(fn) {
-      disposers.push(fn);
-    },
+    every: (ms, fn) => void life.every(ms, () => fn()),
+    onDispose: life.onDispose,
     fluid() {
       element.style.width = '100%';
       element.style.maxWidth = `${width}px`;
       element.style.height = 'auto';
     },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) clearInterval(t);
-      for (const fn of disposers.splice(0)) fn();
-      box.remove();
-    },
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }

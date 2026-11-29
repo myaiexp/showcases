@@ -1,18 +1,11 @@
 // Full-view inputs for party.js examples: buttons, sliders, selects, a log
+import { button as coreButton, select as coreSelect, slider as coreSlider, toggle } from '@/ui/controls.ts';
 import type { Stage } from './stage.ts';
-
-const ROW = 'display:flex;gap:6px;align-items:center;font-size:13px';
 
 /** A button in the control bar; null in cards. */
 export function button(stage: Stage, label: string, onClick: () => void): HTMLButtonElement | null {
   if (!stage.bar) return null;
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'btn';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  stage.bar.append(b);
-  return b;
+  return coreButton(stage.bar, { label, onClick });
 }
 
 /** A range input in the control bar; null in cards. */
@@ -27,24 +20,7 @@ export function slider(
   format: (v: number) => string = String,
 ): HTMLInputElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const text = document.createElement('span');
-  text.style.cssText = 'font-variant-numeric:tabular-nums;min-width:10ch';
-  const input = document.createElement('input');
-  Object.assign(input, { type: 'range', min: String(min), max: String(max), step: String(step) });
-  input.value = String(value);
-  const show = (): void => {
-    text.textContent = `${label} ${format(Number(input.value))}`;
-  };
-  input.addEventListener('input', () => {
-    show();
-    onInput(Number(input.value));
-  });
-  show();
-  wrap.append(text, input);
-  stage.bar.append(wrap);
-  return input;
+  return coreSlider(stage.bar, { label, min, max, step, value, format, onInput }).input;
 }
 
 /** A select in the control bar; null in cards. */
@@ -56,29 +32,13 @@ export function select<T extends string>(
   value: T = options[0]!,
 ): HTMLSelectElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const sel = document.createElement('select');
-  for (const o of options) sel.add(new Option(o, o));
-  sel.value = value;
-  sel.addEventListener('change', () => onChange(sel.value as T));
-  wrap.append(label, sel);
-  stage.bar.append(wrap);
-  return sel;
+  return coreSelect(stage.bar, { label, options: options.map((o) => ({ value: o, label: o })), value, onChange }).input;
 }
 
 /** A checkbox in the control bar; null in cards. */
 export function checkbox(stage: Stage, label: string, checked: boolean, onChange: (v: boolean) => void): HTMLInputElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.checked = checked;
-  input.addEventListener('change', () => onChange(input.checked));
-  wrap.append(input, label);
-  stage.bar.append(wrap);
-  return input;
+  return toggle(stage.bar, { label, checked, onChange }).input;
 }
 
 /** A scrolling monospace log under the scene in the full view; `write` is a no-op in cards. */

@@ -165,7 +165,11 @@ export function createLifecycle(opts: LifecycleOptions): Lifecycle {
   };
 
   if (opts.parent) {
-    if (opts.parent.aborted) life.dispose();
+    // An already-aborted parent (a mount that awaited before creating its stage) disposes on
+    // the next microtask, not here: the stage's synchronous setup still has to run, and its
+    // teardown (an onDispose that reads the stage object, an abort listener added after
+    // creation) only works once that setup exists. It is the same as an abort one tick later.
+    if (opts.parent.aborted) queueMicrotask(() => life.dispose());
     else opts.parent.addEventListener('abort', () => life.dispose(), { once: true, signal: abort.signal });
   }
   return life;

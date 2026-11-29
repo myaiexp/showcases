@@ -59,12 +59,13 @@
 //   ones (Dexie.on('storagemutated'), Dexie.debug, Dexie.addons, Promise.on.error) must be
 //   restored or unsubscribed on dispose, because the whole gallery shares them.
 import type { Dexie } from 'dexie';
+import { createLifecycle, isStopped } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { scrubNullOptimisticOps } from './cache-fix.ts';
 import './dexie.css';
 
 /** Rejection reason of `wait` once the stage is gone; never shown. */
-export const STOPPED = Symbol('stopped');
+export { STOPPED } from '@/stage/lifecycle.ts';
 
 export interface StageOptions {
   /** Height of the full view's scene in px. Cards are always 200px tall. */
@@ -80,6 +81,8 @@ export interface Stage {
   /** Control bar under the scene, or null in a card. */
   bar: HTMLElement | null;
   readonly disposed: boolean;
+  /** Aborts when the stage is disposed. */
+  readonly signal: AbortSignal;
   /** A database name unique to this mount, e.g. `showcase-dexie-friends-k3x9`. */
   dbName(label: string): string;
   /** Deletes `db` on dispose (or only closes it with `keep: true`). */
@@ -90,8 +93,8 @@ export interface Stage {
   wait(ms: number): Promise<void>;
   /** Wraps an async handler (a button's click) so errors show in the scene, not the console. */
   action(fn: () => unknown): () => void;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  every(ms: number, fn: () => void): () => void;
+  after(ms: number, fn: () => void): () => void;
   /** Shows an unexpected error over the scene. */
   fail(err: unknown): void;
   onDispose(fn: () => void): void;
@@ -122,47 +125,46 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     outer.append(bar);
   }
 
-  const timers = new Set<number>();
-  const waiters = new Set<() => void>();
-  const disposers: (() => void)[] = [];
   const dbs: { db: Dexie; keep: boolean }[] = [];
   const suffix = Math.random().toString(36).slice(2, 7);
-  let disposed = false;
   let banner: HTMLElement | null = null;
 
-  const wait = (ms: number): Promise<void> =>
-    new Promise((resolve, reject) => {
-      if (disposed) return reject(STOPPED);
-      const stop = (): void => reject(STOPPED);
-      waiters.add(stop);
-      const t = window.setTimeout(() => {
-        timers.delete(t);
-        waiters.delete(stop);
-        resolve();
-      }, ms);
-      timers.add(t);
-    });
-
   const fail = (err: unknown): void => {
-    if (disposed || err === STOPPED) return;
+    if (life.disposed || isStopped(err)) return;
     console.error(err);
     banner ??= Object.assign(document.createElement('div'), { className: 'dx-fail' });
     banner.textContent = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
     root.append(banner);
   };
 
+  // A script or timer error shows in the scene; a failed cleanup runs after dispose, so it only logs.
+  const life = createLifecycle({
+    label: 'dexie-js',
+    parent: ctx.signal,
+    onError: (err, what) => (what === 'cleanup' ? console.error(err) : fail(err)),
+  });
+  // Registered first, so it runs last: the example's cleanups, then the databases, then the scene.
+  life.onDispose(() => {
+    for (const { db, keep } of dbs.splice(0)) {
+      if (keep) db.close();
+      else db.delete().catch((err: unknown) => console.warn('dexie cleanup:', err));
+    }
+    outer.remove();
+  });
+
   const stage: Stage = {
     root,
     preview,
     bar,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
+    signal: life.signal,
     dbName(label) {
       return `showcase-dexie-${label}-${suffix}`;
     },
     own(db, o = {}) {
-      if (disposed) {
+      if (life.disposed) {
         if (o.keep) db.close();
         else db.delete().catch((err: unknown) => console.warn('dexie cleanup:', err));
         return db;
@@ -173,12 +175,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return db;
     },
     play(script) {
-      const run = async (): Promise<void> => {
-        while (!disposed) await script(wait);
-      };
-      run().catch(fail);
+      life.play(async () => {
+        while (!life.disposed) await script(life.wait);
+      });
     },
-    wait,
+    wait: life.wait,
     action(fn) {
       return () => {
         try {
@@ -188,46 +189,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         }
       };
     },
-    // An async mount can resume after its card was disposed: nothing new may start then.
-    every(ms, fn) {
-      if (disposed) return;
-      timers.add(window.setInterval(fn, ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const t = window.setTimeout(() => {
-        timers.delete(t);
-        fn();
-      }, ms);
-      timers.add(t);
-    },
+    every: life.every,
+    after: life.after,
     fail,
-    onDispose(fn) {
-      if (disposed) return void fn();
-      disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const t of timers) {
-        clearTimeout(t);
-        clearInterval(t);
-      }
-      for (const stop of waiters) stop();
-      for (const fn of disposers.splice(0).reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error(err);
-        }
-      }
-      for (const { db, keep } of dbs.splice(0)) {
-        if (keep) db.close();
-        else db.delete().catch((err: unknown) => console.warn('dexie cleanup:', err));
-      }
-      outer.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }

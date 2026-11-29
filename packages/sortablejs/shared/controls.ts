@@ -1,5 +1,5 @@
 // Full-view inputs for Sortable examples: buttons, sliders, selects, logs
-const ROW = 'display:flex;gap:6px;align-items:center;font-size:13px';
+import * as ui from '@/ui/controls.ts';
 
 /** A wrapping row of controls appended to `parent`. */
 export function bar(parent: HTMLElement): HTMLDivElement {
@@ -10,13 +10,7 @@ export function bar(parent: HTMLElement): HTMLDivElement {
 }
 
 export function button(parent: HTMLElement, label: string, onClick: () => void): HTMLButtonElement {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'btn';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  parent.append(b);
-  return b;
+  return ui.button(parent, { label, onClick });
 }
 
 export function slider(
@@ -29,23 +23,7 @@ export function slider(
   onInput: (v: number) => void,
   format: (v: number) => string = String,
 ): HTMLInputElement {
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const text = document.createElement('span');
-  const input = document.createElement('input');
-  Object.assign(input, { type: 'range', min: String(min), max: String(max), step: String(step) });
-  input.value = String(value);
-  const show = (): void => {
-    text.textContent = `${label} ${format(Number(input.value))}`;
-  };
-  input.addEventListener('input', () => {
-    show();
-    onInput(Number(input.value));
-  });
-  show();
-  wrap.append(text, input);
-  parent.append(wrap);
-  return input;
+  return ui.slider(parent, { label, min, max, step, value, format, onInput }).input;
 }
 
 export function select<T extends string>(
@@ -55,27 +33,11 @@ export function select<T extends string>(
   onChange: (v: T) => void,
   value: T = options[0]!,
 ): HTMLSelectElement {
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const sel = document.createElement('select');
-  for (const o of options) sel.add(new Option(o, o));
-  sel.value = value;
-  sel.addEventListener('change', () => onChange(sel.value as T));
-  wrap.append(label, sel);
-  parent.append(wrap);
-  return sel;
+  return ui.select(parent, { label, options: options.map((o) => ({ value: o, label: o })), value, onChange }).input;
 }
 
 export function checkbox(parent: HTMLElement, label: string, checked: boolean, onChange: (v: boolean) => void): HTMLInputElement {
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.checked = checked;
-  input.addEventListener('change', () => onChange(input.checked));
-  wrap.append(input, label);
-  parent.append(wrap);
-  return input;
+  return ui.toggle(parent, { label, checked, onChange }).input;
 }
 
 /** A line of monospace status text; set `.textContent` to update it. */

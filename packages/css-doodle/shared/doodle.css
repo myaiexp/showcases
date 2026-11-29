@@ -27,14 +27,6 @@
 .cd-bar:empty {
   display: none;
 }
-.cd-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.cd-bar input[type='range'] {
-  width: 120px;
-}
 .cd-bar .btn.cd-on {
   border-color: var(--accent);
   color: var(--accent);

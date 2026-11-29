@@ -19,11 +19,6 @@
 .tc-bar:empty {
   display: none;
 }
-.tc-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .tc-bar input[type='text'] {
   font: inherit;
   background: var(--bg-surface);

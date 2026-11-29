@@ -27,11 +27,6 @@
 .pr-bar:empty {
   display: none;
 }
-.pr-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .pr-bar button.pr-on,
 .pr-tabs button.pr-on {
   border-color: var(--accent);

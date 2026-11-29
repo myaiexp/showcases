@@ -1,18 +1,10 @@
 // Full-view inputs for HyperFrames examples: buttons, sliders, selects, checkboxes, a log
+import * as ui from '@/ui/controls.ts';
 import type { Stage } from './stage.ts';
-
-const ROW = 'display:flex;gap:6px;align-items:center;font-size:13px';
 
 /** A button in the control bar; null in cards. */
 export function button(stage: Stage, label: string, onClick: () => void): HTMLButtonElement | null {
-  if (!stage.bar) return null;
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'btn';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  stage.bar.append(b);
-  return b;
+  return stage.bar ? ui.button(stage.bar, { label, onClick, signal: stage.signal }) : null;
 }
 
 /** A range input in the control bar; null in cards. */
@@ -24,27 +16,10 @@ export function slider(
   step: number,
   value: number,
   onInput: (v: number) => void,
-  format: (v: number) => string = String,
+  format?: (v: number) => string,
 ): HTMLInputElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const text = document.createElement('span');
-  text.style.cssText = 'font-variant-numeric:tabular-nums;min-width:10ch';
-  const input = document.createElement('input');
-  Object.assign(input, { type: 'range', min: String(min), max: String(max), step: String(step) });
-  input.value = String(value);
-  const show = (): void => {
-    text.textContent = `${label} ${format(Number(input.value))}`;
-  };
-  input.addEventListener('input', () => {
-    show();
-    onInput(Number(input.value));
-  });
-  show();
-  wrap.append(text, input);
-  stage.bar.append(wrap);
-  return input;
+  return ui.slider(stage.bar, { label, min, max, step, value, onInput, format, signal: stage.signal }).input;
 }
 
 /** A select in the control bar; null in cards. */
@@ -56,29 +31,13 @@ export function select<T extends string>(
   value: T = options[0]!,
 ): HTMLSelectElement | null {
   if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const sel = document.createElement('select');
-  for (const o of options) sel.add(new Option(o, o));
-  sel.value = value;
-  sel.addEventListener('change', () => onChange(sel.value as T));
-  wrap.append(label, sel);
-  stage.bar.append(wrap);
-  return sel;
+  const opts = options.map((o) => ({ value: o, label: o }));
+  return ui.select(stage.bar, { label, options: opts, value, onChange, signal: stage.signal }).input;
 }
 
 /** A checkbox in the control bar; null in cards. */
 export function checkbox(stage: Stage, label: string, checked: boolean, onChange: (v: boolean) => void): HTMLInputElement | null {
-  if (!stage.bar) return null;
-  const wrap = document.createElement('label');
-  wrap.style.cssText = ROW;
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.checked = checked;
-  input.addEventListener('change', () => onChange(input.checked));
-  wrap.append(input, label);
-  stage.bar.append(wrap);
-  return input;
+  return stage.bar ? ui.toggle(stage.bar, { label, checked, onChange, signal: stage.signal }).input : null;
 }
 
 /** A scrolling monospace log under the player in the full view; `write` is a no-op in cards. */
