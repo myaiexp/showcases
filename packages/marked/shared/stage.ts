@@ -46,9 +46,10 @@
 //   alone can take hundreds of milliseconds.
 // - The page font is monospace; a card is about 284px wide, so a split card has ~16 characters
 //   per pane line. Keep card samples short and line-broken by hand.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 
-export const STOPPED = Symbol('stopped');
+export { STOPPED } from '@/stage/lifecycle.ts';
 
 export interface StageOptions {
   /** Height of the full view's scene in px. Cards are always 200px tall. */
@@ -107,70 +108,32 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     outer.append(bar);
   }
 
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
-  const waiters = new Set<() => void>();
-  let disposed = false;
-
-  const wait = (ms: number): Promise<void> =>
-    new Promise((resolve, reject) => {
-      if (disposed) return reject(STOPPED);
-      const stop = (): void => reject(STOPPED);
-      waiters.add(stop);
-      const t = window.setTimeout(() => {
-        timers.delete(t);
-        waiters.delete(stop);
-        resolve();
-      }, ms);
-      timers.add(t);
-    });
+  const life = createLifecycle({ label: 'marked', parent: ctx.signal });
+  // Registered first, so it runs last: the example's cleanups, then the wrapper.
+  life.onDispose(() => outer.remove());
 
   const stage: Stage = {
     root,
     preview,
     bar,
-    every(ms, fn) {
-      timers.add(window.setInterval(fn, ms));
-    },
-    after(ms, fn) {
-      const t = window.setTimeout(() => {
-        timers.delete(t);
-        fn();
-      }, ms);
-      timers.add(t);
-    },
+    every: life.every,
+    after: life.after,
     play(script) {
-      const run = async (): Promise<void> => {
-        while (!disposed) await script(wait);
-      };
-      run().catch((err: unknown) => {
-        if (err !== STOPPED) throw err;
+      life.play(async () => {
+        while (!life.disposed) await script(life.wait);
       });
     },
-    wait,
+    wait: life.wait,
     listen(target, type, fn) {
       const handler = fn as EventListener;
       target.addEventListener(type, handler);
-      disposers.push(() => target.removeEventListener(type, handler));
+      life.onDispose(() => target.removeEventListener(type, handler));
     },
-    onDispose(fn) {
-      disposers.push(fn);
-    },
+    onDispose: life.onDispose,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const t of timers) {
-        clearTimeout(t);
-        clearInterval(t);
-      }
-      for (const stop of waiters) stop();
-      for (const fn of disposers.splice(0).reverse()) fn();
-      outer.remove();
-    },
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
