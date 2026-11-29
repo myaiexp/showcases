@@ -1,13 +1,5 @@
 // Control-bar inputs for the full view: buttons, sliders, selects, checks
-function labelled(text: string): HTMLLabelElement {
-  const wrap = document.createElement('label');
-  wrap.style.display = 'flex';
-  wrap.style.gap = '6px';
-  wrap.style.alignItems = 'center';
-  wrap.style.fontSize = '13px';
-  wrap.append(text);
-  return wrap;
-}
+import * as ui from '@/ui/controls.ts';
 
 /** A centred, wrapping row under the stage. */
 export function controlBar(el: HTMLElement): HTMLDivElement {
@@ -24,13 +16,7 @@ export function controlBar(el: HTMLElement): HTMLDivElement {
 }
 
 export function button(bar: HTMLElement, label: string, onClick: () => void): HTMLButtonElement {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'btn';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  bar.append(b);
-  return b;
+  return ui.button(bar, { label, onClick });
 }
 
 /** A range input whose label shows the current value. */
@@ -43,25 +29,7 @@ export function slider(
   value: number,
   onInput: (v: number) => void,
 ): HTMLInputElement {
-  const wrap = labelled('');
-  const text = document.createElement('span');
-  const input = document.createElement('input');
-  input.type = 'range';
-  input.min = String(min);
-  input.max = String(max);
-  input.step = String(step);
-  input.value = String(value);
-  const show = (): void => {
-    text.textContent = `${label} ${Number(input.value)}`;
-  };
-  input.addEventListener('input', () => {
-    show();
-    onInput(Number(input.value));
-  });
-  show();
-  wrap.append(text, input);
-  bar.append(wrap);
-  return input;
+  return ui.slider(bar, { label, min, max, step, value, onInput }).input;
 }
 
 export function select<T extends string>(
@@ -71,26 +39,11 @@ export function select<T extends string>(
   onChange: (v: T) => void,
   initial?: T,
 ): HTMLSelectElement {
-  const wrap = labelled(label);
-  const sel = document.createElement('select');
-  for (const o of options) sel.add(new Option(o, o));
-  if (initial !== undefined) sel.value = initial;
-  sel.addEventListener('change', () => onChange(sel.value as T));
-  wrap.append(sel);
-  bar.append(wrap);
-  return sel;
+  return ui.select(bar, { label, options: options.map((o) => ({ value: o, label: o })), value: initial, onChange }).input;
 }
 
 export function check(bar: HTMLElement, label: string, value: boolean, onChange: (v: boolean) => void): HTMLInputElement {
-  const wrap = labelled('');
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.checked = value;
-  input.addEventListener('change', () => onChange(input.checked));
-  wrap.prepend(input);
-  wrap.append(label);
-  bar.append(wrap);
-  return input;
+  return ui.toggle(bar, { label, checked: value, onChange }).input;
 }
 
 /** A line of monospace text under the stage, for readouts and event logs. */
