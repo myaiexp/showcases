@@ -4,7 +4,7 @@ import type { IAgentParametersV2 } from '@babylonjs/addons/navigation/types.js';
 import type { RecastJSCrowd } from '@babylonjs/addons/navigation/plugin/RecastJSCrowd.js';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/navStage.ts';
+import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/nav-stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const nav = await createNavStage(el, ctx, { radius: 24 });

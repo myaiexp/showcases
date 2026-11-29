@@ -11,7 +11,7 @@ import {
 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const ps = await createPhysicsStage(el, ctx, { camera: { alpha: -1.2, beta: 1.1, radius: 17, target: new Vector3(0, 1, 0) } });

@@ -14,7 +14,7 @@ import {
 import type { Mesh, StandardMaterial } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { createPhysicsStage, paint } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint } from '../../shared/physics-stage.ts';
 
 const MODES = ['shape cast', 'point proximity', 'shape proximity'] as const;
 type Mode = (typeof MODES)[number];

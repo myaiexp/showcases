@@ -13,7 +13,7 @@ import {
 } from '@babylonjs/core';
 import type { LinesMesh, Mesh } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const ps = await createPhysicsStage(el, ctx, { camera: { radius: 26, beta: 1.35, target: new Vector3(0, 5, 0) } });

@@ -3,7 +3,7 @@ import { MeshBuilder, PhysicsBody, PhysicsMotionType, PhysicsShapeBox, PhysicsSh
 import type { Mesh } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 const FRICTIONS = [0.02, 0.15, 0.3, 0.5, 0.8];
 const RESTITUTIONS = [0.1, 0.35, 0.6, 0.8, 0.95];

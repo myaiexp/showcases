@@ -7,7 +7,7 @@ import type { IObstacle } from '@babylonjs/core';
 import type { RecastJSCrowd } from '@babylonjs/addons/navigation/plugin/RecastJSCrowd.js';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/navStage.ts';
+import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/nav-stage.ts';
 
 interface Placed {
   obstacle: IObstacle;

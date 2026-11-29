@@ -3,7 +3,7 @@ import { MeshBuilder, PhysicsBody, PhysicsMotionType, PhysicsShapeBox, PhysicsSh
 import type { Mesh } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 // One bit per category. Balls are members of one colour bit; planks collide with a chosen set.
 const RED = 1;

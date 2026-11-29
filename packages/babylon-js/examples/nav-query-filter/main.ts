@@ -4,7 +4,7 @@ import type { LinesMesh } from '@babylonjs/core';
 import type { QueryFilter } from '@recast-navigation/core';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/navStage.ts';
+import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/nav-stage.ts';
 
 const MUD_AREA = 1;
 const WALK_FLAG = 1;

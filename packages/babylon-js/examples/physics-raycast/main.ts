@@ -14,7 +14,7 @@ import type { Mesh } from '@babylonjs/core';
 import type { PhysicsEngine } from '@babylonjs/core/Physics/v2/physicsEngine';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 const BOXES = 1;
 const SPHERES = 2;
