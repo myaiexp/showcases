@@ -9,6 +9,12 @@ export interface CardsQuery {
   limit: number;
   /** Wait after a mount before judging the card, so async first frames land. */
   settleMs: number;
+  /**
+   * Most cards mounted at once; older ones are cleaned up before the next mounts. `null`
+   * keeps every card live for a screenshot, which a data-heavy page cannot afford: one
+   * DuckDB card costs ~330 MB, so 16 Mosaic cards pass caxi's 1.2 GB cap.
+   */
+  keep: number | null;
 }
 
 function int(params: URLSearchParams, key: string, fallback: number, min: number): number {
@@ -32,6 +38,7 @@ export function parseCardsQuery(search: string): CardsQuery {
     offset: int(params, 'offset', 0, 0),
     limit: int(params, 'limit', 16, 1),
     settleMs: int(params, 'settle', 600, 0),
+    keep: params.get('keep') ? int(params, 'keep', 0, 1) : null,
   };
 }
 

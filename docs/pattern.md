@@ -141,6 +141,13 @@ The pattern takes only these changes:
    `window.__cards` has `results` (filled as cards land), `done`, and `unmount()`, which
    runs every cleanup and reports CLEANUP-THROW. WebGL cards slow each other down under
    SwiftShader, so poll `__cards.results.length` rather than awaiting `done` in one eval.
+   caxi's Chrome is killed at 1.2 GB. Chrome itself is ~330 MB and the page ~90 MB, but a
+   heavy card can cost far more: the first Mosaic (DuckDB) card adds ~330 MB, so 16 live
+   cards crash. `&keep=<N>` keeps only the newest N mounted, running older cards'
+   cleanups first (their boxes read "released", and the summary counts CLEANUP-THROW).
+   `&limit=24&keep=2` checked 24 Mosaic cards at a 780 MB peak. Memory a package holds
+   page-wide (datasets loaded once, WASM heaps) still grows with each card, so page
+   through with `offset` rather than one huge `limit`.
 
 A rich package aims at hundreds of examples. Aim for one example per documented feature
 or option, plus combinations the docs describe. Each example should show one idea

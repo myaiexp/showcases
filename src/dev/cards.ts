@@ -3,14 +3,15 @@
 // The gallery's PreviewHost lowers its live cap when frames are slow, which on a headless
 // VPS browser (SwiftShader) leaves cards blank that mount fine. This page has no governor:
 // it mounts every chosen example with `preview: true`, one at a time, into a 280x200 box
-// and keeps them all live for a screenshot. Results are on the page and on
+// and keeps them all live for a screenshot, or at most `&keep=N` of them (older cards are
+// cleaned up first, so a heavy gallery fits the browser). Results are on the page and on
 // `window.__cards` (`await __cards.done`, then `await __cards.unmount()` for cleanups).
 
 import '../styles/app.css';
 import { findPackage, loadExamples, loadMount } from '../registry.ts';
-import type { Cleanup } from '../types.ts';
 import { h } from '../ui/dom.ts';
 import { parseCardsQuery, pickExamples } from './cards-query.ts';
+import { LiveCards } from './live-cards.ts';
 
 type Status = 'OK' | 'EMPTY' | 'THROW' | 'CLEANUP-THROW';
 
@@ -24,7 +25,7 @@ interface CardResult {
 interface CardsApi {
   done: Promise<CardResult[]>;
   results: CardResult[];
-  /** Runs every cleanup; a card whose cleanup throws turns CLEANUP-THROW. */
+  /** Runs every cleanup still pending; a card whose cleanup throws turns CLEANUP-THROW. */
   unmount(): Promise<CardResult[]>;
 }
 
@@ -76,15 +77,39 @@ async function run(): Promise<CardResult[]> {
   const summary = h('p', { class: 'dim', id: 'cards-summary' }, `Mounting ${slugs.length} cards…`);
   const grid = h('div', { class: 'sc-dev-cards' });
   app.replaceChildren(
-    h('h1', {}, `${pkg.name}: ${slugs.length} of ${examples.length} cards from ${q.slugs.length ? 'slugs' : q.offset}`),
+    h(
+      'h1',
+      {},
+      `${pkg.name}: ${slugs.length} of ${examples.length} cards from ${q.slugs.length ? 'slugs' : q.offset}` +
+        (q.keep === null ? '' : `, ${q.keep} live at a time`),
+    ),
     summary,
     grid,
   );
 
   const results: CardResult[] = [];
   api.results = results;
-  const cleanups = new Map<CardResult, Cleanup>();
+  const labels = new Map<CardResult, HTMLElement>();
+  const show = (result: CardResult): void => {
+    const label = labels.get(result);
+    if (!label) return;
+    label.textContent = `${result.slug} ${result.status} ${result.mountMs}ms${result.error ? `: ${result.error}` : ''}`;
+    label.parentElement?.setAttribute('data-status', result.status);
+  };
+  const live = new LiveCards<CardResult>(q.keep, (result, err) => {
+    result.status = 'CLEANUP-THROW';
+    result.error = message(err);
+  });
+  const release = (released: CardResult[]): void => {
+    for (const result of released) {
+      labels.get(result)?.parentElement?.querySelector('.sc-stage')?.replaceChildren(
+        h('p', { class: 'dim' }, 'released'),
+      );
+      show(result);
+    }
+  };
   for (const slug of slugs) {
+    release(live.makeRoom());
     const stage = h('div', { class: 'sc-stage' });
     const label = h('div', { class: 'sc-dev-label' }, `${slug} …`);
     grid.append(h('div', { class: 'sc-example-card sc-dev-card', 'data-slug': slug }, stage, label));
@@ -92,11 +117,12 @@ async function run(): Promise<CardResult[]> {
     el.dataset['example'] = `${pkg.slug}/${slug}`;
     stage.append(el);
     const result: CardResult = { slug, status: 'OK', mountMs: 0 };
+    labels.set(result, label);
     const started = performance.now();
     try {
       if (bySlug.get(slug)?.audio) throw new Error('audio example: cards never mount it');
       const mount = await loadMount(pkg.slug, slug);
-      cleanups.set(result, await mount(el, { preview: true, signal: new AbortController().signal }));
+      live.add(result, await mount(el, { preview: true, signal: new AbortController().signal }));
       result.mountMs = Math.round(performance.now() - started);
       await wait(q.settleMs);
       finishAnimations(el);
@@ -107,22 +133,16 @@ async function run(): Promise<CardResult[]> {
       result.error = message(err);
     }
     results.push(result);
-    label.textContent = `${slug} ${result.status} ${result.mountMs}ms${result.error ? `: ${result.error}` : ''}`;
-    stage.parentElement?.setAttribute('data-status', result.status);
+    show(result);
   }
 
   const count = (s: Status): number => results.filter((r) => r.status === s).length;
-  summary.textContent = `${count('OK')} OK, ${count('EMPTY')} EMPTY, ${count('THROW')} THROW`;
+  // With a cap, earlier cards were already cleaned up, so their CLEANUP-THROWs count here.
+  summary.textContent =
+    `${count('OK')} OK, ${count('EMPTY')} EMPTY, ${count('THROW')} THROW` +
+    (q.keep === null ? '' : `, ${count('CLEANUP-THROW')} CLEANUP-THROW`);
   api.unmount = async () => {
-    for (const [result, cleanup] of cleanups) {
-      try {
-        cleanup();
-      } catch (err) {
-        result.status = 'CLEANUP-THROW';
-        result.error = message(err);
-      }
-    }
-    cleanups.clear();
+    live.releaseAll();
     grid.replaceChildren();
     summary.textContent = `Unmounted. ${count('CLEANUP-THROW')} CLEANUP-THROW`;
     return results;
