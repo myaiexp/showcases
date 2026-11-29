@@ -257,6 +257,9 @@ importers:
       '@loaders.gl/tiles':
         specifier: 4.5.4
         version: 4.5.4(@loaders.gl/core@4.5.4)
+      '@lottiefiles/dotlottie-web':
+        specifier: 0.83.2
+        version: 0.83.2
       '@luma.gl/core':
         specifier: 9.4.2
         version: 9.4.2
@@ -1739,6 +1742,10 @@ packages:
     resolution: {integrity: sha512-sZ/pt26RlzJQp7NWZZWCS362LLAyloXCNpxosPMMTmNSkfx2SaFbbUVLwpdr3kAbcauJx77VLG2BO22OIvxC3w==}
     peerDependencies:
       '@loaders.gl/core': ~4.5.0
+
+  '@lottiefiles/dotlottie-web@0.83.2':
+    resolution: {integrity: sha512-MMI4RVcFtB5Vjv9mwbP8oWsSqy4N7GO2P+jwHVLo4GjbYAdR4Z7seK3rR7YefpcfayWrsQogaORMBzv6YFWntQ==}
+    engines: {node: '>=18.17.0', npm: '>=9.5.0'}
 
   '@luma.gl/core@9.4.2':
     resolution: {integrity: sha512-VFol6FUSHQeYR40NrkCM/mkP5DX7aI8pcDewxI8DBjtrcP4+ZJiJwnxWZnsMBzM4RuuvmDoHkPWCxj6Ob9yo+w==}
@@ -8212,6 +8219,8 @@ snapshots:
       '@loaders.gl/loader-utils': 4.5.4(@loaders.gl/core@4.5.4)
       jszip: 3.10.2
       md5: 2.3.0
+
+  '@lottiefiles/dotlottie-web@0.83.2': {}
 
   '@luma.gl/core@9.4.2':
     dependencies:

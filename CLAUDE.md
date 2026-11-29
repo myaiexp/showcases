@@ -296,6 +296,11 @@ GitHub Pages. No service on the VPS.
   `vg.plot(...)`, never destructured (the global coordinator throws). `vg.loadParquet('t', 'data/<file>.parquet')` works
   as in the docs: hyparquet decodes the bundled file, since DuckDB-WASM's parquet/json readers are downloaded extensions.
   Loaded tables are per-mount TEMP tables. Cards drive interactors with `stage.ghost`; `test/mosaic-vgplot-offline.test.ts`.
+- dotLottie (`@lottiefiles/dotlottie-web`): build on `packages/dotlottie/shared/stage.ts` (`createStage`; traps in
+  `shared/traps.md`, several docs methods are absent in 0.83.2): `stage.own(new DotLottie({ canvas: stage.canvas, data }))`, which
+  destroys it even before the WASM is ready. Animations come as `data` from `shared/assets.ts` (the player repo's fixtures;
+  .lottie files stored unpacked and re-zipped by `shared/zip.ts`) or as Lottie JSON written in code; never `src`. Cards
+  drive state machines with `stage.ghost(dotLottie)`. `test/dotlottie-assets.test.ts` plays every asset in Node.
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

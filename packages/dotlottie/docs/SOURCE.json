@@ -1,0 +1,66 @@
+{
+  "license": "mixed, one flag covers the folder: docs.lottiefiles.com (the JS player v0.x pages and the dotLottie and Lottie format pages) states no licence; the dotlottie-web repo files (READMEs, CHANGELOG, SKILL.md, references) are MIT; LottieFiles/lottie-docs (the Lottie JSON format reference) is CC BY 4.0",
+  "redistribute": false,
+  "sources": [
+    {
+      "kind": "pages",
+      "urls": [
+        "https://docs.lottiefiles.com/en/format.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines/specification.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming/specification.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/specification.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/structure.md",
+        "https://docs.lottiefiles.com/en/format/dotlottie/why-dotlottie.md",
+        "https://docs.lottiefiles.com/en/format/lottie-json.md",
+        "https://docs.lottiefiles.com/en/format/lottie-json/specification.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/gpu-rendering.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/performance.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/web-worker.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api/reference.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/layout-styling.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/loading-animations.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/multi-animation.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/playback-control.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/slots.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/theming.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/basic-usage.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/examples.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/installation.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines.md",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines/examples.md"
+      ]
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/LottieFiles/dotlottie-web",
+      "ref": "@lottiefiles/dotlottie-web@0.83.2",
+      "paths": [
+        "README.md",
+        "SKILL.md",
+        "references/dynamic-slots.md",
+        "packages/web/README.md",
+        "packages/web/CHANGELOG.md",
+        "packages/web/BUILD_SYSTEM.md"
+      ]
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/LottieFiles/lottie-docs",
+      "ref": "960b404c2e1147e1d4024caa417eadddc9145319",
+      "paths": [
+        "docs/*.md",
+        "docs/breakdown/*.md",
+        "schema/**/*.json",
+        "COPYING"
+      ]
+    }
+  ]
+}
