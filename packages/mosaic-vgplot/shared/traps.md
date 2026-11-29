@@ -38,6 +38,26 @@ Read before building an example. Add to it when you find a new one.
   range(…)`, or `vg.loadObjects(name, rows)`, for generated data.
 - DATE columns come back from queries as JS Dates; BIGINT columns as numbers.
 
+## SQL and clients (docs claims that are wrong for 0.35.0)
+
+- String arguments to operators are column names: `eq('sex', 'female')` looks for a column
+  "female". Wrap values: `eq('sex', literal('female'))`.
+- `createTable` defaults to `temp: false` (a page-wide table), unlike `loadParquet`/`loadObjects`:
+  pass `temp: true, replace: true`. `createSchema` is page-wide too and stays out.
+- Aggregate and window nodes have no `.rows()`/`.range()`: use `.frame(frameRows([a, b]))`, which
+  also takes a Param.
+- `vg` lacks many SQL helpers (`desc`, `cond`, `isIn`, `listContains`, `dateBin`, `epoch_ms`,
+  `frameRows`, `cte`, `columns`, …): import them from `@uwdata/mosaic-sql`.
+- `MosaicClient` has no `fields()`/`fieldInfo()` hooks; override `prepare()` instead. Import it
+  (and `makeClient`) from `@uwdata/mosaic-core`: the offline test allows classes from there, not
+  `coordinator` or connectors.
+- `coordinator.cancel()` only drops requests still queued: consolidation batches same-tick queries
+  first, so a demo needs `coordinator.manager.consolidate(false)`.
+- parseSpec's `ast.params` and `ast.data` are plain objects, not arrays of pairs.
+- `vg.table({ as })` selects a row on pointerover, not on click.
+- Years cast to strings look numeric to Plot, which then warns: set `vg.colorScale('ordinal')`.
+- Don't draw the full 231k flights as dots: the SVG alone ran Chrome out of memory. Bin them.
+
 ## Plots
 
 - Plot width defaults to 640: always pass `vg.width(stage.width)` (and `vg.height(...)`).

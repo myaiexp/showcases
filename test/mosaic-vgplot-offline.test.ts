@@ -47,8 +47,13 @@ describe('mosaic-vgplot examples stay on the stage coordinator', () => {
     expect(code).not.toMatch(/\bnew\s+(?:vg\.)?(?:Coordinator|DuckDBWASMConnector|RestConnector)\b/);
     // Destructuring vg drops the API context, so calls reach the global coordinator.
     expect(code).not.toMatch(/\}\s*=\s*(?:stage\.)?vg\b(?!\.)/);
-    // The module's own exports run on the global coordinator; types are fine.
-    expect(code).not.toMatch(/^import\s+(?!type\b)[^;]*from\s+['"]@uwdata\/(?:vgplot|mosaic-core)['"]/m);
+    // vgplot's own exports run on the global coordinator (everything is on `vg` instead). From
+    // mosaic-core, classes such as MosaicClient are fine; the global coordinator and connectors not.
+    expect(code).not.toMatch(/^import\s+(?!type\b)[^;]*from\s+['"]@uwdata\/vgplot['"]/m);
+    for (const m of code.matchAll(/^import\s+(?!type\b)\{([^}]*)\}\s*from\s+['"]@uwdata\/mosaic-core['"]/gm)) {
+      expect(m[1], 'global coordinator or connector imported').not.toMatch(/\b(?:coordinator|Coordinator|\w*[Cc]onnector)\b/);
+    }
+    expect(code, 'dynamic import of a Mosaic module').not.toMatch(/\bimport\(\s*['"]@uwdata\//);
   });
 
   it.each(files.filter(([name]) => name.endsWith('/main.ts')))('%s mounts through createStage', (_name, src) => {
