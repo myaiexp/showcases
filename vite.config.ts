@@ -45,6 +45,9 @@ export default defineConfig({
   },
   // Relative asset URLs + hash routing: the build runs under any subpath with no rewrites.
   base: './',
+  // Parquet is not a type Vite knows, so `?inline` on one fails without this. The Mosaic vgplot
+  // gallery imports the docs' .parquet datasets as data URLs, so cards never fetch them.
+  assetsInclude: ['**/*.parquet'],
   // Examples start workers with { type: 'module' }; the default 'iife' rejects a worker's
   // top-level await and dynamic import().
   worker: { format: 'es' },
