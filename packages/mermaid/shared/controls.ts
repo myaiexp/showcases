@@ -1,4 +1,5 @@
-// Live-control scaffolding for config examples: labelled inputs bound to a state object, a serialised redraw, and liveDiagram on top
+// Live controls: state-bound controls, serialised redraw, liveDiagram
+import * as core from '@/ui/controls.ts';
 import type { Cleanup, MountContext } from '@/types.ts';
 import { diagramBox, statusLine } from './playground.ts';
 import { renderInto } from './setup.ts';
@@ -18,12 +19,13 @@ export interface Control {
 /** Builds one labelled input per control into `row`; edits write into `state` and call onChange. */
 export function buildControls(row: HTMLElement, specs: readonly Control[], state: State, onChange: () => void): void {
   for (const c of specs) {
-    const label = document.createElement('label');
-    label.textContent = `${c.label} `;
-    let input: HTMLInputElement | HTMLSelectElement;
     if (c.kind === 'color') {
       // A colour is only sent to Mermaid while its "set" box is ticked; otherwise the theme's
-      // own (often derived) value applies. The box lives in state under `${key}?`.
+      // own (often derived) value applies. The box lives in state under `${key}?`. The checkbox
+      // and picker share one label, which the core's one-input controls can't express.
+      const label = document.createElement('label');
+      label.className = 'ctl';
+      label.append(`${c.label} `);
       const on = document.createElement('input');
       on.type = 'checkbox';
       on.checked = Boolean(state[`${c.key}?`]);
@@ -46,46 +48,41 @@ export function buildControls(row: HTMLElement, specs: readonly Control[], state
       row.append(label);
       continue;
     }
+    let input: HTMLInputElement | HTMLSelectElement;
     if (c.kind === 'select') {
-      const sel = document.createElement('select');
-      for (const o of c.options ?? []) sel.append(new Option(o || '(none)', o));
-      sel.value = String(state[c.key]);
-      sel.addEventListener('change', () => {
-        state[c.key] = sel.value;
-        onChange();
-      });
-      input = sel;
-    } else {
-      const inp = document.createElement('input');
-      if (c.kind === 'range') {
-        inp.type = 'range';
-        inp.min = String(c.min);
-        inp.max = String(c.max);
-        inp.step = String(c.step ?? 1);
-        inp.value = String(state[c.key]);
-        const out = document.createElement('output');
-        out.textContent = String(state[c.key]);
-        inp.addEventListener('input', () => {
-          state[c.key] = Number(inp.value);
-          out.textContent = inp.value;
+      input = core.select<string>(row, {
+        label: c.label,
+        options: (c.options ?? []).map((o) => ({ value: o, label: o || '(none)' })),
+        value: String(state[c.key]),
+        onChange: (v) => {
+          state[c.key] = v;
           onChange();
-        });
-        label.append(inp, ' ', out);
-        row.append(label);
-        inp.setAttribute('aria-label', c.label);
-        continue;
-      }
-      inp.type = 'checkbox';
-      inp.checked = Boolean(state[c.key]);
-      inp.addEventListener('change', () => {
-        state[c.key] = inp.checked;
-        onChange();
-      });
-      input = inp;
+        },
+      }).input;
+    } else if (c.kind === 'range') {
+      input = core.slider(row, {
+        label: c.label,
+        min: c.min ?? 0,
+        max: c.max ?? 100,
+        step: c.step ?? 1,
+        value: Number(state[c.key]),
+        format: String,
+        onInput: (v) => {
+          state[c.key] = v;
+          onChange();
+        },
+      }).input;
+    } else {
+      input = core.toggle(row, {
+        label: c.label,
+        checked: Boolean(state[c.key]),
+        onChange: (v) => {
+          state[c.key] = v;
+          onChange();
+        },
+      }).input;
     }
     input.setAttribute('aria-label', c.label);
-    label.append(input);
-    row.append(label);
   }
 }
 
