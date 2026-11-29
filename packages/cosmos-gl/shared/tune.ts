@@ -25,15 +25,12 @@ export interface Tune {
  */
 export function tune(stage: Stage, graph: Pick<Graph, 'fitView'>, t: Tune): void {
   stage.say(t.say(t.value));
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  stage.onDispose(() => clearTimeout(timer));
+  let cancelFit = (): void => {};
   stage.slider(t.label, t.min, t.max, t.step, t.value, (v) => {
     t.apply(v);
     stage.say(t.say(v));
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (!stage.disposed) graph.fitView(600, 0.12);
-    }, 2500);
+    cancelFit();
+    cancelFit = stage.after(2500, () => graph.fitView(600, 0.12));
   });
   if (stage.preview) {
     stage.cycle(

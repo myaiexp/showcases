@@ -28,19 +28,6 @@
 .cg-bar:empty {
   display: none;
 }
-.cg-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.cg-bar input[type='range'] {
-  width: 120px;
-}
-.cg-bar output {
-  min-width: 3ch;
-  color: var(--fg-2);
-  font-variant-numeric: tabular-nums;
-}
 .cg-scene {
   display: flex;
   gap: 12px;
