@@ -1,6 +1,7 @@
 // Shared Leaflet stage: map box, caption, controls, event log, timers, teardown
 // Read shared/traps.md (Leaflet traps found while building the gallery) first.
 import 'leaflet/dist/leaflet.css';
+import { createLifecycle, STOPPED } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { addButton, addSelect, addSlider, addToggle, type SelectOption } from './controls.ts';
 import './stage.css';
@@ -45,8 +46,10 @@ export interface Stage {
    * caption (latest line only). Returns the function that adds a line.
    */
   log(title?: string, keep?: number): (line: string) => void;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until disposed. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms` unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`; rejects with STOPPED once the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Plays `steps` in order, holding `hold` ms after each, and loops until disposed. */
@@ -61,7 +64,7 @@ export interface Stage {
   dispose(): void;
 }
 
-export const STOPPED = Symbol('stage disposed');
+export { STOPPED };
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
@@ -89,22 +92,36 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
   el.append(wrap);
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const intervals = new Set<ReturnType<typeof setInterval>>();
-  const waiters = new Set<(reason: unknown) => void>();
   const owned: { remove(): unknown }[] = [];
-  const cleanups: (() => void)[] = [];
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  const life = createLifecycle({
+    label: 'Leaflet',
+    parent: ctx.signal,
+    // Only cycle() runs a script: say what stopped it, in the caption as well as the log.
+    onError(err, what) {
+      console.error(`Leaflet ${what} failed`, err);
+      if (what === 'script') stage.say(`Stopped: ${err instanceof Error ? err.message : String(err)}`, 'bad');
+    },
+  });
+  // Registered first, so it runs last: the example's own cleanups, then the owned things (newest first), then the wrapper.
+  life.onDispose(() => {
+    for (const thing of owned.reverse()) {
+      try {
+        thing.remove();
+      } catch (err) {
+        console.error('Leaflet remove() failed', err);
+      }
+    }
+    wrap.remove();
+  });
 
   const stage: Stage = {
     box,
     root,
     preview,
     bar,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     own(thing) {
       if (stage.disposed) {
@@ -136,50 +153,18 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         pre.textContent = lines.join('\n');
       };
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      intervals.add(id);
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) {
-          reject(STOPPED);
-          return;
-        }
-        const id = setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
-      });
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
     cycle(steps, hold = 2600) {
-      const play = async (): Promise<void> => {
+      life.play(async () => {
         for (;;) {
           for (const step of steps) {
             if (step.say !== undefined) stage.say(step.say);
             await step.run();
-            await stage.wait(step.hold ?? hold);
+            await life.wait(step.hold ?? hold);
           }
         }
-      };
-      play().catch((err: unknown) => {
-        if (err === STOPPED || stage.disposed) return;
-        console.error('Leaflet cycle failed', err);
-        stage.say(`Stopped: ${err instanceof Error ? err.message : String(err)}`, 'bad');
       });
     },
     side(title) {
@@ -197,40 +182,14 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       root.append(panel);
       return pre;
     },
-    button: (label, onClick) => (bar ? addButton(bar, label, onClick, abort.signal) : null),
+    button: (label, onClick) => (bar ? addButton(bar, label, onClick, life.signal) : null),
     slider: (label, min, max, step, value, onInput) =>
-      bar ? addSlider(bar, label, min, max, step, value, onInput, abort.signal) : null,
-    toggle: (label, checked, onChange) => (bar ? addToggle(bar, label, checked, onChange, abort.signal) : null),
+      bar ? addSlider(bar, label, min, max, step, value, onInput, life.signal) : null,
+    toggle: (label, checked, onChange) => (bar ? addToggle(bar, label, checked, onChange, life.signal) : null),
     select: (label, options, value, onChange) =>
-      bar ? addSelect(bar, label, options, value, onChange, abort.signal) : null,
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      for (const id of timers) clearTimeout(id);
-      for (const id of intervals) clearInterval(id);
-      for (const reject of waiters) reject(STOPPED);
-      timers.clear();
-      intervals.clear();
-      waiters.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('Leaflet stage cleanup failed', err);
-        }
-      }
-      for (const thing of owned.reverse()) {
-        try {
-          thing.remove();
-        } catch (err) {
-          console.error('Leaflet remove() failed', err);
-        }
-      }
-      wrap.remove();
-    },
+      bar ? addSelect(bar, label, options, value, onChange, life.signal) : null,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }

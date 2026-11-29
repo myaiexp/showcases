@@ -28,17 +28,10 @@
   display: none;
 }
 .lf-bar label {
+  /* Only for examples that build their own bare <label> (util-to-number); shared controls use .ctl */
   display: flex;
   gap: 6px;
   align-items: center;
-}
-.lf-bar input[type='range'] {
-  width: 120px;
-}
-.lf-bar output {
-  min-width: 3ch;
-  color: var(--fg-2);
-  font-variant-numeric: tabular-nums;
 }
 .lf-scene {
   display: flex;
