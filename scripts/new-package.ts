@@ -1,6 +1,7 @@
 // Scaffolds packages/<slug>/ from npm registry metadata
 // Usage: pnpm new-package <slug> <npm-name> <Category>
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { starterStage, starterTraps } from './new-package/starter.ts';
 import { join } from 'node:path';
 import { CATEGORIES, type Category } from '../src/types.ts';
 
@@ -36,7 +37,7 @@ async function main(): Promise<void> {
   const homepage = meta.homepage?.replace(/#readme$/, '') || repo;
   const today = new Date().toISOString().slice(0, 10);
 
-  for (const sub of ['docs', 'examples', 'comparisons']) mkdirSync(join(dir, sub), { recursive: true });
+  for (const sub of ['docs', 'examples', 'comparisons', 'shared']) mkdirSync(join(dir, sub), { recursive: true });
   writeFileSync(
     join(dir, 'package.ts'),
     `// ${npm}: ${(meta.description ?? '').slice(0, 70)}
@@ -64,6 +65,8 @@ export default definePackage({
     join(dir, 'docs', 'MANIFEST.json'),
     `${JSON.stringify({ fetched: null, sources: [], files: {} }, null, 2)}\n`,
   );
+  writeFileSync(join(dir, 'shared', 'stage.ts'), starterStage(slug, npm));
+  writeFileSync(join(dir, 'shared', 'traps.md'), starterTraps(npm));
   writeFileSync(join(dir, 'comparisons', '.gitkeep'), '');
   writeFileSync(join(dir, 'examples', '.gitkeep'), '');
 
@@ -72,6 +75,7 @@ export default definePackage({
   2. Check name, tagline, docsUrl in package.ts
   3. Fill docs/SOURCE.json (docs licence, redistribute, sources), then: pnpm vendor-docs ${slug}
   4. Set package.ts sections to the docs' chapter order
+     (shared/stage.ts is a starter on src/stage/lifecycle.ts: extend it, keep traps.md current)
   5. pnpm new-example ${slug} <example-slug> "<Title>" <Section>`);
 }
 
