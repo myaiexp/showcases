@@ -105,6 +105,8 @@ fails on them. Animate with the library itself or `element.animate()`.
 2. `pnpm add <npm>`.
 3. Fill `docs/SOURCE.json` ([vendoring.md](vendoring.md)), then `pnpm vendor-docs <slug>`.
 4. Set `sections` in `package.ts` to the docs' chapter order.
+5. When the gallery has a shared stage, page-wide state or an offline test, give it an entry
+   in [package-rules.md](package-rules.md).
 
 ## A package not on npm
 
