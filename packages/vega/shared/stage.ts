@@ -1,6 +1,7 @@
 // Shared Vega stage: dark config, offline loader, card fit, loops, teardown
 import * as vega from 'vega';
 import type { Config, Loader, Spec, View, ViewOptions } from 'vega';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -85,7 +86,7 @@ export interface Stage {
   ghost(view: View): Ghost;
   /** Calls fn(i) every ms (i from 1) until disposed; a loop only for cards goes behind `if (stage.preview)`. */
   every(ms: number, fn: (i: number) => void | Promise<void>): void;
-  /** Registers a teardown that runs before the views are finalized. */
+  /** Registers a teardown (last registered runs first) that runs before the views are finalized. */
   onDispose(fn: () => void): void;
   readonly disposed: boolean;
   dispose(): void;
@@ -106,10 +107,25 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
 
   const loader = offlineLoader();
   const views: View[] = [];
-  const stops: (() => void)[] = [];
   let animated = false;
-  let disposed = false;
   let ghostGuard: ((e: Event) => void) | null = null;
+
+  const life = createLifecycle({
+    label: 'vega stage',
+    parent: ctx.signal,
+    onError(err, what) {
+      const names: Record<string, string> = { timer: 'a timed step', cleanup: 'a teardown' };
+      console.error(`vega stage: ${names[what] ?? what} failed`, err);
+    },
+  });
+  // Registered first, so it runs last: the example's own teardowns, then the views are
+  // finalized, then the stage's elements go.
+  life.onDispose(() => {
+    for (const view of views.splice(0)) view.finalize();
+    frame.remove();
+    bind.remove();
+    bar?.remove();
+  });
 
   // Scale the view's natural size into the space it has. Cards may scale a small view up.
   const fit = (): void => {
@@ -127,24 +143,23 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   const ro = new ResizeObserver(() => fit());
   ro.observe(host);
   ro.observe(el);
-  stops.push(() => ro.disconnect());
+  life.onDispose(() => ro.disconnect());
 
   const every = (ms: number, fn: (i: number) => void | Promise<void>): void => {
     animated = true;
-    let i = 0;
-    const timer = setInterval(() => {
-      if (disposed) return;
-      Promise.resolve(fn(++i)).catch((err: unknown) => {
-        if (!disposed) console.error('vega stage: a timed step failed', err);
+    // The gallery's loops count from 1; the core counts from 0. A step may be async: a
+    // rejection is logged here (the core's timer guard only sees synchronous throws).
+    life.every(ms, (i) => {
+      Promise.resolve(fn(i + 1)).catch((err: unknown) => {
+        if (!life.disposed) console.error('vega stage: a timed step failed', err);
       });
-    }, ms);
-    stops.push(() => clearInterval(timer));
+    });
   };
 
   // A card whose example never animates gets a slow wipe once its first frame is drawn.
   if (preview) {
-    const first = setTimeout(() => {
-      if (animated || disposed) return;
+    life.after(600, () => {
+      if (animated) return;
       const wipe = (): void => {
         frame.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], {
           duration: 1400,
@@ -152,15 +167,13 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         });
       };
       wipe();
-      const timer = setInterval(wipe, 4800);
-      stops.push(() => clearInterval(timer));
-    }, 600);
-    stops.push(() => clearTimeout(first));
+      life.every(4800, wipe);
+    });
   }
 
   const adopt = (view: View): View => {
     views.push(view);
-    if (disposed) view.finalize();
+    if (life.disposed) view.finalize();
     return view;
   };
 
@@ -196,28 +209,14 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         };
         for (const type of ['click', 'dblclick', 'auxclick']) frame.addEventListener(type, ghostGuard);
       }
-      return createGhost(view, () => !disposed);
+      return createGhost(view, () => !life.disposed);
     },
     every,
-    onDispose: (fn) => stops.push(fn),
+    onDispose: life.onDispose,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const stop of stops.splice(0)) {
-        try {
-          stop();
-        } catch (err) {
-          console.error('vega stage: a teardown failed', err);
-        }
-      }
-      for (const view of views.splice(0)) view.finalize();
-      frame.remove();
-      bind.remove();
-      bar?.remove();
-    },
+    dispose: life.dispose,
   };
   return stage;
 }
