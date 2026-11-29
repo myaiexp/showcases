@@ -1,0 +1,45 @@
+<!-- Counting numbers: a plain object is tweened and onUpdate writes the rounded, formatted value into the text -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #08122b, #0f3a5c); }
+      .stat { position: absolute; top: 230px; width: 540px; height: 560px; border-radius: 56px; background: #ffffff12; border: 4px solid #ffffff22; padding: 44px; box-sizing: border-box; }
+      #s1 { left: 110px; } #s2 { left: 690px; } #s3 { left: 1270px; }
+      .val { font-size: 128px; font-weight: 900; letter-spacing: -5px; line-height: 1; margin-top: 90px; font-variant-numeric: tabular-nums; }
+      .lbl { font-size: 62px; margin-top: 30px; color: #8ea4d2; }
+      #s1 .val { color: #ffd60a; } #s2 .val { color: #2bd9ff; } #s3 .val { color: #9bf06a; }
+      .bar { position: absolute; left: 50px; right: 50px; bottom: 60px; height: 20px; border-radius: 10px; background: #ffffff1c; overflow: hidden; }
+      .bar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; background: currentColor; }
+      #s1 .bar { color: #ffd60a; } #s2 .bar { color: #2bd9ff; } #s3 .bar { color: #9bf06a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="s1" class="stat"><div class="val">0</div><div class="lbl">Renders</div><div class="bar"><i></i></div></div>
+      <div id="s2" class="stat"><div class="val">0</div><div class="lbl">Uptime %</div><div class="bar"><i></i></div></div>
+      <div id="s3" class="stat"><div class="val">0</div><div class="lbl">Seconds saved</div><div class="bar"><i></i></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const group = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      // [selector, final value, decimals, prefix/suffix formatter]
+      const stats = [["#s1", 12480, 0, (v) => group(v)], ["#s2", 99.97, 2, (v) => v.toFixed(2)], ["#s3", 3600000, 0, (v) => (v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : group(v))]];
+      stats.forEach(([sel, end, , fmt], i) => {
+        const el = document.querySelector(sel);
+        const val = el.querySelector(".val");
+        const counter = { v: 0 };
+        // One object, one tween: rewinding or jumping resets the object because fromTo names both ends.
+        tl.fromTo(counter, { v: 0 }, { v: end, duration: 2.4, ease: "power3.out", onUpdate: () => { val.textContent = fmt(Math.round(counter.v * 100) / 100); } }, 0.3 + i * 0.25);
+        tl.fromTo(el.querySelector(".bar i"), { scaleX: 0 }, { scaleX: 1, duration: 2.4, ease: "power3.out" }, 0.3 + i * 0.25);
+        tl.fromTo(el, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, i * 0.25);
+      });
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

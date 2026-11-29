@@ -1,0 +1,43 @@
+<!-- A video clip: <video> with data-start, data-duration and data-media-start, trimmed to seconds 1 to 3 of its source -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0c0f1d; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle at 20% 10%, #25306b, #0c0f1d 70%); }
+      #frame { position: absolute; left: 90px; top: 150px; width: 1200px; height: 675px; border-radius: 32px; overflow: hidden; box-shadow: 0 40px 90px #000a; }
+      #frame video { width: 1200px; height: 675px; object-fit: cover; display: block; }
+      h1 { position: absolute; left: 90px; top: 30px; margin: 0; font-size: 90px; letter-spacing: -2px; }
+      .code { position: absolute; left: 1360px; top: 190px; width: 520px; font: 600 38px/1.6 ui-monospace, monospace; color: #9fb2ff; }
+      .code b { color: #ffd23f; }
+      .bar { position: absolute; left: 90px; top: 870px; width: 1200px; height: 24px; border-radius: 12px; background: #ffffff1a; }
+      .bar i { position: absolute; left: 0; top: 0; height: 24px; width: 0; border-radius: 12px; background: #3df0c2; }
+      .lbl { position: absolute; left: 90px; top: 915px; font: 600 40px ui-monospace, monospace; color: #8f9bd0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <h1>Trim a clip</h1>
+      <div id="frame">
+        <!-- Plays 2 s of the source from second 1, twice: once at the start, once after the title card. -->
+        <video id="v1" src="assets/clip.webm" muted playsinline data-start="0" data-duration="2" data-media-start="1" data-track-index="0"></video>
+        <video id="v2" src="assets/clip.webm" muted playsinline data-start="2" data-duration="4" data-media-start="0" data-track-index="0"></video>
+      </div>
+      <div class="code">&lt;video<br />&nbsp; <b>data-start</b>="0"<br />&nbsp; <b>data-duration</b>="2"<br />&nbsp; <b>data-media-start</b>="1"<br />&nbsp; muted playsinline&gt;</div>
+      <div class="bar"><i></i></div>
+      <div class="lbl">composition time</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#frame", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo(".code", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.fromTo(".bar i", { width: 0 }, { width: 1200, duration: 6, ease: "none" }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

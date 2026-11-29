@@ -1,0 +1,52 @@
+<!-- The seven variable kinds: string, number, color, boolean, enum, font and image, each shown by a direct binding -->
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[
+    {"id":"title","type":"string","label":"Title","default":"Hello"},
+    {"id":"seats","type":"number","label":"Seats","default":42},
+    {"id":"accent","type":"color","label":"Accent","default":"#ff6b9a"},
+    {"id":"featured","type":"boolean","label":"Featured","default":true},
+    {"id":"layout","type":"enum","label":"Layout","default":"wide","options":["wide","tall"]},
+    {"id":"face","type":"font","label":"Typeface","default":"Georgia, serif"},
+    {"id":"logo","type":"image","label":"Logo","default":"assets/logo.png"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0e1020; }
+      #grid { position: absolute; left: 80px; top: 80px; width: 1760px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+      .tile { height: 380px; border-radius: 40px; background: #1a1e36; padding: 36px 40px; box-sizing: border-box; position: relative; overflow: hidden; }
+      .tile i { display: block; font: 600 40px ui-monospace, monospace; color: #8ea4d2; font-style: normal; }
+      .tile b { position: absolute; left: 40px; right: 40px; bottom: 44px; font-size: 100px; line-height: 1; color: #f4f1ea; }
+      #t-color { background: var(--accent); } #t-color i { color: #1a0a12; }
+      #t-font b { font-family: var(--face); }
+      #t-image img { position: absolute; right: 36px; bottom: 36px; width: 190px; height: 190px; border-radius: 40px; }
+      #t-enum b { font-size: 120px; }
+      #t-bool b { font-size: 120px; color: #9bf06a; }
+      #t-note { background: #ffd60a; } #t-note b { color: #1a1209; font-size: 110px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="grid">
+        <div class="tile" id="t-string"><i>string</i><b data-var-text="title">—</b></div>
+        <div class="tile" id="t-number"><i>number</i><b data-var-text="seats">—</b></div>
+        <div class="tile" id="t-color"><i>color</i></div>
+        <div class="tile" id="t-bool"><i>boolean</i><b data-var-text="featured">—</b></div>
+        <div class="tile" id="t-enum"><i>enum</i><b data-var-text="layout">—</b></div>
+        <div class="tile" id="t-font"><i>font</i><b data-var-text="title">—</b></div>
+        <div class="tile" id="t-note"><b>7 kinds</b></div>
+        <div class="tile" id="t-image"><i>image</i><img data-var-src="logo" src="assets/logo.png" alt="" /></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".tile", { y: 120, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.12, ease: "back.out(1.5)" }, 0.1);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

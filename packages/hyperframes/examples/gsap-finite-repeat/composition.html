@@ -1,0 +1,34 @@
+<!-- Finite repeats: a pendulum and a gear loop with repeat: 5 and repeat: 11 (yoyo), so the timeline has a real end; repeat: -1 would not -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #0d1230, #1d1347); }
+      #arm { position: absolute; left: 480px; top: 100px; width: 20px; height: 620px; background: #c9d4ff; border-radius: 10px; transform-origin: 10px 0; }
+      #bob { position: absolute; left: -90px; top: 540px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd60a 40%, #ff9f1a); }
+      #pivot { position: absolute; left: 455px; top: 70px; width: 70px; height: 70px; border-radius: 50%; background: #ff6b9a; z-index: 2; }
+      #gear { position: absolute; left: 1100px; top: 240px; width: 560px; height: 560px; border-radius: 50%; background: repeating-conic-gradient(#2bd9ff 0 15deg, #1a8bb3 15deg 30deg); -webkit-mask: radial-gradient(circle, transparent 0 28%, #000 29% 100%); mask: radial-gradient(circle, transparent 0 28%, #000 29% 100%); }
+      #cap { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font: 700 62px ui-monospace, monospace; color: #f4f1ea; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="pivot"></div><div id="arm"><div id="bob"></div></div>
+      <div id="gear"></div>
+      <div id="cap">repeat: 5, yoyo: true</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // 6 swings of 1 s = 6 s. repeat: 5 means five repeats after the first play.
+      tl.fromTo("#arm", { rotation: -32 }, { rotation: 32, duration: 1, ease: "sine.inOut", repeat: 5, yoyo: true }, 0);
+      tl.fromTo("#gear", { rotation: 0 }, { rotation: 360, duration: 0.5, ease: "none", repeat: 11 }, 0);
+      tl.fromTo("#cap", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.1);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

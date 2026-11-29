@@ -39,6 +39,8 @@ const sourceLoaders = import.meta.glob<string>(
     '/packages/*/examples/*/*.c',
     '/packages/*/examples/*/*.h',
     '/packages/*/examples/*/*.glsl',
+    // A package whose examples are HTML documents (HyperFrames compositions) shows that HTML.
+    '/packages/*/examples/*/*.html',
   ],
   { query: '?raw', import: 'default' },
 );
@@ -115,7 +117,10 @@ export async function loadComparisons(pkg: string): Promise<ComparisonDef[]> {
   return defs.sort((a, b) => a.title.localeCompare(b.title));
 }
 
-/** Every source file of one example: main.c (the compiled program) or main.ts first, meta.ts last. */
+/**
+ * Every source file of one example, meta.ts last. First comes what the example is about: main.c
+ * (the compiled program) or composition.html (the played composition), then main.ts.
+ */
 export async function loadSources(pkg: string, example: string): Promise<SourceFile[]> {
   const prefix = `/packages/${pkg}/examples/${example}/`;
   const files = await Promise.all(
@@ -124,6 +129,6 @@ export async function loadSources(pkg: string, example: string): Promise<SourceF
       .map(async ([path, load]) => ({ name: path.slice(prefix.length), code: await load() })),
   );
   const rank = (name: string): number =>
-    name === 'main.c' ? 0 : name === 'main.ts' ? 1 : name === 'meta.ts' ? 3 : 2;
+    name === 'main.c' || name === 'composition.html' ? 0 : name === 'main.ts' ? 1 : name === 'meta.ts' ? 3 : 2;
   return files.sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
 }

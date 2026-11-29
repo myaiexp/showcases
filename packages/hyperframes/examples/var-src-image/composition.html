@@ -1,0 +1,42 @@
+<!-- Image variable: <img data-var-src="logo"> takes its picture from a variable, next to a bound name and colour -->
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Brand","default":"Orbit"},
+    {"id":"logo","type":"image","label":"Logo","default":"assets/mark.png"},
+    {"id":"accent","type":"color","label":"Accent","default":"#2bd9ff"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0c0e1a; }
+      #halo { position: absolute; left: 160px; top: 90px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(var(--accent), transparent 66%); opacity: 0.5; }
+      #logo { position: absolute; left: 240px; top: 170px; width: 600px; height: 600px; border-radius: 120px; box-shadow: 0 40px 90px #000a; }
+      #brand { position: absolute; left: 1000px; top: 330px; margin: 0; color: #f4f1ea; font-size: 210px; font-weight: 800; letter-spacing: -7px; }
+      #rule { position: absolute; left: 1010px; top: 590px; width: 560px; height: 16px; border-radius: 8px; background: var(--accent); }
+      #sub { position: absolute; left: 1010px; top: 650px; margin: 0; color: #8ea4d2; font: 600 54px ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <div id="halo"></div>
+      <img id="logo" data-var-src="logo" src="assets/mark.png" alt="" />
+      <h1 id="brand" data-var-text="brand">—</h1>
+      <div id="rule"></div>
+      <p id="sub">data-var-src</p>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#logo", { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.9, ease: "back.out(1.7)" }, 0.1);
+      tl.fromTo("#halo", { scale: 0.7 }, { scale: 1.1, duration: 4.5, ease: "sine.inOut" }, 0);
+      tl.fromTo("#brand", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power4.out" }, 0.5);
+      tl.fromTo("#rule", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 1);
+      tl.fromTo("#sub", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.3);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

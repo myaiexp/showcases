@@ -1,0 +1,26 @@
+<!-- index.html: one widget.html mounted three times; the enum theme and number level pick each copy's look -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #1a1f3a, #2d1b4e); }
+      .host { position: absolute; top: 160px; width: 520px; height: 700px; }
+      #w1 { left: 160px; } #w2 { left: 700px; } #w3 { left: 1240px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="w1" class="host" data-composition-id="widget-light" data-composition-src="compositions/widget.html" data-start="0" data-duration="5" data-track-index="1" data-width="520" data-height="700" data-variable-values='{"theme":"light","level":72,"label":"Battery"}'></div>
+      <div id="w2" class="host" data-composition-id="widget-dark" data-composition-src="compositions/widget.html" data-start="0.2" data-duration="4.8" data-track-index="2" data-width="520" data-height="700" data-variable-values='{"theme":"dark","level":45,"label":"Storage"}'></div>
+      <div id="w3" class="host" data-composition-id="widget-neon" data-composition-src="compositions/widget.html" data-start="0.4" data-duration="4.6" data-track-index="3" data-width="520" data-height="700" data-variable-values='{"theme":"neon","level":93,"label":"Signal"}'></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines.main = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

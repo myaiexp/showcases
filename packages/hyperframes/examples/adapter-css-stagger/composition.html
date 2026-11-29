@@ -1,0 +1,35 @@
+<!-- CSS animation-delay stagger: each letter's delay comes from a --i custom property, still seekable -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <style>
+      body { margin: 0; background: #fff3d6; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffe9ad; }
+      .band { position: absolute; left: 0; right: 0; height: 180px; transform-origin: left; animation: wipe 1.4s cubic-bezier(.7,0,.2,1) calc(var(--b) * 0.15s) both; }
+      .word { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; gap: 6px;
+        font-size: 300px; font-weight: 900; color: #1b1030; letter-spacing: -8px; }
+      .word span { display: inline-block; animation: hop 0.9s cubic-bezier(.3,1.6,.5,1) calc(0.6s + var(--i) * 0.09s) both,
+        bob 1.6s ease-in-out calc(1.8s + var(--i) * 0.09s) 2 both; }
+      .sub { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font: 700 70px ui-monospace, monospace;
+        color: #e0245e; animation: fade 1s ease-out 1.7s both; }
+      @keyframes wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes hop { from { opacity: 0; transform: translateY(300px) rotate(-20deg); } to { opacity: 1; transform: none; } }
+      @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -40px; } }
+      @keyframes fade { from { opacity: 0; letter-spacing: 30px; } to { opacity: 1; letter-spacing: 4px; } }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080" data-no-timeline>
+      <div class="band" style="--b:0; top: 0; background: #ff5d8f"></div>
+      <div class="band" style="--b:1; top: 180px; background: #ffb454"></div>
+      <div class="band" style="--b:2; top: 720px; background: #4fd6a8"></div>
+      <div class="band" style="--b:3; top: 900px; background: #6aa8ff"></div>
+      <div class="word">
+        <span style="--i:0">S</span><span style="--i:1">T</span><span style="--i:2">A</span><span style="--i:3">G</span><span style="--i:4">G</span><span style="--i:5">E</span><span style="--i:6">R</span>
+      </div>
+      <div class="sub">calc(var(--i) * 0.09s)</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!-- Motion blur: data-motion-blur="on" on the root smears fast movers along their path -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0b0d1a; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d1a; }
+      .whip { position: absolute; left: 0; height: 200px; padding: 0 70px; display: flex; align-items: center; white-space: nowrap;
+        border-radius: 100px; font-size: 130px; font-weight: 800; letter-spacing: -3px; }
+      .a { top: 130px; background: #ff4f7a; color: #fff; }
+      .b { top: 400px; background: #ffd23f; color: #1b1030; }
+      .c { top: 670px; background: #3df0c2; color: #052a22; }
+      .note { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center; font: 600 44px ui-monospace, monospace; color: #8a93c8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080"
+      data-motion-blur="on" data-motion-blur-shutter="360">
+      <div class="whip a">WHIP IN</div>
+      <div class="whip b">FAST</div>
+      <div class="whip c">SMEAR</div>
+      <div class="note">data-motion-blur="on" · shutter 360°</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Each bar crosses the frame in a third of a second, rests, then whips out the other side.
+      [".a", ".b", ".c"].forEach((sel, i) => {
+        const at = 0.2 + i * 0.25;
+        tl.fromTo(sel, { x: -1300 }, { x: 560 - i * 140, duration: 0.45, ease: "power4.out" }, at);
+        tl.to(sel, { x: 640 - i * 140, duration: 2.6, ease: "none" }, at + 0.45);
+        tl.to(sel, { x: 2100, duration: 0.45, ease: "power4.in" }, 3.9 + i * 0.25);
+      });
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

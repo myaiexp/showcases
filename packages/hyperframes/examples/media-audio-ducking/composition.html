@@ -1,0 +1,52 @@
+<!-- Ducking: a volume lane in data-automation drops the pad from 1 to 0.25 while a voice-over plays, then lets it back up -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0a1418; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #0e3a40, #0a1418 70%); }
+      h1 { position: absolute; left: 110px; top: 60px; margin: 0; font-size: 120px; letter-spacing: -3px; }
+      .lane { position: absolute; left: 110px; width: 1700px; height: 230px; border-radius: 28px; background: #ffffff10; overflow: hidden; }
+      .lane label { position: absolute; left: 30px; top: 18px; font: 700 44px ui-monospace, monospace; z-index: 2; }
+      .lvl { position: absolute; left: 0; bottom: 0; height: 100%; width: 100%; transform-origin: bottom; opacity: 0.9; }
+      #bedLane .lvl { background: linear-gradient(180deg, #3df0c2, #1b8f76); }
+      #voice .lvl { background: linear-gradient(180deg, #ffd23f, #c98a00); }
+      .code { position: absolute; left: 110px; top: 860px; width: 1700px; font: 600 34px/1.5 ui-monospace, monospace; color: #8fd0d6; }
+      .code b { color: #ffd23f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <!-- t in a clip's lane counts from the clip's own start. The lane holds its first value before t=0 and its last after the end. -->
+      <audio id="bed" src="assets/pad.wav" data-start="0" data-duration="6" data-track-index="0"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:1.7,&quot;v&quot;:1},{&quot;t&quot;:2.1,&quot;v&quot;:0.25},{&quot;t&quot;:3.9,&quot;v&quot;:0.25},{&quot;t&quot;:4.5,&quot;v&quot;:1}]}]}"></audio>
+      <audio id="vo" src="assets/voice.wav" data-start="0" data-duration="6" data-track-index="1"></audio>
+
+      <h1>Ducking</h1>
+      <div id="bedLane" class="lane" style="top: 230px"><label>music bed</label><div class="lvl" id="bedLvl"></div></div>
+      <div id="voice" class="lane" style="top: 500px"><label>voice-over</label><div class="lvl" id="voLvl"></div></div>
+      <div class="code">{ <b>target: "volume"</b>, points: [ {t:0, v:1} {t:1.7, v:1} {t:2.1, v:<b>0.25</b>} {t:3.9, v:0.25} {t:4.5, v:1} ] }</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Level bars drawn from the same numbers as the lane.
+      tl.set("#bedLvl", { scaleX: 1, scaleY: 0.9 }, 0);
+      tl.to("#bedLvl", { scaleY: 0.9, duration: 1.7, ease: "none" }, 0);
+      tl.to("#bedLvl", { scaleY: 0.225, duration: 0.4, ease: "none" }, 1.7);
+      tl.to("#bedLvl", { scaleY: 0.225, duration: 1.8, ease: "none" }, 2.1);
+      tl.to("#bedLvl", { scaleY: 0.9, duration: 0.6, ease: "none" }, 3.9);
+      tl.fromTo("#voLvl", { scaleY: 0 }, { scaleY: 0, duration: 2, ease: "none" }, 0);
+      // The voice speaks from 2 s to 4 s: syllable pulses.
+      tl.fromTo("#voLvl", { scaleY: 0.1 }, { scaleY: 0.85, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 17 }, 2);
+      tl.to("#voLvl", { scaleY: 0, duration: 0.2 }, 4);
+      tl.fromTo("h1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 0);
+      tl.fromTo(".lane", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power3.out" }, 0.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<!-- Promo card to edit from code: every element the SDK targets carries a data-hf-id -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111827; }
+      #disc { position: absolute; right: 160px; top: 200px; width: 680px; height: 680px; border-radius: 50%; background: #6366f1; }
+      #title { position: absolute; left: 160px; top: 330px; margin: 0; color: #f9fafb; font-size: 150px; letter-spacing: -3px; }
+      #subtitle { position: absolute; left: 166px; top: 560px; color: #9ca3af; font-size: 60px; }
+      #badge { position: absolute; left: 166px; top: 220px; padding: 12px 30px; border-radius: 999px; background: #f59e0b; color: #111827; font-size: 40px; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-hf-id="hf-root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="disc" data-hf-id="hf-disc"></div>
+      <div id="badge" data-hf-id="hf-badge" class="clip" data-start="0.8" data-duration="3.2" data-track-index="2">NEW</div>
+      <h1 id="title" data-hf-id="hf-title" class="clip" data-start="0" data-duration="4" data-track-index="1">Launch day</h1>
+      <div id="subtitle" data-hf-id="hf-subtitle" class="clip" data-start="0.4" data-duration="3.6" data-track-index="1">Out now, everywhere</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#disc", { scale: 0 }, { scale: 1, duration: 1, ease: "expo.out" }, 0);
+      tl.fromTo("#title", { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.1);
+      tl.fromTo("#subtitle", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.5);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

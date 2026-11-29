@@ -1,0 +1,24 @@
+<!-- compositions/meter.html: a ring that fills to 100 over a 2 s timeline -->
+<template id="meter-template">
+  <div data-composition-id="meter" data-width="640" data-height="640">
+    <style>
+      [data-composition-id="meter"] { position: absolute; inset: 0; font-family: system-ui, sans-serif; }
+      [data-composition-id="meter"] .ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#2bd9ff calc(var(--p) * 1%), #ffffff1c 0); }
+      [data-composition-id="meter"] .hole { position: absolute; inset: 70px; border-radius: 50%; background: #0b0d14; display: grid; place-items: center; font-size: 190px; font-weight: 800; color: #f4f1ea; letter-spacing: -6px; }
+    </style>
+    <div class="ring"></div>
+    <div class="hole"><span class="n">0</span></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="meter"]');
+      const ring = root.querySelector(".ring");
+      const n = root.querySelector(".n");
+      const state = { p: 0 };
+      const tl = gsap.timeline({ paused: true });
+      // Both copies share this script's selectors; each reads its own element through closest().
+      tl.fromTo(state, { p: 0 }, { p: 100, duration: 2, ease: "power1.inOut",
+        onUpdate: () => { ring.style.setProperty("--p", state.p); n.textContent = Math.round(state.p); } }, 0);
+      window.__timelines["meter"] = tl;
+    </script>
+  </div>
+</template>

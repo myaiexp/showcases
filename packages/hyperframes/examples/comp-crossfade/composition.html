@@ -1,0 +1,36 @@
+<!-- Crossfade: each scene starts half a second before the previous one ends, data-start="plan - 0.5" -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      .clip { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; }
+      .clip h1 { margin: 0; font-size: 300px; letter-spacing: -10px; line-height: 1; }
+      .clip p { margin: 20px 0 0; font-size: 64px; opacity: 0.85; }
+      #plan { background: linear-gradient(135deg, #0f2a6b, #2bd9ff); }
+      #build { background: linear-gradient(135deg, #7a1fa2, #ff6b9a); }
+      #ship { background: linear-gradient(135deg, #b34a00, #ffd60a); color: #1a1209; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.5" data-width="1920" data-height="1080">
+      <section id="plan" class="clip" data-start="0" data-duration="2.5" data-track-index="0"><div><h1>Plan</h1><p>start 0</p></div></section>
+      <section id="build" class="clip" data-start="plan - 0.5" data-duration="2.5" data-track-index="1"><div><h1>Build</h1><p>start plan - 0.5</p></div></section>
+      <section id="ship" class="clip" data-start="build - 0.5" data-duration="2.5" data-track-index="0"><div><h1>Ship</h1><p>start build - 0.5</p></div></section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#plan h1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.1);
+      tl.fromTo("#build", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 2);
+      tl.fromTo("#build h1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 2.2);
+      tl.fromTo("#ship", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 4);
+      tl.fromTo("#ship h1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 4.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

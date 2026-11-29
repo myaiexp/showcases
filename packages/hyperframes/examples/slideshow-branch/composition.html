@@ -1,0 +1,47 @@
+<!-- Deck with a detour: three main slides plus a detail scene only a hotspot opens -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff7ed; }
+      .slide { position: absolute; inset: 0; padding: 150px 160px; box-sizing: border-box; color: #431407; }
+      .slide h2 { margin: 0; font-size: 120px; letter-spacing: -3px; }
+      .slide p { font-size: 64px; margin-top: 50px; color: #9a3412; }
+      #market .big { font-size: 300px; font-weight: 900; color: #ea580c; line-height: 1; margin-top: 60px; }
+      #method { background: #431407; color: #ffedd5; }
+      #method h2 { color: #fdba74; }
+      #method li { font-size: 70px; margin: 30px 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <section id="hook" class="slide" data-composition-id="hook" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+        <h2>Teams re-cut the same video forty times.</h2><p>Every market, every size, every price.</p>
+      </section>
+      <section id="market" class="slide" data-composition-id="market" data-start="hook" data-duration="3" data-width="1920" data-height="1080">
+        <h2>That is a $2.4B market.</h2><div class="big">$2.4B</div>
+      </section>
+      <section id="ask" class="slide" data-composition-id="ask" data-start="market" data-duration="3" data-width="1920" data-height="1080">
+        <h2>We render every version from one file.</h2><p>Pilot with us this quarter.</p>
+      </section>
+      <!-- The detail scene sits after the main line; only the branch sequence shows it. -->
+      <section id="method" class="slide" data-composition-id="method" data-start="ask" data-duration="3" data-width="1920" data-height="1080">
+        <h2>How we sized it</h2>
+        <ul><li>18,000 teams × 40 cuts a year</li><li>× $3.30 per cut saved</li><li>= $2.4B</li></ul>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      for (const id of ["hook", "market", "ask", "method"]) {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(`#${id} h2`, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.1);
+        tl.fromTo(`#${id} p, #${id} .big, #${id} li`, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.3 }, 0.6);
+        window.__timelines[id] = tl;
+      }
+      window.__timelines.main = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

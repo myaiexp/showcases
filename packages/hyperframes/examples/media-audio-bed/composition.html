@@ -1,0 +1,47 @@
+<!-- Audio tracks: a pad with data-fade-in and data-fade-out under an arpeggio at data-volume 0.5 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0b1020; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle at 50% 100%, #3b2a8a, #0b1020 70%); }
+      h1 { position: absolute; left: 0; right: 0; top: 70px; margin: 0; text-align: center; font-size: 120px; letter-spacing: -3px; }
+      .eq { position: absolute; left: 160px; right: 160px; top: 260px; height: 520px; display: flex; align-items: flex-end; gap: 14px; }
+      .eq i { flex: 1; height: 100%; border-radius: 10px; transform-origin: bottom; background: linear-gradient(180deg, #ff4f9a, #3df0c2); }
+      .code { position: absolute; left: 0; right: 0; top: 840px; text-align: center; font: 600 46px/1.6 ui-monospace, monospace; color: #b7a8ff; }
+      .code b { color: #ffd23f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <!-- Audio has no picture: it is timed by data-start and data-duration like any clip. -->
+      <audio id="pad" src="assets/pad.wav" data-start="0" data-duration="6" data-track-index="0" data-volume="0.8" data-fade-in="1.2" data-fade-out="1.5"></audio>
+      <audio id="arp" src="assets/arp.wav" data-start="1.5" data-duration="3.5" data-track-index="1" data-volume="0.5"></audio>
+
+      <h1>Fades and levels</h1>
+      <div class="eq"></div>
+      <div class="code">&lt;audio <b>data-fade-in</b>="1.2" <b>data-fade-out</b>="1.5" <b>data-volume</b>="0.8"&gt;<br />second track: data-start="1.5" data-volume="0.5"</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const eq = document.querySelector(".eq");
+      for (let i = 0; i < 32; i++) eq.insertAdjacentHTML("beforeend", "<i></i>");
+      const tl = gsap.timeline({ paused: true });
+      // The meters follow the mix: up with the pad's fade-in, a lift when the arpeggio joins, down with the fade-out.
+      tl.fromTo(".eq", { scaleY: 0.3 }, { scaleY: 0.8, duration: 1.2, ease: "none" }, 0);
+      tl.to(".eq", { scaleY: 1, duration: 0.3, ease: "power2.out" }, 1.5);
+      tl.to(".eq", { scaleY: 0.85, duration: 0.3 }, 5.0 - 0.3);
+      tl.to(".eq", { scaleY: 0.05, duration: 1.0, ease: "none" }, 5);
+      // Every bar wobbles on its own sine, finite repeats so the timeline ends at 6 s.
+      document.querySelectorAll(".eq i").forEach((bar, i) => {
+        tl.fromTo(bar, { scaleY: 0.35 + 0.1 * (i % 5) }, { scaleY: 0.95 - 0.04 * (i % 7), duration: 0.4 + 0.07 * (i % 6), ease: "sine.inOut", yoyo: true, repeat: 13 }, 0);
+      });
+      tl.fromTo("h1", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

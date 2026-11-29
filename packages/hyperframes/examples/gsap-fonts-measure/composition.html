@@ -1,0 +1,45 @@
+<!-- Fonts before measuring: document.fonts.load() requests the face, then the underline takes the loaded text's width and the timeline is registered -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      /* A local face: no font file is fetched; the browser uses whichever of these is installed. */
+      @font-face { font-family: "LocalFace"; font-weight: 700; src: local("Arial Black"), local("Impact"), local("DejaVu Sans Bold"), local("Helvetica Neue Bold"); }
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #1a0b3d, #0b3a5c); }
+      #title { position: absolute; left: 50%; top: 380px; transform: translateX(-50%); display: inline-block; white-space: nowrap; margin: 0; font: 700 112px "LocalFace", sans-serif; color: #fff; letter-spacing: -3px; }
+      #underline { position: absolute; left: 50%; top: 590px; height: 20px; border-radius: 10px; background: linear-gradient(90deg, #ffd60a, #ff6b9a); transform: translateX(-50%); transform-origin: 50% 50%; }
+      #readout { position: absolute; left: 0; right: 0; top: 680px; text-align: center; font: 600 60px ui-monospace, monospace; color: #8ea4d2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <h1 id="title" class="clip" data-start="0" data-duration="5" data-track-index="0"></h1>
+      <div id="underline"></div>
+      <div id="readout"></div>
+    </div>
+    <script>
+      const title = document.getElementById("title");
+      const underline = document.getElementById("underline");
+      title.textContent = "Build with HyperFrames";
+
+      // Script-made text uses a face nothing else requested yet: load it, then measure.
+      document.fonts.load('700 112px "LocalFace"', title.textContent).then(() => {
+        const width = Math.round(title.getBoundingClientRect().width);
+        underline.style.width = width + "px";
+        document.getElementById("readout").textContent = "measured width: " + width + " px";
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#title", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.1);
+        tl.fromTo("#underline", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 0.6);
+        tl.fromTo("#readout", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.2);
+        // Build every tween first, register last: an early, empty registration would look ready.
+        window.__timelines = window.__timelines || {};
+        window.__timelines.main = tl;
+      });
+    </script>
+  </body>
+</html>

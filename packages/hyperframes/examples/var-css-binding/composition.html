@@ -1,0 +1,37 @@
+<!-- CSS custom properties from variables: var(--accent), var(--tilt) and var(--gap) restyle the card with no script -->
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[
+    {"id":"accent","type":"color","label":"Accent","default":"#ff6b2b"},
+    {"id":"radius","type":"number","label":"Corner radius","default":40},
+    {"id":"tilt","type":"number","label":"Tilt in degrees","default":-6}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0d0f1c; }
+      #glow { position: absolute; left: 360px; top: -100px; width: 1200px; height: 1200px; border-radius: 50%; background: radial-gradient(var(--accent), transparent 62%); opacity: 0.55; }
+      #card { position: absolute; left: 460px; top: 210px; width: 1000px; height: 600px; border-radius: calc(var(--radius) * 1px); background: linear-gradient(135deg, var(--accent), #1a1022 140%); transform: rotate(calc(var(--tilt) * 1deg)); box-shadow: 0 50px 100px #000a; }
+      #card b { position: absolute; left: 70px; top: 70px; font-size: 150px; color: #fff; letter-spacing: -4px; }
+      #card span { position: absolute; left: 76px; bottom: 70px; font: 600 54px ui-monospace, monospace; color: #fff; opacity: 0.9; }
+      #card em { position: absolute; right: 70px; top: 80px; width: 120px; height: 120px; border-radius: 50%; background: #fff; opacity: 0.9; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="glow"></div>
+      <div id="card"><em></em><b>CSS vars</b><span>var(--accent) var(--radius) var(--tilt)</span></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card", { y: 200, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.5)" }, 0.1);
+      tl.fromTo("#glow", { scale: 0.8 }, { scale: 1.15, duration: 4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#card em", { scale: 0 }, { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 0.7);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!-- Logo draw: an SVG mark traced stroke by stroke, filled, then the wordmark types in -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #f5efe6; font-family: Georgia, serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #mark { position: absolute; left: 360px; top: 290px; width: 500px; height: 500px; }
+      #mark path { fill: none; stroke: #1c1917; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+      #mark .fill { fill: #ea580c; stroke: none; }
+      #word { position: absolute; left: 940px; top: 420px; font-size: 170px; color: #1c1917; letter-spacing: -2px; }
+      #word span { display: inline-block; }
+      #tag { position: absolute; left: 950px; top: 640px; font: italic 48px Georgia, serif; color: #78716c; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <svg id="mark" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <path class="fill" d="M250 60 L430 380 L70 380 Z" />
+        <path class="line" d="M250 60 L430 380 L70 380 Z" />
+        <path class="line" d="M250 60 C 250 220, 330 300, 430 380" />
+        <path class="line" d="M70 380 C 170 300, 250 220, 250 60" />
+        <path class="line" d="M140 440 L360 440" />
+      </svg>
+      <div id="word">Kettle&nbsp;&amp;&nbsp;Co</div>
+      <div id="tag">small-batch motion since 2026</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Each stroke is drawn by tweening its dash offset from its full length to 0.
+      document.querySelectorAll("#mark .line").forEach((path, i) => {
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = length;
+        tl.fromTo(path, { strokeDashoffset: length }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 0.2 + i * 0.45);
+      });
+      tl.fromTo("#mark .fill", { opacity: 0, scale: 0.85, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 2.2);
+
+      // The wordmark: letters split into spans, each rising in turn.
+      const word = document.getElementById("word");
+      const letters = [...word.textContent].map((ch) => {
+        const span = document.createElement("span");
+        span.textContent = ch;
+        return span;
+      });
+      word.replaceChildren(...letters);
+      tl.fromTo(letters, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: "power3.out" }, 2.6);
+      tl.fromTo("#tag", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 3.6);
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

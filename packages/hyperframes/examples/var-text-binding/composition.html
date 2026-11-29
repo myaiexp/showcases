@@ -1,0 +1,40 @@
+<!-- Poster whose headline and subtitle are bound with data-var-text, no script: values come from data-composition-variables -->
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[
+    {"id":"headline","type":"string","label":"Headline","default":"Summer Sale"},
+    {"id":"subtitle","type":"string","label":"Subtitle","default":"Up to 40% off everything"},
+    {"id":"tag","type":"string","label":"Tag","default":"THIS WEEK"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #ff6b2b, #d1195f 60%, #4b1d8f); }
+      .blob { position: absolute; border-radius: 50%; background: #ffffff1c; }
+      #b1 { width: 900px; height: 900px; right: -200px; top: -300px; } #b2 { width: 600px; height: 600px; left: -150px; bottom: -250px; }
+      #tag { position: absolute; left: 140px; top: 190px; padding: 14px 40px; border-radius: 999px; background: #ffd60a; color: #2a0f06; font-size: 64px; font-weight: 800; letter-spacing: 6px; }
+      #headline { position: absolute; left: 140px; top: 330px; margin: 0; max-width: 1640px; color: #fff; font-size: 230px; line-height: 1; letter-spacing: -8px; }
+      #subtitle { position: absolute; left: 148px; top: 650px; margin: 0; color: #ffe9d6; font-size: 84px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <div id="b1" class="blob"></div><div id="b2" class="blob"></div>
+      <div id="tag" data-var-text="tag">THIS WEEK</div>
+      <h1 id="headline" data-var-text="headline">Summer Sale</h1>
+      <p id="subtitle" data-var-text="subtitle">Up to 40% off everything</p>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tag", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.4)" }, 0.1);
+      tl.fromTo("#headline", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power4.out" }, 0.3);
+      tl.fromTo("#subtitle", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.8);
+      tl.fromTo(".blob", { scale: 0.7 }, { scale: 1.1, duration: 4.5, ease: "sine.inOut" }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

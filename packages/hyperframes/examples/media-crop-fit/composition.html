@@ -1,0 +1,39 @@
+<!-- Crop and fit: one 16:9 picture in three frames with object-fit cover, contain and a shifted object-position -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #14101f; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #2a1d4d, #14101f 70%); }
+      h1 { position: absolute; left: 0; right: 0; top: 50px; margin: 0; text-align: center; font-size: 100px; letter-spacing: -3px; }
+      .box { position: absolute; top: 230px; width: 480px; height: 640px; border-radius: 28px; overflow: hidden; background: #000; box-shadow: 0 30px 70px #000a; }
+      .box img { width: 100%; height: 100%; display: block; }
+      .name { position: absolute; top: 900px; width: 480px; text-align: center; font: 700 52px ui-monospace, monospace; color: #3df0c2; }
+      .sub { position: absolute; top: 970px; width: 480px; text-align: center; font: 500 34px ui-monospace, monospace; color: #a99cd6; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <h1>One picture, three crops</h1>
+      <div class="box" style="left: 130px"><img class="clip" src="assets/pic.jpg" data-start="0" data-duration="6" data-track-index="0" style="object-fit: cover" /></div>
+      <div class="box" style="left: 720px"><img class="clip" src="assets/pic.jpg" data-start="0" data-duration="6" data-track-index="1" style="object-fit: contain" /></div>
+      <div class="box" style="left: 1310px"><img id="shift" class="clip" src="assets/pic.jpg" data-start="0" data-duration="6" data-track-index="2" style="object-fit: cover; object-position: 100% 50%" /></div>
+      <div class="name" style="left: 130px">cover</div><div class="sub" style="left: 130px">centre crop</div>
+      <div class="name" style="left: 720px">contain</div><div class="sub" style="left: 720px">letterboxed</div>
+      <div class="name" style="left: 1310px">object-position</div><div class="sub" style="left: 1310px">100% to 0%</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("h1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo(".box, .name, .sub", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.04, ease: "power3.out" }, 0.2);
+      // Pan the third crop across the picture by tweening object-position.
+      tl.fromTo("#shift", { objectPosition: "100% 50%" }, { objectPosition: "0% 50%", duration: 4.5, ease: "sine.inOut" }, 0.8);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

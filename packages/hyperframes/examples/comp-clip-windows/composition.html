@@ -1,0 +1,35 @@
+<!-- Clip windows: three class="clip" elements, each visible only inside its own data-start / data-duration -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d14; }
+      .clip { position: absolute; display: grid; place-items: center; text-align: center; color: #0b0d14; font-weight: 800; }
+      .clip small { display: block; font-size: 64px; font-weight: 500; margin-top: 10px; }
+      .clip b { font-size: 190px; line-height: 1; }
+      #a { left: 60px; top: 60px; width: 900px; height: 460px; background: #ffd60a; border-radius: 48px; }
+      #b { left: 60px; top: 560px; width: 1800px; height: 220px; background: #2bd9ff; border-radius: 48px; }
+      #c { left: 1000px; top: 60px; width: 860px; height: 460px; background: #ff6b9a; border-radius: 48px; }
+      #b b { font-size: 120px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="a" class="clip" data-start="0" data-duration="2.5" data-track-index="0"><div><b>0 – 2.5</b><small>data-start 0, duration 2.5</small></div></div>
+      <div id="b" class="clip" data-start="1.5" data-duration="3" data-track-index="1"><div><b>1.5 – 4.5</b></div></div>
+      <div id="c" class="clip" data-start="3" data-duration="3" data-track-index="2"><div><b>3 – 6</b><small>data-start 3, duration 3</small></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#a", { y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0);
+      tl.fromTo("#b", { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.5);
+      tl.fromTo("#c", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 3);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!-- index.html: loads compositions/lower-third.html through data-composition-src and shows it from 1 s to 4.5 s -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #0f1b3d, #3a1c71 50%, #d76d77); }
+      .sun { position: absolute; left: 1250px; top: 150px; width: 520px; height: 520px; border-radius: 50%; background: linear-gradient(#ffd60a, #ff6b2b); }
+      .hill { position: absolute; bottom: -120px; width: 1500px; height: 560px; border-radius: 50%; }
+      #h1 { left: -300px; background: #1a1040; } #h2 { left: 600px; background: #120a30; bottom: -220px; }
+      /* The host is a 1100 × 260 window, placed with the parent's CSS. */
+      #lt { position: absolute; left: 110px; top: 640px; width: 1100px; height: 260px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.5" data-width="1920" data-height="1080">
+      <div class="sun"></div><div id="h1" class="hill"></div><div id="h2" class="hill"></div>
+      <div id="lt" data-composition-id="lower-third" data-composition-src="compositions/lower-third.html"
+        data-start="1" data-duration="3.5" data-track-index="1" data-width="1100" data-height="260"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".sun", { y: 260 }, { y: 0, duration: 5.5, ease: "power1.out" }, 0);
+      tl.fromTo("#h1", { x: -200 }, { x: 0, duration: 5.5, ease: "none" }, 0);
+      tl.fromTo("#h2", { x: 200 }, { x: 0, duration: 5.5, ease: "none" }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

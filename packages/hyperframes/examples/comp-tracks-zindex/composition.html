@@ -1,0 +1,32 @@
+<!-- Tracks are not layers: the clip on track 0 sits in front of the one on track 5 because of z-index -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #10131c; }
+      .clip { position: absolute; width: 1000px; height: 640px; border-radius: 56px; padding: 56px; box-sizing: border-box; color: #10131c; font-size: 64px; font-weight: 700; box-shadow: 0 40px 90px #0009; }
+      .clip b { display: block; font-size: 150px; line-height: 1.05; }
+      #low { left: 120px; top: 150px; background: #2bd9ff; z-index: 1; }
+      #high { left: 800px; top: 330px; background: #ffd60a; z-index: 5; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <!-- The later track number is the one painted underneath: z-index decides. -->
+      <div id="low" class="clip" data-start="0" data-duration="5" data-track-index="5"><b>Track 5</b>z-index 1, behind</div>
+      <div id="high" class="clip" data-start="0.4" data-duration="4.6" data-track-index="0"><b>Track 0</b>z-index 5, in front</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#low", { x: -400, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0);
+      tl.fromTo("#high", { x: 400, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.4);
+      tl.to("#high", { y: -60, duration: 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.4);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

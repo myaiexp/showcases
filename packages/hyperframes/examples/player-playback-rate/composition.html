@@ -1,0 +1,46 @@
+<!-- Timecode film: six coloured seconds, a sweeping hand and a running clock, easy to seek by eye -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0c0c10; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #bg { position: absolute; inset: 0; }
+      #dial { position: absolute; left: 260px; top: 190px; width: 700px; height: 700px; border-radius: 50%; border: 14px solid #ffffff30; box-sizing: border-box; }
+      #hand { position: absolute; left: 50%; top: 50%; width: 12px; height: 320px; margin-left: -6px; background: #fff; border-radius: 6px; transform-origin: 50% 0; }
+      #clock { position: absolute; left: 1080px; top: 380px; font-size: 220px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      #label { position: absolute; left: 1090px; top: 640px; font-size: 64px; opacity: 0.75; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <div id="dial"><div id="hand"></div></div>
+      <div id="clock">0.0</div>
+      <div id="label">second one</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const colours = ["#e11d48", "#ea580c", "#ca8a04", "#16a34a", "#0284c7", "#7c3aed"];
+      const names = ["one", "two", "three", "four", "five", "six"];
+
+      // One full turn of the hand over the film; the clock reads the same progress.
+      const time = { t: 0 };
+      tl.fromTo("#hand", { rotation: 180 }, { rotation: 540, duration: 6, ease: "none" }, 0);
+      tl.fromTo(time, { t: 0 }, { t: 6, duration: 6, ease: "none",
+        onUpdate: () => { document.getElementById("clock").textContent = time.t.toFixed(1); } }, 0);
+      // Each second has its own background colour and label.
+      colours.forEach((c, i) => {
+        tl.set("#bg", { backgroundColor: c }, i);
+        tl.set("#label", { textContent: `second ${names[i]}` }, i);
+      });
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

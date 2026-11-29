@@ -1,0 +1,47 @@
+<!-- anime.js timeline: a paused anime.createTimeline() pushed onto window.__hfAnime, no GSAP timeline at all -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js"></script>
+    <style>
+      body { margin: 0; background: #0d1020; font-family: system-ui, sans-serif; color: #f4f2ff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: radial-gradient(circle at 80% 10%, #2a1f66, #0d1020 60%); }
+      h1 { position: absolute; left: 140px; top: 110px; margin: 0; font-size: 130px; letter-spacing: -3px; }
+      h1 span { color: #ff5d8f; }
+      .tag { position: absolute; left: 146px; top: 270px; font: 600 44px ui-monospace, monospace; color: #9aa4ff; }
+      .bars { position: absolute; left: 140px; top: 380px; width: 1640px; }
+      .row { display: flex; align-items: center; height: 96px; margin-bottom: 22px; }
+      .row b { width: 330px; font-size: 52px; font-weight: 600; }
+      .bar { height: 80px; border-radius: 40px; width: 0; transform-origin: left; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080" data-no-timeline>
+      <h1>anime<span>.js</span> timeline</h1>
+      <div class="tag">window.__hfAnime.push(tl)</div>
+      <div class="bars">
+        <div class="row"><b>Seek</b><div class="bar" style="background:#ff5d8f"></div></div>
+        <div class="row"><b>Scrub</b><div class="bar" style="background:#ffb454"></div></div>
+        <div class="row"><b>Loop</b><div class="bar" style="background:#4fd6a8"></div></div>
+        <div class="row"><b>Render</b><div class="bar" style="background:#6aa8ff"></div></div>
+      </div>
+    </div>
+
+    <script>
+      // anime v4: a namespace, not a function. autoplay:false hands the playhead to HyperFrames.
+      const tl = anime.createTimeline({ autoplay: false, defaults: { ease: "outExpo" } });
+      tl.add("h1", { y: [-60, 0], opacity: [0, 1], duration: 900 }, 100)
+        .add(".tag", { x: [-60, 0], opacity: [0, 1], duration: 800 }, 400)
+        .add(".bar", { width: [0, (el, i) => 700 + i * 220], duration: 1400, delay: anime.stagger(180) }, 800)
+        .add(".bar", { scaleY: [1, 1.25, 1], duration: 900, delay: anime.stagger(120) }, 3200)
+        .add(".row b", { x: [0, 30], duration: 700, delay: anime.stagger(100), ease: "inOutQuad" }, 3200);
+
+      // Without this push an anime instance is never seeked (v4 has no auto-discovery).
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

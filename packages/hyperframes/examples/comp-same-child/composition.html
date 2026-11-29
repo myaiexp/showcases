@@ -1,0 +1,30 @@
+<!-- index.html: one pulse.html used three times, each host with its own start time and colour -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d14; }
+      .host { position: absolute; top: 200px; width: 540px; height: 540px; }
+      #p1 { left: 110px; } #p2 { left: 690px; } #p3 { left: 1270px; }
+      #title { position: absolute; left: 0; right: 0; top: 780px; text-align: center; color: #f4f1ea; font-size: 90px; font-weight: 800; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="p1" class="host" data-composition-id="pulse-1" data-composition-src="compositions/pulse.html" data-start="0.2" data-duration="4.8" data-track-index="1" data-width="540" data-height="540" data-variable-values='{"color":"#2bd9ff"}'></div>
+      <div id="p2" class="host" data-composition-id="pulse-2" data-composition-src="compositions/pulse.html" data-start="1" data-duration="4" data-track-index="2" data-width="540" data-height="540" data-variable-values='{"color":"#ffd60a"}'></div>
+      <div id="p3" class="host" data-composition-id="pulse-3" data-composition-src="compositions/pulse.html" data-start="1.8" data-duration="3.2" data-track-index="3" data-width="540" data-height="540" data-variable-values='{"color":"#ff6b9a"}'></div>
+      <h1 id="title" class="clip" data-start="0" data-duration="5" data-track-index="0">One file, three copies</h1>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#title", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.1);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

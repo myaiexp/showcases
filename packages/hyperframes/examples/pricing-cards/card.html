@@ -1,0 +1,62 @@
+<!-- compositions/card.html: one plan card whose name, price, accent and badge are variables -->
+<template>
+  <div
+    id="card"
+    data-composition-id="card"
+    data-width="520"
+    data-height="760"
+    data-composition-variables='[
+      {"id":"plan","type":"string","label":"Plan name","default":"Starter"},
+      {"id":"price","type":"number","label":"Monthly price","default":9},
+      {"id":"accent","type":"color","label":"Accent color","default":"#6c5ce7"},
+      {"id":"featured","type":"boolean","label":"Show the badge","default":false}
+    ]'
+  >
+    <style>
+      [data-composition-id="card"] {
+        position: absolute; inset: 0; box-sizing: border-box; padding: 56px;
+        border-radius: 44px; background: #14161d; color: #f4f1ea; overflow: hidden;
+        font-family: system-ui, sans-serif; border: 4px solid var(--card-accent);
+      }
+      [data-composition-id="card"] .glow {
+        position: absolute; width: 700px; height: 700px; left: -90px; top: -420px; border-radius: 50%;
+        background: radial-gradient(var(--card-accent), transparent 65%); opacity: 0.55;
+      }
+      [data-composition-id="card"] h2 { position: relative; margin: 0; font-size: 64px; }
+      [data-composition-id="card"] .price { position: relative; margin-top: 70px; font-size: 150px; font-weight: 800; }
+      [data-composition-id="card"] .price small { font-size: 40px; font-weight: 400; opacity: 0.6; }
+      [data-composition-id="card"] li { font-size: 34px; margin: 18px 0; list-style: none; }
+      [data-composition-id="card"] ul { position: relative; padding: 0; margin-top: 50px; }
+      [data-composition-id="card"] .badge {
+        position: absolute; right: 40px; top: 48px; padding: 10px 22px; border-radius: 999px;
+        background: var(--card-accent); color: #07080c; font-size: 28px; font-weight: 700;
+      }
+    </style>
+    <div class="glow"></div>
+    <div class="badge">POPULAR</div>
+    <h2 class="name"></h2>
+    <div class="price">$<span class="amount">0</span><small>/mo</small></div>
+    <ul><li>✓ Unlimited renders</li><li>✓ Variables and batches</li><li>✓ 4K export</li></ul>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    // getVariables() layers this copy's data-variable-values over the declared defaults.
+    const { plan, price, accent, featured } = window.__hyperframes.getVariables();
+    const card = document.querySelector('[data-composition-id="card"]');
+    card.querySelector(".name").textContent = plan;
+    card.style.setProperty("--card-accent", accent);
+    card.querySelector(".badge").hidden = !featured;
+
+    const tl = gsap.timeline({ paused: true });
+    const counter = { value: 0 };
+    tl.fromTo(card, { y: 220, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.6)" }, 0);
+    tl.fromTo(counter, { value: 0 }, {
+      value: price, duration: 1.2, ease: "power2.out",
+      onUpdate: () => { card.querySelector(".amount").textContent = Math.round(counter.value); },
+    }, 0.4);
+    tl.fromTo(card.querySelectorAll("li"), { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.12 }, 0.9);
+    if (featured) tl.fromTo(card.querySelector(".badge"), { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, 1.4);
+    window.__timelines.card = tl;
+  </script>
+</template>

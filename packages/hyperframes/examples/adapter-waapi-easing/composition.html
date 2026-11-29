@@ -1,0 +1,43 @@
+<!-- Web Animations API: element.animate() with fill both, five easings racing, seeked by the WAAPI adapter -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <style>
+      body { margin: 0; background: #0b1b17; font-family: system-ui, sans-serif; color: #e9fff6; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(180deg, #0f2a23, #0b1b17); }
+      h1 { position: absolute; left: 120px; top: 60px; margin: 0; font-size: 110px; letter-spacing: -3px; }
+      h1 code { color: #54f0b5; font-size: 100px; }
+      .lane { position: absolute; left: 120px; right: 120px; height: 120px; border-radius: 60px; background: #ffffff0d; }
+      .lane label { position: absolute; left: 160px; top: 38px; font: 600 44px ui-monospace, monospace; color: #7fb9a6; }
+      .ball { position: absolute; left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080" data-no-timeline>
+      <h1>element.<code>animate()</code></h1>
+      <div class="lane" style="top: 250px"><label>linear</label><div class="ball" style="background:#ff5d8f"></div></div>
+      <div class="lane" style="top: 410px"><label>ease-in</label><div class="ball" style="background:#ffb454"></div></div>
+      <div class="lane" style="top: 570px"><label>ease-out</label><div class="ball" style="background:#54f0b5"></div></div>
+      <div class="lane" style="top: 730px"><label>ease-in-out</label><div class="ball" style="background:#6aa8ff"></div></div>
+      <div class="lane" style="top: 890px"><label>overshoot</label><div class="ball" style="background:#c58bff"></div></div>
+    </div>
+
+    <script>
+      const easings = ["linear", "ease-in", "ease-out", "ease-in-out", "cubic-bezier(.3, 1.6, .5, 1)"];
+      document.querySelectorAll(".ball").forEach((ball, i) => {
+        // fill: "both" keeps the start and end poses on screen before and after the animation.
+        ball.animate(
+          [{ transform: "translateX(0)" }, { transform: "translateX(1560px)" }],
+          { duration: 3200, delay: 700, easing: easings[i], fill: "both" },
+        );
+        // A second animation on the same element: a squash at the finish line.
+        ball.animate(
+          [{ scale: "1 1" }, { scale: "1.4 0.7", offset: 0.4 }, { scale: "1 1" }],
+          { duration: 700, delay: 4000, easing: "ease-out", fill: "both" },
+        );
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!-- Timelines inside a timeline: one function builds each card's entrance and tl.add() places it on the composition timeline -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #0d1230, #251048); }
+      .card { position: absolute; top: 190px; width: 520px; height: 640px; border-radius: 56px; overflow: hidden; color: #10131f; box-shadow: 0 40px 90px #0008; }
+      #c1 { left: 140px; background: #ffd60a; } #c2 { left: 700px; background: #2bd9ff; } #c3 { left: 1260px; background: #ff6b9a; }
+      .icon { position: absolute; left: 150px; top: 80px; width: 220px; height: 220px; border-radius: 50%; border: 36px solid #10131f; border-top-color: transparent; }
+      .num { position: absolute; left: 50px; bottom: 150px; font-size: 200px; font-weight: 900; letter-spacing: -6px; line-height: 1; }
+      .name { position: absolute; left: 54px; bottom: 54px; font-size: 76px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="c1" class="card"><div class="icon"></div><div class="num">01</div><div class="name">Plan</div></div>
+      <div id="c2" class="card"><div class="icon"></div><div class="num">02</div><div class="name">Build</div></div>
+      <div id="c3" class="card"><div class="icon"></div><div class="num">03</div><div class="name">Ship</div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // enter() returns a small timeline of its own: slide, spin and text, built once per card.
+      const enter = (card) => {
+        const t = gsap.timeline();
+        t.fromTo(card, { y: 800, rotation: 10 }, { y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.5)" }, 0);
+        t.fromTo(card.querySelector(".icon"), { rotation: -360 }, { rotation: 0, duration: 1, ease: "power3.out" }, 0.2);
+        t.fromTo(card.querySelectorAll(".num, .name"), { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.12 }, 0.5);
+        return t;
+      };
+      const leave = (card) => gsap.timeline().to(card, { y: -900, duration: 0.6, ease: "power3.in" });
+      const tl = gsap.timeline({ paused: true });
+      const cards = ["#c1", "#c2", "#c3"].map((s) => document.querySelector(s));
+      cards.forEach((c, i) => tl.add(enter(c), i * 0.5));
+      cards.forEach((c, i) => tl.add(leave(c), 3.6 + i * 0.2));
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

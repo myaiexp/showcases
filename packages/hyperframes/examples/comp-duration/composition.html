@@ -1,0 +1,31 @@
+<!-- Root duration: the explicit data-duration is the length; without it the length follows the timeline -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #0b1a3a, #123d6b); }
+      #bar { position: absolute; left: 160px; top: 380px; width: 1600px; height: 120px; border-radius: 60px; background: #ffffff1f; }
+      #fill { position: absolute; left: 160px; top: 380px; width: 1600px; height: 120px; border-radius: 60px; background: linear-gradient(90deg, #2bd9ff, #9bf06a); transform-origin: 0 50%; }
+      #label { position: absolute; left: 160px; top: 170px; margin: 0; color: #f4f1ea; font-size: 120px; letter-spacing: -3px; }
+      #outro { position: absolute; left: 0; right: 0; top: 590px; text-align: center; color: #ffd60a; font-size: 130px; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <h1 id="label" class="clip" data-start="0" data-duration="5" data-track-index="0">Animation ends at 2 s</h1>
+      <div id="bar"></div><div id="fill"></div>
+      <div id="outro" class="clip" data-start="2" data-duration="3" data-track-index="1">2 s to 5 s: held</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: 2, ease: "power2.inOut" }, 0);
+      // EXTEND tl.set({}, {}, 5);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

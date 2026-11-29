@@ -1,0 +1,40 @@
+<!-- compositions/widget.html: an enum picks the palette, a number the level, a string the label -->
+<template id="widget-template">
+  <div data-composition-id="widget" data-width="520" data-height="700"
+    data-composition-variables='[
+      {"id":"theme","type":"enum","label":"Theme","default":"dark","options":["light","dark","neon"]},
+      {"id":"level","type":"number","label":"Level","default":50},
+      {"id":"label","type":"string","label":"Label","default":"Level"}
+    ]'>
+    <style>
+      [data-composition-id="widget"] { position: absolute; inset: 0; border-radius: 56px; overflow: hidden; font-family: system-ui, sans-serif; background: var(--w-bg); color: var(--w-fg); box-shadow: 0 40px 90px #0008; }
+      [data-composition-id="widget"] .label { position: absolute; left: 50px; top: 50px; font-size: 64px; font-weight: 700; }
+      [data-composition-id="widget"] .num { position: absolute; left: 50px; top: 150px; font-size: 220px; font-weight: 900; letter-spacing: -8px; line-height: 1; }
+      [data-composition-id="widget"] .num small { font-size: 80px; letter-spacing: 0; }
+      [data-composition-id="widget"] .track { position: absolute; left: 50px; right: 50px; bottom: 60px; height: 250px; border-radius: 32px; background: var(--w-track); overflow: hidden; }
+      [data-composition-id="widget"] .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: var(--w-accent); transform-origin: 50% 100%; }
+    </style>
+    <div class="label"></div>
+    <div class="num"><span class="n">0</span><small>%</small></div>
+    <div class="track"><div class="fill"></div></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const { theme, level, label } = window.__hyperframes.getVariables();
+      const palettes = {
+        light: { bg: "#f6f1e9", fg: "#1a1209", track: "#e3dccf", accent: "#ff6b2b" },
+        dark: { bg: "#10131f", fg: "#f4f1ea", track: "#242a42", accent: "#2bd9ff" },
+        neon: { bg: "#0a0014", fg: "#ff6bf0", track: "#2a0a3a", accent: "#9bf06a" },
+      };
+      const p = palettes[theme] || palettes.dark;
+      const el = document.querySelector('[data-composition-id="widget"]');
+      for (const k of Object.keys(p)) el.style.setProperty("--w-" + k, p[k]);
+      el.querySelector(".label").textContent = label;
+      const n = el.querySelector(".n");
+      const state = { v: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(el.querySelector(".fill"), { scaleY: 0 }, { scaleY: level / 100, duration: 1.6, ease: "power3.out" }, 0.2);
+      tl.fromTo(state, { v: 0 }, { v: level, duration: 1.6, ease: "power3.out", onUpdate: () => { n.textContent = Math.round(state.v); } }, 0.2);
+      window.__timelines["widget"] = tl;
+    </script>
+  </div>
+</template>

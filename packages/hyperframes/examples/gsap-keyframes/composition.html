@@ -1,0 +1,42 @@
+<!-- Keyframes: one tween with a keyframes array drives x, y, rotation and colour through five waypoints -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #0b1230, #1b0f3d); }
+      #path { position: absolute; left: 360px; top: 200px; width: 1200px; height: 600px; border: 6px dashed #ffffff30; border-radius: 40px; }
+      .pt { position: absolute; width: 36px; height: 36px; margin: -18px; border-radius: 50%; background: #ffffff55; }
+      #hero { position: absolute; left: 330px; top: 170px; width: 130px; height: 130px; border-radius: 30px; background: #ffd60a; }
+      #cap { position: absolute; left: 0; right: 0; top: 880px; text-align: center; color: #f4f1ea; font: 700 64px ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="path"></div>
+      <div class="pt" style="left:360px;top:200px"></div><div class="pt" style="left:1560px;top:200px"></div>
+      <div class="pt" style="left:1560px;top:800px"></div><div class="pt" style="left:360px;top:800px"></div>
+      <div id="hero"></div>
+      <div id="cap">keyframes: [ … ]</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Each object is a keyframe; the tween's duration is shared out between them.
+      tl.to("#hero", {
+        keyframes: [
+          { x: 1200, rotation: 90, backgroundColor: "#ff6b9a", duration: 1.2, ease: "power2.inOut" },
+          { y: 600, rotation: 180, backgroundColor: "#2bd9ff", duration: 1.2, ease: "power2.inOut" },
+          { x: 0, rotation: 270, backgroundColor: "#9bf06a", duration: 1.2, ease: "power2.inOut" },
+          { y: 0, rotation: 360, backgroundColor: "#ffd60a", duration: 1.2, ease: "power2.inOut" },
+        ],
+      }, 0.2);
+      tl.fromTo("#cap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, 0.1);
+      tl.fromTo(".pt", { scale: 0 }, { scale: 1, duration: 0.4, stagger: 0.1, ease: "back.out(3)" }, 0.1);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

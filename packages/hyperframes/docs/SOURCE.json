@@ -1,0 +1,34 @@
+{
+  "license": "Apache-2.0 (repo LICENSE covers docs/ and the packages)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/heygen-com/hyperframes",
+      "ref": "v0.9.104",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/introduction.mdx",
+        "docs/quickstart.mdx",
+        "docs/faq.mdx",
+        "docs/help.mdx",
+        "docs/concepts",
+        "docs/guides",
+        "docs/packages",
+        "docs/reference",
+        "docs/sdk",
+        "packages/player/README.md",
+        "packages/shader-transitions/README.md",
+        "packages/core/README.md",
+        "packages/core/src/runtime/README.md",
+        "packages/core/docs/core.md",
+        "packages/core/docs/common-mistakes.md",
+        "packages/core/docs/core_notes.md",
+        "packages/core/src/adapters",
+        "packages/core/src/runtime/adapters",
+        "!**/*.test.ts"
+      ]
+    }
+  ]
+}

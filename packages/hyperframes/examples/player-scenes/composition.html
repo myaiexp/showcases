@@ -1,0 +1,49 @@
+<!-- Three chapters, each an inline nested composition with its own timeline -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      .chapter { position: absolute; inset: 0; display: grid; place-items: center; }
+      .chapter h2 { margin: 0; font-size: 200px; font-weight: 900; letter-spacing: -6px; }
+      .chapter small { position: absolute; top: 120px; left: 140px; font-size: 56px; opacity: 0.7; }
+      #progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 24px; background: #fff; transform-origin: left; z-index: 5; }
+      #intro { background: #1d4ed8; } #middle { background: #b45309; } #outro { background: #047857; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+      <div id="intro" class="chapter" data-composition-id="intro" data-start="0" data-duration="3"
+        data-track-index="0" data-width="1920" data-height="1080">
+        <small>Chapter 1</small><h2>Setup</h2>
+      </div>
+      <div id="middle" class="chapter" data-composition-id="middle" data-start="intro" data-duration="3"
+        data-track-index="0" data-width="1920" data-height="1080">
+        <small>Chapter 2</small><h2>Conflict</h2>
+      </div>
+      <div id="outro" class="chapter" data-composition-id="outro" data-start="middle" data-duration="3"
+        data-track-index="0" data-width="1920" data-height="1080">
+        <small>Chapter 3</small><h2>Payoff</h2>
+      </div>
+      <div id="progress"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // Each chapter registers its own timeline under its composition id; times are local to it.
+      for (const id of ["intro", "middle", "outro"]) {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(`#${id} h2`, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(2)" }, 0.1);
+        tl.fromTo(`#${id} small`, { x: -80, opacity: 0 }, { x: 0, opacity: 0.7, duration: 0.5 }, 0.3);
+        tl.to(`#${id} h2`, { scale: 1.08, duration: 2, ease: "none" }, 0.8);
+        window.__timelines[id] = tl;
+      }
+      // The root's own timeline: a progress line along the bottom for the whole film.
+      const main = gsap.timeline({ paused: true });
+      main.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: 9, ease: "none" }, 0);
+      window.__timelines.main = main;
+    </script>
+  </body>
+</html>

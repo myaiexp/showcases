@@ -1,0 +1,50 @@
+<!-- ID badge: name and colour are direct bindings, the badge flag and the shape enum are read with getVariables() -->
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[
+    {"id":"name","type":"string","label":"Name","default":"Ada Vance"},
+    {"id":"accent","type":"color","label":"Accent","default":"#ff6b2b"},
+    {"id":"vip","type":"boolean","label":"VIP ribbon","default":true},
+    {"id":"shape","type":"enum","label":"Shape","default":"round","options":["round","square"]}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0d0f1c; }
+      #glow { position: absolute; left: 460px; top: -120px; width: 1000px; height: 1000px; border-radius: 50%; background: radial-gradient(var(--accent), transparent 64%); opacity: 0.5; }
+      #badge { position: absolute; left: 560px; top: 90px; width: 800px; height: 820px; background: #f8f4ee; box-shadow: 0 50px 110px #000b; overflow: hidden; }
+      #badge.round { border-radius: 90px; } #badge.square { border-radius: 8px; }
+      #top { position: absolute; left: 0; right: 0; top: 0; height: 250px; background: var(--accent); }
+      #hello { position: absolute; left: 0; right: 0; top: 70px; text-align: center; color: #fff; font-size: 100px; font-weight: 900; letter-spacing: 8px; }
+      #photo { position: absolute; left: 250px; top: 210px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #f3c9a5 0 22%, transparent 23%), radial-gradient(circle at 50% 100%, #3b4a6b 0 46%, transparent 47%), #cfd8e8; border: 14px solid #f8f4ee; }
+      #name { position: absolute; left: 0; right: 0; top: 570px; text-align: center; color: #1a1209; font-size: 110px; font-weight: 800; letter-spacing: -3px; }
+      #vip { position: absolute; right: -90px; top: 50px; width: 360px; padding: 14px 0; background: #ffd60a; color: #1a1209; text-align: center; font-size: 52px; font-weight: 900; transform: rotate(40deg); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <div id="glow"></div>
+      <div id="badge" class="round">
+        <div id="top"></div><div id="hello">HELLO</div><div id="photo"></div>
+        <div id="name" data-var-text="name">—</div>
+        <div id="vip">VIP</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // The two that need a decision are read in script; name and accent stay direct bindings.
+      const { vip, shape } = window.__hyperframes.getVariables();
+      document.getElementById("badge").className = shape;
+      document.getElementById("vip").hidden = !vip;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#badge", { y: 260, rotation: -8, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.9, ease: "back.out(1.5)" }, 0.1);
+      tl.fromTo("#name", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.6);
+      tl.fromTo("#vip", { x: 200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1);
+      tl.to("#badge", { y: -16, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

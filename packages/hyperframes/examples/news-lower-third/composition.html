@@ -1,0 +1,68 @@
+<!-- News lower third: a name strap wipes in over a live-looking scene while a ticker scrolls -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      /* The "studio": a skyline painted with CSS gradients, slowly pushed in. */
+      #scene { position: absolute; inset: 0; background: linear-gradient(#0f2b5b, #e8875a 72%, #2a1a2e 72%); }
+      #scene .tower { position: absolute; bottom: 300px; background: #1b1430; }
+      #sun { position: absolute; left: 1250px; top: 470px; width: 260px; height: 260px; border-radius: 50%; background: #ffd27a; }
+      #live { position: absolute; left: 80px; top: 70px; padding: 10px 24px; background: #e11d48; color: #fff; font-size: 40px; font-weight: 800; letter-spacing: 3px; }
+      #strap { position: absolute; left: 80px; bottom: 210px; height: 170px; display: flex; }
+      #strap .bar { width: 22px; background: #e11d48; }
+      #strap .text { background: #ffffff; padding: 18px 50px; overflow: hidden; }
+      #strap .name { font-size: 76px; font-weight: 800; color: #0b1020; line-height: 1; }
+      #strap .role { font-size: 40px; color: #475569; margin-top: 10px; }
+      #ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: #0b1020; color: #fff; overflow: hidden; }
+      #ticker .label { position: absolute; z-index: 1; height: 100%; padding: 0 36px; background: #e11d48; font-size: 44px; font-weight: 800; display: flex; align-items: center; }
+      #ticker .run { position: absolute; left: 0; top: 24px; white-space: nowrap; font-size: 52px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div id="scene">
+        <div id="sun"></div>
+        <div class="tower" style="left:120px;width:220px;height:420px"></div>
+        <div class="tower" style="left:380px;width:160px;height:560px"></div>
+        <div class="tower" style="left:900px;width:260px;height:380px"></div>
+        <div class="tower" style="left:1560px;width:200px;height:500px"></div>
+      </div>
+      <div id="live">● LIVE</div>
+      <div id="strap" class="clip" data-start="0.8" data-duration="5.6" data-track-index="1">
+        <div class="bar"></div>
+        <div class="text"><div class="name">Ada Varga</div><div class="role">Head of Motion, Frameline</div></div>
+      </div>
+      <div id="ticker">
+        <div class="label">BREAKING</div>
+        <div class="run">HTML is the new video format · Renders are frame-exact · Same input, same output, every time · </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#scene", { scale: 1 }, { scale: 1.08, duration: 8, ease: "none", transformOrigin: "60% 60%" }, 0);
+      tl.fromTo("#sun", { y: 0 }, { y: 60, duration: 8, ease: "none" }, 0);
+      tl.fromTo("#live", { opacity: 1 }, { opacity: 0.3, duration: 0.6, repeat: 12, yoyo: true, ease: "sine.inOut" }, 0);
+
+      // Strap in: the red bar grows, then the white box wipes open from it; out at the clip's end.
+      tl.fromTo("#strap .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power2.out" }, 0.8);
+      tl.fromTo("#strap .text", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 1.0);
+      tl.fromTo("#strap .name", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 }, 1.2);
+      tl.fromTo("#strap .role", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 }, 1.35);
+      tl.to("#strap .text", { clipPath: "inset(0 100% 0 0)", duration: 0.4, ease: "power2.in" }, 5.9);
+      tl.to("#strap .bar", { scaleY: 0, duration: 0.2 }, 6.2);
+
+      // The ticker scrolls a fixed distance over the film: linear, so any frame has one position.
+      tl.fromTo("#ticker .run", { x: 1920 }, { x: -1700, duration: 8, ease: "none" }, 0);
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

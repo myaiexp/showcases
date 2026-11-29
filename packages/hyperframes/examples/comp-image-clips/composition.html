@@ -1,0 +1,33 @@
+<!-- Image clips: three <img class="clip"> pictures in a row, each with a Ken Burns push on the timeline -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      img.clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      #tag { position: absolute; left: 90px; top: 80px; z-index: 5; padding: 18px 40px; border-radius: 999px; background: #000a; color: #fff; font: 700 64px ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.5" data-width="1920" data-height="1080">
+      <!-- No data-duration on the first image: an image defaults to 3 s. -->
+      <img id="dusk" class="clip" src="assets/dusk.png" alt="" data-start="0" data-track-index="0" />
+      <img id="grid" class="clip" src="assets/grid.png" alt="" data-start="dusk" data-duration="2.5" data-track-index="0" />
+      <img id="waves" class="clip" src="assets/waves.png" alt="" data-start="grid" data-duration="2" data-track-index="0" />
+      <div id="tag">image clips</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#dusk", { scale: 1 }, { scale: 1.18, duration: 3, ease: "none" }, 0);
+      tl.fromTo("#grid", { scale: 1.2, rotation: 2 }, { scale: 1, rotation: 0, duration: 2.5, ease: "none" }, 3);
+      tl.fromTo("#waves", { scale: 1, x: 0 }, { scale: 1.15, x: -60, duration: 2, ease: "none" }, 5.5);
+      tl.fromTo("#tag", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

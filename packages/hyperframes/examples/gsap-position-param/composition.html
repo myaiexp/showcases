@@ -1,0 +1,49 @@
+<!-- The position parameter: five bars, each placed by its own position string (0, ">", "<0.3", "-=0.4", "mark+=0.2") -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0c1020; }
+      .row { position: absolute; left: 0; width: 1920px; height: 130px; }
+      .bar { position: absolute; top: 0; width: 340px; height: 130px; border-radius: 28px; display: grid; place-items: center; font: 800 50px ui-monospace, monospace; color: #0c1020; transform-origin: 0 50%; }
+      #r1 { top: 130px; } #r2 { top: 300px; } #r3 { top: 470px; } #r4 { top: 640px; } #r5 { top: 810px; }
+      #r1 .bar { left: 160px; background: #ffd60a; }
+      #r2 .bar { left: 500px; background: #2bd9ff; }
+      #r3 .bar { left: 602px; background: #ff6b9a; }
+      #r4 .bar { left: 806px; background: #9bf06a; }
+      #r5 .bar { left: 1146px; background: #ffa24a; }
+      #mark { position: absolute; left: 1078px; top: 60px; width: 4px; height: 960px; background: #ffffff55; }
+      #marklabel { position: absolute; left: 1090px; top: 54px; color: #ffffffaa; font: 600 44px ui-monospace, monospace; }
+      #playhead { position: absolute; left: 160px; top: 90px; width: 6px; height: 930px; border-radius: 3px; background: #fff; z-index: 3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="mark"></div><div id="marklabel">mark</div>
+      <div id="playhead"></div>
+      <div id="r1" class="row"><div class="bar">0</div></div>
+      <div id="r2" class="row"><div class="bar">"&gt;"</div></div>
+      <div id="r3" class="row"><div class="bar">"&lt;0.3"</div></div>
+      <div id="r4" class="row"><div class="bar">"-=0.4"</div></div>
+      <div id="r5" class="row"><div class="bar">"mark+=0.2"</div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // 340 px per second, 160 px = time 0. Each bar is 1 s long: left = 160 + start * 340.
+      const grow = (sel, pos) => tl.fromTo(sel + " .bar", { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "power2.out" }, pos);
+      tl.addLabel("mark", 2.7);
+      grow("#r1", 0);          // starts at 0
+      grow("#r2", ">");        // when the timeline so far ends: 1
+      grow("#r3", "<0.3");     // 0.3 after the previous tween started: 1.3
+      grow("#r4", "-=0.4");    // 0.4 before the timeline end (2.3): 1.9
+      grow("#r5", "mark+=0.2");// 0.2 after the label: 2.9
+      tl.fromTo("#playhead", { x: 0 }, { x: 1020, duration: 3, ease: "none" }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

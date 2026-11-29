@@ -1,0 +1,42 @@
+<!-- Animating a grade: GSAP tweens --hf-color-grading-pixelate, -bloom and -exposure on one image -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #plate { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .tag { position: absolute; left: 0; right: 0; bottom: 90px; text-align: center; color: #fff; font: 700 110px ui-monospace, monospace;
+        letter-spacing: -2px; text-shadow: 0 4px 30px #000c; }
+      .tag small { display: block; font-size: 46px; font-weight: 500; color: #ffd98a; letter-spacing: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <!-- The properties are set inline at the value each tween starts from. -->
+      <img id="plate" class="clip" src="assets/meadow.jpg" data-start="0" data-duration="6" data-track-index="0"
+        data-color-grading='{"effects":{"pixelate":0.6,"bloom":0.0}}'
+        style="--hf-color-grading-pixelate: 0.6; --hf-color-grading-bloom: 0; --hf-color-grading-exposure: 0" />
+      <div class="tag" id="cap1">pixelate 0.6 → 0<small>--hf-color-grading-pixelate</small></div>
+      <div class="tag" id="cap2">bloom + exposure<small>--hf-color-grading-bloom, --hf-color-grading-exposure</small></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // A focus pull: the picture resolves from big blocks...
+      tl.fromTo("#plate", { "--hf-color-grading-pixelate": 0.6 }, { "--hf-color-grading-pixelate": 0, duration: 2.2, ease: "power2.inOut" }, 0.2);
+      // ...then blooms and brightens into a flash, and comes back down.
+      tl.fromTo("#plate", { "--hf-color-grading-bloom": 0 }, { "--hf-color-grading-bloom": 0.9, duration: 1.2, ease: "sine.inOut" }, 3);
+      tl.fromTo("#plate", { "--hf-color-grading-exposure": 0 }, { "--hf-color-grading-exposure": 0.35, duration: 1.2, ease: "sine.inOut" }, 3);
+      tl.to("#plate", { "--hf-color-grading-bloom": 0, "--hf-color-grading-exposure": 0, duration: 1.2, ease: "sine.inOut" }, 4.5);
+      tl.fromTo("#cap1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+      tl.to("#cap1", { opacity: 0, duration: 0.4 }, 2.8);
+      tl.fromTo("#cap2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

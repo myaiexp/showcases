@@ -1,0 +1,37 @@
+<!-- anime.js grid stagger: 144 dots ripple out from the centre with anime.stagger({ grid, from: 'center' }) -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js"></script>
+    <style>
+      body { margin: 0; background: #08121c; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle, #10304a, #08121c 70%); }
+      #grid { position: absolute; left: 160px; top: 90px; width: 1600px; height: 900px; display: grid;
+        grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(9, 1fr); }
+      .dot { place-self: center; width: 56px; height: 56px; border-radius: 50%; background: #3df0c2; }
+      #label { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center; font: 700 64px ui-monospace, monospace; color: #e8fff9; letter-spacing: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080" data-no-timeline>
+      <div id="grid"></div>
+      <div id="label">stagger({ grid: [16, 9], from: "center" })</div>
+    </div>
+
+    <script>
+      const grid = document.getElementById("grid");
+      for (let i = 0; i < 144; i++) grid.insertAdjacentHTML("beforeend", '<div class="dot"></div>');
+
+      const from = anime.stagger(55, { grid: [16, 9], from: "center" });
+      const tl = anime.createTimeline({ autoplay: false, defaults: { ease: "inOutSine" } });
+      // Two waves out from the centre: the dots swell and change colour, then shrink back.
+      tl.add(".dot", { scale: [0.6, 1.5], backgroundColor: ["#3df0c2", "#ff4f9a"], duration: 900, delay: from }, 0)
+        .add(".dot", { scale: [1.5, 0.35], backgroundColor: ["#ff4f9a", "#ffd23f"], duration: 900, delay: from }, 2500)
+        .add(".dot", { scale: [0.35, 0.6], backgroundColor: ["#ffd23f", "#3df0c2"], duration: 700, delay: from }, 4700);
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

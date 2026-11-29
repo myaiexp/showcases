@@ -1,0 +1,41 @@
+<!-- Inline nested composition: a second data-composition-id written inside the parent, with its own timeline -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(120deg, #0b0d14, #1a2150); }
+      #title { position: absolute; left: 130px; top: 280px; margin: 0; color: #f4f1ea; font-size: 170px; line-height: 1.05; letter-spacing: -5px; }
+      #title small { display: block; margin-top: 30px; font-size: 56px; letter-spacing: 0; color: #8ea4d2; font-weight: 400; }
+      /* The host is a 760 × 760 window; the parent places it. */
+      #dial-host { position: absolute; left: 1060px; top: 160px; width: 760px; height: 760px; }
+      [data-composition-id="dial"] .ring { position: absolute; inset: 0; border-radius: 50%; border: 36px solid #ffffff22; border-top-color: #ffd60a; border-right-color: #ff6b9a; }
+      [data-composition-id="dial"] .core { position: absolute; inset: 150px; border-radius: 50%; background: radial-gradient(#ffd60a, #ff6b2b); display: grid; place-items: center; font-size: 120px; font-weight: 900; color: #1a1209; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <h1 id="title" class="clip" data-start="0" data-duration="5" data-track-index="0">One file,<small>two compositions</small></h1>
+
+      <div id="dial-host" data-composition-id="dial" data-start="1" data-duration="4" data-track-index="1" data-width="760" data-height="760">
+        <div class="ring"></div>
+        <div class="core">inline</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#title", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.1);
+      window.__timelines.main = tl;
+
+      // The nested composition owns its timeline: the parent never adds it to its own.
+      const dial = gsap.timeline({ paused: true });
+      dial.fromTo('[data-composition-id="dial"] .ring', { rotation: 0, scale: 0.4, opacity: 0 }, { rotation: 720, scale: 1, opacity: 1, duration: 4, ease: "power2.out" }, 0);
+      dial.fromTo('[data-composition-id="dial"] .core', { scale: 0 }, { scale: 1, duration: 0.8, ease: "back.out(1.8)" }, 0.2);
+      window.__timelines.dial = dial;
+    </script>
+  </body>
+</html>

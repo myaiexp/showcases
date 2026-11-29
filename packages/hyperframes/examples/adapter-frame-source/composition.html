@@ -1,0 +1,58 @@
+<!-- Frame source: a canvas ribbon drawn by render(sourceTime), registered with registerFrameSource, no timeline -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <style>
+      body { margin: 0; background: #060912; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #060912; }
+      #scene { position: absolute; inset: 0; }
+      canvas { width: 1920px; height: 1080px; display: block; }
+      h1 { position: absolute; left: 110px; top: 90px; margin: 0; font-size: 120px; letter-spacing: -3px; text-shadow: 0 4px 30px #000a; }
+      p { position: absolute; left: 116px; top: 240px; margin: 0; font: 600 46px ui-monospace, monospace; color: #9fe8ff; text-shadow: 0 2px 12px #000a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080" data-no-timeline>
+      <section id="scene" class="clip" data-start="0" data-duration="6" data-track-index="0" data-no-timeline>
+        <canvas id="cv" width="960" height="540"></canvas>
+      </section>
+      <h1>Frame source</h1>
+      <p>registerFrameSource({ render(t) })</p>
+    </div>
+
+    <script>
+      const cv = document.getElementById("cv");
+      const ctx = cv.getContext("2d");
+
+      // The picture is a function of sourceTime and nothing else: no clock, no state between calls.
+      function drawScene(t) {
+        ctx.fillStyle = "#060912";
+        ctx.fillRect(0, 0, 960, 540);
+        for (let k = 0; k < 44; k++) {
+          const f = k / 43;
+          ctx.beginPath();
+          for (let px = 0; px <= 960; px += 8) {
+            const u = px / 960;
+            const y = 300 + 130 * Math.sin(u * 5 + t * 1.4 + f * 2.2) * Math.sin(u * 2 - t * 0.6 + f) + (f - 0.5) * 150 * Math.sin(t + u * 3);
+            px === 0 ? ctx.moveTo(px, y) : ctx.lineTo(px, y);
+          }
+          ctx.strokeStyle = "hsla(" + (190 + f * 150 + t * 20) + ", 90%, 62%, 0.75)";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+      }
+
+      // Register before the runtime finishes starting. HyperFrames owns the clock: render() is
+      // called with seconds into the host clip, for every seek, in any order.
+      const unregister = window.__hyperframes.registerFrameSource({
+        element: document.getElementById("scene"),
+        ready: Promise.resolve(),
+        render: (sourceTime) => drawScene(sourceTime),
+        dispose: () => {},
+      });
+      drawScene(0);
+    </script>
+  </body>
+</html>

@@ -3,9 +3,11 @@
 import type { SourceFile } from '../registry.ts';
 import { h } from './dom.ts';
 
-/** Prism grammar for a file name: CSS, C (and GLSL, which reads as C), else TypeScript. */
+/** Prism grammar for a file name: CSS, HTML, C (and GLSL, which reads as C), else TypeScript. */
 function grammarOf(name: string): string {
   if (name.endsWith('.css')) return 'css';
+  // Prism's core markup grammar highlights <style> and <script> contents as CSS and JavaScript.
+  if (name.endsWith('.html')) return 'markup';
   if (/\.(c|h|glsl)$/.test(name)) return 'c';
   return 'typescript';
 }

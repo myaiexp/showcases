@@ -1,0 +1,50 @@
+<!-- Labels and set(): addLabel marks three moments, set() flips the theme at each, and the tweens are placed relative to the labels -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #10131f; }
+      #word { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font-size: 330px; font-weight: 900; letter-spacing: -10px; color: #f4f1ea; line-height: 1; }
+      #strip { position: absolute; left: 160px; right: 160px; top: 800px; height: 24px; border-radius: 12px; background: #ffffff26; }
+      #prog { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 12px; background: #fff; transform-origin: 0 50%; }
+      .tick { position: absolute; top: 40px; transform: translateX(-50%); font: 700 52px ui-monospace, monospace; color: #fff; }
+      .tick i { position: absolute; left: 50%; top: -56px; width: 6px; height: 56px; background: currentColor; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="word">intro</div>
+      <div id="strip"><div id="prog"></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.addLabel("intro", 0).addLabel("middle", 2).addLabel("outro", 4);
+      // set() is a zero-length tween: the state changes at the label and holds, in either direction.
+      tl.set("#root", { backgroundColor: "#10131f" }, "intro");
+      tl.set("#word", { color: "#ffd60a", textContent: "intro" }, "intro");
+      tl.set("#root", { backgroundColor: "#2a0f4a" }, "middle");
+      tl.set("#word", { color: "#2bd9ff", textContent: "middle" }, "middle");
+      tl.set("#root", { backgroundColor: "#0f3a2a" }, "outro");
+      tl.set("#word", { color: "#9bf06a", textContent: "outro" }, "outro");
+      for (const l of ["intro", "middle", "outro"]) {
+        tl.fromTo("#word", { y: 120, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, l + "+=0.05");
+      }
+      tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 1, duration: 6, ease: "none" }, 0);
+      // The ticks come from the timeline's own labels.
+      const strip = document.getElementById("strip");
+      for (const [name, at] of Object.entries(tl.labels)) {
+        const t = document.createElement("div");
+        t.className = "tick";
+        t.style.left = (at / 6) * 100 + "%";
+        t.innerHTML = "<i></i>" + name;
+        strip.append(t);
+      }
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

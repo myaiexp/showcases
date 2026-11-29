@@ -1,0 +1,36 @@
+<!-- Countdown: each number starts where the previous one ends, data-start="n3", "n2", "n1" -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      .clip { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+      .clip b { font-size: 760px; line-height: 1; font-weight: 900; color: #0b0d14; letter-spacing: -20px; }
+      .clip i { position: absolute; width: 1200px; height: 1200px; border-radius: 50%; background: #ffffff33; }
+      #n3 { background: #ffd60a; } #n2 { background: #2bd9ff; } #n1 { background: #ff6b9a; }
+      #go { background: #0b0d14; } #go b { color: #9bf06a; font-size: 560px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <div id="n3" class="clip" data-start="0" data-duration="1" data-track-index="0"><i></i><b>3</b></div>
+      <div id="n2" class="clip" data-start="n3" data-duration="1" data-track-index="0"><i></i><b>2</b></div>
+      <div id="n1" class="clip" data-start="n2" data-duration="1" data-track-index="0"><i></i><b>1</b></div>
+      <div id="go" class="clip" data-start="n1" data-duration="1.5" data-track-index="0"><b>GO!</b></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      [["#n3", 0], ["#n2", 1], ["#n1", 2]].forEach(([id, at]) => {
+        tl.fromTo(id + " b", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, at);
+        tl.fromTo(id + " i", { scale: 0.2, opacity: 1 }, { scale: 1.2, opacity: 0, duration: 0.9, ease: "power2.out" }, at);
+      });
+      tl.fromTo("#go b", { scale: 0.3, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 3);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

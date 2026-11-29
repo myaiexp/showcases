@@ -1,0 +1,35 @@
+<!-- from() against fromTo(): the same hop written twice. from() reads its end value when it is built; fromTo() names it -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0d1020; }
+      .lane { position: absolute; left: 100px; width: 1720px; height: 330px; border-radius: 48px; background: #171c36; }
+      #lane-a { top: 90px; } #lane-b { top: 520px; }
+      .goal { position: absolute; left: 1100px; top: 0; width: 6px; height: 330px; background: #ffffff44; }
+      .ball { position: absolute; left: 110px; top: 95px; width: 140px; height: 140px; border-radius: 50%; }
+      #a { background: #ff6b6b; } #b { background: #9bf06a; }
+      .tag { position: absolute; left: 60px; top: 24px; font: 800 62px ui-monospace, monospace; color: #fff; }
+      .tag small { font-size: 44px; font-weight: 500; color: #8ea4d2; margin-left: 24px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="lane-a" class="lane"><div class="goal"></div><div class="tag">from()<small>end read at build time</small></div><div id="a" class="ball"></div></div>
+      <div id="lane-b" class="lane"><div class="goal"></div><div class="tag">fromTo()<small>end written down</small></div><div id="b" class="ball"></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Step 1: roll to the goal line at x = 1000. Step 2 (from 2.5 s): drop in from x = 1400 and settle there.
+      tl.to("#a, #b", { x: 1000, duration: 2, ease: "power2.inOut" }, 0);
+      tl.from("#a", { x: 1400, duration: 1.5, ease: "back.out(1.4)" }, 2.5);
+      tl.fromTo("#b", { x: 1400 }, { x: 1000, duration: 1.5, ease: "back.out(1.4)" }, 2.5);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

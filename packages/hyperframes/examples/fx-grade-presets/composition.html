@@ -1,0 +1,48 @@
+<!-- Colour grading presets: one painted sunset, five clips, each with its own data-color-grading preset -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      img.plate { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .tag { position: absolute; left: 90px; bottom: 90px; padding: 18px 46px; border-radius: 80px; background: #000a;
+        color: #fff; font: 700 96px ui-monospace, monospace; letter-spacing: -2px; }
+      .tag small { display: block; font-size: 40px; font-weight: 500; color: #ffd98a; letter-spacing: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <img id="p1" class="plate clip" src="assets/sunset.jpg" data-start="0" data-duration="1.2" data-track-index="0" />
+      <img id="p2" class="plate clip" src="assets/sunset.jpg" data-start="1.2" data-duration="1.2" data-track-index="0"
+        data-color-grading='{"preset":"warm-daylight","intensity":1}' />
+      <img id="p3" class="plate clip" src="assets/sunset.jpg" data-start="2.4" data-duration="1.2" data-track-index="0"
+        data-color-grading='{"preset":"vintage-wash","intensity":1}' />
+      <img id="p4" class="plate clip" src="assets/sunset.jpg" data-start="3.6" data-duration="1.2" data-track-index="0"
+        data-color-grading='{"preset":"mono-fade","intensity":1}' />
+      <img id="p5" class="plate clip" src="assets/sunset.jpg" data-start="4.8" data-duration="1.2" data-track-index="0"
+        data-color-grading='{"preset":"night-lift","intensity":1}' />
+
+      <div id="t1" class="tag clip" data-start="0" data-duration="1.2" data-track-index="1">original<small>no grade</small></div>
+      <div id="t2" class="tag clip" data-start="1.2" data-duration="1.2" data-track-index="1">warm-daylight<small>preset, intensity 1</small></div>
+      <div id="t3" class="tag clip" data-start="2.4" data-duration="1.2" data-track-index="1">vintage-wash<small>preset, intensity 1</small></div>
+      <div id="t4" class="tag clip" data-start="3.6" data-duration="1.2" data-track-index="1">mono-fade<small>preset, intensity 1</small></div>
+      <div id="t5" class="tag clip" data-start="4.8" data-duration="1.2" data-track-index="1">night-lift<small>preset, intensity 1</small></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // A slow push-in on every plate, and each label sliding up as its clip starts.
+      [1, 2, 3, 4, 5].forEach((n, i) => {
+        const at = i * 1.2;
+        tl.fromTo("#p" + n, { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "none" }, at);
+        tl.fromTo("#t" + n, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, at + 0.05);
+      });
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

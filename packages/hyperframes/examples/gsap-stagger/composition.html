@@ -1,0 +1,31 @@
+<!-- Stagger: a 9 × 5 grid of dots that ripple out of the centre and back in from the edges -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0e1d; }
+      #grid { position: absolute; left: 190px; top: 110px; width: 1540px; height: 860px; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(5, 1fr); gap: 24px; }
+      .dot { border-radius: 36px; background: #2bd9ff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="grid"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const grid = document.getElementById("grid");
+      for (let i = 0; i < 45; i++) grid.append(Object.assign(document.createElement("div"), { className: "dot" }));
+      const tl = gsap.timeline({ paused: true });
+      const grid2 = { grid: [5, 9], amount: 1 };
+      tl.fromTo(".dot", { scale: 0, backgroundColor: "#ffd60a" }, { scale: 1, backgroundColor: "#2bd9ff", duration: 0.6, ease: "back.out(2)", stagger: { ...grid2, from: "center" } }, 0);
+      tl.to(".dot", { scale: 0.35, borderRadius: 100, backgroundColor: "#ff6b9a", duration: 0.5, ease: "power2.inOut", stagger: { ...grid2, from: "edges" } }, 1.9);
+      tl.to(".dot", { scale: 1, borderRadius: 36, backgroundColor: "#2bd9ff", duration: 0.5, ease: "power2.inOut", stagger: { ...grid2, from: "center" } }, 3.1);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

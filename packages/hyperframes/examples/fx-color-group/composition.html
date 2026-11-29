@@ -1,0 +1,39 @@
+<!-- Colour group: one <hf-color-group> grades three clips, and the third overrides it with its own data-color-grading -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #11131c; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #11131c; }
+      h1 { position: absolute; left: 0; right: 0; top: 60px; margin: 0; text-align: center; font-size: 100px; letter-spacing: -2px; }
+      .frame { position: absolute; top: 250px; width: 560px; }
+      .frame img { display: block; width: 560px; height: 560px; object-fit: cover; border-radius: 28px; }
+      .frame b { display: block; margin-top: 28px; text-align: center; font: 700 52px ui-monospace, monospace; }
+      .frame small { display: block; text-align: center; font: 500 36px ui-monospace, monospace; color: #9aa4c8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <!-- The group holds the grade once; members point at it by id. -->
+      <hf-color-group id="warm" data-label="Warm lane" data-color-grading='{"preset":"vintage-wash","intensity":1}'></hf-color-group>
+
+      <h1>One grade, three clips</h1>
+      <div class="frame" style="left: 80px"><img src="assets/a.jpg" data-color-group="warm" /><b>A</b><small>from the group</small></div>
+      <div class="frame" style="left: 680px"><img src="assets/b.jpg" data-color-group="warm" /><b>B</b><small>from the group</small></div>
+      <div class="frame" style="left: 1280px"><img src="assets/c.jpg" data-color-group="warm" data-color-grading='{"preset":"mono-fade","intensity":1}' /><b>C</b><small>its own grade wins</small></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("h1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0);
+      tl.fromTo(".frame", { opacity: 0, y: 120, rotation: (i) => (i - 1) * 6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.8, stagger: 0.2, ease: "back.out(1.4)" }, 0.3);
+      tl.to(".frame", { y: (i) => (i % 2 ? 24 : -24), duration: 2.2, ease: "sine.inOut", stagger: 0.15 }, 1.6);
+      tl.to(".frame", { y: 0, duration: 1.8, ease: "sine.inOut" }, 4);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

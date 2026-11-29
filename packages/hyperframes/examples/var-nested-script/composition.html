@@ -1,0 +1,31 @@
+<!-- index.html: two hosts of the same badge.html; each passes its own data-variable-values -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d14; }
+      .host { position: absolute; top: 260px; width: 780px; height: 620px; }
+      #one { left: 150px; } #two { left: 990px; }
+      #title { position: absolute; left: 0; right: 0; top: 70px; text-align: center; margin: 0; color: #f4f1ea; font-size: 96px; letter-spacing: -2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <h1 id="title" class="clip" data-start="0" data-duration="4.5" data-track-index="0">Two members, one file</h1>
+      <div id="one" class="host" data-composition-id="badge-one" data-composition-src="compositions/badge.html" data-start="0" data-duration="4.5" data-track-index="1" data-width="780" data-height="620"
+        data-variable-values='{"label":"Gold member","accent":"#ffd60a"}'></div>
+      <div id="two" class="host" data-composition-id="badge-two" data-composition-src="compositions/badge.html" data-start="0.3" data-duration="4.2" data-track-index="2" data-width="780" data-height="620"
+        data-variable-values='{"label":"Mint member","accent":"#3be3a5"}'></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#title", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

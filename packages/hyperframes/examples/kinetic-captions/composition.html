@@ -1,0 +1,66 @@
+<!-- Karaoke captions: word timings as data, each word lit and lifted at its own second -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0b0a12; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      .blob { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(120px); opacity: 0.75; }
+      #b1 { background: #7c3aed; left: -200px; top: -250px; }
+      #b2 { background: #ff2d75; right: -250px; bottom: -300px; }
+      #b3 { background: #00c2ff; left: 700px; top: 500px; width: 600px; height: 600px; }
+      .line {
+        position: absolute; left: 0; right: 0; bottom: 250px; display: flex; justify-content: center;
+        gap: 34px; font-size: 128px; font-weight: 900; letter-spacing: -2px; text-transform: uppercase;
+      }
+      .word { color: #ffffff40; display: inline-block; }
+      .speaker { position: absolute; left: 140px; top: 120px; color: #fff; font-size: 44px; font-weight: 600; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <div id="b1" class="blob"></div>
+      <div id="b2" class="blob"></div>
+      <div id="b3" class="blob"></div>
+      <div class="speaker">● Episode 12</div>
+      <!-- The caption root marks itself for tools; two lines, each a clip shown in its own window. -->
+      <div id="captions" data-timeline-role="captions" data-caption-root="true">
+        <div id="line-1" class="line clip" data-start="0" data-duration="3.4" data-track-index="1"></div>
+        <div id="line-2" class="line clip" data-start="line-1" data-duration="3.6" data-track-index="1"></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Word timings, as a transcript would give them (seconds from the start of the film).
+      const words = [
+        { line: 1, text: "Your", at: 0.2 }, { line: 1, text: "video", at: 0.55 },
+        { line: 1, text: "is", at: 1.0 }, { line: 1, text: "just", at: 1.25 }, { line: 1, text: "HTML", at: 1.7 },
+        { line: 2, text: "so", at: 3.6 }, { line: 2, text: "every", at: 3.9 },
+        { line: 2, text: "word", at: 4.4 }, { line: 2, text: "can", at: 4.9 }, { line: 2, text: "move", at: 5.3 },
+      ];
+      for (const w of words) {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = w.text;
+        document.getElementById(`line-${w.line}`).append(span);
+        // Lit and lifted at its own time, then settled; fromTo keeps backward seeks exact.
+        tl.fromTo(span, { color: "#ffffff40", y: 0, scale: 1 },
+          { color: "#ffe14d", y: -24, scale: 1.12, duration: 0.18, ease: "back.out(3)" }, w.at);
+        tl.to(span, { color: "#ffffff", y: 0, scale: 1, duration: 0.3, ease: "power2.out" }, w.at + 0.35);
+      }
+
+      // The background drifts the whole time.
+      tl.fromTo("#b1", { x: 0, y: 0 }, { x: 300, y: 160, duration: 7, ease: "sine.inOut" }, 0);
+      tl.fromTo("#b2", { x: 0, y: 0 }, { x: -260, y: -200, duration: 7, ease: "sine.inOut" }, 0);
+      tl.fromTo("#b3", { scale: 0.8 }, { scale: 1.3, duration: 3.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

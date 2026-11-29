@@ -1,0 +1,78 @@
+<!-- Bar chart race: six bars grow, count up and swap places, year by year -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0d1117; font-family: system-ui, sans-serif; color: #e6edf3; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      h1 { position: absolute; left: 120px; top: 70px; margin: 0; font-size: 72px; }
+      #year { position: absolute; right: 120px; bottom: 60px; font-size: 220px; font-weight: 900; color: #ffffff22; }
+      .bar { position: absolute; left: 120px; height: 120px; width: 1680px; }
+      .fill { position: absolute; left: 330px; top: 10px; height: 100px; width: 1200px; border-radius: 0 18px 18px 0; transform-origin: left center; }
+      .name { position: absolute; left: 0; top: 30px; width: 300px; text-align: right; font-size: 52px; font-weight: 700; }
+      .value { position: absolute; top: 30px; font-size: 52px; font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.5" data-width="1920" data-height="1080">
+      <h1>Stars per project</h1>
+      <div id="year">2022</div>
+      <div id="bars"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const years = [2022, 2023, 2024, 2025];
+      const rows = [
+        { name: "Atlas", color: "#ff6b2b", values: [12, 30, 44, 61] },
+        { name: "Beacon", color: "#2bd9ff", values: [40, 46, 50, 52] },
+        { name: "Comet", color: "#a78bfa", values: [8, 22, 58, 80] },
+        { name: "Delta", color: "#22c55e", values: [33, 35, 31, 40] },
+        { name: "Ember", color: "#ffd60a", values: [20, 41, 47, 49] },
+        { name: "Fable", color: "#ff2d75", values: [26, 18, 24, 66] },
+      ];
+      const max = 80;
+      const rowY = (rank) => 220 + rank * 135;
+      const rankOf = (step) => {
+        const order = [...rows].sort((a, b) => b.values[step] - a.values[step]);
+        return (row) => order.indexOf(row);
+      };
+
+      for (const row of rows) {
+        row.el = document.createElement("div");
+        row.el.className = "bar";
+        row.el.innerHTML = `<div class="name">${row.name}</div><div class="fill" style="background:${row.color}"></div><div class="value"></div>`;
+        document.getElementById("bars").append(row.el);
+        row.shown = { value: 0 };
+      }
+
+      // Step 0 at 0 s, then one step every 1.5 s: bars scale, values count, ranks slide.
+      years.forEach((year, step) => {
+        const at = step === 0 ? 0 : 0.6 + step * 1.5;
+        const rank = rankOf(step);
+        tl.set("#year", { textContent: year }, at);
+        for (const row of rows) {
+          const scale = row.values[step] / max;
+          const from = step === 0 ? 0 : row.values[step - 1] / max;
+          const fill = row.el.querySelector(".fill");
+          const value = row.el.querySelector(".value");
+          tl.fromTo(fill, { scaleX: from }, { scaleX: scale, duration: 1.2, ease: "power2.inOut" }, at);
+          tl.fromTo(value, { x: 350 + from * 1200 }, { x: 350 + scale * 1200, duration: 1.2, ease: "power2.inOut" }, at);
+          tl.fromTo(row.shown, { value: step === 0 ? 0 : row.values[step - 1] }, {
+            value: row.values[step], duration: 1.2, ease: "power2.inOut",
+            onUpdate: () => { value.textContent = `${Math.round(row.shown.value)}k`; },
+          }, at);
+          const prev = step === 0 ? rank(row) : rankOf(step - 1)(row);
+          tl.fromTo(row.el, { y: rowY(prev) }, { y: rowY(rank(row)), duration: 0.8, ease: "power3.inOut" }, at + 0.3);
+        }
+      });
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!-- Audio effects rack: data-fx-chain puts a low-pass and a delay on the arpeggio, and data-automation sweeps the low-pass frequency -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #130b22; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle at 20% 90%, #5a2a9a, #130b22 70%); }
+      h1 { position: absolute; left: 110px; top: 60px; margin: 0; font-size: 120px; letter-spacing: -3px; }
+      svg { position: absolute; left: 110px; top: 240px; }
+      .code { position: absolute; left: 110px; top: 800px; width: 1700px; font: 600 34px/1.6 ui-monospace, monospace; color: #c4b0f0; }
+      .code b { color: #ffd23f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <!-- Chain: low-pass (n1) then delay (n2). Lane target fx.n1.frequency is the low-pass cutoff in Hz. -->
+      <audio id="arp" src="assets/arp.wav" data-start="0" data-duration="6" data-track-index="0"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;lowpass&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Sweep&quot;,&quot;params&quot;:{&quot;frequency&quot;:300,&quot;q&quot;:2}},{&quot;type&quot;:&quot;delay&quot;,&quot;id&quot;:&quot;n2&quot;,&quot;label&quot;:&quot;Echo&quot;,&quot;params&quot;:{&quot;time&quot;:375,&quot;feedback&quot;:0.4,&quot;mix&quot;:0.35}}]}"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;fx.n1.frequency&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:300},{&quot;t&quot;:3,&quot;v&quot;:12000},{&quot;t&quot;:6,&quot;v&quot;:300}]}]}"></audio>
+
+      <h1>Filter sweep</h1>
+      <svg width="1700" height="520" viewBox="0 0 1700 520">
+        <rect width="1700" height="520" rx="28" fill="#ffffff10" />
+        <path id="curve" d="" fill="#ff4f9a33" stroke="#ff4f9a" stroke-width="8" />
+        <text x="30" y="60" fill="#c4b0f0" font-size="40" font-family="monospace">low-pass cutoff</text>
+        <text id="hz" x="1670" y="60" text-anchor="end" fill="#ffd23f" font-size="60" font-weight="700" font-family="monospace">300 Hz</text>
+      </svg>
+      <div class="code">data-fx-chain: <b>lowpass</b> (n1) → <b>delay</b> (n2)<br />data-automation: <b>fx.n1.frequency</b> 300 → 12000 → 300 Hz</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const state = { f: 300 };
+      // A low-pass magnitude curve, drawn in log frequency from the cutoff f (log scale 100 Hz to 20 kHz).
+      function draw() {
+        const x = (hz) => 40 + (Math.log(hz / 100) / Math.log(200)) * 1620;
+        const cut = x(state.f);
+        let d = "M 40 500";
+        for (let px = 40; px <= 1660; px += 10) {
+          const r = Math.pow(2, (px - cut) / 120);
+          const gain = 1 / Math.sqrt(1 + Math.pow(r, 4));
+          d += " L " + px + " " + (500 - 330 * gain - (px > cut - 80 && px < cut + 20 ? 40 * Math.exp(-Math.pow((px - cut) / 30, 2)) : 0));
+        }
+        d += " L 1660 500 Z";
+        document.getElementById("curve").setAttribute("d", d);
+        document.getElementById("hz").textContent = Math.round(state.f) + " Hz";
+      }
+      const tl = gsap.timeline({ paused: true });
+      // The lane's own points, mirrored: the cutoff climbs for 3 s and falls back.
+      tl.fromTo(state, { f: 300 }, { f: 12000, duration: 3, ease: "power2.in", onUpdate: draw }, 0);
+      tl.to(state, { f: 300, duration: 3, ease: "power2.out", onUpdate: draw }, 3);
+      tl.fromTo("h1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 0);
+      draw();
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

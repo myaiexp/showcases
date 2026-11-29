@@ -1,0 +1,29 @@
+<!-- Negative z-index: a backdrop at z-index -1 stays visible because #root creates a stacking context with isolation: isolate -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0a0a0a; isolation: isolate; }
+      #backdrop { position: absolute; inset: 0; background: linear-gradient(160deg, #f5e6c8, #ff9f5a); z-index: -1; }
+      #title { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; margin: 0; color: #1a1209; font-size: 210px; line-height: 1; letter-spacing: -6px; font-weight: 800; }
+      #title small { display: block; margin-top: 30px; font-size: 56px; font-weight: 500; letter-spacing: 0; font-family: ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="backdrop" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+      <h1 id="title" class="clip" data-start="0" data-duration="4" data-track-index="1"><span>Behind,<br />but seen<small>#backdrop { z-index: -1 }</small></span></h1>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#backdrop", { scale: 1.25, rotation: 4 }, { scale: 1, rotation: 0, duration: 4, ease: "power1.out" }, 0);
+      tl.fromTo("#title span", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

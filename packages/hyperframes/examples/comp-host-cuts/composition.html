@@ -1,0 +1,34 @@
+<!-- index.html: one meter.html (2 s timeline) in two hosts, one shorter and one longer than the inner timeline -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d14; }
+      .host { position: absolute; top: 90px; width: 640px; height: 640px; }
+      #left { left: 200px; } #right { left: 1080px; }
+      .cap { position: absolute; top: 760px; width: 640px; text-align: center; color: #f4f1ea; font-size: 62px; font-weight: 700; line-height: 1.15; }
+      .cap small { display: block; font-size: 46px; font-weight: 400; color: #8ea4d2; margin-top: 10px; }
+      #cl { left: 200px; } #cr { left: 1080px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="left" class="host" data-composition-id="meter-short" data-composition-src="compositions/meter.html"
+        data-start="0.3" data-duration="1.2" data-track-index="1" data-width="640" data-height="640"></div>
+      <div id="right" class="host" data-composition-id="meter-long" data-composition-src="compositions/meter.html"
+        data-start="0.3" data-duration="4.7" data-track-index="2" data-width="640" data-height="640"></div>
+      <div id="cl" class="cap">host 1.2 s<small>inner timeline 2 s: cut</small></div>
+      <div id="cr" class="cap">host 4.7 s<small>inner timeline 2 s: holds the end</small></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".cap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15 }, 0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!-- Title card: edit the text, colours or timings in the editor and the player reloads it -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0f172a; }
+      #ring { position: absolute; left: 1250px; top: 240px; width: 600px; height: 600px; border-radius: 50%; border: 60px solid #f97316; box-sizing: border-box; }
+      #title { position: absolute; left: 150px; top: 360px; margin: 0; color: #f8fafc; font-size: 170px; }
+      #sub { position: absolute; left: 156px; top: 600px; color: #94a3b8; font-size: 64px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="ring"></div>
+      <h1 id="title">Edit me</h1>
+      <div id="sub">the player reloads as you type</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ring", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 1.2, ease: "expo.out" }, 0);
+      tl.fromTo("#title", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.3);
+      tl.fromTo("#sub", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.8);
+      tl.to("#ring", { scale: 1.1, duration: 1.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

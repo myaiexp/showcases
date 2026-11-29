@@ -1,0 +1,54 @@
+<!-- Speed ramp: a rate lane in data-automation takes one clip from normal speed to 4x and down to half speed -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0f0a1f; font-family: system-ui, sans-serif; color: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle at 80% 0%, #4a1f7a, #0f0a1f 65%); }
+      #frame { position: absolute; left: 110px; top: 190px; width: 1100px; height: 619px; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 90px #000a; }
+      #frame video { width: 1100px; height: 619px; object-fit: cover; display: block; }
+      h1 { position: absolute; left: 110px; top: 50px; margin: 0; font-size: 100px; letter-spacing: -3px; }
+      .curve { position: absolute; left: 1290px; top: 190px; width: 520px; height: 619px; }
+      .lbl { position: absolute; left: 1290px; top: 150px; font: 600 38px ui-monospace, monospace; color: #c9a8ff; }
+      .code { position: absolute; left: 110px; top: 850px; width: 1700px; font: 600 32px/1.5 ui-monospace, monospace; color: #b7a3e6; }
+      .code b { color: #ffd23f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <h1>Speed ramp</h1>
+      <div id="frame">
+        <!-- Rate lane: speed is a multiplier, moving between points on a log scale. t counts from the clip's start. -->
+        <video id="v" src="assets/clip.webm" muted playsinline data-start="0" data-duration="4" data-track-index="0"
+          data-automation='{"version":1,"lanes":[{"target":"rate","points":[{"t":0,"v":1},{"t":1,"v":1},{"t":2,"v":2.5},{"t":2.6,"v":2.5},{"t":4,"v":0.5}]}]}'></video>
+      </div>
+      <div class="lbl">speed over the clip</div>
+      <svg class="curve" viewBox="0 0 520 619">
+        <rect x="0" y="0" width="520" height="619" rx="24" fill="#ffffff0f" />
+        <path id="line" d="M 30 440 L 160 440 L 300 170 L 370 170 L 490 520" fill="none" stroke="#3df0c2" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+        <circle id="dot" r="20" fill="#ffd23f" cx="30" cy="440" />
+        <text x="30" y="595" fill="#c9a8ff" font-size="30" font-family="monospace">1x</text>
+        <text x="250" y="145" fill="#c9a8ff" font-size="30" font-family="monospace">2.5x</text>
+        <text x="440" y="570" fill="#c9a8ff" font-size="30" font-family="monospace">0.5x</text>
+      </svg>
+      <div class="code">data-automation = { lanes: [{ <b>target: "rate"</b>, points: [ {t:0,v:1} {t:1,v:1} {t:2,v:<b>2.5</b>} {t:2.6,v:2.5} {t:4,v:<b>0.5</b>} ] }] }</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#frame", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+      // The dot follows the lane's points along the drawn curve.
+      const dot = document.getElementById("dot");
+      const pts = [[30, 440, 0], [160, 440, 1], [300, 170, 2], [370, 170, 2.6], [490, 520, 4]];
+      pts.slice(1).forEach((p, i) => {
+        tl.fromTo(dot, { attr: { cx: pts[i][0], cy: pts[i][1] } }, { attr: { cx: p[0], cy: p[1] }, duration: p[2] - pts[i][2], ease: "none", immediateRender: false }, pts[i][2]);
+      });
+      tl.fromTo(".curve, .lbl, .code", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!-- Variables in script: getVariables() turns a count into that many bars and a boolean into value labels -->
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[
+    {"id":"count","type":"number","label":"Bars","default":8},
+    {"id":"showValues","type":"boolean","label":"Show values","default":true},
+    {"id":"title","type":"string","label":"Title","default":"Weekly output"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #0a1b2e, #10122b); }
+      #title { position: absolute; left: 120px; top: 70px; margin: 0; color: #f4f1ea; font-size: 120px; letter-spacing: -3px; }
+      #sub { position: absolute; right: 120px; top: 110px; margin: 0; color: #2bd9ff; font: 700 64px ui-monospace, monospace; }
+      #chart { position: absolute; left: 120px; right: 120px; top: 270px; height: 640px; display: flex; align-items: flex-end; gap: 22px; }
+      .bar { flex: 1; position: relative; border-radius: 24px 24px 0 0; transform-origin: 50% 100%; background: linear-gradient(#2bd9ff, #7a5cff); }
+      .bar span { position: absolute; left: 0; right: 0; top: -66px; text-align: center; color: #f4f1ea; font: 700 52px ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <h1 id="title">Weekly output</h1>
+      <p id="sub"></p>
+      <div id="chart"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // Logic needs a script: loops, conditions and derived values are not direct bindings.
+      const { count = 8, showValues = true, title = "Weekly output" } = window.__hyperframes.getVariables();
+      document.getElementById("title").textContent = title;
+      document.getElementById("sub").textContent = count + " bars";
+      const chart = document.getElementById("chart");
+      const heights = [];
+      for (let i = 0; i < count; i++) {
+        const h = Math.round(30 + 70 * Math.abs(Math.sin(i * 1.7 + 0.6)));
+        heights.push(h);
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = h * 5.6 + "px";
+        if (showValues) bar.innerHTML = "<span>" + h + "</span>";
+        chart.append(bar);
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#title", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, duration: 0.7, stagger: Math.min(0.12, 1.6 / count), ease: "back.out(1.4)" }, 0.3);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

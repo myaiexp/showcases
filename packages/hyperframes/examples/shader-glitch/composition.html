@@ -1,0 +1,65 @@
+<!-- Glitch transition: two scenes joined by the "glitch" WebGL shader -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/shader-transitions@0.9.104/dist/index.global.js"></script>
+    <style>
+      body { margin: 0; background: #020a05; font-family: system-ui, "Helvetica Neue", sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      #s1 { background: #050a07; color: #39ff88; }
+      #s1 .deco { position: absolute; right: -160px; top: 90px; width: 900px; height: 900px; background-image: linear-gradient(#39ff8822 3px, transparent 3px), linear-gradient(90deg, #39ff8822 3px, transparent 3px); background-size: 110px 110px; -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 72%); mask-image: radial-gradient(circle, #000 30%, transparent 72%); }
+      #s1 .copy { position: absolute; top: 0; bottom: 0; left: 150px; text-align: left; align-items: flex-start; display: flex; flex-direction: column; justify-content: center; }
+      #s1 .kicker { font-size: 52px; font-weight: 600; letter-spacing: 10px; text-transform: uppercase; opacity: 0.8; }
+      #s1 h1 { margin: 10px 0 0; font-size: 270px; line-height: 1; font-weight: 800; letter-spacing: -8px; }
+      #s1 .sub { margin: 18px 0 0; font-size: 64px; font-weight: 500; opacity: 0.85; }
+      #s2 { background: #1b0533; color: #ff5fd2; }
+      #s2 .deco { position: absolute; right: -160px; top: 90px; width: 900px; height: 900px; background: repeating-linear-gradient(90deg, #ff5fd218 0 40px, transparent 40px 100px); -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 72%); mask-image: radial-gradient(circle, #000 30%, transparent 72%); }
+      #s2 .copy { position: absolute; top: 0; bottom: 0; left: 150px; text-align: left; align-items: flex-start; display: flex; flex-direction: column; justify-content: center; }
+      #s2 .kicker { font-size: 52px; font-weight: 600; letter-spacing: 10px; text-transform: uppercase; opacity: 0.8; }
+      #s2 h1 { margin: 10px 0 0; font-size: 270px; line-height: 1; font-weight: 800; letter-spacing: -8px; }
+      #s2 .sub { margin: 18px 0 0; font-size: 64px; font-weight: 500; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.6" data-width="1920" data-height="1080">
+      <section id="s1" class="scene clip" data-start="0" data-duration="2.8" data-track-index="0" style="opacity:0;">
+        <div class="deco"></div>
+        <div class="copy"><div class="kicker">> connection</div><h1>LOST</h1><p class="sub">retrying in 3... 2... 1...</p></div>
+      </section>
+      <section id="s2" class="scene clip" data-start="2.4" data-duration="3.2" data-track-index="1" style="opacity:0;">
+        <div class="deco"></div>
+        <div class="copy"><div class="kicker">> connection</div><h1>ONLINE</h1><p class="sub">handshake ok · 12 ms</p></div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // HyperShader does not show the first anchor scene: do it at the start.
+      tl.set("#s1", { opacity: 1 }, 0);
+      tl.fromTo("#s1 .deco", { rotation: -8, scale: 0.85 }, { rotation: 8, scale: 1.12, duration: 2.8, ease: "none" }, 0);
+      tl.fromTo("#s1 .kicker", { opacity: 0, y: 30 }, { opacity: 0.8, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+      tl.fromTo("#s1 h1", { opacity: 0, y: 120, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power4.out" }, 0.15);
+      tl.fromTo("#s1 .sub", { opacity: 0, y: 40 }, { opacity: 0.85, y: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+      tl.fromTo("#s2 .deco", { rotation: 8, scale: 0.85 }, { rotation: -8, scale: 1.12, duration: 3.2, ease: "none" }, 2.4);
+      tl.fromTo("#s2 .kicker", { opacity: 0, y: 30 }, { opacity: 0.8, y: 0, duration: 0.5, ease: "power3.out" }, 2.45);
+      tl.fromTo("#s2 h1", { opacity: 0, y: 120, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power4.out" }, 2.55);
+      tl.fromTo("#s2 .sub", { opacity: 0, y: 40 }, { opacity: 0.85, y: 0, duration: 0.6, ease: "power3.out" }, 2.85);
+
+      window.HyperShader.init({
+        bgColor: "#020a05",
+        accentColor: "#39ff88",
+        scenes: ["s1", "s2"],
+        transitions: [{ time: 2.4, shader: "glitch", duration: 0.8 }],
+        timeline: tl,
+      });
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

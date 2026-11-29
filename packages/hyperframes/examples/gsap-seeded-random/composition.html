@@ -1,0 +1,53 @@
+<!-- Seeded randomness: a mulberry32 generator gives every seek, loop and render the same burst; SEED picks which one -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d1f; }
+      .p { position: absolute; left: 960px; top: 460px; }
+      #label { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font: 800 100px ui-monospace, monospace; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="label">seed 7</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const SEED = 7;
+      // mulberry32: a tiny seeded generator. The same SEED always gives the same sequence.
+      function mulberry32(a) {
+        return () => {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(SEED);
+      document.getElementById("label").textContent = "seed " + SEED;
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+      for (let i = 0; i < 70; i++) {
+        const p = document.createElement("div");
+        p.className = "p";
+        const size = 24 + rand() * 50;
+        p.style.cssText = "width:" + size + "px;height:" + size * (rand() > 0.5 ? 1 : 0.45) + "px;border-radius:" + (rand() > 0.5 ? "50%" : "8px") + ";background:hsl(" + Math.round(rand() * 360) + " 90% 60%)";
+        root.append(p);
+        const angle = rand() * Math.PI * 2;
+        const dist = 200 + rand() * 650;
+        const x = Math.cos(angle) * dist;
+        const y = Math.sin(angle) * dist * 0.7;
+        const delay = rand() * 0.3;
+        tl.fromTo(p, { x: 0, y: 0, scale: 0, rotation: 0 }, { x, y, scale: 1, rotation: rand() * 720 - 360, duration: 1.2, ease: "expo.out" }, 0.2 + delay);
+        tl.to(p, { y: y + 260 + rand() * 160, opacity: 0, duration: 2, ease: "power1.in" }, 1.6 + delay);
+      }
+      tl.fromTo("#label", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.2);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

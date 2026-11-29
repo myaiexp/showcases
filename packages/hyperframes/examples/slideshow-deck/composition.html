@@ -1,0 +1,52 @@
+<!-- Three-slide deck: each slide is a nested scene composition; slide two reveals three points -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f8fafc; }
+      .slide { position: absolute; inset: 0; padding: 140px 160px; box-sizing: border-box; }
+      .slide h2 { margin: 0 0 60px; font-size: 110px; color: #0f172a; letter-spacing: -2px; }
+      #title { background: #0f172a; } #title h2 { color: #f8fafc; font-size: 150px; margin-top: 260px; }
+      #title p { color: #38bdf8; font-size: 60px; margin: 0; }
+      #points li { font-size: 76px; color: #334155; margin: 34px 0; list-style: none; }
+      #points li b { color: #0284c7; }
+      #close { background: #0284c7; display: grid; place-items: center; }
+      #close h2 { color: #fff; font-size: 170px; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+      <section id="title" class="slide" data-composition-id="title" data-start="0" data-duration="2"
+        data-width="1920" data-height="1080"><h2>Ship the film</h2><p>Q3 review · motion team</p></section>
+      <section id="points" class="slide" data-composition-id="points" data-start="title" data-duration="5"
+        data-width="1920" data-height="1080">
+        <h2>Why HTML video?</h2>
+        <ul><li><b>1</b> Text stays editable</li><li><b>2</b> Renders are frame-exact</li><li><b>3</b> One file, many versions</li></ul>
+      </section>
+      <section id="close" class="slide" data-composition-id="close" data-start="points" data-duration="3"
+        data-width="1920" data-height="1080"><h2>Questions?</h2></section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const title = gsap.timeline({ paused: true });
+      title.fromTo("#title h2", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.1);
+      title.fromTo("#title p", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6);
+      window.__timelines.title = title;
+
+      // Each point arrives one second apart (local times 0.5, 1.5, 2.5 = film 2.5, 3.5, 4.5).
+      const points = gsap.timeline({ paused: true });
+      points.fromTo("#points h2", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 }, 0);
+      points.fromTo("#points li", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 1, ease: "back.out(1.6)" }, 0.5);
+      window.__timelines.points = points;
+
+      const close = gsap.timeline({ paused: true });
+      close.fromTo("#close h2", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.1);
+      window.__timelines.close = close;
+
+      window.__timelines.main = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

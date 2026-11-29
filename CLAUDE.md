@@ -306,6 +306,11 @@ GitHub Pages. No service on the VPS.
   `canvas` it draws on a page-wide top-layer overlay, and a provided canvas animates until its last effect is stopped. Point
   targets are page coordinates; `measureTarget(t, stage.canvas)` converts. Cards click and move through `stage.ghost`; image
   shapes use `shared/images.ts`. `test/party-js-offline.test.ts` fails URLs, a missing `canvas` and unowned effects.
+- HyperFrames (`packages/hyperframes`): each example is a `composition.html` (shown first as source) that `main.ts` plays
+  with `await createStage(el, ctx).play(composition, { files })` (`shared/stage.ts`; traps in `shared/traps.md`). Write the
+  docs' jsDelivr script URLs with the installed version: `shared/libs.ts` swaps them for bundled copies, and nested `.html`
+  files are served from memory (`shared/files.ts`). `test/hyperframes-offline.test.ts` fails other URLs. Shader transitions
+  pre-capture frames: keep the stage's capture scale and check cards with `&keep=1`.
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

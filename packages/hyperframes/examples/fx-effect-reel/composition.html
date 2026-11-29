@@ -1,0 +1,44 @@
+<!-- Media effects reel: pixelate, ASCII, halftone, CRT, tape damage and kuwahara paint, each in the "effects" section of data-color-grading -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      img.plate { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .tag { position: absolute; left: 80px; top: 70px; padding: 14px 40px; border-radius: 70px; background: #000b;
+        color: #fff; font: 700 84px ui-monospace, monospace; letter-spacing: -2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <img id="p1" class="plate clip" src="assets/poster.jpg" data-start="0" data-duration="1" data-track-index="0" data-color-grading='{"effects":{"pixelate":0.55}}' />
+      <img id="p2" class="plate clip" src="assets/poster.jpg" data-start="1" data-duration="1" data-track-index="0" data-color-grading='{"effects":{"ascii":1}}' />
+      <img id="p3" class="plate clip" src="assets/meadow.jpg" data-start="2" data-duration="1" data-track-index="0" data-color-grading='{"effects":{"halftone":0.9}}' />
+      <img id="p4" class="plate clip" src="assets/city.jpg" data-start="3" data-duration="1" data-track-index="0" data-color-grading='{"effects":{"crtCurvature":0.7,"scanlines":0.8}}' />
+      <img id="p5" class="plate clip" src="assets/sunset.jpg" data-start="4" data-duration="1" data-track-index="0" data-color-grading='{"effects":{"tapeDamage":0.8}}' />
+      <img id="p6" class="plate clip" src="assets/meadow.jpg" data-start="5" data-duration="1" data-track-index="0" data-color-grading='{"effects":{"kuwahara":0.8}}' />
+
+      <div id="t1" class="tag clip" data-start="0" data-duration="1" data-track-index="1">pixelate</div>
+      <div id="t2" class="tag clip" data-start="1" data-duration="1" data-track-index="1">ascii</div>
+      <div id="t3" class="tag clip" data-start="2" data-duration="1" data-track-index="1">halftone</div>
+      <div id="t4" class="tag clip" data-start="3" data-duration="1" data-track-index="1">crtCurvature + scanlines</div>
+      <div id="t5" class="tag clip" data-start="4" data-duration="1" data-track-index="1">tapeDamage</div>
+      <div id="t6" class="tag clip" data-start="5" data-duration="1" data-track-index="1">kuwahara</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      for (let n = 1; n <= 6; n++) {
+        const at = n - 1;
+        tl.fromTo("#p" + n, { scale: 1.12, x: 0 }, { scale: 1, x: 0, duration: 1, ease: "none" }, at);
+        tl.fromTo("#t" + n, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, at + 0.05);
+      }
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

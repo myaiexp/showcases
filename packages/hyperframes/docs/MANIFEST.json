@@ -1,0 +1,500 @@
+{
+  "fetched": "2026-11-29T03:33:32.588Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/heygen-com/hyperframes",
+      "ref": "v0.9.104",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/introduction.mdx",
+        "docs/quickstart.mdx",
+        "docs/faq.mdx",
+        "docs/help.mdx",
+        "docs/concepts",
+        "docs/guides",
+        "docs/packages",
+        "docs/reference",
+        "docs/sdk",
+        "packages/player/README.md",
+        "packages/shader-transitions/README.md",
+        "packages/core/README.md",
+        "packages/core/src/runtime/README.md",
+        "packages/core/docs/core.md",
+        "packages/core/docs/common-mistakes.md",
+        "packages/core/docs/core_notes.md",
+        "packages/core/src/adapters",
+        "packages/core/src/runtime/adapters",
+        "!**/*.test.ts"
+      ],
+      "commit": "3e77cf29e0159d313508c1a77b825de593cf8aec"
+    }
+  ],
+  "files": {
+    "repo/docs/concepts/compositions.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/concepts/compositions.mdx",
+      "sha256": "fdc5ccca242507d2ea79b3b13e2e06a6287f03cadbfb30ae173a9f71db566645"
+    },
+    "repo/docs/concepts/data-attributes.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/concepts/data-attributes.mdx",
+      "sha256": "130d6b4c9a31a3b617cec2f4cbd75b17dcf214c065afcd8d1d8ce76351b36482"
+    },
+    "repo/docs/concepts/determinism.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/concepts/determinism.mdx",
+      "sha256": "886e00f623bc5215f6ba4c3e51600f2d6d93aafa2f874c71b3d157115485f3f9"
+    },
+    "repo/docs/concepts/frame-adapters.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/concepts/frame-adapters.mdx",
+      "sha256": "cf7cb454a53215a6c3e934408b7dd6fec0832309a22699ec2af0ff83f21fccb3"
+    },
+    "repo/docs/concepts/index.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/concepts/index.mdx",
+      "sha256": "7d489dc6ba4529870d12f62b36d648522ce114e12156c5326e238886971b7456"
+    },
+    "repo/docs/concepts/variables.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/concepts/variables.mdx",
+      "sha256": "fd5da9a75966d115a312d81f93582d717824dfbb461bc0ae006ed156e71ebb12"
+    },
+    "repo/docs/faq.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/faq.mdx",
+      "sha256": "9cccc49b8b15671a61bf630ae31b859905aa61ef6e9125d8cbdf5c6bb0c2d11c"
+    },
+    "repo/docs/guides/4k-rendering.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/4k-rendering.mdx",
+      "sha256": "7e5bca6a54ec8a82f582044e18539990c4594a5c2cbe8a70cf9cc0d4bfb9dc92"
+    },
+    "repo/docs/guides/authentication.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/authentication.mdx",
+      "sha256": "e9074305e20e0fb8ac580f88bcd31f8313468f3c3e3fce72133c3656ab9afc76"
+    },
+    "repo/docs/guides/avatar-presenter.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/avatar-presenter.mdx",
+      "sha256": "b422346b227517a295080e89de6a6ae67395471f9320dea7636cc00ec6d4fbb5"
+    },
+    "repo/docs/guides/captions-and-recuts.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/captions-and-recuts.mdx",
+      "sha256": "15c971725161fd7dc658f4d4b2c46cd3a70d2e7ff6dfc20e8987ddcefd7f9880"
+    },
+    "repo/docs/guides/claude-design-hyperframes.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/claude-design-hyperframes.md",
+      "sha256": "a82b13b8cb8ca2968b7feabfdf197e502d327bdd23ee8c05a527ecfe6f79a62d"
+    },
+    "repo/docs/guides/claude-design-send-to-hyperframes.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/claude-design-send-to-hyperframes.md",
+      "sha256": "c33872510b1375cf5209a16062ad613cc1f49ecaef9d60c23797949bc4eba635"
+    },
+    "repo/docs/guides/deploy.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/deploy.mdx",
+      "sha256": "ee4cffd73da88c3392d0015e9531cf3bf2b1850c1c10aacf19d1e17ce3070837"
+    },
+    "repo/docs/guides/design-tools.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/design-tools.mdx",
+      "sha256": "07e862f490ac135abcbafe15082691709f3cd463911d7d3348ebf1fc4f0dd2c7"
+    },
+    "repo/docs/guides/export-and-share.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/export-and-share.mdx",
+      "sha256": "95e57bcf57b88386cb5074b2bd0b736a05fe6d9b16f2d2530f598cf2cc3533fe"
+    },
+    "repo/docs/guides/faceless-explainer.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/faceless-explainer.mdx",
+      "sha256": "0bca8df7e5d8648c8608969cf979d2d8a1125a57bc9d889fe25614514fd04c05"
+    },
+    "repo/docs/guides/figma.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/figma.mdx",
+      "sha256": "066bd61ce1059093e4c5e57aa2ce748d62cd8144cf3355ec7a2457d4b9f2924d"
+    },
+    "repo/docs/guides/frame-sources.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/frame-sources.md",
+      "sha256": "29fa30d79e100cc0328058d4c4c1e9e7178fec8f5731c909042eb06f438e0983"
+    },
+    "repo/docs/guides/free-agents.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/free-agents.mdx",
+      "sha256": "f208903648735ab699fc7a12551359c5ebb18341d87da482dbdbeeeb90f7497b"
+    },
+    "repo/docs/guides/general-video.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/general-video.mdx",
+      "sha256": "b59ca3dc0fee6db5c9b466a301347c7344e22cf4673c8730dc557ef90e428e6f"
+    },
+    "repo/docs/guides/gsap-animation.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/gsap-animation.mdx",
+      "sha256": "5891ebe80f82e71d7055b107c8caec38a0ae9744db833a7a0f30df5e53af1944"
+    },
+    "repo/docs/guides/hdr.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/hdr.mdx",
+      "sha256": "e55a46f8cb345716f68b1c8b0675ed6d0e0a3a00c3beddfb86106039f06b414a"
+    },
+    "repo/docs/guides/html-in-canvas.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/html-in-canvas.mdx",
+      "sha256": "7179a59a9ffd1529c511bc9e903360aa974f527820d441b6785bf3f4dd58c663"
+    },
+    "repo/docs/guides/hyperframes-vs-remotion.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/hyperframes-vs-remotion.mdx",
+      "sha256": "18878796b9e3b73ce3dda1cbe1c947cc8b49aebc10ddb007635ddb95b5c309c3"
+    },
+    "repo/docs/guides/imported-film-html.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/imported-film-html.md",
+      "sha256": "4564f6ddc17347972b1587c22f7c0979c3ff93d225ede4133e579ff270f58075"
+    },
+    "repo/docs/guides/mcp.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/mcp.mdx",
+      "sha256": "4aef588bd8eede5e4a4092a5c9fb80d68f9f5d962efd0ee361e47a68e0a51c33"
+    },
+    "repo/docs/guides/media-effects.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/media-effects.mdx",
+      "sha256": "40dc967e4262e4daa41d2445fefa0c564d613b164fd1cddaeb61b85332dfa4f7"
+    },
+    "repo/docs/guides/media.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/media.mdx",
+      "sha256": "9306a7acfdb6fe71d79b15e86a3217b16df81554d7dcefa496603b63da60feec"
+    },
+    "repo/docs/guides/motion-blur.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/motion-blur.mdx",
+      "sha256": "35ddc1590e24de436d7faa853902f35be9f2d713cb7d2366016ccc673172450f"
+    },
+    "repo/docs/guides/motion-graphics.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/motion-graphics.mdx",
+      "sha256": "b34c67ff39630e4110db24958ed434441ccd5aae250da45315c6ea667d3dd978"
+    },
+    "repo/docs/guides/music-to-video.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/music-to-video.mdx",
+      "sha256": "c8baeca835ea206aea1f8509aa741040ad437e1034c73414aac9c912258e7f14"
+    },
+    "repo/docs/guides/open-design-hyperframes.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/open-design-hyperframes.md",
+      "sha256": "6831783b9fa61797a53d2b31eb7f723493dfdce008a6372186b0f84a44898538"
+    },
+    "repo/docs/guides/path-tracing.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/path-tracing.mdx",
+      "sha256": "737a634b0262bae4ded0fcd1833f0bba9e8210509235cafd4acfcdfb0143dfd9"
+    },
+    "repo/docs/guides/performance.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/performance.mdx",
+      "sha256": "11ea601feb8288c066def7c5cb48248e49387a42b78665b81f631609c138cc54"
+    },
+    "repo/docs/guides/plugins.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/plugins.mdx",
+      "sha256": "70a31476d5f6d26794fe3f65ac162ee5fac6a09dc9df4d9446c6991f03379881"
+    },
+    "repo/docs/guides/pr-to-video.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/pr-to-video.mdx",
+      "sha256": "a0a87f0385b051d399f4ff18425f6c53d40ab89fc64d2b9fa03d4c94904579a0"
+    },
+    "repo/docs/guides/product-launch-video.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/product-launch-video.mdx",
+      "sha256": "733eb050d50fbf9e0d15d950f574fc56abfeb85e30ae04e0a4c4873594d939b9"
+    },
+    "repo/docs/guides/remove-background.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/remove-background.mdx",
+      "sha256": "db01b21a91fd6e38fb776f4044800525f90baf3f0adcfe78cb1deda109138c16"
+    },
+    "repo/docs/guides/rendering.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/rendering.mdx",
+      "sha256": "50be14d9f5b8cefd7cb467c6f1dc863c807bf035c242b19a744abf0724c39a3c"
+    },
+    "repo/docs/guides/skills.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/skills.mdx",
+      "sha256": "fe6a3c227d8e331a3562670d584d2ad96196af0b7c01a90dd83b3218c4dc42b8"
+    },
+    "repo/docs/guides/slideshow.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/slideshow.mdx",
+      "sha256": "f4eae79c19f18a14d04955008dd2781df3c7105f2f50ac68f3d3b637c3778d50"
+    },
+    "repo/docs/guides/vfx-chain.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/vfx-chain.mdx",
+      "sha256": "1c3058a6b3efebb24c2c1617256afe632bd53fb1c66e2d18c0996817df66063e"
+    },
+    "repo/docs/guides/video-components.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/video-components.mdx",
+      "sha256": "1a1094d431813634680ef248f571596d0bf5c3efb746262586287f4cefa8fb98"
+    },
+    "repo/docs/guides/voice-and-audio.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/voice-and-audio.mdx",
+      "sha256": "30bfa6084954f852bf63dd0a31c365ead579e5d0438faef556e40fe0f071ea50"
+    },
+    "repo/docs/guides/webmcp.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/webmcp.mdx",
+      "sha256": "b07dd36f93093bfc3bc47753ff23b5c51e3cc763b5dc367e8e48e9e6ea8896b7"
+    },
+    "repo/docs/guides/with-claude-code.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/with-claude-code.mdx",
+      "sha256": "70ecc592a49878b04ba715bb2c32efb71be1c9d0455d37cbf63697813745f30b"
+    },
+    "repo/docs/guides/with-codex.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/with-codex.mdx",
+      "sha256": "dd05e62214a3f6cb42e98b65d30b2255d5f77d6bb9f5ddc497c0117d05a0ada2"
+    },
+    "repo/docs/guides/with-cursor.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/guides/with-cursor.mdx",
+      "sha256": "5ba5c5a37f1b6ce276c6b1c62b2621f4b53c0f6475a6749ebbc0b386f5e454c5"
+    },
+    "repo/docs/help.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/help.mdx",
+      "sha256": "5a586fbd6e9cb35593963769b9e8811e7555466271ebdfeb0f4d960197253bdd"
+    },
+    "repo/docs/introduction.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/introduction.mdx",
+      "sha256": "e20287f6a0ffaa648817c8199f753d1d541a8960b25c275ce7ee03a7af3c726e"
+    },
+    "repo/docs/packages/aws-lambda.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/aws-lambda.mdx",
+      "sha256": "8956a3bbb46fc8a93f730ea937ca5e9382337b7a6a36e80296f6389be6146919"
+    },
+    "repo/docs/packages/cli.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/cli.mdx",
+      "sha256": "3fa73019a7a28767148805de3726bf37af39a51cd63d0077b5e1e0b5267f9172"
+    },
+    "repo/docs/packages/core.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/core.mdx",
+      "sha256": "c2d94395403c8af7f7e228a424ae9a22aa10836a943bfded17f18b5c1caa73bc"
+    },
+    "repo/docs/packages/engine.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/engine.mdx",
+      "sha256": "cc3c1c9538f1660564d31c830034661f3bdee20c81123dd105b2e3b1f854d72c"
+    },
+    "repo/docs/packages/gcp-cloud-run.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/gcp-cloud-run.mdx",
+      "sha256": "a88a69eeb141e2542f6ea155547000345a7de5c51c33c8d59fbe5bb61b5a0cb4"
+    },
+    "repo/docs/packages/lint.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/lint.mdx",
+      "sha256": "6194f0aff7b96670f443cf2ad93548dd73d8479b1545c5f8af36c4773a7fb75d"
+    },
+    "repo/docs/packages/parsers.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/parsers.mdx",
+      "sha256": "7d7d523d1433e89b157ad346fa0ecd79535e382ee389ba898e8ad78dff35d7a2"
+    },
+    "repo/docs/packages/player.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/player.mdx",
+      "sha256": "2816b638a3bdc6fcc45653cfb5406ee431bde408fdd40de0ddd4dd4940c1cb8f"
+    },
+    "repo/docs/packages/producer.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/producer.mdx",
+      "sha256": "59a85a8d8202a81ba46846f88bd47a08999451f22d8dc2f684ff44f336b5b2e4"
+    },
+    "repo/docs/packages/sdk.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/sdk.mdx",
+      "sha256": "0d6071ec1beb8586d3cec3a401a45a9e177e0107cc64fd0353e97c5ab5c00117"
+    },
+    "repo/docs/packages/shader-transitions.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/shader-transitions.mdx",
+      "sha256": "1a3f64cec8a2132a8dbda9395bacd58e78b8af5994da0cc370abe1932bd4a100"
+    },
+    "repo/docs/packages/studio-server.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/studio-server.mdx",
+      "sha256": "9edd86da154a30f43ff790ba1940f9b4e0eeb6a100aa0a493c2c80e588172c57"
+    },
+    "repo/docs/packages/studio.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/packages/studio.mdx",
+      "sha256": "48009c2f3b266ca538c6e28c621d4f1f13ffc7e2cba9959360e5b4124cdc4c2a"
+    },
+    "repo/docs/quickstart.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/quickstart.mdx",
+      "sha256": "ac0db5c9a727ca348c466ce79349e528a445b6e30946cb95425a97d1da049c91"
+    },
+    "repo/docs/reference/audio-effects.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/reference/audio-effects.mdx",
+      "sha256": "63dcaa28db6b35ee66b8089a520588fd41a1a901da6b8c204c622aa012b13a8e"
+    },
+    "repo/docs/reference/color-grading.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/reference/color-grading.mdx",
+      "sha256": "8b43c00c4240e22a65e19ea91ac0e0c9ed78fc082ce1613ed740f94f2a38ae25"
+    },
+    "repo/docs/reference/html-schema.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/reference/html-schema.mdx",
+      "sha256": "0419f35f292fb817c4350b9f3a4db19b04293269ad6fc9100f1852cef01555e1"
+    },
+    "repo/docs/reference/lint-rules.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/reference/lint-rules.mdx",
+      "sha256": "1d05d1e776b3e551a78c29a37a2a05d18e9341ae4412ef6ad5be3c9b4f5a5cd3"
+    },
+    "repo/docs/reference/share-status.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/reference/share-status.mdx",
+      "sha256": "79f059d23610dc2b5a391204de0bb1bebe3be588b58235c323a3b8a619caa91c"
+    },
+    "repo/docs/reference/speed-ramps.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/reference/speed-ramps.mdx",
+      "sha256": "16e6bdb0c5046dd681b9a9f3dbf73de09ac1bafa7ec741160f749df7996893f8"
+    },
+    "repo/docs/sdk/guides/canvas-integration.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/guides/canvas-integration.mdx",
+      "sha256": "5dbaaad51554a77433edbffb3db5c7227bbe8a2fdc2de0cd1156fda6a02c828f"
+    },
+    "repo/docs/sdk/guides/editing-affordances.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/guides/editing-affordances.mdx",
+      "sha256": "dc01c9211aac11ab5a38104477f2fb35c10b802ecdc0d1ccd89baea4b1f1d0c4"
+    },
+    "repo/docs/sdk/guides/embedded-override-mode.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/guides/embedded-override-mode.mdx",
+      "sha256": "2442f4496f118631355c07d0ca0baba25069c7bddbea33fd913fd85a909cc387"
+    },
+    "repo/docs/sdk/guides/persistence.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/guides/persistence.mdx",
+      "sha256": "3fe7f89395a810a9d63db72018e6d3f13cdf71bc8bfde4b0b5bd94884532ed6e"
+    },
+    "repo/docs/sdk/guides/querying-and-editing.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/guides/querying-and-editing.mdx",
+      "sha256": "81ad5338e74d0c26dda99aafa4c58652aad41622c602b4d030ebfc81eb00561a"
+    },
+    "repo/docs/sdk/guides/timing-and-animation.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/guides/timing-and-animation.mdx",
+      "sha256": "74a75059669b98eb6b29ac54968b6aa87880660735d6bfcb943898dd9a5829f5"
+    },
+    "repo/docs/sdk/guides/undo-redo-and-patches.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/guides/undo-redo-and-patches.mdx",
+      "sha256": "918631201922c6dc3fb1719abed19e349d83ed578373f3186e57e0f448fff978"
+    },
+    "repo/docs/sdk/quickstart.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/quickstart.mdx",
+      "sha256": "f20e75e26b2831cf5057cdca4dd4958e82baa75e27892b3be3b50dcd1abcd253"
+    },
+    "repo/docs/sdk/reference/adapters.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/reference/adapters.mdx",
+      "sha256": "d3fdfb16c1fd6388cff85cebd2e9b01ffe251bec0439ff6745c20647b0d91a66"
+    },
+    "repo/docs/sdk/reference/composition.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/reference/composition.mdx",
+      "sha256": "08705c5f9da57695b0c23cadcb8c7b9c7bb90f28d9f9f10ec35167881616e2ed"
+    },
+    "repo/docs/sdk/reference/edit-operations.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/reference/edit-operations.mdx",
+      "sha256": "abe32323f5fd19ee6ef9d6584f0030f9603a2c0eb72f0074b21c290d6e3fa197"
+    },
+    "repo/docs/sdk/reference/open-composition.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/reference/open-composition.mdx",
+      "sha256": "4c8ca1ba4d732d4870cf89b928d5778d68271958a9432e477303fe63ecffe191"
+    },
+    "repo/docs/sdk/reference/types.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/reference/types.mdx",
+      "sha256": "fd3185821dddde75baa3ad63f88e179ea9bb67b337f031655714c8ac6919f152"
+    },
+    "repo/docs/sdk/reference/utilities.mdx": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/docs/sdk/reference/utilities.mdx",
+      "sha256": "02a359abbecd3e0ee384aa31db17be0cee783ee7fc0eae64277b5c6095071077"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/LICENSE",
+      "sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+    },
+    "repo/packages/core/docs/common-mistakes.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/docs/common-mistakes.md",
+      "sha256": "15e2251f33a9455da5657dd96cd14d4fdf1b9affce7039978b30c500221e9a2a"
+    },
+    "repo/packages/core/docs/core_notes.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/docs/core_notes.md",
+      "sha256": "9ad30a5a803edcc4f41421bc744b7612bdf4e9d731443ec23370f59141948e91"
+    },
+    "repo/packages/core/docs/core.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/docs/core.md",
+      "sha256": "5363ca951124b78781537586af79335cc92430f6ff2f5d4e00a7bd72912a6f69"
+    },
+    "repo/packages/core/README.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/README.md",
+      "sha256": "0875e71d6b1f7866c6ab7dbabf5ca08ae23d72039ab4588c29b859412c60ade3"
+    },
+    "repo/packages/core/src/adapters/gsap.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/adapters/gsap.ts",
+      "sha256": "e0e05df6c1dd109fb46d147776b7727a3536eac66dba3bcc65cb3ab129eaea41"
+    },
+    "repo/packages/core/src/adapters/index.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/adapters/index.ts",
+      "sha256": "1acff8936569eefee10b5b6dfeabfb7dd0fc76ef4bc6536dba740366a93ee44e"
+    },
+    "repo/packages/core/src/adapters/types.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/adapters/types.ts",
+      "sha256": "d60f8ca90b6e20458f860cb1e64065b76fc33416b9bbfdf11cbfb8ee69ee9d0c"
+    },
+    "repo/packages/core/src/runtime/adapters/_holdAnimationAt.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/_holdAnimationAt.ts",
+      "sha256": "d22059a881d1a815d96258ff8ce103f49be5ae87864592ab154a9166a1c9225d"
+    },
+    "repo/packages/core/src/runtime/adapters/_readiness.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/_readiness.ts",
+      "sha256": "c5fd7b32633cc4959425f70ca2a28927f437adaa36d76f8ef1967cf18d6de9eb"
+    },
+    "repo/packages/core/src/runtime/adapters/animejs.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/animejs.ts",
+      "sha256": "95abd0483f4aaf7f31cb5c8568705ab2486e00c90d1d80d7ffd2f6593fab5de7"
+    },
+    "repo/packages/core/src/runtime/adapters/css.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/css.ts",
+      "sha256": "218e025c2775d36b70209c0c36489ed50410e691893cd8e3f3efaabbcdd0934d"
+    },
+    "repo/packages/core/src/runtime/adapters/d3.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/d3.ts",
+      "sha256": "07ad1f098e30c9b0efcba1cecd9ecbda1478ba422e8c4a266fb358550f6a5cdd"
+    },
+    "repo/packages/core/src/runtime/adapters/google-maps.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/google-maps.ts",
+      "sha256": "f18947d12f60b625ef60eb1bc8e9df63ad6fa94b3f439fb68f8d27608627ecdf"
+    },
+    "repo/packages/core/src/runtime/adapters/gsap.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/gsap.ts",
+      "sha256": "012d39a393cb719741295edda9b82215dd28ef38196ba4cf9ce89f09fac69b42"
+    },
+    "repo/packages/core/src/runtime/adapters/gsapAuthoredOrder.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/gsapAuthoredOrder.ts",
+      "sha256": "05dd49fc9acd698595d38daa44d3a5003a743fc90ce1207231e0f3e020f85ed3"
+    },
+    "repo/packages/core/src/runtime/adapters/gsapStandIn.test-helpers.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/gsapStandIn.test-helpers.ts",
+      "sha256": "b52793897aaf6995befff7711a16e8468e5b88040d656fe4cd2a89edd8b1256c"
+    },
+    "repo/packages/core/src/runtime/adapters/leaflet.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/leaflet.ts",
+      "sha256": "b4ad1d1860e3171b309b8f225ced495b532fbb1e97473556b2b8eb0770713705"
+    },
+    "repo/packages/core/src/runtime/adapters/lottie.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/lottie.ts",
+      "sha256": "06911e5f22685a5296c193daf10e041cfdefd544802e54dfb57d47cfa585c13b"
+    },
+    "repo/packages/core/src/runtime/adapters/mapbox.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/mapbox.ts",
+      "sha256": "337081ae00e68332a671fbf8f10d0c1a4c4b830cb031d42bf47be68dd00944ea"
+    },
+    "repo/packages/core/src/runtime/adapters/maplibre.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/maplibre.ts",
+      "sha256": "33a1a78facfdbd7095a7e6c9c0c0df466abd694d7d984ebbb5317b9555a7f1a2"
+    },
+    "repo/packages/core/src/runtime/adapters/pendingPauseAnimation.test-helpers.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/pendingPauseAnimation.test-helpers.ts",
+      "sha256": "7e249183e015898723842169365bd37a372bc40fe88095eabfabd143f863dc81"
+    },
+    "repo/packages/core/src/runtime/adapters/seek-dispatch.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/seek-dispatch.ts",
+      "sha256": "c72297953005886c25cb66e2a905d24d9760fdc8b2084553dcb6ff7b37a83d67"
+    },
+    "repo/packages/core/src/runtime/adapters/three.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/three.ts",
+      "sha256": "39a10556087cb4911408c02e285adf8e43a4b681bd3e936cb817cdf266c9e76a"
+    },
+    "repo/packages/core/src/runtime/adapters/typegpu.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/typegpu.ts",
+      "sha256": "935d66f36f71328b2a62dc9cf846090dbc7a485f0acd31cd5e03d1da993615c4"
+    },
+    "repo/packages/core/src/runtime/adapters/video-texture-compat.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/video-texture-compat.ts",
+      "sha256": "2db468a2d516fed8562c4eb3afadc4dbc585e4185ba089840578eb6cf55d7c46"
+    },
+    "repo/packages/core/src/runtime/adapters/waapi.ts": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/adapters/waapi.ts",
+      "sha256": "dd17e45c194c2bff150d1e637b98b02a33a14ef4cfadaa7615b1efb1d05aad0f"
+    },
+    "repo/packages/core/src/runtime/README.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/core/src/runtime/README.md",
+      "sha256": "257b37b8f45a2e7e84280a6e9d52d435f70bc0032bbd575099eed2df516a4968"
+    },
+    "repo/packages/player/README.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/player/README.md",
+      "sha256": "52ba2564b950007a870dcd63bffaa5af1fbce7b209f340749c06389af42767b3"
+    },
+    "repo/packages/shader-transitions/README.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/packages/shader-transitions/README.md",
+      "sha256": "a7728fcc5cd2f3e9bd4b1aba36e8c3b00faa97d0a6774323e99f0aff62193990"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/heygen-com/hyperframes/blob/3e77cf29e0159d313508c1a77b825de593cf8aec/README.md",
+      "sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2"
+    }
+  }
+}

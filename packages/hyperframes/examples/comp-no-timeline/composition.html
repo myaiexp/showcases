@@ -1,0 +1,38 @@
+<!-- A static nested composition: data-no-timeline tells the runtime not to wait for a timeline that will never come -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #000; font-family: system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(135deg, #07111f, #0e3b43); }
+      .bars { position: absolute; left: 140px; bottom: 150px; display: flex; gap: 34px; align-items: flex-end; height: 700px; }
+      .bars i { display: block; width: 90px; border-radius: 22px 22px 0 0; background: linear-gradient(#2bd9ff, #1fa37a); transform-origin: 50% 100%; }
+      #brand-host { position: absolute; right: 120px; top: 640px; width: 760px; height: 200px; }
+      [data-composition-id="brand"] { display: flex; align-items: center; gap: 28px; font-family: system-ui, sans-serif; color: #f4f1ea; }
+      [data-composition-id="brand"] .mark { width: 150px; height: 150px; border-radius: 40px; background: conic-gradient(#ffd60a, #ff6b2b, #ff6b9a, #ffd60a); }
+      [data-composition-id="brand"] .word { font-size: 110px; font-weight: 800; letter-spacing: -3px; }
+      #head { position: absolute; left: 140px; top: 130px; margin: 0; color: #f4f1ea; font-size: 130px; letter-spacing: -4px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <h1 id="head" class="clip" data-start="0" data-duration="5" data-track-index="0">Weekly signups</h1>
+      <div class="bars"><i style="height:260px"></i><i style="height:380px"></i><i style="height:330px"></i><i style="height:520px"></i><i style="height:470px"></i><i style="height:700px"></i><i style="height:610px"></i></div>
+      <!-- Static: no timeline is registered for this composition. -->
+      <div id="brand-host" data-composition-id="brand" data-no-timeline data-start="0" data-duration="5" data-track-index="1" data-width="760" data-height="200">
+        <div class="mark"></div><div class="word">Nimbus</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".bars i", { scaleY: 0 }, { scaleY: 1, duration: 0.9, stagger: 0.15, ease: "back.out(1.4)" }, 0.3);
+      // The parent can still animate the static host like any element.
+      tl.fromTo("#brand-host", { x: 200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.1);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!-- compositions/badge.html: inside a nested copy the script reads getVariables() and binds the label and a --tint colour itself -->
+<template id="badge-template">
+  <div data-composition-id="badge" data-width="780" data-height="620"
+    data-composition-variables='[
+      {"id":"label","type":"string","label":"Label","default":"Member"},
+      {"id":"accent","type":"color","label":"Accent","default":"#ffffff"}
+    ]'>
+    <style>
+      [data-composition-id="badge"] { position: absolute; inset: 0; border-radius: 56px; background: #151a2b; border: 10px solid var(--tint); overflow: hidden; font-family: system-ui, sans-serif; }
+      [data-composition-id="badge"] .disc { position: absolute; left: 240px; top: 60px; width: 300px; height: 300px; border-radius: 50%; background: var(--tint); }
+      [data-composition-id="badge"] .label { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font-size: 96px; font-weight: 800; color: var(--tint); }
+    </style>
+    <div class="disc"></div>
+    <div class="label"></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // In 0.9.104 the runtime's own bindings (data-var-text, the --accent property) did not carry the host values (the colour
+      // stayed the declared default) to a nested copy, so the copy binds its own: getVariables() returns
+      // this host's values. The property is --tint, not --accent, which the runtime would overwrite.
+      const { label, accent } = window.__hyperframes.getVariables();
+      const el = document.querySelector('[data-composition-id="badge"]');
+      el.style.setProperty("--tint", accent);
+      el.querySelector(".label").textContent = label;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(el.querySelector(".disc"), { scale: 0 }, { scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+      tl.fromTo(el.querySelector(".label"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.3);
+      window.__timelines["badge"] = tl;
+    </script>
+  </div>
+</template>

@@ -1,0 +1,25 @@
+<!-- compositions/lower-third.html: a name bar that wipes in, holds and wipes out; its markup lives in a <template> -->
+<template id="lower-third-template">
+  <div data-composition-id="lower-third" data-width="1100" data-height="260">
+    <style>
+      [data-composition-id="lower-third"] { position: absolute; inset: 0; font-family: system-ui, sans-serif; overflow: hidden; }
+      [data-composition-id="lower-third"] .bar { position: absolute; left: 0; top: 0; width: 1100px; height: 260px; background: #fff8f0; border-radius: 36px; box-shadow: 0 30px 70px #0007; }
+      [data-composition-id="lower-third"] .accent { position: absolute; left: 0; top: 0; width: 36px; height: 260px; background: #ff6b2b; border-radius: 36px 0 0 36px; }
+      [data-composition-id="lower-third"] .name { position: absolute; left: 90px; top: 34px; font-size: 118px; font-weight: 800; color: #1a1209; letter-spacing: -3px; white-space: nowrap; }
+      [data-composition-id="lower-third"] .role { position: absolute; left: 94px; top: 164px; font-size: 56px; color: #7a5a48; white-space: nowrap; }
+    </style>
+    <div class="bar"></div><div class="accent"></div>
+    <div class="name">Ada Vance</div>
+    <div class="role">Director of Motion</div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const c = '[data-composition-id="lower-third"] ';
+      tl.fromTo(c + ".bar, " + c + ".accent", { x: -1200 }, { x: 0, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo(c + ".name", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.fromTo(c + ".role", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.45);
+      tl.to(c + ".bar, " + c + ".accent, " + c + ".name, " + c + ".role", { x: -1200, duration: 0.6, ease: "power3.in" }, 2.9);
+      window.__timelines["lower-third"] = tl;
+    </script>
+  </div>
+</template>
