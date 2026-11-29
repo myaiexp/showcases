@@ -1,0 +1,16 @@
+/* Shared control-bar inputs (src/ui/controls.ts), the same in every gallery */
+/* :where() keeps specificity at zero, so a package's own bar rules always win. */
+:where(.ctl) {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+:where(.ctl input[type='range']) {
+  width: 120px;
+}
+:where(.ctl output) {
+  min-width: 4ch;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}

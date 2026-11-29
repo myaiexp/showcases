@@ -56,10 +56,30 @@ files when it would bury them. Every file stays ≤300 lines with a one-line hea
 basemap, a sample dataset) and is not shown as source, so the feature an example is
 about never lives there.
 
-A package's shared stage uses the same two names for cleanup in every gallery:
-`own(thing)` destroys or disposes that object on cleanup and returns it, and
-`onDispose(fn)` runs a callback on cleanup. Never call a callback registration `own`:
-builders copy stage idioms between galleries.
+A package's shared stage is built on two library-agnostic modules in `src/`. A new
+package gets a starter `shared/stage.ts` on them from `pnpm new-package`.
+
+- `src/stage/lifecycle.ts`: `createLifecycle({ label, parent: ctx.signal, onError })` owns
+  the parts that have nothing to do with the library.
+  - `every`/`after` never fire after dispose, and a throw goes to `onError`.
+  - `wait` rejects the one page-wide `STOPPED` on dispose.
+  - `frame(fn(t, dt))` is a rAF loop that stops on a throw.
+  - `play(script)` swallows `STOPPED`.
+  - `onDispose` callbacks run last-registered first, and immediately if registered late.
+  - `dispose()` is idempotent.
+
+  The package adds only its own parts (`own`, `say`, ghosts, loop wrappers) and re-exports
+  `STOPPED`. Owned things are freed in one `onDispose` callback registered first, so it runs
+  last.
+- `src/ui/controls.ts`: `button`/`slider`/`toggle`/`select`/`color`/`text`, with options
+  objects. One DOM shape, `label.ctl > span.ctl-name + input (+ output)`, is styled by
+  `controls.css` at zero specificity. A package's `controls.ts` adapts it to the argument
+  order its examples use.
+
+It uses the same two names for cleanup in every gallery: `own(thing)` destroys or
+disposes that object on cleanup and returns it, and `onDispose(fn)` runs a callback on
+cleanup. Never call a callback registration `own`: builders copy stage idioms between
+galleries.
 
 ## Preview cards
 
