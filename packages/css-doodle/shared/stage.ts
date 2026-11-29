@@ -1,4 +1,4 @@
-// Shared css-doodle stage: scene, caption, control bar, sized doodles, card loops
+// Shared css-doodle stage: scene, caption, control bar, sized doodles, card loops (lifecycle from src/stage)
 //
 // Traps found while building the gallery (add to this list):
 // - The docs size doodles with `60vmin`, which would fill the whole page in a full view and
@@ -25,6 +25,8 @@
 // - Rules stored in a custom property (for `use` / `@use`) need parentheses around them to
 //   be a valid custom property value: `--rule: (background: red; scale: .5;)`.
 import 'css-doodle';
+import { createLifecycle } from '@/stage/lifecycle.ts';
+import { button } from '@/ui/controls.ts';
 import type { MountContext } from '@/types.ts';
 import { attachEditor, type Editor } from './editor.ts';
 import type { CSSDoodle } from './types.ts';
@@ -74,8 +76,8 @@ export interface Stage {
   variants(doodle: CSSDoodle, items: readonly { label: string; code: string }[], ms?: number): (i: number) => void;
   /** Sets the plain-English line under the scene. */
   say(text: string, tone?: Tone): void;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  every(ms: number, fn: () => void): () => void;
+  after(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`; rejects (ending a `play` script) once the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Runs `script` over and over until dispose. */
@@ -86,7 +88,7 @@ export interface Stage {
   dispose(): void;
 }
 
-const STOPPED = Symbol('stage disposed');
+export { STOPPED } from '@/stage/lifecycle.ts';
 
 /** Strips the common indentation and the blank first and last lines of a template string. */
 export function dedent(code: string): string {
@@ -136,23 +138,17 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     });
   }
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const waiters = new Set<(reason: unknown) => void>();
-  const frames = new Set<(t: number) => void>();
-  const cleanups: (() => void)[] = [];
   const editors = new Map<CSSDoodle, Editor>();
   const doodles: CSSDoodle[] = [];
   const start = performance.now();
-  let raf = 0;
-  const tick = (): void => {
-    raf = 0;
-    if (stage.disposed) return;
-    const t = (performance.now() - start) / 1000;
-    for (const fn of frames) fn(t);
-    raf = requestAnimationFrame(tick);
-  };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  const life = createLifecycle({
+    label: 'css-doodle',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`css-doodle stage ${what} failed`, err),
+  });
+  // Registered first, so it runs last. Removing the wrap disconnects the doodles, which stops
+  // their timers, animation loops and shader surfaces.
+  life.onDispose(() => wrap.remove());
 
   // Warnings bubble out of the doodle (and out of nested doodles' shadow roots).
   wrap.addEventListener('warn', (e) => {
@@ -166,9 +162,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     root,
     preview,
     bar,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     doodle(code, o = {}) {
       const frame = document.createElement('figure');
@@ -196,14 +192,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       doodle.update(text);
     },
     reroll(doodle, ms = 2400) {
-      if (preview) stage.every(ms, () => doodle.update());
+      if (preview) life.every(ms, () => doodle.update());
       else if (bar) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'btn';
-        b.textContent = 'New seed';
-        b.addEventListener('click', () => doodle.update());
-        bar.append(b);
+        button(bar, { label: 'New seed', onClick: () => doodle.update(), signal: life.signal });
       }
     },
     variants(doodle, items, ms = 2600) {
@@ -216,82 +207,32 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       };
       if (bar) {
         items.forEach((item, j) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'btn';
-          b.textContent = item.label;
-          b.addEventListener('click', () => show(j));
+          const b = button(bar, { label: item.label, onClick: () => show(j), signal: life.signal });
           buttons.push(b);
-          bar.append(b);
         });
       }
       show(0);
-      if (preview && items.length > 1) stage.every(ms, () => show(i + 1));
+      if (preview && items.length > 1) life.every(ms, () => show(i + 1));
       return show;
     },
     say(text, tone = 'info') {
       caption.textContent = text;
       caption.dataset['tone'] = tone;
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      cleanups.push(() => clearInterval(id));
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) return reject(STOPPED);
-        const id = setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
-      });
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
     play(script) {
-      const loop = async (): Promise<void> => {
-        while (!stage.disposed) await script(stage.wait);
-      };
-      loop().catch((err: unknown) => {
-        if (err !== STOPPED && !stage.disposed) console.error('css-doodle stage script failed', err);
+      life.play(async () => {
+        while (!life.disposed) await script(life.wait);
       });
     },
+    // Seconds since the stage started; each call is its own life.frame loop.
     frame(fn) {
-      frames.add(fn);
-      if (!raf) raf = requestAnimationFrame(tick);
+      life.frame((now) => fn(Math.max(0, now - start) / 1000));
     },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      if (raf) cancelAnimationFrame(raf);
-      for (const id of timers) clearTimeout(id);
-      for (const reject of waiters) reject(STOPPED);
-      frames.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('css-doodle stage cleanup failed', err);
-        }
-      }
-      // Disconnecting a doodle stops its timers, animation loops and shader surfaces.
-      wrap.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }
