@@ -4,6 +4,7 @@
 // `stage.own(cm.canvas({width: stage.width, height: stage.height, dpi: stage.dpi}))`, puts the node
 // on screen with `stage.show(renderer.node())`, and returns `stage.dispose`. Traps: shared/traps.md.
 import type { Renderer } from 'charmingjs';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { nodeSize, toNode, trackPointer, type Pointer } from './pointer.ts';
 
@@ -49,8 +50,12 @@ export interface Stage {
   press(node: Element, fn: (x: number, y: number) => void, ms?: number): void;
   /** A caption line under the pane (shown small in cards too). */
   say(text: string): void;
-  every(ms: number, fn: () => void): void;
-  after(ms: number, fn: () => void): void;
+  /** Aborts on dispose. */
+  readonly signal: AbortSignal;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   onDispose(fn: () => void): void;
   readonly disposed: boolean;
   dispose(): void;
@@ -93,13 +98,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  const timers = new Set<number>();
-  const loops = new Set<{ id: number }>();
-  const disposers: (() => void)[] = [];
   const renderers: Renderer[] = [];
   const pointers: { tick(t: number): void }[] = [];
   const born = performance.now();
-  let disposed = false;
 
   const free = (r: Renderer): void => {
     try {
@@ -112,14 +113,21 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     }
   };
 
-  const guard = (fn: () => void) => (): void => {
-    if (disposed) return;
-    try {
-      fn();
-    } catch (err) {
-      console.error('charming example timer failed', err);
-    }
-  };
+  const life = createLifecycle({
+    label: 'charming',
+    parent: ctx.signal,
+    onError(err, what) {
+      if (what === 'frame') {
+        console.error('charming frame failed', err);
+        stage.say(`Stopped: ${(err as Error).message}`);
+      } else console.error(what === 'cleanup' ? 'charming stage cleanup failed' : 'charming example timer failed', err);
+    },
+  });
+  // Registered first, so it runs last: a frame already queued must not draw into a freed backend.
+  life.onDispose(() => {
+    for (const r of renderers.splice(0)) free(r);
+    box.remove();
+  });
 
   const stage: Stage = {
     width,
@@ -129,8 +137,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     frame,
     box,
     bar,
+    signal: life.signal,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     show(node) {
       frame.insertBefore(node, preview ? caption : null);
@@ -141,35 +150,23 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return node;
     },
     own(renderer) {
-      if (disposed) free(renderer);
+      if (life.disposed) free(renderer);
       else renderers.push(renderer);
       return renderer;
     },
     loop(draw, fps) {
-      if (disposed) return;
+      // The fps throttle is ours; a throw ends the loop and onError puts it in the caption.
       const start = performance.now();
-      const run = { id: 0 };
       let last = -Infinity;
-      const tick = (now: number): void => {
-        if (disposed) return;
-        run.id = requestAnimationFrame(tick);
+      life.frame((now) => {
         if (fps && now - last < 1000 / fps - 1) return;
         last = now;
         for (const p of pointers) p.tick((now - born) / 1000);
-        try {
-          draw((now - start) / 1000);
-        } catch (err) {
-          cancelAnimationFrame(run.id);
-          loops.delete(run);
-          console.error('charming frame failed', err);
-          stage.say(`Stopped: ${(err as Error).message}`);
-        }
-      };
-      run.id = requestAnimationFrame(tick);
-      loops.add(run);
+        draw((now - start) / 1000);
+      });
     },
     pointer(node) {
-      const p = trackPointer(node as HTMLElement, preview, stage.onDispose);
+      const p = trackPointer(node as HTMLElement, preview, life.onDispose);
       pointers.push(p);
       return p;
     },
@@ -184,52 +181,21 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       const onDown = (e: Event): void => {
         const pe = e as PointerEvent;
         const [x, y] = toNode(node as HTMLElement, pe.clientX, pe.clientY);
-        guard(() => fn(x, y))();
+        try {
+          fn(x, y);
+        } catch (err) {
+          console.error('charming example timer failed', err);
+        }
       };
-      node.addEventListener('pointerdown', onDown);
-      stage.onDispose(() => node.removeEventListener('pointerdown', onDown));
+      node.addEventListener('pointerdown', onDown, { signal: life.signal });
     },
     say(text) {
       caption.textContent = text;
     },
-    every(ms, fn) {
-      if (!disposed) timers.add(window.setInterval(guard(fn), ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        guard(fn)();
-      }, ms);
-      timers.add(id);
-    },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const run of loops) cancelAnimationFrame(run.id);
-      loops.clear();
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      timers.clear();
-      for (const fn of disposers.splice(0)) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('charming stage cleanup failed', err);
-        }
-      }
-      // Renderers last: a frame already queued must not draw into a freed backend.
-      for (const r of renderers.splice(0)) free(r);
-      box.remove();
-    },
+    every: life.every,
+    after: life.after,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
