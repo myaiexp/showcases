@@ -53,6 +53,8 @@
 //   time: to change one from a control, stop the drag and call drag() again inside scope.run().
 // - Not verified that `motion/mini` animations join a scope: keep their controls and stop() them yourself.
 
+import * as core from '@/ui/controls.ts';
+
 export interface Panel {
   el: HTMLElement;
   button(label: string, fn: () => void): HTMLButtonElement;
@@ -72,51 +74,39 @@ export function panel(parent: HTMLElement): Panel {
   Object.assign(el.style, { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', justifyContent: 'center', alignItems: 'center', marginTop: 'var(--space-3)' });
   parent.append(el);
 
-  const labelled = (text: string, input: HTMLElement): HTMLLabelElement => {
-    const l = document.createElement('label');
-    Object.assign(l.style, { display: 'inline-flex', gap: 'var(--space-1)', alignItems: 'center', fontSize: '0.8rem', color: 'var(--fg-2)' });
-    l.append(text, input);
-    el.append(l);
-    return l;
+  // Core controls land in the panel; keep the panel's own label spacing and a raw readout.
+  const tidy = (wrap: HTMLLabelElement): void => {
+    Object.assign(wrap.style, { display: 'inline-flex', gap: 'var(--space-1)', alignItems: 'center', fontSize: '0.8rem', color: 'var(--fg-2)' });
+    const out = wrap.querySelector('output');
+    if (out) out.style.minWidth = '3ch';
   };
+  const { signal } = ac;
 
   return {
     el,
-    button(label, fn) {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', fn, { signal: ac.signal });
-      el.append(b);
-      return b;
+    button(label, onClick) {
+      return core.button(el, { label, onClick, signal });
     },
     slider(label, o, fn) {
-      const i = document.createElement('input');
-      Object.assign(i, { type: 'range', min: String(o.min), max: String(o.max), step: String(o.step), value: String(o.value) });
-      const out = document.createElement('span');
-      out.style.minWidth = '3ch';
-      out.textContent = String(o.value);
-      i.addEventListener('input', () => {
-        out.textContent = i.value;
-        fn(Number(i.value));
-      }, { signal: ac.signal });
-      labelled(label, i).append(out);
-      return i;
+      const c = core.slider(el, { ...o, label, format: String, onInput: fn, signal });
+      tidy(c.wrap);
+      return c.input;
     },
     select(label, options, value, fn) {
-      const s = document.createElement('select');
-      for (const o of options) s.append(new Option(o, o, o === value, o === value));
-      s.addEventListener('change', () => fn(s.value as (typeof options)[number]), { signal: ac.signal });
-      labelled(label, s);
-      return s;
+      const c = core.select<(typeof options)[number]>(el, {
+        label,
+        options: options.map((o) => ({ value: o, label: o })),
+        value,
+        onChange: fn,
+        signal,
+      });
+      tidy(c.wrap);
+      return c.input;
     },
     toggle(label, value, fn) {
-      const i = document.createElement('input');
-      i.type = 'checkbox';
-      i.checked = value;
-      i.addEventListener('change', () => fn(i.checked), { signal: ac.signal });
-      labelled(label, i);
-      return i;
+      const c = core.toggle(el, { label, checked: value, onChange: fn, signal });
+      tidy(c.wrap);
+      return c.input;
     },
     readout(label, initial = '') {
       const v = document.createElement('code');
