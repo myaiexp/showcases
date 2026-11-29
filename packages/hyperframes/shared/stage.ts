@@ -6,6 +6,7 @@
 // the player card or full-view settings. Traps are in shared/traps.md.
 import '@hyperframes/player';
 import type { HyperframesPlayer } from '@hyperframes/player';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { headFirst, serveFiles, swapPaths } from './files.ts';
 import { localize } from './libs.ts';
@@ -52,10 +53,12 @@ export interface Stage {
   say(text: string, tone?: 'info' | 'warn'): void;
   /** A monospace panel under the bar for event logs and readouts; null in a card. */
   panel(): HTMLPreElement | null;
-  /** Runs `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Runs `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
+  /** Aborts on dispose. */
+  readonly signal: AbortSignal;
+  /** Runs `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Runs `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Adds a listener that is removed on dispose. */
   listen<K extends string>(target: EventTarget, type: K, fn: (e: CustomEvent) => void): void;
   onDispose(fn: () => void): void;
@@ -103,19 +106,20 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  const timers = new Set<number>();
-  const disposers: (() => void)[] = [];
   let player: HyperframesPlayer | null = null;
-  let disposed = false;
-
-  const guard = (fn: () => void) => (): void => {
-    if (disposed) return;
-    try {
-      fn();
-    } catch (err) {
-      console.error('hyperframes example callback failed', err);
-    }
-  };
+  const life = createLifecycle({
+    label: 'hyperframes',
+    parent: ctx.signal,
+    onError: (err, what) =>
+      console.error(what === 'cleanup' ? 'hyperframes example cleanup failed' : 'hyperframes example callback failed', err),
+  });
+  // Registered first, so it runs last: the example's own cleanups come before the player goes.
+  life.onDispose(() => {
+    // Removing the player tears down its iframe, and with it the runtime, timelines and media.
+    for (const p of box.querySelectorAll('hyperframes-player')) p.remove();
+    player = null;
+    box.remove();
+  });
 
   const stage: Stage = {
     preview,
@@ -125,13 +129,14 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     get player() {
       return player;
     },
+    signal: life.signal,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     async play(html, o = {}) {
       const { urls, shim } = await serveFiles(o.files ?? {});
       const doc = headFirst(swapPaths(await localize(html), urls), shim);
-      if (disposed) throw new Error('hyperframes stage: disposed before the composition was ready');
+      if (life.disposed) throw new Error('hyperframes stage: disposed before the composition was ready');
       const [w, h] = o.size ?? [1920, 1080];
       const parent = o.parent ?? screen;
       if (parent === screen) screen.style.aspectRatio = `${w} / ${h}`;
@@ -182,46 +187,24 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       box.append(pre);
       return pre;
     },
-    every(ms, fn) {
-      if (!disposed) timers.add(window.setInterval(guard(fn), ms));
-    },
-    after(ms, fn) {
-      if (disposed) return;
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        guard(fn)();
-      }, ms);
-      timers.add(id);
-    },
+    every: life.every,
+    after: life.after,
     listen(target, type, fn) {
-      const handler = (e: Event): void => guard(() => fn(e as CustomEvent))();
-      target.addEventListener(type, handler);
-      disposers.push(() => target.removeEventListener(type, handler));
+      target.addEventListener(
+        type,
+        (e) => {
+          if (life.disposed) return;
+          try {
+            fn(e as CustomEvent);
+          } catch (err) {
+            console.error('hyperframes example callback failed', err);
+          }
+        },
+        { signal: life.signal },
+      );
     },
-    onDispose(fn) {
-      if (disposed) fn();
-      else disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      for (const id of timers) {
-        clearTimeout(id);
-        clearInterval(id);
-      }
-      timers.clear();
-      for (const fn of disposers.splice(0).reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('hyperframes example cleanup failed', err);
-        }
-      }
-      // Removing the player tears down its iframe, and with it the runtime, timelines and media.
-      for (const p of box.querySelectorAll('hyperframes-player')) p.remove();
-      player = null;
-      box.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }
