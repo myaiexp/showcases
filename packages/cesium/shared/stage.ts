@@ -1,5 +1,6 @@
 // Shared CesiumJS stage: container, credits, controls, loops, teardown
 import type { CesiumWidget, Viewer } from 'cesium';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';
 import './setup.ts';
@@ -49,7 +50,7 @@ export interface StageOptions {
 const CARD_FPS = 24;
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
-  const { preview, signal } = ctx;
+  const { preview } = ctx;
   const box = document.createElement('div');
   box.className = preview ? 'cz-box cz-box-card' : 'cz-box';
   el.append(box);
@@ -67,31 +68,25 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   box.append(credits);
   const bar = preview ? null : controlBar(box);
 
-  let disposed = false;
-  let raf = 0;
-  const frames: ((dt: number, t: number) => void)[] = [];
-  const timers: ReturnType<typeof setTimeout>[] = [];
-  const disposers: (() => void)[] = [];
   const widgets: Widget[] = [];
+  const life = createLifecycle({
+    label: 'cesium stage',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`cesium stage: ${what} failed`, err),
+  });
+  // Registered first, so it runs last: the example's disposers, then the widgets, then the box.
+  life.onDispose(() => {
+    for (const w of widgets.reverse()) release(w);
+    box.remove();
+  });
+  // A timer body may be async: its rejection counts as a failed timer, unless disposed by then.
   const guard = (fn: () => unknown): void => {
-    if (disposed) return;
-    try {
-      const out = fn();
-      if (out instanceof Promise) out.catch((err) => disposed || console.error(err));
-    } catch (err) {
-      console.error(err);
+    const out = fn();
+    if (out instanceof Promise) {
+      out.catch((err: unknown) => {
+        if (!life.disposed) console.error('cesium stage: timer failed', err);
+      });
     }
-  };
-
-  let last = 0;
-  let start = 0;
-  const tick = (now: number): void => {
-    if (disposed) return;
-    raf = requestAnimationFrame(tick);
-    if (!start) start = last = now;
-    const dt = (now - last) / 1000;
-    last = now;
-    for (const f of frames) guard(() => f(dt, (now - start) / 1000));
   };
 
   const stage: Stage = {
@@ -100,7 +95,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box,
     bar,
     preview,
-    signal,
+    signal: life.signal,
     width,
     height,
     own(widget) {
@@ -116,39 +111,24 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return widget;
     },
     loop(frame) {
-      frames.push(frame);
-      if (!raf) raf = requestAnimationFrame(tick);
+      let start: number | undefined;
+      life.frame((t, dt) => {
+        start ??= t;
+        frame(dt, (t - start) / 1000);
+      });
     },
     every(ms, fn) {
-      let i = 0;
-      timers.push(setInterval(() => guard(() => fn(++i)), ms));
+      life.every(ms, (i) => guard(() => fn(i + 1)));
     },
     after(ms, fn) {
-      timers.push(setTimeout(() => guard(fn), ms));
+      life.after(ms, () => guard(fn));
     },
-    onDispose(fn) {
-      disposers.push(fn);
-    },
+    onDispose: life.onDispose,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) clearInterval(t);
-      for (const fn of disposers.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error(err);
-        }
-      }
-      for (const w of widgets.reverse()) release(w);
-      box.remove();
-    },
+    dispose: life.dispose,
   };
-  signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
 
