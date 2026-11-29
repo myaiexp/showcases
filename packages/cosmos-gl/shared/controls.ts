@@ -1,4 +1,4 @@
-// Full-view inputs for cosmos.gl examples: positional wrappers over the shared src/ui/controls.ts
+// Full-view inputs for cosmos.gl examples: buttons, sliders, toggles, selects
 import { button, select, slider, toggle, type SelectOption as Option } from '@/ui/controls.ts';
 
 export type SelectOption<T extends string> = Option<T>;

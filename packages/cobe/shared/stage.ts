@@ -1,4 +1,4 @@
-// Shared cobe stage: sized globe canvases, unique ids, a frame loop, full cleanup (lifecycle from src/stage)
+// Shared cobe stage: sized globe canvases, unique ids, a frame loop, full cleanup
 //
 // Traps found while building the gallery against cobe 2.0.1 (add to this list):
 // - There is no render loop and no `onRender` (the README's Quick Start still shows the v1

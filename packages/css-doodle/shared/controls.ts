@@ -1,4 +1,4 @@
-// Full-view inputs for css-doodle examples: positional wrappers over the shared src/ui/controls.ts
+// Full-view inputs for css-doodle examples: toggles, selects, sliders, text
 import { button as btn, color, select as sel, slider as sld, text, toggle } from '@/ui/controls.ts';
 
 export function checkbox(bar: HTMLElement, label: string, checked: boolean, onChange: (v: boolean) => void): HTMLInputElement {

@@ -1,4 +1,4 @@
-// Shared css-doodle stage: scene, caption, control bar, sized doodles, card loops (lifecycle from src/stage)
+// Shared css-doodle stage: scene, caption, control bar, sized doodles, card loops
 //
 // Traps found while building the gallery (add to this list):
 // - The docs size doodles with `60vmin`, which would fill the whole page in a full view and

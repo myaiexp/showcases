@@ -1,4 +1,4 @@
-// Full-view inputs for Ky examples: positional wrappers over the shared src/ui/controls.ts
+// Full-view inputs for Ky examples: toggles, selects, sliders, text
 import { button as btn, select as sel, slider as sld, text, toggle } from '@/ui/controls.ts';
 
 export function checkbox(bar: HTMLElement, label: string, checked: boolean, onChange: (v: boolean) => void): HTMLInputElement {

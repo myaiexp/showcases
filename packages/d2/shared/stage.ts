@@ -1,4 +1,4 @@
-// Shared D2 stage: diagram box, caption, control bar, side panel (lifecycle from src/stage)
+// Shared D2 stage: diagram box, caption, control bar, side panel, timers, cleanup
 //
 // Traps found while building the gallery (add to this list):
 // - Never `new D2()` in an example: each instance starts a worker and unpacks a 22 MB WASM.

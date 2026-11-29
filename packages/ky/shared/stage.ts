@@ -1,4 +1,4 @@
-// Shared Ky stage: scene, caption, control bar, pretend server, card loop (lifecycle from src/stage)
+// Shared Ky stage: scene, caption, control bar, pretend server, card loop, cleanup
 //
 // Traps found while building the gallery (add to this list):
 // - Cards must never touch the network. Every Ky call goes through a pretend server:

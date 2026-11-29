@@ -1,4 +1,4 @@
-// Full-view inputs for cobe examples: positional wrappers over the shared src/ui/controls.ts
+// Full-view inputs for cobe examples: sliders, selects, toggles, colours, readouts
 import * as ui from '@/ui/controls.ts';
 
 export function slider(

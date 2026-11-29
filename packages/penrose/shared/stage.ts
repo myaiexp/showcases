@@ -1,4 +1,4 @@
-// Shared Penrose stage: paper, caption, controls, side panel (lifecycle from src/stage)
+// Shared Penrose stage: paper, caption, controls, side panel, timers, cleanup
 //
 // Traps are listed in shared/traps.md: read it before building an example, and add to it.
 import { isPenroseError, showError, toSVG, type PenroseState } from '@penrose/core';

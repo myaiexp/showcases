@@ -1,4 +1,4 @@
-// Full-view inputs for globe.gl examples: positional wrappers over the shared src/ui/controls.ts
+// Full-view inputs for globe.gl examples: sliders, selects, toggles, colours
 import * as ui from '@/ui/controls.ts';
 
 export function slider(
