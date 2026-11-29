@@ -21,9 +21,9 @@ const mount: Mount = async (el, ctx) => {
   const flash = eventBoard(stage.container, ['open', 'close', 'show', 'hide']);
   const popup = new Popup({ lngLat: { lng: 10, lat: 50 }, text: 'Watch the chips', closeOnClick: false });
   for (const name of ['open', 'close', 'show', 'hide']) popup.on(name, () => flash(name));
-  stage.own(() => popup.removeAllListeners());
+  stage.onDispose(() => popup.removeAllListeners());
   scene.addPopup(popup);
-  stage.own(() => popup.remove());
+  stage.onDispose(() => popup.remove());
 
   if (stage.bar) {
     button(stage.bar, 'popup.open()', () => popup.open());

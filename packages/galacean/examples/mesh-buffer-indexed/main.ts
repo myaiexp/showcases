@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
   renderer.setMaterial(vertexColorMaterial(engine));
   spin(entity, [0, 30, 0]);
   say(`${vertexCount} vertices + ${indices.length} UInt16 indices (${vertices.byteLength + indices.byteLength} bytes)`);
-  stage.own(() => {
+  stage.onDispose(() => {
     mesh.destroy();
     vertexBuffer.destroy();
     indexBuffer.destroy();

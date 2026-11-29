@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
   const cross = document.createElement('div');
   cross.style.cssText = 'position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #ffd166;border-radius:50%;z-index:3;pointer-events:none';
   stage.container.append(cross);
-  stage.own(() => cross.remove());
+  stage.onDispose(() => cross.remove());
 
   const popup = addPopup(
     stage,

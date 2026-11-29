@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
     apply(1);
     slider(stage.bar, 'anisoLevel', 1, 16, 1, 1, apply);
   }
-  stage.own(() => {
+  stage.onDispose(() => {
     floor.renderer.mesh.destroy();
     texture.destroy();
   });

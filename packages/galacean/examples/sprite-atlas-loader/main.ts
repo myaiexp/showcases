@@ -23,7 +23,7 @@ const art = (g: CanvasRenderingContext2D): void => {
 
 const mount: Mount = async (el, ctx) => {
   const { stage, engine, root } = await scene2d(el, ctx, { size: 4 });
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   const say = caption(stage, 'loading an atlas...');
   const img = pngDataUrl(256, art); // a data URL: the loader resolves relative names against the .atlas URL, which a blob URL can't be
   // The .atlas file is JSON: one atlas item per texture, with a sprite entry per cell (pixels).

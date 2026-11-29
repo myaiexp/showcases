@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
     flash('selectChange');
     log(`selectChange(${JSON.stringify(value)}): the layers to show`);
   });
-  stage.own(() => sw.removeAllListeners());
+  stage.onDispose(() => sw.removeAllListeners());
   if (stage.preview) {
     const press = (el: Element | null | undefined): void => void el?.dispatchEvent(new MouseEvent('click', { bubbles: false }));
     stage.every(800, (i) => {

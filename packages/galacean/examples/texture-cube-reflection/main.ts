@@ -32,7 +32,7 @@ void main() {
 const mount: Mount = async (el, ctx) => {
   const { stage, engine, root, camera } = await demo(el, ctx, { camera: [0, 0.6, 5], light: false, hint: 'The sky and both reflections come from one TextureCube.' });
   const cube = shadedCube(engine, 128, duskSky);
-  stage.own(() => cube.destroy());
+  stage.onDispose(() => cube.destroy());
   const sky = new SkyBoxMaterial(engine);
   sky.texture = cube;
   const { background } = stage.scene;

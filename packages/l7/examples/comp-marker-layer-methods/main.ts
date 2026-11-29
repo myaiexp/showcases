@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
   };
   const layer = new MarkerLayer();
   scene.addMarkerLayer(layer);
-  stage.own(() => layer.clear());
+  stage.onDispose(() => layer.clear());
   let next = 0;
   const added: Marker[] = [];
   const out = stage.readout();

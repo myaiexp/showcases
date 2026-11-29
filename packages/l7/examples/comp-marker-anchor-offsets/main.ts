@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
   const cross = document.createElement('div');
   cross.style.cssText = 'position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border:2px solid #ff6b6b;border-radius:50%;z-index:3;pointer-events:none';
   stage.container.append(cross);
-  stage.own(() => cross.remove());
+  stage.onDispose(() => cross.remove());
 
   // The marker stays at the map centre; the red ring is its lng/lat.
   const make = (anchor: Anchor, x: number, y: number): Marker =>

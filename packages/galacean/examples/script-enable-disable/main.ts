@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
   lit(stage, [0, 1.5, 6]);
   const log = eventLog(stage, 9);
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   const parent = root.createChild('parent');
   const child: Entity = solid(parent, PrimitiveMesh.createCuboid(engine, 1.4, 1.4, 1.4), phong(engine, PALETTE.green));
   const watcher = child.addComponent(Watcher);

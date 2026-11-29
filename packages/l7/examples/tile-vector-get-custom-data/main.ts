@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
             if (out) out.textContent = `getCustomData answered ${answered} tiles, last ${tile.z}/${tile.x}/${tile.y}`;
             cb(null, encodeTile(tile, tileLayers));
           }, 200);
-          stage.own(() => clearTimeout(timer));
+          stage.onDispose(() => clearTimeout(timer));
         },
       },
     })

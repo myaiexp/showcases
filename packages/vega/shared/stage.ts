@@ -86,7 +86,7 @@ export interface Stage {
   /** Calls fn(i) every ms (i from 1) until disposed; a loop only for cards goes behind `if (stage.preview)`. */
   every(ms: number, fn: (i: number) => void | Promise<void>): void;
   /** Registers a teardown that runs before the views are finalized. */
-  own(fn: () => void): void;
+  onDispose(fn: () => void): void;
   readonly disposed: boolean;
   dispose(): void;
 }
@@ -199,7 +199,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return createGhost(view, () => !disposed);
     },
     every,
-    own: (fn) => stops.push(fn),
+    onDispose: (fn) => stops.push(fn),
     get disposed() {
       return disposed;
     },

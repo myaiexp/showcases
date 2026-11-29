@@ -10,7 +10,7 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'Items: texture 1, texture 2, glTF, texture 3. The array comes back in that order.' });
   const { engine, root, scene } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   lit(stage, [0, 1, 9]);
   scene.ambientLight = await loadStudioEnv(engine);
   const urls = await Promise.all([pngBlobUrl(128, tile('1', 0)), pngBlobUrl(512, tile('2', 120)), pngBlobUrl(64, tile('3', 240))]);

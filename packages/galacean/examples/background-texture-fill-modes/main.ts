@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
   });
   const texture = new Texture2D(engine, 512, 512);
   texture.setImageSource(canvas);
-  stage.own(() => texture.destroy());
+  stage.onDispose(() => texture.destroy());
   const { background } = stage.scene;
   background.mode = BackgroundMode.Texture;
   background.texture = texture;

@@ -100,7 +100,7 @@ export function makeConsole(view: View, stage: Stage, rows = 6): ConsoleLog {
       }, 40);
     },
   };
-  stage.own(() => timer && clearTimeout(timer));
+  stage.onDispose(() => timer && clearTimeout(timer));
   return log;
 }
 

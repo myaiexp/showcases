@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
     });
     show();
   });
-  w.stage.own(() => gravity.set(0, -9.81, 0));
+  w.stage.onDispose(() => gravity.set(0, -9.81, 0));
   if (!w.stage.preview) {
     for (const [axis, min, max] of [['x', -20, 20], ['y', -20, 20], ['z', -20, 20]] as const) {
       slider(w.stage.bar, `gravity.${axis}`, min, max, 0.1, gravity[axis], (v) => {

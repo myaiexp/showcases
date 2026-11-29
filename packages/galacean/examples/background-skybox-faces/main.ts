@@ -8,7 +8,7 @@ const mount: Mount = async (el, ctx) => {
   const { stage, engine, camera } = await demo(el, ctx, { camera: [0, 0, 0], target: [0, 0, -1], light: false, hint: 'Faces are set with cube.setImageSource(TextureCubeFace.PositiveX, canvas). The skybox shader inverts x (left-handed cube textures).' });
   const say = caption(stage);
   const cube = paintedCube(engine, 256);
-  stage.own(() => cube.destroy());
+  stage.onDispose(() => cube.destroy());
   const skyMaterial = new SkyBoxMaterial(engine);
   skyMaterial.texture = cube;
   const { background } = stage.scene;

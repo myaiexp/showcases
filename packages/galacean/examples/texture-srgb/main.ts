@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
     return r;
   });
   say('left isSRGBColorSpace = true   right isSRGBColorSpace = false (the box at 78% is #808080)');
-  stage.own(() => {
+  stage.onDispose(() => {
     textures.forEach((t) => t.destroy());
     quads.forEach((q) => q.mesh.destroy());
   });

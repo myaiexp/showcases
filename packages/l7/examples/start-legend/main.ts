@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
     return box;
   };
   scene.addControl(legend);
-  stage.own(() => scene.removeControl(legend));
+  stage.onDispose(() => scene.removeControl(legend));
 
   if (stage.preview) drift(stage, scene, [15, 50], 3);
 

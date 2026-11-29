@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
   const shot = document.createElement('img');
   shot.style.cssText = 'position:absolute;left:6px;bottom:6px;z-index:4;height:70px;border:2px solid #fff;border-radius:4px;background:#0b131c;pointer-events:none';
   stage.container.append(shot);
-  stage.own(() => shot.remove());
+  stage.onDispose(() => shot.remove());
   const out = stage.readout();
   const grab = async (): Promise<void> => {
     const base64 = await exporter.getImage();

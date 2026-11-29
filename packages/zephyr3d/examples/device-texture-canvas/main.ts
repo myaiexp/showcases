@@ -35,7 +35,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   const texture = device.createTexture2DFromImage(canvas, false, {
     samplerOptions: { magFilter: 'linear', minFilter: 'linear', mipFilter: 'none', addressU: 'clamp', addressV: 'clamp' },
   })!;
-  stage.own(() => texture.dispose());
+  stage.onDispose(() => texture.dispose());
 
   const quad = quadGeometry(device, 1);
   const { program, group0, group1 } = texturedProgram(device);

@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
     paint();
   };
   scene.on('click', onClick);
-  stage.own(() => scene.off('click', onClick));
+  stage.onDispose(() => scene.off('click', onClick));
   const apply = (v: boolean): void => {
     stop = v;
     popup.setOptions({ stopPropagation: v });

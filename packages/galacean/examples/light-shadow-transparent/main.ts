@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
     for (let i = 0; i < 4; i++) g.fillRect((i * s) / 4 + s / 16, 0, s / 8, s);
     g.fillRect(0, s / 2 - s / 16, s, s / 8);
   });
-  stage.own(() => grille.destroy());
+  stage.onDispose(() => grille.destroy());
   const cut = new BlinnPhongMaterial(engine);
   cut.baseTexture = grille;
   cut.alphaCutoff = 0.5;

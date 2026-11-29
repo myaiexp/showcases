@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
   floor(root, engine, 0, 12, blinn(engine, [0.3, 0.34, 0.42], 10));
   stage.scene.ambientLight = await loadStudioEnv(engine);
   const url = scenesGlb().url();
-  stage.own(() => URL.revokeObjectURL(url));
+  stage.onDispose(() => URL.revokeObjectURL(url));
   const glTF = await engine.resourceManager.load<GLTFResource>({ url, type: AssetType.GLTF });
   if (ctx.signal.aborted) {
     stage.dispose();

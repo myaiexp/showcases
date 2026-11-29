@@ -16,7 +16,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   const colorTex = device.createTexture2D('rgba8unorm', size, size, { samplerOptions: { minFilter: 'linear', magFilter: 'linear', mipFilter: 'none' } })!;
   const depthTex = device.createTexture2D('d24s8', size, size)!;
   const framebuffer = device.createFrameBuffer([colorTex], depthTex);
-  stage.own(() => {
+  stage.onDispose(() => {
     framebuffer.dispose();
     colorTex.dispose();
     depthTex.dispose();

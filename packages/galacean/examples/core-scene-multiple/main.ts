@@ -38,7 +38,7 @@ const mount: Mount = async (el, ctx) => {
   if (!stage.preview) button(stage.bar, 'addScene / removeScene (second)', toggle);
   show();
   const timer = stage.preview ? setInterval(toggle, 1800) : undefined;
-  stage.own(() => {
+  stage.onDispose(() => {
     clearInterval(timer);
     if (manager.scenes.includes(second)) manager.removeScene(second);
     second.destroy();

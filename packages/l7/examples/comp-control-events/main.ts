@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
   const flash = eventBoard(stage.container, ['add', 'remove', 'show', 'hide']);
   const zoom = new Zoom({ position: 'bottomright' });
   for (const name of ['add', 'remove', 'show', 'hide']) zoom.on(name, () => flash(name));
-  stage.own(() => zoom.removeAllListeners());
+  stage.onDispose(() => zoom.removeAllListeners());
 
   let added = false;
   const add = (): void => {
@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
     scene.removeControl(zoom);
     added = false;
   };
-  stage.own(() => added && scene.removeControl(zoom));
+  stage.onDispose(() => added && scene.removeControl(zoom));
   add();
   if (stage.bar) {
     button(stage.bar, 'scene.addControl(zoom)', () => !added && add());

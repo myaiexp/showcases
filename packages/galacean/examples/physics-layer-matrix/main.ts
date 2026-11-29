@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
     for (const a of LAYERS) for (const b of LAYERS) physics.setColliderLayerCollision(a, b, true);
   };
   reset();
-  w.stage.own(reset);
+  w.stage.onDispose(reset);
   const table = panel(w.stage, 'tr');
   tick(w.root, (_dt, t) => {
     if (w.stage.preview) {

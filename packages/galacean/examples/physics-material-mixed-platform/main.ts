@@ -30,7 +30,7 @@ const mount: Mount = async (el, ctx) => {
   part(0, [10, 0.5, 4], normal, [0.55, 0.58, 0.64]);
   part(3.5, [3, 0.51, 3], ice, [0.55, 0.8, 0.95]);
   part(-3.5, [3, 0.51, 3], bounce, [0.95, 0.55, 0.35]);
-  w.stage.own(() => [normal, ice, bounce].forEach((m) => m.destroy()));
+  w.stage.onDispose(() => [normal, ice, bounce].forEach((m) => m.destroy()));
   const tags = tagger(w);
   rounds(w, 6, (_n, holder) => {
     tags.clear();

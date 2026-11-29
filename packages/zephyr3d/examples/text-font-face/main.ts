@@ -68,6 +68,6 @@ export default zephyrExample(import.meta.url, async (stage) => {
     loaded.text = 'PIXEL FONT';
     void useFont();
   }, start);
-  stage.own(() => window.clearTimeout(timer));
+  stage.onDispose(() => window.clearTimeout(timer));
   stage.caption('FontFace.load, document.fonts.add, then TextSprite.font');
 });

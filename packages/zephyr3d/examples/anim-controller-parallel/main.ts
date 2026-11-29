@@ -56,7 +56,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
       transition: 0.2,
       timeline: { steps: [{ type: 'play', clip: 'idle', options: { repeat: 0 } }] },
     });
-  stage.own(() => controller.dispose());
+  stage.onDispose(() => controller.dispose());
 
   const log = logTo(stage.readout(), 6);
   controller.on('emit', (event) => {

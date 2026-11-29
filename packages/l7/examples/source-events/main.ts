@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
   // The listener goes on before the source has parsed: parsing is async, so 'inited' arrives later.
   const source = new Source(spots(30), { parser: { type: 'json', x: 'lng', y: 'lat' } });
   source.on('update', (e: { type: string }) => flash(`update: ${e.type}`));
-  stage.own(() => source.removeAllListeners());
+  stage.onDispose(() => source.removeAllListeners());
   const layer = new PointLayer().source(source).shape('circle').size(11).color('value', ['#0b3d5c', '#3aa6a8', '#ffd166', '#ff6b6b']).active(true).style({ stroke: '#0b131c', strokeWidth: 1 });
   scene.addLayer(layer);
   layer.on('click', (e: { featureId: number }) => source.updateFeaturePropertiesById(e.featureId, { value: Math.round(Math.random() * 100) }));

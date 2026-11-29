@@ -8,7 +8,7 @@ import { ball, PALETTE, rain, rnd, world } from '../../shared/phys-kit.ts';
 const mount: Mount = async (el, ctx) => {
   const w = await world(el, ctx, { camera: [0, 3, 10], target: [0, 2.2, 0], hint: 'The layer table is shared by the whole page, so it is put back on leaving.' });
   const { physics } = w;
-  w.stage.own(() => physics.setColliderLayerCollision(Layer.Layer1, Layer.Layer2, true));
+  w.stage.onDispose(() => physics.setColliderLayerCollision(Layer.Layer1, Layer.Layer2, true));
   physics.setColliderLayerCollision(Layer.Layer1, Layer.Layer2, true);
   let auto = w.stage.preview;
   const set = (on: boolean): void => {

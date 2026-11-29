@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
   const note = document.createElement('div');
   note.style.cssText = 'font:11px monospace;color:var(--fg-2);margin-top:8px;white-space:pre';
   stage.options.container.parentElement?.append(note);
-  stage.own(() => note.remove());
+  stage.onDispose(() => note.remove());
 
   let view: View | null = null;
   let live = false;

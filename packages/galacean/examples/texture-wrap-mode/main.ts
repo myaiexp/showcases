@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
     apply('Repeat');
     select(stage.bar, 'wrap mode', MODES, apply, 'Repeat');
   }
-  stage.own(() => {
+  stage.onDispose(() => {
     renderer.mesh.destroy();
     texture.destroy();
   });

@@ -10,7 +10,7 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'getFromCache is the synchronous read; load is the asynchronous one that also fills the cache.' });
   const { engine, root } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   lit(stage, [0, 0, 5]);
   const log = eventLog(stage, 9, 'bl');
   let lap = 0;

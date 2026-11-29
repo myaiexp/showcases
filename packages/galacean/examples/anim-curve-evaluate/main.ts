@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
   canvas.height = 110;
   canvas.style.cssText = 'position:absolute;right:8px;bottom:8px;background:rgba(10,14,22,.75);border-radius:4px';
   overlayLayer(stage).append(canvas);
-  stage.own(() => canvas.remove());
+  stage.onDispose(() => canvas.remove());
   const g = canvas.getContext('2d')!;
   tick(root, (_dt, t) => {
     const time = t % 4;

@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   const files = [quantizedGlb(false), quantizedGlb(true)];
   const sizes = files.map((f) => f.glb().byteLength);
   const urls = files.map((f) => f.url());
-  stage.own(() => urls.forEach((u) => URL.revokeObjectURL(u)));
+  stage.onDispose(() => urls.forEach((u) => URL.revokeObjectURL(u)));
   const gltfs = await Promise.all(urls.map((url) => engine.resourceManager.load<GLTFResource>({ url, type: AssetType.GLTF })));
   if (ctx.signal.aborted) {
     stage.dispose();

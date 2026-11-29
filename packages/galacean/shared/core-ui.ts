@@ -20,7 +20,7 @@ export function overlayLayer(stage: Stage): HTMLElement {
     host.append(layer);
     layers.set(stage, layer);
     const own = layer;
-    stage.own(() => own.remove());
+    stage.onDispose(() => own.remove());
   }
   return layer;
 }
@@ -36,7 +36,7 @@ export function panel(stage: Stage, corner: 'tl' | 'tr' | 'bl' | 'br' = 'tl'): P
   const pos = { tl: 'top:6px;left:6px', tr: 'top:6px;right:6px', bl: 'bottom:6px;left:6px', br: 'bottom:6px;right:6px' }[corner];
   el.style.cssText = `${PANEL}${pos};font-size:${stage.preview ? 10.5 : 12}px`;
   overlayLayer(stage).append(el);
-  stage.own(() => el.remove());
+  stage.onDispose(() => el.remove());
   return { el, text: (value) => void (el.textContent = value) };
 }
 
@@ -111,7 +111,7 @@ export function ghost(stage: Stage): Ghost {
   el.style.cssText =
     'position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;pointer-events:none;box-shadow:0 0 6px #000;transition:background .12s,transform .12s';
   overlayLayer(stage).append(el);
-  stage.own(() => el.remove());
+  stage.onDispose(() => el.remove());
   return {
     move(x, y) {
       el.style.left = `${x * stage.canvas.clientWidth}px`;

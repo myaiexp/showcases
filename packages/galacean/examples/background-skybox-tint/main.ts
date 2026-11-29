@@ -10,7 +10,7 @@ const mount: Mount = async (el, ctx) => {
   const say = caption(stage);
   spin(add(root, PrimitiveMesh.createSphere(engine, 0.9), pbr(engine, [0.95, 0.95, 0.95], 0.9, 0.2), [0, 0.2, 0]).entity, [0, 20, 0]);
   const cube = shadedCube(engine, 128, duskSky);
-  stage.own(() => cube.destroy());
+  stage.onDispose(() => cube.destroy());
   const sky = new SkyBoxMaterial(engine);
   sky.texture = cube;
   const { background } = stage.scene;

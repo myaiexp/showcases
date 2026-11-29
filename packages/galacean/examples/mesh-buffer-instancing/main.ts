@@ -49,7 +49,7 @@ const mount: Mount = async (el, ctx) => {
   });
   orbit(camera.entity, [0, 0, 0], 12, 9, 0.2);
   if (!stage.preview) slider(stage.bar, 'instanceCount', 1, count, 1, count, (v) => (mesh.instanceCount = n = v));
-  stage.own(() => {
+  stage.onDispose(() => {
     mesh.destroy();
     vertexBuffer.destroy();
     instanceBuffer.destroy();

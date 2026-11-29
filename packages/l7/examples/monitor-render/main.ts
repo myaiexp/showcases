@@ -50,7 +50,7 @@ const mount: Mount = async (el, ctx) => {
     else debugService.off('renderEnd', onRender);
   };
   monitor(true);
-  stage.own(() => monitor(false));
+  stage.onDispose(() => monitor(false));
 
   if (stage.bar) toggle(stage.bar, 'renderDebug', true, monitor);
 

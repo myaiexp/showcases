@@ -35,7 +35,7 @@ const mount: Mount = async (el, ctx) => {
     screens.push(r);
   });
   say('left: colour attachment   right: depth attachment (near 4, far 12)');
-  stage.own(() => {
+  stage.onDispose(() => {
     screens.forEach((s) => s.mesh.destroy());
     target.destroy();
     colorTexture.destroy();

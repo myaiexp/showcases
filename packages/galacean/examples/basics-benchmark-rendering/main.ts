@@ -12,7 +12,7 @@ const LIGHTS = 10;
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'Software rendering in headless browsers is slow; on a real GPU hundreds of models run smoothly.' });
   const { engine, root, scene } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   addCamera(root, [0, 9, 17], [0, 0, 0]);
   scene.ambientLight.diffuseSolidColor.set(0.12, 0.13, 0.16, 1);
   const gltf = await engine.resourceManager.load<GLTFResource>({ type: AssetType.GLTF, url: cubeGltfUrl([0.85, 0.85, 0.9], 0.45) });

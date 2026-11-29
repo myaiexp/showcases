@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
   const say = caption(stage);
   spin(add(root, PrimitiveMesh.createTorus(engine, 1.4, 0.3, 16, 40), unlit(engine, [0.9, 0.35, 0.3]), [0, 0, -0.4], 'ring').entity, [0, 0, 30]);
   const texture = canvasTexture(engine, softDot('#ffe9a8'), { size: 256 });
-  stage.own(() => texture.destroy());
+  stage.onDispose(() => texture.destroy());
   const material = new UnlitMaterial(engine);
   material.baseTexture = texture;
   const quad = root.createChild('quad');
@@ -30,7 +30,7 @@ const mount: Mount = async (el, ctx) => {
     apply('Transparent');
     select(stage.bar, 'queue', MODES, apply, 'Transparent');
   }
-  stage.own(() => renderer.mesh.destroy());
+  stage.onDispose(() => renderer.mesh.destroy());
   return stage.dispose;
 };
 

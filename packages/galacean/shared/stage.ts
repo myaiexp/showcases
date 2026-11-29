@@ -100,7 +100,7 @@ export interface Stage {
   /** Text bar under the canvas in the full view (hint, readouts); hidden in cards. */
   bar: HTMLElement;
   /** Runs `fn` at cleanup, before the engine is destroyed. */
-  own(fn: () => void): void;
+  onDispose(fn: () => void): void;
   /** Destroys the engine, frees the WebGL context and removes the canvas. */
   dispose(): void;
 }
@@ -178,7 +178,7 @@ export async function createStage(el: HTMLElement, { preview, signal }: MountCon
     engine.run();
   }
 
-  return { canvas, engine, scene, root, preview, bar, own: (fn) => void owned.push(fn), dispose };
+  return { canvas, engine, scene, root, preview, bar, onDispose: (fn) => void owned.push(fn), dispose };
 }
 
 /** A camera entity under `parent` at `position`, looking at `target`. */

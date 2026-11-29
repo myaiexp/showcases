@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
   material.renderFace = RenderFace.Double;
   renderer.setMaterial(material);
   spin(entity, [0, 0, 20]);
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   const apply = (on: boolean): void => {
     renderer.enableVertexColor = on;
     say(`enableVertexColor = ${on}`);

@@ -46,7 +46,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
       },
     ],
   });
-  stage.own(() => controller.dispose());
+  stage.onDispose(() => controller.dispose());
 
   const log = logTo(stage.readout(), 6);
   let lit = 0;

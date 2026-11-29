@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
   lit(stage, [0, 1.5, 6]);
   const log = eventLog(stage, 9);
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   const cube: Entity = solid(root, PrimitiveMesh.createCuboid(engine, 1.5, 1.5, 1.5), phong(engine, PALETTE.green));
   cube.addComponent(Listener);
   let n = 0;

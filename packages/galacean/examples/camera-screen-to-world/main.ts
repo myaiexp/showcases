@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
   };
   if (!stage.preview) {
     canvas.addEventListener('pointermove', onMove);
-    stage.own(() => canvas.removeEventListener('pointermove', onMove));
+    stage.onDispose(() => canvas.removeEventListener('pointermove', onMove));
     slider(stage.bar, 'distance (z)', 2, 16, 0.1, depth, (v) => (depth = v));
   }
   tick(marker, (_dt, t) => {

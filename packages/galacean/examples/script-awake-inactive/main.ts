@@ -26,7 +26,7 @@ const mount: Mount = async (el, ctx) => {
   lit(stage, [0, 1.5, 6]);
   const log = eventLog(stage, 8);
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   let entity: Entity | undefined;
   const build = (): void => {
     log.clear();

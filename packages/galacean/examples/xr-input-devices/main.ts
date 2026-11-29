@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
   let events = 0;
   const onChange = (added: readonly unknown[], removed: readonly unknown[]): void => void (events += added.length + removed.length);
   inputManager.addTrackedDeviceChangedListener(onChange);
-  w.stage.own(() => inputManager.removeTrackedDeviceChangedListener(onChange));
+  w.stage.onDispose(() => inputManager.removeTrackedDeviceChangedListener(onChange));
   tick(w.root, () => {
     const rows = NAMES.map((name) => {
       const device = inputManager.getTrackedDevice<XRCamera | XRController>(XRTrackedInputDevice[name]);

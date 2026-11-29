@@ -32,7 +32,7 @@ export interface Stage {
   /** Calls fn(i) every ms (i from 1) until the example unmounts. */
   every(ms: number, fn: (i: number) => void): void;
   /** Registers a teardown that runs before the iframe goes. */
-  own(fn: () => void): void;
+  onDispose(fn: () => void): void;
 }
 
 export interface SceneContext {

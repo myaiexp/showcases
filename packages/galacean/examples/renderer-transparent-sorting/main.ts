@@ -19,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
     return renderer.mesh;
   });
   orbit(camera.entity, [0, 0, 0], 6, 1.2, 0.5);
-  stage.own(() => meshes.forEach((m) => m.destroy()));
+  stage.onDispose(() => meshes.forEach((m) => m.destroy()));
   return stage.dispose;
 };
 

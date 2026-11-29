@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
     apply(true);
     checkbox(stage.bar, 'enableVertexColor', true, apply);
   }
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   return stage.dispose;
 };
 

@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
   if (!stage.preview) {
     const stop = (e: WheelEvent): void => e.preventDefault();
     canvas.addEventListener('wheel', stop, { passive: false });
-    stage.own(() => canvas.removeEventListener('wheel', stop));
+    stage.onDispose(() => canvas.removeEventListener('wheel', stop));
   }
   let distance = 9;
   tick(root, (dt, t) => {

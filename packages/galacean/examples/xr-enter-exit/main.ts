@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
     render();
   };
   xr.sessionManager.addStateChangedListener(onState);
-  w.stage.own(() => xr.sessionManager.removeStateChangedListener(onState));
+  w.stage.onDispose(() => xr.sessionManager.removeStateChangedListener(onState));
   render();
   if (!w.stage.preview) {
     for (const [name, mode] of [['AR', XRSessionMode.AR], ['VR', XRSessionMode.VR]] as const) {

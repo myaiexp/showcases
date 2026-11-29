@@ -40,7 +40,7 @@ const mount: Mount = async (el, ctx) => {
     hand(t / 720, 70, 8, '#e9dcc0');
     texture.setImageSource(canvas);
   });
-  stage.own(() => {
+  stage.onDispose(() => {
     cube.renderer.mesh.destroy();
     texture.destroy();
   });

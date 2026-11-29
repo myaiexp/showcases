@@ -19,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
   const popup = addPopup(stage, scene, new Popup({ followCursor: true, text: 'I follow the cursor', closeButton: false, closeOnClick: false, offsets: [0, -8] }));
   const label = (e: { lngLat: { lng: number; lat: number } }): void => void popup.setText(`${e.lngLat.lng.toFixed(1)}, ${e.lngLat.lat.toFixed(1)}`);
   scene.on('mousemove', label);
-  stage.own(() => scene.off('mousemove', label));
+  stage.onDispose(() => scene.off('mousemove', label));
   const out = stage.readout();
   if (out) out.textContent = 'followCursor: true. Move the pointer over the map.';
   if (stage.preview) {

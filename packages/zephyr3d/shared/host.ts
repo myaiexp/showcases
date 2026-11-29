@@ -149,7 +149,7 @@ export async function mountFrame(el: HTMLElement, ctx: MountContext, moduleUrl: 
         }, ms);
         owned.push(() => win.clearInterval(timer));
       },
-      own: (fn) => owned.push(fn),
+      onDispose: (fn) => owned.push(fn),
     };
     await race(Promise.resolve(entry.run(stage)), signal);
   } catch (err) {

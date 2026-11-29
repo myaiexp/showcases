@@ -73,7 +73,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
       transition: 0.1,
       timeline: { steps: [{ type: 'play', clip: 'jump', options: { repeat: 1 }, wait: 'complete' }] },
     });
-  stage.own(() => controller.dispose());
+  stage.onDispose(() => controller.dispose());
 
   const log = logTo(stage.readout(), 7);
   let lit = 0;

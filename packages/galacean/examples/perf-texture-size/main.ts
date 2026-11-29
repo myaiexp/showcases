@@ -53,7 +53,7 @@ const mount: Mount = async (el, ctx) => {
     const bytes = size * size * 4 * (4 / 3);
     info.text(`${size} x ${size} texture with mipmaps\n~${(bytes / 1048576).toFixed(2)} MB of GPU memory\n${size > 512 ? 'more detail than a ~300 px quad can show' : 'enough for this quad'}`);
   });
-  stage.own(() => material.baseTexture?.destroy(true));
+  stage.onDispose(() => material.baseTexture?.destroy(true));
   return stage.dispose;
 };
 

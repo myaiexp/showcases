@@ -29,7 +29,7 @@ const mount: Mount = async (el, ctx) => {
     button(stage.bar, 'left.getMaterial() colour', () => paint(false, Math.random() * 6.28));
     button(stage.bar, 'left.getInstanceMaterial() colour', () => paint(true, Math.random() * 6.28));
   }
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   return stage.dispose;
 };
 

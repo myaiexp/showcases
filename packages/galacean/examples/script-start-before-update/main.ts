@@ -37,7 +37,7 @@ const mount: Mount = async (el, ctx) => {
   lit(stage, [0, 1.5, 7]);
   const log = eventLog(stage, 9);
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   const made: Entity[] = [];
   const build = (): void => {
     for (const e of made.splice(0)) e.destroy();

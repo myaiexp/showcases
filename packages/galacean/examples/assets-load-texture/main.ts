@@ -9,7 +9,7 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'No network: the image is a blob URL made from a canvas.' });
   const { engine, root } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   lit(stage, [0, 0, 5]);
   const info = panel(stage, 'bl');
   const url = await pngBlobUrl(256, tile('A', 210));

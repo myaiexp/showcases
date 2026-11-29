@@ -12,7 +12,7 @@ const COUNT = 6;
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'Six textures are loaded; the first three are put on materials, the rest are only cached.' });
   const { engine, root } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   lit(stage, [0, 0.5, 8]);
   const info = panel(stage, 'br');
   const rm = engine.resourceManager;

@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
   renderer.mesh = mesh;
   renderer.setMaterial(material);
   spin(entity, [0, 25, 0]);
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   const apply = (name: (typeof NAMES)[number]): void => {
     mesh.clearSubMesh();
     mesh.addSubMesh(0, 10, MeshTopology[name]);

@@ -56,6 +56,11 @@ files when it would bury them. Every file stays ≤300 lines with a one-line hea
 basemap, a sample dataset) and is not shown as source, so the feature an example is
 about never lives there.
 
+A package's shared stage uses the same two names for cleanup in every gallery:
+`own(thing)` destroys or disposes that object on cleanup and returns it, and
+`onDispose(fn)` runs a callback on cleanup. Never call a callback registration `own`:
+builders copy stage idioms between galleries.
+
 ## Preview cards
 
 Gallery cards are 200px tall and have `pointer-events: none`; a click opens the full view.

@@ -24,7 +24,7 @@ export const NOOP = (): void => {};
 /** Loads a generated .glb (or any blob URL) through AssetType.GLTF; the blob URL is revoked at cleanup. */
 export async function loadGlb(stage: Stage, glb: GltfBuilder | string, params?: Record<string, unknown>): Promise<GLTFResource> {
   const url = typeof glb === 'string' ? glb : glb.url();
-  stage.own(() => URL.revokeObjectURL(url));
+  stage.onDispose(() => URL.revokeObjectURL(url));
   return stage.engine.resourceManager.load<GLTFResource>({ url, type: AssetType.GLTF, params });
 }
 

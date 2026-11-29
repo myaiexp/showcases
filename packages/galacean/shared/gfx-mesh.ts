@@ -29,7 +29,7 @@ export async function primitiveLab(el: HTMLElement, ctx: MountContext, o: LabOpt
   const { stage, engine, root } = await demo(el, ctx, { camera: [0, 1.5, (o.distance ?? 5) * (ctx.preview ? 0.8 : 1)], target: [0, 0, 0], hint: o.hint ?? 'Every parameter of the create function is a slider.' });
   const say = caption(stage);
   const texture: Texture2D = canvasTexture(engine, uvGrid, { size: 256 });
-  stage.own(() => texture.destroy());
+  stage.onDispose(() => texture.destroy());
   const material = new BlinnPhongMaterial(engine);
   material.baseTexture = texture;
   material.shininess = 60;
@@ -62,7 +62,7 @@ export async function primitiveLab(el: HTMLElement, ctx: MountContext, o: LabOpt
   } else {
     o.params.forEach((p, i) => slider(stage.bar, p.label, p.min, p.max, p.step, p.value, (v) => ((values[i] = v), rebuild())));
   }
-  stage.own(() => current?.destroy());
+  stage.onDispose(() => current?.destroy());
   return stage.dispose;
 }
 

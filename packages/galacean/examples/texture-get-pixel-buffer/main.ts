@@ -41,7 +41,7 @@ const mount: Mount = async (el, ctx) => {
     (swatch.renderer.getMaterial() as UnlitMaterial).baseColor.set((out[0]! / 255) ** 2.2, (out[1]! / 255) ** 2.2, (out[2]! / 255) ** 2.2, 1);
     say(`texel (${px}, ${py}) = [${out[0]}, ${out[1]}, ${out[2]}, ${out[3]}]`);
   });
-  stage.own(() => {
+  stage.onDispose(() => {
     renderer.mesh.destroy();
     texture.destroy();
   });

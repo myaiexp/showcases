@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
   const chips = document.createElement('div');
   chips.style.cssText = 'position:absolute;inset:0;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;pointer-events:none';
   overlayLayer(stage).append(chips);
-  stage.own(() => chips.remove());
+  stage.onDispose(() => chips.remove());
   const nodes = BUTTONS.map(([name, , note]) => {
     const chip = document.createElement('div');
     chip.style.cssText = `padding:${stage.preview ? '8px 10px' : '14px 18px'};border-radius:8px;border:2px solid #4a5468;color:#cfd6e4;font:${stage.preview ? 11 : 13}px ui-monospace,monospace;text-align:center;background:rgba(8,10,16,.6);transition:background .1s`;
@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
   const block = (e: Event): void => e.preventDefault();
   if (!stage.preview) {
     canvas.addEventListener('contextmenu', block);
-    stage.own(() => canvas.removeEventListener('contextmenu', block));
+    stage.onDispose(() => canvas.removeEventListener('contextmenu', block));
   }
   tick(root, (_dt, t) => {
     let mask = 0;

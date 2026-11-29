@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   const tip = document.createElement('div');
   Object.assign(tip.style, { position: 'absolute', pointerEvents: 'none', display: 'none', padding: '6px 9px', border: '1px solid #f59e0b', borderRadius: '6px', background: '#141922', color: '#e6e8ee', font: '12px monospace', whiteSpace: 'pre', zIndex: '5' });
   frame.append(tip);
-  stage.own(() => tip.remove());
+  stage.onDispose(() => tip.remove());
 
   const view = stage.adopt(new vega.View(vega.parse(spec, stage.config), { ...stage.options, logLevel: vega.Warn, hover: true } as ViewOptions));
   // handler is Vega's scenegraph handler, event the DOM event, item the mark item, value the tooltip signal.

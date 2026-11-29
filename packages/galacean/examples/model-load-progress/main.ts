@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
   stage.scene.ambientLight = await loadStudioEnv(engine);
   const log = eventLog(stage, 6);
   const urls = [robotGlb(), tentacleGlb(), blobGlb()].map((b) => b.url());
-  stage.own(() => urls.forEach((u) => URL.revokeObjectURL(u)));
+  stage.onDispose(() => urls.forEach((u) => URL.revokeObjectURL(u)));
   const bar = add(root, PrimitiveMesh.createCuboid(engine, 1, 0.2, 0.2), blinn(engine, [0.4, 0.9, 0.5]), [0, -0.4, 0], 'progress').entity;
   let fraction = 0;
   const models: ReturnType<GLTFResource['instantiateSceneRoot']>[] = [];

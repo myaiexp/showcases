@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   const { background } = stage.scene;
   background.solidColor.set(0.04, 0.12, 0.2, 1);
   const texture: Texture2D = canvasTexture(engine, checker('#d6c9a8', '#3b5a8a', 8), { size: 256 });
-  stage.own(() => texture.destroy());
+  stage.onDispose(() => texture.destroy());
   background.texture = texture;
   background.sky.material = new SkyProceduralMaterial(engine);
   background.sky.mesh = PrimitiveMesh.createSphere(engine);

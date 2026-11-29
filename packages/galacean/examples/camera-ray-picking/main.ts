@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   const host = stage.canvas.parentElement!;
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   host.append(dot);
-  stage.own(() => dot.remove());
+  stage.onDispose(() => dot.remove());
   const canvas = stage.canvas;
   let pointer: [number, number] | null = null;
   const onMove = (e: PointerEvent): void => {
@@ -26,7 +26,7 @@ const mount: Mount = async (el, ctx) => {
   };
   if (!stage.preview) {
     canvas.addEventListener('pointermove', onMove);
-    stage.own(() => canvas.removeEventListener('pointermove', onMove));
+    stage.onDispose(() => canvas.removeEventListener('pointermove', onMove));
   }
   const ray = new Ray();
   const at = new Vector2();

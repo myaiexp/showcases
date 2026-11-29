@@ -26,7 +26,7 @@ const mount: Mount = async (el, ctx) => {
       pointer.y = e.clientY - r.top;
     };
     canvas.addEventListener('pointermove', move);
-    stage.own(() => canvas.removeEventListener('pointermove', move));
+    stage.onDispose(() => canvas.removeEventListener('pointermove', move));
   }
   const world = new Vector3();
   const view = new Vector3();

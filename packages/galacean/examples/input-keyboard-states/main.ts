@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
   const table = document.createElement('div');
   table.style.cssText = `position:absolute;left:6px;top:6px;pointer-events:none;font:${stage.preview ? 10 : 12}px/1.5 ui-monospace,monospace;color:#cfd6e4;background:rgba(8,10,16,.62);border-radius:6px;padding:4px 6px`;
   overlayLayer(stage).append(table);
-  stage.own(() => table.remove());
+  stage.onDispose(() => table.remove());
   const rows = ROWS.map(([h, d, u, text]) => {
     const row = document.createElement('div');
     row.style.cssText = 'padding:0 4px;border-radius:3px;white-space:pre';

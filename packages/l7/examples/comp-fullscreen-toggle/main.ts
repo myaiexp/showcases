@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
   const full = addControl(stage, scene, new Fullscreen({ position: 'topright' }));
   const log = eventLog(stage, 5, 'Click the control, or the button, then press Esc to leave.');
   full.on('fullscreenChange', (isFullscreen: boolean) => log(`fullscreenChange(${isFullscreen})`));
-  stage.own(() => full.removeAllListeners());
+  stage.onDispose(() => full.removeAllListeners());
   if (stage.bar) button(stage.bar, 'toggleFullscreen()', () => void full.toggleFullscreen());
   // A card cannot go fullscreen without a user gesture: the map turns instead.
   if (stage.preview) stage.every(60, (i) => scene.setRotation(Math.sin(i / 40) * 25));

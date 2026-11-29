@@ -83,6 +83,6 @@ export default zephyrExample(import.meta.url, async (stage) => {
     show();
   });
   stage.every(2200, swap);
-  stage.own(() => current.dispose());
+  stage.onDispose(() => current.dispose());
   myApp.run();
 });

@@ -26,7 +26,7 @@ const mount: Mount = async (el, ctx) => {
       if (!paused) void Plotly.extendTraces(stage.div, { y: [[step()]] }, [0], keep).catch(() => {});
     }, ms);
   };
-  stage.own(() => clearInterval(timer));
+  stage.onDispose(() => clearInterval(timer));
   run(stage.preview ? 200 : 100);
 
   if (stage.bar) {

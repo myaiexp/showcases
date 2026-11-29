@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
   // Leg swing peaks at 0.25 s and 0.75 s of the 1 s clip: the left then the right foot lands.
   walk.addEvent('step', 0.25, 'L');
   walk.addEvent('step', 0.75, 'R');
-  stage.own(() => walk.clearEvents());
+  stage.onDispose(() => walk.clearEvents());
   const walker = model.addComponent(Walker);
   const mesh = PrimitiveMesh.createCylinder(engine, 0.18, 0.18, 0.02, 16);
   const material = blinn(engine, [0.95, 0.75, 0.3]);

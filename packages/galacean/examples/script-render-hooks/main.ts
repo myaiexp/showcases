@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
   root.createChild('light').addComponent(DirectLight).entity.transform.setRotation(-45, -30, 0);
   const log = eventLog(stage, 9, 'bl');
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   const cube = solid(root, PrimitiveMesh.createCuboid(engine, 1.4, 1.4, 1.4), phong(engine, PALETTE.green));
   const mainEntity = root.createChild('main camera');
   mainEntity.transform.setPosition(0, 2, 6);

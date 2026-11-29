@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
     apply('Bilinear');
     select(stage.bar, 'filter mode', MODES, apply, 'Bilinear');
   }
-  stage.own(() => {
+  stage.onDispose(() => {
     floor.renderer.mesh.destroy();
     texture.destroy();
   });

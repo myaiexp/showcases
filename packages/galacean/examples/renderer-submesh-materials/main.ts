@@ -29,7 +29,7 @@ const mount: Mount = async (el, ctx) => {
     say(`materialCount ${renderer.materialCount}`);
     FACES.forEach((_c, i) => button(stage.bar, `face ${i}`, () => swap(i)));
   }
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   return stage.dispose;
 };
 

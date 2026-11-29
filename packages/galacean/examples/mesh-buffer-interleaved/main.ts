@@ -36,7 +36,7 @@ const mount: Mount = async (el, ctx) => {
   renderer.setMaterial(vertexColorMaterial(engine));
   spin(entity, [0, 30, 0]);
   say(`1 buffer, stride 16, ${vertexCount} vertices, ${vertices.byteLength} bytes`);
-  stage.own(() => {
+  stage.onDispose(() => {
     mesh.destroy();
     vertexBuffer.destroy();
   });

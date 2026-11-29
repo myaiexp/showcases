@@ -56,7 +56,7 @@ const mount: Mount = async (el, ctx) => {
     upload();
     say(`generation ${generation}: setPixelBuffer(${pixels.length} bytes)`);
   });
-  stage.own(() => {
+  stage.onDispose(() => {
     renderer.mesh.destroy();
     texture.destroy();
   });

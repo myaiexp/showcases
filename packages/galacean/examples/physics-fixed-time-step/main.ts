@@ -49,7 +49,7 @@ const mount: Mount = async (el, ctx) => {
     const dtStep = w.physics.fixedTimeStep;
     w.say(`fixedTimeStep = ${dtStep.toFixed(4)} s (${(1 / dtStep).toFixed(0)} Hz)\n${perSecond}`);
   });
-  w.stage.own(() => (w.physics.fixedTimeStep = 1 / 60));
+  w.stage.onDispose(() => (w.physics.fixedTimeStep = 1 / 60));
   if (!w.stage.preview) slider(w.stage.bar, 'fixedTimeStep', 0.005, 0.5, 0.005, 1 / 60, (v) => (w.physics.fixedTimeStep = v), (v) => `${v.toFixed(3)} s`);
   return w.stage.dispose;
 };

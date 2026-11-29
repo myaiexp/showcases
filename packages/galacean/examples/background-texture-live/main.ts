@@ -10,7 +10,7 @@ const mount: Mount = async (el, ctx) => {
   canvas.height = 256;
   const g = canvas.getContext('2d')!;
   const texture = new Texture2D(engine, 512, 256, TextureFormat.R8G8B8A8, false, true, TextureUsage.Dynamic);
-  stage.own(() => texture.destroy());
+  stage.onDispose(() => texture.destroy());
   const { background } = stage.scene;
   background.mode = BackgroundMode.Texture;
   background.texture = texture;

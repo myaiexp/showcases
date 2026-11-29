@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   box.style.cssText = `width:100%;height:${visibleHeight}px;overflow:hidden;position:relative`;
   el.insertBefore(box, canvas);
   box.append(canvas);
-  stage.own(() => box.remove());
+  stage.onDispose(() => box.remove());
   lit(stage, [0, 1.5, 6]);
   const cube = solid(root, PrimitiveMesh.createCuboid(engine, 1.6, 1.6, 1.6), phong(engine, PALETTE.amber));
   const info = panel(stage);
@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
   const observer = new ResizeObserver(fit);
   observer.observe(box);
   observer.observe(canvas); // created after the stage's own observer, so this one has the last word
-  stage.own(() => observer.disconnect());
+  stage.onDispose(() => observer.disconnect());
   tick(root, (dt) => cube.transform.rotate(30 * dt, 60 * dt, 0));
   return stage.dispose;
 };

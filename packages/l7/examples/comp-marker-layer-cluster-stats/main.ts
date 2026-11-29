@@ -53,7 +53,7 @@ const mount: Mount = async (el, ctx) => {
     const out = stage.readout();
     if (out) out.textContent = `clusterOption: { field: 'value', method: '${method}', element }\nEach cluster shows point_${method} of its markers' value and its point_count.`;
   };
-  stage.own(() => layer?.clear());
+  stage.onDispose(() => layer?.clear());
   build('sum');
   if (stage.bar) select(stage.bar, 'method', METHODS, 'sum', build);
   else {

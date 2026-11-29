@@ -40,7 +40,7 @@ const mount: Mount = async (el, ctx) => {
     apply(false);
     checkbox(stage.bar, 'FXAA', false, apply);
   }
-  stage.own(() => {
+  stage.onDispose(() => {
     bars.destroy();
     texture.destroy();
   });

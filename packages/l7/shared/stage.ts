@@ -34,7 +34,7 @@ export interface Stage {
   /** Calls fn(seconds since start) on every animation frame until disposed. */
   frame(fn: (t: number) => void): void;
   /** Registers a teardown that runs before the scenes are destroyed. */
-  own(fn: () => void): void;
+  onDispose(fn: () => void): void;
   readonly disposed: boolean;
   dispose(): void;
 }
@@ -128,7 +128,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       raf = requestAnimationFrame(tick);
       stops.push(() => cancelAnimationFrame(raf));
     },
-    own: (fn) => stops.push(fn),
+    onDispose: (fn) => stops.push(fn),
     get disposed() {
       return disposed;
     },

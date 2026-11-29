@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
   lit(stage, [0, 3, 10], [0, 2, 0]);
   const log = eventLog(stage, 8, 'tr');
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   const floor = solid(root, PrimitiveMesh.createCuboid(engine, 10, 0.4, 5), phong(engine, PALETTE.grey), [0, -0.2, 0], 'floor');
   const floorBody = floor.addComponent(StaticCollider);
   floorBody.addShape(boxShape(10, 0.4, 5));

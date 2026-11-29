@@ -42,7 +42,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   };
   let mode = 'runLoop';
   start(mode);
-  stage.own(stop);
+  stage.onDispose(stop);
 
   if (stage.bar) {
     select(stage.bar, 'frame loop', ['runLoop', 'beginFrame / endFrame'], mode, (v) => {

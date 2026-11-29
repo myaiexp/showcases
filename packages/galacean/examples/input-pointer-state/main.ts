@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
     checkbox(stage.bar, 'multiPointerEnabled', inputManager.multiPointerEnabled, (v) => (inputManager.multiPointerEnabled = v));
     const block = (e: Event): void => e.preventDefault();
     canvas.addEventListener('contextmenu', block);
-    stage.own(() => canvas.removeEventListener('contextmenu', block));
+    stage.onDispose(() => canvas.removeEventListener('contextmenu', block));
   }
   tick(root, (_dt, t) => {
     let views: View[];

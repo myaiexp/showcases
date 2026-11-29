@@ -56,7 +56,7 @@ const mount: Mount = async (el, ctx) => {
     const done = (): void => flash('tiles-load-finished');
     ts.on('tiles-load-start', start);
     ts.on('tiles-load-finished', done);
-    stage.own(() => {
+    stage.onDispose(() => {
       ts.off('tiles-load-start', start);
       ts.off('tiles-load-finished', done);
     });

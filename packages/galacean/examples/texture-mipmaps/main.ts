@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
   });
   say(`left: mipmap ${textures[0]!.mipmapCount} levels   right: ${textures[1]!.mipmapCount} level`);
   orbit(camera.entity, [0, 0, -8], 0.6, 1.2, 0.4);
-  stage.own(() => {
+  stage.onDispose(() => {
     textures.forEach((t) => t.destroy());
     floors.forEach((f) => f.renderer.mesh.destroy());
   });
