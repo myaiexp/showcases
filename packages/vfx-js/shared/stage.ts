@@ -35,6 +35,7 @@
 // - Several WebGL examples in one page under software rendering (headless Chrome) stall it:
 //   check cards a few at a time.
 import type { VFX, VFXOpts } from '@vfx-js/core';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import './vfx.css';
 
@@ -63,10 +64,10 @@ export interface Stage {
   own(vfx: VFX): VFX;
   /** Sets the plain-English line under the scene. */
   say(text: string, tone?: Tone): void;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Calls `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`; rejects (ending a `play` script) when the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Runs `script` over and over until dispose. */
@@ -77,12 +78,10 @@ export interface Stage {
    */
   cycle<T>(items: readonly T[], ms: number, show: (item: T, i: number) => void, loop?: boolean): (i: number) => void;
   /** Calls `fn` every animation frame with seconds since the stage started, until dispose. */
-  frame(fn: (t: number) => void): void;
+  frame(fn: (t: number) => void): () => void;
   onDispose(fn: () => void): void;
   dispose(): void;
 }
-
-const STOPPED = Symbol('stage disposed');
 
 /** The canvas covers the window: clip it to `box`, in window coordinates. */
 function clipTo(canvas: HTMLCanvasElement, box: Element): void {
@@ -128,35 +127,38 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   el.append(wrap);
   const clipBox = el.closest('.sc-stage') ?? el;
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const intervals = new Set<ReturnType<typeof setInterval>>();
-  const waiters = new Set<(reason: unknown) => void>();
-  const frames = new Set<(t: number) => void>();
   const owned: VFX[] = [];
-  const cleanups: (() => void)[] = [];
   const start = performance.now();
-  let raf = 0;
-  const tick = (): void => {
-    raf = 0;
-    if (stage.disposed) return;
+  const life = createLifecycle({
+    label: 'vfx-js',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`vfx-js stage ${what} failed`, err),
+  });
+  // Registered first, so it runs last: the example's own cleanups, then each VFX (destroy, then lose its context), then the wrapper.
+  life.onDispose(() => {
+    for (const vfx of owned) {
+      const canvas = vfx.canvas;
+      try {
+        vfx.destroy();
+      } catch (err) {
+        console.error('vfx-js destroy failed', err);
+      }
+      loseContext(canvas);
+    }
+    wrap.remove();
+  });
+  // The first frame loop, so it runs ahead of every stage.frame() callback: keep each canvas clipped.
+  life.frame(() => {
     for (const vfx of owned) clipTo(vfx.canvas, clipBox);
-    const t = (performance.now() - start) / 1000;
-    for (const fn of frames) fn(t);
-    raf = requestAnimationFrame(tick);
-  };
-  const run = (): void => {
-    if (!raf && !stage.disposed) raf = requestAnimationFrame(tick);
-  };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
+  });
 
   const stage: Stage = {
     root,
     preview,
     bar,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     vfxOpts: {
       wrapper: layer,
@@ -169,49 +171,18 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       if (vfx.reducedMotion) {
         stage.say('Your system asks for reduced motion, so VFX-JS draws nothing and the elements stay plain HTML.', 'warn');
       }
-      run();
       return vfx;
     },
     say(text, tone = 'info') {
       caption.textContent = text;
       caption.dataset['tone'] = tone;
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      intervals.add(id);
-    },
-    after(ms, fn) {
-      if (stage.disposed) return;
-      const id = setTimeout(() => {
-        timers.delete(id);
-        if (!stage.disposed) fn();
-      }, ms);
-      timers.add(id);
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) {
-          reject(STOPPED);
-          return;
-        }
-        const id = setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
-      });
-    },
+    every: life.every,
+    after: life.after,
+    wait: life.wait,
     play(script) {
-      const loop = async (): Promise<void> => {
-        while (!stage.disposed) await script(stage.wait);
-      };
-      loop().catch((err: unknown) => {
-        if (err !== STOPPED && !stage.disposed) console.error('vfx-js stage script failed', err);
+      life.play(async () => {
+        while (!life.disposed) await script(life.wait);
       });
     },
     cycle(items, ms, show, loop = preview) {
@@ -224,42 +195,10 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       if (loop && items.length > 1) stage.every(ms, () => at(i + 1));
       return at;
     },
-    frame(fn) {
-      frames.add(fn);
-      run();
-    },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      if (raf) cancelAnimationFrame(raf);
-      for (const id of timers) clearTimeout(id);
-      for (const id of intervals) clearInterval(id);
-      for (const reject of waiters) reject(STOPPED);
-      timers.clear();
-      intervals.clear();
-      waiters.clear();
-      frames.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('vfx-js stage cleanup failed', err);
-        }
-      }
-      for (const vfx of owned) {
-        const canvas = vfx.canvas;
-        try {
-          vfx.destroy();
-        } catch (err) {
-          console.error('vfx-js destroy failed', err);
-        }
-        loseContext(canvas);
-      }
-      wrap.remove();
-    },
+    // Seconds since the stage started.
+    frame: (fn) => life.frame((t) => fn(Math.max(0, (t - start) / 1000))),
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }

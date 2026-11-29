@@ -29,14 +29,6 @@
 .vx-bar:empty {
   display: none;
 }
-.vx-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.vx-bar input[type='range'] {
-  width: 120px;
-}
 .vx-scene {
   position: relative;
   display: flex;
