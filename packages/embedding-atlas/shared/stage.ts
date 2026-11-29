@@ -51,6 +51,8 @@
 // - Never use Mosaic's global `coordinator()` (EmbeddingViewMosaic's default when the
 //   `coordinator` prop is left out): it would be shared by every card on the page.
 import type { MountContext } from '@/types.ts';
+import { createLifecycle } from '@/stage/lifecycle.ts';
+import { select } from './controls.ts';
 import { createMosaic, type Mosaic } from './db.ts';
 
 export interface StageOptions {
@@ -142,12 +144,22 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  let raf = 0;
-  const timers: number[] = [];
-  const disposers: (() => void)[] = [];
   const owned: Destroyable[] = [];
   const mosaics: Mosaic[] = [];
-  let disposed = false;
+  const life = createLifecycle({ label: 'embedding-atlas', parent: ctx.signal });
+  // Registered first, so it runs last: the example's own cleanups, then components (they still
+  // hold Mosaic clients on the coordinator), then the coordinators, then the box.
+  life.onDispose(() => {
+    for (const c of owned.splice(0)) {
+      try {
+        c.destroy();
+      } catch (err) {
+        console.error('embedding-atlas: destroy failed', err);
+      }
+    }
+    for (const m of mosaics.splice(0)) void m.dispose();
+    box.remove();
+  });
 
   const stage: Stage = {
     preview,
@@ -157,37 +169,30 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     bar,
     box,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
     own(component) {
-      if (disposed) component.destroy();
+      if (life.disposed) component.destroy();
       else owned.push(component);
       return component;
     },
     async mosaic() {
       const m = await createMosaic();
-      if (disposed) void m.dispose();
+      if (life.disposed) void m.dispose();
       else mosaics.push(m);
       return m;
     },
     loop(frame) {
       let last = performance.now();
       const start = last;
-      const tick = (now: number): void => {
-        if (disposed) return;
+      life.frame((now) => {
         const dt = Math.min(0.1, (now - last) / 1000);
         last = now;
         frame(dt, (now - start) / 1000);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+      });
     },
-    every(ms, fn) {
-      timers.push(window.setInterval(() => !disposed && fn(), ms));
-    },
-    after(ms, fn) {
-      timers.push(window.setTimeout(() => !disposed && fn(), ms));
-    },
+    every: (ms, fn) => void life.every(ms, () => fn()),
+    after: (ms, fn) => void life.after(ms, fn),
     variants(label, labels, show, ms = 5000) {
       let current: Destroyable | null = null;
       let host: HTMLDivElement | null = null;
@@ -201,10 +206,10 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         host.style.cssText = 'position:absolute;inset:0';
         view.append(host);
         const made = await show(name, host);
-        if (disposed || mine !== token) made.destroy();
+        if (life.disposed || mine !== token) made.destroy();
         else current = made;
       };
-      disposers.push(() => {
+      life.onDispose(() => {
         token++;
         current?.destroy();
       });
@@ -213,39 +218,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         let i = 0;
         stage.every(ms, () => void open(labels[(i = (i + 1) % labels.length)]!));
       } else if (bar) {
-        const wrap = document.createElement('label');
-        wrap.style.cssText = 'display:flex;gap:6px;align-items:center;font-size:13px';
-        const sel = document.createElement('select');
-        for (const l of labels) sel.add(new Option(l, l));
-        sel.addEventListener('change', () => void open(sel.value));
-        wrap.append(label, sel);
-        bar.append(wrap);
+        select(bar, label, labels, (l) => void open(l));
       }
     },
-    onDispose(fn) {
-      disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) fn();
-      // Components first: they still hold Mosaic clients on the coordinator.
-      for (const c of owned.splice(0)) {
-        try {
-          c.destroy();
-        } catch (err) {
-          console.error('embedding-atlas: destroy failed', err);
-        }
-      }
-      for (const m of mosaics.splice(0)) void m.dispose();
-      box.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
