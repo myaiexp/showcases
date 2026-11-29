@@ -19,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
   const scaleControl = new Scale({ position: 'bottomright' });
   scene.addControl(zoomControl);
   scene.addControl(scaleControl);
-  stage.own(() => {
+  stage.onDispose(() => {
     scene.removeControl(zoomControl);
     scene.removeControl(scaleControl);
   });

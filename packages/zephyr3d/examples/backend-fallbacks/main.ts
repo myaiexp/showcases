@@ -26,7 +26,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
     if (text.includes('[zephyr3d]')) warnings.push(text);
     warn.apply(console, args);
   };
-  stage.own(() => (console.warn = warn));
+  stage.onDispose(() => (console.warn = warn));
 
   const myApp = new Application({ backend: backendWebGL2, canvas: stage.canvas, pixelRatio: stage.pixelRatio });
   await myApp.ready();

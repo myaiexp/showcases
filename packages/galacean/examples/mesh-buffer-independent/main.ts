@@ -35,7 +35,7 @@ const mount: Mount = async (el, ctx) => {
     colorBuffer.setData(colors);
     say('colorBuffer.setData(colors) each frame; positions never re-sent');
   });
-  stage.own(() => {
+  stage.onDispose(() => {
     mesh.destroy();
     positionBuffer.destroy();
     colorBuffer.destroy();

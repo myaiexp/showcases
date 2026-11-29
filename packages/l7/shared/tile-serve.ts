@@ -61,7 +61,7 @@ export function serve(stage: Stage, name: string, make: (url: string) => ArrayBu
       },
     };
   });
-  stage.own(() => Scene.removeProtocol(name));
+  stage.onDispose(() => Scene.removeProtocol(name));
 }
 
 /** The part of a tile layer's source and TilesetManager the tile examples use (L7 types neither). */
@@ -90,7 +90,7 @@ export function whenTiles(stage: Stage, layer: ILayer, fn: (source: TileSourceLi
       if (!stage.disposed) fn(source);
     } else if (++tries > 200) clearInterval(timer);
   }, 100);
-  stage.own(() => clearInterval(timer));
+  stage.onDispose(() => clearInterval(timer));
 }
 
 /**
@@ -111,7 +111,7 @@ export function swapTiles(stage: Stage, scene: Scene): (next: ILayer) => ILayer 
         if (!stage.disposed) scene.removeLayer(old);
       };
       const timer = setTimeout(drop, 1500);
-      stage.own(() => clearTimeout(timer));
+      stage.onDispose(() => clearTimeout(timer));
       whenTiles(stage, next, (source) => {
         const done = (): void => {
           source.tileset.off('tiles-load-finished', done);

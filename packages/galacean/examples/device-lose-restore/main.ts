@@ -26,7 +26,7 @@ class RedrawRestorer extends ContentRestorer<Texture2D> {
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'Left: loaded by the engine, restored by itself. Middle: hand-made with a ContentRestorer. Right: hand-made without one.' });
   const { engine, root } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   lit(stage, [0, 0, 7.5]);
   const log = eventLog(stage, 6, 'bl');
   const loaded = await engine.resourceManager.load<Texture2D>({ type: AssetType.Texture2D, url: await pngBlobUrl(128, tile('L', 150)) });
@@ -45,7 +45,7 @@ const mount: Mount = async (el, ctx) => {
   const onRestored = (): void => log.log('devicerestored event');
   engine.on('devicelost', onLost);
   engine.on('devicerestored', onRestored);
-  stage.own(() => {
+  stage.onDispose(() => {
     engine.off('devicelost', onLost);
     engine.off('devicerestored', onRestored);
   });
@@ -71,7 +71,7 @@ const mount: Mount = async (el, ctx) => {
     }, 700);
   };
   if (stage.preview) timer = setTimeout(cycle, 1500);
-  stage.own(() => clearTimeout(timer));
+  stage.onDispose(() => clearTimeout(timer));
   tick(root, (_dt, t) => frames.forEach((f, i) => f.transform.setRotation(90 - Math.sin(t + i) * 15, 0, 0)));
   return stage.dispose;
 };

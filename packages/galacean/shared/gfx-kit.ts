@@ -146,7 +146,7 @@ export function caption(stage: Stage, text = ''): (text: string) => void {
   const host = stage.canvas.parentElement!;
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   host.append(box);
-  stage.own(() => box.remove());
+  stage.onDispose(() => box.remove());
   return (t) => {
     box.textContent = t;
     box.hidden = !t;

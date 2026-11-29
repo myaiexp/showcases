@@ -41,7 +41,7 @@ const mount: Mount = async (el, ctx) => {
   };
   engine.on('devicelost', onLost);
   engine.on('devicerestored', onRestored);
-  stage.own(() => {
+  stage.onDispose(() => {
     engine.off('devicelost', onLost);
     engine.off('devicerestored', onRestored);
   });
@@ -59,10 +59,10 @@ const mount: Mount = async (el, ctx) => {
         }
       }, 700)
     : undefined;
-  stage.own(() => clearInterval(cycle));
+  stage.onDispose(() => clearInterval(cycle));
   tick(root, (_dt, t) => quad.transform.setRotation(90 - Math.sin(t) * 18, Math.cos(t * 0.7) * 20, 0));
   const readout = setInterval(() => info.text(`devicelost ${counts.lost}   devicerestored ${counts.restored}   pixels painted ${counts.painted}`), 100);
-  stage.own(() => clearInterval(readout));
+  stage.onDispose(() => clearInterval(readout));
   return stage.dispose;
 };
 

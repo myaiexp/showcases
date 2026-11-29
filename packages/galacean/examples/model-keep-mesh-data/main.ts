@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
   floor(root, engine, 0, 14, blinn(engine, [0.3, 0.34, 0.42], 10));
   stage.scene.ambientLight = await loadStudioEnv(engine);
   const url = blobGlb().url();
-  stage.own(() => URL.revokeObjectURL(url));
+  stage.onDispose(() => URL.revokeObjectURL(url));
   // Same file twice; the second load passes params so the first Cache entry is not reused.
   const kept = await engine.resourceManager.load<GLTFResource>({ url, type: AssetType.GLTF, params: { keepMeshData: true } });
   const dropped = await engine.resourceManager.load<GLTFResource>({ url: `${url}#plain`, type: AssetType.GLTF });

@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
     if (out) out.textContent = `map zoom ${scene.getZoom().toFixed(2)} in [2, 5]: the + button disables at 5, the - button at 2`;
   };
   scene.on('zoomend', report);
-  stage.own(() => scene.off('zoomend', report));
+  stage.onDispose(() => scene.off('zoomend', report));
   report();
   if (stage.bar) {
     button(stage.bar, 'zoomIn()', () => zoom.zoomIn());

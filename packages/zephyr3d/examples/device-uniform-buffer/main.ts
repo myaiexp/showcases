@@ -28,7 +28,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   const bufferType = program.getBindingInfo('palette')!.type as PBStructTypeInfo;
   const buffer = device.createStructuredBuffer(bufferType, { usage: 'uniform' });
   bindGroup.setBuffer('palette', buffer);
-  stage.own(() => buffer.dispose());
+  stage.onDispose(() => buffer.dispose());
 
   const colors = new Float32Array(16 * 4);
   const setSlot = (slot: number, hue: number): void => {

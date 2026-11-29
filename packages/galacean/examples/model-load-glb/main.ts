@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
   floor(root, engine, 0, 14, blinn(engine, [0.3, 0.34, 0.42], 10));
   stage.scene.ambientLight = await loadStudioEnv(engine);
   const url = robotGlb().url();
-  stage.own(() => URL.revokeObjectURL(url));
+  stage.onDispose(() => URL.revokeObjectURL(url));
   const info = panel(stage);
   info.text('loading...');
   // The docs pass the model's URL; a blob URL of the generated .glb goes through the same loader.

@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   const cycle = stage.preview
     ? setInterval(() => (engine.isPaused ? engine.resume() : engine.pause()), 1600)
     : undefined;
-  stage.own(() => {
+  stage.onDispose(() => {
     clearInterval(readout);
     clearInterval(cycle);
   });

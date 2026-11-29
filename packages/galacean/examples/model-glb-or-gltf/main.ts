@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   const glbUrl = builder.url();
   const glb = builder.glb();
   const gltfUrl = URL.createObjectURL(new Blob([gltfJsonText(glb)], { type: 'model/gltf+json' }));
-  stage.own(() => [glbUrl, gltfUrl].forEach((u) => URL.revokeObjectURL(u)));
+  stage.onDispose(() => [glbUrl, gltfUrl].forEach((u) => URL.revokeObjectURL(u)));
   const [a, b] = await Promise.all([glbUrl, gltfUrl].map((url) => engine.resourceManager.load<GLTFResource>({ url, type: AssetType.GLTF })));
   if (ctx.signal.aborted) {
     stage.dispose();

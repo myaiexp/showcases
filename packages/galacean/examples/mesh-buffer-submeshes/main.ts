@@ -39,7 +39,7 @@ const mount: Mount = async (el, ctx) => {
   renderer.setMaterial(1, outline);
   spin(entity, [0, 30, 0]);
   say(`sub-mesh 0: Triangles x ${SIDES}, sub-mesh 1: LineLoop, materials ${renderer.materialCount}`);
-  stage.own(() => {
+  stage.onDispose(() => {
     mesh.destroy();
     vertexBuffer.destroy();
     indexBuffer.destroy();

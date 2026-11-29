@@ -19,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
   const loc = addControl(stage, scene, new MouseLocation({ position: 'bottomleft' }));
   const log = eventLog(stage, 3, 'Move the pointer over the map.');
   loc.on('locationChange', (p: [number, number]) => log(`locationChange([${p.join(', ')}])  getLocation(): [${loc.getLocation().map((n) => n.toFixed(2)).join(', ')}]`));
-  stage.own(() => loc.removeAllListeners());
+  stage.onDispose(() => loc.removeAllListeners());
 
   if (stage.preview) {
     // A fake pointer sweeps the map; the control reads its mousemove like a real one.

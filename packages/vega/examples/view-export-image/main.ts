@@ -37,9 +37,9 @@ const mount: Mount = async (el, ctx) => {
     markup.style.cssText = 'margin:0;flex:1;min-width:260px;max-height:200px;overflow:auto;font-size:11px;white-space:pre-wrap;word-break:break-all;color:var(--fg-2)';
     wrap.append(png, markup);
     el.append(wrap);
-    stage.own(() => wrap.remove());
+    stage.onDispose(() => wrap.remove());
   }
-  stage.own(() => svgUrl && URL.revokeObjectURL(svgUrl));
+  stage.onDispose(() => svgUrl && URL.revokeObjectURL(svgUrl));
 
   const snapshot = async (): Promise<void> => {
     // scaleFactor 2: the output is twice the view's size.

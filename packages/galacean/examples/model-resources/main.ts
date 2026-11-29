@@ -13,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
   stage.scene.ambientLight = await loadStudioEnv(engine);
   const builders = [robotGlb(), tentacleGlb(), blobGlb()];
   const urls = builders.map((b) => b.url());
-  stage.own(() => urls.forEach((u) => URL.revokeObjectURL(u)));
+  stage.onDispose(() => urls.forEach((u) => URL.revokeObjectURL(u)));
   const gltfs = await Promise.all(urls.map((url) => engine.resourceManager.load<GLTFResource>({ url, type: AssetType.GLTF })));
   if (ctx.signal.aborted) {
     stage.dispose();

@@ -43,7 +43,7 @@ const mount: Mount = async (el, ctx) => {
     });
     say('renderer.shaderData.setColor("u_tint", ...) per renderer, one shared Material');
   });
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   return stage.dispose;
 };
 

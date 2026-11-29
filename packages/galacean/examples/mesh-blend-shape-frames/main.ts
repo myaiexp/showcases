@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
     set(0);
     slider(stage.bar, 'weight', 0, 1, 0.01, 0, set);
   }
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   return stage.dispose;
 };
 

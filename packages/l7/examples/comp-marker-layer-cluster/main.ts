@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
     const out = stage.readout();
     if (out) out.textContent = `cluster: true, clusterOption: { radius: ${radius}, minZoom: 0, maxZoom: ${maxZoom} }\nZoom the map: groups split as you zoom in, or stay merged past maxZoom.`;
   };
-  stage.own(() => layer?.clear());
+  stage.onDispose(() => layer?.clear());
   const state = { radius: 80, maxZoom: 20 };
   build(state.radius, state.maxZoom);
   if (stage.bar) {

@@ -4,7 +4,7 @@ import type { Mesh } from '@babylonjs/core';
 import type { IAgentParametersV2, IOffMeshConnection } from '@babylonjs/addons/navigation/types.js';
 import type { RecastJSCrowd } from '@babylonjs/addons/navigation/plugin/RecastJSCrowd.js';
 import type { Mount } from '@/types.ts';
-import { arenaParameters, createNavStage, overlayMaterial } from '../../shared/navStage.ts';
+import { arenaParameters, createNavStage, overlayMaterial } from '../../shared/nav-stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const nav = await createNavStage(el, ctx, { radius: 24, beta: 1.0 });

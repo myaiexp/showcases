@@ -2,7 +2,7 @@
 import { MeshBuilder, PhysicsBody, PhysicsMotionType, PhysicsShapeHeightField, PhysicsShapeSphere, VertexBuffer, VertexData, Vector3 } from '@babylonjs/core';
 import type { Mesh } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
-import { createPhysicsStage, paint } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint } from '../../shared/physics-stage.ts';
 
 const SIZE = 30;
 const SUBDIVISIONS = 30;

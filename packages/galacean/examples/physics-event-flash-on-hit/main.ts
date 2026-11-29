@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
   const w = await world(el, ctx, { camera: [0, 3.5, 9], target: [0, 1.6, 0], hint: 'Every ball has one script with onCollisionEnter.' });
   const events = eventLog(w.stage, 5, 'tr');
   log = (m) => events.log(m);
-  w.stage.own(() => (log = () => {}));
+  w.stage.onDispose(() => (log = () => {}));
   rain(w, 0.7, 7, (n, parent) => {
     const b = ball(parent, [rnd(n) * 4, 4 + (n % 3), rnd(n + 7) * 0.8], 0.4, PALETTE.cyan, `ball ${n + 1}`);
     b.shape.material.bounciness = 0.7;

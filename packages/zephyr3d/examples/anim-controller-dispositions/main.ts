@@ -49,7 +49,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
       transition: 0.2,
       timeline: { steps: [{ type: 'play', clip: 'run', options: { repeat: 3 }, wait: 'complete' }] },
     });
-  stage.own(() => controller.dispose());
+  stage.onDispose(() => controller.dispose());
 
   const log = logTo(stage.readout(), 8);
   controller.on('event', (event, _p, result) => log(`dispatch('${event}') -> policy '${result.policy}', handled ${result.handled}`));

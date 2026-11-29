@@ -14,7 +14,7 @@ import {
 import type { Mesh } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 const A = PhysicsConstraintAxis;
 const locked = (...axes: PhysicsConstraintAxis[]) => axes.map((axis) => ({ axis, minLimit: 0, maxLimit: 0 }));

@@ -39,7 +39,7 @@ const mount: Mount = async (el, ctx) => {
     const release = (): void => void (held = false);
     b.onpointerdown = () => (held = true);
     window.addEventListener('pointerup', release);
-    w.stage.own(() => window.removeEventListener('pointerup', release));
+    w.stage.onDispose(() => window.removeEventListener('pointerup', release));
   }
   return w.stage.dispose;
 };

@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
     'position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:space-between;padding:0 10px;z-index:4;color:#cfe3f7;font:11px ui-monospace,monospace;pointer-events:none';
   note.innerHTML = '<span>updateWhenIdle: false</span><span>updateWhenIdle: true</span>';
   stage.container.append(note);
-  stage.own(() => note.remove());
+  stage.onDispose(() => note.remove());
 
   const out = stage.readout();
   if (out) out.textContent = 'Scroll-zoom or drag: the left bar changes while you move, the right one only after you stop.';

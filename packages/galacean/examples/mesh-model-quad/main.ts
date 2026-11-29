@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   material.renderFace = RenderFace.Double;
   meshRenderer.setMaterial(material);
   spin(entity, [0, 40, 0]);
-  stage.own(() => modelMesh.destroy());
+  stage.onDispose(() => modelMesh.destroy());
   return stage.dispose;
 };
 

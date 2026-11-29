@@ -4,7 +4,7 @@ import type { LinesMesh, Mesh } from '@babylonjs/core';
 import { GetChaikinSmoothPath, GetLShapedPath } from '@babylonjs/addons/navigation/index.js';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/navStage.ts';
+import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/nav-stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const nav = await createNavStage(el, ctx, { radius: 22, beta: 0.85 });

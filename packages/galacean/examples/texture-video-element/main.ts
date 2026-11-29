@@ -47,7 +47,7 @@ const mount: Mount = async (el, ctx) => {
     }
     say(`video.readyState ${video.readyState}, ${frames} frames uploaded`);
   });
-  stage.own(() => {
+  stage.onDispose(() => {
     video.pause();
     video.srcObject = null;
     for (const track of stream.getTracks()) track.stop();

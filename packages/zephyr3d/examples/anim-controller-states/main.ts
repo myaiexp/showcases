@@ -43,7 +43,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
         { event: 'stop', target: { targetState: 'idle' } },
       ],
     });
-  stage.own(() => controller.dispose());
+  stage.onDispose(() => controller.dispose());
 
   const log = logTo(stage.readout(), 8);
   controller.on('statechange', (state, prev) => {

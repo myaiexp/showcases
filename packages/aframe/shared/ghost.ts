@@ -22,7 +22,7 @@ export function ghost(stage: Stage): Ghost {
   let fx = 0.5;
   let fy = 0.5;
   let raf = 0;
-  stage.own(() => cancelAnimationFrame(raf));
+  stage.onDispose(() => cancelAnimationFrame(raf));
 
   const send = (type: string): void => {
     const r = canvas.getBoundingClientRect();

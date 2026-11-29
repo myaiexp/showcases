@@ -42,7 +42,7 @@ const mount: Mount = async (el, ctx) => {
   const renderer = entity.addComponent(MeshRenderer);
   renderer.mesh = mesh;
   renderer.setMaterial(material);
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   let amp = 0.4;
   if (!stage.preview) slider(stage.bar, 'amplitude', 0, 1, 0.02, amp, (v) => (amp = v));
   tick(root, (_dt, t) => {

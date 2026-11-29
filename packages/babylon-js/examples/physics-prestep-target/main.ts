@@ -10,7 +10,7 @@ import {
 } from '@babylonjs/core';
 import type { Mesh } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 type Lane = { name: string; z: number; color: string; bar: Mesh; body: PhysicsBody };
 

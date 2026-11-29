@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   const show = valuePanel(stage.container, 'bl');
   show({ moving: 'drag the handle' });
   swipe.on('moving', (data: { size: number[]; ratio: number[] }) => show({ 'data.size': JSON.stringify(data.size.map(Math.round)), 'data.ratio': JSON.stringify(data.ratio.map((r) => +r.toFixed(2))) }));
-  stage.own(() => swipe.removeAllListeners());
+  stage.onDispose(() => swipe.removeAllListeners());
   // Cards cannot drag the handle, so the curtain is moved with setOptions.
   if (stage.preview) stage.every(70, (i) => swipe.setOptions({ ratio: 0.5 + 0.35 * Math.sin(i / 14) }));
 

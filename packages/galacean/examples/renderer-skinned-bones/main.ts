@@ -43,7 +43,7 @@ const mount: Mount = async (el, ctx) => {
     fold(0);
     slider(stage.bar, 'fold bone1', -120, 120, 1, 0, fold, (v) => `${v}°`);
   }
-  stage.own(() => mesh.destroy());
+  stage.onDispose(() => mesh.destroy());
   return stage.dispose;
 };
 

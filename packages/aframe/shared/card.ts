@@ -26,5 +26,5 @@ export function sway(stage: Stage, opts: { yaw?: number; pitch?: number; seconds
     raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);
-  stage.own(() => cancelAnimationFrame(raf));
+  stage.onDispose(() => cancelAnimationFrame(raf));
 }

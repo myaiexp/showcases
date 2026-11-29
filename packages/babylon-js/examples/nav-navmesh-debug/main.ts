@@ -3,7 +3,7 @@ import { Color3, Mesh } from '@babylonjs/core';
 import { DebugLayerOption, NavigationDebugger } from '@babylonjs/addons/navigation/index.js';
 import type { Mount } from '@/types.ts';
 import { createPanel } from '../../shared/panel.ts';
-import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/navStage.ts';
+import { arenaParameters, createArena, createNavStage, overlayMaterial } from '../../shared/nav-stage.ts';
 
 const LAYERS = ['debug navmesh', 'NAVMESH', 'POLY_MESH', 'CONTOURS', 'COMPACT_HEIGHTFIELD_DISTANCE', 'NAVMESH_BV_TREE'] as const;
 type Layer = (typeof LAYERS)[number];

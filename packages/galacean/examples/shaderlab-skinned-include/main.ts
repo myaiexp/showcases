@@ -55,7 +55,7 @@ const mount: Mount = async (el, ctx) => {
   const { stage, engine, root } = await demo(el, ctx, { camera: [0, 1.2, 6], target: [0, 1.2, 0], light: false, hint: 'The glTF is generated in code; its renderer gets a ShaderLab material that includes Skin.glsl.' });
   caption(stage, 'getSkinMatrix(attr)');
   const url = tentacleGlb().url();
-  stage.own(() => URL.revokeObjectURL(url));
+  stage.onDispose(() => URL.revokeObjectURL(url));
   const gltf = await engine.resourceManager.load<GLTFResource>({ url, type: AssetType.GLTF });
   if (ctx.signal.aborted) return stage.dispose;
   const model = gltf.instantiateSceneRoot();

@@ -80,7 +80,7 @@ export interface Stage {
    */
   every(ms: number, fn: (i: number) => void): void;
   /** Registers a teardown that runs before the plot is purged. */
-  own(fn: () => void): void;
+  onDispose(fn: () => void): void;
   /** Purges the plot, frees its WebGL contexts and removes everything the stage added. */
   dispose(): void;
 }
@@ -153,7 +153,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       : { displaylogo: false, showSendToCloud: false },
     bar,
     every,
-    own: (fn) => stops.push(fn),
+    onDispose: (fn) => stops.push(fn),
     dispose() {
       if (disposed) return;
       disposed = true;

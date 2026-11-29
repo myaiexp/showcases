@@ -29,7 +29,7 @@ export interface Stage {
   /** Calls fn(i) every ms (i from 1) until the example unmounts. */
   every(ms: number, fn: (i: number) => void): void;
   /** Registers a teardown that runs before the app stops. */
-  own(fn: () => void): void;
+  onDispose(fn: () => void): void;
 }
 
 /** An example's body, written as the docs write an app: new Application, ready, run. */

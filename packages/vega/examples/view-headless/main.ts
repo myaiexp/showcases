@@ -28,14 +28,14 @@ const mount: Mount = async (el, ctx) => {
   const note = document.createElement('div');
   note.style.cssText = 'font:11px monospace;color:var(--fg-2);margin-top:6px';
   host.parentElement?.append(note);
-  stage.own(() => note.remove());
+  stage.onDispose(() => note.remove());
 
   let markup: HTMLPreElement | null = null;
   if (!stage.preview) {
     markup = document.createElement('pre');
     markup.style.cssText = 'margin:10px 0 0;width:100%;max-height:170px;overflow:auto;font-size:11px;white-space:pre-wrap;word-break:break-all;color:var(--fg-2)';
     el.append(markup);
-    stage.own(() => markup?.remove());
+    stage.onDispose(() => markup?.remove());
   }
 
   // Every call renders the current state to an SVG string, which is parsed and placed on the page.

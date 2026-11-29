@@ -64,7 +64,7 @@ const mount: Mount = async (el, ctx) => {
   const script = cube.addComponent(Reactive);
   const log = eventLog(stage, 7, 'tr');
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   const info = panel(stage, 'bl');
   const cursor = stage.preview ? ghost(stage) : undefined;
   const prev = { hover: false, down: false, drag: false };

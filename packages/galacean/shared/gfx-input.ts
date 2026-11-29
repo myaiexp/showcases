@@ -30,7 +30,7 @@ export function planePointer(stage: Stage, camera: Camera, onMove?: (x: number, 
   canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerdown', press);
   window.addEventListener('pointerup', release);
-  stage.own(() => {
+  stage.onDispose(() => {
     canvas.removeEventListener('pointermove', move);
     canvas.removeEventListener('pointerdown', press);
     window.removeEventListener('pointerup', release);

@@ -25,7 +25,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   blending.enable(true).setBlendFunc('src-alpha', 'inv-src-alpha');
   depth.enableTest(true).enableWrite(false);
   raster.setCullMode('back');
-  stage.own(() => device.reverseVertexWindingOrder(false));
+  stage.onDispose(() => device.reverseVertexWindingOrder(false));
 
   myApp.on('tick', (_dt, ms) => {
     device.clearFrameBuffer(clear, DEPTH_CLEAR_VALUE, 0);

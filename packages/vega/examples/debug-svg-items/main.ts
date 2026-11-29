@@ -49,7 +49,7 @@ const mount: Mount = async (el, ctx) => {
   const root = stage.options.container;
   const click = (e: Event): void => void inspect(e.target as Element);
   root.addEventListener('click', click);
-  stage.own(() => root.removeEventListener('click', click));
+  stage.onDispose(() => root.removeEventListener('click', click));
   await inspect(bars()[0] ?? null);
   if (stage.preview) stage.every(900, (i) => inspect(bars()[i % Math.max(1, bars().length)] ?? null));
   return () => stage.dispose();

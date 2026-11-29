@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
   const stage: Stage = w.stage;
   const events = eventLog(stage, 6, 'tr');
   log = (m) => events.log(m);
-  stage.own(() => (log = () => {}));
+  stage.onDispose(() => (log = () => {}));
   const zone = wall(w.root, [0, 2.2, 0], [3, 2, 3], PALETTE.green, 'zone');
   zone.shape.isTrigger = true;
   zone.entity.addComponent(Zone);

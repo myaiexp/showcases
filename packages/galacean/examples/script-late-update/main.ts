@@ -42,7 +42,7 @@ const mount: Mount = async (el, ctx) => {
   cameraEntity.addComponent(Follow).target = mover;
   const info = panel(stage, 'bl');
   const timer = setInterval(() => info.text(`rotationY (wrapped in onLateUpdate) ${mover.rotationY}`), 100);
-  stage.own(() => clearInterval(timer));
+  stage.onDispose(() => clearInterval(timer));
   return stage.dispose;
 };
 

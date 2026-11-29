@@ -58,7 +58,7 @@ const mount: Mount = async (el, ctx) => {
     }
     for (const top of dest?.rootEntities ?? []) for (const cube of top.children) if (cube.name !== 'camera' && cube.name !== 'light') cube.transform.rotate(0, 40 * dt, 0);
   });
-  stage.own(() => {
+  stage.onDispose(() => {
     source?.destroy();
     if (dest) {
       if (manager.scenes.includes(dest)) manager.removeScene(dest);

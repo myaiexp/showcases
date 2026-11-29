@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
     if (!paused) angle += dt * speed;
     apply();
   });
-  w.stage.own(() => physics.gravity.set(0, -9.81, 0));
+  w.stage.onDispose(() => physics.gravity.set(0, -9.81, 0));
   if (!w.stage.preview) {
     slider(w.stage.bar, 'turn speed', 0, 2, 0.05, speed, (v) => (speed = v));
     const box = checkbox(w.stage.bar, 'pause', false, (v) => (paused = v));

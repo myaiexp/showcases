@@ -132,7 +132,7 @@ export function ghost(stage: Stage, ref = 400): Ghost {
   const host = canvas.parentElement!;
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   host.append(dot);
-  stage.own(() => dot.remove());
+  stage.onDispose(() => dot.remove());
   let x = 0;
   let y = 0;
   const send = (type: string, buttons: number): void => {

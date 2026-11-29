@@ -46,7 +46,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
     for (const n of animSet.getAnimationNames()) animSet.stopAnimation(n);
     void sequence(runId);
   };
-  stage.own(() => {
+  stage.onDispose(() => {
     stopped = true;
   });
   restart();

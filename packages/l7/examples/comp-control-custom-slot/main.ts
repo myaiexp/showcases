@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
     'position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;gap:6px;align-items:center;padding:6px 10px;border-radius:8px;background:rgba(10,16,24,.8);color:#cfe3f7;font:11px ui-monospace,monospace';
   slot.append('my own slot');
   stage.container.append(slot);
-  stage.own(() => slot.remove());
+  stage.onDispose(() => slot.remove());
 
   addControl(stage, scene, new Zoom({ position: slot }));
   addControl(stage, scene, new Scale({ position: slot }));

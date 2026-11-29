@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
       `castShadows ${renderer.castShadows}   receiveShadows ${renderer.receiveShadows}   priority ${renderer.priority}\nmaterialCount ${renderer.materialCount}   isCulled ${renderer.isCulled}\nbounds.min.x ${b.min.x.toFixed(1)}   bounds.max.x ${b.max.x.toFixed(1)}`,
     );
   });
-  stage.own(() => cube.mesh.destroy());
+  stage.onDispose(() => cube.mesh.destroy());
   return stage.dispose;
 };
 

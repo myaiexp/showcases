@@ -155,5 +155,5 @@ export function later(stage: Stage, fn: () => void, ms = 150): void {
   const t = setTimeout(() => {
     if (!stage.disposed) fn();
   }, ms);
-  stage.own(() => clearTimeout(t));
+  stage.onDispose(() => clearTimeout(t));
 }

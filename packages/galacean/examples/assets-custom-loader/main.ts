@@ -71,7 +71,7 @@ function pyramid(layers: number): VoxelFile {
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'Each change writes a new voxel file (a blob) and loads it through the custom loader.' });
   const { engine, root } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   lit(stage, [0, 5, 16], [0, 1.2, 0]);
   const info = panel(stage, 'bl');
   let current: Entity | undefined;

@@ -42,7 +42,7 @@ const mount: Mount = async (el, ctx) => {
     button(w.stage.bar, 'detachCamera(Camera)', detach);
   }
   tick(w.root, () => out.text(lines()));
-  w.stage.own(detach);
+  w.stage.onDispose(detach);
   return w.stage.dispose;
 };
 

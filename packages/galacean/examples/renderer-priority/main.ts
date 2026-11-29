@@ -30,7 +30,7 @@ const mount: Mount = async (el, ctx) => {
     apply(first);
     button(stage.bar, 'Swap priorities', () => apply((first = !first)));
   }
-  stage.own(() => panes.forEach((p) => p.mesh.destroy()));
+  stage.onDispose(() => panes.forEach((p) => p.mesh.destroy()));
   return stage.dispose;
 };
 

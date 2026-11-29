@@ -19,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
   const holder = stage.bar ?? el.appendChild(document.createElement('div'));
   holder.hidden = !stage.bar;
   holder.append(input);
-  stage.own(() => (stage.bar ? input.remove() : holder.remove()));
+  stage.onDispose(() => (stage.bar ? input.remove() : holder.remove()));
 
   const spec: Spec = {
     width: 420,

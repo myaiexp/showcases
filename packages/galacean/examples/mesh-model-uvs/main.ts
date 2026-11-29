@@ -34,7 +34,7 @@ const mount: Mount = async (el, ctx) => {
   const renderer = entity.addComponent(MeshRenderer);
   renderer.mesh = mesh;
   renderer.setMaterial(material);
-  stage.own(() => {
+  stage.onDispose(() => {
     mesh.destroy();
     texture.destroy();
   });

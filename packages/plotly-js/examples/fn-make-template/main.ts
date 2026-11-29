@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
     source.className = stage.div.className;
     source.style.height = stage.div.style.height;
     row.prepend(source);
-    stage.own(() => Plotly.purge(source));
+    stage.onDispose(() => Plotly.purge(source));
   }
 
   const figure = {

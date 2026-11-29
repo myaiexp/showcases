@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
   const w = await world(el, ctx, { camera: [0, 5, 9], target: [0, 0.5, 0], floor: { w: 16, d: 8 }, hint: 'The halo is a second shape on the same collider, with isTrigger = true.' });
   const events = eventLog(w.stage, 6, 'tr');
   log = (m) => events.log(m);
-  w.stage.own(() => (log = () => {}));
+  w.stage.onDispose(() => (log = () => {}));
   const posts = [0.9, -0.1].map((z, i) => {
     const p = wall(w.root, [1.5 + i * 3.5, 0.8, z], [0.6, 1.6, 0.6], PALETTE.blue, `post ${i + 1}`);
     p.entity.addComponent(Post);

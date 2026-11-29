@@ -5,7 +5,7 @@ import { paint } from './textures.ts';
 
 const made = new Set<string>();
 
-/** A blob URL that is revoked by `releaseUrls()` (call it from stage.own). */
+/** A blob URL that is revoked by `releaseUrls()` (call it from stage.onDispose). */
 function track(url: string): string {
   made.add(url);
   return url;

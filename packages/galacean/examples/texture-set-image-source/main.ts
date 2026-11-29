@@ -37,7 +37,7 @@ const mount: Mount = async (el, ctx) => {
     apply(false);
     checkbox(stage.bar, 'flipY', false, apply);
   }
-  stage.own(() => {
+  stage.onDispose(() => {
     renderer.mesh.destroy();
     texture.destroy();
   });

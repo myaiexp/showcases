@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
   const sibling = new Marker({ element: badge('Paris', '#4ecdc4') }).setLnglat({ lng: PLACES[2]?.lng ?? 2, lat: PLACES[2]?.lat ?? 48 });
   scene.addMarker(marker);
   scene.addMarker(sibling);
-  stage.own(() => {
+  stage.onDispose(() => {
     marker.remove();
     sibling.remove();
   });

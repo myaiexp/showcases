@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
   const frame = document.createElement('div');
   frame.style.cssText = 'position:absolute;z-index:4;border:2px dashed #ffd166;background:rgba(255,209,102,.12);pointer-events:none';
   stage.container.append(frame);
-  stage.own(() => frame.remove());
+  stage.onDispose(() => frame.remove());
   const out = stage.readout();
 
   stage.every(250, (i) => {

@@ -15,7 +15,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   // An 8x8 texture of 2x2-texel squares: coarse enough that nearest and linear look different
   const texture = device.createTexture2D('rgba8unorm', 8, 8)!;
   texture.update(checkerPixels(8, 2, [250, 230, 160], [50, 70, 120]), 0, 0, 8, 8);
-  stage.own(() => texture.dispose());
+  stage.onDispose(() => texture.dispose());
 
   const quad = quadGeometry(device, 3);
   const { program, group0, group1 } = texturedProgram(device);

@@ -56,7 +56,7 @@ const mount: Mount = async (el, ctx) => {
   const renderer = entity.addComponent(MeshRenderer);
   renderer.setMaterial(material);
   spin(entity, [15, 35, 0]);
-  stage.own(() => {
+  stage.onDispose(() => {
     flat.destroy();
     smooth.destroy();
   });

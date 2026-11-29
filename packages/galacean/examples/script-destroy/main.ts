@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
   lit(stage, [0, 1.5, 6]);
   const log = eventLog(stage, 9);
   sink = (m) => log.log(m);
-  stage.own(() => (sink = () => {}));
+  stage.onDispose(() => (sink = () => {}));
   let cube: Entity | undefined;
   let script: Mortal | undefined;
   let stage2 = 0;

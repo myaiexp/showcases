@@ -65,7 +65,7 @@ export interface Loaded {
 /** WAV bytes -> blob URL -> `AssetType.Audio`, the way the docs load audio; the URL is revoked afterwards. */
 export async function loadClip(stage: Stage, samples: Float32Array, rate = RATE): Promise<Loaded> {
   const url = URL.createObjectURL(new Blob([wavBytes(samples, rate) as BlobPart], { type: 'audio/wav' }));
-  stage.own(() => URL.revokeObjectURL(url));
+  stage.onDispose(() => URL.revokeObjectURL(url));
   const clip = await stage.engine.resourceManager.load<AudioClip>({ url, type: AssetType.Audio });
   return { clip, samples };
 }

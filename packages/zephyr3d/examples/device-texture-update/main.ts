@@ -15,7 +15,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   const texture = device.createTexture2D('rgba8unorm', size, size, {
     samplerOptions: { magFilter: 'nearest', minFilter: 'nearest', mipFilter: 'none', addressU: 'clamp', addressV: 'clamp' },
   })!;
-  stage.own(() => texture.dispose());
+  stage.onDispose(() => texture.dispose());
   const clearTexture = (): void => {
     const dark = new Uint8Array(new ArrayBuffer(size * size * 4));
     for (let i = 0; i < size * size; i++) dark.set([12, 16, 26, 255], i * 4);

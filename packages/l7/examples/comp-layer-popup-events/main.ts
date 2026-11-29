@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   const flash = eventBoard(stage.container, ['open', 'close', 'show', 'hide']);
   const popup = addPopup(stage, scene, new LayerPopup({ items: [{ layer, fields: ['name', 'pop'] }], trigger: 'click' }));
   for (const name of ['open', 'close', 'show', 'hide']) popup.on(name, () => flash(name));
-  stage.own(() => popup.removeAllListeners());
+  stage.onDispose(() => popup.removeAllListeners());
   const out = stage.readout();
   if (out) out.textContent = 'Click a dot to open the bubble, then use the buttons.';
   if (stage.bar) {

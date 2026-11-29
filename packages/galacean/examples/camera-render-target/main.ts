@@ -9,7 +9,7 @@ const mount: Mount = async (el, ctx) => {
   floor(root, engine, 0, 14);
   const colorTexture = new Texture2D(engine, 512, 512);
   const target = new RenderTarget(engine, 512, 512, colorTexture);
-  stage.own(() => {
+  stage.onDispose(() => {
     target.destroy();
     colorTexture.destroy();
   });

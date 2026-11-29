@@ -78,21 +78,21 @@ type Control = Parameters<Scene['addControl']>[0];
 /** scene.addControl(control), with its removal registered on the stage; returns the control. */
 export function addControl<C extends Control>(stage: Stage, scene: Scene, control: C): C {
   scene.addControl(control);
-  stage.own(() => scene.removeControl(control));
+  stage.onDispose(() => scene.removeControl(control));
   return control;
 }
 
 /** scene.addPopup(popup), closed again on dispose. */
 export function addPopup<P extends IPopup>(stage: Stage, scene: Scene, popup: P): P {
   scene.addPopup(popup);
-  stage.own(() => popup.remove());
+  stage.onDispose(() => popup.remove());
   return popup;
 }
 
 /** scene.addMarker(marker), removed again on dispose. */
 export function addMarker<M extends IMarker>(stage: Stage, scene: Scene, marker: M): M {
   scene.addMarker(marker);
-  stage.own(() => marker.remove());
+  stage.onDispose(() => marker.remove());
   return marker;
 }
 

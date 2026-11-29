@@ -12,7 +12,7 @@ import type { Entity } from '@galacean/engine';
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'One load, as many instances as you like.' });
   const { engine, root, scene } = stage;
-  stage.own(releaseUrls);
+  stage.onDispose(releaseUrls);
   lit(stage, [0, 2, 8]);
   scene.ambientLight = await loadStudioEnv(engine);
   const info = panel(stage, 'bl');

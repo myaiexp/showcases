@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
   const host = stage.canvas.parentElement!;
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   host.append(label);
-  stage.own(() => label.remove());
+  stage.onDispose(() => label.remove());
   const screen = new Vector3();
   tick(ball, (_dt, t) => {
     ball.transform.setPosition(Math.sin(t * 0.9) * 3, Math.sin(t * 1.7) * 0.6, Math.cos(t * 0.9) * 2);

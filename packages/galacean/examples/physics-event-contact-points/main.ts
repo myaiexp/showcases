@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
     count = collision.getContacts(contacts);
     shown = 0.5;
   };
-  w.stage.own(() => (hit = () => {}));
+  w.stage.onDispose(() => (hit = () => {}));
   const origin = new Vector3();
   const vector = new Vector3();
   tick(w.root, (dt) => {

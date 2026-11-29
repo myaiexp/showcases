@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   side.textContent =
     "a box outside the view (a binding with its own element lands here)";
   if (!stage.preview) el.append(side);
-  stage.own(() => side.remove());
+  stage.onDispose(() => side.remove());
 
   const make = (mode: Mode): Spec => {
     const config: Config = { events: { bind: mode } };

@@ -46,7 +46,7 @@ const mount: Mount = async (el, ctx) => {
     const shown = stage.preview ? ['1.6.2', '1.5.9', '1.6.0', '2.0.0'][Math.floor(t / 2) % 4]! : toolkit;
     info.text(`version = "${version}"\n${check(shown)}`);
   });
-  stage.own(() => material.baseTexture?.destroy(true));
+  stage.onDispose(() => material.baseTexture?.destroy(true));
   return stage.dispose;
 };
 

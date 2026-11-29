@@ -1,7 +1,7 @@
 // PhysicsShapeContainer robot versus a single box shape
 import { MeshBuilder, PhysicsBody, PhysicsMotionType, PhysicsShapeBox, PhysicsShapeContainer, PhysicsShapeSphere, Quaternion, TransformNode, Vector3 } from '@babylonjs/core';
 import type { Mount } from '@/types.ts';
-import { createPhysicsStage, paint, staticFloor } from '../../shared/physicsStage.ts';
+import { createPhysicsStage, paint, staticFloor } from '../../shared/physics-stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const ps = await createPhysicsStage(el, ctx, { camera: { radius: 15, beta: 1.15, target: new Vector3(0, 2, 0) } });

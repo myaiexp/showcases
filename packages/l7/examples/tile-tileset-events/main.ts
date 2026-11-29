@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
     const onFinish = (): void => { finishes++; show('tiles-load-finished'); };
     tileSet.on('tiles-load-start', onStart);
     tileSet.on('tiles-load-finished', onFinish);
-    stage.own(() => { tileSet.off('tiles-load-start', onStart); tileSet.off('tiles-load-finished', onFinish); });
+    stage.onDispose(() => { tileSet.off('tiles-load-start', onStart); tileSet.off('tiles-load-finished', onFinish); });
   });
   // Moving the map is what asks for new tiles.
   drift(stage, scene, [12, 47], 8);

@@ -46,7 +46,7 @@ const mount: Mount = async (el, ctx) => {
     dab(N / 2 + Math.cos(a) * r, N / 2 + Math.sin(a) * r);
     if (r < 0.5 && t > 1) texture.setPixelBuffer(blank);
   });
-  stage.own(() => {
+  stage.onDispose(() => {
     renderer.mesh.destroy();
     texture.destroy();
   });

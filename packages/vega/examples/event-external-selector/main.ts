@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
   const less = button(holder, 'Less', () => undefined);
   more.id = `vega-more-${id}`;
   less.className = `vega-less-${id}`;
-  stage.own(() => {
+  stage.onDispose(() => {
     more.remove();
     less.remove();
     if (!stage.bar) holder.remove();

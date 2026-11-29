@@ -15,7 +15,7 @@ export default zephyrExample(import.meta.url, async (stage) => {
   const texture = device.createCubeTexture('rgba8unorm', size, {
     samplerOptions: { magFilter: 'nearest', minFilter: 'linear', mipFilter: 'linear' },
   })!;
-  stage.own(() => texture.dispose());
+  stage.onDispose(() => texture.dispose());
   const faces: [CubeFace, [number, number, number]][] = [
     [CubeFace.PX, [235, 80, 70]],
     [CubeFace.NX, [120, 30, 30]],

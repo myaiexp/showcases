@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
   const strip = document.createElement('div');
   strip.style.cssText = 'position:absolute;left:6px;bottom:6px;z-index:4;display:flex;gap:4px;pointer-events:none';
   stage.container.append(strip);
-  stage.own(() => strip.remove());
+  stage.onDispose(() => strip.remove());
   const exporter = addControl(
     stage,
     scene,
