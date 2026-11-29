@@ -1,0 +1,18 @@
+{
+  "license": "MIT (repo LICENSE covers the docs site source and the library)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/yiliansource/party-js",
+      "ref": "v3.0.0",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "docs/src/content/docs/**/*.mdx",
+        "api/party.js.d.ts",
+        "src"
+      ]
+    }
+  ]
+}

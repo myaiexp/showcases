@@ -1,0 +1,372 @@
+{
+  "fetched": "2026-11-29T02:44:47.026Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/yiliansource/party-js",
+      "ref": "v3.0.0",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "docs/src/content/docs/**/*.mdx",
+        "api/party.js.d.ts",
+        "src"
+      ],
+      "commit": "17229a1d6ce1d65300dbb12d76184921d1810350"
+    }
+  ],
+  "files": {
+    "repo/api/party.js.d.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/api/party.js.d.ts",
+      "sha256": "6cf76d9ae8edb98f2bc3fbb3ba20c1c1c9945a68a9292b44ec362ecf1e1132b7"
+    },
+    "repo/docs/src/content/docs/concepts/behaviors.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/concepts/behaviors.mdx",
+      "sha256": "ab20c7fe1edf1a9f33ee6df504e877cda2e038af11d36810e00a334e55118ec8"
+    },
+    "repo/docs/src/content/docs/concepts/colors-lighting.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/concepts/colors-lighting.mdx",
+      "sha256": "d62b856fb8571a055fd29a4a724b6e7568751903a59ff36273e604056842027e"
+    },
+    "repo/docs/src/content/docs/concepts/effects.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/concepts/effects.mdx",
+      "sha256": "c573b652f308ad576a91784abf7dfc9b39cbc0cc3b318e5cbcf5dcb52df7b311"
+    },
+    "repo/docs/src/content/docs/concepts/samplers.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/concepts/samplers.mdx",
+      "sha256": "6ae93fdaf4c74d1bb272ca6a7b6dcce293b355f2e68d44498c2ab569a789aad3"
+    },
+    "repo/docs/src/content/docs/concepts/shapes.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/concepts/shapes.mdx",
+      "sha256": "35601a06d2e8f64b905ab80834128ed84109b668bde607cd57fe066250898f67"
+    },
+    "repo/docs/src/content/docs/effects/confetti.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/effects/confetti.mdx",
+      "sha256": "74f873deab6ed63f2b7271fa63a7d601a8bc8aad0a8ccb68bf4928aac8cae0c9"
+    },
+    "repo/docs/src/content/docs/effects/sparkles.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/effects/sparkles.mdx",
+      "sha256": "e45a00800565dc8b2edc647b39aa515a8ce9fadc97e1b70d8e4a5da686fcc93c"
+    },
+    "repo/docs/src/content/docs/guides/custom-effects.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/guides/custom-effects.mdx",
+      "sha256": "deae533c00f46b39b6078f4ff541c1b708bb1f64e71e670dd069ec62192ba037"
+    },
+    "repo/docs/src/content/docs/index.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/index.mdx",
+      "sha256": "6bb77a8ed966cb2f23d417301151eb30e651ce4319e9301caa8c8542a82828b8"
+    },
+    "repo/docs/src/content/docs/installation.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/installation.mdx",
+      "sha256": "aed60c8b876361d9eb8dd0a9fa2612c8997e8b7d1b5a0c61b29b8a7008e610cb"
+    },
+    "repo/docs/src/content/docs/introduction.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/introduction.mdx",
+      "sha256": "28bad88dca4d4c668664bf872754dc628b036a1fedb614ea273916a07a3fe983"
+    },
+    "repo/docs/src/content/docs/migrating-from-v2.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/migrating-from-v2.mdx",
+      "sha256": "adbb1bda8ee82f6da4c95c817bf0179ed45c525293b20b025d297558a40fb987"
+    },
+    "repo/docs/src/content/docs/quickstart.mdx": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/docs/src/content/docs/quickstart.mdx",
+      "sha256": "7c8de67c88cbc165115c8075342919541cf0f242488b0b2d4c2c3f61f1584985"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/LICENSE",
+      "sha256": "f4ec9b3868329057d190c915cec2690190772bea204611def4c3cee8d30b7b81"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/README.md",
+      "sha256": "7cff9ee8cd79c673426392a987cbfbb6d3e9f25b026be5bd61759b4bb38d8dee"
+    },
+    "repo/src/behavior/behavior.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/behavior.ts",
+      "sha256": "1944caac03d3d2629c265e98b49894f9cf1388a1e24c421185082ce44463cc2f"
+    },
+    "repo/src/behavior/drag.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/drag.ts",
+      "sha256": "7421f72b9b2d04dd01d2216a8b3299194bb3cedcd65bd7d0b679da126814aafa"
+    },
+    "repo/src/behavior/easing.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/easing.ts",
+      "sha256": "88b32382511703adb94cb5b41243703a5e4ec501ae3d11d7a35a37e498760512"
+    },
+    "repo/src/behavior/envelope.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/envelope.ts",
+      "sha256": "15cf4f7b5ad936cf2bd89b06f182f8e3c01955f90cc5f61d316757a58c6bfb29"
+    },
+    "repo/src/behavior/fade.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/fade.ts",
+      "sha256": "3fd666c68f048cd2040bddae726f558828b0161355dfdd4df11962483d374332"
+    },
+    "repo/src/behavior/gravity.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/gravity.ts",
+      "sha256": "dcb54224c8a39073a55d9a0c97a3417cca1162bd8f71bac7255455a61d0c832f"
+    },
+    "repo/src/behavior/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/index.ts",
+      "sha256": "d3628eddb490419808895c333367a5bfe8c75beea2b844aa284f37fc1f48b930"
+    },
+    "repo/src/behavior/scale.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/scale.ts",
+      "sha256": "502b4c1686fa01703a4e8978a86b12a78669472f6c4ebb810ce8a1f64775db8f"
+    },
+    "repo/src/behavior/twinkle.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/behavior/twinkle.ts",
+      "sha256": "d439a4258b7fc8681be39c4e8f157999bc82281f0f02dc61e30d3edf7a803f17"
+    },
+    "repo/src/color/color.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/color/color.ts",
+      "sha256": "bce9516ef4f6f7e5212e3a1bbe62aede5361e0f400f5b9bd4a0d4f602b55ba15"
+    },
+    "repo/src/color/format.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/color/format.ts",
+      "sha256": "f9aa2604bdd9bef222daed67e64567aedc99499653a491d1eab826bafcb418e4"
+    },
+    "repo/src/color/gradient.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/color/gradient.ts",
+      "sha256": "e04b5de798b353d8027a9c963114bdcf983f9e115cbe5006c134e81a38395de6"
+    },
+    "repo/src/color/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/color/index.ts",
+      "sha256": "dc9351920774b2937d0cd7897d945ce48b7574f3d2237ce3b3879c40ce20d164"
+    },
+    "repo/src/color/oklch.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/color/oklch.ts",
+      "sha256": "50ba1a1b942575b04f80449fccc7368aebb775491a7dd69f50b239dd83e4c50c"
+    },
+    "repo/src/color/parse.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/color/parse.ts",
+      "sha256": "b845f570f42e5826cdb31a332248f2a8df8741cab0b000bf7ce976d267940bec"
+    },
+    "repo/src/effects/burst.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/burst.ts",
+      "sha256": "b14a622b20bce09d8b3f1dc73e29ee561b3fd1fe4baf09907b1f9fdc28f53b7b"
+    },
+    "repo/src/effects/confetti.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/confetti.ts",
+      "sha256": "163bf524ad3900264b25106ecc9fac472ccd3a88b8b8b2782b211d3c81d3c7dc"
+    },
+    "repo/src/effects/effect.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/effect.ts",
+      "sha256": "7965e9145b9819e4f7fab45dd2f6fa992ede950be5a612a8e4af2de8f999e83c"
+    },
+    "repo/src/effects/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/index.ts",
+      "sha256": "f5adc2959d66efddf6ee94f896c6890d86decdb24c078ae5febc09d55aea1a2d"
+    },
+    "repo/src/effects/motion.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/motion.ts",
+      "sha256": "8e1e3466648c9fb2201be25554facfd7fb34ca52f62dc4a247ac65767c8c4b58"
+    },
+    "repo/src/effects/options.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/options.ts",
+      "sha256": "d1bd96769d7b82b88febff240fdc44c84743a94e5d0ab9b1aca5afef22f939a0"
+    },
+    "repo/src/effects/sparkles.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/sparkles.ts",
+      "sha256": "ba247b9408fe87027d55400611cc56523cbb5b4972dcb00ec102e709dc419c9b"
+    },
+    "repo/src/effects/target.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/effects/target.ts",
+      "sha256": "1fde490dec58e0f8a652419265cc28cc486d9e833f0e901bda61cebb7bf5ce65"
+    },
+    "repo/src/emitter/emitter.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/emitter/emitter.ts",
+      "sha256": "820b494e066e44ec9279bb7df637065f5f75317d9b802e7f9c9bbd4bbbd2ec5e"
+    },
+    "repo/src/emitter/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/emitter/index.ts",
+      "sha256": "16886bc9a4d64f9fde3e9e905738e029668ecfedbd01599e5eee52022d50ef42"
+    },
+    "repo/src/emitter/live.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/emitter/live.ts",
+      "sha256": "50abcf3920681091e5a789176cc614e2836321563317f7863ef7e48c7bdd99dc"
+    },
+    "repo/src/emitter/schedule.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/emitter/schedule.ts",
+      "sha256": "fea65425d88367cd38a68d13f7d497c68fbde6ab2f87f076628baf1b7b45781f"
+    },
+    "repo/src/emitter/shape.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/emitter/shape.ts",
+      "sha256": "318977cd8762b708c405b1efbf9c17fe0a74e3d1bd7018b860bb2c3474571edc"
+    },
+    "repo/src/emitter/spawn.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/emitter/spawn.ts",
+      "sha256": "86ab0ad6310dd4cbacb718ac1bea5aa0bb127569e7ebcbe0f161cccafd83b826"
+    },
+    "repo/src/errors.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/errors.ts",
+      "sha256": "ab43fbdb4c51c59a4b8a07829c5556c3edb230e1898f4cf7f8b3570edfb902aa"
+    },
+    "repo/src/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/index.ts",
+      "sha256": "408e78c6f1811f4342fe7666d7c3fd46a8dd565c96e104d445b82df0f4b04915"
+    },
+    "repo/src/math/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/math/index.ts",
+      "sha256": "40c94010f11dfd1b3dfb7521582cfc653fb35c4f10b20ab5635841528be03d53"
+    },
+    "repo/src/math/quat.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/math/quat.ts",
+      "sha256": "874dc0c25387f24aa2f8e29635e8a0a9f6bb3a8e41047f223501bf91297be431"
+    },
+    "repo/src/math/scalar.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/math/scalar.ts",
+      "sha256": "e6fde31bfce1fa3a86ed0a3fb9c93f42a84030a57a126480fabf89ea7a44fb0f"
+    },
+    "repo/src/math/vec2.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/math/vec2.ts",
+      "sha256": "576b8a6ba9b8f17091c69e87f0a61e9ee8a504db6efedf7bfa48f8478c1b0512"
+    },
+    "repo/src/math/vec3.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/math/vec3.ts",
+      "sha256": "06234e26d59a63640a32b06404804c35d23d3be285b52eb5ebf1882607b8318b"
+    },
+    "repo/src/particle/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/particle/index.ts",
+      "sha256": "6df44881e369a11905e15f193688774b090be1ad1ea014fcdec5b15a69eea58a"
+    },
+    "repo/src/particle/lifecycle.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/particle/lifecycle.ts",
+      "sha256": "818123b18f26250d8650edc1e250880329a510622b4b6ecfdd102c7675250334"
+    },
+    "repo/src/particle/particle.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/particle/particle.ts",
+      "sha256": "6334a5d72eb83068622d9ebbef3c395930a7ad2e4153bea3dae6a1cca8b11af2"
+    },
+    "repo/src/physics/integrate.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/physics/integrate.ts",
+      "sha256": "8aa53fdf74222e71f8897f8e9ca68b0f54bcd7a0eb344b1404f7482851531460"
+    },
+    "repo/src/physics/loop.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/physics/loop.ts",
+      "sha256": "59ce6505b66536df25bd2f4ccc4c77db426a8d3a822d62f6165984f552726f59"
+    },
+    "repo/src/random/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/random/index.ts",
+      "sha256": "e9412dec02322f2465f12d475a138dca1582c96c981c677e63359d623de5c792"
+    },
+    "repo/src/random/rng.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/random/rng.ts",
+      "sha256": "f42e63c180434b876a645f465315b305f428aa51b3ae70c109fed154d36d3d4c"
+    },
+    "repo/src/render/canvas.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/canvas.ts",
+      "sha256": "12ba3a9c27d915e5b43c973609595599289a1eefd8dd250a6e0d282ce9ded177"
+    },
+    "repo/src/render/drawCommand.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/drawCommand.ts",
+      "sha256": "b6daafb0fca6c0c440fa9e8d71b26e05e217253b485d611da4bef7a3021dab20"
+    },
+    "repo/src/render/frame.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/frame.ts",
+      "sha256": "44ba5e08e9f63b45662395271974fa7216a275284775b957cc8b0d9e0b5a8549"
+    },
+    "repo/src/render/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/index.ts",
+      "sha256": "542b379690704bcfb5d436f300eeca57affd5f00f223cd609afe2d67418d5c0b"
+    },
+    "repo/src/render/lighting.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/lighting.ts",
+      "sha256": "338f779d74c430eaa907a24442bae28e0d3617e397cc333a9fd2833b6b7a7323"
+    },
+    "repo/src/render/loop.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/loop.ts",
+      "sha256": "f5006213108218e8fab17621521e64acbf7bb5080375464a383aa63701da8336"
+    },
+    "repo/src/render/projection.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/projection.ts",
+      "sha256": "985d1ef5f528f0412b80b64df4d1fe0901a0102d17d3a4d0eecb1ef633cfbdd8"
+    },
+    "repo/src/render/surface.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/render/surface.ts",
+      "sha256": "fc77c9cdc195898231ed7444609af502b18462e65454f8affcf893581b9c3a5a"
+    },
+    "repo/src/samplers/color.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/color.ts",
+      "sha256": "00e8ae05806318758f139f374417a201e534b62884954de12132496600aaf076"
+    },
+    "repo/src/samplers/cone.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/cone.ts",
+      "sha256": "486204805b8e1c300154f51b213d0537885fa4f01d657f93f560bca79fc4015b"
+    },
+    "repo/src/samplers/helpers.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/helpers.ts",
+      "sha256": "449771a15e4c9efece55dfda2717453d5dffe0cb25d9bc2bae982ef1d47c5a9e"
+    },
+    "repo/src/samplers/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/index.ts",
+      "sha256": "9d7e896aa1e2c4dcc81d9024914ed2a1289f3b9421ba30a2c5993526c086b67a"
+    },
+    "repo/src/samplers/numeric.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/numeric.ts",
+      "sha256": "86027f01382101dce7fdfb206909b23072718dcbda1bcf2d8762bfb138d27fc4"
+    },
+    "repo/src/samplers/pick.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/pick.ts",
+      "sha256": "8c35efcea5fb683b938986dc251c407f4d0591416f48f243210ffe70477a549d"
+    },
+    "repo/src/samplers/quat.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/quat.ts",
+      "sha256": "9c3ff02d4246b446422b554f9ef8b4d1b17b43abbc5cd17abab19e01c36b284d"
+    },
+    "repo/src/samplers/types.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/types.ts",
+      "sha256": "98466657436cec81eed4cfd1969923cde22b16eb279352fa1fa9e31ac5f36ded"
+    },
+    "repo/src/samplers/vec3.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/samplers/vec3.ts",
+      "sha256": "e521678ff9d40b7de96534e7623ccf3dcb387bc27948919e51a169aba6528b12"
+    },
+    "repo/src/shapes/cache.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/cache.ts",
+      "sha256": "112505c6d09f9360f14c11ef40ead18e7db59a7660ba14fa36bb7ba6ce50678c"
+    },
+    "repo/src/shapes/circle.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/circle.ts",
+      "sha256": "73ed040ec9be3eeeffce6622bf47a2d183e986771c220edfc51725ad57c0523a"
+    },
+    "repo/src/shapes/image.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/image.ts",
+      "sha256": "7e69fe987ebd6604cbb9b9e3140c36f0b6b837ed07b750b06520fb05b44b24a6"
+    },
+    "repo/src/shapes/index.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/index.ts",
+      "sha256": "22f9ea8eae49ef0173cdcef53d692dbafa7766c66fc1fdd90c4b6e0a19ff0794"
+    },
+    "repo/src/shapes/polygon.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/polygon.ts",
+      "sha256": "727362bf28f943d471d25c642c84d7ba364ba646349526ce754412febd3dcfe6"
+    },
+    "repo/src/shapes/shape.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/shape.ts",
+      "sha256": "1d695ead51a62ba92e545dc50c22523ad18121e018b2f3429b50edd70ab9d71d"
+    },
+    "repo/src/shapes/square.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/square.ts",
+      "sha256": "51e62bd34228a2d03a3a2eed09ec852d848dbdab1b7d66d17174cc32e89ccc35"
+    },
+    "repo/src/shapes/star.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/star.ts",
+      "sha256": "0cdf642f74a82671d1c5129b3f6e284f3e96a8c4bd838734c89e095f4564ab7b"
+    },
+    "repo/src/shapes/text.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/text.ts",
+      "sha256": "83bf5729e31b666b108a2fe8018303a44dd89a45467f01964a1a6d88a850b403"
+    },
+    "repo/src/shapes/utils.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/utils.ts",
+      "sha256": "ab023e38da1d19a221c7bcda8a7edca2d0cb3853e216e6e571be5ca0d8a3b35a"
+    },
+    "repo/src/shapes/validate.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/shapes/validate.ts",
+      "sha256": "e3040472d74d75d010fcfcf78f9118333cd8b86f6cdf3bb6714ec0e40467cdbe"
+    },
+    "repo/src/simulation/step.ts": {
+      "url": "https://github.com/yiliansource/party-js/blob/17229a1d6ce1d65300dbb12d76184921d1810350/src/simulation/step.ts",
+      "sha256": "aa901a2d6cefa69f2b8cebc2462a6e9be72be1059d2b7c8b526c40fde6315d7b"
+    }
+  }
+}

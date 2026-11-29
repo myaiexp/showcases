@@ -521,6 +521,9 @@ importers:
       paper:
         specifier: 0.17.0
         version: 0.17.0
+      party-js:
+        specifier: 3.0.0
+        version: 3.0.0
       pixi.js:
         specifier: ^8.23.0
         version: 8.23.0
@@ -5338,6 +5341,9 @@ packages:
 
   parse5@7.3.0:
     resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
+
+  party-js@3.0.0:
+    resolution: {integrity: sha512-kCfF4eqiOoX7HRWlHIEVJVEqzGbKM/94cvsFo0vHr4PYffNduWcHi6BI21PQ9Smpp5McJDtApxDHj8Uz1TIUCw==}
 
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
@@ -12198,6 +12204,8 @@ snapshots:
     dependencies:
       entities: 6.0.1
     optional: true
+
+  party-js@3.0.0: {}
 
   path-browserify@1.0.1: {}
 
