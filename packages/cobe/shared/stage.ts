@@ -1,4 +1,4 @@
-// Shared cobe stage: sized globe canvases, unique ids, a frame loop, full cleanup
+// Shared cobe stage: sized globe canvases, unique ids, a frame loop, full cleanup (lifecycle from src/stage)
 //
 // Traps found while building the gallery against cobe 2.0.1 (add to this list):
 // - There is no render loop and no `onRender` (the README's Quick Start still shows the v1
@@ -43,6 +43,7 @@
 //   The shader decodes dot indexes only up to 32767, and dots are numbered from the north pole,
 //   so past 32768 samples the land vanishes south of a band: at 100000 only the top third has land.
 // - Cards have no pointer: drag examples animate what a drag would do.
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import type { Globe } from 'cobe';
 
@@ -94,11 +95,14 @@ export interface Stage extends Pane {
   release(globe: Globe): void;
   /** Calls `frame(dt, t)` every animation frame (seconds) until dispose. */
   loop(frame: (dt: number, t: number) => void): void;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
-  /** Calls `fn` once after `ms`, unless disposed first. */
-  after(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
+  /** Calls `fn` once after `ms`, unless disposed first. Returns a cancel. */
+  after(ms: number, fn: () => void): () => void;
   onDispose(fn: () => void): void;
+  /** Aborts on dispose: pass it to listeners and fetches. */
+  readonly signal: AbortSignal;
+  readonly disposed: boolean;
   dispose(): void;
 }
 
@@ -161,11 +165,14 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     box.append(bar);
   }
 
-  let raf = 0;
-  const timers: number[] = [];
-  const disposers: (() => void)[] = [];
   const owned = new Map<Globe, () => void>();
-  let disposed = false;
+  const life = createLifecycle({ label: 'cobe', parent: ctx.signal });
+  // Registered first, so it runs last: the example's own cleanups, then the globes, then the box.
+  life.onDispose(() => {
+    for (const free of owned.values()) free();
+    owned.clear();
+    box.remove();
+  });
 
   const stage: Stage = {
     ...panes[0]!,
@@ -177,15 +184,22 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     preview,
     bar,
     box,
+    signal: life.signal,
+    get disposed() {
+      return life.disposed;
+    },
     id: (name) => `${prefix}-${name}`,
     own(globe, pane = panes[0]!) {
       // createGlobe appended its visibility <style> to <head> synchronously, just now.
       const style = document.head.lastElementChild;
       if (style instanceof HTMLStyleElement) dedupeText(style);
-      owned.set(globe, () => {
+      const free = (): void => {
         globe.destroy();
-        freeCanvas(pane, !disposed);
-      });
+        freeCanvas(pane, !life.disposed);
+      };
+      // A mount that awaited can get here after unmount: free it at once.
+      if (life.disposed) queueMicrotask(free);
+      else owned.set(globe, free);
       return globe;
     },
     release(globe) {
@@ -194,41 +208,15 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       free?.();
     },
     loop(frame) {
-      let last = performance.now();
-      const start = last;
-      const tick = (now: number): void => {
-        if (disposed) return;
-        const dt = Math.min(0.1, (now - last) / 1000);
-        last = now;
-        frame(dt, (now - start) / 1000);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+      // life.frame gives (t ms, dt s) unclamped, the first dt 0: swap the args, clamp dt.
+      const start = performance.now();
+      life.frame((t, dt) => frame(Math.min(0.1, dt), (t - start) / 1000));
     },
-    every(ms, fn) {
-      timers.push(window.setInterval(fn, ms));
-    },
-    after(ms, fn) {
-      timers.push(window.setTimeout(fn, ms));
-    },
-    onDispose(fn) {
-      disposers.push(fn);
-    },
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      for (const t of timers) {
-        clearInterval(t);
-        clearTimeout(t);
-      }
-      for (const fn of disposers.splice(0)) fn();
-      for (const free of owned.values()) free();
-      owned.clear();
-      box.remove();
-    },
+    every: life.every,
+    after: life.after,
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
   return stage;
 }
 
