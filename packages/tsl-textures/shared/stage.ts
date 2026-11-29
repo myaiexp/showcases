@@ -1,6 +1,7 @@
 // Shared tsl-textures stage: renderer, scene, lights, orbit camera, panel, cleanup
 import * as THREE from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import './stage.css';
 
@@ -84,7 +85,8 @@ export interface Stage {
 }
 
 export async function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Promise<Stage> {
-  const { preview, signal } = ctx;
+  const { preview } = ctx;
+  const life = createLifecycle({ label: 'tsl-textures', parent: ctx.signal });
   const root = document.createElement('div');
   root.className = preview ? 'tt-stage tt-card' : 'tt-stage tt-full';
   const canvasBox = document.createElement('div');
@@ -116,10 +118,8 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
   canvasBox.append(renderer.domElement);
 
   const owned: { dispose(): void }[] = [];
-  const disposers: (() => void)[] = [];
   const frames: ((t: number, dt: number) => void)[] = [];
   let controls: OrbitControls | null = null;
-  let disposed = false;
 
   const resize = (): void => {
     const { clientWidth: w, clientHeight: h } = canvasBox;
@@ -131,22 +131,28 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
   const observer = new ResizeObserver(resize);
   observer.observe(canvasBox);
 
-  const dispose = async (): Promise<void> => {
-    if (disposed) return;
-    disposed = true;
-    renderer.setAnimationLoop(null);
+  // Abort fires before any cleanup: stop the render loop, observer and orbit first.
+  life.signal.addEventListener('abort', () => {
     observer.disconnect();
     controls?.dispose();
-    for (const fn of disposers.splice(0).reverse()) fn();
-    for (const item of owned.splice(0)) item.dispose();
-    await renderer.dispose();
-    root.remove();
-  };
+  });
 
   await renderer.init();
-  if (signal.aborted) {
-    await dispose();
-    throw signal.reason ?? new DOMException('Unmounted', 'AbortError');
+  // Registered first, so it runs last: the example's cleanups (newest first), then the owned
+  // items (oldest first), then the renderer. `teardown` settles once the renderer is gone.
+  let teardown: Promise<void> = Promise.resolve();
+  life.onDispose(() => {
+    for (const item of owned.splice(0)) item.dispose();
+    teardown = Promise.resolve(renderer.dispose()).then(() => root.remove());
+    teardown.catch(() => {}); // a caller of dispose() sees it; an abort-driven dispose has none
+  });
+  const dispose = async (): Promise<void> => {
+    life.dispose();
+    await teardown;
+  };
+  if (life.disposed) {
+    await teardown;
+    throw ctx.signal.reason ?? new DOMException('Unmounted', 'AbortError');
   }
   resize();
   if (!preview) {
@@ -154,10 +160,10 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
     controls.enableDamping = true;
   }
 
-  const clock = new THREE.Timer();
+  let began: number | undefined;
   return {
     preview,
-    signal,
+    signal: life.signal,
     scene,
     camera,
     renderer,
@@ -168,13 +174,11 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
       owned.push(item);
       return item;
     },
-    onDispose: (fn) => void disposers.push(fn),
+    onDispose: life.onDispose,
     start: () => {
-      renderer.setAnimationLoop((now) => {
-        clock.update(now);
-        const t = clock.getElapsed();
-        const dt = clock.getDelta();
-        for (const fn of frames) fn(t, dt);
+      life.frame((now, dt) => {
+        began ??= now;
+        for (const fn of frames) fn((now - began) / 1000, dt);
         controls?.update();
         renderer.render(scene, camera);
       });
