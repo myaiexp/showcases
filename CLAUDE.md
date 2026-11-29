@@ -301,6 +301,11 @@ GitHub Pages. No service on the VPS.
   destroys it even before the WASM is ready. Animations come as `data` from `shared/assets.ts` (the player repo's fixtures;
   .lottie files stored unpacked and re-zipped by `shared/zip.ts`) or as Lottie JSON written in code; never `src`. Cards
   drive state machines with `stage.ghost(dotLottie)`. `test/dotlottie-assets.test.ts` plays every asset in Node.
+- party.js (`party-js`): build on `packages/party-js/shared/stage.ts` (`createStage`; traps in `shared/traps.md`). Every
+  effect is `stage.own(confetti(target, { canvas: stage.canvas, … }))` or `createEffect({ canvas: stage.canvas, … })`: without
+  `canvas` it draws on a page-wide top-layer overlay, and a provided canvas animates until its last effect is stopped. Point
+  targets are page coordinates; `measureTarget(t, stage.canvas)` converts. Cards click and move through `stage.ghost`; image
+  shapes use `shared/images.ts`. `test/party-js-offline.test.ts` fails URLs, a missing `canvas` and unowned effects.
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.

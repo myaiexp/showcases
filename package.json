@@ -193,6 +193,7 @@
     "motion": "^14.14.0",
     "papaparse": "^5.7.1",
     "paper": "0.17.0",
+    "party-js": "3.0.0",
     "pixi.js": "^8.23.0",
     "pizzicato": "^0.6.4",
     "playcanvas": "^2.24.1",
