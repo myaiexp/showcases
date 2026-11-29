@@ -1,0 +1,643 @@
+{
+  "fetched": "2026-11-29T05:05:08.471Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/charming-art/charming",
+      "ref": "v0.1.0",
+      "paths": [
+        "README.md",
+        "License",
+        "docs/*.md",
+        "src"
+      ],
+      "commit": "e9aac7db9f5452c6bff4fb514783b4841e020c3a"
+    }
+  ],
+  "files": {
+    "repo/docs/api-index.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/api-index.md",
+      "sha256": "28a65ee365ef1a3bdfbb6115b5e95fb390930e250d3a4cf71757738e698cd574"
+    },
+    "repo/docs/canvas.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/canvas.md",
+      "sha256": "67239c448b7c2756ed97c2a3ad59e9b4eaf0c416fed1c4c744fdf516bd3ce4dc"
+    },
+    "repo/docs/dom.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/dom.md",
+      "sha256": "bdde5408baca029b8d1a4a724b4cb46f470feee238f6f3bb5093e2511db34507"
+    },
+    "repo/docs/flow.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/flow.md",
+      "sha256": "54e50f57dd8748192abd04c989d0274f2573691ba0130127a58b9351ceadd4da"
+    },
+    "repo/docs/get-started.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/get-started.md",
+      "sha256": "c708e28afeb49aa35c623a491ede56961d2e561534aec99b85a549dc90bc17c5"
+    },
+    "repo/docs/index.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/index.md",
+      "sha256": "751bab62496c906e14395752e0593e010c5f97eea427687496321805aba8dedf"
+    },
+    "repo/docs/noise.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/noise.md",
+      "sha256": "aa58fca439e52288a191268c880a8660f5374a29835473a8c0956527e8e88057"
+    },
+    "repo/docs/path.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/path.md",
+      "sha256": "58a64d3a5655bb447b0bbf9d5335755465c166e633198a28d0b72f30ec5b2d18"
+    },
+    "repo/docs/pretext.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/pretext.md",
+      "sha256": "f9641bce90672b667b95e8f230112de11b7956934dcf98ec3109d04e9c91af49"
+    },
+    "repo/docs/process.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/process.md",
+      "sha256": "2676d28f67c904dfd053861abea5060263992e8436196ea8a04a04ed09bd9343"
+    },
+    "repo/docs/scale.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/scale.md",
+      "sha256": "7a788f4c135b4f8f06b3e685d392363b5ef4fe6e8c2f08e6cfa1c6b2fe9356bf"
+    },
+    "repo/docs/shape.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/shape.md",
+      "sha256": "4fb1650f5c0e7dd3e9e3725bf1412203cfdac10e570b635ce15f08f4a9e9b78d"
+    },
+    "repo/docs/terminal.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/terminal.md",
+      "sha256": "271789bb68a27c589ab29246db3aafe01a0872c23d0242db1c835a56971433f9"
+    },
+    "repo/docs/transform.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/transform.md",
+      "sha256": "aa1b3181b35e0540ace6dc30682f95a221ea4a1e7845f26baa6181c8ea76e300"
+    },
+    "repo/docs/vector.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/vector.md",
+      "sha256": "4fdc29d2d98535021828b0231911fcb1f59cc70e4e7130e38f0258f3c953f3ab"
+    },
+    "repo/docs/webgl.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/webgl.md",
+      "sha256": "5cd7381243912226f8b30f8d16eda7033390382e4a2074f5bfa1139dcf069104"
+    },
+    "repo/docs/why-charming.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/docs/why-charming.md",
+      "sha256": "7292ad945a3cb6d9729991ac60a32d3e16c827d56a0a91f782d0c3993958cf0c"
+    },
+    "repo/License": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/License",
+      "sha256": "da7f0edddae86191272bc74082bf388286d7d100cbed73d6e827b386781f4dcd"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/README.md",
+      "sha256": "bb8c937819e7a15a12b3fcd31bcc54b4e9ba61f175bd13e01162652c41597d24"
+    },
+    "repo/src/canvas/context2d.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/context2d.js",
+      "sha256": "43e5de757a3a269a6de5253f41b91945d6f7dcfcda08b928bb8413f3a2659967"
+    },
+    "repo/src/canvas/cssFont.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/cssFont.js",
+      "sha256": "adf63827b52f6059cdee8287362399890842ffc2362f3c6bf680d7658bdc2ad4"
+    },
+    "repo/src/canvas/fillCircle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/fillCircle.js",
+      "sha256": "c5d89b86a67881be40d56936d472f77cf4ab493cff121d0bfc37c2a91e493a83"
+    },
+    "repo/src/canvas/fillEllipse.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/fillEllipse.js",
+      "sha256": "7bfc2677ff1c8f86c89200da70c49cd2e0c560abb77b9570039eab057d454f0f"
+    },
+    "repo/src/canvas/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/index.js",
+      "sha256": "1b3b1133394e8f2875ab60955f017fd5bf779f44f25a864752fc62a808d39609"
+    },
+    "repo/src/canvas/strokeCircle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/strokeCircle.js",
+      "sha256": "ca8c9b4f24ee8de79e3047ec80a3b98550df57d27ff8f2983760d9186cb83041"
+    },
+    "repo/src/canvas/strokeEllipse.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/strokeEllipse.js",
+      "sha256": "94bca4d1d3495d1a8f341f88ad8312778cd07aef2854dde2d32c63144d88b4f9"
+    },
+    "repo/src/canvas/strokeLine.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/canvas/strokeLine.js",
+      "sha256": "0c5ecda11c3e778330f2f5990de7ff53508c2662082258508ea05ff16167195f"
+    },
+    "repo/src/core/attribute/constant.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/attribute/constant.js",
+      "sha256": "e8fca9e7bf70392dc9e2bc81d79ec43bf33dc686502ab685efc18945d03249b4"
+    },
+    "repo/src/core/attribute/glsl.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/attribute/glsl.js",
+      "sha256": "37cbbf7c69d893d7db4790f6035d4413af8a6d9443beb296cf9abeb0e5e0f9ba"
+    },
+    "repo/src/core/canvas/circle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/circle.js",
+      "sha256": "bc9e0a55e0d0d00ab29cfde40122cb36ff5318bbbf00bd5ac5905eee0c783bc5"
+    },
+    "repo/src/core/canvas/clear.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/clear.js",
+      "sha256": "ccfb089b8a6898e59bf511a23a24a56c6dccffd0153ccafe9aa146e86e6a351d"
+    },
+    "repo/src/core/canvas/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/index.js",
+      "sha256": "1a17401d2e93dc072295271cd2b3661e722cc5b2a451f3c5b35e7e3a26bf5252"
+    },
+    "repo/src/core/canvas/init.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/init.js",
+      "sha256": "d5667354977ecaa99e25dd9a824114b53077bb0ec3712397658c3fd63c055c77"
+    },
+    "repo/src/core/canvas/line.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/line.js",
+      "sha256": "a26a14b9ecf9c0d3839bc48128bcd3a9adc2e1a69fc042fdfcb6c04258616b6d"
+    },
+    "repo/src/core/canvas/node.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/node.js",
+      "sha256": "46bab4e36527da0131dd732a9a2bc37ae6be26e597e9a0e53392cbb614d43859"
+    },
+    "repo/src/core/canvas/path.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/path.js",
+      "sha256": "d0d61685e8fd8d298f499727563f5180db8130aa1270e74868d6fabb81a20b73"
+    },
+    "repo/src/core/canvas/point.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/point.js",
+      "sha256": "4a83eb85d689caaaf288b02e7c1f90a7fde8306b869d23ee1117175bd9f6bc21"
+    },
+    "repo/src/core/canvas/polygon.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/polygon.js",
+      "sha256": "bfb769d35a0e949ae3a9638d2d8bcef981bff831f5367bfe52910801c9346cb2"
+    },
+    "repo/src/core/canvas/rect.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/rect.js",
+      "sha256": "3cc157ef287b69254b5c92ea25b3211d1377c3896bf3739ade268f39fda6ef69"
+    },
+    "repo/src/core/canvas/restore.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/restore.js",
+      "sha256": "11da6f938ad83c847902457ac4bcecc04215b15b9dad6cfeb4df63dd2eb326e6"
+    },
+    "repo/src/core/canvas/rotate.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/rotate.js",
+      "sha256": "dbfa8a6a3f85ce8ae19d6e3b27c93739a37616e20dfd5b18d1d78517e2c9e8ad"
+    },
+    "repo/src/core/canvas/save.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/save.js",
+      "sha256": "14d1503e5495ac270a6d6a38731ec7b8e39152e1d4c8d683e62f3af9dba4137e"
+    },
+    "repo/src/core/canvas/text.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/text.js",
+      "sha256": "30aea9337159cb75a00697c678983b101671722436dee566546b45c521f782ce"
+    },
+    "repo/src/core/canvas/translate.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/translate.js",
+      "sha256": "41e848c44fb21a0af8ba733621375b57f24c52a69189cca74a1eac875d114e4f"
+    },
+    "repo/src/core/canvas/triangle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/canvas/triangle.js",
+      "sha256": "5919fe900f79d96726e6b4b4fe753fb6061e99bf361cd5e80bdfd87fca313ec1"
+    },
+    "repo/src/core/color.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/color.js",
+      "sha256": "e305d8e416f920a531378aa50fb05868acf42df04034e1ca1ec27c3e51cf06d8"
+    },
+    "repo/src/core/flow/append.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/append.js",
+      "sha256": "a4d34f3817064cd33618791489ce3d2eda7b72395c7b41e0eb786c997689db3b"
+    },
+    "repo/src/core/flow/call.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/call.js",
+      "sha256": "1c815aab3fa45a07a5d01fea623a1cf2341c591b41cd79df1af53dbb23aa6c37"
+    },
+    "repo/src/core/flow/data.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/data.js",
+      "sha256": "4dc876d65e09c1682f8c505b0e48bca56c7e3e350a5493757c1e601b3b460800"
+    },
+    "repo/src/core/flow/datum.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/datum.js",
+      "sha256": "b9e41494c3b732de596deed123f72f686d238d778c636ad11ec61629dba7efbd"
+    },
+    "repo/src/core/flow/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/index.js",
+      "sha256": "ed7af4cdd7dd19b5a0b96ddaa09912901351d72f040f7966744727517b584cfa"
+    },
+    "repo/src/core/flow/process.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/process.js",
+      "sha256": "7fd9d639b87311ce22e48adf06b1852bd2d6b150b9c8d05b835d76a27e256dde"
+    },
+    "repo/src/core/flow/render.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/render.js",
+      "sha256": "a23d91fc7e91f06610806e419506ec80c00f583313709e5a5f472facadfb2623"
+    },
+    "repo/src/core/flow/renderer.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/renderer.js",
+      "sha256": "d5f14bee511a808be2afe2b70c574b6451cf79f96b2637120f961ad6bf750a61"
+    },
+    "repo/src/core/flow/transform.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/flow/transform.js",
+      "sha256": "9ff9e01abd5038d4b0e2ebad9303fec9e6d0226d965ad4eab3985f9cf7af2851"
+    },
+    "repo/src/core/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/index.js",
+      "sha256": "7decf616d7c7c33959b2d026f2d73c72fff5ea5250742fe7a90c5fc6ca206b6b"
+    },
+    "repo/src/core/node.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/node.js",
+      "sha256": "b891ab6e7b362822e887aa0a45bd1e71e0a83028dc1604bf3ca8334058c35708"
+    },
+    "repo/src/core/process/derive.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/process/derive.js",
+      "sha256": "68f15c2749eae06c587d83418ccd6e2d5392b36a12bc1bad528ec01ce24d96f6"
+    },
+    "repo/src/core/process/each.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/process/each.js",
+      "sha256": "f53aaf9414cc8501bd4194c3c447fbf90a5c89872fbd9d7ef78c57d01cf2d824"
+    },
+    "repo/src/core/process/eachRight.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/process/eachRight.js",
+      "sha256": "45cb32509554dc3c5538027689dc50601e5d7dc6ccd086e4b0c0efb5df497135"
+    },
+    "repo/src/core/process/filter.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/process/filter.js",
+      "sha256": "010b5947a79ec3c68b5b052a7ff947da976b1b74464100e00f2e206ec9642a1c"
+    },
+    "repo/src/core/process/map.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/process/map.js",
+      "sha256": "e0d58ceea22256ce4dc2a99d57de5553659d722fa45657d486826c0b101ff588"
+    },
+    "repo/src/core/process/push.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/process/push.js",
+      "sha256": "9a8896cbf50c6bc623ae432ceb443c8b58305f817a51742084f86484d8515b48"
+    },
+    "repo/src/core/scale/continuous.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/scale/continuous.js",
+      "sha256": "ae95aaed7327203ab518cc86718edaf5353f0b9dc22b1569d8759298bc1a5d80"
+    },
+    "repo/src/core/scale/linear.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/scale/linear.js",
+      "sha256": "d2ea77a7b1a02a1ea1736f323ae575a5c9449c812732558f895b23b5bb6f86e7"
+    },
+    "repo/src/core/scale/log.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/scale/log.js",
+      "sha256": "b6cb4f94292fb690625ac4815d2f33e34dd492e938751e55fdb07f94d5683a44"
+    },
+    "repo/src/core/scale/ordinal.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/scale/ordinal.js",
+      "sha256": "cf21e66aa736a6ea8d4182b755c13d394d55165b83dc14c330a5b896f8bad2d5"
+    },
+    "repo/src/core/scale/sqrt.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/scale/sqrt.js",
+      "sha256": "6af7c85771197847c0f633f1934fbe26d17fa9db5c5217fd41bfc002ae1cac64"
+    },
+    "repo/src/core/shape/circle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/circle.js",
+      "sha256": "3bee331bf2dd0183031217acb1b10c2f1ed0d68d26712baceb47cde7ac61236c"
+    },
+    "repo/src/core/shape/clear.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/clear.js",
+      "sha256": "978da040c777338e6d5eadf8a6a39b1e0e6fc6117611b8dc413afd9c5824567a"
+    },
+    "repo/src/core/shape/define.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/define.js",
+      "sha256": "0b397f19ee1acda3ab224e48bf6ef16d237f701eb5a52cfba69528d5d3bdc9bd"
+    },
+    "repo/src/core/shape/group.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/group.js",
+      "sha256": "014c30dfddb456d7a07088e6d97a28630849e78ae9962b7c7d23306a1626961d"
+    },
+    "repo/src/core/shape/line.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/line.js",
+      "sha256": "c28f6bd2b4cd6684119c89eeee349b2b926ea85afb7fa401b0a90ce1b7b3292d"
+    },
+    "repo/src/core/shape/link.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/link.js",
+      "sha256": "83e3c740e3b1241d30e8cd2ac701bc9c34a6ff98d299047e34c06aeae3b5ccdc"
+    },
+    "repo/src/core/shape/path.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/path.js",
+      "sha256": "20aef32d83fe65e8e16eca0c0713df2f1f33ebe5c1f7408de97cbcb5061206a6"
+    },
+    "repo/src/core/shape/point.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/point.js",
+      "sha256": "9908fe1dc179db26c9c266375b0bfe008b47bf8aae0ce5dba4a16a207a0f3ed8"
+    },
+    "repo/src/core/shape/polygon.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/polygon.js",
+      "sha256": "6e1566115cd621f4f2bfbe3431d6ae175e2c0ec1fe299899b852700789519f63"
+    },
+    "repo/src/core/shape/rect.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/rect.js",
+      "sha256": "c3c197fb98e1ab29339c9c69fdef7fed83b1e24e9f1d8fd9d13f1e7cc0c64841"
+    },
+    "repo/src/core/shape/text.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/text.js",
+      "sha256": "66ec0c67842af8420101d2217bc47aab8f2464c790ed90a90dc1a457bb6f59e0"
+    },
+    "repo/src/core/shape/triangle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/shape/triangle.js",
+      "sha256": "60bb29498043e1ee70492e5f00efceff525b5e95dda0d38a4375481de1f045ea"
+    },
+    "repo/src/core/transform/mapAttrs.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/transform/mapAttrs.js",
+      "sha256": "691e44f65e7cf34e5b0d3f67aa9ec5662d2124d9d80ff53eb7cbbb41274b7d0e"
+    },
+    "repo/src/core/transform/mapPosition.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/transform/mapPosition.js",
+      "sha256": "c89eb13fe09a99e8f6a7cc78feb878bd37134b016269f4aaa8d7ecb98a2de9ca"
+    },
+    "repo/src/core/webgl/circles.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/circles.js",
+      "sha256": "f6442b79c915f474a8c7488aa2f889793580ba6eb53e2e5e6b132e5ecc677d74"
+    },
+    "repo/src/core/webgl/clear.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/clear.js",
+      "sha256": "09fbe21cd35e2717d550a93a8831718a4f66a50c22377a817d18111b38344358"
+    },
+    "repo/src/core/webgl/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/index.js",
+      "sha256": "483040d1840169581453236ce03ff3469cb348ccbc1cbb36df798687400c3002"
+    },
+    "repo/src/core/webgl/init.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/init.js",
+      "sha256": "a76bb75f9560c33d74683bf2c9891df7ffcae7adbd4538082ec019cd9b179421"
+    },
+    "repo/src/core/webgl/node.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/node.js",
+      "sha256": "877e6ba5e7611e60807b342aa302c886c96dbf0ff7fc6978230e6e8aeebb9abf"
+    },
+    "repo/src/core/webgl/program.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/program.js",
+      "sha256": "2989c321e91880317ba187529b3376d9c8c5dba00df402ceaa7af3ca8afa6fc6"
+    },
+    "repo/src/core/webgl/range.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/range.js",
+      "sha256": "f9bfce726d54012077ea417443e682bd6c4f8effe8358dccf2149efe00ecf1f5"
+    },
+    "repo/src/core/webgl/rects.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/rects.js",
+      "sha256": "7539f8732adfed2d2b93ae49b8377c0bdd40399fe9ca1e9bc057ee0bcf8e854f"
+    },
+    "repo/src/core/webgl/triangles.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/core/webgl/triangles.js",
+      "sha256": "4d4cebfd61511c5de927d17fcaccd37e78890f42ee61a64f45d9cc25d18932e1"
+    },
+    "repo/src/dom/attr.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/dom/attr.js",
+      "sha256": "bb39137a4b37c367040727c98ab0c40eb7a077cf016c5431ddb8752f0a2b9317"
+    },
+    "repo/src/dom/html.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/dom/html.js",
+      "sha256": "49479b572fa4b2a23cb061b1451dfbde799ac4545ff43d172a570da3e7d060dd"
+    },
+    "repo/src/dom/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/dom/index.js",
+      "sha256": "9ff8f5b8b758f7d8a439f02d572eee3584e09538fca689d3c3a894a22ba21030"
+    },
+    "repo/src/dom/svg.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/dom/svg.js",
+      "sha256": "214f41cbfa88e72a755bb8076d87748b768b1217cde2bc301bf19b9f69a6b4df"
+    },
+    "repo/src/dom/tag.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/dom/tag.js",
+      "sha256": "119708716aa8c669efb332d75d6e1ad93e851d71d03313eb7512da4d11eea284"
+    },
+    "repo/src/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/index.js",
+      "sha256": "2193dd75008aa114e69002daa90d6944c131ffd107bfb119fcc1657111bed345"
+    },
+    "repo/src/noise/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/noise/index.js",
+      "sha256": "efa010eaf057e0d7d2313ed961f3617c51f7e6f32db97a94d486e7c9d418a6ee"
+    },
+    "repo/src/noise/noise.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/noise/noise.js",
+      "sha256": "2eb89c04fd540d3d81248b44953aa14ad32958e08cd77f979081cc7b64506807"
+    },
+    "repo/src/path/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/path/index.js",
+      "sha256": "f807e564a6d8ba52d89574d506cfd0a82f602c5959572e5dec2c407ac6db7fbf"
+    },
+    "repo/src/path/pathCircle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/path/pathCircle.js",
+      "sha256": "d1915dec99c4785803920364ef68ba8de61c103799c49e42e14472b97e87daeb"
+    },
+    "repo/src/path/pathContext.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/path/pathContext.js",
+      "sha256": "312c3afead0fd918bf7e8f99ba4cc70cb57a0a70a4ee3cb2a9e21bf39c0d2821"
+    },
+    "repo/src/path/pathEllipse.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/path/pathEllipse.js",
+      "sha256": "f1a77c604363168bc1700cfb3874ee980e41c218b4719ee6cf42bd44d7e51c2d"
+    },
+    "repo/src/path/pathLine.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/path/pathLine.js",
+      "sha256": "57ea21ce8030fb0b22da1bd0abc373df3064b8545e6c658c4aa7ead564fbd111"
+    },
+    "repo/src/path/pathPolygon.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/path/pathPolygon.js",
+      "sha256": "181677f47fe126942764e40dd7c98fb710a7716671f4976b02a83d27bac4a063"
+    },
+    "repo/src/path/pathRect.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/path/pathRect.js",
+      "sha256": "67f70af308fe19660c8627493f96945f19d72adebdfe43772b010b60c05b280a"
+    },
+    "repo/src/pretext/clearPrepareCache.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/pretext/clearPrepareCache.js",
+      "sha256": "5a9bbd4d028a0ecf872d54aa278e28ace1a86991549abdc457f6c9511c20ff89"
+    },
+    "repo/src/pretext/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/pretext/index.js",
+      "sha256": "5d0a62c79c34480c4f73127eabf7bab6ae96e5ca38c6ee4153edfc4f4e0ab876"
+    },
+    "repo/src/pretext/layoutTextInPath.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/pretext/layoutTextInPath.js",
+      "sha256": "6a470f418b1d8f6bfda8c9124a3bd43597112b71f7d6d0ac5dfad6d665fc215b"
+    },
+    "repo/src/pretext/prepare.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/pretext/prepare.js",
+      "sha256": "e7b92c1bc18885a285a9febbb5f4bad421bd725eee39711f39e8350b88f343e5"
+    },
+    "repo/src/pretext/prepareMemo.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/pretext/prepareMemo.js",
+      "sha256": "52a79ca2b8741e95d0d45842ea9fd07b5d8cc30dd4054c8ca543318d68866e2e"
+    },
+    "repo/src/terminal/backend/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/backend/index.js",
+      "sha256": "7167b00088c0a146d5b48ad40826a57f654039e6792f41c6c1237fa198c45fbf"
+    },
+    "repo/src/terminal/backend/wasm.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/backend/wasm.js",
+      "sha256": "8de779d8d4001dbd4bc629afd828a59942fb48082a4ca3f90aa7dee7f3a1f288"
+    },
+    "repo/src/terminal/cfb.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/cfb.js",
+      "sha256": "99fb3a292bfdd72c4623bb3fefd7076157322e0fb4e37f6f2b8d64a7f39a8513"
+    },
+    "repo/src/terminal/char.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/char.js",
+      "sha256": "ce6649a73128b6b1ffe43f1c0bde1055a567036a82a3dec56cb48f3363f90f1d"
+    },
+    "repo/src/terminal/clear.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/clear.js",
+      "sha256": "307c64546c70fad5f1e49f69f1e5c07b1a80ad38ad5cfd8635e6f9f9def87381"
+    },
+    "repo/src/terminal/color.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/color.js",
+      "sha256": "b5f0a1d21987c849d49e24ee26e847969ab9508c98fa04bff83fd75d20f7961e"
+    },
+    "repo/src/terminal/constant.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/constant.js",
+      "sha256": "033923e6a0152bf7a7019bbe4b56b983e16259582e05821564cfced29477ec7b"
+    },
+    "repo/src/terminal/figlet.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/figlet.js",
+      "sha256": "66f255c16c9ab74742ce080f918dfbb8eef48d9da06e658ab89c765081e6a251"
+    },
+    "repo/src/terminal/font.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/font.js",
+      "sha256": "4e68c6d45ea697f4c10ffe611104f874ed9188a367a81b428f1270e99877a5fa"
+    },
+    "repo/src/terminal/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/index.js",
+      "sha256": "77d372edc58a812392aeb2143db32b32c332807172466a0cfce37a19873a7d5c"
+    },
+    "repo/src/terminal/init.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/init.js",
+      "sha256": "6bf1f79936ef83928c6c029e4c5224a60c389254b5ca8e5930f61b93c51cc9ab"
+    },
+    "repo/src/terminal/line.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/line.js",
+      "sha256": "8038b8ba45509fbfdb12777a9dbd39b538f31c98fae756e795be44512e0e1e43"
+    },
+    "repo/src/terminal/measure.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/measure.js",
+      "sha256": "8ab2c8ecf6830fd9e164f193faa952e84e0d8ba76bdd745eb290205fb0b88d6f"
+    },
+    "repo/src/terminal/node.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/node.js",
+      "sha256": "1913d9505b4cf94688d1beea64ef6a7dc07e84ec165e0bcf096d3a7a170dbf3b"
+    },
+    "repo/src/terminal/point.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/point.js",
+      "sha256": "7da993582a7857ebef9aa442f1f935688c22f26e1d491a28d0ecedaa0afce208"
+    },
+    "repo/src/terminal/rect.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/rect.js",
+      "sha256": "a70723c4e75e838842935c4b199a117e8eb2373428ccac068b548555c85eca7f"
+    },
+    "repo/src/terminal/render.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/render.js",
+      "sha256": "fa486a36f99c952a4d14f1de87e81d58e00de5a0b96044480fee860af9ce531b"
+    },
+    "repo/src/terminal/restore.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/restore.js",
+      "sha256": "7229946dac8d1b9bf26051283e0c15ded529e8a6e58f45904bc381d86a0ec7f6"
+    },
+    "repo/src/terminal/rotate.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/rotate.js",
+      "sha256": "5cc379588ffa790f7560399570243c8f819aa4489a19866b742a3b68d359896e"
+    },
+    "repo/src/terminal/save.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/save.js",
+      "sha256": "73d82e763e7186fa90ae4f4f6a22a5f732035b1ff32b40c79213fa789eb7523e"
+    },
+    "repo/src/terminal/scale.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/scale.js",
+      "sha256": "9219997a6ef48e0bd0d48596d70db721af2013fcf1b65d09b45403461abb0cd5"
+    },
+    "repo/src/terminal/terminal.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/terminal.js",
+      "sha256": "d9eb4898df6fc31c6addb2ef4169e8aa9c857c6acccfb5eb086f6f5bd89ae483"
+    },
+    "repo/src/terminal/text.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/text.js",
+      "sha256": "c2ccc468eba5b001f793031cbab353010ae9a81802a2dd2bc81272c62ae6c14d"
+    },
+    "repo/src/terminal/textBBox.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/textBBox.js",
+      "sha256": "30478e405809f07f4aea56933f15f0a3ae9f2b2e28d638c3cc52b54848be651e"
+    },
+    "repo/src/terminal/toString.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/toString.js",
+      "sha256": "0904c46d817ef63950bc2cb73f49ea0aaadda026ad2e03d2038123c9e1c94d3b"
+    },
+    "repo/src/terminal/translate.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/terminal/translate.js",
+      "sha256": "cf1dc03c96cdf3297144195997acc8b2a77b145667ca1bc89092e2ccc969a9f7"
+    },
+    "repo/src/vector/add.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/add.js",
+      "sha256": "2573f4bc8bfa98ebc26074c86dba89bc46e52f96d16e0d510f92aedda1b39d1f"
+    },
+    "repo/src/vector/angle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/angle.js",
+      "sha256": "3b633fae8a73b8e4b5e191a74606e0b668c8c47431c610dffcb7f2904d05a111"
+    },
+    "repo/src/vector/clamp.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/clamp.js",
+      "sha256": "171564f00f8d1f54ad05035c71a3b3ec5e76e24bdbf5ad160640c201f4d4f028"
+    },
+    "repo/src/vector/clone.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/clone.js",
+      "sha256": "3634f3f5437d42a4c10da68b3ce99adab4a03a56a1d8d5e620116eb6b00acdb0"
+    },
+    "repo/src/vector/cross.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/cross.js",
+      "sha256": "132851da110bd11b0ea547459da3b030bd6a553a38cfd143d0f950127f7198e1"
+    },
+    "repo/src/vector/dist.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/dist.js",
+      "sha256": "8ce849f984f3397a30d185dca63396981a00a6eb1ffaeb9886dfcf7c60363405"
+    },
+    "repo/src/vector/div.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/div.js",
+      "sha256": "77601ba3cf35cede58f407ee39466e25a1a2a741aaa4b09e407e2106e155fb80"
+    },
+    "repo/src/vector/dot.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/dot.js",
+      "sha256": "ad6127c45e97d9ef88f7771f9507042bc8c3f98b3a430213e84d90efef1e9ee4"
+    },
+    "repo/src/vector/fromAngle.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/fromAngle.js",
+      "sha256": "2a2df13e4074a886fcd8b484cd94273aee023c86a72c85e47c225aebaf786f72"
+    },
+    "repo/src/vector/index.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/index.js",
+      "sha256": "3cdc786a12bc9c659c1ccad1afd5467e7792f71f7d5ae6085c390b5d9ff89f5e"
+    },
+    "repo/src/vector/mag.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/mag.js",
+      "sha256": "a90859184300b43b448b6669e7ab3db29975a15a110cba813a583afedf51eb1f"
+    },
+    "repo/src/vector/memberize.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/memberize.js",
+      "sha256": "04ddbe71221631361ca78252136de08506f64645c90c8c6c4c47bfa15da10f76"
+    },
+    "repo/src/vector/mult.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/mult.js",
+      "sha256": "dac4b8ae9e621b49edb233bda3005df6f7dfe144a76cb1ede70247ebae91f549"
+    },
+    "repo/src/vector/norm.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/norm.js",
+      "sha256": "2a55d02ebfabd69b8f8e2b4e2bd4e1b0faf3fec19848c8b0e4a37afaedd80c3f"
+    },
+    "repo/src/vector/random.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/random.js",
+      "sha256": "83a4f7fe575ef1d2220d7cbd80a15250e975981a8699726c044aa16b89c19143"
+    },
+    "repo/src/vector/set.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/set.js",
+      "sha256": "9684fd32d79d2134fb1b681e9d92e6a9650c8317aadd2d8ed4522c66f6bf36eb"
+    },
+    "repo/src/vector/staticize.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/staticize.js",
+      "sha256": "34e6c168abd29cffa91456b29c56d1e9a04384621bb05635e9fb561137c4ffe1"
+    },
+    "repo/src/vector/sub.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/sub.js",
+      "sha256": "7a3f0b042c7754cd767986d7070edf1a24a194768011646a5dd7f9118aa1153e"
+    },
+    "repo/src/vector/vec.js": {
+      "url": "https://github.com/charming-art/charming/blob/e9aac7db9f5452c6bff4fb514783b4841e020c3a/src/vector/vec.js",
+      "sha256": "308c9a29c4148a7bf92f67519fd2e856ca077f52e8c8f02bf220e559c3c5048b"
+    }
+  }
+}

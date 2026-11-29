@@ -148,10 +148,10 @@ importers:
         version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/player':
         specifier: 0.9.104
-        version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
+        version: 0.9.104(canvas@3.2.3)
       '@hyperframes/sdk':
         specifier: 0.9.104
-        version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
+        version: 0.9.104(canvas@3.2.3)
       '@hyperframes/shader-transitions':
         specifier: 0.9.104
         version: 0.9.104
@@ -428,6 +428,9 @@ importers:
       cesium:
         specifier: 1.147.0
         version: 1.147.0
+      charmingjs:
+        specifier: 0.1.0
+        version: 0.1.0
       chart.js:
         specifier: ^4.6.1
         version: 4.6.1
@@ -906,6 +909,9 @@ packages:
   '@cesium/widgets@16.3.1':
     resolution: {integrity: sha512-eyAGPYYL4v/WeLasmphRwxFcCl/qeTcRhncbBlOzMTSTLjgjZSea0IcEDCKC2ip/mHPeGe887X84xi1SV8mcEQ==}
     engines: {node: '>=22.17.0'}
+
+  '@chenglou/pretext@0.0.4':
+    resolution: {integrity: sha512-FnPAFMid1/p1j2V2gRPUVBarGUIb2PhkkC9YNnTOfPtTDgHKh8siO8PP9pCxpFfYlcodWPJpE1UbSHGQqt8pQQ==}
 
   '@chenglou/pretext@0.0.5':
     resolution: {integrity: sha512-A8GZN10REdFGsyuiUgLV8jjPDDFMg5GmgxGWV0I3igxBOnzj+jgz2VMmVD7g+SFyoctfeqHFxbNatKSzVRWtRg==}
@@ -3856,6 +3862,9 @@ packages:
   charenc@0.0.2:
     resolution: {integrity: sha512-yrLQ/yVUFXkzg7EDQsPieE/53+0RlaWTs+wBrvW36cyilJ2SaDWfl4Yj7MtLTXleV9uEKefbAGUPv2/iWSooRA==}
 
+  charmingjs@0.1.0:
+    resolution: {integrity: sha512-j+smFEtwDGmEkpUqKvMY39UpR54CxCzMoO9ZLMIaZrx8DD/gHxHAZZeB/vkb6hG6yfJYgvHLpko0Aoqa2CMWpg==}
+
   chart.js@4.6.1:
     resolution: {integrity: sha512-hJyniucsFmq//EvXYvJ6c6mahPoI3kaxdjVH8awTaJ/fDNWeSqqqArixMJWkWNN6fcYvPU3HneSANFNYtRi61g==}
     engines: {pnpm: '>=8'}
@@ -3948,6 +3957,10 @@ packages:
   commander@13.1.0:
     resolution: {integrity: sha512-/rFeCpNJQbhSZjGVwO9RFV3xPqbnERS8MmIQzCtD/zl6gpJuV/bMLuN92oG3F7d8oDEHHRrujSXNUr8fpjntKw==}
     engines: {node: '>=18'}
+
+  commander@14.0.3:
+    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
+    engines: {node: '>=20'}
 
   commander@15.1.0:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
@@ -4718,6 +4731,11 @@ packages:
 
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+
+  figlet@1.13.0:
+    resolution: {integrity: sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==}
+    engines: {node: '>= 17.0.0'}
+    hasBin: true
 
   file-saver@2.0.5:
     resolution: {integrity: sha512-P9bmyZ3h/PRG+Nzga+rbdI4OEpNDzAVyy74uVO9ATgzLK6VtAsYybF/+TOCvrc0MO793d6+42lLyZTw7/ArVzA==}
@@ -7450,6 +7468,8 @@ snapshots:
       '@cesium/engine': 26.5.0
       nosleep.js: 0.12.0
 
+  '@chenglou/pretext@0.0.4': {}
+
   '@chenglou/pretext@0.0.5': {}
 
   '@chenglou/pretext@1.0.0': {}
@@ -8018,20 +8038,18 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@hyperframes/player@0.9.104(@types/node@24.19.2)(canvas@3.2.3)':
+  '@hyperframes/player@0.9.104(canvas@3.2.3)':
     dependencies:
       '@hyperframes/core': 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
     transitivePeerDependencies:
-      - '@types/node'
       - canvas
 
-  '@hyperframes/sdk@0.9.104(@types/node@24.19.2)(canvas@3.2.3)':
+  '@hyperframes/sdk@0.9.104(canvas@3.2.3)':
     dependencies:
       '@hyperframes/core': 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/parsers': 0.9.104(canvas@3.2.3)
       linkedom: 0.18.15(canvas@3.2.3)
     transitivePeerDependencies:
-      - '@types/node'
       - canvas
 
   '@hyperframes/shader-transitions@0.9.104':
@@ -10905,6 +10923,15 @@ snapshots:
 
   charenc@0.0.2: {}
 
+  charmingjs@0.1.0:
+    dependencies:
+      '@chenglou/pretext': 0.0.4
+      d3-color: 3.1.1
+      d3-path: 3.1.1
+      figlet: 1.13.0
+      hachure-fill: 0.5.2
+      points-on-path: 0.2.1
+
   chart.js@4.6.1:
     dependencies:
       '@kurkle/color': 0.3.4
@@ -11003,6 +11030,8 @@ snapshots:
       typical: 7.3.0
 
   commander@13.1.0: {}
+
+  commander@14.0.3: {}
 
   commander@15.1.0: {}
 
@@ -11855,6 +11884,10 @@ snapshots:
   fflate@0.7.4: {}
 
   fflate@0.8.3: {}
+
+  figlet@1.13.0:
+    dependencies:
+      commander: 14.0.3
 
   file-saver@2.0.5: {}
 

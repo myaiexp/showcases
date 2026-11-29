@@ -1,0 +1,12 @@
+{
+  "license": "MIT (repo License covers the docs site source and the library)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/charming-art/charming",
+      "ref": "v0.1.0",
+      "paths": ["README.md", "License", "docs/*.md", "src"]
+    }
+  ]
+}
