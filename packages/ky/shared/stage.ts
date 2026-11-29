@@ -1,4 +1,4 @@
-// Shared Ky stage: scene, caption, control bar, pretend server, card loop, cleanup
+// Shared Ky stage: scene, caption, control bar, pretend server, card loop (lifecycle from src/stage)
 //
 // Traps found while building the gallery (add to this list):
 // - Cards must never touch the network. Every Ky call goes through a pretend server:
@@ -40,6 +40,7 @@
 //   counting an abort as the example's own.
 // - `new Request(request, {body: formData})` keeps the old content-type and so the old
 //   multipart boundary: delete the header first (form-data-in-hook shows the 400).
+import { createLifecycle, isStopped } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createServer, STOPPED as SERVER_STOPPED, type Handler, type Server, type ServerOptions } from './server.ts';
 import { wire, type Wire, type WireOptions } from './wire.ts';
@@ -71,8 +72,8 @@ export interface Stage {
   row(): HTMLElement;
   /** Runs `fn` now; errors after dispose are dropped, others shown in the caption. */
   task(fn: () => Promise<void>): void;
-  /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
+  /** Calls `fn` every `ms` until dispose. Returns a cancel. */
+  every(ms: number, fn: () => void): () => void;
   /** Resolves after `ms`; rejects (ending a `play` script) when the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Runs `script` over and over until dispose. */
@@ -80,8 +81,6 @@ export interface Stage {
   onDispose(fn: () => void): void;
   dispose(): void;
 }
-
-const STOPPED = Symbol('stage disposed');
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
@@ -105,24 +104,27 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
   el.append(wrap);
 
-  const abort = new AbortController();
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const waiters = new Set<(reason: unknown) => void>();
-  const cleanups: (() => void)[] = [];
-  ctx.signal.addEventListener('abort', () => stage.dispose(), { once: true });
-  const report = (err: unknown): void => {
-    if (stage.disposed || err === STOPPED || err === SERVER_STOPPED) return;
+  const report = (err: unknown, what = 'script'): void => {
+    if (what === 'cleanup') {
+      console.error('ky stage cleanup failed', err);
+      return;
+    }
+    // Requests in flight at dispose reject with the server's own STOPPED, which is not the core's.
+    if (life.disposed || isStopped(err) || err === SERVER_STOPPED) return;
     console.error('ky example failed', err);
     stage.say(`Example error: ${err instanceof Error ? err.message : String(err)}`, 'bad');
   };
+  const life = createLifecycle({ label: 'ky', parent: ctx.signal, onError: report });
+  // Registered first, so it runs last: servers and wires go first, then the wrapper.
+  life.onDispose(() => wrap.remove());
 
   const stage: Stage = {
     root,
     preview,
     bar,
-    signal: abort.signal,
+    signal: life.signal,
     get disposed() {
-      return abort.signal.aborted;
+      return life.disposed;
     },
     say(text, tone = 'info') {
       caption.textContent = text;
@@ -130,13 +132,13 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     },
     server(routes, serverOpts) {
       const s = createServer(routes, serverOpts);
-      cleanups.push(s.dispose);
+      life.onDispose(s.dispose);
       return s;
     },
     wire(server, wireOpts) {
       const w = wire(root, server, wireOpts);
       root.prepend(w.el);
-      cleanups.push(w.dispose);
+      life.onDispose(w.dispose);
       return w;
     },
     row() {
@@ -148,53 +150,15 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     task(fn) {
       fn().catch(report);
     },
-    every(ms, fn) {
-      if (stage.disposed) return;
-      const id = setInterval(() => {
-        if (!stage.disposed) fn();
-      }, ms);
-      cleanups.push(() => clearInterval(id));
-    },
-    wait(ms) {
-      return new Promise<void>((resolve, reject) => {
-        if (stage.disposed) {
-          reject(STOPPED);
-          return;
-        }
-        const id = setTimeout(() => {
-          timers.delete(id);
-          waiters.delete(reject);
-          resolve();
-        }, ms);
-        timers.add(id);
-        waiters.add(reject);
+    every: life.every,
+    wait: life.wait,
+    play(script) {
+      life.play(async () => {
+        while (!life.disposed) await script(life.wait);
       });
     },
-    play(script) {
-      const run = async (): Promise<void> => {
-        while (!stage.disposed) await script(stage.wait);
-      };
-      run().catch(report);
-    },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
-    dispose() {
-      if (stage.disposed) return;
-      abort.abort();
-      for (const id of timers) clearTimeout(id);
-      for (const reject of waiters) reject(STOPPED);
-      timers.clear();
-      waiters.clear();
-      for (const fn of cleanups.reverse()) {
-        try {
-          fn();
-        } catch (err) {
-          console.error('ky stage cleanup failed', err);
-        }
-      }
-      wrap.remove();
-    },
+    onDispose: life.onDispose,
+    dispose: life.dispose,
   };
   return stage;
 }

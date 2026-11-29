@@ -27,11 +27,6 @@
 .ky-bar:empty {
   display: none;
 }
-.ky-bar label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
 .ky-bar input[type='text'] {
   font: inherit;
   background: var(--bg-surface);
