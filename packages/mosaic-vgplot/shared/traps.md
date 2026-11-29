@@ -58,13 +58,27 @@ Read before building an example. Add to it when you find a new one.
 - Years cast to strings look numeric to Plot, which then warns: set `vg.colorScale('ordinal')`.
 - Don't draw the full 231k flights as dots: the SVG alone ran Chrome out of memory. Bin them.
 
+- `highlight` takes its dimming styles as extra keys (`vg.highlight({ by, fillOpacity: 0.12 })`),
+  not the `channels` object interactors.md describes.
+- `vg.vectorX` is broken in 0.35.0 (the source calls `mark('vectoX')`): use `vg.vector`/`vg.spike`.
+- A Param `binWidth` on hexbin draws nothing: the mark computes `r = binWidth / 2` once at
+  construction. Give `r` a Param of its own and update it with binWidth (`density-hexbin`).
+- Params work as mark options for densityY (`bins`, `bandwidth`, `normalize`, `stack`), the 2D
+  density marks (`bandwidth`, `interpolate`, `pixelSize`, `pad`, `width`, `height`), contour
+  `thresholds`, denseLine `normalize`, errorbar/regressionY `ci` and `vg.bin` `steps`.
+- An SVG data URL holding `xmlns="http://…"` fails the offline test: paint a canvas and use
+  `toDataURL()` for image marks.
+
 ## Plots
 
 - Plot width defaults to 640: always pass `vg.width(stage.width)` (and `vg.height(...)`).
   In a vconcat of several plots, split `stage.height` between them in a card.
 - Plot's own `--plot-background: white` is overridden to the page colour in stage.css; text and
   axes are currentColor.
-- The d3 brush draws a #777 slab; stage.css recolours `.selection` to the accent.
+- The d3 brush draws a #777 slab; stage.css recolours that default to the accent, so a brush
+  given its own `brush` style keeps it.
+- A legend inside a plot sits beside the svg in a flex row: wide plots overflow in the full view.
+  For a wide plot use `vg.name('p')` and a standalone `vg.colorLegend({ for: 'p' })` in a vconcat.
 
 ## Cards
 

@@ -32,8 +32,9 @@
 .mv-stage figure {
   margin: 0;
 }
-/* d3-brush draws its selection rect as #777 at 0.3 opacity, a grey slab on a dark page. */
-.mv-stage .selection {
+/* d3-brush draws its selection rect as #777 at 0.3 opacity, a grey slab on a dark page. Only
+   that default is recoloured: a brush given its own style (the interactors' brush option) keeps it. */
+.mv-stage .selection[fill='#777'] {
   fill: var(--accent);
   fill-opacity: 0.16;
   stroke: var(--accent);
