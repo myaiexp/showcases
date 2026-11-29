@@ -1,4 +1,6 @@
 // Full-view inputs for Chart.js examples: buttons, selects, sliders, log
+import * as ui from '@/ui/controls.ts';
+
 /** The row above the chart that holds an example's controls. Never built in a card. */
 export function controlBar(el: HTMLElement): HTMLDivElement {
   const bar = document.createElement('div');
@@ -15,21 +17,8 @@ export function controlBar(el: HTMLElement): HTMLDivElement {
   return bar;
 }
 
-function labelled(bar: HTMLElement, label: string, ...parts: HTMLElement[]): HTMLLabelElement {
-  const wrap = document.createElement('label');
-  Object.assign(wrap.style, { display: 'flex', gap: '6px', alignItems: 'center' });
-  wrap.append(label, ...parts);
-  bar.append(wrap);
-  return wrap;
-}
-
 export function button(bar: HTMLElement, label: string, onClick: () => void): HTMLButtonElement {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  bar.append(b);
-  return b;
+  return ui.button(bar, { label, onClick });
 }
 
 export function select<T extends string>(
@@ -39,11 +28,8 @@ export function select<T extends string>(
   value: T,
   onChange: (v: T) => void,
 ): HTMLSelectElement {
-  const sel = document.createElement('select');
-  for (const v of values) sel.add(new Option(v, v, v === value, v === value));
-  sel.addEventListener('change', () => onChange(sel.value as T));
-  labelled(bar, label, sel);
-  return sel;
+  const options = values.map((v) => ({ value: v, label: v }));
+  return ui.select(bar, { label, options, value, onChange }).input;
 }
 
 export function slider(
@@ -53,31 +39,11 @@ export function slider(
   value: number,
   onInput: (v: number) => void,
 ): HTMLInputElement {
-  const input = document.createElement('input');
-  input.type = 'range';
-  input.min = String(min);
-  input.max = String(max);
-  input.step = String(step);
-  input.value = String(value);
-  const out = document.createElement('output');
-  out.style.minWidth = '3ch';
-  out.style.fontVariantNumeric = 'tabular-nums';
-  out.textContent = input.value;
-  input.addEventListener('input', () => {
-    out.textContent = input.value;
-    onInput(Number(input.value));
-  });
-  labelled(bar, label, input, out);
-  return input;
+  return ui.slider(bar, { label, min, max, step, value, onInput }).input;
 }
 
 export function toggle(bar: HTMLElement, label: string, value: boolean, onChange: (v: boolean) => void): HTMLInputElement {
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.checked = value;
-  input.addEventListener('change', () => onChange(input.checked));
-  labelled(bar, label, input);
-  return input;
+  return ui.toggle(bar, { label, checked: value, onChange }).input;
 }
 
 /** A small scrolling text log under the chart, newest line first. */
