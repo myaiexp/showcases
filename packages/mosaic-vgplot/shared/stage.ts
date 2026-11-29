@@ -3,6 +3,7 @@
 // Every example: `const stage = await createStage(el, ctx)`, `const { vg } = stage`, its own
 // `await vg.coordinator().exec(vg.loadParquet(...))` calls, then `stage.show(vg.plot(...))` (or a
 // vconcat of plots and inputs), then `return stage.dispose`. Traps are in shared/traps.md.
+import { createLifecycle, isStopped } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 import { createSession, type VG } from './db.ts';
@@ -31,12 +32,12 @@ export interface Stage {
   readout(): HTMLElement;
   /** A fake pointer for cards: brushes, hovers, taps and wheels plots made by vgplot. */
   ghost: Ghost;
-  /** Resolves after `ms`; check `stage.disposed` after awaiting. */
+  /** Resolves after `ms`; never settles once the stage is disposed. */
   wait(ms: number): Promise<void>;
   /** Runs an async card script again and again until dispose, `gap` ms apart. */
   repeat(script: () => Promise<unknown>, gap?: number): void;
   /** Calls `fn` every `ms` until dispose. */
-  every(ms: number, fn: () => void): void;
+  every(ms: number, fn: () => void): () => void;
   onDispose(fn: () => void): void;
   readonly disposed: boolean;
   dispose(): void;
@@ -63,11 +64,15 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
     root.append(hint);
   }
 
+  // Wired before the await: an unmount while the session loads disposes the lifecycle at once.
+  const life = createLifecycle({
+    label: 'mosaic-vgplot',
+    parent: ctx.signal,
+    onError: (err, what) => console.error(`mosaic-vgplot ${what === 'script' ? 'card script' : what}`, err),
+  });
+  // Registered first, so it runs last: the example's cleanups, the ghost and session, then the scene.
+  life.onDispose(() => root.remove());
   const session = await createSession();
-  const cleanups: (() => void)[] = [];
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  let disposed = false;
-  ctx.signal.addEventListener('abort', () => dispose(), { once: true });
 
   // A card shows a whole dashboard: it scales the view down until it fits the 200px box.
   let fitObserver: ResizeObserver | null = null;
@@ -83,35 +88,19 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
     fitObserver.observe(view);
   }
 
-  const ghost = createGhost(root, () => disposed);
-
-  const wait = (ms: number): Promise<void> =>
-    new Promise((resolve) => {
-      if (disposed) return resolve();
-      const t = setTimeout(() => {
-        timers.delete(t);
-        resolve();
-      }, ms);
-      timers.add(t);
-    });
-
-  function dispose(): void {
-    if (disposed) return;
-    disposed = true;
-    for (const t of timers) clearTimeout(t);
-    timers.clear();
+  const ghost = createGhost(root, () => life.disposed);
+  // Registered after the await (so it runs at once if the mount was already cancelled), but before
+  // anything the example registers, so it still runs after the example's cleanups.
+  life.onDispose(() => {
     fitObserver?.disconnect();
-    for (const fn of cleanups.splice(0).reverse()) {
-      try {
-        fn();
-      } catch (err) {
-        console.error('mosaic-vgplot cleanup', err);
-      }
-    }
     ghost.dispose();
     void session.dispose();
-    root.remove();
-  }
+  });
+
+  // Never settles once stopped, not the core's rejection: 14 examples `await stage.wait()` at the top
+  // of mount() (input-dashboard, input-search-contains, ...), where a rejection would be unhandled.
+  const wait = (ms: number): Promise<void> =>
+    life.wait(ms).catch((err: unknown) => (isStopped(err) ? new Promise<void>(() => {}) : Promise.reject(err)));
 
   return {
     vg: session.vg,
@@ -132,31 +121,18 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
     ghost,
     wait,
     repeat(script, gap = 600) {
-      const run = async (): Promise<void> => {
-        while (!disposed) {
-          try {
-            await script();
-          } catch (err) {
-            if (!disposed) console.error('mosaic-vgplot card script', err);
-            return;
-          }
-          await wait(gap);
+      life.play(async () => {
+        while (!life.disposed) {
+          await script();
+          await life.wait(gap);
         }
-      };
-      void run();
+      });
     },
-    every(ms, fn) {
-      const t = setInterval(() => {
-        if (!disposed) fn();
-      }, ms);
-      cleanups.push(() => clearInterval(t));
-    },
-    onDispose(fn) {
-      cleanups.push(fn);
-    },
+    every: life.every,
+    onDispose: life.onDispose,
     get disposed() {
-      return disposed;
+      return life.disposed;
     },
-    dispose,
+    dispose: life.dispose,
   };
 }
