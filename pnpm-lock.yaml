@@ -507,6 +507,9 @@ importers:
       h3-js:
         specifier: 4.5.0
         version: 4.5.0
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       hyparquet:
         specifier: 1.33.2
         version: 1.33.2
@@ -576,6 +579,9 @@ importers:
       sync-ammo:
         specifier: 0.1.2
         version: 0.1.2
+      tegaki:
+        specifier: 1.1.0
+        version: 1.1.0(harfbuzzjs@1.6.4)(react@19.3.1)
       textmode.figlet.js:
         specifier: ^1.0.7
         version: 1.0.7(textmode.js@0.19.0)
@@ -5031,6 +5037,9 @@ packages:
     resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}
     engines: {node: '>=20.0.0'}
 
+  harfbuzzjs@1.6.4:
+    resolution: {integrity: sha512-T/PyfhVt1gGR2Tkf5KJUj1DQFkVBXHw552lS1iLEEDhV1Lukb3eq1pk2ov85kgbT2YUiZtJBTak9w+M7YgzUEQ==}
+
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
@@ -6404,6 +6413,33 @@ packages:
   tar-stream@2.2.0:
     resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==}
     engines: {node: '>=6'}
+
+  tegaki@1.1.0:
+    resolution: {integrity: sha512-rsNSOIzu2FEgDH/1K2FLoKuP/gzN/rKGAD+V8Z50fAqa1NU/uTwOQONWYB9IMUB6fGDVsVbpOFzocJ1PLNGQrg==}
+    hasBin: true
+    peerDependencies:
+      '@nuxt/kit': ^3.0.0 || ^4.0.0
+      astro: '>=4.0.0'
+      harfbuzzjs: ^1.1.0
+      react: '>=18'
+      solid-js: '>=1'
+      svelte: '>=5'
+      vue: '>=3'
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
+      astro:
+        optional: true
+      harfbuzzjs:
+        optional: true
+      react:
+        optional: true
+      solid-js:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
 
   text-encoding@0.6.4:
     resolution: {integrity: sha512-hJnc6Qg3dWoOMkqP53F0dzRIgtmsAge09kxUIqGrEUS4qr5rWLckGYaQAVr+opBrIMRErGgy6f5aPnyPpyGRfg==}
@@ -12297,6 +12333,8 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
+  harfbuzzjs@1.6.4: {}
+
   has-flag@4.0.0: {}
 
   has-hover@1.0.1:
@@ -13908,6 +13946,11 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
     optional: true
+
+  tegaki@1.1.0(harfbuzzjs@1.6.4)(react@19.3.1):
+    optionalDependencies:
+      harfbuzzjs: 1.6.4
+      react: 19.3.1
 
   text-encoding@0.6.4: {}
 

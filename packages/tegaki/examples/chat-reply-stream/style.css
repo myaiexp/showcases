@@ -1,0 +1,28 @@
+/* A Reply Written Live: chat bubbles */
+[data-example='tegaki/chat-reply-stream'] {
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    height: 100%;
+    font-family: system-ui, sans-serif;
+  }
+  .bubble {
+    max-width: 82%;
+    padding: 0.5em 0.9em;
+    border-radius: 1em;
+  }
+  .ask {
+    align-self: flex-end;
+    background: #3b4a7a;
+    color: #eef1ff;
+    border-bottom-right-radius: 0.2em;
+  }
+  .reply {
+    align-self: flex-start;
+    background: #262b36;
+    color: #f2ead7;
+    border-bottom-left-radius: 0.2em;
+    padding: 0.1em 0.5em;
+  }
+}

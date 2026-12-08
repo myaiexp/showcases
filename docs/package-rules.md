@@ -291,3 +291,10 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   its module again and so gets its own Monaco. Cards type with `stage.type` and open widgets with `editor.trigger`.
   `test/monaco-editor-offline.test.ts` fails requests, non-`.example` URLs, schema requests, unowned editors, models and
   window events, bare timers/rAF, listeners without a signal, and window-wide calls in an unframed example.
+- Tegaki (`tegaki`): build on `packages/tegaki/shared/stage.ts` (`createStage`, `stage.pane()` per writing area; traps in
+  `shared/traps.md`). Each example writes its own `stage.own(new TegakiEngine(stage.pane(), { text, font, time, plugins }))`
+  and sets the pane's `style.fontSize`; `<tegaki-renderer>` elements go in a pane after `registerTegakiElement()`. The shaper
+  registry is page-wide: `shared/setup.ts` registers harfbuzz once and no example calls `registerShaper` (opt out with
+  `shaper: false`). Fonts are the `tegaki/fonts/*` bundles, served by the app; import the CJK ones (klee-one, lxgw-wenkai)
+  only where needed. `test/tegaki-offline.test.ts` fails requests, URLs, unowned engines, bare timers/rAF, listeners without
+  a signal, `registerShaper`, `customElements.define`, and `createPlugin` names that repeat or shadow a built-in.

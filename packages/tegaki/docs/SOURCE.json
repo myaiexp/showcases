@@ -1,0 +1,32 @@
+{
+  "license": "MIT (repo LICENSE; tegaki.ink is the packages/website Astro site, whose pages are these MDX files; the renderer's src/ is its TSDoc-commented API)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/gkurt/tegaki",
+      "ref": "tegaki@1.1.0",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "packages/renderer/CHANGELOG.md",
+        "packages/renderer/FONTS-LICENSE.md",
+        "packages/website/src/content/docs/about.mdx",
+        "packages/website/src/content/docs/credits.mdx",
+        "packages/website/src/content/docs/getting-started.mdx",
+        "packages/website/src/content/docs/guides",
+        "packages/website/src/content/docs/api",
+        "packages/website/src/content/docs/frameworks/vanilla.mdx",
+        "packages/website/src/content/docs/frameworks/web-components.mdx",
+        "packages/renderer/src/core/*.ts",
+        "packages/renderer/src/lib/*.ts",
+        "packages/renderer/src/plugins/*.ts",
+        "packages/renderer/src/wc/*.ts",
+        "packages/renderer/src/types.ts",
+        "packages/renderer/src/shaper-harfbuzz/*.ts",
+        "!packages/renderer/src/**/*.test.ts",
+        "!packages/renderer/src/plugins/testStrokes.ts"
+      ]
+    }
+  ]
+}

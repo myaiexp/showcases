@@ -1,0 +1,290 @@
+{
+  "fetched": "2026-12-08T12:57:01.412Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/gkurt/tegaki",
+      "ref": "tegaki@1.1.0",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "packages/renderer/CHANGELOG.md",
+        "packages/renderer/FONTS-LICENSE.md",
+        "packages/website/src/content/docs/about.mdx",
+        "packages/website/src/content/docs/credits.mdx",
+        "packages/website/src/content/docs/getting-started.mdx",
+        "packages/website/src/content/docs/guides",
+        "packages/website/src/content/docs/api",
+        "packages/website/src/content/docs/frameworks/vanilla.mdx",
+        "packages/website/src/content/docs/frameworks/web-components.mdx",
+        "packages/renderer/src/core/*.ts",
+        "packages/renderer/src/lib/*.ts",
+        "packages/renderer/src/plugins/*.ts",
+        "packages/renderer/src/wc/*.ts",
+        "packages/renderer/src/types.ts",
+        "packages/renderer/src/shaper-harfbuzz/*.ts",
+        "!packages/renderer/src/**/*.test.ts",
+        "!packages/renderer/src/plugins/testStrokes.ts"
+      ],
+      "commit": "32654a4cfb0fa6a2873264cf693316acd59d1627"
+    }
+  ],
+  "files": {
+    "repo/LICENSE": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/LICENSE",
+      "sha256": "7cc3c8206a13637fe1e233fb7e949ad7293aa05723eb6c926261d07e89ef27d4"
+    },
+    "repo/packages/renderer/CHANGELOG.md": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/CHANGELOG.md",
+      "sha256": "63ffb1d99d933aa183b28f969fd66692675d0ac89b96d05edcf211ea23fcd6f0"
+    },
+    "repo/packages/renderer/FONTS-LICENSE.md": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/FONTS-LICENSE.md",
+      "sha256": "32f9126d0c4df4571b5d3a11125129e96d70711c4d50f3582cd1030cfcd42698"
+    },
+    "repo/packages/renderer/src/core/bundle-registry.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/bundle-registry.ts",
+      "sha256": "57b3ffde8b9521d492ee84b9756c6052a714f442e2d699fcf117f3537ae76634"
+    },
+    "repo/packages/renderer/src/core/createBundle.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/createBundle.ts",
+      "sha256": "becc62167c7b9fb0c13ae6ae44ba96f09a08d62598613d7e4f66e2b5afb040bb"
+    },
+    "repo/packages/renderer/src/core/createPlugin.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/createPlugin.ts",
+      "sha256": "a0b034873152a0099a7b18b130e38a83bfc27e13ca1cfe6295ad131196b471cc"
+    },
+    "repo/packages/renderer/src/core/drawGlyph.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/drawGlyph.ts",
+      "sha256": "a4597d1b5d22ed3d6395225f1864e83417bfae0629c88d473689cba87e1ed50c"
+    },
+    "repo/packages/renderer/src/core/engine.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/engine.ts",
+      "sha256": "b450108f952fecf117206b9a6f662e9c6ede3773f49fa3b91a463313dfd8f6a9"
+    },
+    "repo/packages/renderer/src/core/index.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/index.ts",
+      "sha256": "75f15fb7eed7a13d0489c38274fcc70c7ca290323f9d557f946f3edfbb579119"
+    },
+    "repo/packages/renderer/src/core/plugin-registry.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/plugin-registry.ts",
+      "sha256": "dc25d266ee4f2f002082e542f262485222388d0d1c19d4668831c929d85ccf9a"
+    },
+    "repo/packages/renderer/src/core/plugins.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/plugins.ts",
+      "sha256": "0367b78c2c5a182f9d0cc8c67ea7e3102635714f1dbaec9d739d46361036dde8"
+    },
+    "repo/packages/renderer/src/core/pressure.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/pressure.ts",
+      "sha256": "396de5dbcd583a25ec012d5467d40dee2402c05f55785292f75ddc437d47b01a"
+    },
+    "repo/packages/renderer/src/core/render-elements.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/render-elements.ts",
+      "sha256": "e68e7a253458d365620cffd9c6301d641785b6ea63ab29f6d6ac599c4196519f"
+    },
+    "repo/packages/renderer/src/core/shaper-registry.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/shaper-registry.ts",
+      "sha256": "c851fd46b1832966917065dcf6febb9fc6b7efaeff56e26aa4f09877ed8fb5c0"
+    },
+    "repo/packages/renderer/src/core/types.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/core/types.ts",
+      "sha256": "f845ad46100062692422471301cd12df1764f22494bd8c8d199c7e2b0f4ab270"
+    },
+    "repo/packages/renderer/src/lib/bidi.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/bidi.ts",
+      "sha256": "52adf1fb955d7f53a08b5007e7d7e55407efd170b3707dcfa28b755623f28101"
+    },
+    "repo/packages/renderer/src/lib/catmullRom.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/catmullRom.ts",
+      "sha256": "09f8aa199043bcbeb34bdf1908656020a00e655b479efeb8cce946da75724820"
+    },
+    "repo/packages/renderer/src/lib/css-properties.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/css-properties.ts",
+      "sha256": "caee9d3f2d0b96b0e217d58af2fff9af2989014f7053e482ec72971d3bce9946"
+    },
+    "repo/packages/renderer/src/lib/drawFallbackGlyph.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/drawFallbackGlyph.ts",
+      "sha256": "bc8d19d9fa3140296d2b6a8dca74fc895e5f41f7f997c38de08e45548c06df78"
+    },
+    "repo/packages/renderer/src/lib/easings.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/easings.ts",
+      "sha256": "7f61ddb3c8913d141fa32dc4e60010ef47aa1d95497c120bab43874c320e057b"
+    },
+    "repo/packages/renderer/src/lib/fallbackRuns.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/fallbackRuns.ts",
+      "sha256": "1932208f9ede99c284bcb914cc2211687e0961cd1be9e13bb321178d0d8d2427"
+    },
+    "repo/packages/renderer/src/lib/features.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/features.ts",
+      "sha256": "c1a580fd0a8471b36fad0856f407b0744ba862a3d066edb8b2329ffcbe37e701"
+    },
+    "repo/packages/renderer/src/lib/flattenPath.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/flattenPath.ts",
+      "sha256": "339c0adf62f01a266f0b7dbc0ceabf3a6f2850242f712afcd25de58c80758081"
+    },
+    "repo/packages/renderer/src/lib/font.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/font.ts",
+      "sha256": "eda43d3ec099d00f41b378c95d482711717a758ec4e08eee9167cbc114d2ecfa"
+    },
+    "repo/packages/renderer/src/lib/inkBounds.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/inkBounds.ts",
+      "sha256": "a5a7ef6dfe8132e4f5abd0e3ef8261eaf9be0dba176cc6b2be487838d9ed5ef6"
+    },
+    "repo/packages/renderer/src/lib/itemize.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/itemize.ts",
+      "sha256": "93a99940fbc449a93e540f66fb9c6396cce87c44070f7e2034bf5de033a06f61"
+    },
+    "repo/packages/renderer/src/lib/paintStroke.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/paintStroke.ts",
+      "sha256": "9ff8435eb73d4a4ba13ed5fe09dad56153426e9e37c9ba51a9888ac88775ca57"
+    },
+    "repo/packages/renderer/src/lib/random.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/random.ts",
+      "sha256": "e70c501ef725758cee76539a2809b7eeb339a9a73e87552d004c73ac9020533b"
+    },
+    "repo/packages/renderer/src/lib/shaper.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/shaper.ts",
+      "sha256": "4f51c63cedb398bb1ad1d9a6f379cc43eecb8abeb71edd854a0282d6e01d0b5a"
+    },
+    "repo/packages/renderer/src/lib/strokeCache.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/strokeCache.ts",
+      "sha256": "8444dffb32a2a30d70eaa5a9597f591e861285125926c5dc99ecd00453171629"
+    },
+    "repo/packages/renderer/src/lib/strokePath.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/strokePath.ts",
+      "sha256": "d3c1679a441b8da90fc574b0532d57d2a5d94af9b974fee25b57a616164520c9"
+    },
+    "repo/packages/renderer/src/lib/strokeTimeline.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/strokeTimeline.ts",
+      "sha256": "5c156c20158e0b02e2d90425ed059d00af5d2ed228a30661f90288dac9466d8a"
+    },
+    "repo/packages/renderer/src/lib/svgExport.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/svgExport.ts",
+      "sha256": "fe69d1248a7fb50ac08ffb17f663a6cb01bbf6bddc009ceb82f43ab2ff26700f"
+    },
+    "repo/packages/renderer/src/lib/textLayout.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/textLayout.ts",
+      "sha256": "913eb798fd29c885b6bf027cf6ce5e01fc22328773aa3c952ba2a925aa1e0e6a"
+    },
+    "repo/packages/renderer/src/lib/textToSvg.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/textToSvg.ts",
+      "sha256": "27ee8deabe57c806b13e4f5d08e5d8990094dcccab3a6b8d66f7f6ca498c8a24"
+    },
+    "repo/packages/renderer/src/lib/timeline.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/timeline.ts",
+      "sha256": "a8e08f902d0948eb1232214ef4d8fabe03b6a2622faf274a7df513d2876e77ac"
+    },
+    "repo/packages/renderer/src/lib/utils.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/utils.ts",
+      "sha256": "bebd966af3624fbbb914118d2ec36edb4ae786cdd6c244db4a836fe44d98ee03"
+    },
+    "repo/packages/renderer/src/lib/weights.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/lib/weights.ts",
+      "sha256": "646bf2086b1cdf861912faea41427af68940828e6386b749a54f55de3e8a1109"
+    },
+    "repo/packages/renderer/src/plugins/annotate.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/annotate.ts",
+      "sha256": "fe48d4f46b0328c8ffd849d80bdd18d2eae3785fa417cb692f071214f14c74bc"
+    },
+    "repo/packages/renderer/src/plugins/boil.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/boil.ts",
+      "sha256": "988d020a48a92fee9bbe898bfbc676dda9daafd408f4d257b0b460acefd0e8b0"
+    },
+    "repo/packages/renderer/src/plugins/glow.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/glow.ts",
+      "sha256": "0dfa3b11590230d106e5beee1b47108c80d2a82ea666dea772cfe6eae46e3590"
+    },
+    "repo/packages/renderer/src/plugins/glyphSpace.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/glyphSpace.ts",
+      "sha256": "ab5994cce5743be7d0745177e49427bc3bf285b0602a8620d511ae169570ed19"
+    },
+    "repo/packages/renderer/src/plugins/gradient.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/gradient.ts",
+      "sha256": "d1da7d673129b140f60908e5817a904ee68cb8bbc73084827d1b709ecbece3eb"
+    },
+    "repo/packages/renderer/src/plugins/groups.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/groups.ts",
+      "sha256": "5ebef54e6bbd9924274b6db0fe112adce72b7c99c13d394b539899e0486c5330"
+    },
+    "repo/packages/renderer/src/plugins/taper.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/taper.ts",
+      "sha256": "b2ec65d6ce19a388de1b1bef913a1552c97f9c7c65eac381bc837755f65d0190"
+    },
+    "repo/packages/renderer/src/plugins/variation.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/plugins/variation.ts",
+      "sha256": "e5b713e1297593374bf5bb4f6edc10fb5d5c417065b1aa190efa3e9810169806"
+    },
+    "repo/packages/renderer/src/shaper-harfbuzz/index.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/shaper-harfbuzz/index.ts",
+      "sha256": "7d6b266725d06fce929f86da2f6d1741cb28ba2e5a6434b76625eb1ea6f4f287"
+    },
+    "repo/packages/renderer/src/types.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/types.ts",
+      "sha256": "068d7b59304eb888c17732e80e597857603a56ef9cee0f4c438f63df0c66243a"
+    },
+    "repo/packages/renderer/src/wc/index.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/wc/index.ts",
+      "sha256": "2685661c7a2f7a71d8242e5f638e371a003f8469092484c323ed2b99680ceb53"
+    },
+    "repo/packages/renderer/src/wc/TegakiElement.ts": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/renderer/src/wc/TegakiElement.ts",
+      "sha256": "abc2dc926e047a20dc3238febd43683054d342f47019d6b8650d1b15596378e4"
+    },
+    "repo/packages/website/src/content/docs/about.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/about.mdx",
+      "sha256": "47b3d5530335b3670f539a9d0cdac7f4df79275e1c563b00e394fbdd903bf221"
+    },
+    "repo/packages/website/src/content/docs/api/generator.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/api/generator.mdx",
+      "sha256": "37f8af00b3ca07be72a447a804c130535c25ff44c620b8e78135e630b155c88e"
+    },
+    "repo/packages/website/src/content/docs/api/renderer.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/api/renderer.mdx",
+      "sha256": "bb8ab363c2fa3c9546cb7fc8c7579b1bdf8f7531d5ef433731e48bcd23d26554"
+    },
+    "repo/packages/website/src/content/docs/credits.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/credits.mdx",
+      "sha256": "9a318bef59f99ecbbe8d2222c9d334478b3b67d9b6527c2fa4c686bec80474e7"
+    },
+    "repo/packages/website/src/content/docs/frameworks/vanilla.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/frameworks/vanilla.mdx",
+      "sha256": "5ddcfd51c41bf1ccb7af703643686e6aaa1a04a4080e0e56ed19005a3debf049"
+    },
+    "repo/packages/website/src/content/docs/frameworks/web-components.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/frameworks/web-components.mdx",
+      "sha256": "b748e78fa8bc55eda36ad5e3584000b5b26c657e70aaa90c0a3925a5ac373c3b"
+    },
+    "repo/packages/website/src/content/docs/getting-started.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/getting-started.mdx",
+      "sha256": "5798289e62c782321857f0b22af06690c30e6cb23f48925bcf53d865f1666237"
+    },
+    "repo/packages/website/src/content/docs/guides/bundlers.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/guides/bundlers.mdx",
+      "sha256": "af31df2fc05b705206e53f504a927388545ad914dcb235476e4cb0071953c891"
+    },
+    "repo/packages/website/src/content/docs/guides/cli.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/guides/cli.mdx",
+      "sha256": "422bb91571442fef5166c3529610eeaf938b1fb970ce50f5fc3cbd8758475d0a"
+    },
+    "repo/packages/website/src/content/docs/guides/generating.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/guides/generating.mdx",
+      "sha256": "10339b612b454d38fb4ec918e2e85101fa2aa42997211d805155321727786fd1"
+    },
+    "repo/packages/website/src/content/docs/guides/rendering.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/guides/rendering.mdx",
+      "sha256": "7fe1b9ca211281fbc7534aef0aef190e3bcd69115557f92ec7f389a3ffbfa455"
+    },
+    "repo/packages/website/src/content/docs/guides/shaping.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/guides/shaping.mdx",
+      "sha256": "b3fcad9ba46a181370267c2ece5d35e4945331a1a36ebb0128dc059910399e28"
+    },
+    "repo/packages/website/src/content/docs/guides/streaming.mdx": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/packages/website/src/content/docs/guides/streaming.mdx",
+      "sha256": "c7f57107fd7baa45caae1b40619b3bea7b6b83d880e7d916da899f48197903fb"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/gkurt/tegaki/blob/32654a4cfb0fa6a2873264cf693316acd59d1627/README.md",
+      "sha256": "355685e50355de10f5d4e54010c3a7345cbebc6016a429a4035e89a0ae5852d5"
+    }
+  }
+}

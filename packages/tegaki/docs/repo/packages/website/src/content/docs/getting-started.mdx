@@ -1,0 +1,177 @@
+---
+title: Getting Started
+description: Install Tegaki, the handwriting animation library, and render your first animated handwriting in React, Svelte, Vue, SolidJS, Astro, Web Components or vanilla JS.
+head:
+  - tag: title
+    content: 'Getting Started with Tegaki, the Handwriting Animation Library'
+---
+
+import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
+import InstallTabs from '../../components/InstallTabs.astro';
+
+Tegaki generates stroke data from any font and renders it as handwriting animation. It works with React, Svelte, Vue, SolidJS, Astro, Web Components, or vanilla JavaScript.
+
+## Installation
+
+<InstallTabs />
+
+## Quick Start
+
+<Steps>
+
+1. **Pick a font bundle**
+
+   Use one of the built-in font bundles:
+
+   ```tsx
+   import bundle from 'tegaki/fonts/caveat';
+   ```
+
+   Built-in fonts: `caveat`, `italianno`, `tangerine`, `parisienne` (Latin), `suez-one` (Hebrew), `amiri` (Arabic), `tillana` (Devanagari), `klee-one` (Japanese), `nanum-pen-script` (Korean), `lxgw-wenkai` (Simplified Chinese), and two single-line fonts drawn in their own pen strokes, `hershey-script` and `ems-allure` (Latin).
+
+   :::caution[Bundle size]
+   Each bundle ships the full source TTF as a fallback for characters outside the generated subset. The browser downloads it only when the text contains such a character. The Latin bundles are small (~250–400 KB), but Hebrew/Arabic/Japanese reflect their source fonts' size: `klee-one` is around 7 MB because Klee One's font contains thousands of kanji. `lxgw-wenkai` is the exception: LXGW WenKai's full font is 25 MB, so it ships only the generated subset. Pick a font for the characters outside it with [`fallbackFont`](/api/renderer/#fallbackfont). Bundles are only loaded when you `import` them, but if you need a tighter footprint use the [studio](/studio/) to produce a custom bundle with just the characters you need.
+   :::
+
+   Want a different font? Use the [studio](/studio/) to create stroke data for any Google Font, then import the downloaded bundle instead:
+
+   ```tsx
+   import bundle from './output/my-font/bundle';
+   ```
+
+2. **Render the animation**
+
+   Import the component for your framework and pass the font bundle:
+
+   <Tabs>
+     <TabItem label="React">
+       ```tsx
+       import { TegakiRenderer } from 'tegaki';
+       import bundle from 'tegaki/fonts/caveat';
+
+       function App() {
+         return (
+           <TegakiRenderer
+             font={bundle}
+             time={{ mode: 'uncontrolled', speed: 1, loop: true }}
+             style={{ fontSize: 48 }}
+           >
+             Hello World
+           </TegakiRenderer>
+         );
+       }
+       ```
+     </TabItem>
+     <TabItem label="Svelte">
+       ```svelte
+       <script>
+         import { TegakiRenderer } from 'tegaki/svelte';
+         import bundle from 'tegaki/fonts/caveat';
+       </script>
+
+       <TegakiRenderer
+         font={bundle}
+         text="Hello World"
+         time={{ mode: 'uncontrolled', speed: 1, loop: true }}
+         style="font-size: 48px"
+       />
+       ```
+     </TabItem>
+     <TabItem label="Vue">
+       ```vue
+       <script setup>
+       import { TegakiRenderer } from 'tegaki/vue';
+       import bundle from 'tegaki/fonts/caveat';
+       </script>
+
+       <template>
+         <TegakiRenderer
+           :font="bundle"
+           text="Hello World"
+           :time="{ mode: 'uncontrolled', speed: 1, loop: true }"
+           :style="{ fontSize: '48px' }"
+         />
+       </template>
+       ```
+     </TabItem>
+     <TabItem label="SolidJS">
+       ```tsx
+       import { TegakiRenderer } from 'tegaki/solid';
+       import bundle from 'tegaki/fonts/caveat';
+
+       function App() {
+         return (
+           <TegakiRenderer
+             font={bundle}
+             text="Hello World"
+             time={{ mode: 'uncontrolled', speed: 1, loop: true }}
+             style={{ 'font-size': '48px' }}
+           />
+         );
+       }
+       ```
+     </TabItem>
+     <TabItem label="Astro">
+       ```astro
+       ---
+       import TegakiRenderer from 'tegaki/astro';
+       import bundle from 'tegaki/fonts/caveat';
+       ---
+
+       <TegakiRenderer
+         font={bundle}
+         text="Hello World"
+         time={{ mode: 'uncontrolled', speed: 1, loop: true }}
+         style="font-size: 48px"
+       />
+       ```
+
+       Also add `tegaki()` from `tegaki/astro/integration` to your config's `integrations`, so the font loads on server-rendered pages. See the [Astro guide](/frameworks/astro/).
+     </TabItem>
+     <TabItem label="Web Components">
+       ```html
+       <tegaki-renderer
+         font="Caveat"
+         text="Hello World"
+         loop
+         style="font-size: 48px"
+       ></tegaki-renderer>
+
+       <script type="module">
+         import { registerTegakiElement, TegakiEngine } from 'tegaki/wc';
+         import bundle from 'tegaki/fonts/caveat';
+
+         TegakiEngine.registerBundle(bundle);
+         registerTegakiElement();
+       </script>
+       ```
+     </TabItem>
+     <TabItem label="Vanilla JS">
+       ```html
+       <div id="tegaki" style="font-size: 48px"></div>
+       <script type="module">
+         import { TegakiEngine } from 'tegaki/core';
+         import bundle from 'tegaki/fonts/caveat';
+
+         new TegakiEngine(document.getElementById('tegaki'), {
+           text: 'Hello World',
+           font: bundle,
+           time: { mode: 'uncontrolled', speed: 1, loop: true },
+         });
+       </script>
+       ```
+     </TabItem>
+   </Tabs>
+
+   :::caution[Using Vite 7 or earlier?]
+   Vite's dev pre-bundler breaks the font bundle's `.ttf` URL, so the text is laid out but never draws. Add `optimizeDeps: { exclude: ['tegaki'] }` to `vite.config.ts` and restart the dev server. See [Bundler Setup](/guides/bundlers/#vite).
+   :::
+
+</Steps>
+
+## What's next?
+
+- [Framework guides](/frameworks/react/): React, Svelte, Vue, SolidJS, Astro, Web Components, and vanilla JS
+- [Generating Font Data](/guides/generating/): the pipelines and their options
+- [Rendering Animations](/guides/rendering/): timing, time modes, and plugins
+- [Studio](/studio/): generate a bundle for any font in the browser
