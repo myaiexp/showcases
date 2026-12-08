@@ -1,0 +1,131 @@
+{
+  "fetched": "2026-12-08T17:18:26.154Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/barvian/number-flow",
+      "ref": "number-flow@0.6.2",
+      "paths": [
+        "README.md",
+        "LICENSE.md",
+        "packages/number-flow/README.md",
+        "packages/number-flow/CHANGELOG.md",
+        "packages/number-flow/src",
+        "site/src/pages/?...framework?/index.mdx",
+        "site/src/pages/?...framework?/_CSP.astro",
+        "site/src/pages/?...framework?/_csp.txt",
+        "site/src/pages/?...framework?/_Digits.astro",
+        "site/src/components/Comp.mdx",
+        "site/src/components/GroupComp.mdx",
+        "site/src/components/AnimationsOnTheWeb.astro"
+      ],
+      "commit": "a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a"
+    }
+  ],
+  "files": {
+    "repo/LICENSE.md": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/LICENSE.md",
+      "sha256": "f8a3eac9fd2ae94f18a2bf0459e57d90da539f015a7ec4ad6186a5ca33a6aa9a"
+    },
+    "repo/packages/number-flow/CHANGELOG.md": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/CHANGELOG.md",
+      "sha256": "2061fc99c8c244a545c5ca78b04fba4ecd6344bb0acf4d7f7754bc95b86551ea"
+    },
+    "repo/packages/number-flow/README.md": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/README.md",
+      "sha256": "dad7b48f750f604f00a2a7fad80c78df14d8d5a2f472fc8ffe1b8547f2cfd830"
+    },
+    "repo/packages/number-flow/src/csp.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/csp.ts",
+      "sha256": "56e7e9048a8e5dff96e53ed530552d9e241b2306db75ddc1f563165e60fc25fd"
+    },
+    "repo/packages/number-flow/src/env.d.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/env.d.ts",
+      "sha256": "0728efc4563cef18770d34f526731d9e7c9204f787526f6ba105f88a5ee720c0"
+    },
+    "repo/packages/number-flow/src/formatter.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/formatter.ts",
+      "sha256": "8d7f951c351439ab6e2ac821fcac2bfcf575cafbecc790e185d3949091c338d6"
+    },
+    "repo/packages/number-flow/src/group.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/group.ts",
+      "sha256": "0a12c4f0364479aab7338fc573d79709fdb8fb7548c366ef3d4f2a2f79b28d2e"
+    },
+    "repo/packages/number-flow/src/index.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/index.ts",
+      "sha256": "cd375862949189995bb6e58aaa806aacf62dcaa84873dea585401076bff646b8"
+    },
+    "repo/packages/number-flow/src/lite.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/lite.ts",
+      "sha256": "37b4c6f7fd1dc965f1e12fb623bd70cbcd00891fef46bfce9fe95ec499e878ac"
+    },
+    "repo/packages/number-flow/src/plugins/continuous.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/plugins/continuous.ts",
+      "sha256": "ee9a33ae766511259d8ef1f9504254f415423a5e75583e9eee8367946986878b"
+    },
+    "repo/packages/number-flow/src/plugins/index.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/plugins/index.ts",
+      "sha256": "a4010e2cfccea285637dc84a4e75f7d1112c021a1db568af9a306b2d96f49dad"
+    },
+    "repo/packages/number-flow/src/ssr.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/ssr.ts",
+      "sha256": "cfc13706759a2463e78f29a77603790fbc3021e8ab562fe6130fa49d6d64f16f"
+    },
+    "repo/packages/number-flow/src/styles.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/styles.ts",
+      "sha256": "f93b7590fecf53ce77a14abbc5667ba4c744bd69441e23815d601d6bf5f9e88b"
+    },
+    "repo/packages/number-flow/src/util/dom.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/util/dom.ts",
+      "sha256": "943b05f2c74c14fe71e664d4f426d8090a2105445ae870dd4e54dee2c555b4d0"
+    },
+    "repo/packages/number-flow/src/util/iterable.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/util/iterable.ts",
+      "sha256": "de522420b310b8c892845791a2ee2a62a1fc269aebb6d0d0caedf92c33eeda1e"
+    },
+    "repo/packages/number-flow/src/util/math.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/util/math.ts",
+      "sha256": "e19252d72ab13c1812ecb57c9d155de19775d3aea6fb592b5d29b7ea89fb72a2"
+    },
+    "repo/packages/number-flow/src/util/string.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/util/string.ts",
+      "sha256": "ea5e9a664ad2932c1992facfd8f447e62d8bb7317954242091f7b50f4e4a224a"
+    },
+    "repo/packages/number-flow/src/util/types.ts": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/number-flow/src/util/types.ts",
+      "sha256": "e463e0f7ca70777ec420be865bb8d0275accc0872e2178901c768b1cdb57ff1d"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/README.md",
+      "sha256": "ff42838c6d90599327c02ff19b9f15c07a261809793abf0610c62ef02f99e679"
+    },
+    "repo/site/src/components/AnimationsOnTheWeb.astro": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/site/src/components/AnimationsOnTheWeb.astro",
+      "sha256": "ea7c5ea6e7e24bd44f28eed4d915e160458c8b2827365abfb3896569abf20f07"
+    },
+    "repo/site/src/components/Comp.mdx": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/site/src/components/Comp.mdx",
+      "sha256": "2815a4a211999eb076544886e3a72b4258e5be31c7d439ac81f1328b21a38080"
+    },
+    "repo/site/src/components/GroupComp.mdx": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/site/src/components/GroupComp.mdx",
+      "sha256": "7ad1e05bb26fc0afdca69f2966592b672e6889be4ad946f52b203a2d0831b8c0"
+    },
+    "repo/site/src/pages/[...framework]/_CSP.astro": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/site/src/pages/[...framework]/_CSP.astro",
+      "sha256": "5ad424f3c8d9ec5411ce5a7f1fa7238ffce9a792d4d7638e6e5cd8225083a117"
+    },
+    "repo/site/src/pages/[...framework]/_csp.txt": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/site/src/pages/[...framework]/_csp.txt",
+      "sha256": "ca4961325d22bb3ca763dabd67c45c450771adbc078b9c3c52c5722759fe7f36"
+    },
+    "repo/site/src/pages/[...framework]/_Digits.astro": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/site/src/pages/[...framework]/_Digits.astro",
+      "sha256": "7b1ede8563a1efe82d2e0110c4ce5225d437dbfedb1cdc66f84024f940ff370e"
+    },
+    "repo/site/src/pages/[...framework]/index.mdx": {
+      "url": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/site/src/pages/[...framework]/index.mdx",
+      "sha256": "68d588862e35ae06294f4644169c78373749df0b0062c42730f9f73cb167d997"
+    }
+  }
+}
