@@ -1,0 +1,45 @@
+/* Theme Attribute: chrome around the board, styled from the container's data-qd-theme */
+[data-example='quickdraw/theme-attribute'] {
+  .chrome {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    box-sizing: border-box;
+    border: 5px solid transparent;
+    border-radius: 6px;
+    transition: border-color 500ms;
+  }
+  .chrome::after {
+    position: absolute;
+    right: 8px;
+    top: 6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font: 600 12px/1.4 ui-monospace, monospace;
+    transition: background 500ms, color 500ms;
+  }
+  [data-qd-theme='light'] .chrome {
+    border-color: #4263eb;
+  }
+  [data-qd-theme='light'] .chrome::after {
+    content: 'data-qd-theme="light"';
+    background: #4263eb;
+    color: #fff;
+  }
+  [data-qd-theme='dark'] .chrome {
+    border-color: #ffd166;
+  }
+  [data-qd-theme='dark'] .chrome::after {
+    content: 'data-qd-theme="dark"';
+    background: #ffd166;
+    color: #211d14;
+  }
+  .small .chrome {
+    border-width: 4px;
+  }
+  .small .chrome::after {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+}

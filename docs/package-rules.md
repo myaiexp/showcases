@@ -261,3 +261,10 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   are a5-js's branded `LonLat`: make them with `ll()`/`lls()`. The root `pnpm.overrides` pins deck.gl's a5-js
   to the same version. `test/a5-offline.test.ts` fails requests, URLs, bare timers/rAF and coverings iterated
   without `uncompact()`.
+- Quickdraw (`@quickdrawjs/core`): build on `packages/quickdraw/shared/stage.ts` (`createStage`, `stage.pane()` per
+  board; traps in `shared/traps.md`). Each example writes its own `createQuickdraw({...})` inside `stage.own(...)`,
+  with `hideUi: stage.preview`. Cards drive the real tools with `shared/ghost.ts`, which keeps scripted presses
+  from focusing the board; the ghost never uses the text or note tool (a focused textarea). `setStyle` restyles a
+  live selection, so clear it before choosing the pen. `test/quickdraw-offline.test.ts` fails requests, URLs, bare
+  timers/rAF, listeners without a signal, boards outside `stage.own`, unclosed BroadcastChannels, unrevoked object
+  URLs, clipboard calls and un-namespaced or card-side `localStorage` writes.

@@ -327,6 +327,9 @@ importers:
       '@perspective-dev/viewer-datagrid':
         specifier: 5.9.1
         version: 5.9.1(@duckdb/duckdb-wasm@1.33.1-dev114.0)
+      '@quickdrawjs/core':
+        specifier: 0.3.0
+        version: 0.3.0
       '@recast-navigation/core':
         specifier: ^0.44.0
         version: 0.44.0
@@ -2446,6 +2449,9 @@ packages:
 
   '@probe.gl/stats@4.1.2':
     resolution: {integrity: sha512-Hqc0UIHd0IZ2+JbovzTz7lYG7CY9D8yCB81zyP92Zl9UDSPcw2cLbTySW14keAQeAo1sjGjUw0+KHxr0Y2h/hA==}
+
+  '@quickdrawjs/core@0.3.0':
+    resolution: {integrity: sha512-O2SxlmzBp/pT4gt2kDJWAr+CI6hQF6/bNxWfyZkt3mFGF5DS2c1bhb86X8wJ/eCVLLDxIDoGknxbrRSqlOWK+Q==}
 
   '@react-aria/focus@3.22.1':
     resolution: {integrity: sha512-CPxtkyrBi/HYY5P3lE/57sQ6qfa0lN8E55TOm89H0kNGv0lKt+/0zP7lWERzBjRr5IxBVrQX4gFEowBN52LPaA==}
@@ -9351,6 +9357,8 @@ snapshots:
       '@probe.gl/env': 4.1.2
 
   '@probe.gl/stats@4.1.2': {}
+
+  '@quickdrawjs/core@0.3.0': {}
 
   '@react-aria/focus@3.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:

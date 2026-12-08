@@ -1,0 +1,36 @@
+/* History Buttons: our undo and redo pair, nested under this example's selector */
+[data-example='quickdraw/history-buttons'] {
+  .hb {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 30;
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(30, 26, 20, 0.9);
+    border: 1px solid rgba(255, 246, 224, 0.18);
+  }
+  .hb button {
+    min-width: 34px;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 7px;
+    background: rgba(255, 246, 224, 0.1);
+    color: #f4f1e8;
+    font: 13px/1 ui-monospace, monospace;
+    cursor: pointer;
+    transition: transform 90ms, opacity 120ms;
+  }
+  .hb button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .hb button.press {
+    transform: scale(0.84);
+    background: #ffd166;
+    color: #211d14;
+  }
+}

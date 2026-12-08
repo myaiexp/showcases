@@ -1,0 +1,121 @@
+{
+  "fetched": "2026-12-08T06:22:27.038Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/quickdrawjs/quickdraw",
+      "ref": "v0.3.0",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "packages/core/README.md",
+        "packages/core/types/index.d.ts",
+        "packages/core/src/*.js",
+        "apps/docs/content/*.mdx",
+        "apps/docs/content/_meta.js",
+        "!apps/docs/content/react.mdx",
+        "!apps/docs/content/react-native.mdx"
+      ],
+      "commit": "af93ce24b42e38588ed8705a0a12188edce60788"
+    }
+  ],
+  "files": {
+    "repo/apps/docs/content/_meta.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/_meta.js",
+      "sha256": "46fb22ea4f48a556c45d2f7d037b6b19bccd2af40f81bc08fecc241f2850a6a1"
+    },
+    "repo/apps/docs/content/core.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/core.mdx",
+      "sha256": "2802eb62b81442b2b0bea82c11ad401c3f606ed5512c079f9e1d6f2647fa5c2c"
+    },
+    "repo/apps/docs/content/data-model.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/data-model.mdx",
+      "sha256": "c31ab20d8c6eefbad3c3d86ef504fe36b456408eb86103e7044247e27d18da0f"
+    },
+    "repo/apps/docs/content/export-images.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/export-images.mdx",
+      "sha256": "2200bd205aae8ee003647c22d601d1433723b19f5caad81d5de11b4d7cad0446"
+    },
+    "repo/apps/docs/content/headless.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/headless.mdx",
+      "sha256": "6d728dc28af0a404552e003ee333c79efcd9dc96b34c7df594c76dfe3554f408"
+    },
+    "repo/apps/docs/content/index.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/index.mdx",
+      "sha256": "21488c9b9108a72be6d17f523c6cc09de60da6be140f522e8a3945d928e18ab5"
+    },
+    "repo/apps/docs/content/persistence.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/persistence.mdx",
+      "sha256": "e99f80baea419a4aba999d1c67bebdbb705cc4ae9a38d07ed44eea318a7a637d"
+    },
+    "repo/apps/docs/content/shortcuts.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/shortcuts.mdx",
+      "sha256": "7ea17de3d7ce87b2b895f0db1f5201f0522b41e464f3668f6cdba80bf58725ef"
+    },
+    "repo/apps/docs/content/sync.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/sync.mdx",
+      "sha256": "1507f3b22b03b822bcacbdda0b00cf1be1e5df9bb071f2cdc045ecb44156ff28"
+    },
+    "repo/apps/docs/content/theming.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/theming.mdx",
+      "sha256": "373c030001159cfe70be833cb7c8dbc6e0e336172ab4dc39a29852ba361ef93c"
+    },
+    "repo/apps/docs/content/watermark.mdx": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/apps/docs/content/watermark.mdx",
+      "sha256": "65b9475226f0db56e12327644bae55bfa5c30ab42ffe083bdcb28b24d368791c"
+    },
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/CHANGELOG.md",
+      "sha256": "2e4648e08805aa7ce9b326896210e4bec917a17003cf108d7c003e0252875735"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/LICENSE",
+      "sha256": "610ee523844c40daa4be341f818adc4ec8e04188d0d3f961908f0324afe1c819"
+    },
+    "repo/packages/core/README.md": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/README.md",
+      "sha256": "14bf96b50da6984017cb1caf1fac95410783665741ac8965ed09b186707f3de9"
+    },
+    "repo/packages/core/src/editor.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/editor.js",
+      "sha256": "7fa99414f219c2304c396ef4be8b03c5a4931ca279af9e2ae4654ab22bfe8fab"
+    },
+    "repo/packages/core/src/freehand.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/freehand.js",
+      "sha256": "5548e28395ff98738fb44e18a68f219317a8f3008dfeea49d9f7c1d9e8aeb4a0"
+    },
+    "repo/packages/core/src/geometry.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/geometry.js",
+      "sha256": "07a6175620db7373c6b5d07c3aebbb67ebc795e6ad8e4a89e7885fac6d0050b3"
+    },
+    "repo/packages/core/src/index.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/index.js",
+      "sha256": "e6aaeeaf203332bfcfb03581dbe36cf501b69540b000f6cd07d3aee527625c36"
+    },
+    "repo/packages/core/src/palette.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/palette.js",
+      "sha256": "f5f612d53e5cac285130558374a31ff3d7f54e9dabe12a27debd3546c730fdce"
+    },
+    "repo/packages/core/src/shapes.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/shapes.js",
+      "sha256": "3bd8ae8fac401e70c417689b0c18c75ef1577f5dedb877e65125542f06f114ef"
+    },
+    "repo/packages/core/src/store.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/store.js",
+      "sha256": "95b2a397d6c18d93223f6a8002b1b0aad576d6bd50f5654fe18dce83b7adda8c"
+    },
+    "repo/packages/core/src/ui.js": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/src/ui.js",
+      "sha256": "b010a234b45aba5bcd609ec799b99a7b833eb04b2a7ef3f3d5fa63bec8895bdd"
+    },
+    "repo/packages/core/types/index.d.ts": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/packages/core/types/index.d.ts",
+      "sha256": "c5b26281c964bbcd8fd04d5fbccb7a083a7caab4f5d4ec08fd24c3bc00339c60"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/quickdrawjs/quickdraw/blob/af93ce24b42e38588ed8705a0a12188edce60788/README.md",
+      "sha256": "a4d6a81ef705b90b7223fea12e53a4d10daba729cc6266466ae1c8ec989ef6cf"
+    }
+  }
+}

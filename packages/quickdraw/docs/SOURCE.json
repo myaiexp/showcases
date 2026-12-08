@@ -1,0 +1,23 @@
+{
+  "license": "MIT (repo LICENSE; the docs site source lives in the library repo)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/quickdrawjs/quickdraw",
+      "ref": "v0.3.0",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "packages/core/README.md",
+        "packages/core/types/index.d.ts",
+        "packages/core/src/*.js",
+        "apps/docs/content/*.mdx",
+        "apps/docs/content/_meta.js",
+        "!apps/docs/content/react.mdx",
+        "!apps/docs/content/react-native.mdx"
+      ]
+    }
+  ]
+}
