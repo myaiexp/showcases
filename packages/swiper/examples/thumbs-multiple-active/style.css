@@ -1,0 +1,67 @@
+/* Thumbs Multiple Active: styles, nested under this example's selector */
+[data-example='swiper/thumbs-multiple-active'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .sw-card,
+  .sw-full {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+  }
+  .main {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+  .main .swiper-slide {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .strip {
+    flex: none;
+    height: 48px;
+  }
+  .sw-card .strip {
+    height: 40px;
+    margin-bottom: 16px;
+  }
+  .strip .swiper-slide {
+    opacity: 0.4;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .strip .swiper-slide-thumb-active {
+    opacity: 1;
+    outline: 2px solid #ffd36e;
+  }
+  .sw-card .cap {
+    bottom: 8px;
+  }
+}

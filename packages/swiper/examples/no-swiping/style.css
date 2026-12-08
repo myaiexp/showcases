@@ -1,0 +1,57 @@
+/* No Swiping: a slide holding a draggable bar and a plain area */
+[data-example='swiper/no-swiping'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+    padding: 0 28px;
+    border-radius: 10px;
+    color: #fff;
+    font: 600 20px system-ui, sans-serif;
+  }
+  .panel {
+    position: relative;
+    height: 44px;
+    border-radius: 10px;
+    background: rgb(0 0 0 / 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 12px ui-monospace, monospace;
+    touch-action: none;
+  }
+  .free {
+    background: rgb(255 255 255 / 0.12);
+    border: 1px dashed rgb(255 255 255 / 0.5);
+  }
+  .knob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+  }
+  .panel span {
+    position: relative;
+    opacity: 0.8;
+  }
+  .sw-card .swiper-slide {
+    padding: 0 14px 18px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .sw-card .panel {
+    height: 32px;
+    font-size: 10px;
+  }
+}

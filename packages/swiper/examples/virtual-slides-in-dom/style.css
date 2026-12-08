@@ -1,0 +1,9 @@
+/* Virtual Slides Already In The DOM: slide and slider layout */
+[data-example='swiper/virtual-slides-in-dom'] {
+  .swiper { width: 100%; height: 100%; padding: 14px 0 24px; box-sizing: border-box; }
+  .swiper-slide { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 10px; color: #fff; text-align: center; overflow: hidden; background: linear-gradient(135deg, #3d5bd9, #7a4fe0); }
+  .swiper-slide b { font-size: 34px; line-height: 1; }
+  .swiper-slide span { font-size: 12px; opacity: 0.85; }
+  .sw-card .swiper-slide b { font-size: 24px; }
+  .swiper-slide { background: linear-gradient(135deg, #3f9a5a, #1f9fc2); }
+}

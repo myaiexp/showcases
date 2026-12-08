@@ -1,0 +1,45 @@
+/* Navigation Disabled and Hidden States: styles, nested under this example's selector */
+[data-example='swiper/nav-disabled-hidden'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .swiper-button-prev,
+  .swiper-button-next {
+    --swiper-navigation-color: #ffd36e;
+    transition: opacity 250ms;
+  }
+  .arrow-off {
+    opacity: 0.15;
+    cursor: default;
+    pointer-events: none;
+  }
+  .arrow-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

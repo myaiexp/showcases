@@ -1,0 +1,56 @@
+/* Zoom Custom Target and Ratio: styles, nested under this example's selector */
+[data-example='swiper/zoom-custom-target'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .poster {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 62%;
+    height: 72%;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #7a4fe0, #e0453c);
+    text-align: center;
+  }
+  .poster b {
+    font-size: 28px;
+  }
+  .poster span {
+    font-size: 16px;
+  }
+  .poster small {
+    font-size: 10px;
+    opacity: 0.85;
+  }
+  .sw-card .poster b {
+    font-size: 20px;
+  }
+}

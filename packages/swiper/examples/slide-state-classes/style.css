@@ -1,0 +1,52 @@
+/* Slide State Classes: CSS transitions on the renamed active, prev and next classes */
+[data-example='swiper/slide-state-classes'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    padding: 30px 0;
+    box-sizing: border-box;
+  }
+  .swiper-slide {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    opacity: 0.35;
+    transform: scale(0.8);
+    transition: transform 300ms, opacity 300ms;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .is-current {
+    opacity: 1;
+    transform: scale(1.08);
+    z-index: 2;
+  }
+  .is-before {
+    opacity: 0.7;
+    transform: scale(0.9) rotate(-4deg);
+  }
+  .is-after {
+    opacity: 0.7;
+    transform: scale(0.9) rotate(4deg);
+  }
+  .badge {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    font: 10px ui-monospace, monospace;
+  }
+  .badge:empty {
+    display: none;
+  }
+  .sw-card .swiper {
+    padding: 20px 0 30px;
+  }
+}

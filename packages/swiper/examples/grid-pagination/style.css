@@ -1,0 +1,50 @@
+/* Grid With Pagination: styles, nested under this example's selector */
+[data-example='swiper/grid-pagination'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .swiper {
+    box-sizing: border-box;
+    padding: 12px 12px 40px;
+  }
+  .swiper-slide {
+    height: calc((100% - 10px) / 2);
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .num {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    font-size: 20px;
+    text-shadow: 0 1px 4px #000;
+  }
+  .sw-card .swiper {
+    padding-bottom: 40px;
+  }
+}

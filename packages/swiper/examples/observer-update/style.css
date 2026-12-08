@@ -1,0 +1,52 @@
+/* Observer Update: two labelled rows */
+[data-example='swiper/observer-update'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 10px;
+    color: #fff;
+    font: 700 30px/1.1 system-ui, sans-serif;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+  .swiper-slide small {
+    font: 500 12px/1.3 ui-monospace, monospace;
+    opacity: 0.85;
+  }
+  .sw-card .swiper-slide {
+    font-size: 20px;
+  }
+  .sw-full,
+  .sw-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .swiper {
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 20px;
+    --swiper-pagination-color: #fff;
+    --swiper-pagination-bottom: 2px;
+  }
+  .tag {
+    position: absolute;
+    z-index: 5;
+    right: 6px;
+    top: 4px;
+    font: 11px ui-monospace, monospace;
+    color: #fff;
+    background: rgb(0 0 0 / 0.5);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .sw-card {
+    padding-bottom: 20px !important;
+  }
+}

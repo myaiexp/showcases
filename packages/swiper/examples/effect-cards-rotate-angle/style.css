@@ -1,0 +1,13 @@
+/* Cards Rotate Per Slide: slider box and slides sized for the 3D slides */
+[data-example='swiper/effect-cards-rotate-angle'] {
+  .swiper-slide { position: relative; overflow: hidden; border-radius: 10px; }
+  .swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .label { position: absolute; top: 8px; left: 10px; padding: 2px 8px; border-radius: 10px; background: rgb(0 0 0 / 0.55); font-size: 12px; color: #fff; }
+  .tx { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 0 12px;
+    background: linear-gradient(135deg, var(--c), #10131a); }
+  .tx b { font-size: 44px; line-height: 1; }
+  .tx span { font-size: 14px; opacity: 0.85; }
+  .sw-card .tx b { font-size: 30px; }
+  .sw-card .swiper { width: 118px; height: 150px; margin: 14px auto 0; }
+  .sw-full .swiper { width: 230px; height: 290px; margin: 42px auto 0; }
+}

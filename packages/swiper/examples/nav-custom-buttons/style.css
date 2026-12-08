@@ -1,0 +1,68 @@
+/* Navigation Custom Buttons: styles, nested under this example's selector */
+[data-example='swiper/nav-custom-buttons'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .sw-card,
+  .sw-full {
+    display: flex;
+    flex-direction: column;
+  }
+  .swiper {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+  .strip {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+  }
+  .sw-card .strip {
+    order: -1;
+    padding: 4px 8px;
+  }
+  .pill {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 16px;
+    border: 1px solid #7aa2ff;
+    border-radius: 999px;
+    background: transparent;
+    color: #eef0f5;
+    cursor: pointer;
+  }
+  .sw-card .pill {
+    padding: 2px 12px;
+    font-size: 11px;
+  }
+  .pill.swiper-button-disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}

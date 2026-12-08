@@ -1,0 +1,49 @@
+/* Any Event: slider above a cloud of event-name counters */
+[data-example='swiper/on-any-events'] {
+  .sw-full,
+  .sw-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px !important;
+  }
+  .swiper {
+    width: 100%;
+    height: 45%;
+    flex: none;
+  }
+  .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #fff;
+    font: 700 28px system-ui, sans-serif;
+  }
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 4px 6px;
+    overflow: hidden;
+    font: 11px ui-monospace, monospace;
+    color: #c9cfdb;
+  }
+  .counts span {
+    display: inline-flex;
+    gap: 4px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #1a2030;
+  }
+  .counts b {
+    color: #9fe0a8;
+  }
+  .sw-card {
+    padding: 8px 8px 22px !important;
+    gap: 6px;
+  }
+  .sw-card .counts {
+    font-size: 8px;
+  }
+}

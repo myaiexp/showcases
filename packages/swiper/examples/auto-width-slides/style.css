@@ -1,0 +1,26 @@
+/* Auto Width Slides: filter chips sized by their text */
+[data-example='swiper/auto-width-slides'] {
+  .sw-full,
+  .sw-card {
+    display: flex;
+    align-items: center;
+  }
+  .swiper-slide {
+    width: auto;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tint) 30%, #151a24);
+    border: 1px solid var(--tint);
+    color: #fff;
+    font: 600 15px system-ui, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .swiper-slide-active {
+    background: var(--tint);
+  }
+  .sw-card .swiper-slide {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}

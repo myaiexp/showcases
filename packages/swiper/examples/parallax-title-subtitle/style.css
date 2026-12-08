@@ -1,0 +1,66 @@
+/* Parallax Title and Subtitle: styles, nested under this example's selector */
+[data-example='swiper/parallax-title-subtitle'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .parallax-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 125%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55);
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 48px;
+    gap: 6px;
+  }
+  .title {
+    font-size: 38px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px #000;
+  }
+  .sub {
+    font-size: 18px;
+    color: #ffd36e;
+  }
+  .text {
+    font-size: 14px;
+    max-width: 320px;
+  }
+  .sw-card .swiper-slide {
+    padding: 0 24px;
+  }
+  .sw-card .title {
+    font-size: 26px;
+  }
+}

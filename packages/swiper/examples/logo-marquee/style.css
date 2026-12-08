@@ -1,0 +1,45 @@
+/* Logo Marquee: two pill rows; the wrapper's timing function makes the motion steady */
+[data-example='swiper/logo-marquee'] {
+  .sw-full,
+  .sw-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .swiper {
+    width: 100%;
+  }
+  .swiper-wrapper {
+    transition-timing-function: linear;
+  }
+  .swiper-slide {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: #1a2030;
+    color: #dfe5f2;
+    font: 600 18px system-ui, sans-serif;
+    white-space: nowrap;
+  }
+  .mark {
+    color: #7aa2ff;
+  }
+  .swiper:nth-child(2) .swiper-slide {
+    background: #22192e;
+  }
+  .swiper:nth-child(2) .mark {
+    color: #e48bff;
+  }
+  .sw-card .swiper-slide {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+  .sw-card {
+    gap: 10px;
+    padding-bottom: 18px;
+  }
+}
