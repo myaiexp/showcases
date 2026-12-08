@@ -1,4 +1,4 @@
-// Page-wide FullCalendar CSS: the skeleton and each stock theme's default palette
+// Page-wide FullCalendar CSS: skeleton and each theme's default palette
 //
 // Each palette stylesheet declares its theme's colours as custom properties on `:root`
 // (`--fc-monarch-*`, `--fc-forma-*` …) and their dark values on `[data-color-scheme=dark]`.

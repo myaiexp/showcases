@@ -1,0 +1,14 @@
+/* Background Event Hooks: soft tinted bands from the event's colour */
+[data-example='fullcalendar/background-event-hooks'] {
+  .bg-band {
+    background: color-mix(in oklab, var(--fc-event-color) 24%, transparent);
+  }
+  .bg-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 4px;
+    opacity: 0.8;
+  }
+}

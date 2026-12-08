@@ -6,7 +6,18 @@ export default defineMeta({
   summary:
     'No stock theme at all: the skeleton plus class-name props pointed at your own CSS, the docs’ global-CSS way to build a theme. Day cells, headers, buttons and events are styled from scratch, and event blocks read their colour from --fc-event-color.',
   section: 'Theme',
-  tags: ['custom themes', 'ClassName Input', 'dayCellClass', 'dayHeaderClass', 'dayRowClass', 'buttonClass', 'toolbarTitleClass', 'blockEventClass', 'listItemEventBeforeClass', '--fc-event-color'],
+  tags: [
+    'custom themes',
+    'ClassName Input',
+    'dayCellClass',
+    'dayHeaderClass',
+    'dayRowClass',
+    'buttonClass',
+    'toolbarTitleClass',
+    'blockEventClass',
+    'listItemEventBeforeClass',
+    '--fc-event-color',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/custom-themes-md.md',
     'pages/fullcalendar-io/docs/classname-input-md.md',

@@ -1,4 +1,4 @@
-/* Override One Palette Colour: a few Monarch variables redeclared for the dark scheme */
+/* Override One Palette Colour: Monarch variables for dark */
 [data-example='fullcalendar/override-palette-color'] {
   /* The palette declares dark values on [data-color-scheme=dark], which the calendar root
      carries; this selector is more specific, so it wins there. */

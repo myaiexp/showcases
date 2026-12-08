@@ -6,7 +6,15 @@ export default defineMeta({
   summary:
     'A crowded release calendar: four teams as event sources with their own colours, dayMaxEvents keeping each day to what fits with a “+N more” popover for the rest, and eventOrder putting high-priority items on top. Checkboxes add and remove whole sources.',
   section: 'Showcase',
-  tags: ['eventSources', 'dayMaxEvents', 'eventOrder', 'Calendar::addEventSource', 'EventSource::remove', 'Calendar::getEventSourceById', 'event popover'],
+  tags: [
+    'eventSources',
+    'dayMaxEvents',
+    'eventOrder',
+    'Calendar::addEventSource',
+    'EventSource::remove',
+    'Calendar::getEventSourceById',
+    'event popover',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/eventSources-md.md',
     'pages/fullcalendar-io/docs/event-source-object-md.md',

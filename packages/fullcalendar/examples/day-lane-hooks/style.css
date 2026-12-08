@@ -1,0 +1,12 @@
+/* Day Lane Hooks: styles for the injected classes */
+[data-example='fullcalendar/day-lane-hooks'] {
+  .lane-past {
+    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 6px, transparent 6px 12px);
+  }
+  .lane-today {
+    background: rgba(56, 189, 248, 0.1);
+  }
+  .lane-weekend {
+    opacity: 0.6;
+  }
+}

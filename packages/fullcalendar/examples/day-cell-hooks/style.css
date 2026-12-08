@@ -1,0 +1,23 @@
+/* Day Cell Hooks: styles for the injected classes */
+[data-example='fullcalendar/day-cell-hooks'] {
+  .cell-past {
+    opacity: 0.55;
+  }
+  .cell-today {
+    background: rgba(251, 191, 36, 0.12);
+  }
+  .week-row {
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+  .badge {
+    display: inline-block;
+    min-width: 18px;
+    margin-inline-start: 6px;
+    padding: 0 5px;
+    border-radius: 9px;
+    font-size: 11px;
+    text-align: center;
+    color: #fff;
+    background: #ef4444;
+  }
+}

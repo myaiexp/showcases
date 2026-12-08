@@ -1,0 +1,12 @@
+/* External Items with data-event: draggable chips */
+[data-example='fullcalendar/external-data-event-attr'] {
+  .chip {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 4px solid var(--chip);
+    background: color-mix(in srgb, var(--chip) 18%, #1b1e27);
+    color: #eef0f5;
+    cursor: grab;
+    user-select: none;
+  }
+}

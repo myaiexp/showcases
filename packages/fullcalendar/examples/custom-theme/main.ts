@@ -1,4 +1,4 @@
-// A Theme of Your Own: the skeleton plus class-name props pointed at your own CSS
+// A Theme of Your Own: skeleton plus class-name props and your own CSS
 import { Calendar } from 'fullcalendar';
 import dayGridPlugin from 'fullcalendar/daygrid';
 import type { MountContext } from '@/types.ts';

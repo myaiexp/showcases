@@ -6,7 +6,20 @@ export default defineMeta({
   summary:
     'Every part of the grid has a class-name prop, named after the part: toolbarClass, dayHeaderClass, slotLaneClass, dayLaneClass, columnEventClass and more. Pick a part and setOption gives it an outline class, so you can see which element each prop reaches.',
   section: 'Theme',
-  tags: ['render hook index', 'ClassName Input', 'toolbarClass', 'dayHeaderClass', 'slotLaneClass', 'slotHeaderClass', 'dayLaneClass', 'columnEventClass', 'allDayHeaderClass', 'tableHeaderClass', 'viewClass', 'Calendar::setOption'],
+  tags: [
+    'render hook index',
+    'ClassName Input',
+    'toolbarClass',
+    'dayHeaderClass',
+    'slotLaneClass',
+    'slotHeaderClass',
+    'dayLaneClass',
+    'columnEventClass',
+    'allDayHeaderClass',
+    'tableHeaderClass',
+    'viewClass',
+    'Calendar::setOption',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/render-hook-index-md.md',
     'pages/fullcalendar-io/docs/classname-input-md.md',

@@ -6,7 +6,17 @@ export default defineMeta({
   summary:
     'A working week of colour-coded meetings in the Forma theme: a daily stand-up that repeats by weekday, office hours shaded, a now line, and meetings you can drag and resize only inside office hours.',
   section: 'Showcase',
-  tags: ['timeGridWeek', 'businessHours', 'eventConstraint', 'editable', 'nowIndicator', 'daysOfWeek', 'eventDrop', 'eventResize', 'Event::setDates'],
+  tags: [
+    'timeGridWeek',
+    'businessHours',
+    'eventConstraint',
+    'editable',
+    'nowIndicator',
+    'daysOfWeek',
+    'eventDrop',
+    'eventResize',
+    'Event::setDates',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/timegrid-view-md.md',
     'pages/fullcalendar-io/docs/businessHours-md.md',

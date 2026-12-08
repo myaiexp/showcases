@@ -1,0 +1,15 @@
+/* Keep Selection While Editing: styles for the injected classes */
+[data-example='fullcalendar/unselect-auto-cancel'] {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form input {
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: inherit;
+  }
+}

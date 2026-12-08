@@ -6,7 +6,16 @@ export default defineMeta({
   summary:
     'A distributed team’s day in a named time zone. The events are stored in UTC (ISO strings ending in Z); switching timeZone between Helsinki, New York, Tokyo and UTC slides every event to its local time without touching the data.',
   section: 'Showcase',
-  tags: ['timeZone', 'named time zones', 'UTC', 'Calendar::setOption', 'Calendar::formatDate', 'timeGridDay', 'slotDuration', 'nowIndicator'],
+  tags: [
+    'timeZone',
+    'named time zones',
+    'UTC',
+    'Calendar::setOption',
+    'Calendar::formatDate',
+    'timeGridDay',
+    'slotDuration',
+    'nowIndicator',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/timeZone-md.md',
     'pages/fullcalendar-io/docs/date-parsing-md.md',

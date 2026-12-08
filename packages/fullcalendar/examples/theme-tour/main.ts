@@ -1,4 +1,4 @@
-// Five Themes, Every Palette: one calendar rebuilt in each stock theme and palette
+// Five Themes, Every Palette: one calendar in each theme and palette
 import { Calendar, type PluginInput } from 'fullcalendar';
 import dayGridPlugin from 'fullcalendar/daygrid';
 import timeGridPlugin from 'fullcalendar/timegrid';
@@ -41,9 +41,15 @@ interface Theme {
 }
 
 const THEMES: Record<string, Theme> = {
-  Monarch: { plugin: monarchTheme, palettes: { purple: monarchPurple, blue: monarchBlue, green: monarchGreen, red: monarchRed, yellow: monarchYellow } },
+  Monarch: {
+    plugin: monarchTheme,
+    palettes: { purple: monarchPurple, blue: monarchBlue, green: monarchGreen, red: monarchRed, yellow: monarchYellow },
+  },
   Forma: { plugin: formaTheme, palettes: { blue: formaBlue, green: formaGreen, purple: formaPurple, red: formaRed } },
-  Breezy: { plugin: breezyTheme, palettes: { indigo: breezyIndigo, amber: breezyAmber, emerald: breezyEmerald, rose: breezyRose } },
+  Breezy: {
+    plugin: breezyTheme,
+    palettes: { indigo: breezyIndigo, amber: breezyAmber, emerald: breezyEmerald, rose: breezyRose },
+  },
   Pulse: { plugin: pulseTheme, palettes: { red: pulseRed, blue: pulseBlue, green: pulseGreen, purple: pulsePurple } },
   Classic: { plugin: classicTheme, palettes: { default: classicPalette } },
 };
@@ -109,7 +115,14 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
 
   // The card walks through the themes, each in a palette other than its default.
   if (stage.preview) {
-    const tour: [string, string][] = [['Monarch', 'blue'], ['Forma', 'green'], ['Breezy', 'rose'], ['Pulse', 'purple'], ['Classic', 'default'], ['Monarch', 'yellow']];
+    const tour: [string, string][] = [
+      ['Monarch', 'blue'],
+      ['Forma', 'green'],
+      ['Breezy', 'rose'],
+      ['Pulse', 'purple'],
+      ['Classic', 'default'],
+      ['Monarch', 'yellow'],
+    ];
     stage.every(2400, (i) => {
       const [theme, palette] = tour[(i + 1) % tour.length]!;
       state = { ...state, theme, palette };

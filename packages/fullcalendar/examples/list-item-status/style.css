@@ -1,0 +1,19 @@
+/* List Item Status: styles for the injected classes */
+[data-example='fullcalendar/list-item-status'] {
+  .row-done {
+    opacity: 0.55;
+  }
+  .row-done .fc-title,
+  .title-done {
+    text-decoration: line-through;
+  }
+  .dot-done {
+    background: #64748b !important;
+  }
+  .row-urgent {
+    background: rgba(248, 113, 113, 0.14);
+  }
+  .dot-urgent {
+    background: #f87171 !important;
+  }
+}

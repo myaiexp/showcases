@@ -1,0 +1,13 @@
+/* List-Item Event Hooks: square dots and bold titles */
+[data-example='fullcalendar/list-item-event-hooks'] {
+  .li-event {
+    gap: 4px;
+  }
+  .li-dot {
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  .li-title {
+    font-weight: 700;
+  }
+}

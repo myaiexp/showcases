@@ -1,4 +1,4 @@
-// Conference Agenda: a list view whose rows are built from DOM nodes with speaker and room
+// Conference Agenda: list rows built from DOM nodes, with speaker and room
 import { Calendar } from 'fullcalendar';
 import pulseTheme from 'fullcalendar/themes/pulse';
 import listPlugin from 'fullcalendar/list';

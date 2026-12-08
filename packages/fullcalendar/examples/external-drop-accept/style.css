@@ -1,0 +1,16 @@
+/* Accept Only Some Draggables: urgent chips are red, the rest dim */
+[data-example='fullcalendar/external-drop-accept'] {
+  .ticket {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #1b1e27;
+    color: #9aa3b5;
+    cursor: grab;
+    user-select: none;
+    font-size: 13px;
+  }
+  .ticket.urgent {
+    border-left: 4px solid #ef4444;
+    color: #eef0f5;
+  }
+}

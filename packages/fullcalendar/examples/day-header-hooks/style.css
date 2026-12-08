@@ -1,0 +1,26 @@
+/* Day Header Hooks: styles for the injected classes */
+[data-example='fullcalendar/day-header-hooks'] {
+  .dh-today {
+    color: #fbbf24;
+  }
+  .dh-row {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .dh-rule {
+    border-bottom: 2px solid #38bdf8;
+  }
+  .dh {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.25;
+  }
+  .dh b {
+    font-size: 20px;
+  }
+  .dh i {
+    font-size: 11px;
+    font-style: normal;
+    opacity: 0.7;
+  }
+}

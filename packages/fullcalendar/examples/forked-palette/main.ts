@@ -1,4 +1,4 @@
-// Fork a Palette: the Pulse theme with a palette of your own instead of a stock one
+// Fork a Palette: the Pulse theme with a palette of your own
 import { Calendar } from 'fullcalendar';
 import pulseTheme from 'fullcalendar/themes/pulse';
 import timeGridPlugin from 'fullcalendar/timegrid';

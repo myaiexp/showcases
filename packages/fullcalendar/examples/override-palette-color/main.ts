@@ -1,4 +1,4 @@
-// Override One Palette Colour: redeclare a few palette variables, switched by className
+// Override One Palette Colour: a few variables redeclared, via className
 import { Calendar } from 'fullcalendar';
 import monarchTheme from 'fullcalendar/themes/monarch';
 import timeGridPlugin from 'fullcalendar/timegrid';

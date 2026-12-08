@@ -1,0 +1,21 @@
+/* Single Month Hooks: styles for the injected classes */
+[data-example='fullcalendar/single-month-hooks'] {
+  .month-first {
+    outline: 2px solid #34d399;
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+  .month-last {
+    outline: 2px solid #f472b6;
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+  .month-title {
+    color: #38bdf8;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .month-title.stuck {
+    color: #fbbf24;
+  }
+}

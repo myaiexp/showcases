@@ -1,0 +1,18 @@
+/* No-Events Message: styles for the injected classes */
+[data-example='fullcalendar/no-events-message'] {
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 0;
+    text-align: center;
+  }
+  .empty strong {
+    font-size: 18px;
+  }
+  .empty span {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+}

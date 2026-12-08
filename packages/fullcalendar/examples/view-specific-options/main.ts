@@ -1,4 +1,4 @@
-// View-Specific Options: settings keyed by view name, view type and duration unit
+// View-Specific Options: settings by view name, type and duration unit
 import { Calendar } from 'fullcalendar';
 import monarchTheme from 'fullcalendar/themes/monarch';
 import dayGridPlugin from 'fullcalendar/daygrid';

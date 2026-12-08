@@ -1,0 +1,19 @@
+/* Row and Column Event Hooks: distinct looks per event family */
+[data-example='fullcalendar/event-targeted-hooks'] {
+  .blocky {
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  }
+  .bar {
+    border-radius: 999px;
+  }
+  .column {
+    border-left-width: 4px;
+    border-left-style: solid;
+    border-left-color: rgb(255 255 255 / 0.6);
+  }
+  .cap {
+    font-size: 9px;
+    opacity: 0.8;
+    padding: 0 4px;
+  }
+}

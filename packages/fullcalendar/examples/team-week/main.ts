@@ -1,4 +1,4 @@
-// Team Week: colour-coded meetings that drag and resize, kept inside office hours
+// Team Week: meetings that drag and resize inside office hours
 import { Calendar } from 'fullcalendar';
 import formaTheme from 'fullcalendar/themes/forma';
 import timeGridPlugin from 'fullcalendar/timegrid';
@@ -34,7 +34,14 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
       editable: true,
       events: [
         // Repeats every weekday: daysOfWeek with a start and end time, no dates.
-        { title: 'Stand-up', daysOfWeek: [1, 2, 3, 4, 5], startTime: '09:30', endTime: '09:45', color: TEAM.eng, editable: false },
+        {
+          title: 'Stand-up',
+          daysOfWeek: [1, 2, 3, 4, 5],
+          startTime: '09:30',
+          endTime: '09:45',
+          color: TEAM.eng,
+          editable: false,
+        },
         { title: 'Company offsite', start: day(mon + 4), allDay: true, color: TEAM.people },
         { id: 'review', title: 'Design review', start: at(mon, '10:00'), end: at(mon, '11:30'), color: TEAM.design },
         { title: 'Sprint planning', start: at(mon, '13:00'), end: at(mon, '15:00'), color: TEAM.eng },
@@ -47,7 +54,8 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
         { title: 'Demo', start: at(mon + 4, '15:00'), end: at(mon + 4, '16:30'), color: TEAM.eng },
       ],
       eventDrop: (info) => stage.log(`eventDrop: ${info.event.title} → ${info.event.start?.toLocaleString()}`),
-      eventResize: (info) => stage.log(`eventResize: ${info.event.title} now ends ${info.event.end?.toLocaleTimeString()}`),
+      eventResize: (info) =>
+        stage.log(`eventResize: ${info.event.title} now ends ${info.event.end?.toLocaleTimeString()}`),
     }),
   );
   calendar.render();

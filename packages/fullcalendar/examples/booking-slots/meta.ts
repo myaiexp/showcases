@@ -6,7 +6,17 @@ export default defineMeta({
   summary:
     'An appointment picker in Monarch’s green palette: drag across free time to book it. Selection is held to opening hours (selectConstraint) and cannot cover a taken slot (selectOverlap: false); select() turns the pick into an event.',
   section: 'Showcase',
-  tags: ['selectable', 'selectMirror', 'selectConstraint', 'selectOverlap', 'select', 'Calendar::select', 'Calendar::unselect', 'businessHours', 'color palettes'],
+  tags: [
+    'selectable',
+    'selectMirror',
+    'selectConstraint',
+    'selectOverlap',
+    'select',
+    'Calendar::select',
+    'Calendar::unselect',
+    'businessHours',
+    'color palettes',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/date-clicking-selecting-md.md',
     'pages/fullcalendar-io/docs/selectable-md.md',

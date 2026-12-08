@@ -1,0 +1,24 @@
+/* Toolbar Class Hooks: styles for the injected classes */
+[data-example='fullcalendar/toolbar-class-hooks'] {
+  .tb {
+    padding: 14px 16px;
+    background: linear-gradient(90deg, #1e1b4b, #172554);
+  }
+  .tb-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .tb-switch {
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .tb-btn {
+    border-radius: 999px;
+  }
+  .tb-btn.is-on {
+    background: #fbbf24;
+    color: #1c1917;
+  }
+}

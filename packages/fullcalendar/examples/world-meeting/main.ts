@@ -1,4 +1,4 @@
-// One Meeting, Four Time Zones: UTC events shown in a named time zone you switch live
+// One Meeting, Four Time Zones: UTC events in a switchable time zone
 import { Calendar } from 'fullcalendar';
 import monarchTheme from 'fullcalendar/themes/monarch';
 import timeGridPlugin from 'fullcalendar/timegrid';
@@ -41,7 +41,9 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
     calendar.setOption('timeZone', zone);
     // The all-hands is 13:00 UTC; ask the event where it now falls on this calendar.
     const allHands = calendar.getEvents().find((e) => e.title.startsWith('All-hands'));
-    stage.say(`timeZone: ${zone} · all-hands at ${allHands ? calendar.formatDate(allHands.start!, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : ''}`);
+    stage.say(
+      `timeZone: ${zone} · all-hands at ${allHands ? calendar.formatDate(allHands.start!, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : ''}`,
+    );
   };
   show(ZONES[0]!);
   stage.select('timeZone', { options: ZONES.map((z) => ({ label: z, value: z })), value: ZONES[0], onChange: show });

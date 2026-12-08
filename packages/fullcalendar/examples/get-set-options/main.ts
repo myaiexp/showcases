@@ -1,4 +1,4 @@
-// Get and Set Options Live: setOption on a rendered calendar, getOption to read it back
+// Get and Set Options Live: setOption and getOption on a live calendar
 import { Calendar } from 'fullcalendar';
 import formaTheme from 'fullcalendar/themes/forma';
 import dayGridPlugin from 'fullcalendar/daygrid';
@@ -35,13 +35,21 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
 
   stage.toggle('weekends', { checked: true, onChange: (v) => (calendar.setOption('weekends', v), show()) });
   stage.select('firstDay', {
-    options: [{ label: 'Sunday', value: 0 }, { label: 'Monday', value: 1 }, { label: 'Saturday', value: 6 }],
+    options: [
+      { label: 'Sunday', value: 0 },
+      { label: 'Monday', value: 1 },
+      { label: 'Saturday', value: 6 },
+    ],
     value: 0,
     onChange: (v) => (calendar.setOption('firstDay', v), show()),
   });
   stage.toggle('weekNumbers', { checked: false, onChange: (v) => (calendar.setOption('weekNumbers', v), show()) });
   stage.select('eventColor', {
-    options: [{ label: 'theme', value: '' }, { label: 'teal', value: '#14b8a6' }, { label: 'orange', value: '#f97316' }],
+    options: [
+      { label: 'theme', value: '' },
+      { label: 'teal', value: '#14b8a6' },
+      { label: 'orange', value: '#f97316' },
+    ],
     value: '',
     onChange: (v) => calendar.setOption('eventColor', v || undefined),
   });

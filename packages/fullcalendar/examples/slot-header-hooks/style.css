@@ -1,0 +1,9 @@
+/* Slot Header Hooks: styles for the injected classes */
+[data-example='fullcalendar/slot-header-hooks'] {
+  .hour-major {
+    font-weight: 700;
+  }
+  .hour-line {
+    border-inline-end: 3px solid #fbbf24;
+  }
+}

@@ -1,0 +1,11 @@
+/* Nav Link Class: styles for the injected classes */
+[data-example='fullcalendar/nav-link-class'] {
+  .jump {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .jump:hover {
+    color: #fbbf24;
+  }
+}

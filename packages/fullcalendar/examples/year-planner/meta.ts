@@ -6,7 +6,16 @@ export default defineMeta({
   summary:
     'A whole year at a glance in the Breezy theme: the multiMonthYear grid of twelve months with two-week sprints, holidays and trips as multi-day bars, and a custom four-month view of the same grid.',
   section: 'Showcase',
-  tags: ['multiMonthYear', 'multiMonth', 'views', 'duration', 'buttons', 'multiMonthMaxColumns', 'singleMonthMinWidth', 'Calendar::next'],
+  tags: [
+    'multiMonthYear',
+    'multiMonth',
+    'views',
+    'duration',
+    'buttons',
+    'multiMonthMaxColumns',
+    'singleMonthMinWidth',
+    'Calendar::next',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/multimonth-grid-md.md',
     'pages/fullcalendar-io/docs/multiMonthMaxColumns-md.md',

@@ -41,3 +41,46 @@ newest last, with the version it applies to. All checked against `fullcalendar` 
   FullCalendar re-measuring itself; the full view does not log it. `/dev/cards.html` counts
   it in each card's `errors`, so read past it.
 - **Example CSS is not loaded by the gallery**: `main.ts` imports `./style.css` itself.
+- **A calendar in a grid or flex item that sizes to its content resizes forever.** Two calendars
+  in `grid-template-columns: 1fr 1fr` logged over a thousand ResizeObserver errors in seconds:
+  the calendar measures its width, the track grows to fit, and it measures again. Give the
+  tracks `minmax(0, 1fr)` (and a flex item `min-width: 0`), as `color-scheme/style.css` does.
+- **A numeric `slotDuration` (milliseconds) never finishes rendering** and ran the browser
+  past 1.2 GB, though the Duration docs accept a number. Use `'00:20'` or `{ minutes: 20 }`.
+- **`getOption('slotDuration')` returns the value as set** (`'00:20'`, `{ minutes: 20 }`), not
+  the normalized Duration object the docs describe.
+- **`formatRange` reads only `isEndExclusive`.** The docs name `isExclusive` and `separator`;
+  the standalone function's types allow only `isEndExclusive`, `Calendar::formatRange`
+  accepts anything but its runtime reads only that one, and no code reads `separator`.
+- **Single-month render hooks get no `date`**, though the docs list it: `SingleMonthInfo`
+  has `multiMonthColumns`, `isFirst`, `isLast` (and `isSticky` at runtime).
+- **`titleFormat` as a function** receives `{ start, end, date, timeZone, localeCodes }`
+  with `year`/`month`/`day`… parts, and `month` is 0-based. Undocumented.
+- **`navLinkClass`, `dayRowClass`, `dayHeaderRowClass` and `listDaysClass` take a string
+  only**, not a function.
+- **`const calendar = stage.own(new Calendar(…))` whose own handlers read `calendar` can hit
+  TS7022** (implicitly `any` through a circular reference). Annotate `const calendar: Calendar`.
+- **`tableHeaderSticky` needs a scroll container**: the stage scene clips (`overflow: hidden`),
+  so `sticky-table-header` sets `overflow: auto` on it in its own style.css.
+- **`dayMinWidth`, `footerScrollbarSticky`, `virtualization` and `eventPrintLayout` are
+  Premium** (`/scrollgrid`, print), so the gallery leaves them out.
+- **A JSON feed on a `blob:` URL needs a fragment.** FullCalendar appends `?start=…&end=…`, and
+  `fetch('blob:…?start=…')` fails. `url: blobUrl + '#feed'` puts the query in the fragment, so
+  the blob loads (`source-json-feed`). A POST cannot fetch a blob at all.
+- **`@fullcalendar/icalendar`'s default export does not type-check as `PluginInput`** (it is
+  typed against `@fullcalendar/core`); the examples cast it. It works at runtime with a blob
+  `.ics` URL and `format: 'ics'`.
+- **`eventDataTransform` may return `false`** to drop a record (docs), but the type says
+  `EventInput` only; `defaultAllDay` is typed `boolean | undefined`, so the docs' `null`
+  needs leaving it unset.
+- **v7 Durations have only `years`, `months`, `days`, `milliseconds`**: `info.delta.hours`
+  in `eventDrop`/`eventResize` is a type error. Hook `info.options` is typed as just
+  `{ eventOverlap }`.
+- **Every DOM class is hashed** (`fc-monarch-AVD`), so code finds FullCalendar's own elements
+  by role, text or a class you gave it through a `*Class` prop, never by a class name.
+- **Example CSS cannot reach popovers or drag mirrors**: they are in `<body>`, outside the
+  `[data-example]` scope. Give them a class through `popoverClass` and style them from code
+  (`popover-render-hooks`), or accept the theme's look.
+- **API moves skip the rules**: `moveDates`/`setDates` ignore `eventOverlap`, `eventConstraint`
+  and `eventAllow`, which apply only to the user's drags, so cards for those show the rule
+  (shading, captions) rather than a refused move.

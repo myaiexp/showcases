@@ -1,0 +1,9 @@
+/* Event Source Options on an Array: a class set once per source */
+[data-example='fullcalendar/source-array-options'] {
+  .src-finance {
+    font-style: italic;
+  }
+  .src-design {
+    font-weight: 600;
+  }
+}

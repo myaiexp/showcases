@@ -1,4 +1,4 @@
-// Attach and Detach Handlers: calendar.on() and calendar.off() with the same function
+// Attach and Detach Handlers: calendar.on() and calendar.off()
 import { Calendar, type DateClickInfo } from 'fullcalendar';
 import monarchTheme from 'fullcalendar/themes/monarch';
 import dayGridPlugin from 'fullcalendar/daygrid';

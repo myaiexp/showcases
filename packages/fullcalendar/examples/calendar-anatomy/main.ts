@@ -1,4 +1,4 @@
-// Calendar Anatomy: outline one part of the grid at a time through its class-name prop
+// Calendar Anatomy: outline one grid part at a time via its class prop
 import { Calendar } from 'fullcalendar';
 import monarchTheme from 'fullcalendar/themes/monarch';
 import timeGridPlugin from 'fullcalendar/timegrid';

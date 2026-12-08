@@ -54,7 +54,11 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   // A card picks free slots through calendar.select(), which runs the same select handler.
   if (stage.preview) {
     const picks: [number, string, string][] = [
-      [0, '13:00', '14:00'], [1, '09:30', '11:00'], [2, '14:00', '15:30'], [3, '10:00', '11:00'], [4, '13:00', '15:00'],
+      [0, '13:00', '14:00'],
+      [1, '09:30', '11:00'],
+      [2, '14:00', '15:30'],
+      [3, '10:00', '11:00'],
+      [4, '13:00', '15:00'],
     ];
     stage.every(1600, (i) => {
       const n = i % (picks.length + 1);

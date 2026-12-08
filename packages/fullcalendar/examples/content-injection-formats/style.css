@@ -1,4 +1,4 @@
-/* Five Ways to Inject Content: a badge and a vnode tint, so each format is easy to tell apart */
+/* Five Ways to Inject Content: badge and vnode tints */
 [data-example='fullcalendar/content-injection-formats'] {
   .badge {
     padding: 0 6px;

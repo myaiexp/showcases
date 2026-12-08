@@ -6,7 +6,18 @@ export default defineMeta({
   summary:
     'Three conference days as a list in the Pulse theme. eventContent builds each row from DOM nodes (talk title, speaker, a room chip coloured by track), and listDayFormat and listDayAltFormat name each day.',
   section: 'Showcase',
-  tags: ['listDay', 'list view', 'eventContent', 'domNodes', 'extendedProps', 'listDayFormat', 'listDayAltFormat', 'views', 'duration', 'buttons'],
+  tags: [
+    'listDay',
+    'list view',
+    'eventContent',
+    'domNodes',
+    'extendedProps',
+    'listDayFormat',
+    'listDayAltFormat',
+    'views',
+    'duration',
+    'buttons',
+  ],
   docs: [
     'pages/fullcalendar-io/docs/list-view-md.md',
     'pages/fullcalendar-io/docs/listDayFormat-md.md',

@@ -1,4 +1,4 @@
-// Shared FullCalendar stage: sized calendar box, card scaling, caption, log, controls, cleanup
+// Shared FullCalendar stage: calendar box, card scaling, controls, cleanup
 //
 // Every example: `const stage = createStage(el, ctx)`, then writes its own
 // `stage.own(new Calendar(stage.root, { ...stage.options, plugins: [...], … }))`, calls

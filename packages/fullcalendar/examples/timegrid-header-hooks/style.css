@@ -1,0 +1,16 @@
+/* TimeGrid Header Hooks: styles for the injected classes */
+[data-example='fullcalendar/timegrid-header-hooks'] {
+  .corner {
+    color: #fbbf24;
+    font-weight: 700;
+  }
+  .allday-label {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    color: #38bdf8;
+  }
+  .rule {
+    border-bottom: 3px solid #fbbf24;
+  }
+}

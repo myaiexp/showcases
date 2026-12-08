@@ -1,4 +1,4 @@
-// Five Ways to Inject Content: text, html, DOM nodes, virtual DOM, and a function choosing
+// Five Ways to Inject Content: text, html, nodes, vnode, a function
 import { Calendar } from 'fullcalendar';
 import { createElement } from 'fullcalendar/preact';
 import monarchTheme from 'fullcalendar/themes/monarch';

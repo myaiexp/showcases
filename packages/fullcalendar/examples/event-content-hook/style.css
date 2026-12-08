@@ -1,0 +1,25 @@
+/* Custom Event Content: badge and two-line text inside each event */
+[data-example='fullcalendar/event-content-hook'] {
+  .badge {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.25);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .lines {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .lines span {
+    font-size: 11px;
+    opacity: 0.8;
+  }
+}

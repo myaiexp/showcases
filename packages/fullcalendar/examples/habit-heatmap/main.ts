@@ -1,4 +1,4 @@
-// Habit Heatmap: day cells shaded by practice minutes through day-cell render hooks
+// Habit Heatmap: day cells shaded by practice minutes
 import { Calendar } from 'fullcalendar';
 import breezyTheme from 'fullcalendar/themes/breezy';
 import dayGridPlugin from 'fullcalendar/daygrid';

@@ -1,4 +1,4 @@
-// The forked palette: every --fc-pulse-* variable, with aurora colours, for dark and light
+// The forked palette: every --fc-pulse-* variable in aurora colours
 //
 // The variable names are the ones the stock Pulse palettes declare
 // (node_modules/fullcalendar/themes/pulse/palettes/*.css). In a project this would be its own

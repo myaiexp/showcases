@@ -8,10 +8,30 @@ import { createStage } from '../../shared/stage.ts';
 import { monthDay, seeded } from '../../shared/dates.ts';
 
 const TEAMS = [
-  { id: 'web', name: 'Web', color: '#2563eb', items: ['Ship nav', 'A/B test', 'Perf budget', 'Dark mode', 'Cookie banner'] },
-  { id: 'mobile', name: 'Mobile', color: '#16a34a', items: ['iOS beta', 'Android RC', 'Store review', 'Crash fix', 'Push opt-in'] },
-  { id: 'api', name: 'API', color: '#d97706', items: ['v2 freeze', 'Rate limits', 'Deprecate v1', 'SDK bump', 'Docs pass'] },
-  { id: 'ops', name: 'Ops', color: '#dc2626', items: ['DB upgrade', 'Failover drill', 'Cert renew', 'Cost review', 'On-call swap'] },
+  {
+    id: 'web',
+    name: 'Web',
+    color: '#2563eb',
+    items: ['Ship nav', 'A/B test', 'Perf budget', 'Dark mode', 'Cookie banner'],
+  },
+  {
+    id: 'mobile',
+    name: 'Mobile',
+    color: '#16a34a',
+    items: ['iOS beta', 'Android RC', 'Store review', 'Crash fix', 'Push opt-in'],
+  },
+  {
+    id: 'api',
+    name: 'API',
+    color: '#d97706',
+    items: ['v2 freeze', 'Rate limits', 'Deprecate v1', 'SDK bump', 'Docs pass'],
+  },
+  {
+    id: 'ops',
+    name: 'Ops',
+    color: '#dc2626',
+    items: ['DB upgrade', 'Failover drill', 'Cert renew', 'Cost review', 'On-call swap'],
+  },
 ];
 
 // One event source per team: an id to find it again, a colour for all its events.

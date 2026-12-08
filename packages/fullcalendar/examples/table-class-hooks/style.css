@@ -1,0 +1,19 @@
+/* Table Class Hooks: styles for the injected classes */
+[data-example='fullcalendar/table-class-hooks'] {
+  .tbl {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .tbl-head {
+    background: #172554;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .tbl-head.stuck {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+  .tbl-body {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+}

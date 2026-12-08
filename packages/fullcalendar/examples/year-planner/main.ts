@@ -1,4 +1,4 @@
-// Year Planner: twelve months of sprints, holidays and trips in one multi-month grid
+// Year Planner: a year of sprints, holidays and trips in one grid
 import { Calendar, type EventInput } from 'fullcalendar';
 import breezyTheme from 'fullcalendar/themes/breezy';
 import multiMonthPlugin from 'fullcalendar/multimonth';
@@ -7,8 +7,7 @@ import type { MountContext } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const year = new Date().getFullYear();
-const iso = (month: number, date: number): string =>
-  new Date(Date.UTC(year, month, date)).toISOString().slice(0, 10);
+const iso = (month: number, date: number): string => new Date(Date.UTC(year, month, date)).toISOString().slice(0, 10);
 
 // Two-week sprints all year in alternating colours: twelve days of work, then the next one.
 const sprints: EventInput[] = Array.from({ length: 26 }, (_, i) => ({

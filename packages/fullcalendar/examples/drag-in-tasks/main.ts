@@ -1,4 +1,4 @@
-// Drag In Tasks: a backlog of external Draggable chips that become events when dropped
+// Drag In Tasks: backlog chips that become events when dropped
 import { Calendar } from 'fullcalendar';
 import pulseTheme from 'fullcalendar/themes/pulse';
 import timeGridPlugin from 'fullcalendar/timegrid';
@@ -77,8 +77,12 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   if (stage.preview) {
     // Where each task lands, sized to its duration.
     const slots: [number, string, string][] = [
-      [0, '10:00', '11:00'], [1, '13:30', '15:30'], [2, '09:30', '10:15'],
-      [3, '14:00', '15:30'], [4, '10:00', '11:00'], [2, '14:00', '15:30'],
+      [0, '10:00', '11:00'],
+      [1, '13:30', '15:30'],
+      [2, '09:30', '10:15'],
+      [3, '14:00', '15:30'],
+      [4, '10:00', '11:00'],
+      [2, '14:00', '15:30'],
     ];
     stage.every(1500, (i) => {
       const n = i % (TASKS.length + 2);
@@ -90,7 +94,13 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
       if (n >= TASKS.length) return;
       const task = TASKS[n]!;
       const [d, from, to] = slots[n]!;
-      calendar.addEvent({ title: task.title, start: at(mon + d, from), end: at(mon + d, to), color: task.color, extendedProps: { task: true } });
+      calendar.addEvent({
+        title: task.title,
+        start: at(mon + d, from),
+        end: at(mon + d, to),
+        color: task.color,
+        extendedProps: { task: true },
+      });
       backlog.querySelector(`[data-title="${task.title}"]`)?.classList.add('done');
     });
   }

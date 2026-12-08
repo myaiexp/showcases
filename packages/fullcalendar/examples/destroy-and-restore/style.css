@@ -1,0 +1,7 @@
+/* Destroy and Restore: the empty container reads as a dashed placeholder */
+[data-example='fullcalendar/destroy-and-restore'] {
+  .fcs-calendar:empty {
+    border: 2px dashed #475569;
+    border-radius: 10px;
+  }
+}
