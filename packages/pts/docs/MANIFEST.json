@@ -1,0 +1,178 @@
+{
+  "fetched": "2026-12-08T07:18:54.403Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/williamngan/pts",
+      "ref": "v1.0.3",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "SKILL.md",
+        "docs.md",
+        "guide/md/*.md",
+        "src/*.ts"
+      ],
+      "commit": "6f666fa8be304e0b730f1ef518c7235c0486682f"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/CHANGELOG.md",
+      "sha256": "b47e2e76a35f6009c3784b7713c63e75b9af0290fb7f32b06938c08820123762"
+    },
+    "repo/docs.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/docs.md",
+      "sha256": "a96c184215349b2807d4c483546760688f5eceb70e17652add577e777152317c"
+    },
+    "repo/guide/md/_0100_Get_started.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0100_Get_started.md",
+      "sha256": "8842f36658e8cb48ddd6ffd1d4855b0696f8fef69e6cdde62c719468ffd70c7a"
+    },
+    "repo/guide/md/_0200_Pt.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0200_Pt.md",
+      "sha256": "d7e831a9ed805aba849666c09d124fc6dd3a8ad7d746ca324f99ff88dd71e7a4"
+    },
+    "repo/guide/md/_0300_Group.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0300_Group.md",
+      "sha256": "df2bb643f0cc3de7a35840c467704167d66068933a9bfbe1c66123798516eded"
+    },
+    "repo/guide/md/_0400_Op.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0400_Op.md",
+      "sha256": "d1e03fd55f933f45abe7dcf7400da6569f9ee600eac0150c8d4973bbfec45be4"
+    },
+    "repo/guide/md/_0500_Space.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0500_Space.md",
+      "sha256": "a5b313455f46dc44dbad50dd5462911dfa5aef9e71b275de730a613893862cc2"
+    },
+    "repo/guide/md/_0600_Typography.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0600_Typography.md",
+      "sha256": "af9f53294b94ed0f5e3c65326485b33a09a6fe4889cc1fc9cbfeca88ce03bbd2"
+    },
+    "repo/guide/md/_0700_Animation.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0700_Animation.md",
+      "sha256": "4532790af068dfd603bddc0598802e73dc7a06eaada8dcccc88f2529f69dbc53"
+    },
+    "repo/guide/md/_0800_Sound.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0800_Sound.md",
+      "sha256": "7759ec9ad40f4585fac86aedf676a2cd05477f980521260f767848fcfe5dc023"
+    },
+    "repo/guide/md/_0900_Image.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_0900_Image.md",
+      "sha256": "14c2fa7a2b1e8ef9303c16308720198bf3a4991840f92091831f601be2288a45"
+    },
+    "repo/guide/md/_8000_Ecosystem.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_8000_Ecosystem.md",
+      "sha256": "16b12a62f2b7ddec08225ecdc7ee6bdaf3fe1c63ed29bfd394e2049f13cae870"
+    },
+    "repo/guide/md/_9100_Changelog.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/guide/md/_9100_Changelog.md",
+      "sha256": "5a948b963d3d64c11b212d02d0e6a61ef86c106509d65dbd71383ccc89549f7e"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/LICENSE",
+      "sha256": "e03ba41d7fab20700769fe4118bab50d800cb74f990353a05d2f5fff1c228363"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/README.md",
+      "sha256": "2a362d10ca103216745b4d1782ccf15559aae8766fd396791ce25b194218d9f5"
+    },
+    "repo/SKILL.md": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/SKILL.md",
+      "sha256": "e2e2ca47fb3441a687af8ea79e267faf56d17ed81a2692965df431c6c8fc8657"
+    },
+    "repo/src/_module.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/_module.ts",
+      "sha256": "a95b80460b8a15f860db5b2e1ea78ee8cff9ef5a1735e37d22a530ca3a61cfaa"
+    },
+    "repo/src/_path.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/_path.ts",
+      "sha256": "71bcd1aa9df8188434399b690900b4f517dd66b740a3cf7ef6f27aa912c7bf78"
+    },
+    "repo/src/_script.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/_script.ts",
+      "sha256": "9dddfffbe5fed96d5d171eb2c577e2cc114b2fe022ac344e4f9a8087262a35db"
+    },
+    "repo/src/_triangulate.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/_triangulate.ts",
+      "sha256": "ecd8ae2c857f023a0478ab5531f4e343832a1cd60832642ec5476d2b067f96fd"
+    },
+    "repo/src/Canvas.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Canvas.ts",
+      "sha256": "0b4c9700c5a5c04bf8d7b953fd3000d0c0b58dd1c8326714d028dd00f649f3af"
+    },
+    "repo/src/Color.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Color.ts",
+      "sha256": "b4ac86179b2e1d59df03e23fb21af17ea958fea20522d5ec5828c14c9c30d226"
+    },
+    "repo/src/Create.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Create.ts",
+      "sha256": "03b128e3ac2fd5eee35e793961c056a06821ddea747a9d541015c88540d174c2"
+    },
+    "repo/src/Dom.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Dom.ts",
+      "sha256": "46a249d33b1007a59e8100e7f814dc369f8e84301175e28cb41f11bdb35178cd"
+    },
+    "repo/src/Form.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Form.ts",
+      "sha256": "4cf45c8569e35ed4829e98f6e08910fffa2f4bb490f254979e0293904bab1d3e"
+    },
+    "repo/src/Image.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Image.ts",
+      "sha256": "cfa61824d78d2f83923ed7f6f14a9c6367dcc395155981fee02b07deb6669009"
+    },
+    "repo/src/LinearAlgebra.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/LinearAlgebra.ts",
+      "sha256": "0131076eff25dfeaf909fce42435b8c3ff2a252437c58a3020a0f8290cc3f114"
+    },
+    "repo/src/Num.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Num.ts",
+      "sha256": "d3b14e881e4c33146360240cc17058bf993c5c90066e99a45a93582e0115ef7c"
+    },
+    "repo/src/Op.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Op.ts",
+      "sha256": "2a58a2faff61724f5692f69a143db9f227cbf69afd9ebc0537cbf36c716854c9"
+    },
+    "repo/src/Physics.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Physics.ts",
+      "sha256": "54a086c85cbdbce407ae2a2916422cfda8204d868d01a01c471128284c45d38f"
+    },
+    "repo/src/Play.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Play.ts",
+      "sha256": "d7efe274f25d52c9336fafde44e11a7363446c434a608984287fc52506a17a0d"
+    },
+    "repo/src/Pt.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Pt.ts",
+      "sha256": "bc42941fd82cfb51de9cdc426fc7628e56f3ec21c11780a5267064c456be4e8d"
+    },
+    "repo/src/Space.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Space.ts",
+      "sha256": "6cdbe44955ef5b2ad1d16b952a204997dd1a50e80ea6b01086b47f89c2d3f496"
+    },
+    "repo/src/Svg.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Svg.ts",
+      "sha256": "aad6235c2f74598b814904527f363bdb2d077f2cf12261e320e90f8bb402848a"
+    },
+    "repo/src/Types.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Types.ts",
+      "sha256": "0d7e9abb42ad7b650042cdc1a711375c5ff2cfb1dc625db2552d6e83e81ae3b4"
+    },
+    "repo/src/Typography.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Typography.ts",
+      "sha256": "509828aeeb4ac13a66c8779615be973960904941832b6b6a97cbdc17e697c874"
+    },
+    "repo/src/uheprng.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/uheprng.ts",
+      "sha256": "717903bc2bab430f2230a4f9c05b62710f1f1e1d7800ea7e9586047449d741f1"
+    },
+    "repo/src/UI.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/UI.ts",
+      "sha256": "0247bc613d15462c4836077eebc2502fa53edf0b22a7f1fcdf9c24a6ea98afd1"
+    },
+    "repo/src/Util.ts": {
+      "url": "https://github.com/williamngan/pts/blob/6f666fa8be304e0b730f1ef518c7235c0486682f/src/Util.ts",
+      "sha256": "859178023f51527145daf8cd8fc2c3e7d4a91d86a1901bbd950e61c558155d8f"
+    }
+  }
+}

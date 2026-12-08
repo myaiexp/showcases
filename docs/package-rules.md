@@ -268,3 +268,11 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   live selection, so clear it before choosing the pen. `test/quickdraw-offline.test.ts` fails requests, URLs, bare
   timers/rAF, listeners without a signal, boards outside `stage.own`, unclosed BroadcastChannels, unrevoked object
   URLs, clipboard calls and un-namespaced or card-side `localStorage` writes.
+- Pts (`pts`): build on `packages/pts/shared/stage.ts` (`createStage`, `stage.pane()` per space; traps in
+  `shared/traps.md`). Each example writes its own `stage.own(new CanvasSpace(stage.pane()).setup({...}))` (or
+  `SVGSpace` on `stage.pane({ svg: true })`), its players and form calls; `stage.own` calls `space.dispose()`.
+  Sketches that read the pointer get it from `shared/ghost.ts`, which dispatches real PointerEvents to the space
+  and steps aside for the reader's own pointer. Generate in `space.innerBound`: `start(bound)` is in page
+  coordinates. `Num.seed` is page-wide. `test/pts-offline.test.ts` fails requests, URLs, non-`data:`/`blob:`
+  loads, bare timers/rAF, listeners without a signal, spaces outside `stage.own`, `quickStart`/`namespace`,
+  `UI.registerShape`, recorders, and Sound use without `audio: true` in meta.

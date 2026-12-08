@@ -1,0 +1,20 @@
+{
+  "license": "Apache-2.0 (repo LICENSE; the guide and API reference are generated into the library repo)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/williamngan/pts",
+      "ref": "v1.0.3",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "SKILL.md",
+        "docs.md",
+        "guide/md/*.md",
+        "src/*.ts"
+      ]
+    }
+  ]
+}

@@ -561,6 +561,9 @@ importers:
       prismjs:
         specifier: ^1.30.0
         version: 1.30.0
+      pts:
+        specifier: 1.0.3
+        version: 1.0.3
       sigma:
         specifier: 4.0.6
         version: 4.0.6(graphology-types@0.24.8)
@@ -5960,6 +5963,9 @@ packages:
 
   protocol-buffers-schema@3.6.1:
     resolution: {integrity: sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==}
+
+  pts@1.0.3:
+    resolution: {integrity: sha512-/NBesRCN44UD4SJeTdiCM8c8L0hlidXkra0A1+gF/yJuQ2xTTYpjhxGlsjsXmVRUe7+S6CM1dDKqCJX0VE/t4A==}
 
   pump@3.0.4:
     resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
@@ -13279,6 +13285,8 @@ snapshots:
       long: 5.3.2
 
   protocol-buffers-schema@3.6.1: {}
+
+  pts@1.0.3: {}
 
   pump@3.0.4:
     dependencies:

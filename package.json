@@ -208,6 +208,7 @@
     "plotly.js": "4.3.0",
     "postprocessing": "6.39.6",
     "prismjs": "^1.30.0",
+    "pts": "1.0.3",
     "sigma": "4.0.6",
     "sortablejs": "^1.15.7",
     "sync-ammo": "0.1.2",
