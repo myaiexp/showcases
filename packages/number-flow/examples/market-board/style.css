@@ -1,0 +1,41 @@
+/* Market Board: table rows, tabular digits, and trend colours on the change columns */
+[data-example='number-flow/market-board'] {
+  .board {
+    display: grid;
+    gap: 0.35em;
+    font-variant-numeric: tabular-nums;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 4.2em 6.5em 4.5em 4.8em;
+    align-items: center;
+    justify-items: end;
+    padding: 0.2em 0.5em;
+    border-radius: 8px;
+    background: #1a1f2a;
+  }
+  .symbol {
+    justify-self: start;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  number-flow {
+    line-height: 0.85;
+  }
+  .price {
+    font-weight: 600;
+  }
+  .change,
+  .percent {
+    font-size: 0.8em;
+    color: #9aa3b5;
+    transition: color 0.3s;
+  }
+  .row[data-trend='up'] :is(.change, .percent) {
+    color: #3ddc97;
+  }
+  .row[data-trend='down'] :is(.change, .percent) {
+    color: #ff6b6b;
+  }
+}
+

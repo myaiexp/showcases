@@ -1,0 +1,28 @@
+/* renderInnerHTML: the flow over a badge naming its stage */
+[data-example='number-flow/render-inner-html'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .badge {
+    font: 0.2em ui-monospace, monospace;
+    padding: 0.3em 1em;
+    border-radius: 2em;
+    background: #2c3446;
+    color: #c9cfdb;
+    transition: background 0.3s;
+  }
+  .badge[data-state='hydrated'] {
+    background: #1f5c46;
+  }
+  .badge[data-state='live'] {
+    background: #1e4a8f;
+  }
+}

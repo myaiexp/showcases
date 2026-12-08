@@ -1,0 +1,29 @@
+/* Part suffix: the docs' ::part(suffix) rule, applied while the box has data-styled */
+[data-example='number-flow/part-suffix'] {
+  .box {
+    --muted: #8892a6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2em;
+  }
+  number-flow {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .box[data-styled] number-flow::part(suffix) {
+    margin-left: 0.0625em;
+    font-weight: normal;
+    font-size: 0.75em;
+    color: var(--muted);
+  }
+  pre {
+    margin: 0.2em 0 0;
+    font: 0.15em/1.5 ui-monospace, monospace;
+    color: #9aa3b5;
+    background: #1a1f2a;
+    padding: 0.8em 1.2em;
+    border-radius: 0.6em;
+  }
+}

@@ -149,10 +149,10 @@ importers:
         version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/player':
         specifier: 0.9.104
-        version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
+        version: 0.9.104(canvas@3.2.3)
       '@hyperframes/sdk':
         specifier: 0.9.104
-        version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
+        version: 0.9.104(canvas@3.2.3)
       '@hyperframes/shader-transitions':
         specifier: 0.9.104
         version: 0.9.104
@@ -615,6 +615,9 @@ importers:
       motion:
         specifier: ^14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      number-flow:
+        specifier: 0.6.2
+        version: 0.6.2
       papaparse:
         specifier: ^5.7.1
         version: 5.7.1
@@ -5549,6 +5552,9 @@ packages:
     engines: {node: '>=6.0'}
     hasBin: true
 
+  esm-env@1.2.2:
+    resolution: {integrity: sha512-Epxrv+Nr/CaL4ZcFGPJIYLWFom+YeV1DqMLHJoEd9SYRxNbaFruBwfEX/kkHUJf55j2+TUbmDcmuilbP1TmXHA==}
+
   esm@3.2.25:
     resolution: {integrity: sha512-U1suiZ2oDVWv4zPO56S0NcR5QriEahGtdN2OR6FiOG4WJvcjBVFB0qI4+eKoWFH483PKGuLuu6V8Z4T5g63UVA==}
     engines: {node: '>=6'}
@@ -6636,6 +6642,9 @@ packages:
   nth-check@3.0.1:
     resolution: {integrity: sha512-GX0gsdbGVCgnRgbeGaubfjpBXyYRWOOCVeYh08bSQvDZqxz5ndXs1OTfAt/h36G1xvI94YIspsI0sVFqAV9+RQ==}
     engines: {node: '>=20.19.0'}
+
+  number-flow@0.6.2:
+    resolution: {integrity: sha512-MCnImG4Q5vPwhSXnov56nOuyyKn6LC+Qd7II1UiKc+ACRtug5iAtn0+CwXNxM38AC5lSowEY+oYEtZX2qMnUyw==}
 
   number-is-integer@1.0.1:
     resolution: {integrity: sha512-Dq3iuiFBkrbmuQjGFFF3zckXNCQoSD37/SdSbgcBailUx6knDvDwb5CympBgcoWHy36sfS12u74MHYkXyHq6bg==}
@@ -9158,20 +9167,18 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@hyperframes/player@0.9.104(@types/node@24.19.2)(canvas@3.2.3)':
+  '@hyperframes/player@0.9.104(canvas@3.2.3)':
     dependencies:
       '@hyperframes/core': 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
     transitivePeerDependencies:
-      - '@types/node'
       - canvas
 
-  '@hyperframes/sdk@0.9.104(@types/node@24.19.2)(canvas@3.2.3)':
+  '@hyperframes/sdk@0.9.104(canvas@3.2.3)':
     dependencies:
       '@hyperframes/core': 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/parsers': 0.9.104(canvas@3.2.3)
       linkedom: 0.18.15(canvas@3.2.3)
     transitivePeerDependencies:
-      - '@types/node'
       - canvas
 
   '@hyperframes/shader-transitions@0.9.104':
@@ -14148,6 +14155,8 @@ snapshots:
     optionalDependencies:
       source-map: 0.6.1
 
+  esm-env@1.2.2: {}
+
   esm@3.2.25: {}
 
   esniff@2.0.1:
@@ -15334,6 +15343,10 @@ snapshots:
   nth-check@3.0.1:
     dependencies:
       boolbase: 2.0.0
+
+  number-flow@0.6.2:
+    dependencies:
+      esm-env: 1.2.2
 
   number-is-integer@1.0.1:
     dependencies:

@@ -315,3 +315,11 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   in an iframe (`shared/host.ts`). UI calls wait for `stage.rendered(univerAPI)`. `test/univer-offline.test.ts` fails
   requests, URLs other than example.com link targets, Workers, Pro imports, Univer CSS imports, unowned instances, bare
   timers/rAF, listeners without a signal, light or themed instances outside a frame, and presets without disableAutoFocus.
+- number-flow (`number-flow`): build on `packages/number-flow/shared/stage.ts` (`createStage`; traps in
+  `shared/traps.md`), which holds no number-flow code: each example creates its own `<number-flow>` elements, sets their
+  properties, appends them to `stage.root` and then calls `update()` (the first update never animates, nor does one on an
+  element with no size). Import `continuous` and `Plugin` from `number-flow/plugins` (the root's 0.6.2 types miss them).
+  The element names and `NumberFlow.defaultProps` are page-wide: never assign `defaultProps`, and give any element you
+  define from `number-flow/lite` a unique `nf-` name. `test/number-flow-offline.test.ts` fails requests and URLs, bare
+  timers/rAF, listeners without a signal, `defaultProps`, `customElements.define`, duplicate or non-`nf-` `define()`
+  names, and an example that creates an element without importing the module that defines it.

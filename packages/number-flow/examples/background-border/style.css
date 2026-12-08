@@ -1,0 +1,38 @@
+/* Background and Border: the same box styles on the element and on a wrapper */
+[data-example='number-flow/background-border'] {
+  .cols {
+    display: flex;
+    gap: 0.6em;
+    align-items: flex-start;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    min-width: 3.2em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .direct,
+  .wrapper {
+    background: #25324d;
+    border: 2px solid #5b8cff;
+    border-radius: 0.25em;
+    padding: 0.1em 0.3em;
+  }
+  .wrapper {
+    display: inline-block;
+    box-sizing: border-box;
+  }
+  .wrapper number-flow {
+    padding: 0;
+  }
+  code {
+    font: 0.3em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+}

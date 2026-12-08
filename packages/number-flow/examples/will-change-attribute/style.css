@@ -1,0 +1,27 @@
+/* data-will-change: two panels with the computed will-change under each counter */
+[data-example='number-flow/will-change-attribute'] {
+  .cols {
+    display: flex;
+    gap: 0.3em;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    padding: 0.15em 0.3em 0.2em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+    min-width: 2.6em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  code {
+    font: 0.2em ui-monospace, monospace;
+    color: #9aa3b5;
+    white-space: nowrap;
+  }
+}

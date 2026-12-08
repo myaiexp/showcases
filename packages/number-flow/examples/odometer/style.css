@@ -1,0 +1,40 @@
+/* Odometer: each digit part in its own dark box, the tenths digit white on red */
+[data-example='number-flow/odometer'] {
+  .dash {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.35em 0.5em;
+    border-radius: 0.3em;
+    background: linear-gradient(#0a0b0f, #1a1d26);
+    box-shadow: inset 0 0 0 2px #2b3040;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  number-flow {
+    line-height: 1;
+    color: #f2efe6;
+    /* A thin edge fade, so each digit box keeps its full height. */
+    --number-flow-mask-height: 0.1em;
+  }
+  number-flow::part(digit) {
+    margin: 0 0.04em;
+    padding: 0 0.08em;
+    border-radius: 0.08em;
+    background: #05060a;
+    box-shadow: inset 0 0 0 1px #2b3040;
+  }
+  .trip {
+    font-size: 0.5em;
+  }
+  .trip::part(fraction-digit) {
+    background: #b81e1e;
+  }
+  number-flow::part(prefix),
+  number-flow::part(suffix) {
+    font-size: 0.5em;
+    letter-spacing: 0.1em;
+    color: #8a93a6;
+  }
+}

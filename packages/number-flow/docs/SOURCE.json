@@ -1,0 +1,25 @@
+{
+  "license": "MIT (repo LICENSE.md, covers site/)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/barvian/number-flow",
+      "ref": "number-flow@0.6.2",
+      "paths": [
+        "README.md",
+        "LICENSE.md",
+        "packages/number-flow/README.md",
+        "packages/number-flow/CHANGELOG.md",
+        "packages/number-flow/src",
+        "site/src/pages/?...framework?/index.mdx",
+        "site/src/pages/?...framework?/_CSP.astro",
+        "site/src/pages/?...framework?/_csp.txt",
+        "site/src/pages/?...framework?/_Digits.astro",
+        "site/src/components/Comp.mdx",
+        "site/src/components/GroupComp.mdx",
+        "site/src/components/AnimationsOnTheWeb.astro"
+      ]
+    }
+  ]
+}

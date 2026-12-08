@@ -1,0 +1,50 @@
+/* Pricing Plans: three cards, a muted suffix part and a saving badge */
+[data-example='number-flow/pricing-plans'] {
+  .plans {
+    display: flex;
+    gap: 0.6em;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    min-width: 6em;
+    padding: 0.8em 0.9em;
+    border-radius: 0.6em;
+    background: #1a1f2a;
+    border: 1px solid #262d3b;
+  }
+  .plan:nth-child(2) {
+    border-color: #7c6cff;
+  }
+  .name {
+    font-size: 0.8em;
+    color: #9aa3b5;
+  }
+  .price {
+    font-size: 1.6em;
+    font-weight: 700;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+  .price::part(suffix) {
+    margin-left: 0.0625em;
+    font-size: 0.45em;
+    font-weight: 500;
+    color: #8a93a6;
+  }
+  .badge {
+    padding: 0.25em 0.7em;
+    border-radius: 99px;
+    font-size: 14px;
+    background: #262d3b;
+    color: #8a93a6;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .badge.on {
+    background: #1f3b2f;
+    color: #3ddc97;
+  }
+}

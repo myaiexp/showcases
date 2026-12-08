@@ -1,0 +1,35 @@
+/* Interrupted Chain: the flow over three small counters */
+[data-example='number-flow/interrupted-chain'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+  }
+  .box > number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .stats {
+    display: flex;
+    gap: 0.6em;
+    font-size: 0.3em;
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.3em 0.9em;
+    border-radius: 0.4em;
+    background: #1a1f2a;
+  }
+  .stats span {
+    font: 0.5em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+  .stats number-flow {
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+}

@@ -1,0 +1,25 @@
+/* Line Height Spacing: two panels, the line-heights are set inline from main.ts */
+[data-example='number-flow/line-height-spacing'] {
+  .cols {
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    padding: 0.15em 0.4em 0.2em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  code {
+    font: 0.17em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+}

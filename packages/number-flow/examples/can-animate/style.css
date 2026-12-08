@@ -1,0 +1,38 @@
+/* canAnimate: the flow above a list of feature checks */
+[data-example='number-flow/can-animate'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 4px 6px;
+    font-family: ui-monospace, monospace;
+  }
+  .checks li {
+    white-space: nowrap;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #1a1f2a;
+  }
+  .checks li[data-ok='true'] b {
+    color: #5ee0a0;
+  }
+  .checks li[data-ok='false'] b {
+    color: #ff6b6b;
+  }
+}

@@ -1,0 +1,53 @@
+/* Thermostat: a round dial whose ring glows orange when heating and blue when cooling */
+[data-example='number-flow/thermostat'] {
+  .dial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    width: 11em;
+    height: 11em;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1d2230 60%, #141822);
+    box-shadow:
+      0 0 0 0.35em #2b3040,
+      0 0 1.5em #0000;
+    transition: box-shadow 0.6s;
+    font-variant-numeric: tabular-nums;
+  }
+  .dial[data-mode='heat'] {
+    box-shadow:
+      0 0 0 0.35em #ff7a2f,
+      0 0 1.8em #ff7a2f66;
+  }
+  .dial[data-mode='cool'] {
+    box-shadow:
+      0 0 0 0.35em #3aa0ff,
+      0 0 1.8em #3aa0ff66;
+  }
+  number-flow {
+    line-height: 0.85;
+  }
+  .mode {
+    font-size: 0.75em;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8a93a6;
+  }
+  .setpoint {
+    font-size: 2.6em;
+    font-weight: 300;
+  }
+  .setpoint::part(unit) {
+    font-size: 0.45em;
+    color: #8a93a6;
+  }
+  .outdoor {
+    font-size: 0.9em;
+    color: #b7bfcf;
+  }
+  .outdoor::part(prefix) {
+    color: #8a93a6;
+  }
+}

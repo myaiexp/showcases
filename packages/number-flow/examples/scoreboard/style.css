@@ -1,0 +1,57 @@
+/* Scoreboard: two team panels with amber scores and a clock column between them */
+[data-example='number-flow/scoreboard'] {
+  .board {
+    display: flex;
+    align-items: stretch;
+    gap: 0.6em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  number-flow {
+    line-height: 0.85;
+  }
+  .team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.6em 0.8em;
+    border-radius: 0.5em;
+    background: #1a1f2a;
+  }
+  .name {
+    font-size: 0.75em;
+    letter-spacing: 0.2em;
+    color: #8a93a6;
+  }
+  .home .name {
+    color: #6ea8ff;
+  }
+  .away .name {
+    color: #ff7a7a;
+  }
+  .score {
+    font-size: 3em;
+    color: #ffb938;
+  }
+  .middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+  }
+  .clock-row {
+    font-size: 1.6em;
+    color: #f2efe6;
+  }
+  .shot {
+    font-size: 1.3em;
+    min-width: 1.6em;
+    text-align: center;
+    padding: 0.1em 0.3em;
+    border-radius: 0.3em;
+    background: #3a1414;
+    color: #ff4d4d;
+  }
+}

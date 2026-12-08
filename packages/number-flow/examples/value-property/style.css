@@ -1,0 +1,40 @@
+/* Value Property: readout line under the number */
+[data-example='number-flow/value-property'] {
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.5em;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.45em 0.7em;
+    border-radius: 10px;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    font-weight: 600;
+  }
+  .tag {
+    font: 0.38em/1.2 ui-monospace, monospace;
+    color: #8b94a8;
+    white-space: nowrap;
+  }
+  .state {
+    font: 0.2em/1.2 ui-monospace, monospace;
+    color: #7fd1ae;
+    white-space: pre;
+  }
+}

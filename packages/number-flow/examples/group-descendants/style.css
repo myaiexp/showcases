@@ -1,0 +1,25 @@
+/* Group Descendants: nested outlined boxes make the depth visible */
+[data-example='number-flow/group-descendants'] {
+  .tree {
+    display: flex;
+    align-items: center;
+    gap: 0.2em;
+  }
+  .box {
+    padding: 0.1em 0.2em;
+    border: 1px dashed #3a4152;
+    border-radius: 0.3em;
+  }
+  .d2 {
+    border-color: #4a5a7e;
+  }
+  .d3 {
+    border-color: #5b8cff;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+}

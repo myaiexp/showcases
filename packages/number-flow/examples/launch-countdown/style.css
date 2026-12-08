@@ -1,0 +1,30 @@
+/* Launch Countdown: four big two-digit cells with labels and colons between them */
+[data-example='number-flow/launch-countdown'] {
+  .clock {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.12em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  number-flow {
+    line-height: 0.85;
+    color: #f6f1e6;
+  }
+  .colon {
+    line-height: 1.1;
+    color: #ff8a3d;
+  }
+  .label {
+    font-size: 0.2em;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a93a6;
+  }
+}

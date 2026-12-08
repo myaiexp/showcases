@@ -1,0 +1,42 @@
+/* Social Stats: a post card with a row of icon, count and label cells */
+[data-example='number-flow/social-stats'] {
+  .post {
+    max-width: 24em;
+    padding: 0.9em 1em;
+    border-radius: 0.8em;
+    background: #1a1f2a;
+    border: 1px solid #262d3b;
+  }
+  p {
+    margin: 0 0 0.8em;
+    line-height: 1.35;
+    color: #d6dae3;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4em;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+  }
+  .icon {
+    color: #ff6b9a;
+  }
+  number-flow {
+    font-size: 1.4em;
+    font-weight: 700;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+  number-flow::part(compact) {
+    color: #ff6b9a;
+  }
+  .label {
+    font-size: 0.75em;
+    color: #8a93a6;
+  }
+}

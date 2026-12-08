@@ -1,0 +1,35 @@
+/* Custom Plugin onUpdate: the flow with a wrapped row of key chips under it */
+[data-example='number-flow/custom-plugin-onupdate'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    max-width: 100%;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    max-width: 260px;
+    font: 0.2em ui-monospace, monospace;
+    min-height: 3.4em;
+    align-content: flex-start;
+  }
+  .chips span {
+    padding: 0.2em 0.5em;
+    border-radius: 0.4em;
+    background: #232a38;
+    color: #9aa3b5;
+  }
+  .chips span[data-new] {
+    background: #3b82f6;
+    color: #fff;
+  }
+}

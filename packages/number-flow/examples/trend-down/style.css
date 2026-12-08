@@ -1,0 +1,41 @@
+/* Trend Down: number with trend readout */
+[data-example='number-flow/trend-down'] {
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.5em;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.45em 0.7em;
+    border-radius: 10px;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    font-weight: 600;
+  }
+  .tag {
+    font: 0.38em/1.2 ui-monospace, monospace;
+    color: #8b94a8;
+    white-space: nowrap;
+  }
+  .code {
+    font: 11px/1.2 ui-monospace, monospace;
+    color: #7fd1ae;
+    text-align: center;
+    white-space: pre;
+  }
+}

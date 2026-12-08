@@ -1,0 +1,26 @@
+/* prefersReducedMotion: the flow above a badge that shows the media query state */
+[data-example='number-flow/prefers-reduced-motion'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .badge {
+    font: 0.16em ui-monospace, monospace;
+    padding: 0.4em 1em;
+    border-radius: 2em;
+    background: #1f5c46;
+    color: #e8fff4;
+    white-space: nowrap;
+  }
+  .badge[data-reduced='true'] {
+    background: #7a4b12;
+    color: #fff1dd;
+  }
+}
