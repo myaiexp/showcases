@@ -1,0 +1,4 @@
+/* Line number styling and tooltips: classes the example's decorations use */
+[data-example='monaco-editor/line-number-decorations'] {
+  .ln-hot { color: #f5a524 !important; font-weight: bold; }
+}

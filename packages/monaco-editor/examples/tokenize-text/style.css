@@ -1,0 +1,27 @@
+/* tokenize-text: each token as a chip with its type under it */
+[data-example='monaco-editor/tokenize-text'] {
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 12px;
+    font-family: Consolas, 'Courier New', monospace;
+  }
+  .tok {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2px 5px;
+    border: 1px solid #3a3d41;
+    border-radius: 4px;
+  }
+  .tok b {
+    font-weight: normal;
+    white-space: pre;
+    color: #d4d4d4;
+  }
+  .tok small {
+    font-size: 0.6em;
+    color: #9cdcfe;
+  }
+}

@@ -1,0 +1,13 @@
+/* colorize-to-html: the listing box the colorized HTML goes into */
+[data-example='monaco-editor/colorize-to-html'] {
+  .listing {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 14px;
+    font-family: Consolas, 'Courier New', monospace;
+    line-height: 1.5;
+    white-space: pre;
+    overflow: hidden;
+  }
+}

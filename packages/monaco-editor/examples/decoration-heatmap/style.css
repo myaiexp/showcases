@@ -1,0 +1,9 @@
+/* Changing decorations over time: classes the example's decorations use */
+[data-example='monaco-editor/decoration-heatmap'] {
+  .hm-0 { background: rgba(59, 130, 246, 0.05); }
+  .hm-1 { background: rgba(59, 130, 246, 0.2); }
+  .hm-2 { background: rgba(34, 197, 94, 0.25); }
+  .hm-3 { background: rgba(234, 179, 8, 0.3); }
+  .hm-4 { background: rgba(249, 115, 22, 0.4); }
+  .hm-5 { background: rgba(239, 68, 68, 0.5); }
+}

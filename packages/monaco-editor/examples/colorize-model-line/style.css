@@ -1,0 +1,15 @@
+/* colorize-model-line: the list of picked lines under the editor */
+[data-example='monaco-editor/colorize-model-line'] {
+  .picked {
+    padding: 4px 10px 8px;
+    font-family: Consolas, 'Courier New', monospace;
+    white-space: pre;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+  .num {
+    display: inline-block;
+    width: 3.5em;
+    color: #e51400;
+  }
+}

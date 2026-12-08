@@ -1,0 +1,4 @@
+/* View zone between lines: classes the example's decorations use */
+[data-example='monaco-editor/view-zone-note'] {
+  .vz-note { background: #422006; color: #fde68a; border-left: 3px solid #f59e0b; font: 12px/1.4 system-ui, sans-serif; padding: 6px 10px; box-sizing: border-box; height: 100%; }
+}

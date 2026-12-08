@@ -1,0 +1,16 @@
+/* problems-panel: the list of markers under the editor */
+[data-example='monaco-editor/problems-panel'] {
+  .problems {
+    padding: 4px 10px 8px;
+    font: 12px/1.5 Consolas, 'Courier New', monospace;
+    min-height: 3em;
+  }
+  .err::before {
+    content: '⨯ ';
+    color: #f14c4c;
+  }
+  .warn::before {
+    content: '⚠ ';
+    color: #cca700;
+  }
+}

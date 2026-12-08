@@ -1,0 +1,4 @@
+/* Decoration hover messages: classes the example's decorations use */
+[data-example='monaco-editor/hover-message-decorations'] {
+  .hm-note { border-bottom: 2px dotted #61afef; }
+}

@@ -1,0 +1,7 @@
+/* Word at position: classes the example's decorations use */
+[data-example='monaco-editor/word-at-position'] {
+  .wp-word {
+    background: rgba(97, 175, 239, 0.35);
+    border-bottom: 2px solid #61afef;
+  }
+}

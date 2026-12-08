@@ -1,0 +1,73 @@
+{
+  "fetched": "2026-12-08T09:52:17.989Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/microsoft/monaco-editor",
+      "ref": "v0.58.0",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE.txt",
+        "docs/integrate-esm.md",
+        "website/static/monarch-static.html",
+        "src/languages/features/css/register.ts",
+        "src/languages/features/html/register.ts",
+        "src/languages/features/json/register.ts",
+        "src/languages/features/typescript/register.ts"
+      ],
+      "commit": "a310cd1f26fa78568172faa19d252c0c11b90256"
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/microsoft/vscode",
+      "ref": "c132f72ae9f5ff80093e7d722c36f03755865b20",
+      "paths": [
+        "src/vs/monaco.d.ts"
+      ],
+      "commit": "c132f72ae9f5ff80093e7d722c36f03755865b20"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/CHANGELOG.md",
+      "sha256": "6ae8e13c14b3e80a59da4dcce2234750c85fe5392081c3c7279f74424b597b55"
+    },
+    "repo/docs/integrate-esm.md": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/docs/integrate-esm.md",
+      "sha256": "477db6738657712a01bee4fddee5eabe5cdd7c332b27b0f4d261896289de8af0"
+    },
+    "repo/LICENSE.txt": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/LICENSE.txt",
+      "sha256": "33e4ff1a06ef62ba21788ea162564ee8165269a24a9ce6ef301837447eab0ac6"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/README.md",
+      "sha256": "333e7215227199c4ba97ec927bb09cfcf69b297ba3be108e866aed735a312822"
+    },
+    "repo/src/languages/features/css/register.ts": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/src/languages/features/css/register.ts",
+      "sha256": "7cbf49d1d97dded15e1a1f118f5433a73ccedbd374e8c2f5c42b363a2d02cd89"
+    },
+    "repo/src/languages/features/html/register.ts": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/src/languages/features/html/register.ts",
+      "sha256": "b312d887026800590b3863e6b2d54bfd45898db9ec0ad88e38506094467d33e2"
+    },
+    "repo/src/languages/features/json/register.ts": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/src/languages/features/json/register.ts",
+      "sha256": "033d791316559df0ef472c6d5fb26ee2aebd6651c1a1c8f8eb2a1aa5f0c7213b"
+    },
+    "repo/src/languages/features/typescript/register.ts": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/src/languages/features/typescript/register.ts",
+      "sha256": "8e43402a76aeed2e656394adefa1ba18d0587e50c16e161f6db190cf5974e69f"
+    },
+    "repo/src/vs/monaco.d.ts": {
+      "url": "https://github.com/microsoft/vscode/blob/c132f72ae9f5ff80093e7d722c36f03755865b20/src/vs/monaco.d.ts",
+      "sha256": "d2f566042fff0e6787db2817198b8dd403982888cc74d25ab0111c472de738ce"
+    },
+    "repo/website/static/monarch-static.html": {
+      "url": "https://github.com/microsoft/monaco-editor/blob/a310cd1f26fa78568172faa19d252c0c11b90256/website/static/monarch-static.html",
+      "sha256": "9289a276f48e36935fb3d62e37b56c1cb73c33800e1253d64373b624d02e1a06"
+    }
+  }
+}

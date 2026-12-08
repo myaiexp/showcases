@@ -1,0 +1,4 @@
+/* Decoration stickiness: classes the example's decorations use */
+[data-example='monaco-editor/decoration-stickiness'] {
+  .st-range { background: rgba(97, 175, 239, 0.4); }
+}

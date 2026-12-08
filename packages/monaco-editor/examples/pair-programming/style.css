@@ -1,0 +1,33 @@
+/* pair-programming: each peer's caret, selection and name tag */
+[data-example='monaco-editor/pair-programming'] {
+  .peer-caret {
+    border-left: 2px solid;
+    margin-left: -1px;
+  }
+  .peer-caret-ada {
+    border-color: #f472b6;
+  }
+  .peer-caret-lin {
+    border-color: #38bdf8;
+  }
+  .peer-sel-ada {
+    background: rgba(244, 114, 182, 0.28);
+  }
+  .peer-sel-lin {
+    background: rgba(56, 189, 248, 0.28);
+  }
+  .peer-tag {
+    font: 600 10px/1.4 system-ui, sans-serif;
+    color: #0b0b0b;
+    padding: 0 4px;
+    border-radius: 3px 3px 3px 0;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .peer-ada {
+    background: #f472b6;
+  }
+  .peer-lin {
+    background: #38bdf8;
+  }
+}

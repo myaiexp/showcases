@@ -283,3 +283,11 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   cards use `shared/ghost.ts` on `ws.getWrapper()` or `region.element` (shadow DOM, composed events).
   `test/wavesurfer-offline.test.ts` fails URLs and literal `url`/`load` sources, unowned instances, bare timers/rAF,
   listeners without a signal, `autoplay: true`, unclosed AudioContexts and microphone calls a card could reach.
+- Monaco Editor (`monaco-editor`): every example is `export default monacoExample(import.meta.url, async (stage) => {…})`
+  (`packages/monaco-editor/shared/example.ts`; stage in `shared/stage.ts`, traps in `shared/traps.md`) and writes its own
+  `stage.own(monaco.editor.create(stage.pane(), {…}))`. `shared/setup.ts` sets the Vite workers and keeps the page on
+  `vs-dark`. The theme, language registrations, providers, language-service defaults and global commands are one per
+  window, so an example that touches them passes `{ frame: true }` and runs in an iframe (`shared/host.ts`) that imports
+  its module again and so gets its own Monaco. Cards type with `stage.type` and open widgets with `editor.trigger`.
+  `test/monaco-editor-offline.test.ts` fails requests, non-`.example` URLs, schema requests, unowned editors, models and
+  window events, bare timers/rAF, listeners without a signal, and window-wide calls in an unframed example.

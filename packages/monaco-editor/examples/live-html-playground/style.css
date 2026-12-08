@@ -1,0 +1,17 @@
+/* live-html-playground: editor and preview side by side */
+[data-example='monaco-editor/live-html-playground'] {
+  .play-row {
+    display: flex;
+    width: 100%;
+  }
+  .play-editor {
+    flex: 3 1 0;
+    min-width: 0;
+  }
+  .play-preview {
+    flex: 2 1 0;
+    min-width: 0;
+    border: 0;
+    background: #1b1d24;
+  }
+}

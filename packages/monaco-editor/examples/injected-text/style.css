@@ -1,0 +1,5 @@
+/* Injected text before and after: classes the example's decorations use */
+[data-example='monaco-editor/injected-text'] {
+  .it-hint { color: #7aa2f7; opacity: 0.85; font-style: italic; margin-right: 3px; }
+  .it-note { color: #8b949e; font-style: italic; }
+}

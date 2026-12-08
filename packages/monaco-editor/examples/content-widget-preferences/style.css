@@ -1,0 +1,4 @@
+/* Content widget position preferences: classes the example's decorations use */
+[data-example='monaco-editor/content-widget-preferences'] {
+  .cp-tag { background: #16a34a; color: #fff; font: 11px/1.4 ui-monospace, monospace; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+}

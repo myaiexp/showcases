@@ -1,0 +1,4 @@
+/* Overlay widget: classes the example's decorations use */
+[data-example='monaco-editor/overlay-widget-corner'] {
+  .ow-panel { background: #0f766e; color: #fff; font: 11px/1.4 ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; margin: 6px 18px; white-space: nowrap; }
+}

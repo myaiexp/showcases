@@ -1,0 +1,28 @@
+{
+  "license": "MIT (monaco-editor LICENSE.txt and vscode LICENSE.txt). The API reference site is TypeDoc over monaco.d.ts, so vscode's src/vs/monaco.d.ts at the commit 0.58.0 was built from (package.json vscodeRef) is the reference, with the language-service registers from monaco-editor's src/languages/features",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/microsoft/monaco-editor",
+      "ref": "v0.58.0",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE.txt",
+        "docs/integrate-esm.md",
+        "website/static/monarch-static.html",
+        "src/languages/features/css/register.ts",
+        "src/languages/features/html/register.ts",
+        "src/languages/features/json/register.ts",
+        "src/languages/features/typescript/register.ts"
+      ]
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/microsoft/vscode",
+      "ref": "c132f72ae9f5ff80093e7d722c36f03755865b20",
+      "paths": ["src/vs/monaco.d.ts"]
+    }
+  ]
+}

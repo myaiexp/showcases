@@ -1,0 +1,8 @@
+/* Whole-line decorations: classes the example's decorations use */
+[data-example='monaco-editor/whole-line-decorations'] {
+  .wl-added { background: rgba(80, 200, 120, 0.2); }
+  .wl-removed { background: rgba(240, 90, 90, 0.2); }
+  .wl-margin-removed { background: rgba(240, 90, 90, 0.15); }
+  .wl-bar-added { background: #50c878; width: 4px !important; margin-left: 3px; }
+  .wl-bar-removed { background: #f05a5a; width: 4px !important; margin-left: 3px; }
+}

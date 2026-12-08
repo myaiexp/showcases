@@ -1,0 +1,4 @@
+/* Overview ruler and minimap marks: classes the example's decorations use */
+[data-example='monaco-editor/overview-ruler-and-minimap'] {
+  .ov-line { background: rgba(255, 255, 255, 0.05); }
+}

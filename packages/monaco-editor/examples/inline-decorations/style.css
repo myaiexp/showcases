@@ -1,0 +1,7 @@
+/* Inline decorations: classes the example's decorations use */
+[data-example='monaco-editor/inline-decorations'] {
+  .dec-mark { background: rgba(234, 179, 8, 0.4); border-radius: 2px; }
+  .dec-underline { text-decoration: underline wavy #e06c75; }
+  .dec-strike { text-decoration: line-through; opacity: 0.7; }
+  .dec-color { color: #98c379 !important; font-weight: bold; }
+}

@@ -1,0 +1,11 @@
+/* colorize-element: the pre blocks as small code chips */
+[data-example='monaco-editor/colorize-element'] {
+  pre {
+    margin: 0;
+    padding: 6px 12px;
+    font-family: Consolas, 'Courier New', monospace;
+    white-space: pre;
+    overflow: hidden;
+    border-left: 3px solid #3a3d41;
+  }
+}

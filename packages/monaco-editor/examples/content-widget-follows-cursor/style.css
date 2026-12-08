@@ -1,0 +1,4 @@
+/* Content widget at the cursor: classes the example's decorations use */
+[data-example='monaco-editor/content-widget-follows-cursor'] {
+  .cw-badge { background: #2563eb; color: #fff; font: 11px/1.4 ui-monospace, monospace; padding: 1px 6px; border-radius: 4px; pointer-events: none; white-space: nowrap; }
+}

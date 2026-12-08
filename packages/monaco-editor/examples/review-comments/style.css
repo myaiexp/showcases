@@ -1,0 +1,23 @@
+/* review-comments: comment cards in view zones and the gutter icon */
+[data-example='monaco-editor/review-comments'] {
+  .review-card {
+    box-sizing: border-box;
+    margin: 3px 8px 3px 40px;
+    padding: 4px 10px;
+    font: 12px/1.4 system-ui, sans-serif;
+    color: #e6e6e6;
+    background: #2b2d31;
+    border-left: 3px solid #f5a524;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .review-card b {
+    color: #f5a524;
+  }
+  .review-glyph::before {
+    content: '💬';
+    font-size: 11px;
+  }
+}

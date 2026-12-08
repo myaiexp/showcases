@@ -1,0 +1,4 @@
+/* Overlay widget at coordinates: classes the example's decorations use */
+[data-example='monaco-editor/overlay-widget-coordinates'] {
+  .oc-chip { background: #7c3aed; color: #fff; font: 11px/1.4 ui-monospace, monospace; padding: 3px 8px; border-radius: 12px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+}

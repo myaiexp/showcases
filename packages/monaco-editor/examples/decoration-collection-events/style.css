@@ -1,0 +1,4 @@
+/* Collection events and ranges: classes the example's decorations use */
+[data-example='monaco-editor/decoration-collection-events'] {
+  .ce-mark { background: rgba(163, 113, 247, 0.4); border-radius: 2px; }
+}

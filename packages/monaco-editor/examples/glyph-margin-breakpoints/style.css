@@ -1,0 +1,4 @@
+/* Glyph margin breakpoints: classes the example's decorations use */
+[data-example='monaco-editor/glyph-margin-breakpoints'] {
+  .gm-dot { background: #e5484d; border-radius: 50%; width: 10px !important; height: 10px !important; margin: 5px 0 0 5px; }
+}

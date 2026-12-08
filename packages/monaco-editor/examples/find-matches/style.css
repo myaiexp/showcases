@@ -1,0 +1,7 @@
+/* model.findMatches: classes the example's decorations use */
+[data-example='monaco-editor/find-matches'] {
+  .fm-hit {
+    background: rgba(234, 179, 8, 0.35);
+    outline: 1px solid #eab308;
+  }
+}

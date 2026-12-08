@@ -1,0 +1,7 @@
+/* Glyph margin widget: classes the example's decorations use */
+[data-example='monaco-editor/glyph-margin-widget'] {
+  .gw-icon { width: 14px; height: 14px; border-radius: 50%; margin: 3px 2px; font: bold 10px/14px system-ui, sans-serif; text-align: center; color: #fff; }
+  .gw-warn { background: #d97706; }
+  .gw-info { background: #2563eb; }
+  .gw-error { background: #dc2626; }
+}

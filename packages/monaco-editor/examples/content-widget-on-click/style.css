@@ -1,0 +1,4 @@
+/* Content widget where you click: classes the example's decorations use */
+[data-example='monaco-editor/content-widget-on-click'] {
+  .cc-pop { background: #1f2937; color: #f9fafb; border: 1px solid #4b5563; font: 12px/1.4 system-ui, sans-serif; padding: 3px 8px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+}

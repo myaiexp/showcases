@@ -1,0 +1,4 @@
+/* Resizing a view zone: classes the example's decorations use */
+[data-example='monaco-editor/view-zone-resize'] {
+  .vr-zone { background: repeating-linear-gradient(45deg, #1d4ed8 0 8px, #1e40af 8px 16px); color: #fff; font: 12px/1.4 ui-monospace, monospace; display: flex; align-items: center; justify-content: center; height: 100%; opacity: 0.85; }
+}
