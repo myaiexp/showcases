@@ -5,11 +5,14 @@
 // it mounts every chosen example with `preview: true`, one at a time, into a 280x200 box
 // and keeps them all live for a screenshot, or at most `&keep=N` of them (older cards are
 // cleaned up first, so a heavy gallery fits the browser). Results are on the page and on
-// `window.__cards` (`await __cards.done`, then `await __cards.unmount()` for cleanups).
+// `window.__cards` (`await __cards.done`, then `await __cards.unmount()` for cleanups), with
+// each card's console errors, error events and rejections; scripts/dev/cards-snapshot.ts
+// reads them from there.
 
 import '../styles/app.css';
 import { findPackage, loadExamples, loadMount } from '../registry.ts';
 import { h } from '../ui/dom.ts';
+import { CardErrors } from './card-errors.ts';
 import { parseCardsQuery, pickExamples } from './cards-query.ts';
 import { LiveCards } from './live-cards.ts';
 
@@ -20,11 +23,21 @@ interface CardResult {
   status: Status;
   mountMs: number;
   error?: string;
+  /** console.error calls, error events and rejections while it mounted, settled or cleaned up. */
+  errors?: string[];
 }
 
 interface CardsApi {
   done: Promise<CardResult[]>;
   results: CardResult[];
+  /** How many cards this page mounts; null until the gallery has loaded. */
+  total: number | null;
+  /** True once every card has been judged (`done` as a value a script can poll). */
+  finished: boolean;
+  /** Errors outside any card's mount, settle or cleanup. */
+  pageErrors: string[];
+  /** Set when the page itself failed (no such package or example); no cards ran. */
+  failed: string | null;
   /** Runs every cleanup still pending; a card whose cleanup throws turns CLEANUP-THROW. */
   unmount(): Promise<CardResult[]>;
 }
@@ -40,6 +53,8 @@ if (!root) throw new Error('cards.html has no #app element');
 const app = root;
 
 const message = (err: unknown): string => (err instanceof Error ? err.message : String(err));
+const errors = new CardErrors();
+errors.install(window);
 const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 /** Something drawn: any element with a size, or text. A bare zero-size canvas is empty. */
@@ -74,6 +89,7 @@ async function run(): Promise<CardResult[]> {
     q,
   );
   document.title = `Cards: ${pkg.name}`;
+  api.total = slugs.length;
   const summary = h('p', { class: 'dim', id: 'cards-summary' }, `Mounting ${slugs.length} cards…`);
   const grid = h('div', { class: 'sc-dev-cards' });
   app.replaceChildren(
@@ -119,23 +135,34 @@ async function run(): Promise<CardResult[]> {
     const result: CardResult = { slug, status: 'OK', mountMs: 0 };
     labels.set(result, label);
     const started = performance.now();
-    try {
-      if (bySlug.get(slug)?.audio) throw new Error('audio example: cards never mount it');
-      const mount = await loadMount(pkg.slug, slug);
-      live.add(result, await mount(el, { preview: true, signal: new AbortController().signal }));
-      result.mountMs = Math.round(performance.now() - started);
-      await wait(q.settleMs);
-      finishAnimations(el);
-      if (looksEmpty(el)) result.status = 'EMPTY';
-    } catch (err) {
-      result.mountMs = Math.round(performance.now() - started);
-      result.status = 'THROW';
-      result.error = message(err);
-    }
+    await errors.during(slug, async () => {
+      try {
+        if (bySlug.get(slug)?.audio) throw new Error('audio example: cards never mount it');
+        const mount = await loadMount(pkg.slug, slug);
+        const cleanup = await mount(el, { preview: true, signal: new AbortController().signal });
+        live.add(result, () => errors.duringSync(slug, cleanup));
+        result.mountMs = Math.round(performance.now() - started);
+        await wait(q.settleMs);
+        finishAnimations(el);
+        if (looksEmpty(el)) result.status = 'EMPTY';
+      } catch (err) {
+        result.mountMs = Math.round(performance.now() - started);
+        result.status = 'THROW';
+        result.error = message(err);
+      }
+    });
     results.push(result);
     show(result);
   }
 
+  const collect = (): void => {
+    for (const r of results) {
+      const list = errors.of(r.slug);
+      if (list.length > 0) r.errors = [...list];
+    }
+  };
+  collect();
+  api.finished = true;
   const count = (s: Status): number => results.filter((r) => r.status === s).length;
   // With a cap, earlier cards were already cleaned up, so their CLEANUP-THROWs count here.
   summary.textContent =
@@ -144,6 +171,7 @@ async function run(): Promise<CardResult[]> {
   api.unmount = async () => {
     live.releaseAll();
     grid.replaceChildren();
+    collect();
     summary.textContent = `Unmounted. ${count('CLEANUP-THROW')} CLEANUP-THROW`;
     return results;
   };
@@ -153,10 +181,15 @@ async function run(): Promise<CardResult[]> {
 const api: CardsApi = {
   done: Promise.resolve([]),
   results: [],
+  total: null,
+  finished: false,
+  pageErrors: errors.page,
+  failed: null,
   unmount: async () => [],
 };
 window.__cards = api;
 api.done = run().catch((err: unknown) => {
+  api.failed = message(err);
   app.replaceChildren(h('p', { class: 'sc-example-error' }, message(err)));
   throw err;
 });

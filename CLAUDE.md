@@ -57,6 +57,7 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   when no slugs). The VPS has no emsdk, so pass `--host desktop`. Commit each example's `build/`.
 - `/dev/cards.html?pkg=<pkg>` in `pnpm dev`: mounts a page of cards with no frame-rate governor
   and reports OK/EMPTY/THROW per card ([docs/pattern.md](docs/pattern.md) § Adding an example).
+  `pnpm cards:snapshot` + `pnpm cards:compare` make it a before/after check for cross-gallery changes.
 
 ## Deploy
 
