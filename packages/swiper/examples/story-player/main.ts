@@ -37,7 +37,7 @@ const mount: Mount = (el, ctx) => {
     new Swiper(swiperEl, {
       modules: [Autoplay, EffectFade],
       effect: 'fade',
-      fadeEffect: { crossFade: true },
+      fadeEffect: { mode: 'cross-fade' },
       speed: 400,
       rewind: true,
       allowTouchMove: false,

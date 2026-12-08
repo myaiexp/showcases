@@ -37,7 +37,8 @@ const mount: Mount = (el, ctx) => {
       speed: 500,
       // One wheel gesture moves one post; at the ends the page scrolls on.
       mousewheel: { releaseOnEdges: true, thresholdDelta: 30 },
-      keyboard: { enabled: true },
+      // Keyboard listens on document: only the full view takes keys.
+      keyboard: { enabled: !stage.preview },
       pagination: { el: '.swiper-pagination', dynamicBullets: true },
     }),
   );

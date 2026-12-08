@@ -31,4 +31,8 @@
   .swiper-slide img {
     background: #1a1f2a;
   }
+  /* An img with no src yet would draw a broken-image icon and its alt text: keep it hidden. */
+  .swiper-slide img:not([src]) {
+    visibility: hidden;
+  }
 }

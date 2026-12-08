@@ -10,10 +10,11 @@ import './style.css';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260, hint: 'Drag to either end: the offsets hold the first and last slide away from the edge.' });
 
+  // The colour sits on a child: destroy(true, true) strips each slide's own style attribute.
   const swiperEl = h('div.swiper', [
     h(
       'div.swiper-wrapper',
-      range(8).map((i) => h('div.swiper-slide', { style: `background:${scene(i).tint}` }, `${i + 1}`)),
+      range(8).map((i) => h('div.swiper-slide', [h('div.tile', { style: `background:${scene(i).tint}` }, `${i + 1}`)])),
     ),
   ]);
   stage.root.append(swiperEl, h('div.mark.before'), h('div.mark.after'));

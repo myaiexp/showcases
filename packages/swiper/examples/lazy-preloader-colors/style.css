@@ -39,4 +39,8 @@
   .sw-card .swiper {
     padding-bottom: 30px;
   }
+  /* An img with no src yet would draw a broken-image icon and its alt text: keep it hidden. */
+  .swiper-slide img:not([src]) {
+    visibility: hidden;
+  }
 }
