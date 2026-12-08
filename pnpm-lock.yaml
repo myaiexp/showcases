@@ -531,6 +531,9 @@ importers:
       marked:
         specifier: ^18.2.0
         version: 18.2.0
+      melonjs:
+        specifier: 20.19.0
+        version: 20.19.0
       mermaid:
         specifier: ^12.3.0
         version: 12.3.0
@@ -5572,6 +5575,9 @@ packages:
 
   measury@0.1.5:
     resolution: {integrity: sha512-YS9nhEbFECQzM9V7kyYylASFwpMyajeRvVnpmfRnhZZwbl9AfpBW+C/o7YwmIQLjK8XFzPHt0OGR7GwqoDuWjA==}
+
+  melonjs@20.19.0:
+    resolution: {integrity: sha512-BTaYNxf6MB/vd1niRuOmzN7knX7aJ/5OqA8gB75D9J22CKHchcUY6Ji/pUWsTHa7+7++tQMKz90HVbR+18vm/g==}
 
   mermaid@12.3.0:
     resolution: {integrity: sha512-4113TdXeLAsMruJ79OpFL5O8+LTFXhQqZ260rF3tgUmiNAtRm4Uume04I+65PRN6yZ69J4f8rVYWW8zRk65UYw==}
@@ -12886,6 +12892,8 @@ snapshots:
   mdn-data@2.27.1: {}
 
   measury@0.1.5: {}
+
+  melonjs@20.19.0: {}
 
   mermaid@12.3.0:
     dependencies:

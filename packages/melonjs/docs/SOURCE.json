@@ -1,0 +1,18 @@
+{
+  "license": "MIT (repo LICENSE.md; the topic guides, README and changelog live in the library repo)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/melonjs/melonJS",
+      "ref": "20.19.0",
+      "paths": [
+        "README.md",
+        "DOC_README.md",
+        "LICENSE.md",
+        "packages/melonjs/CHANGELOG.md",
+        "packages/melonjs/skills/**/*.md"
+      ]
+    }
+  ]
+}

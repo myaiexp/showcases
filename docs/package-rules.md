@@ -298,3 +298,11 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   `shaper: false`). Fonts are the `tegaki/fonts/*` bundles, served by the app; import the CJK ones (klee-one, lxgw-wenkai)
   only where needed. `test/tegaki-offline.test.ts` fails requests, URLs, unowned engines, bare timers/rAF, listeners without
   a signal, `registerShaper`, `customElements.define`, and `createPlugin` names that repeat or shadow a built-in.
+- melonJS (`melonjs`): every example is `export default melonExample(import.meta.url, async (stage) => {…})`
+  (`packages/melonjs/shared/frame.ts`; traps in `shared/traps.md`). The state manager, event bus, loader, input, audio and
+  timers are module state, so each example runs in an iframe that imports its module again. Write
+  `new Application(w, h, { ...stage.settings, … })`: it pins WebGL 2 with `failIfMajorPerformanceCaveat: false`, since the
+  default refuses SwiftShader and `AUTO` falls back to Canvas. The `backgroundColor` setting only paints the page behind
+  the canvas; colour the frame with `app.renderer.backgroundColor.parseCSS(…)`. Art, maps and sound are made in code.
+  `test/melonjs-offline.test.ts` fails requests, non-`data:` sources, an Application without `stage.settings`,
+  `setFocusEvents`, window timers/rAF, and sound in an example without `audio: true`.

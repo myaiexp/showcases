@@ -1,0 +1,148 @@
+{
+  "fetched": "2026-12-08T13:59:38.053Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/melonjs/melonJS",
+      "ref": "20.19.0",
+      "paths": [
+        "README.md",
+        "DOC_README.md",
+        "LICENSE.md",
+        "packages/melonjs/CHANGELOG.md",
+        "packages/melonjs/skills/**/*.md"
+      ],
+      "commit": "49b92c07d11db7c0b09e5c581250ddf4f0899982"
+    }
+  ],
+  "files": {
+    "repo/DOC_README.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/DOC_README.md",
+      "sha256": "49febfcdbb0b839703f6c4538da8ab5c7fe9f8f84e5f9f72fb81adcdab2a4ee9"
+    },
+    "repo/LICENSE.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/LICENSE.md",
+      "sha256": "10b433517ac1ae14b2d22076a10490f1525468cfa88627eaaad0496b72076b10"
+    },
+    "repo/packages/melonjs/CHANGELOG.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/CHANGELOG.md",
+      "sha256": "9b5f2b2d8c9042d467bd79b24e320c1f3a46ee38940b142d4382e1f55aaffce6"
+    },
+    "repo/packages/melonjs/skills/AGENTS.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/AGENTS.md",
+      "sha256": "2216d4463804f25e91e0c286aeed32e9c6f5bec293474b07b17de2de8237349a"
+    },
+    "repo/packages/melonjs/skills/melonjs-20-migration/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-20-migration/SKILL.md",
+      "sha256": "d9d5cdfd8eb8f3466a0a035e189f76f5be08b521fdd96fd8dab111d0fb0e4902"
+    },
+    "repo/packages/melonjs/skills/melonjs-3d-assets/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-3d-assets/SKILL.md",
+      "sha256": "e489e1dd77f776d9de3dfbe3c9d4757a58453d1ff89a9726ecf2caa19014a4dc"
+    },
+    "repo/packages/melonjs/skills/melonjs-3d/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-3d/SKILL.md",
+      "sha256": "7c6c374b3ab59f793d4a97841733dd4fe3cf54c2a72c10a027b1079c98ce1525"
+    },
+    "repo/packages/melonjs/skills/melonjs-audio/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-audio/SKILL.md",
+      "sha256": "cb601e4fbb21280d8a8bae66708e84848224b6be49fe5276bc31883aefad5254"
+    },
+    "repo/packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md",
+      "sha256": "20a6ad243a90af3c7d78eae121a1345a25546bf197d628f3ae09010cb0b59601"
+    },
+    "repo/packages/melonjs/skills/melonjs-deployment/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-deployment/SKILL.md",
+      "sha256": "321f5a2f2a884d8cd9acd9cf3005ddcfb1511f16654e459fe3e0afeb03c34b8d"
+    },
+    "repo/packages/melonjs/skills/melonjs-display-and-scaling/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-display-and-scaling/SKILL.md",
+      "sha256": "47a98c9c04651b0442a15674a09b3247c018d2bd5333952264c9a32b900d25d1"
+    },
+    "repo/packages/melonjs/skills/melonjs-effects-and-shaders/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-effects-and-shaders/SKILL.md",
+      "sha256": "40bd6e7a263c1f784711afcc9fb567e7732fe58efdac49981a30a2726a0ccd91"
+    },
+    "repo/packages/melonjs/skills/melonjs-events/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-events/SKILL.md",
+      "sha256": "c6ebf19353be9b2f72d6c79a430f59c441116fa664d0e09e7da2efc1c8632c32"
+    },
+    "repo/packages/melonjs/skills/melonjs-getting-started/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-getting-started/SKILL.md",
+      "sha256": "81b413e7b6cc5a4f3921f318ca1378fcfe860638c1a4e39d5cca1bedfc46f04e"
+    },
+    "repo/packages/melonjs/skills/melonjs-input/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-input/SKILL.md",
+      "sha256": "6da9666a03cb0b0d729cc153cef615a6156d6a120e1cf52a7a53390de7f28796"
+    },
+    "repo/packages/melonjs/skills/melonjs-lighting/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-lighting/SKILL.md",
+      "sha256": "312ed3927c2cf2b58384b55bb3fe9f36b249de144ef8856c606b5cf2d7e87f8a"
+    },
+    "repo/packages/melonjs/skills/melonjs-loading-assets/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-loading-assets/SKILL.md",
+      "sha256": "1d638b1e1d66e1d6185c65e7fc36d2507576ea6d3a829c45a80ddfc0b62f8a01"
+    },
+    "repo/packages/melonjs/skills/melonjs-math/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-math/SKILL.md",
+      "sha256": "4f24506d8e6f0d658f6f27aa5bd1895bbc64e4a92a77bf702d5b552dcbf82ba7"
+    },
+    "repo/packages/melonjs/skills/melonjs-particles-and-trails/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-particles-and-trails/SKILL.md",
+      "sha256": "43f53da15fb0234583a08f09564c87ff5ae3e9018ad9ae624713a900c8f17280"
+    },
+    "repo/packages/melonjs/skills/melonjs-performance/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-performance/SKILL.md",
+      "sha256": "36a57c37b41a18c946803bfab73ee144fe4fb52dd3c033ed81cee9cf9f44bb90"
+    },
+    "repo/packages/melonjs/skills/melonjs-physics/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-physics/SKILL.md",
+      "sha256": "b2536c888a5ea96eded56e6e3480aa8030e725bb8a5a4f464108fad4751caeb4"
+    },
+    "repo/packages/melonjs/skills/melonjs-platforms/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-platforms/SKILL.md",
+      "sha256": "fa93654624c2bc503106447ae1ba8ed9ef0ebd2df03abc7ccff226320446e6e4"
+    },
+    "repo/packages/melonjs/skills/melonjs-plugins/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-plugins/SKILL.md",
+      "sha256": "96837b4cab6997dcdf9b0b2d28bc139b71c61dc40f53fa43c1499569f84aebe9"
+    },
+    "repo/packages/melonjs/skills/melonjs-renderables/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-renderables/SKILL.md",
+      "sha256": "c9987fb6a96d33f19755515742ecd69ca39c0c51cc0b166ab85d56995f80a16e"
+    },
+    "repo/packages/melonjs/skills/melonjs-renderer-backends/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-renderer-backends/SKILL.md",
+      "sha256": "0da9c7e0b2e6b46813747b292bde0582aa9e85a56cdcd1b1ccaff94fa6fa76f1"
+    },
+    "repo/packages/melonjs/skills/melonjs-scenes-and-state/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-scenes-and-state/SKILL.md",
+      "sha256": "255884c43a1c956def882eecbe36316d2a0d1483ab86aec2c392c54e247e32f6"
+    },
+    "repo/packages/melonjs/skills/melonjs-sprites-and-animation/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-sprites-and-animation/SKILL.md",
+      "sha256": "def2fc7c4250e72fe1f6185b2e579ee3a7772b58c812605b6d1334aace9fba1b"
+    },
+    "repo/packages/melonjs/skills/melonjs-testing/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-testing/SKILL.md",
+      "sha256": "06d56cc87feea5ee49f656cdb038be2db89561190b2fb185743c588128331020"
+    },
+    "repo/packages/melonjs/skills/melonjs-tilemaps/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-tilemaps/SKILL.md",
+      "sha256": "28eae453b428100bb924868f6fba71f87b582272db4b6e9721b333205e53ca06"
+    },
+    "repo/packages/melonjs/skills/melonjs-ui-and-text/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs-ui-and-text/SKILL.md",
+      "sha256": "46a635d172841f39f8c0eb13cf843599c9de42e35a745cc47f0a48af6017ea99"
+    },
+    "repo/packages/melonjs/skills/melonjs/SKILL.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/packages/melonjs/skills/melonjs/SKILL.md",
+      "sha256": "20b022c3373cbaec33c8e7730570d5810ce6a89a7cedb5997ec6ddd230dc14e2"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/melonjs/melonJS/blob/49b92c07d11db7c0b09e5c581250ddf4f0899982/README.md",
+      "sha256": "b82cfdd9ba4b21f7536a7155437415cad483148ff999f6e94946094488a1d278"
+    }
+  }
+}
