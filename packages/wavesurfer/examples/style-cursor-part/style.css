@@ -1,0 +1,27 @@
+/* Style the Cursor: ::part(cursor) themes */
+[data-example='wavesurfer/style-cursor-part'] {
+  .wave > div::part(cursor) {
+    transition: box-shadow 200ms;
+  }
+  .wave[data-theme='glow'] > div::part(cursor) {
+    box-shadow: 0 0 10px 3px rgba(246, 173, 85, 0.85);
+  }
+  /* The library sets the cursor's background colour inline, so a dashed look is drawn on top with an image. */
+  .wave[data-theme='dashed'] > div::part(cursor) {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 6px, #0f1218 6px 10px);
+  }
+  .wave[data-theme='handle'] > div::part(cursor) {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+  }
+  .wave[data-theme='handle'] > div::part(cursor)::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #f6ad55;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  }
+}

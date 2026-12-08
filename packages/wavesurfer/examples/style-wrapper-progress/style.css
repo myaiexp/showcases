@@ -1,0 +1,38 @@
+/* Style Wrapper and Progress: three themes through ::part */
+[data-example='wavesurfer/style-wrapper-progress'] {
+  .wave > div::part(wrapper) {
+    border-radius: 6px;
+    transition: background 300ms;
+  }
+  .wave[data-theme='paper'] > div::part(wrapper) {
+    background: #f4ecd8;
+    box-shadow: inset 0 0 0 1px #cbb98f;
+  }
+  .wave[data-theme='paper'] > div::part(progress) {
+    border-right: 2px solid #c0392b;
+  }
+  .wave[data-theme='blueprint'] > div::part(wrapper) {
+    background-color: #12306b;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .wave[data-theme='blueprint'] > div::part(canvases) {
+    filter: invert(1) brightness(1.6);
+  }
+  .wave[data-theme='blueprint'] > div::part(progress) {
+    filter: invert(1) hue-rotate(160deg) brightness(1.6);
+    box-shadow: 6px 0 14px rgba(120, 200, 255, 0.7);
+  }
+  .wave[data-theme='glass'] > div::part(wrapper) {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .wave[data-theme='glass'] > div::part(canvases) {
+    filter: saturate(0.6) brightness(1.8);
+  }
+  .wave[data-theme='glass'] > div::part(progress) {
+    filter: saturate(2) drop-shadow(0 0 4px #ff6b6b);
+  }
+}

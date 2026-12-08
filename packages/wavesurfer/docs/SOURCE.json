@@ -1,0 +1,21 @@
+{
+  "license": "BSD-3-Clause (repo LICENSE; wavesurfer.xyz/docs is the README plus TypeDoc generated from src/)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/katspaugh/wavesurfer.js",
+      "ref": "8.1.1",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "AI_OVERVIEW.md",
+        "src/**/*.ts",
+        "!src/__tests__",
+        "!src/**/__tests__",
+        "!src/**/*.test.ts"
+      ]
+    }
+  ]
+}

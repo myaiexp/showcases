@@ -1,0 +1,191 @@
+{
+  "fetched": "2026-12-08T08:42:57.442Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/katspaugh/wavesurfer.js",
+      "ref": "8.1.1",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "AI_OVERVIEW.md",
+        "src/**/*.ts",
+        "!src/__tests__",
+        "!src/**/__tests__",
+        "!src/**/*.test.ts"
+      ],
+      "commit": "252798567ca23a4f0bdcc919e7a21a189b0b50d5"
+    }
+  ],
+  "files": {
+    "repo/AI_OVERVIEW.md": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/AI_OVERVIEW.md",
+      "sha256": "6080854b676dafc8248435116e421520dbc229f551eb67fac24f422286e9b220"
+    },
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/CHANGELOG.md",
+      "sha256": "b7f3b356436b59b949e94ac6b0e577bbf4db9c74ce30a3a271a11e7edc63c275"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/LICENSE",
+      "sha256": "0fc992dc27cc34dde78bfeb024b4cadff6320f0dcbee2f1228efaeb533ca1364"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/README.md",
+      "sha256": "00a51b40c28bb7f24b7787c10695e5ea26bd23930762f49ebf2c8f712f2fc872"
+    },
+    "repo/src/base-plugin.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/base-plugin.ts",
+      "sha256": "07f25bc0e2a07a0a4ca7ae884b4623dcd31d906556e9b28a8cf6369888608c34"
+    },
+    "repo/src/decoder.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/decoder.ts",
+      "sha256": "739fb8a88be4b0136161328133fe7b552dacc0365917d0fd8748b8a2dc0b057c"
+    },
+    "repo/src/define-plugin.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/define-plugin.ts",
+      "sha256": "d04904f4cca49123057617e3b540df86ed17998efcf74d24c5721ce43cb610b7"
+    },
+    "repo/src/dom.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/dom.ts",
+      "sha256": "693bcd0fd7ba56547e5073e66ccb9723978abae7e4bf6aebc7784bf86068b56c"
+    },
+    "repo/src/event-emitter.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/event-emitter.ts",
+      "sha256": "3bc046da11347705c6a408581e8d568d58d0cd12e5e7435c58e04921298fe8f9"
+    },
+    "repo/src/fetcher.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/fetcher.ts",
+      "sha256": "c0e92920d27c01294c6e84a3f912592f60ef0dc147d72118881fc0fd42ce7197"
+    },
+    "repo/src/fft.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/fft.ts",
+      "sha256": "2ea314dd9b04cbfa87077b346293077fe71754e9d288708c75040ddf57af573f"
+    },
+    "repo/src/frame-scheduler.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/frame-scheduler.ts",
+      "sha256": "5f399cff0c1159352d4145afbdc7531db4699331c8f88c13787faae670b2cad1"
+    },
+    "repo/src/label-stacking.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/label-stacking.ts",
+      "sha256": "ce5435984b81c68aee1db42e55d0bb1a3a9322f49e59632a7bffbf5c60f6f1fc"
+    },
+    "repo/src/player.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/player.ts",
+      "sha256": "851c024b5d492035218af04a612897fd12ed5c961ef5fb7e1589b59ae1671c65"
+    },
+    "repo/src/plugin-utils.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugin-utils.ts",
+      "sha256": "2173ccfaede80269e562fdc7712d4ece192b83c22dae7cf2b63ecab753a2d779"
+    },
+    "repo/src/plugins/envelope.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/envelope.ts",
+      "sha256": "3b04be6f2112780f760e1b7a167e1bc2ed8a4072a9c4c4d4afdc23d283e9f3b1"
+    },
+    "repo/src/plugins/hover.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/hover.ts",
+      "sha256": "effd57bff623a576ae345e7fc017e66fb5e99a73d5bfae70ede3c1d5c875f90d"
+    },
+    "repo/src/plugins/minimap.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/minimap.ts",
+      "sha256": "d0f864594505eb19bd8d4fa8f4396e54c397d77bda2207d95b8800fc40ece744"
+    },
+    "repo/src/plugins/record.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/record.ts",
+      "sha256": "4d2391505ff79c98937ebd45a9f1039b01bfa106f06cc36a5fad37b56f6ebaf8"
+    },
+    "repo/src/plugins/regions.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/regions.ts",
+      "sha256": "5f573d70a87d4b19189c4f74c47c58f7f8f83ed042d4e7f1d5491fc6aeef8e7f"
+    },
+    "repo/src/plugins/spectrogram-windowed.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/spectrogram-windowed.ts",
+      "sha256": "f860ba75c0386503c3c55bcee3887769ebedccd50f1fbfcc3e4e2742ddfb20df"
+    },
+    "repo/src/plugins/spectrogram-worker.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/spectrogram-worker.ts",
+      "sha256": "8ce5d0414fd09ac7477ee843a138a30bd818a84a4d97e8fd71d0dd35beb73626"
+    },
+    "repo/src/plugins/spectrogram.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/spectrogram.ts",
+      "sha256": "d5845112b3b6d2a837082c24af14787a6c8a60b7a3e05c7d994a51d99b5fedd9"
+    },
+    "repo/src/plugins/timeline.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/timeline.ts",
+      "sha256": "985b540a4d2f1402e55e001a2df21c45e884499010c84429b4b453ee18bdcea6"
+    },
+    "repo/src/plugins/zoom.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/plugins/zoom.ts",
+      "sha256": "7ab92474c1a1e3947ffaa3754dab211fc31644c22b21b5e0a2e568d1c386a8e8"
+    },
+    "repo/src/reactive/drag-stream.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/reactive/drag-stream.ts",
+      "sha256": "a3fb831a496669841281da58f04326714ab9fa5300308fdfc7da7927879103e1"
+    },
+    "repo/src/reactive/event-streams.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/reactive/event-streams.ts",
+      "sha256": "f0c04f3bb114803488e624df2723a047bd6c3fa4ef88c697b57b4bf480fa1885"
+    },
+    "repo/src/reactive/scroll-stream.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/reactive/scroll-stream.ts",
+      "sha256": "fdf815bb3f1fd5130be9860a1984de5f6a378b3d7eb397eaa87d82a674f35e81"
+    },
+    "repo/src/reactive/store.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/reactive/store.ts",
+      "sha256": "6561fc47f1e728d5570ebf514cbf0c36ec0ebf2e7ad814a7cf9bba215926b721"
+    },
+    "repo/src/renderer-utils.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/renderer-utils.ts",
+      "sha256": "bb139ef82223ae7811047b9a959523a12851d1634807df3b5b9c1834dcc41623"
+    },
+    "repo/src/renderer.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/renderer.ts",
+      "sha256": "dda91349e4bd7f7223b928e6883f1cfa4a750ab7d6a620c64a622c29936489a4"
+    },
+    "repo/src/scope.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/scope.ts",
+      "sha256": "c2e89bd5f43ae63276499e937bfc4dcc9a385adb8e1609bec2beee65be57ea54"
+    },
+    "repo/src/spectrogram-draw-tracker.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/spectrogram-draw-tracker.ts",
+      "sha256": "63a9f846c9099466fbb742c5cba98629adb34f11e6740a7d19401790373187f7"
+    },
+    "repo/src/spectrogram-frequencies.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/spectrogram-frequencies.ts",
+      "sha256": "12c937d0ac0b2ea262eb86667ceb05215098de0d16b8572f31dc11aada61eab9"
+    },
+    "repo/src/spectrogram-render-utils.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/spectrogram-render-utils.ts",
+      "sha256": "427cb983fd44cda9b1a154eb39e283a71ebeaa7d9d59695cd9fefd04564c1f3d"
+    },
+    "repo/src/spectrogram-setup.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/spectrogram-setup.ts",
+      "sha256": "83214c184716d2f6d7240ad7658e272c7295ccfbcf1f3e04a5d22fa4ad1546f1"
+    },
+    "repo/src/spectrogram-windowing.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/spectrogram-windowing.ts",
+      "sha256": "72c4b8256903719fa59b8a16c879f0038802e57f9fe6a509c6dc414dd669dbc6"
+    },
+    "repo/src/spectrogram-worker-client.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/spectrogram-worker-client.ts",
+      "sha256": "05b39c8cca3ddfbcf83add9a5a0a31d2577eed622aeaafd2f7b88100c9da8375"
+    },
+    "repo/src/state/wavesurfer-state.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/state/wavesurfer-state.ts",
+      "sha256": "3685507a16ff601e79acc7b51f286579ec0f3afc4b42d85244efcb3003090589"
+    },
+    "repo/src/wavesurfer.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/wavesurfer.ts",
+      "sha256": "45b99346cb9b24fd5ea51d2965eff4bf8e389456f80da56c27ee174a24685162"
+    },
+    "repo/src/web-worker-loader.d.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/web-worker-loader.d.ts",
+      "sha256": "8b9fe770a2a4ffc1499665cfdf6678cc79391b035b791141624e19a3f87a1ea0"
+    },
+    "repo/src/webaudio.ts": {
+      "url": "https://github.com/katspaugh/wavesurfer.js/blob/252798567ca23a4f0bdcc919e7a21a189b0b50d5/src/webaudio.ts",
+      "sha256": "2cedb8c0b055ad9d28cd14247f3b9668af0c5ca8959351e58cf67501c84700ae"
+    }
+  }
+}

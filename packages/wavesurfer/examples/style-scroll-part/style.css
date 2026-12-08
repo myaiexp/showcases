@@ -1,0 +1,27 @@
+/* Style the Scroll Container: three scrollbar themes through ::part(scroll) */
+[data-example='wavesurfer/style-scroll-part'] {
+  .wave > div::part(scroll) {
+    border-radius: 6px;
+  }
+  .wave[data-theme='chunky'] > div::part(scroll) {
+    scrollbar-width: auto;
+    scrollbar-color: #f6ad55 #1d2330;
+    padding-bottom: 6px;
+  }
+  .wave[data-theme='chunky'] > div::part(scroll)::-webkit-scrollbar {
+    height: 14px;
+  }
+  .wave[data-theme='chunky'] > div::part(scroll)::-webkit-scrollbar-thumb {
+    background: #f6ad55;
+    border-radius: 7px;
+  }
+  .wave[data-theme='thin'] > div::part(scroll) {
+    scrollbar-width: thin;
+    scrollbar-color: #8aa0c8 transparent;
+  }
+  .wave[data-theme='tinted'] > div::part(scroll) {
+    scrollbar-color: #7ee0c3 rgba(126, 224, 195, 0.12);
+    background: linear-gradient(90deg, rgba(126, 224, 195, 0.18), rgba(126, 224, 195, 0));
+    box-shadow: inset 0 0 0 1px rgba(126, 224, 195, 0.4);
+  }
+}

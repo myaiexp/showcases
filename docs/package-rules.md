@@ -276,3 +276,10 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   coordinates. `Num.seed` is page-wide. `test/pts-offline.test.ts` fails requests, URLs, non-`data:`/`blob:`
   loads, bare timers/rAF, listeners without a signal, spaces outside `stage.own`, `quickStart`/`namespace`,
   `UI.registerShape`, recorders, and Sound use without `audio: true` in meta.
+- wavesurfer.js (`wavesurfer.js`): build on `packages/wavesurfer/shared/stage.ts` (`createStage`, `stage.pane()` per
+  instance; traps in `shared/traps.md`). Each example writes its own `stage.own(WaveSurfer.create({ container: stage.pane(),
+  url: stage.audio('<sample>'), … }))` and its plugins. Audio is synthesized in `shared/samples.ts` and handed over as
+  blob: URLs; cards animate with `stage.drift(ws)` (`setTime`, no playback) and `stage.own` mutes them. Pointer-driven
+  cards use `shared/ghost.ts` on `ws.getWrapper()` or `region.element` (shadow DOM, composed events).
+  `test/wavesurfer-offline.test.ts` fails URLs and literal `url`/`load` sources, unowned instances, bare timers/rAF,
+  listeners without a signal, `autoplay: true`, unclosed AudioContexts and microphone calls a card could reach.
