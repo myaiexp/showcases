@@ -1,0 +1,663 @@
+{
+  "fetched": "2026-12-08T19:14:14.065Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/naver/billboard.js",
+      "ref": "4.1.5",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "CHANGELOG-v4.md",
+        "MODULE_IMPORTS.md",
+        "CANVAS_THEME_SELECTORS.md",
+        "PERFORMANCE.md",
+        "src/config",
+        "src/Chart",
+        "src/Plugin",
+        "src/scss",
+        "src/index.ts",
+        "src/index.esm.ts",
+        "src/index.canvas.ts",
+        "src/core.ts",
+        "types"
+      ],
+      "commit": "af2675b64e2ab1ef3adbc71d82f5c69753c6cc33"
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/naver/billboard.js.wiki",
+      "ref": "8424bef8e18269678b5537fc10117e036a2a1326",
+      "paths": [
+        "Architecture-&-event.md",
+        "How-behaves-for-dynamic-loading?.md",
+        "How-to-implement-realtime-chart?.md",
+        "How-to-load-as-ESM-directly-from-the-browser?.md",
+        "How-tooltip-behaves-on-grouped-option?.md",
+        "Plugin-Interface.md",
+        "Themes.md",
+        "Understanding-padding.md",
+        "Why-we-decided-to-start-billboard.js?.md"
+      ],
+      "commit": "8424bef8e18269678b5537fc10117e036a2a1326"
+    }
+  ],
+  "files": {
+    "repo/Architecture-&-event.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/Architecture-&-event.md",
+      "sha256": "e1b1e6a3670eb8f7b940068484ecd37a8226b1fba5a9bff7628df8864d3d5499"
+    },
+    "repo/CANVAS_THEME_SELECTORS.md": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/CANVAS_THEME_SELECTORS.md",
+      "sha256": "8e734ad1a242f77b7584d0387c1ef0b2a11b1b4dfe0658209c3a2eaf0f7a4f74"
+    },
+    "repo/CHANGELOG-v4.md": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/CHANGELOG-v4.md",
+      "sha256": "780b0f22270506ef4fcaf0e4108f71c854f70ea97bc47cf4045ebc768bd1f439"
+    },
+    "repo/How-behaves-for-dynamic-loading?.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/How-behaves-for-dynamic-loading?.md",
+      "sha256": "a9f9e4519224bfbc759b9fa6baa059a83dc0beffdbe439afd8f27dff5cfefe01"
+    },
+    "repo/How-to-implement-realtime-chart?.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/How-to-implement-realtime-chart?.md",
+      "sha256": "1d3572965ca1e54610ddfddea8e25f7d18569c323c5b410011e1460d9b29aecc"
+    },
+    "repo/How-to-load-as-ESM-directly-from-the-browser?.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/How-to-load-as-ESM-directly-from-the-browser?.md",
+      "sha256": "e5814b2ee83c057ca303fa0f2851ebb18487f2c158c246ea84f7ea81bb05e144"
+    },
+    "repo/How-tooltip-behaves-on-grouped-option?.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/How-tooltip-behaves-on-grouped-option?.md",
+      "sha256": "5b1527d6e04fa3bdcd6df54e26bb351cd4f0788dc508eaafb725abdd924d8b93"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/LICENSE",
+      "sha256": "de3b9e6bd1834e4102ecb69a437ee8ba942cccfff6c71081f5e4c6cba412fb39"
+    },
+    "repo/MODULE_IMPORTS.md": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/MODULE_IMPORTS.md",
+      "sha256": "337892009aa0f3ef4956f18e7f24fff5e8864895810beab581a9679871717db8"
+    },
+    "repo/PERFORMANCE.md": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/PERFORMANCE.md",
+      "sha256": "ce5bf08e8cfda0e3a9a06ca357e6fc8603337cbce21801c74c9e8b40c76fd86b"
+    },
+    "repo/Plugin-Interface.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/Plugin-Interface.md",
+      "sha256": "ce82dbef08105ae079ffd0445d6ff75214dacdf5b6d9133801229ec98ab24da4"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/README.md",
+      "sha256": "4cdf6197663b372903bfc99305f620c5c2ab5929f28b51a9446cb0488c1d49ee"
+    },
+    "repo/src/Chart/api/axis.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/axis.ts",
+      "sha256": "a26084d5c4232b1006513f1d9c2e68af559e9233d9ad8e56a3cb9cf4e55985d4"
+    },
+    "repo/src/Chart/api/category.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/category.ts",
+      "sha256": "d56dd6001873b5826af631cfe2aadfb54fa46daa766266e12298fe94bdee7229"
+    },
+    "repo/src/Chart/api/chart.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/chart.ts",
+      "sha256": "17ac343205de8a240113c03b7e865edcfd4653c50b53b150b5b427cdec8a91c8"
+    },
+    "repo/src/Chart/api/color.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/color.ts",
+      "sha256": "828e3be1442dc13b57959db3cb792b7ad409f8990507bb26162b6b5735e58053"
+    },
+    "repo/src/Chart/api/data.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/data.ts",
+      "sha256": "47cb4f7f6b400b565d75dfcc559906f3291454ceb0823d6345f6a059202e335f"
+    },
+    "repo/src/Chart/api/export.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/export.ts",
+      "sha256": "b70f7d34f4443bc8470df5b1829202a83607bbf7385ea7469aa602034aafdffa"
+    },
+    "repo/src/Chart/api/flow.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/flow.ts",
+      "sha256": "c67e05da0be311b54bf2bdfc67a04b27bf790b9963ceaf2f779e1ed03b4b8f89"
+    },
+    "repo/src/Chart/api/focus.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/focus.ts",
+      "sha256": "0a7d259d5665170a0638b6cfbb48ce34eed275cfc188fa9bd52a94e458def995"
+    },
+    "repo/src/Chart/api/grid.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/grid.ts",
+      "sha256": "816dfe618d4d503ecf598cad1072ebb4c4a73eeafd9e71089daf475ffd4f4314"
+    },
+    "repo/src/Chart/api/group.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/group.ts",
+      "sha256": "7a98b9077a414b3e6b8b1db708066bd00b4d3db98d1bd93d7026645ae55080e2"
+    },
+    "repo/src/Chart/api/legend.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/legend.ts",
+      "sha256": "831f5fbcf83d3cb550faa76abbee07c61c9129ca1b670a2481f491251c6ef180"
+    },
+    "repo/src/Chart/api/load.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/load.ts",
+      "sha256": "2b36b7269881ed2ea20621f8cd363742caafe4ec41b6cea6abcc48e682cf2401"
+    },
+    "repo/src/Chart/api/regions.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/regions.ts",
+      "sha256": "1a3ed27fd5fb51610f044ebebf98f3f61015c0f45b631e3cb3fed0f34b886997"
+    },
+    "repo/src/Chart/api/selection.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/selection.ts",
+      "sha256": "071fee1d827e5594aef70c9df6bbd15cf0664660e6813ad1318cb35867c44cc5"
+    },
+    "repo/src/Chart/api/show.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/show.ts",
+      "sha256": "01e1d9d216f913bbb21fcbfd8e6fe58ff4f73520a08e171729fa2b724bac2b38"
+    },
+    "repo/src/Chart/api/stubs.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/stubs.ts",
+      "sha256": "861601302911bf65804efb9f310641d49f71cdb646c8de7958fca8b85fdb6d08"
+    },
+    "repo/src/Chart/api/subchart.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/subchart.ts",
+      "sha256": "94029d7261471f4b9d4a9959c0e69791c657f5caef8965b4436ea932e96726eb"
+    },
+    "repo/src/Chart/api/tooltip.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/tooltip.ts",
+      "sha256": "dd4b66c4eb2f1e2ddf67855bb65cb4eb62da8a468925a4353f0a2e0d0bc3f707"
+    },
+    "repo/src/Chart/api/x.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/x.ts",
+      "sha256": "283a67787e1d77748c5a2fea877bcc64d755a32550b00d8fe15718ebad64f8d5"
+    },
+    "repo/src/Chart/api/zoom.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/api/zoom.ts",
+      "sha256": "1ed6fcce954370438274232b918aa66e60d46ec85a872b659852b37432f7638e"
+    },
+    "repo/src/Chart/Chart.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Chart/Chart.ts",
+      "sha256": "2f6976ad7dd8785cd5111e352346fc0e53a989315aa7b4639cf48d59e43ef9e0"
+    },
+    "repo/src/config/classes.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/classes.ts",
+      "sha256": "4ab8a7ee9fbc72cbf62a5ca7c6476b684a9bf3a94815238fbc47c0bde5d75a96"
+    },
+    "repo/src/config/config.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/config.ts",
+      "sha256": "900c1e63bd21427a63cfd9b53b120a74b8451f0c37a03fd6fe6fb792bee65c19"
+    },
+    "repo/src/config/const.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/const.ts",
+      "sha256": "29cdee376406a5e9dd7c7ba5a8f5fa04611c81691d6a3870ac9db2ce23f7110e"
+    },
+    "repo/src/config/Options/axis/axis.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/axis/axis.ts",
+      "sha256": "feed409708009d85ce62798b9de14a59341a1be9e98c48bd4826b0632fb18c0e"
+    },
+    "repo/src/config/Options/axis/x.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/axis/x.ts",
+      "sha256": "b0b3b80812034be06c23c41e47dd57b6a711dbf0fde6c42783773e9955bdf5b2"
+    },
+    "repo/src/config/Options/axis/y.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/axis/y.ts",
+      "sha256": "ce60877bd8e17b33aa2b6a3b497cb73817eaf345e434198de9b45d97a9f196c6"
+    },
+    "repo/src/config/Options/axis/y2.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/axis/y2.ts",
+      "sha256": "9cf5aa3c930b9dbb45d550d98b487b65abd86045d2bc2f0171ab62f6d163accc"
+    },
+    "repo/src/config/Options/common/boost.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/boost.ts",
+      "sha256": "0c6393c9844097113168b69ac7a7995bf57910350ace29bb089074cdfcfa774a"
+    },
+    "repo/src/config/Options/common/color.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/color.ts",
+      "sha256": "932bb4f4394b3d1b30daf818d5d2e1c76bba7940720e7f8e00baf2b1fab5861c"
+    },
+    "repo/src/config/Options/common/grid.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/grid.ts",
+      "sha256": "fd9143f0de1d6c77fd8a99658148833a7209ef312afef40c290ccee23fdb8b0c"
+    },
+    "repo/src/config/Options/common/legend.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/legend.ts",
+      "sha256": "8c5ae54078dc46310c2a98bf617fca11d50eb562a79c5d10c4f0f11bbe411604"
+    },
+    "repo/src/config/Options/common/main.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/main.ts",
+      "sha256": "910fa2844df33b1a7cbe1dda1898712b4308de976228400cf251e54512607c0f"
+    },
+    "repo/src/config/Options/common/point.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/point.ts",
+      "sha256": "58a1994fd46a53c1952fcf6c9fd730c2d26e489b31bb7aec2e67979688695adb"
+    },
+    "repo/src/config/Options/common/title.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/title.ts",
+      "sha256": "d17f57b4cc4705059e3dbfd561f6437ce3bb7bf6af9abd828085584a146fb45e"
+    },
+    "repo/src/config/Options/common/tooltip.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/common/tooltip.ts",
+      "sha256": "759602541d0d006b3b5dfc911889420a5c52999f59326a9dee31536f58388124"
+    },
+    "repo/src/config/Options/data/axis.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/data/axis.ts",
+      "sha256": "186426460f660302fa3d3b3fb42541f177406e442b63c650b23a04e228c3ddcb"
+    },
+    "repo/src/config/Options/data/data.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/data/data.ts",
+      "sha256": "996c07f380a001f7ac494efa4efbecfe559641feb0a28d161aa86e9617df3674"
+    },
+    "repo/src/config/Options/data/selection.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/data/selection.ts",
+      "sha256": "40f74fbca3246fb236c7c7298a9df37f798eb28ee24d9c1ef83c78121458976c"
+    },
+    "repo/src/config/Options/interaction/interaction.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/interaction/interaction.ts",
+      "sha256": "8e72c44056029d585ee1f75dfe4da001990870af7484d5067c0fcb94b3bc0125"
+    },
+    "repo/src/config/Options/interaction/subchart.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/interaction/subchart.ts",
+      "sha256": "18b7b75f6968f9cf11c6a8742546231d3c64f50b138671b07eea3e9ecd5cd791"
+    },
+    "repo/src/config/Options/interaction/zoom.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/interaction/zoom.ts",
+      "sha256": "e3fd3b1f0f8c01a67e3474484479101fcaa034105fbf7cd368d747ff231b5813"
+    },
+    "repo/src/config/Options/Options.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/Options.ts",
+      "sha256": "38d843e5545d3de52fe64695db90c5a615562c8381b0e0ea2af1a3f5220ed81d"
+    },
+    "repo/src/config/Options/shape/arc.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/arc.ts",
+      "sha256": "03d84d7996659393474f5d2cde7de596e00feb8a1e8640e8d0c607423b31c400"
+    },
+    "repo/src/config/Options/shape/area.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/area.ts",
+      "sha256": "2fc5fe7963ff839612f932e03bd6d6708fe66d4b669d6d11c303a5495cd44042"
+    },
+    "repo/src/config/Options/shape/bar.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/bar.ts",
+      "sha256": "7b03c4b0137022ddc2f3806215082b19b06a5a3b9d09bbb2d90f10e547aa4946"
+    },
+    "repo/src/config/Options/shape/bubble.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/bubble.ts",
+      "sha256": "a31251d95a50c4b0e73a3f303df6b72fd09ea4b2dff9562771b8492d07572875"
+    },
+    "repo/src/config/Options/shape/candlestick.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/candlestick.ts",
+      "sha256": "2a309d3a09586a6d985c926a0379e5c8ca56ae70901943fce8ce1609b9862d11"
+    },
+    "repo/src/config/Options/shape/donut.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/donut.ts",
+      "sha256": "669c598472e4d288360403990fd16f19573689d2fd51e8d4b12a21547eaaa0ac"
+    },
+    "repo/src/config/Options/shape/funnel.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/funnel.ts",
+      "sha256": "b777816548d44249ab9fbd6364effc77374a70a09bcfa2699d75141b079c04e7"
+    },
+    "repo/src/config/Options/shape/gauge.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/gauge.ts",
+      "sha256": "cd7064e5755cfd102a966da7d320ed6329f796faf89f4889f335352902f1c72d"
+    },
+    "repo/src/config/Options/shape/line.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/line.ts",
+      "sha256": "33e378e1a8ee18f6b513a6ce3f438de479681f466315cb6fb9018be28d439c26"
+    },
+    "repo/src/config/Options/shape/pie.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/pie.ts",
+      "sha256": "a4df84909d52a1426d2f8c10ebbeb6ef129d732f7811ff48af147b00144dc231"
+    },
+    "repo/src/config/Options/shape/polar.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/polar.ts",
+      "sha256": "ca832839d1b05bf407da55d572e701b0e49455c2e3c3bb3602219316b7c42d93"
+    },
+    "repo/src/config/Options/shape/radar.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/radar.ts",
+      "sha256": "af8d8ff57ba500c599ef75556d14fa8dc56e308d28e1744d16f40c1de1867435"
+    },
+    "repo/src/config/Options/shape/scatter.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/scatter.ts",
+      "sha256": "b24ed90af06e85e94c3379ebfc086a81d2ab6a984a5037ba4eca333d22d68f21"
+    },
+    "repo/src/config/Options/shape/spline.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/spline.ts",
+      "sha256": "1f428f93eee531e4b01c67f7020bb8a96fd53acb101098fd14ebfebf99a3fd08"
+    },
+    "repo/src/config/Options/shape/treemap.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Options/shape/treemap.ts",
+      "sha256": "77ff7fba73fe3179c9a9684e40652f14146e90b661d5c2dd2799c52968d6b19a"
+    },
+    "repo/src/config/resolver/axis.core.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/axis.core.ts",
+      "sha256": "20d92abe46880a006e226691fc38d4ecc50bdfb103dda4346ad45241eaa2f2ac"
+    },
+    "repo/src/config/resolver/axis.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/axis.ts",
+      "sha256": "e58b623612de7f91aef2deced603202fe8763cbbcff4c69c76da7197e739870b"
+    },
+    "repo/src/config/resolver/canvas.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/canvas.ts",
+      "sha256": "7f1f6681a2727166e108210fe0db81fdce7e185e724b1a8bb9dad3eec31f1a2b"
+    },
+    "repo/src/config/resolver/canvasShape.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/canvasShape.ts",
+      "sha256": "4a023daef55a6fd8d41a9629cf09fb39777af1fe562cd345ec78587175799765"
+    },
+    "repo/src/config/resolver/category.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/category.ts",
+      "sha256": "bfdf0be2c2eba43d7d86d80c7423ec8ad76ec94b79392fbce2a3677812c5757f"
+    },
+    "repo/src/config/resolver/export.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/export.ts",
+      "sha256": "5cd470250bdad099fcce0b81a6f5f61ab077f69653cada957f131f5c5d0eb090"
+    },
+    "repo/src/config/resolver/flow.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/flow.ts",
+      "sha256": "51f6c9d69a75fbc9d7a885c8afaca9668e9e21bbb35850eed02ea41dc3a8fe5f"
+    },
+    "repo/src/config/resolver/grid.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/grid.ts",
+      "sha256": "ea0e6b7c6c47575513ffcd1d693f288aacbd32715d840fc6f96dcab0c896b678"
+    },
+    "repo/src/config/resolver/interaction/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/interaction/index.ts",
+      "sha256": "a468b1719cae4b9bab6f5da842ef1bdb600ad3a5d6fcd0b8bc08bd39a5af4d3b"
+    },
+    "repo/src/config/resolver/interaction/selection.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/interaction/selection.ts",
+      "sha256": "d8dcab719e11b3f976bf79c060b8f15b170c8ac09230600c69a0c52c91d89d84"
+    },
+    "repo/src/config/resolver/interaction/subchart.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/interaction/subchart.ts",
+      "sha256": "23d760028e6eb26d159507271b2f5429454a92a2b0c2c0c8f8399e96565cc794"
+    },
+    "repo/src/config/resolver/interaction/zoom.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/interaction/zoom.ts",
+      "sha256": "2809a55b05d7057cc8a3e14ff7e3f5a8b6cd868d13c25400f7b7e62c1a42d23c"
+    },
+    "repo/src/config/resolver/regions.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/regions.ts",
+      "sha256": "46e2863c0e3bd17efe66e40ecd6f00b338d4e991fe08416b6b7bc0ae05474bb7"
+    },
+    "repo/src/config/resolver/shape/arc.helpers.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/arc.helpers.ts",
+      "sha256": "dcc0a5d09894ca3d83bf1fe95f853911ebbaf790713ccf4df3b8345aaac5072e"
+    },
+    "repo/src/config/resolver/shape/area.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/area.ts",
+      "sha256": "ad497edcbfcb17b89b5765498cdb1b1f4eca10837c11db386ca948a1759956f4"
+    },
+    "repo/src/config/resolver/shape/axis.helpers.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/axis.helpers.ts",
+      "sha256": "2c137a5fadbc04fd16a144ad83837fd9c3d9eb3e77ec360efc053b8f46994b30"
+    },
+    "repo/src/config/resolver/shape/bar.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/bar.ts",
+      "sha256": "6af215ff3ba40655e3d9e7c3bdee2907e9dc0e8892ef28a5937b5c5918e08815"
+    },
+    "repo/src/config/resolver/shape/bubble.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/bubble.ts",
+      "sha256": "fd38e9960cefcd6a0c707aad0c4e5a2da4d2defa283a921ac4682b81138fa324"
+    },
+    "repo/src/config/resolver/shape/candlestick.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/candlestick.ts",
+      "sha256": "5559a45bc1af3606eeddb023d387a331bee52b2abb65f1d8ffc403c10edc4915"
+    },
+    "repo/src/config/resolver/shape/donut.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/donut.ts",
+      "sha256": "047550d16168a661a32f3ded1dcfced6aea39ef3c72ea2f57f2f5eebe127462e"
+    },
+    "repo/src/config/resolver/shape/funnel.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/funnel.ts",
+      "sha256": "5fd151f21639b07f9d453539c264c0efe7fa0efcfe8f13ac71072aa3a54b8362"
+    },
+    "repo/src/config/resolver/shape/gauge.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/gauge.ts",
+      "sha256": "d2e49a709c6305f94b4d50feffdc24605d97982403ceacba4b664d8fc1b4662b"
+    },
+    "repo/src/config/resolver/shape/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/index.ts",
+      "sha256": "e2419fd265b8e5dce252dcc1437e44d78f211902fb1bb702c4e0dc2c07268c4f"
+    },
+    "repo/src/config/resolver/shape/line.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/line.ts",
+      "sha256": "2d465a308d887127fdc3c918ebb68515641241034831ebfaf92391f282164bc2"
+    },
+    "repo/src/config/resolver/shape/pie.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/pie.ts",
+      "sha256": "9a7b8ecad353deb37f22b531012f2ded52e258924dd13b9f5a4334ce4bfd6f3e"
+    },
+    "repo/src/config/resolver/shape/polar.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/polar.ts",
+      "sha256": "3a8c8d06351d4cc48196075997502f47a4153381b8b22937ab0042ce12de6974"
+    },
+    "repo/src/config/resolver/shape/radar.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/radar.ts",
+      "sha256": "29f9180428296e34e733a93a79ad64af7dc989e11d7654985b9d719cf6ab03fe"
+    },
+    "repo/src/config/resolver/shape/scatter.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/scatter.ts",
+      "sha256": "99ba92bf3e05d6668aab1f11d7ca1ffb86ac028ee2742a3cd125edefe2ec38a5"
+    },
+    "repo/src/config/resolver/shape/treemap.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/resolver/shape/treemap.ts",
+      "sha256": "c0abbef3da1c8e43a845997cdcd89bd332c337a7987f1f92f0142b979ebce9ec"
+    },
+    "repo/src/config/Store/Element.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Store/Element.ts",
+      "sha256": "b1f8c17e8c212b696276fb45d96825bc464e93f5aa6fb8cc79414350b843e570"
+    },
+    "repo/src/config/Store/State.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Store/State.ts",
+      "sha256": "9f6733c23d4ed1d8d982640cfb6348de984d6c67aa5f058ff01692acef86def1"
+    },
+    "repo/src/config/Store/Store.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/config/Store/Store.ts",
+      "sha256": "bfeab8a8f7cc61d87bf306cb9bb8e73620a9b1d0cc8c17dd7ed44700b3f235e3"
+    },
+    "repo/src/core.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/core.ts",
+      "sha256": "b16e96832937fc66d99e307a222436b0975f8bd4a2ec11d57de2bc02a94d8da2"
+    },
+    "repo/src/index.canvas.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/index.canvas.ts",
+      "sha256": "f316b2b88d77b5da71c7e190e47ec1a2ac4ea3b2da3077c3f0f8a7b5bf6a7e24"
+    },
+    "repo/src/index.esm.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/index.esm.ts",
+      "sha256": "3556489d560e24602add0d4515fdff39bc865a6a75d61ff55b7ac390a527f35c"
+    },
+    "repo/src/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/index.ts",
+      "sha256": "8412af60306e8fbdc31597f8c95b4cd4196b1c9b032543ef72abe25598b5b27c"
+    },
+    "repo/src/Plugin/bubblecompare/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/bubblecompare/index.ts",
+      "sha256": "95ffcbcf39e665782c83ce0205a09a9408e420e7dd46bfedf68dfea5869e677b"
+    },
+    "repo/src/Plugin/bubblecompare/Options.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/bubblecompare/Options.ts",
+      "sha256": "f70d9f5e4d6926d763ddd1f6b2f76f21ad4360d1caceaff88b780c6a5ca69050"
+    },
+    "repo/src/Plugin/Plugin.js": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/Plugin.js",
+      "sha256": "31f682e534f73a69b37a6211f7b01d86ae627938e8cc3e94bcac7d474db303b9"
+    },
+    "repo/src/Plugin/Plugin.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/Plugin.ts",
+      "sha256": "26fb7a5e3b53b9070db9a072ce9f8816d899d6ef83ebfacb73f6a717f5c125e4"
+    },
+    "repo/src/Plugin/sparkline/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/sparkline/index.ts",
+      "sha256": "c968509144a1f3f75cc15a4d0ce86d671dcc50a28957cad59028edb616ab3b4d"
+    },
+    "repo/src/Plugin/sparkline/Options.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/sparkline/Options.ts",
+      "sha256": "6173a517bfdcd6fcd963d2f743a852b0cca0530ee83ea1a1c1f8bca35d3086b8"
+    },
+    "repo/src/Plugin/stanford/classes.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/stanford/classes.ts",
+      "sha256": "f0e05af7f6cffafe32475218f6969fadd0831a946d7d283ceee3931cea0c5deb"
+    },
+    "repo/src/Plugin/stanford/ColorScale.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/stanford/ColorScale.ts",
+      "sha256": "e6af38397bc90ac63e97b738d68fa31428e84d5bd30fdf7336002b1bba76a0d4"
+    },
+    "repo/src/Plugin/stanford/Elements.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/stanford/Elements.ts",
+      "sha256": "359c56e37aafe426d4070231104b7fb4be94cb33dde2119a339ffd5feede70dc"
+    },
+    "repo/src/Plugin/stanford/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/stanford/index.ts",
+      "sha256": "d46927f418688448bc60858ed8dbc609535ca683749608cd1de6082fb967b6a9"
+    },
+    "repo/src/Plugin/stanford/Options.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/stanford/Options.ts",
+      "sha256": "a0e60afc2213f9603a8c138fb2023b59ca83a7e46d4af4106ccbbfa0504a7a31"
+    },
+    "repo/src/Plugin/stanford/util.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/stanford/util.ts",
+      "sha256": "d3fae9f995ff9df8c7089979f6407de7d1920b5d7cab8fa8c51ee4941898461d"
+    },
+    "repo/src/Plugin/tableview/const.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/tableview/const.ts",
+      "sha256": "7cd801af2d095de86bd9c14e58880a8859430a2cf65c6c77f2230d74f3e19a12"
+    },
+    "repo/src/Plugin/tableview/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/tableview/index.ts",
+      "sha256": "d7be763d558131bb96698e87fc54b85a4e66d74ffa81911629e0d00dd551f784"
+    },
+    "repo/src/Plugin/tableview/Options.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/tableview/Options.ts",
+      "sha256": "f37204ef3b10a66664d1f1e0b3e60cb49749e2ba60e28afe485a7648cd518161"
+    },
+    "repo/src/Plugin/textoverlap/index.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/textoverlap/index.ts",
+      "sha256": "02afd5bc5af9840dae59222355bb8213665df60e691f422c0d9c6a17e808ab42"
+    },
+    "repo/src/Plugin/textoverlap/Options.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/Plugin/textoverlap/Options.ts",
+      "sha256": "3b0a236e508a99a35a9c703be5f48e0d7eff8eef1e15f6eaa88952f56000d0b3"
+    },
+    "repo/src/scss/_canvas-legend.scss": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/scss/_canvas-legend.scss",
+      "sha256": "772a453d48f74f6051ff3f9a57d72a51498e8e560f85b776af0ae7ece532378f"
+    },
+    "repo/src/scss/billboard.scss": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/scss/billboard.scss",
+      "sha256": "13b77d924fbb66fb749651c46390734854a6c5352eeaf469ba3831aa0e065ee7"
+    },
+    "repo/src/scss/theme/dark.scss": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/scss/theme/dark.scss",
+      "sha256": "a79ca51d7b6d5493170a2c2180c1a0edbba6c80323ed7400314559e6deef26b0"
+    },
+    "repo/src/scss/theme/datalab.scss": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/scss/theme/datalab.scss",
+      "sha256": "2bc8fe758268f89fcbbca3ca1aa9f8675b2a30829989b3be321d05d27ab0e19b"
+    },
+    "repo/src/scss/theme/graph.scss": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/scss/theme/graph.scss",
+      "sha256": "84ae8e257dbf6cd9686bc883593efb574f9de17f03cff44e7f5a57133935e229"
+    },
+    "repo/src/scss/theme/insight.scss": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/scss/theme/insight.scss",
+      "sha256": "4d6979dc53e40f591b9e75c673c672b4fff99c53d14fc9e0d156ab4f4152bc0e"
+    },
+    "repo/src/scss/theme/modern.scss": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/src/scss/theme/modern.scss",
+      "sha256": "0b0e3bcb9f49091d07196fcad5c1d5716904157e8bf3b50ce030b2eedce620a9"
+    },
+    "repo/Themes.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/Themes.md",
+      "sha256": "05b9bcd1e8efda29b3896efa491d55dbe3afa35ac666b039317fdc3daa10db57"
+    },
+    "repo/types/axis.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/axis.d.ts",
+      "sha256": "c9fac1cbde9bc216f8c9bd5f0ad75de7d03912cec84696067a984cdf55e29ad1"
+    },
+    "repo/types/bb.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/bb.d.ts",
+      "sha256": "5474e336b573303f8bc66fc53a8cf27d342114673d68023be16319e4543364a2"
+    },
+    "repo/types/canvas.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/canvas.d.ts",
+      "sha256": "3c80607e4193abdd238b5e01b3e391ce26cc10461ca9228ddbc6e6b8a471d4c7"
+    },
+    "repo/types/chart.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/chart.d.ts",
+      "sha256": "86232abb1a3244f2daec54979a25d47e9bbe1a66a2d8ac4daa1e1f8107ded027"
+    },
+    "repo/types/index.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/index.d.ts",
+      "sha256": "3d6bc119f70ed90b822f3198386f36b949c377e2abe9f717aa080bf94755614b"
+    },
+    "repo/types/options.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/options.d.ts",
+      "sha256": "1785fc796b719224bb64ca7c29314e47ad25d99e33ec4fc81046b777ab29be6c"
+    },
+    "repo/types/options.shape.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/options.shape.d.ts",
+      "sha256": "b82e97d6c58505c9cb36247360e3845ce596a33e369b03020411c337077907f5"
+    },
+    "repo/types/plugin/bubblecompare/index.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/bubblecompare/index.d.ts",
+      "sha256": "46dc6c21eecb3ce26f6678a2303c1fc5ad2bcd246865c773d32dd480e4c90f59"
+    },
+    "repo/types/plugin/bubblecompare/options.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/bubblecompare/options.d.ts",
+      "sha256": "f4c2faaaf747b8166ecb1e738693b3155f71244eb0ae37f152576a97dc3945ab"
+    },
+    "repo/types/plugin/plugin.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/plugin.d.ts",
+      "sha256": "a0d6ca2c10c7a78f45950013d4fff5ac2a1b7b2c972d53ab781f29a2efe645a9"
+    },
+    "repo/types/plugin/sparkline/index.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/sparkline/index.d.ts",
+      "sha256": "42807370a2ec23213bc1700a4ab9894a3be4e9010ab021338ef97ce7c00b27fd"
+    },
+    "repo/types/plugin/sparkline/options.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/sparkline/options.d.ts",
+      "sha256": "6b4336d95c60b5446841c1192f4f1c4b5c39a9b379f09abee5ad352548bd38ab"
+    },
+    "repo/types/plugin/stanford/index.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/stanford/index.d.ts",
+      "sha256": "ec89254532b4041dbd8b09910eec890fcfcd7bf5a18ae6e4cb83c000db850e6a"
+    },
+    "repo/types/plugin/stanford/options.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/stanford/options.d.ts",
+      "sha256": "e5e958963f7dcd3d52ee67ff0cf24b530b0466c26da2443706cbb434d8a18da7"
+    },
+    "repo/types/plugin/tableview/index.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/tableview/index.d.ts",
+      "sha256": "706b5f34b3e2c457d0226bfe04a26b56f9717e54c8e6e8403e89ee04b29e402b"
+    },
+    "repo/types/plugin/tableview/options.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/tableview/options.d.ts",
+      "sha256": "3f2d65d8df7a8c04edd6a378c3c5406fac8ef1aaf7efa0680d91835eb63b2766"
+    },
+    "repo/types/plugin/textoverlap/index.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/textoverlap/index.d.ts",
+      "sha256": "4f0fed74c68bcdf9b465ab17e31922aa9ad8b8f819e9b92fd79711de39976545"
+    },
+    "repo/types/plugin/textoverlap/options.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/plugin/textoverlap/options.d.ts",
+      "sha256": "68f4727a97c10c81ffae04c33ad99e8f6936fdfbd0ac5764460aa597d1dd7f73"
+    },
+    "repo/types/react/index.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/react/index.d.ts",
+      "sha256": "978b705150e1185e64014536120e8ded44e1f9cbfb6150f8468d5c5e44f7226b"
+    },
+    "repo/types/tslint.json": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/tslint.json",
+      "sha256": "e367ab29ec7a6a1c1f5c036c0b1e0554ee75085ed4815e0c0f65358875800223"
+    },
+    "repo/types/types.d.ts": {
+      "url": "https://github.com/naver/billboard.js/blob/af2675b64e2ab1ef3adbc71d82f5c69753c6cc33/types/types.d.ts",
+      "sha256": "71064e2df4fa45500298c30873794185e9f45133d670d11094b17cbbaddd2c68"
+    },
+    "repo/Understanding-padding.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/Understanding-padding.md",
+      "sha256": "e8f52d27ecb5cea692300100abbe5429a6d847fbfb11cec48b5db01aff9df74a"
+    },
+    "repo/Why-we-decided-to-start-billboard.js?.md": {
+      "url": "https://github.com/naver/billboard.js.wiki/blob/8424bef8e18269678b5537fc10117e036a2a1326/Why-we-decided-to-start-billboard.js?.md",
+      "sha256": "09bf90ad44bccb855ada45e35544c2f598f642766fef366df7327239ce06ef09"
+    }
+  }
+}

@@ -331,3 +331,17 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   `style` attributes, so rebuilt sliders keep colours on a child. `test/swiper-offline.test.ts` fails requests, URLs,
   non-`data:` image sources, `injectStylesUrls`, bare timers/rAF, listeners without a signal, `new Swiper` outside
   `stage.own`, and HashNavigation, History, `swiper/bundle` or URL writes outside the frame.
+- billboard.js (`billboard.js`): every example is `export default bbExample(import.meta.url, (stage) => {…})`
+  (`packages/billboard-js/shared/example.ts`; stage in `shared/stage.ts`, traps in `shared/traps.md`) and writes its own
+  `stage.own(bb.generate({ bindto: stage.root, … }))`, calling each resolver it uses (`type: bar()`, `...grid()`,
+  `zoom: { enabled: zoom() }`) inside the body: registration is page-wide, so a missing call only fails when the example
+  is opened first; `shared/setup.ts` still registers every optional module before any chart, because charts generated
+  before `grid()`/`zoom()`/`subchart()`/`selection()` lack those option defaults and throw on redraw. The stage interrupts
+  every d3 transition under its DOM before destroying charts (`destroy()` misses billboard's randomly named ones).
+  Theme stylesheets are injected scoped to `[data-bb-theme]` by `shared/theme.ts` (they carry unprefixed selectors
+  such as `.selection`); never import a `billboard.js/dist/*.css`. `billboard.js/canvas` resolvers
+  put no-op shape modules on the shared prototype and break SVG charts, so canvas examples, non-dark themes and
+  `bb.defaults` run with `{ frame: true }` in an iframe of their own (`shared/host.ts`). `test/billboard-js-offline.test.ts`
+  fails requests, non-`blob:`/`data:` `url`s, bare timers/rAF, listeners without a signal, a `bb.generate` without
+  `bindto` or outside `stage.own`, missing resolver calls, theme CSS imports, and canvas, themed or defaults examples
+  outside a frame.

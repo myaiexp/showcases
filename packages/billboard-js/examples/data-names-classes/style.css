@@ -1,0 +1,6 @@
+/* Data: names and classes: styles nested under this example's selector */
+[data-example='billboard-js/data-names-classes'] {
+.bb-target-dashed .bb-line {
+    stroke-dasharray: 6 4;
+  }
+}

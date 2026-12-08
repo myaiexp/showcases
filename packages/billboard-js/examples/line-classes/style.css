@@ -1,0 +1,9 @@
+/* Line: classes: styles nested under this example's selector */
+[data-example='billboard-js/line-classes'] {
+.dashed {
+    stroke-dasharray: 7 5;
+  }
+  .heavy {
+    stroke-width: 4px;
+  }
+}
