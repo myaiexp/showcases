@@ -160,7 +160,7 @@
     "@zephyr3d/physics": "^0.1.1",
     "@zephyr3d/physics-rapier": "^0.1.1",
     "@zephyr3d/scene": "0.10.0",
-    "a5-js": "0.10.1",
+    "a5-js": "1.0.0",
     "aframe": "1.8.0",
     "animejs": "^4.5.0",
     "cesium": "1.147.0",
@@ -251,7 +251,8 @@
   },
   "pnpm": {
     "overrides": {
-      "@tanstack/charts>d3-selection": "3.0.1"
+      "@tanstack/charts>d3-selection": "3.0.1",
+      "a5-js": "1.0.0"
     }
   }
 }

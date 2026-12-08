@@ -6,6 +6,7 @@ settings:
 
 overrides:
   '@tanstack/charts>d3-selection': 3.0.1
+  a5-js: 1.0.0
 
 importers:
 
@@ -417,8 +418,8 @@ importers:
         specifier: 0.10.0
         version: 0.10.0(rollup@4.68.3)
       a5-js:
-        specifier: 0.10.1
-        version: 0.10.1
+        specifier: 1.0.0
+        version: 1.0.0
       aframe:
         specifier: 1.8.0
         version: 1.8.0
@@ -3614,8 +3615,8 @@ packages:
     resolution: {integrity: sha512-F9RnQJXgvCSdAJfMtSrH5Uh/LcLg8fZlg5ARC4u5N4w9v/DG27cN3C/ngUrY1JdJGX2LRv5DDViXeZJgbcppWA==}
     engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=18.0.0'}
 
-  a5-js@0.10.1:
-    resolution: {integrity: sha512-UeTPtqZzXpDBLX0sm9GaUXArwHntBGQ9M1Bh7rB/wjibQEOmvaq5amgJKc4xf0A9GO9JgFhHRvlvdCeiav2+/g==}
+  a5-js@1.0.0:
+    resolution: {integrity: sha512-32CLrp3WpIkETZVVLuBB0zHK1eICxQkKtgUN433F/0MfgEnr3BqIoFXshmthoL+ECwNrUHfL3JG/0tpM7h6awQ==}
 
   abs-svg-path@0.1.1:
     resolution: {integrity: sha512-d8XPSGjfyzlXC3Xx891DJRyZfqk5JU0BJrDQcsWomFIV1/BIzPW5HDH5iDdWpqWaav0YVIEzT1RHTwWr0FFshA==}
@@ -7672,7 +7673,7 @@ snapshots:
       '@math.gl/culling': 4.1.0
       '@math.gl/web-mercator': 4.1.0
       '@types/geojson': 7946.0.16
-      a5-js: 0.10.1
+      a5-js: 1.0.0
       h3-js: 4.5.0
       long: 3.2.0
     transitivePeerDependencies:
@@ -10693,7 +10694,7 @@ snapshots:
 
   '@zip.js/zip.js@2.8.61': {}
 
-  a5-js@0.10.1: {}
+  a5-js@1.0.0: {}
 
   abs-svg-path@0.1.1: {}
 

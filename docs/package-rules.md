@@ -255,3 +255,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   destroys it (loop, listeners, WebGL context) on cleanup. Key listeners are on `window`, so every mounted card hears
   every key; cards drive the mouse with `stage.ghost(t)`. Images, video and FIGfonts are made in code.
   `test/textmode-js-offline.test.ts` fails URLs, non-`data:` loader paths, unowned sketches and bare rAF/timers.
+- A5 (`a5-js`): build on `packages/a5/shared/stage.ts` (`createStage`) and `shared/map.ts` (`createMap`, a
+  d3-geo canvas globe; traps in `shared/traps.md`). Examples write their own A5 calls and pass rings from
+  `cellToBoundary` to `map.cell`/`map.cells`, which reverse A5's counter-clockwise winding for d3. Coordinates
+  are a5-js's branded `LonLat`: make them with `ll()`/`lls()`. The root `pnpm.overrides` pins deck.gl's a5-js
+  to the same version. `test/a5-offline.test.ts` fails requests, URLs, bare timers/rAF and coverings iterated
+  without `uncompact()`.

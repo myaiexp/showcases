@@ -2,7 +2,7 @@
 import { Deck } from '@deck.gl/core';
 import type { PickingInfo } from '@deck.gl/core';
 import { A5Layer } from '@deck.gl/geo-layers';
-import { cellToChildren, getRes0Cells, gridDisk, u64ToHex } from 'a5-js';
+import { cellToChildren, getRes0Cells, gridDisk, u64ToHex, uncompact } from 'a5-js';
 import type { Mount } from '@/types.ts';
 import { check, controlBar, readout } from '../../shared/controls.ts';
 import { a5CellAt } from '../../shared/geo-layers-cells.ts';
@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx);
   const view = { longitude: 10, latitude: 30, zoom: ctx.preview ? 0.2 : 1 };
   let selected = a5CellAt([2.35, 48.86], RES);
-  let ring = new Set(gridDisk(selected, 1));
+  let ring = new Set(uncompact(gridDisk(selected, 1)));
   let asHex = false;
 
   const layer = (): A5Layer<bigint> =>
@@ -37,7 +37,7 @@ const mount: Mount = async (el, ctx) => {
   const info = ctx.preview ? null : readout(el, 'Click a cell.');
   const pick = (cell: bigint): void => {
     selected = cell;
-    ring = new Set(gridDisk(cell, 1));
+    ring = new Set(uncompact(gridDisk(cell, 1)));
     deck.setProps({ layers: [landLayer(), layer()] });
     if (info) info.textContent = `id 0x${u64ToHex(cell)}  ${ring.size - 1} neighbours`;
   };

@@ -1,0 +1,136 @@
+{
+  "fetched": "2026-12-08T05:08:52.427Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/felixpalmer/a5",
+      "ref": "v1.0.0",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "docs/**/*.md",
+        "docs/table-of-contents.json"
+      ],
+      "commit": "b912f5ead92b8aa2ae36a1d8d43537924a37404e"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/CHANGELOG.md",
+      "sha256": "558d833d4051c91c761aab7bbbd88225160b5da6edfb93aae1fd599e7259f227"
+    },
+    "repo/docs/api-reference/cell-info.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/cell-info.md",
+      "sha256": "0c6253b7b4d45095020efb6486150a446e72710a5615d6ce0dd2f0a6f1c39257"
+    },
+    "repo/docs/api-reference/compaction.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/compaction.md",
+      "sha256": "152916a50d24eb156f0ecd5bace14a2a596997f423af5a06fbeca462bea10971"
+    },
+    "repo/docs/api-reference/coverings.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/coverings.md",
+      "sha256": "c76a7dfc5ba09d33a04de6f038c9d463b0b931ebfd7a7d9c09db94cdf7f24fe9"
+    },
+    "repo/docs/api-reference/hierarchy.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/hierarchy.md",
+      "sha256": "bfc685beed6bc3e2c4d5d170d64ed39d193b71fde178f436849ce0e872fcb275"
+    },
+    "repo/docs/api-reference/indexing.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/indexing.md",
+      "sha256": "10475a968f08aa282578008ad1b36687a6a9405e98c78bd9780276978c68943a"
+    },
+    "repo/docs/api-reference/miscellaneous.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/miscellaneous.md",
+      "sha256": "989a1fec61552e88f5661e4a8cc6181ad9970df339d8c47e2e6c824e92c3aa64"
+    },
+    "repo/docs/api-reference/README.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/README.md",
+      "sha256": "557853df370603ccda948c5debc7fe08c0b56bcd4f0ea9ded044d9ebdf6113b1"
+    },
+    "repo/docs/api-reference/traversal.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/api-reference/traversal.md",
+      "sha256": "642fa0c70b2378e3f2e5e871e9ad630876f55015473b066ace04d50973cb8c85"
+    },
+    "repo/docs/ecosystem/podcasts-and-talks.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/ecosystem/podcasts-and-talks.md",
+      "sha256": "3c304dd6552733cd878c4494ebaf0cc4377dd17a13a547accf1bd2f52da570a2"
+    },
+    "repo/docs/ecosystem/polyglot-mirroring.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/ecosystem/polyglot-mirroring.md",
+      "sha256": "cf7c26c772b10f0f3b1661dc388a0c954ac78490d04bbd75d8f214b065542e8e"
+    },
+    "repo/docs/ecosystem/README.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/ecosystem/README.md",
+      "sha256": "195ab3f867954b5eba00f5854c8c005e255688fa8071ece98969ff301c064228"
+    },
+    "repo/docs/quickstart/duckdb.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/quickstart/duckdb.md",
+      "sha256": "af50e79d409e15d9e23815660271309caa210a24381414e83a9888a3000149ad"
+    },
+    "repo/docs/quickstart/javascript.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/quickstart/javascript.md",
+      "sha256": "6f152e658391a605bd4172256aad7f967396d01aedb988ffa89ddeedfe885b4a"
+    },
+    "repo/docs/quickstart/postgresql.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/quickstart/postgresql.md",
+      "sha256": "e7cf32eb8c50df661181e0a152adfd5643e0e529ce7f09970fd5fa46855adfbe"
+    },
+    "repo/docs/quickstart/python.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/quickstart/python.md",
+      "sha256": "e5ef6ae4e54b9097be25adbe53b6c62b3c0e5e6e092d979c50b012be543710ad"
+    },
+    "repo/docs/quickstart/rust.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/quickstart/rust.md",
+      "sha256": "636db7a4b2ebf2e32b742ca5912a545b92d3b49a94589203d8d06b1c925dac09"
+    },
+    "repo/docs/README.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/README.md",
+      "sha256": "3355b23dc415ee3cabe6ee1c4c72fad281dffdd0953e55a8452f639fc265aefa"
+    },
+    "repo/docs/recipes/a5-vs-h3.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/recipes/a5-vs-h3.md",
+      "sha256": "729ee3d4e916de46bb947a020f34a85cc28cfd2f49cafb6bf2603d362113e632"
+    },
+    "repo/docs/recipes/paris-restaurant-density.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/recipes/paris-restaurant-density.md",
+      "sha256": "f1d5657a595b0148d650418a1b72d2cc68400371d85291abc0c217a1cefd0a73"
+    },
+    "repo/docs/recipes/README.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/recipes/README.md",
+      "sha256": "e01d9a8b6cd088daf2873aa4814f9f2f18fe438ccd00f6a529ae6fb9fb9aa1bb"
+    },
+    "repo/docs/table-of-contents.json": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/table-of-contents.json",
+      "sha256": "af5b8a81544489961e08ac4485c8d0d62de34267c0e6d6d675c7699cf75e7005"
+    },
+    "repo/docs/technical/bit-tags.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/technical/bit-tags.md",
+      "sha256": "cbb963d0dbcd910b50198a8614d304d45c28c16ba9f3b6967402931061769671"
+    },
+    "repo/docs/technical/index-encoding.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/technical/index-encoding.md",
+      "sha256": "2530221066bbf31a8de6447400a6bf7093585668750e196ea24ea1c72d4c402d"
+    },
+    "repo/docs/technical/teohedron.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/technical/teohedron.md",
+      "sha256": "6c5aa7d44b21597ce4ea25d710df9ef66f6e8f3cc97b7cd74aa23b2d75b27cff"
+    },
+    "repo/docs/upgrade-guide.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/upgrade-guide.md",
+      "sha256": "8ac1f5a7d3a669860685bf4dafc323fecbef6725f6958d03bc19fa989d595455"
+    },
+    "repo/docs/whats-new.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/docs/whats-new.md",
+      "sha256": "b64bfe48d4d802ed0c5ebb372498c08a206064cb06a468d3e633f3f41e006d2d"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/felixpalmer/a5/blob/b912f5ead92b8aa2ae36a1d8d43537924a37404e/README.md",
+      "sha256": "9d5008ca560dcac01e88aa6340972b8c159463da8140a4a483542f19425b05a9"
+    }
+  }
+}

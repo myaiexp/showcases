@@ -1,0 +1,12 @@
+{
+  "license": "Apache-2.0 (repo LICENSE; docs/ lives in the library repo)",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/felixpalmer/a5",
+      "ref": "v1.0.0",
+      "paths": ["README.md", "CHANGELOG.md", "LICENSE", "docs/**/*.md", "docs/table-of-contents.json"]
+    }
+  ]
+}
