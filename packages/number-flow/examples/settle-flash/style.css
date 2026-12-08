@@ -1,0 +1,19 @@
+/* Settle Flash: a tile that the script flashes with element.animate */
+[data-example='number-flow/settle-flash'] {
+  .tile {
+    padding: 0.2em 0.4em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  number-flow::part(suffix) {
+    font-size: 0.28em;
+    font-weight: 400;
+    color: #9aa3b5;
+    margin-left: 0.4em;
+  }
+}

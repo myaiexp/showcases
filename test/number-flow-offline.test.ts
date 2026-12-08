@@ -47,7 +47,9 @@ describe('number-flow examples make no network requests', () => {
     expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker|SharedWorker)\b|\bsendBeacon\b/);
     // The docs' "import 'https://esm.sh/number-flow'" line is for pages without a bundler.
-    expect(code).not.toMatch(/https?:\/\//i);
+    // The SVG namespace is a URL that is never fetched.
+    const urls = code.replace(/['"`]http:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)['"`]/g, "''");
+    expect(urls).not.toMatch(/https?:\/\//i);
     expect(code).not.toMatch(/['"`]\/\/[a-z0-9-]+\./i);
     expect(code).not.toMatch(/\.src\s*=\s*['"`](?!data:|blob:)/);
   });

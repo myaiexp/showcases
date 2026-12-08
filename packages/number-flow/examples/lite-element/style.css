@@ -1,0 +1,18 @@
+/* Lite Element: the custom element with its tag name underneath */
+[data-example='number-flow/lite-element'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2em;
+  }
+  nf-lite-counter {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  code {
+    font: 0.17em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+}

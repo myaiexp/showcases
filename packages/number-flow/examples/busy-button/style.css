@@ -1,0 +1,30 @@
+/* Busy Button: a number over a pill button that greys out while busy */
+[data-example='number-flow/busy-button'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .roll {
+    font: 600 0.2em system-ui, sans-serif;
+    padding: 0.5em 1.8em;
+    border: 0;
+    border-radius: 2em;
+    background: #3b82f6;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+  .roll:disabled {
+    background: #3a4152;
+    color: #8a93a6;
+    opacity: 0.8;
+    cursor: not-allowed;
+  }
+}

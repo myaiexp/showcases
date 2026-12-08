@@ -1,0 +1,59 @@
+/* Part sections: each section part outlined in its own colour */
+[data-example='number-flow/part-sections'] {
+  .box {
+    --c-left: #ff7a90;
+    --c-number: #5cc8ff;
+    --c-integer: #5ee0a0;
+    --c-fraction: #ffd166;
+    --c-right: #c4a7ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  number-flow::part(left) {
+    outline: 2px solid var(--c-left);
+    outline-offset: 2px;
+  }
+  number-flow::part(number) {
+    outline: 2px solid var(--c-number);
+    outline-offset: 4px;
+  }
+  number-flow::part(integer) {
+    outline: 2px dashed var(--c-integer);
+  }
+  number-flow::part(fraction) {
+    outline: 2px dashed var(--c-fraction);
+  }
+  number-flow::part(right) {
+    outline: 2px solid var(--c-right);
+    outline-offset: 2px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3em 0.9em;
+    font: 0.17em ui-monospace, monospace;
+  }
+  .legend [data-part='left'] {
+    color: var(--c-left);
+  }
+  .legend [data-part='number'] {
+    color: var(--c-number);
+  }
+  .legend [data-part='integer'] {
+    color: var(--c-integer);
+  }
+  .legend [data-part='fraction'] {
+    color: var(--c-fraction);
+  }
+  .legend [data-part='right'] {
+    color: var(--c-right);
+  }
+}

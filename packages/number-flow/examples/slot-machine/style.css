@@ -1,0 +1,35 @@
+/* Slot Machine: three reel windows in a cabinet that glows gold on a jackpot */
+[data-example='number-flow/slot-machine'] {
+  .machine {
+    display: flex;
+    gap: 0.12em;
+    padding: 0.12em;
+    border-radius: 0.14em;
+    background: linear-gradient(#5b1a1a, #2c0b0b);
+    box-shadow: 0 0 0 3px #b8862b;
+    transition: box-shadow 0.4s;
+  }
+  .machine.win {
+    box-shadow:
+      0 0 0 3px #ffd56b,
+      0 0 30px #ffb938;
+  }
+  .reel {
+    width: 0.9em;
+    text-align: center;
+    font-weight: 800;
+    line-height: 0.85;
+    color: #1d1d24;
+    background: linear-gradient(#bfb8a8, #fffdf6 30%, #fffdf6 70%, #bfb8a8);
+    border-radius: 0.06em;
+    /* Taller edge fades, so numbers blur in and out of the reel window. */
+    --number-flow-mask-height: 0.35em;
+  }
+  .result {
+    min-height: 1.4em;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #ffd56b;
+  }
+}

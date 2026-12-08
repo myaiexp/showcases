@@ -1,0 +1,34 @@
+/* Part digits: colour integer and fraction digits through their parts */
+[data-example='number-flow/part-digits'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  number-flow::part(integer-digit) {
+    color: #f4f6fb;
+  }
+  number-flow::part(fraction-digit) {
+    color: #ffb454;
+  }
+  number-flow::part(decimal) {
+    color: #6b7488;
+  }
+  .legend {
+    display: flex;
+    gap: 0.8em;
+    font: 0.17em ui-monospace, monospace;
+  }
+  .legend [data-kind='int'] {
+    color: #f4f6fb;
+  }
+  .legend [data-kind='frac'] {
+    color: #ffb454;
+  }
+}

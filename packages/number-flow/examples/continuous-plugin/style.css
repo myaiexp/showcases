@@ -1,0 +1,14 @@
+/* Continuous Plugin: one big number */
+[data-example='number-flow/continuous-plugin'] {
+  .box {
+    display: flex;
+    justify-content: center;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    color: #c9d6ff;
+    text-shadow: 0 0 0.25em #5b7cff88;
+  }
+}

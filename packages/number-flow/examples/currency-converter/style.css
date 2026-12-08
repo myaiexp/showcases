@@ -1,0 +1,41 @@
+/* Currency Converter: a big source amount over right-aligned rows of conversions */
+[data-example='number-flow/currency-converter'] {
+  .panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6em;
+    min-width: 16em;
+    font-variant-numeric: tabular-nums;
+  }
+  number-flow {
+    line-height: 0.85;
+  }
+  .source {
+    align-self: center;
+    font-size: 2em;
+    font-weight: 700;
+    color: #7cc4ff;
+  }
+  .list {
+    display: grid;
+    gap: 0.25em;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5em;
+    padding: 0.2em 0.6em;
+    border-radius: 0.4em;
+    background: #1a1f2a;
+  }
+  .code {
+    font-size: 0.75em;
+    letter-spacing: 0.1em;
+    color: #8a93a6;
+  }
+  .row number-flow::part(currency) {
+    color: #8a93a6;
+  }
+}

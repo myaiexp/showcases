@@ -1,0 +1,33 @@
+/* Stopwatch: a big mm:ss.hh display with smaller hundredths, and a short lap list */
+[data-example='number-flow/stopwatch'] {
+  .watch {
+    display: flex;
+    align-items: baseline;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    color: #f2efe6;
+  }
+  number-flow {
+    line-height: 0.85;
+  }
+  .hun {
+    font-size: 0.6em;
+    color: #ffb938;
+  }
+  .sep {
+    color: #5b6478;
+  }
+  .laps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 1em;
+    min-height: 1.3em;
+    color: #8a93a6;
+    font-variant-numeric: tabular-nums;
+  }
+  .laps li:first-child {
+    color: #f2efe6;
+  }
+}

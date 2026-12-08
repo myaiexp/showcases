@@ -1,0 +1,32 @@
+/* CSP Nonce: the flow over two readout rows */
+[data-example='number-flow/nonce-attribute'] {
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .rows {
+    display: grid;
+    gap: 0.2em;
+    font: 0.2em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+  .rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5em;
+    padding: 0.35em 0.7em;
+    border-radius: 0.5em;
+    background: #1a1f2a;
+  }
+  .rows b {
+    color: #7cf0c1;
+    font-weight: 500;
+  }
+}

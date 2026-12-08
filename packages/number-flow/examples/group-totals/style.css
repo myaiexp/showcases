@@ -1,0 +1,38 @@
+/* Group Totals: a receipt-style grid of lines and sums */
+[data-example='number-flow/group-totals'] {
+  .order {
+    display: grid;
+    gap: 0.3em;
+    min-width: 17em;
+    padding: 0.7em 1em;
+    border-radius: 0.6em;
+    background: #1a1f2a;
+  }
+  .line,
+  .sum {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.8em;
+  }
+  .sum {
+    grid-template-columns: 1fr auto;
+    color: #9aa3b5;
+  }
+  .sum:first-of-type,
+  .line + .sum {
+    border-top: 1px solid #2c3446;
+    padding-top: 0.3em;
+  }
+  .grand {
+    color: #f4f6fb;
+    font-weight: 700;
+  }
+  number-flow {
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .line number-flow:first-of-type {
+    color: #9aa3b5;
+  }
+}

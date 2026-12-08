@@ -1,0 +1,13 @@
+/* Mask Size: one large number; the mask custom properties are set from main.ts */
+[data-example='number-flow/mask-size'] {
+  .box {
+    display: flex;
+    justify-content: center;
+  }
+  number-flow {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    outline: 1px dashed #3a4152;
+  }
+}

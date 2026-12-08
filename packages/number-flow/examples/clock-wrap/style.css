@@ -1,0 +1,27 @@
+/* Clock Wrap: two columns, a small monospaced tag under each counter */
+[data-example='number-flow/clock-wrap'] {
+  .cols {
+    display: flex;
+    gap: 0.7em;
+    align-items: flex-start;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    padding: 0.15em 0.35em 0.2em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  code {
+    font: 0.18em ui-monospace, monospace;
+    color: #9aa3b5;
+    white-space: nowrap;
+  }
+}

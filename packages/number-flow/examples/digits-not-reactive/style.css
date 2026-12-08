@@ -1,0 +1,26 @@
+/* Digits Is Not Reactive: two columns with a monospaced tag under each counter */
+[data-example='number-flow/digits-not-reactive'] {
+  .cols {
+    display: flex;
+    gap: 0.5em;
+    align-items: flex-start;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    padding: 0.15em 0.3em 0.2em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  code {
+    font: 0.2em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+}

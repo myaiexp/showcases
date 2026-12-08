@@ -1,0 +1,32 @@
+/* Tabular Nums: the same flow with proportional and with tabular figures */
+[data-example='number-flow/tabular-nums'] {
+  .cols {
+    display: flex;
+    gap: 0.4em;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    padding: 0.15em 0.35em 0.2em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+    min-width: 2.4em;
+  }
+  number-flow {
+    font-family: system-ui, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    line-height: 0.85;
+  }
+  .prop {
+    font-variant-numeric: proportional-nums;
+  }
+  .tab {
+    font-variant-numeric: tabular-nums;
+  }
+  code {
+    font: 0.2em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+}

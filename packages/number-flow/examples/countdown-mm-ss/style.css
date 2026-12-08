@@ -1,0 +1,20 @@
+/* Countdown mm:ss: two flows with a plain colon between them */
+[data-example='number-flow/countdown-mm-ss'] {
+  .clock {
+    display: flex;
+    align-items: center;
+    padding: 0.1em 0.25em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .colon {
+    padding: 0 0.04em 0.08em;
+    color: #6b7488;
+    line-height: 0.85;
+  }
+}

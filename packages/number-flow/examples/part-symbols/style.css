@@ -1,0 +1,64 @@
+/* Part symbols: a colour per symbol kind, repeated in the legend chips */
+[data-example='number-flow/part-symbols'] {
+  .box {
+    --c-prefix: #c4a7ff;
+    --c-sign: #ff7a90;
+    --c-currency: #5ee0a0;
+    --c-group: #5cc8ff;
+    --c-decimal: #ffd166;
+    --c-suffix: #ff9d5c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+  }
+  number-flow {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  number-flow::part(prefix) {
+    color: var(--c-prefix);
+  }
+  number-flow::part(sign) {
+    color: var(--c-sign);
+  }
+  number-flow::part(currency) {
+    color: var(--c-currency);
+  }
+  number-flow::part(group) {
+    color: var(--c-group);
+  }
+  number-flow::part(decimal) {
+    color: var(--c-decimal);
+  }
+  number-flow::part(suffix) {
+    color: var(--c-suffix);
+    font-size: 0.5em;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4em 0.8em;
+    font: 0.2em ui-monospace, monospace;
+  }
+  .legend [data-kind='prefix'] {
+    color: var(--c-prefix);
+  }
+  .legend [data-kind='sign'] {
+    color: var(--c-sign);
+  }
+  .legend [data-kind='currency'] {
+    color: var(--c-currency);
+  }
+  .legend [data-kind='group'] {
+    color: var(--c-group);
+  }
+  .legend [data-kind='decimal'] {
+    color: var(--c-decimal);
+  }
+  .legend [data-kind='suffix'] {
+    color: var(--c-suffix);
+  }
+}

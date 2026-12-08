@@ -1,0 +1,42 @@
+/* Speedometer: the SVG dial, an eased needle and the readout sitting in the dial's mouth */
+[data-example='number-flow/speedometer'] {
+  .gauge {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  svg {
+    width: 11em;
+    height: 8.8em;
+    overflow: visible;
+  }
+  .arc {
+    fill: none;
+    stroke: #2b3040;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .tick {
+    stroke: #8a93a6;
+    stroke-width: 2;
+  }
+  .needle {
+    stroke: #ff5a36;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: transform 0.9s ease-out;
+  }
+  .speed {
+    margin-top: -1.15em;
+    font-size: 1.8em;
+    font-weight: 700;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+  .speed::part(unit) {
+    font-size: 0.45em;
+    font-weight: 500;
+    color: #8a93a6;
+  }
+}

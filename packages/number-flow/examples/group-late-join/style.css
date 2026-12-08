@@ -1,0 +1,24 @@
+/* Group Late Join: pills in a row inside the group */
+[data-example='number-flow/group-late-join'] {
+  .pills {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+  /* No background or border on the flows themselves: the docs warn neither scales smoothly. */
+  .pill {
+    color: #8fb3ff;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .pill:nth-child(2) {
+    color: #ff9f6b;
+  }
+  .pill:nth-child(3) {
+    color: #3ddc97;
+  }
+  .pill:nth-child(4) {
+    color: #e08bff;
+  }
+}

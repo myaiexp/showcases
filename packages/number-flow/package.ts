@@ -14,7 +14,16 @@ export default definePackage({
   repo: 'https://github.com/barvian/number-flow',
   added: '2026-12-08',
   // The Showcase opens on what the element can do in a real interface.
-  lead: ['market-board'],
+  lead: [
+    'market-board',
+    'slot-machine',
+    'launch-countdown',
+    'odometer',
+    'pricing-plans',
+    'social-stats',
+    'scoreboard',
+    'speedometer',
+  ],
   // Showcase first, then the docs page's own order: basic usage, the properties (format and
   // locales, prefix and suffix, timings, trend, animated and motion preference, digits,
   // plugins), attributes, events, styling, grouping, utilities and limitations.

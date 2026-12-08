@@ -1,0 +1,32 @@
+/* CSP Hashes: one row per stylesheet: name, size flow, truncated hash */
+[data-example='number-flow/csp-hashes'] {
+  .box {
+    display: grid;
+    gap: 0.5em;
+    max-width: 100%;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 7.5em 6.5em 1fr;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.5em 0.8em;
+    border-radius: 0.6em;
+    background: #1a1f2a;
+  }
+  .name {
+    color: #9aa3b5;
+  }
+  number-flow {
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    font-weight: 600;
+  }
+  code {
+    font-family: ui-monospace, monospace;
+    color: #7cf0c1;
+    white-space: nowrap;
+    overflow: hidden;
+    min-height: 1.2em;
+  }
+}

@@ -28,3 +28,23 @@ newest last, with the version it applies to. All read from `src/` at 0.6.2.
   so `animationsfinish` still fires for them.
 - **`animationsfinish` fires once for a chain of interrupted updates**: each new update aborts
   the pending finish event and does not dispatch a second `animationsstart`.
+- **`continuous` and `Plugin` are missing from the root's types** (0.6.2 packaging):
+  `dist/lite.d.ts` says `export * from './plugins'`, which TypeScript resolves to the JS file
+  `dist/plugins.js` before the `dist/plugins/` folder's `index.d.ts`. Runtime is fine. Import
+  them from the package's own `number-flow/plugins` entry (same module at runtime).
+- **`flow.format` is `Format`, not `Intl.NumberFormatOptions`**: notation without
+  `scientific`/`engineering`. Type a variable or parameter as `import type { Format } from 'number-flow'`.
+- **`update()` takes numeric strings at runtime, but not in the types**: `Value` is derived from
+  `formatToParts`'s parameter, which this repo's TS lib types without strings. Cast
+  (`'0.3' as unknown as Value`) where an example passes an exact decimal string.
+- **A timing property replaces the whole default object.** Assigning `transformTiming`
+  (or `spinTiming`, `opacityTiming`) without an `easing` drops the default spring `linear(...)`
+  for plain linear motion; always pass an easing. With `spinTiming` unset, spins follow
+  `transformTiming`, its `delay` included.
+- **`prefersReducedMotion` is `null` outside a browser** (typed `MediaQueryList | null`): use `?.matches`.
+- **`renderInnerHTML()` markup needs `setHTMLUnsafe()`** (or the HTML parser): assigning it to
+  `innerHTML` leaves its `<template shadowrootmode>` inert, so nothing hydrates into a shadow root.
+- **Text inside the shadow root ignores `background-clip: text` on the host**: gradient text
+  set on `<number-flow>` comes out transparent. Use a solid `color`, or style `::part()`s.
+- **Borders and backgrounds on the element jump instead of scaling** (the docs' limitation);
+  put them on a wrapper, which needs its own width animation to follow.

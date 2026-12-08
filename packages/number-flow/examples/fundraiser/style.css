@@ -1,0 +1,58 @@
+/* Fundraiser: headline total, progress bar and a row of three facts; green once funded */
+[data-example='number-flow/fundraiser'] {
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    width: 21em;
+    font-variant-numeric: tabular-nums;
+  }
+  number-flow {
+    line-height: 0.85;
+  }
+  .headline {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35em;
+  }
+  .raised {
+    font-size: 2.2em;
+    font-weight: 700;
+  }
+  .goal {
+    color: #8a93a6;
+  }
+  .bar {
+    height: 0.5em;
+    border-radius: 99px;
+    background: #262d3b;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #7c6cff, #ff6b9a);
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .done .fill {
+    background: linear-gradient(90deg, #22c37a, #3ddc97);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4em;
+  }
+  .facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+  }
+  .facts number-flow {
+    font-size: 1.3em;
+    font-weight: 600;
+  }
+  .facts span {
+    font-size: 0.75em;
+    color: #8a93a6;
+  }
+}

@@ -1,0 +1,41 @@
+/* Type Styles: a 2x2 grid of cells, one font setup per class */
+[data-example='number-flow/type-styles'] {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0.35em 0.5em;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.1em 0.35em 0.15em;
+    border-radius: 0.2em;
+    background: #1a1f2a;
+  }
+  number-flow {
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+  .light {
+    font-family: system-ui, sans-serif;
+    font-weight: 200;
+  }
+  .heavy {
+    font-family: system-ui, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+  }
+  .mono {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-weight: 500;
+  }
+  .serif {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+  }
+  code {
+    font: 0.28em ui-monospace, monospace;
+    color: #9aa3b5;
+  }
+}
