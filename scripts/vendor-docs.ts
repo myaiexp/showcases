@@ -79,7 +79,7 @@ async function vendorInto(docs: string, source: DocsSourceFile): Promise<void> {
             return page && { url: page.url, links: extractLinks(page.html, page.url) };
           });
     console.log(`${s.kind}: ${urls.length} pages`);
-    for (const page of fetchPages(urls)) {
+    for (const page of await fetchPages(urls)) {
       const file = pageFile(page.url);
       const path = join(docs, file);
       mkdirSync(dirname(path), { recursive: true });

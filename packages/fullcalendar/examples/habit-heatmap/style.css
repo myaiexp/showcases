@@ -1,0 +1,26 @@
+/* Habit Heatmap: five heat levels for day cells, and the minutes label */
+[data-example='fullcalendar/habit-heatmap'] {
+  .heat {
+    transition: background-color 0.3s;
+  }
+  .heat-0 {
+    background-color: rgb(148 163 184 / 0.06);
+  }
+  .heat-1 {
+    background-color: rgb(16 185 129 / 0.18);
+  }
+  .heat-2 {
+    background-color: rgb(16 185 129 / 0.36);
+  }
+  .heat-3 {
+    background-color: rgb(16 185 129 / 0.56);
+  }
+  .heat-4 {
+    background-color: rgb(16 185 129 / 0.8);
+  }
+  .mins {
+    margin-right: 6px;
+    font-size: 11px;
+    opacity: 0.85;
+  }
+}

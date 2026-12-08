@@ -1,11 +1,11 @@
-// vendorGit against a local repo: includes, glob includes and exclude paths
+// vendorGit against a local repo (includes, glob includes, exclude paths), and isTextUrl
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { readdirSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { vendorGit } from './fetchers.ts';
+import { isTextUrl, vendorGit } from './fetchers.ts';
 import { pathspecMatcher } from './pathspec.ts';
 
 const FILES = [
@@ -123,5 +123,15 @@ describe('vendorGit', () => {
 
   it('fails when excludes leave an include with nothing', () => {
     expect(() => vendored(['docs/articles', '!docs/articles/*.md'])).toThrow(/nothing matching docs\/articles/);
+  });
+});
+
+describe('isTextUrl', () => {
+  it('takes raw markdown and text files, by path only', () => {
+    expect(isTextUrl('https://fullcalendar.io/docs/color-palettes.md')).toBe(true);
+    expect(isTextUrl('https://fullcalendar.io/docs/llms.txt')).toBe(true);
+    expect(isTextUrl('https://d.io/guide/README.markdown?v=2')).toBe(true);
+    expect(isTextUrl('https://d.io/docs/md')).toBe(false);
+    expect(isTextUrl('https://d.io/docs/page.html?file=a.md')).toBe(false);
   });
 });

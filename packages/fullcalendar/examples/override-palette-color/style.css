@@ -1,0 +1,12 @@
+/* Override One Palette Colour: a few Monarch variables redeclared for the dark scheme */
+[data-example='fullcalendar/override-palette-color'] {
+  /* The palette declares dark values on [data-color-scheme=dark], which the calendar root
+     carries; this selector is more specific, so it wins there. */
+  .night-sky[data-color-scheme='dark'] {
+    --fc-monarch-background: #0b1026;
+    --fc-monarch-event: #1e3a8a;
+    --fc-monarch-event-contrast: #e0e7ff;
+    --fc-monarch-now: #fde047;
+    --fc-monarch-border: #1e2a52;
+  }
+}

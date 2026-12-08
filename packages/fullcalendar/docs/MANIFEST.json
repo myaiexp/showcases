@@ -1,0 +1,1715 @@
+{
+  "fetched": "2026-12-08T20:58:42.924Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/fullcalendar/fullcalendar",
+      "ref": "v7.1.5",
+      "paths": [
+        "README.md",
+        "LICENSE.md",
+        "CHANGELOG.md",
+        "packages/vanilla/README.md",
+        "packages/vanilla/src",
+        "packages/core-types/README.md",
+        "packages/headless-calendar/README.md",
+        "packages/icalendar/README.md",
+        "packages/rrule/README.md",
+        "packages/format-luxon3/README.md",
+        "packages/format-moment/README.md",
+        "packages/web-component/README.md"
+      ],
+      "commit": "82a373d1e6d9fa6e97d73e44924b54f7ecb4f985"
+    },
+    {
+      "kind": "pages",
+      "urls": [
+        "https://fullcalendar.io/docs/Calendar-addEvent.md",
+        "https://fullcalendar.io/docs/Calendar-addEventSource.md",
+        "https://fullcalendar.io/docs/Calendar-batchRendering.md",
+        "https://fullcalendar.io/docs/Calendar-changeView.md",
+        "https://fullcalendar.io/docs/Calendar-destroy.md",
+        "https://fullcalendar.io/docs/Calendar-formatDate.md",
+        "https://fullcalendar.io/docs/Calendar-formatIso.md",
+        "https://fullcalendar.io/docs/Calendar-formatRange.md",
+        "https://fullcalendar.io/docs/Calendar-getDate.md",
+        "https://fullcalendar.io/docs/Calendar-getEventById.md",
+        "https://fullcalendar.io/docs/Calendar-getEventSourceById.md",
+        "https://fullcalendar.io/docs/Calendar-getEventSources.md",
+        "https://fullcalendar.io/docs/Calendar-getEvents.md",
+        "https://fullcalendar.io/docs/Calendar-gotoDate.md",
+        "https://fullcalendar.io/docs/Calendar-incrementDate.md",
+        "https://fullcalendar.io/docs/Calendar-next.md",
+        "https://fullcalendar.io/docs/Calendar-nextYear.md",
+        "https://fullcalendar.io/docs/Calendar-prev.md",
+        "https://fullcalendar.io/docs/Calendar-prevYear.md",
+        "https://fullcalendar.io/docs/Calendar-refetchEvents.md",
+        "https://fullcalendar.io/docs/Calendar-render.md",
+        "https://fullcalendar.io/docs/Calendar-select.md",
+        "https://fullcalendar.io/docs/Calendar-today.md",
+        "https://fullcalendar.io/docs/Calendar-unselect.md",
+        "https://fullcalendar.io/docs/Calendar-view.md",
+        "https://fullcalendar.io/docs/CalendarController.md",
+        "https://fullcalendar.io/docs/Event-formatRange.md",
+        "https://fullcalendar.io/docs/Event-moveDates.md",
+        "https://fullcalendar.io/docs/Event-moveEnd.md",
+        "https://fullcalendar.io/docs/Event-moveStart.md",
+        "https://fullcalendar.io/docs/Event-remove.md",
+        "https://fullcalendar.io/docs/Event-setAllDay.md",
+        "https://fullcalendar.io/docs/Event-setDates.md",
+        "https://fullcalendar.io/docs/Event-setEnd.md",
+        "https://fullcalendar.io/docs/Event-setExtendedProp.md",
+        "https://fullcalendar.io/docs/Event-setProp.md",
+        "https://fullcalendar.io/docs/Event-setStart.md",
+        "https://fullcalendar.io/docs/Event-toPlainObject.md",
+        "https://fullcalendar.io/docs/EventSource-refetch.md",
+        "https://fullcalendar.io/docs/EventSource-remove.md",
+        "https://fullcalendar.io/docs/accessibility.md",
+        "https://fullcalendar.io/docs/all-day-divider-render-hooks.md",
+        "https://fullcalendar.io/docs/all-day-header-render-hooks.md",
+        "https://fullcalendar.io/docs/allDayMaintainDuration.md",
+        "https://fullcalendar.io/docs/allDaySlot.md",
+        "https://fullcalendar.io/docs/aspectRatio.md",
+        "https://fullcalendar.io/docs/background-event-render-hooks.md",
+        "https://fullcalendar.io/docs/background-events.md",
+        "https://fullcalendar.io/docs/backgroundEventColor.md",
+        "https://fullcalendar.io/docs/block-event-render-hooks.md",
+        "https://fullcalendar.io/docs/borderless.md",
+        "https://fullcalendar.io/docs/business-hours-render-hooks.md",
+        "https://fullcalendar.io/docs/business-hours.md",
+        "https://fullcalendar.io/docs/businessHours.md",
+        "https://fullcalendar.io/docs/buttonDisplay.md",
+        "https://fullcalendar.io/docs/buttons.md",
+        "https://fullcalendar.io/docs/className.md",
+        "https://fullcalendar.io/docs/classname-input.md",
+        "https://fullcalendar.io/docs/color-palettes.md",
+        "https://fullcalendar.io/docs/column-event-render-hooks.md",
+        "https://fullcalendar.io/docs/column-more-link-render-hooks.md",
+        "https://fullcalendar.io/docs/content-injection.md",
+        "https://fullcalendar.io/docs/contentHeight.md",
+        "https://fullcalendar.io/docs/custom-themes.md",
+        "https://fullcalendar.io/docs/custom-view-with-js.md",
+        "https://fullcalendar.io/docs/custom-view-with-settings.md",
+        "https://fullcalendar.io/docs/custom-views.md",
+        "https://fullcalendar.io/docs/date-clicking-selecting.md",
+        "https://fullcalendar.io/docs/date-display.md",
+        "https://fullcalendar.io/docs/date-formatting.md",
+        "https://fullcalendar.io/docs/date-library.md",
+        "https://fullcalendar.io/docs/date-nav-links.md",
+        "https://fullcalendar.io/docs/date-navigation.md",
+        "https://fullcalendar.io/docs/date-object.md",
+        "https://fullcalendar.io/docs/date-parsing.md",
+        "https://fullcalendar.io/docs/dateAlignment.md",
+        "https://fullcalendar.io/docs/dateClick.md",
+        "https://fullcalendar.io/docs/dateIncrement.md",
+        "https://fullcalendar.io/docs/datesSet.md",
+        "https://fullcalendar.io/docs/day-cell-render-hooks.md",
+        "https://fullcalendar.io/docs/day-header-divider-render-hooks.md",
+        "https://fullcalendar.io/docs/day-header-render-hooks.md",
+        "https://fullcalendar.io/docs/day-header-row-render-hooks.md",
+        "https://fullcalendar.io/docs/day-lane-render-hooks.md",
+        "https://fullcalendar.io/docs/day-row-render-hooks.md",
+        "https://fullcalendar.io/docs/dayCellFormat.md",
+        "https://fullcalendar.io/docs/dayCount.md",
+        "https://fullcalendar.io/docs/dayHeaderFormat.md",
+        "https://fullcalendar.io/docs/dayHeaders.md",
+        "https://fullcalendar.io/docs/dayMaxEventRows.md",
+        "https://fullcalendar.io/docs/dayMaxEvents.md",
+        "https://fullcalendar.io/docs/dayMinWidth.md",
+        "https://fullcalendar.io/docs/dayNarrowWidth.md",
+        "https://fullcalendar.io/docs/daygrid-view.md",
+        "https://fullcalendar.io/docs/defaultAllDay.md",
+        "https://fullcalendar.io/docs/defaultAllDayEventDuration.md",
+        "https://fullcalendar.io/docs/defaultTimedEventDuration.md",
+        "https://fullcalendar.io/docs/direction.md",
+        "https://fullcalendar.io/docs/displayEventEnd.md",
+        "https://fullcalendar.io/docs/displayEventTime.md",
+        "https://fullcalendar.io/docs/dragRevertDuration.md",
+        "https://fullcalendar.io/docs/dragScroll.md",
+        "https://fullcalendar.io/docs/drop.md",
+        "https://fullcalendar.io/docs/dropAccept.md",
+        "https://fullcalendar.io/docs/droppable.md",
+        "https://fullcalendar.io/docs/duration-object.md",
+        "https://fullcalendar.io/docs/duration.md",
+        "https://fullcalendar.io/docs/dynamic-options.md",
+        "https://fullcalendar.io/docs/editable.md",
+        "https://fullcalendar.io/docs/endParam.md",
+        "https://fullcalendar.io/docs/event-clicking-hovering.md",
+        "https://fullcalendar.io/docs/event-display.md",
+        "https://fullcalendar.io/docs/event-dragging-resizing.md",
+        "https://fullcalendar.io/docs/event-model.md",
+        "https://fullcalendar.io/docs/event-object.md",
+        "https://fullcalendar.io/docs/event-parsing.md",
+        "https://fullcalendar.io/docs/event-popover.md",
+        "https://fullcalendar.io/docs/event-render-hooks.md",
+        "https://fullcalendar.io/docs/event-source-object.md",
+        "https://fullcalendar.io/docs/event-source.md",
+        "https://fullcalendar.io/docs/eventAdd.md",
+        "https://fullcalendar.io/docs/eventAllow.md",
+        "https://fullcalendar.io/docs/eventChange.md",
+        "https://fullcalendar.io/docs/eventClick.md",
+        "https://fullcalendar.io/docs/eventColor.md",
+        "https://fullcalendar.io/docs/eventConstraint.md",
+        "https://fullcalendar.io/docs/eventContrastColor.md",
+        "https://fullcalendar.io/docs/eventDataTransform.md",
+        "https://fullcalendar.io/docs/eventDisplay.md",
+        "https://fullcalendar.io/docs/eventDragMinDistance.md",
+        "https://fullcalendar.io/docs/eventDragStart.md",
+        "https://fullcalendar.io/docs/eventDragStop.md",
+        "https://fullcalendar.io/docs/eventDrop.md",
+        "https://fullcalendar.io/docs/eventDurationEditable.md",
+        "https://fullcalendar.io/docs/eventInteractive.md",
+        "https://fullcalendar.io/docs/eventLeave.md",
+        "https://fullcalendar.io/docs/eventLongPressDelay.md",
+        "https://fullcalendar.io/docs/eventMaxStack.md",
+        "https://fullcalendar.io/docs/eventMinHeight.md",
+        "https://fullcalendar.io/docs/eventMouseEnter.md",
+        "https://fullcalendar.io/docs/eventMouseLeave.md",
+        "https://fullcalendar.io/docs/eventOrder.md",
+        "https://fullcalendar.io/docs/eventOrderStrict.md",
+        "https://fullcalendar.io/docs/eventOverlap.md",
+        "https://fullcalendar.io/docs/eventPrintLayout.md",
+        "https://fullcalendar.io/docs/eventReceive.md",
+        "https://fullcalendar.io/docs/eventRemove.md",
+        "https://fullcalendar.io/docs/eventResizableFromStart.md",
+        "https://fullcalendar.io/docs/eventResize.md",
+        "https://fullcalendar.io/docs/eventResizeStart.md",
+        "https://fullcalendar.io/docs/eventResizeStop.md",
+        "https://fullcalendar.io/docs/eventShortHeight.md",
+        "https://fullcalendar.io/docs/eventSlicing.md",
+        "https://fullcalendar.io/docs/eventSourceFailure.md",
+        "https://fullcalendar.io/docs/eventSourceSuccess.md",
+        "https://fullcalendar.io/docs/eventSources.md",
+        "https://fullcalendar.io/docs/eventStartEditable.md",
+        "https://fullcalendar.io/docs/eventTimeFormat.md",
+        "https://fullcalendar.io/docs/events-array.md",
+        "https://fullcalendar.io/docs/events-function.md",
+        "https://fullcalendar.io/docs/events-json-feed.md",
+        "https://fullcalendar.io/docs/eventsSet.md",
+        "https://fullcalendar.io/docs/expandRows.md",
+        "https://fullcalendar.io/docs/external-dragging.md",
+        "https://fullcalendar.io/docs/filler-render-hooks.md",
+        "https://fullcalendar.io/docs/firstDay.md",
+        "https://fullcalendar.io/docs/fixedWeekCount.md",
+        "https://fullcalendar.io/docs/footerScrollbarSticky.md",
+        "https://fullcalendar.io/docs/footerToolbar.md",
+        "https://fullcalendar.io/docs/forceEventDuration.md",
+        "https://fullcalendar.io/docs/format-luxon3.md",
+        "https://fullcalendar.io/docs/format-moment.md",
+        "https://fullcalendar.io/docs/formatDate.md",
+        "https://fullcalendar.io/docs/formatRange.md",
+        "https://fullcalendar.io/docs/google-calendar.md",
+        "https://fullcalendar.io/docs/handlers.md",
+        "https://fullcalendar.io/docs/headerToolbar.md",
+        "https://fullcalendar.io/docs/headingLevel.md",
+        "https://fullcalendar.io/docs/height.md",
+        "https://fullcalendar.io/docs/hiddenDays.md",
+        "https://fullcalendar.io/docs/highlight-render-hooks.md",
+        "https://fullcalendar.io/docs/hints.md",
+        "https://fullcalendar.io/docs/icalendar.md",
+        "https://fullcalendar.io/docs/initialDate.md",
+        "https://fullcalendar.io/docs/initialEvents.md",
+        "https://fullcalendar.io/docs/initialView.md",
+        "https://fullcalendar.io/docs/inline-week-number-render-hooks.md",
+        "https://fullcalendar.io/docs/lazyFetching.md",
+        "https://fullcalendar.io/docs/list-day-header-render-hooks.md",
+        "https://fullcalendar.io/docs/list-day-render-hooks.md",
+        "https://fullcalendar.io/docs/list-item-event-render-hooks.md",
+        "https://fullcalendar.io/docs/list-view.md",
+        "https://fullcalendar.io/docs/listDayAltFormat.md",
+        "https://fullcalendar.io/docs/listDayFormat.md",
+        "https://fullcalendar.io/docs/llms.txt",
+        "https://fullcalendar.io/docs/loading.md",
+        "https://fullcalendar.io/docs/locale-text.md",
+        "https://fullcalendar.io/docs/locale.md",
+        "https://fullcalendar.io/docs/localization.md",
+        "https://fullcalendar.io/docs/longPressDelay.md",
+        "https://fullcalendar.io/docs/month-view.md",
+        "https://fullcalendar.io/docs/monthStartFormat.md",
+        "https://fullcalendar.io/docs/more-link-render-hooks.md",
+        "https://fullcalendar.io/docs/moreLinkClick.md",
+        "https://fullcalendar.io/docs/multiMonthMaxColumns.md",
+        "https://fullcalendar.io/docs/multimonth-grid.md",
+        "https://fullcalendar.io/docs/multimonth-stack.md",
+        "https://fullcalendar.io/docs/navLinkClass.md",
+        "https://fullcalendar.io/docs/navLinkDayClick.md",
+        "https://fullcalendar.io/docs/navLinkWeekClick.md",
+        "https://fullcalendar.io/docs/navLinks.md",
+        "https://fullcalendar.io/docs/nextDayThreshold.md",
+        "https://fullcalendar.io/docs/no-events-render-hooks.md",
+        "https://fullcalendar.io/docs/now-indicator-dot-render-hooks.md",
+        "https://fullcalendar.io/docs/now-indicator-header-render-hooks.md",
+        "https://fullcalendar.io/docs/now-indicator-line-render-hooks.md",
+        "https://fullcalendar.io/docs/now-indicator.md",
+        "https://fullcalendar.io/docs/now.md",
+        "https://fullcalendar.io/docs/nowIndicator.md",
+        "https://fullcalendar.io/docs/nowIndicatorSnap.md",
+        "https://fullcalendar.io/docs/other-calendar-dragging.md",
+        "https://fullcalendar.io/docs/plugin-index.md",
+        "https://fullcalendar.io/docs/popover-render-hooks.md",
+        "https://fullcalendar.io/docs/popoverFormat.md",
+        "https://fullcalendar.io/docs/premium.md",
+        "https://fullcalendar.io/docs/print.md",
+        "https://fullcalendar.io/docs/progressiveEventRendering.md",
+        "https://fullcalendar.io/docs/recurring-events.md",
+        "https://fullcalendar.io/docs/render-hook-index.md",
+        "https://fullcalendar.io/docs/rerenderDelay.md",
+        "https://fullcalendar.io/docs/row-event-render-hooks.md",
+        "https://fullcalendar.io/docs/row-more-link-render-hooks.md",
+        "https://fullcalendar.io/docs/rrule-plugin.md",
+        "https://fullcalendar.io/docs/schedulerLicenseKey.md",
+        "https://fullcalendar.io/docs/scrollTime.md",
+        "https://fullcalendar.io/docs/scrollTimeReset.md",
+        "https://fullcalendar.io/docs/scrollToTime.md",
+        "https://fullcalendar.io/docs/select-callback.md",
+        "https://fullcalendar.io/docs/selectAllow.md",
+        "https://fullcalendar.io/docs/selectConstraint.md",
+        "https://fullcalendar.io/docs/selectLongPressDelay.md",
+        "https://fullcalendar.io/docs/selectMinDistance.md",
+        "https://fullcalendar.io/docs/selectMirror.md",
+        "https://fullcalendar.io/docs/selectOverlap.md",
+        "https://fullcalendar.io/docs/selectable.md",
+        "https://fullcalendar.io/docs/showNonCurrentDates.md",
+        "https://fullcalendar.io/docs/single-month-header-render-hooks.md",
+        "https://fullcalendar.io/docs/single-month-render-hooks.md",
+        "https://fullcalendar.io/docs/singleMonthMinWidth.md",
+        "https://fullcalendar.io/docs/singleMonthTitleFormat.md",
+        "https://fullcalendar.io/docs/sizing.md",
+        "https://fullcalendar.io/docs/slot-header-divider-render-hooks.md",
+        "https://fullcalendar.io/docs/slot-header-render-hooks.md",
+        "https://fullcalendar.io/docs/slot-header-row-render-hooks.md",
+        "https://fullcalendar.io/docs/slot-lane-render-hooks.md",
+        "https://fullcalendar.io/docs/slotDuration.md",
+        "https://fullcalendar.io/docs/slotEventOverlap.md",
+        "https://fullcalendar.io/docs/slotHeaderFormat.md",
+        "https://fullcalendar.io/docs/slotHeaderInterval.md",
+        "https://fullcalendar.io/docs/slotMaxTime.md",
+        "https://fullcalendar.io/docs/slotMinHeight.md",
+        "https://fullcalendar.io/docs/slotMinTime.md",
+        "https://fullcalendar.io/docs/snapDuration.md",
+        "https://fullcalendar.io/docs/startParam.md",
+        "https://fullcalendar.io/docs/stock-themes.md",
+        "https://fullcalendar.io/docs/table-render-hooks.md",
+        "https://fullcalendar.io/docs/tableHeaderSticky.md",
+        "https://fullcalendar.io/docs/temporal-polyfill.md",
+        "https://fullcalendar.io/docs/theming.md",
+        "https://fullcalendar.io/docs/third-party-dragging.md",
+        "https://fullcalendar.io/docs/timeZone.md",
+        "https://fullcalendar.io/docs/timeZoneParam.md",
+        "https://fullcalendar.io/docs/timegrid-view.md",
+        "https://fullcalendar.io/docs/titleFormat.md",
+        "https://fullcalendar.io/docs/toolbar-render-hooks.md",
+        "https://fullcalendar.io/docs/toolbar.md",
+        "https://fullcalendar.io/docs/toolbarElements.md",
+        "https://fullcalendar.io/docs/touch.md",
+        "https://fullcalendar.io/docs/unselect-callback.md",
+        "https://fullcalendar.io/docs/unselectAuto.md",
+        "https://fullcalendar.io/docs/unselectCancel.md",
+        "https://fullcalendar.io/docs/upgrading-from-v6-css.md",
+        "https://fullcalendar.io/docs/upgrading-from-v6-js.md",
+        "https://fullcalendar.io/docs/upgrading-from-v6.md",
+        "https://fullcalendar.io/docs/v7.md",
+        "https://fullcalendar.io/docs/validRange.md",
+        "https://fullcalendar.io/docs/vanilla-js.md",
+        "https://fullcalendar.io/docs/view-api.md",
+        "https://fullcalendar.io/docs/view-object.md",
+        "https://fullcalendar.io/docs/view-render-hooks.md",
+        "https://fullcalendar.io/docs/view-specific-options.md",
+        "https://fullcalendar.io/docs/virtual-rendering.md",
+        "https://fullcalendar.io/docs/virtualization.md",
+        "https://fullcalendar.io/docs/visibleRange.md",
+        "https://fullcalendar.io/docs/web-component.md",
+        "https://fullcalendar.io/docs/week-number-header-render-hooks.md",
+        "https://fullcalendar.io/docs/week-numbers.md",
+        "https://fullcalendar.io/docs/weekNumberCalculation.md",
+        "https://fullcalendar.io/docs/weekNumberFormat.md",
+        "https://fullcalendar.io/docs/weekNumbers.md",
+        "https://fullcalendar.io/docs/weekTextLong.md",
+        "https://fullcalendar.io/docs/weekTextShort.md",
+        "https://fullcalendar.io/docs/weekends.md"
+      ]
+    }
+  ],
+  "files": {
+    "pages/fullcalendar-io/docs/accessibility-md.md": {
+      "url": "https://fullcalendar.io/docs/accessibility.md",
+      "sha256": "1e9ba9c51aef06839770ea8aeedc79b0aa7c190fcf444ccc13630e4f50e3d399"
+    },
+    "pages/fullcalendar-io/docs/all-day-divider-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/all-day-divider-render-hooks.md",
+      "sha256": "d1c3226feb03f107346e27587e6f3358543335ec4554e28f4e4083d181d0bd9f"
+    },
+    "pages/fullcalendar-io/docs/all-day-header-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/all-day-header-render-hooks.md",
+      "sha256": "8fe6b870c8ed7f0665819e80ee8b95bae5a12b641a7b43ce7ee86fa93ab700d2"
+    },
+    "pages/fullcalendar-io/docs/allDayMaintainDuration-md.md": {
+      "url": "https://fullcalendar.io/docs/allDayMaintainDuration.md",
+      "sha256": "7a5bc5dd732b1d2b2babded3dc505b6ed352c39880c34a5e9ac988f95baf0fad"
+    },
+    "pages/fullcalendar-io/docs/allDaySlot-md.md": {
+      "url": "https://fullcalendar.io/docs/allDaySlot.md",
+      "sha256": "b56f5de57685aa4b4bdf3435fc27841d984a6fea6cc0c0a1888497d48b7ddd65"
+    },
+    "pages/fullcalendar-io/docs/aspectRatio-md.md": {
+      "url": "https://fullcalendar.io/docs/aspectRatio.md",
+      "sha256": "0a2b22a6272ca808b7436bcde58785564367fbbb70ff9d9a254fa05d48787c03"
+    },
+    "pages/fullcalendar-io/docs/background-event-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/background-event-render-hooks.md",
+      "sha256": "1df750a719e276c2fa929877d8ec9f973b4156e8a7466ae55eb65ad38531bc46"
+    },
+    "pages/fullcalendar-io/docs/background-events-md.md": {
+      "url": "https://fullcalendar.io/docs/background-events.md",
+      "sha256": "b70ffc3f5d0b8e939845b0b79d3293adb27f7eec7ab2e980e96f9f3aea7c50b2"
+    },
+    "pages/fullcalendar-io/docs/backgroundEventColor-md.md": {
+      "url": "https://fullcalendar.io/docs/backgroundEventColor.md",
+      "sha256": "b715fd0f5c6d7d69782b8ed722714694bf113b328ce994ac032faa61738da738"
+    },
+    "pages/fullcalendar-io/docs/block-event-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/block-event-render-hooks.md",
+      "sha256": "9f723c49d84b59bfe8fe6c8afe0270fc822ae1067c1f24084fcd067cef4b2088"
+    },
+    "pages/fullcalendar-io/docs/borderless-md.md": {
+      "url": "https://fullcalendar.io/docs/borderless.md",
+      "sha256": "446ca7fdf1851b0e3179bace23f695ed21ad8ac8401feb35355eacf4171f8804"
+    },
+    "pages/fullcalendar-io/docs/business-hours-md.md": {
+      "url": "https://fullcalendar.io/docs/business-hours.md",
+      "sha256": "05eda0bc0239181a964620766eaf15ec245b2ffde3f03cb3fde8a8d70c35d37e"
+    },
+    "pages/fullcalendar-io/docs/business-hours-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/business-hours-render-hooks.md",
+      "sha256": "8e606d93c7f67494e9f088f8788ea929120d7c4866f7b865cb585ebf2c26e62d"
+    },
+    "pages/fullcalendar-io/docs/businessHours-md.md": {
+      "url": "https://fullcalendar.io/docs/businessHours.md",
+      "sha256": "cf65367c09a728fed27d431f505c59614d927b04432592a65ccf1c23e7e9e0e2"
+    },
+    "pages/fullcalendar-io/docs/buttonDisplay-md.md": {
+      "url": "https://fullcalendar.io/docs/buttonDisplay.md",
+      "sha256": "fc5be8606dce15a4db2b530b5a5e7b99a940056c66086a7f8b083b777c29002d"
+    },
+    "pages/fullcalendar-io/docs/buttons-md.md": {
+      "url": "https://fullcalendar.io/docs/buttons.md",
+      "sha256": "5acbb5cecfe0008bf4c4e241a9724052a3897e1037d4053523243ecd8ef0955a"
+    },
+    "pages/fullcalendar-io/docs/Calendar-addEvent-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-addEvent.md",
+      "sha256": "5338e4a5dae1930d28a526dc743c5e9a02d145f1a80f22e1c2c4a09bb5dfd45b"
+    },
+    "pages/fullcalendar-io/docs/Calendar-addEventSource-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-addEventSource.md",
+      "sha256": "4aec64253d5a47f2f2aa6aaa6c8cdd470430223a2071a6e3e76864d84b65b298"
+    },
+    "pages/fullcalendar-io/docs/Calendar-batchRendering-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-batchRendering.md",
+      "sha256": "fa6e0cbd670ea48b49352abc61328dfa52d3856772851bc6dd92c558f4aa253c"
+    },
+    "pages/fullcalendar-io/docs/Calendar-changeView-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-changeView.md",
+      "sha256": "f0bee6e1097caea3c2f4c961ef092c655887d78ae0ca03428c6f7832490f8b59"
+    },
+    "pages/fullcalendar-io/docs/Calendar-destroy-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-destroy.md",
+      "sha256": "f649a89040c9bd010de9c81d122562dea8f5bdb8d742c2f3cefff84c1fb894e3"
+    },
+    "pages/fullcalendar-io/docs/Calendar-formatDate-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-formatDate.md",
+      "sha256": "0abec43f5c4aea5f986dd3a2997afc86ae3ce7dcee2a13ef33026d07b0427934"
+    },
+    "pages/fullcalendar-io/docs/Calendar-formatIso-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-formatIso.md",
+      "sha256": "cfd125bb0140c1bb0b7e9cba847af5814d98fc9201076b93466e991bf5b5923b"
+    },
+    "pages/fullcalendar-io/docs/Calendar-formatRange-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-formatRange.md",
+      "sha256": "841a8bb19d4dac1aa151137159b1dc34a7c8b7c2ee490a810eae412e629d1681"
+    },
+    "pages/fullcalendar-io/docs/Calendar-getDate-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-getDate.md",
+      "sha256": "9c328ae161db5a06e3d6accff4c851a7eceb752f67642e8b17b87aa8bf878567"
+    },
+    "pages/fullcalendar-io/docs/Calendar-getEventById-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-getEventById.md",
+      "sha256": "dea0ce95310355f5db018f3691e89d1ec4171d2e011c8bb6fa298f2943640dc8"
+    },
+    "pages/fullcalendar-io/docs/Calendar-getEvents-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-getEvents.md",
+      "sha256": "0e92ce282b06d23b2d1ba45ad9877a7a6796656d28b73ca7be667c986ce77f06"
+    },
+    "pages/fullcalendar-io/docs/Calendar-getEventSourceById-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-getEventSourceById.md",
+      "sha256": "2c598f6058fea3ee5a65371cc7e791599f0d8990f1674d3a3f5f6c9a58c4842b"
+    },
+    "pages/fullcalendar-io/docs/Calendar-getEventSources-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-getEventSources.md",
+      "sha256": "da76a19dd6cf9ee22a28bc88befb13ed8a2baa06978f67d8a0fdb5317bf98443"
+    },
+    "pages/fullcalendar-io/docs/Calendar-gotoDate-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-gotoDate.md",
+      "sha256": "cf45be7045efabcfef31221d86121a42203ff3d181ce269dd5ff6176780227ea"
+    },
+    "pages/fullcalendar-io/docs/Calendar-incrementDate-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-incrementDate.md",
+      "sha256": "a480bc9358d4722f91124be8c4709169b710759d17640845f71f3e6f8f10a191"
+    },
+    "pages/fullcalendar-io/docs/Calendar-next-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-next.md",
+      "sha256": "d895845e45f11345608c5f5323f61185a9d995f6d063c9e99c74c8c700aede29"
+    },
+    "pages/fullcalendar-io/docs/Calendar-nextYear-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-nextYear.md",
+      "sha256": "b1da4aaacb4de025390516a54d081599fcf325fb3a2be9df28ffb42bdca915b2"
+    },
+    "pages/fullcalendar-io/docs/Calendar-prev-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-prev.md",
+      "sha256": "c7453a274e7fea4f4bb9ede8190d1c7c00c4194210c7b5f28f0c6b25922c8c1c"
+    },
+    "pages/fullcalendar-io/docs/Calendar-prevYear-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-prevYear.md",
+      "sha256": "c37c89f274c20f5614859f425bd2dcab38c01bad8fc08edba61470201a8ca596"
+    },
+    "pages/fullcalendar-io/docs/Calendar-refetchEvents-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-refetchEvents.md",
+      "sha256": "5a817fd03914b1335f1fdc0681b65b2d19a8edc998a87b49fd7e53ca37af2423"
+    },
+    "pages/fullcalendar-io/docs/Calendar-render-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-render.md",
+      "sha256": "1f34e97026c33202495df19aa8b83a648d54c7bffca7d99d42144a3d70bf503a"
+    },
+    "pages/fullcalendar-io/docs/Calendar-select-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-select.md",
+      "sha256": "aafe199cd631d2891d6f43b9231e56430d6b27befccbd338b2f33faa47f5a7bd"
+    },
+    "pages/fullcalendar-io/docs/Calendar-today-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-today.md",
+      "sha256": "15fc58dd240a53ee70972517993e81b0274912d82fe0f40db72cad7dbef57fb3"
+    },
+    "pages/fullcalendar-io/docs/Calendar-unselect-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-unselect.md",
+      "sha256": "d1972f046da1128af8a6f6cfbaeae070d946cc0fc77b611e14f20911f63f6aec"
+    },
+    "pages/fullcalendar-io/docs/Calendar-view-md.md": {
+      "url": "https://fullcalendar.io/docs/Calendar-view.md",
+      "sha256": "fc05ccbf9acc518da87857bd05aeeaeb1ac3e7c160f067872c26114b9fb062a5"
+    },
+    "pages/fullcalendar-io/docs/CalendarController-md.md": {
+      "url": "https://fullcalendar.io/docs/CalendarController.md",
+      "sha256": "2645c1cebe7380d529b8000702290f21eeb67edf77023edc1fb83564f62d9c38"
+    },
+    "pages/fullcalendar-io/docs/classname-input-md.md": {
+      "url": "https://fullcalendar.io/docs/classname-input.md",
+      "sha256": "0e7cd67d5835d775552d0c67a1a0d7fae11282e5e5b688780368690a0316a64e"
+    },
+    "pages/fullcalendar-io/docs/className-md.md": {
+      "url": "https://fullcalendar.io/docs/className.md",
+      "sha256": "145e6cf47477657231be8a4278998de38dafafa418ca80cc7e41a884a59660f3"
+    },
+    "pages/fullcalendar-io/docs/color-palettes-md.md": {
+      "url": "https://fullcalendar.io/docs/color-palettes.md",
+      "sha256": "dbc80e4101c96f45de084bb1ed726df57347db274c82ac81e2e4145387a177b6"
+    },
+    "pages/fullcalendar-io/docs/column-event-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/column-event-render-hooks.md",
+      "sha256": "102c8d18e5ba2029273eeabf181f265277b497833137828ff73e16dfe50d9bd9"
+    },
+    "pages/fullcalendar-io/docs/column-more-link-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/column-more-link-render-hooks.md",
+      "sha256": "87123e2b93a52f810496e8154390a5ceb26d9034a8acfbe113a505217eca8dac"
+    },
+    "pages/fullcalendar-io/docs/content-injection-md.md": {
+      "url": "https://fullcalendar.io/docs/content-injection.md",
+      "sha256": "088e9a7024f8e2a87187173fa0fb8da5c742a24fc57470658f68fc0896d48645"
+    },
+    "pages/fullcalendar-io/docs/contentHeight-md.md": {
+      "url": "https://fullcalendar.io/docs/contentHeight.md",
+      "sha256": "ecc7be47f76c42ed427f7c962b920d76278d776168c9bb42116c9914b0567ba4"
+    },
+    "pages/fullcalendar-io/docs/custom-themes-md.md": {
+      "url": "https://fullcalendar.io/docs/custom-themes.md",
+      "sha256": "c459e615719a965f441a9a81433a4a7c74a29ad88b6fff191ed0fd9ce1589f91"
+    },
+    "pages/fullcalendar-io/docs/custom-view-with-js-md.md": {
+      "url": "https://fullcalendar.io/docs/custom-view-with-js.md",
+      "sha256": "dc09db64b8e274c71f38899229d17bbe5188fdc0a0d64cacbddf2df4bbfc24e9"
+    },
+    "pages/fullcalendar-io/docs/custom-view-with-settings-md.md": {
+      "url": "https://fullcalendar.io/docs/custom-view-with-settings.md",
+      "sha256": "8467f8370c523071f7a6df8750c5977c8946e593d3645aeab0b42767588052a3"
+    },
+    "pages/fullcalendar-io/docs/custom-views-md.md": {
+      "url": "https://fullcalendar.io/docs/custom-views.md",
+      "sha256": "c3a76818ac3816f3e2ff7f435c65ef4634d87de6da28ef13b7435465358e2d5e"
+    },
+    "pages/fullcalendar-io/docs/date-clicking-selecting-md.md": {
+      "url": "https://fullcalendar.io/docs/date-clicking-selecting.md",
+      "sha256": "51f44d0bd5ae590938efbdc373a94c0be99a8ed1fb31bc99d060e9728cbf49b4"
+    },
+    "pages/fullcalendar-io/docs/date-display-md.md": {
+      "url": "https://fullcalendar.io/docs/date-display.md",
+      "sha256": "8df35f7635396bc3ea7be1598d9407cddfdade44708b3a591c1c9a08f754e35a"
+    },
+    "pages/fullcalendar-io/docs/date-formatting-md.md": {
+      "url": "https://fullcalendar.io/docs/date-formatting.md",
+      "sha256": "850340ca476e5a2e6409d03fd5b8cb821dd030c196db93a9e7f49f80aa2f7c22"
+    },
+    "pages/fullcalendar-io/docs/date-library-md.md": {
+      "url": "https://fullcalendar.io/docs/date-library.md",
+      "sha256": "b795134109f4943dd3d387051214e1935ddf5782bd448508bb7189e65ad8108f"
+    },
+    "pages/fullcalendar-io/docs/date-nav-links-md.md": {
+      "url": "https://fullcalendar.io/docs/date-nav-links.md",
+      "sha256": "8a48482d7dfe0b48c1acc8ff1cc576891a83dcc5cbe01201bc553263875cf139"
+    },
+    "pages/fullcalendar-io/docs/date-navigation-md.md": {
+      "url": "https://fullcalendar.io/docs/date-navigation.md",
+      "sha256": "34dbc65100249a81b7ff0e3d57c2bcd5c01fa84cce55b00cbb1a24390ceb0c2e"
+    },
+    "pages/fullcalendar-io/docs/date-object-md.md": {
+      "url": "https://fullcalendar.io/docs/date-object.md",
+      "sha256": "e6b364f3398859b42b6a079291804d133a6c9b6db459c38812cc59a4a7bd902a"
+    },
+    "pages/fullcalendar-io/docs/date-parsing-md.md": {
+      "url": "https://fullcalendar.io/docs/date-parsing.md",
+      "sha256": "58558802563358eadfd753daf1d7bc8cd81d353641f1d3cfa32eaf3b2008e992"
+    },
+    "pages/fullcalendar-io/docs/dateAlignment-md.md": {
+      "url": "https://fullcalendar.io/docs/dateAlignment.md",
+      "sha256": "9bf64ad50733f9ddd4556ba21dbbd3a2c774fad775043ce3834ff2fe471cef03"
+    },
+    "pages/fullcalendar-io/docs/dateClick-md.md": {
+      "url": "https://fullcalendar.io/docs/dateClick.md",
+      "sha256": "5b7046d5e75e59e3ecede279eb02b2e081a7776fdf5b41b5ee67b1719d78abe0"
+    },
+    "pages/fullcalendar-io/docs/dateIncrement-md.md": {
+      "url": "https://fullcalendar.io/docs/dateIncrement.md",
+      "sha256": "705ae4ffaea418f453d623a1ed42e94fb6758792cdda973061727b0d6a8bf89b"
+    },
+    "pages/fullcalendar-io/docs/datesSet-md.md": {
+      "url": "https://fullcalendar.io/docs/datesSet.md",
+      "sha256": "38d48d6d6ee369c832eca8568dee2d130ae71d0433b8a15ddd9644d3d69656e0"
+    },
+    "pages/fullcalendar-io/docs/day-cell-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/day-cell-render-hooks.md",
+      "sha256": "a0828531a7108d5209a30ed25faeb33a2ef83d49eee1c1538bf0411e5037ee6a"
+    },
+    "pages/fullcalendar-io/docs/day-header-divider-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/day-header-divider-render-hooks.md",
+      "sha256": "125156a7d54c5a423be9a807ded0418bc27bfd190397aef25c3efbda4e2feab1"
+    },
+    "pages/fullcalendar-io/docs/day-header-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/day-header-render-hooks.md",
+      "sha256": "97446a6ef2c4e463fa79fcab4b7d9c1aab0078e887bfb47b2cc26449915bb7ce"
+    },
+    "pages/fullcalendar-io/docs/day-header-row-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/day-header-row-render-hooks.md",
+      "sha256": "eba9524ac5aba375333ba7195e1c5140086129ea2f9df14c9d159c529cb6645c"
+    },
+    "pages/fullcalendar-io/docs/day-lane-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/day-lane-render-hooks.md",
+      "sha256": "718f3f56770b97367efd1a9c06e8d162bfbdb9649478c3d70d3b667e9e960ce5"
+    },
+    "pages/fullcalendar-io/docs/day-row-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/day-row-render-hooks.md",
+      "sha256": "4f5f315dd3027022a6802f8c4c512c1fbb1af4809321e6f33a652d3ba5199c80"
+    },
+    "pages/fullcalendar-io/docs/dayCellFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/dayCellFormat.md",
+      "sha256": "80b89bc07c217d6a6b6783fcdf1cad30e1eb52c7524b41d8a04622f1c9c5338a"
+    },
+    "pages/fullcalendar-io/docs/dayCount-md.md": {
+      "url": "https://fullcalendar.io/docs/dayCount.md",
+      "sha256": "101c538dc4f4331c6ce1a0fab06be6b529d0a84499c4744c712806e0d603594e"
+    },
+    "pages/fullcalendar-io/docs/daygrid-view-md.md": {
+      "url": "https://fullcalendar.io/docs/daygrid-view.md",
+      "sha256": "b12608c5acd063ef4dfa8836274cab22a2cda16cfed1977a0c9ebde35f2dde83"
+    },
+    "pages/fullcalendar-io/docs/dayHeaderFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/dayHeaderFormat.md",
+      "sha256": "81d36514c0d5625f9821c3c49c03e30af6c81ca40ae582d5be2d16d33fba5854"
+    },
+    "pages/fullcalendar-io/docs/dayHeaders-md.md": {
+      "url": "https://fullcalendar.io/docs/dayHeaders.md",
+      "sha256": "22667516168999c6651b86768bea78ad50d16555362ccfcbc67b7364fc4125cc"
+    },
+    "pages/fullcalendar-io/docs/dayMaxEventRows-md.md": {
+      "url": "https://fullcalendar.io/docs/dayMaxEventRows.md",
+      "sha256": "e25547e2bfbfa35be513453844097ba6d3ff6d7f2c05f489fc055ee10e39d39d"
+    },
+    "pages/fullcalendar-io/docs/dayMaxEvents-md.md": {
+      "url": "https://fullcalendar.io/docs/dayMaxEvents.md",
+      "sha256": "358eaba7e2ea37341aba81160a774a027bf397cad0ca39aba022d9b28dc315d6"
+    },
+    "pages/fullcalendar-io/docs/dayMinWidth-md.md": {
+      "url": "https://fullcalendar.io/docs/dayMinWidth.md",
+      "sha256": "e65037b37ee52e2c3be5d3cada4779b0192770ee5b1beab6bdfbbf18a3971f2f"
+    },
+    "pages/fullcalendar-io/docs/dayNarrowWidth-md.md": {
+      "url": "https://fullcalendar.io/docs/dayNarrowWidth.md",
+      "sha256": "218dafbd523d264952898c7343f120afee3fd8b64afb606ecb4027da13963f4f"
+    },
+    "pages/fullcalendar-io/docs/defaultAllDay-md.md": {
+      "url": "https://fullcalendar.io/docs/defaultAllDay.md",
+      "sha256": "9f284bf410c40e1f6b13f1462e7f929d2a2b7d7be04f74b141e9412e2e890596"
+    },
+    "pages/fullcalendar-io/docs/defaultAllDayEventDuration-md.md": {
+      "url": "https://fullcalendar.io/docs/defaultAllDayEventDuration.md",
+      "sha256": "2c6e49569cbaae30261464dd6f52b007ef91cc0347bb5cd9149e4209356ee1b4"
+    },
+    "pages/fullcalendar-io/docs/defaultTimedEventDuration-md.md": {
+      "url": "https://fullcalendar.io/docs/defaultTimedEventDuration.md",
+      "sha256": "a2d0b461ff6b21031008faaffb57b97364e70653887e048acdfbb12ec7635628"
+    },
+    "pages/fullcalendar-io/docs/direction-md.md": {
+      "url": "https://fullcalendar.io/docs/direction.md",
+      "sha256": "804174f6d7a2fb92121fa233446e4b8f148f48aea2322c6345eec6e4ee43d6d1"
+    },
+    "pages/fullcalendar-io/docs/displayEventEnd-md.md": {
+      "url": "https://fullcalendar.io/docs/displayEventEnd.md",
+      "sha256": "41326442e252b537b4aaee4b2ffb91189e6cbe754536a2a649fb200509f31acc"
+    },
+    "pages/fullcalendar-io/docs/displayEventTime-md.md": {
+      "url": "https://fullcalendar.io/docs/displayEventTime.md",
+      "sha256": "a0e5680f5b4d3481ea4dd67b8cd413483a85f184a005ab04f5340ed8c8a3024f"
+    },
+    "pages/fullcalendar-io/docs/dragRevertDuration-md.md": {
+      "url": "https://fullcalendar.io/docs/dragRevertDuration.md",
+      "sha256": "5989e9ca08136c5979914ca185611a4c2c24e4c96960dedb0c6859ef661b10ff"
+    },
+    "pages/fullcalendar-io/docs/dragScroll-md.md": {
+      "url": "https://fullcalendar.io/docs/dragScroll.md",
+      "sha256": "f38b5ada847ca9d620c78e1399380f34fce7c40efbaf64a5ff2ac0c56701a74c"
+    },
+    "pages/fullcalendar-io/docs/drop-md.md": {
+      "url": "https://fullcalendar.io/docs/drop.md",
+      "sha256": "09baa704463a527b875391786f94ec0c89b67796ece3559ce86ddb0cdfa000d2"
+    },
+    "pages/fullcalendar-io/docs/dropAccept-md.md": {
+      "url": "https://fullcalendar.io/docs/dropAccept.md",
+      "sha256": "fae73726a8cdfcb63e2fee396bf5ae47444ae3d2ef7e21e9dd17ab5371c39977"
+    },
+    "pages/fullcalendar-io/docs/droppable-md.md": {
+      "url": "https://fullcalendar.io/docs/droppable.md",
+      "sha256": "b277a8c997b41c658982584ebad8a93d8f740b83e09185703c8607984fb44569"
+    },
+    "pages/fullcalendar-io/docs/duration-md.md": {
+      "url": "https://fullcalendar.io/docs/duration.md",
+      "sha256": "fd5a8e0165cd0aa64ca94e2dbd63c59355247b860d86b926c614dec6ce833539"
+    },
+    "pages/fullcalendar-io/docs/duration-object-md.md": {
+      "url": "https://fullcalendar.io/docs/duration-object.md",
+      "sha256": "3b4663d0f9f75aaf81b2b933ec5438f1f3af8909c042b86d32f2ece02e2712ce"
+    },
+    "pages/fullcalendar-io/docs/dynamic-options-md.md": {
+      "url": "https://fullcalendar.io/docs/dynamic-options.md",
+      "sha256": "9b6dca6eb9cde9148518c1754ea63fc1d4a4d889be4253cb68cb21cb2fe98981"
+    },
+    "pages/fullcalendar-io/docs/editable-md.md": {
+      "url": "https://fullcalendar.io/docs/editable.md",
+      "sha256": "46418028e6d12a3243d3eb861e69cf445d40b8ce9853bf163b89ce0f1c67c407"
+    },
+    "pages/fullcalendar-io/docs/endParam-md.md": {
+      "url": "https://fullcalendar.io/docs/endParam.md",
+      "sha256": "f8c7d6dcc9df7307e0598012dbd2b5b2c8c815605128b23612a026360658e374"
+    },
+    "pages/fullcalendar-io/docs/event-clicking-hovering-md.md": {
+      "url": "https://fullcalendar.io/docs/event-clicking-hovering.md",
+      "sha256": "cdca5b51d3bd92a3b74f3681cd212d6e6c01e263d67c2f0cc894a422f9e89e34"
+    },
+    "pages/fullcalendar-io/docs/event-display-md.md": {
+      "url": "https://fullcalendar.io/docs/event-display.md",
+      "sha256": "6d82fe74a0397612f71c49b4ca0796f7afe2cd8b6fd259fb445bc9dce1683966"
+    },
+    "pages/fullcalendar-io/docs/event-dragging-resizing-md.md": {
+      "url": "https://fullcalendar.io/docs/event-dragging-resizing.md",
+      "sha256": "c40cad6a23318a3dd0ad5f39edb53652b560548fa5e27860baf9d829384663c7"
+    },
+    "pages/fullcalendar-io/docs/Event-formatRange-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-formatRange.md",
+      "sha256": "73b402374b32ba5bb8d5b992472572ea778239f4de977bb006641b62ba590d62"
+    },
+    "pages/fullcalendar-io/docs/event-model-md.md": {
+      "url": "https://fullcalendar.io/docs/event-model.md",
+      "sha256": "d70ce0b65e68762d080bdfb1e265245b50aea2a2d23cd216ceb6e25a70d4febd"
+    },
+    "pages/fullcalendar-io/docs/Event-moveDates-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-moveDates.md",
+      "sha256": "059a2c202897a7e7f97ea2eaa67796df5995dfa9c6d726126e6d429de33708aa"
+    },
+    "pages/fullcalendar-io/docs/Event-moveEnd-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-moveEnd.md",
+      "sha256": "30fd83a41f4a92fcd0945f4c0aab7ff17ebf793924727f6f78d9e2d976558a84"
+    },
+    "pages/fullcalendar-io/docs/Event-moveStart-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-moveStart.md",
+      "sha256": "c90d52e9d1ac8d7687b7f20618dca2289d9a6f77ece35b6c311d0ca06ca7ede9"
+    },
+    "pages/fullcalendar-io/docs/event-object-md.md": {
+      "url": "https://fullcalendar.io/docs/event-object.md",
+      "sha256": "ae86cc5127828a66543dcf0495cbcd119c600fc34a86356c5f781827e31c5168"
+    },
+    "pages/fullcalendar-io/docs/event-parsing-md.md": {
+      "url": "https://fullcalendar.io/docs/event-parsing.md",
+      "sha256": "47baa1dd1e7433ee6aaf751a78611904b057fbd8990de0ab3f3bf02c556ace8f"
+    },
+    "pages/fullcalendar-io/docs/event-popover-md.md": {
+      "url": "https://fullcalendar.io/docs/event-popover.md",
+      "sha256": "8f41c6a21a39a91b5854df8af56a6ca3e7f3137b9a2bfc3ad15e8ba643bf4145"
+    },
+    "pages/fullcalendar-io/docs/Event-remove-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-remove.md",
+      "sha256": "479ce608375cf76ed1e0df0c6b564517dc98045d9d92b1016a25ff000be7c1b0"
+    },
+    "pages/fullcalendar-io/docs/event-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/event-render-hooks.md",
+      "sha256": "25aec6926237cf7b41f2d91e086d7c5b99fa684a836cf2468d025e891821dea3"
+    },
+    "pages/fullcalendar-io/docs/Event-setAllDay-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-setAllDay.md",
+      "sha256": "de384f398ac0b3ff2abd8f2c5d44ffbd378fa45c0b19e019eac3980b79c92334"
+    },
+    "pages/fullcalendar-io/docs/Event-setDates-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-setDates.md",
+      "sha256": "9cc99711cb704d76b86f98be50fe9bc8e5f7affcfe9760e848e10d66603018cc"
+    },
+    "pages/fullcalendar-io/docs/Event-setEnd-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-setEnd.md",
+      "sha256": "84af7e2d84482a8a989e5d6dbf72018a46530403ef0601fd90379ad02cb03dd1"
+    },
+    "pages/fullcalendar-io/docs/Event-setExtendedProp-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-setExtendedProp.md",
+      "sha256": "7e4471bb258ade4651127a0101f492fe79af74c0546ebb5c3d0f165e9b37f766"
+    },
+    "pages/fullcalendar-io/docs/Event-setProp-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-setProp.md",
+      "sha256": "901f7227ac5dfb925e47913bc457b5d8563ab72d0e0700a120c2d7df22299513"
+    },
+    "pages/fullcalendar-io/docs/Event-setStart-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-setStart.md",
+      "sha256": "799b987cdd07b879f3118241e8d5e9a0282a1f9186bb440206dfe9b3e955e263"
+    },
+    "pages/fullcalendar-io/docs/event-source-md.md": {
+      "url": "https://fullcalendar.io/docs/event-source.md",
+      "sha256": "a4324773c18351121119b95a03caf824947f66b061e77a3bdf752a3db215a905"
+    },
+    "pages/fullcalendar-io/docs/event-source-object-md.md": {
+      "url": "https://fullcalendar.io/docs/event-source-object.md",
+      "sha256": "be4d45615f0c33aa1fc4a9e0590a0d4957c58fcea184788a073214f1b6e547b4"
+    },
+    "pages/fullcalendar-io/docs/Event-toPlainObject-md.md": {
+      "url": "https://fullcalendar.io/docs/Event-toPlainObject.md",
+      "sha256": "6f7e6c9f66148d6ec2d6fe1a468a1973722f268533d4d3d59620d803eb760de7"
+    },
+    "pages/fullcalendar-io/docs/eventAdd-md.md": {
+      "url": "https://fullcalendar.io/docs/eventAdd.md",
+      "sha256": "9f1a8143f015cbb705558d2c7902e2d5b66a129c4907b5e3d4fae02470c8fac9"
+    },
+    "pages/fullcalendar-io/docs/eventAllow-md.md": {
+      "url": "https://fullcalendar.io/docs/eventAllow.md",
+      "sha256": "7914cee1a3450372ec6b4105e09dd56c148c33eb8c434d77989b2664a0243860"
+    },
+    "pages/fullcalendar-io/docs/eventChange-md.md": {
+      "url": "https://fullcalendar.io/docs/eventChange.md",
+      "sha256": "3311748e566a38ae9159f5dd97d5af7284e70d665ccd41cce76a5e0cced03091"
+    },
+    "pages/fullcalendar-io/docs/eventClick-md.md": {
+      "url": "https://fullcalendar.io/docs/eventClick.md",
+      "sha256": "d628ea24cc18cd72ae3976e032902d5423c77dd7b87109e49cb6ee31bf6f603f"
+    },
+    "pages/fullcalendar-io/docs/eventColor-md.md": {
+      "url": "https://fullcalendar.io/docs/eventColor.md",
+      "sha256": "689958d5cba921b7fdbb7424c38d24fe0155a633e29c41546f1e81b0bdee035a"
+    },
+    "pages/fullcalendar-io/docs/eventConstraint-md.md": {
+      "url": "https://fullcalendar.io/docs/eventConstraint.md",
+      "sha256": "6f057b4dc781829ee9b219f7bbbef7ea78dbbeceab1e74007e0b66b1dd02fc9a"
+    },
+    "pages/fullcalendar-io/docs/eventContrastColor-md.md": {
+      "url": "https://fullcalendar.io/docs/eventContrastColor.md",
+      "sha256": "975fc122330190ab6407578cb5aff7d07ed07caed058106d48bd09874c5fdbc1"
+    },
+    "pages/fullcalendar-io/docs/eventDataTransform-md.md": {
+      "url": "https://fullcalendar.io/docs/eventDataTransform.md",
+      "sha256": "621bd5a63b55fab7328263b4c192f65c265e966904a51418e593732bdcff4fd6"
+    },
+    "pages/fullcalendar-io/docs/eventDisplay-md.md": {
+      "url": "https://fullcalendar.io/docs/eventDisplay.md",
+      "sha256": "50d37ea72130bdef468243c86ba0edb20a68ea17e0258a4a01da076a01ea6bde"
+    },
+    "pages/fullcalendar-io/docs/eventDragMinDistance-md.md": {
+      "url": "https://fullcalendar.io/docs/eventDragMinDistance.md",
+      "sha256": "5196b007f64324849327bcea9dea8a9a9c50312590e520ac3d2c18464a0b5be4"
+    },
+    "pages/fullcalendar-io/docs/eventDragStart-md.md": {
+      "url": "https://fullcalendar.io/docs/eventDragStart.md",
+      "sha256": "98b8c15389b2c16833e5487612bce51380ab05ff8970785161787d8235cecef5"
+    },
+    "pages/fullcalendar-io/docs/eventDragStop-md.md": {
+      "url": "https://fullcalendar.io/docs/eventDragStop.md",
+      "sha256": "7558a5c7ba48ec21a0ecbb73c57b25916b63a0f9747b4489ec18f4c783a220c8"
+    },
+    "pages/fullcalendar-io/docs/eventDrop-md.md": {
+      "url": "https://fullcalendar.io/docs/eventDrop.md",
+      "sha256": "0fef5dd7fbfbcb1c7d2b39e99b5d8cd2e540e8a937b21e97247e2333d9be1210"
+    },
+    "pages/fullcalendar-io/docs/eventDurationEditable-md.md": {
+      "url": "https://fullcalendar.io/docs/eventDurationEditable.md",
+      "sha256": "40d9b5059486189d8bfc5d59837e777a93f6f274d5896876ba95f94a460ac7ec"
+    },
+    "pages/fullcalendar-io/docs/eventInteractive-md.md": {
+      "url": "https://fullcalendar.io/docs/eventInteractive.md",
+      "sha256": "360c156391e0052b5c8dc67ddf1dc7d16d749a328b6584271ff13a2f74c1775b"
+    },
+    "pages/fullcalendar-io/docs/eventLeave-md.md": {
+      "url": "https://fullcalendar.io/docs/eventLeave.md",
+      "sha256": "2d758407498649eddfd4058b9a945a6c5b99dfa22dafa5c4f99005669ea71f2c"
+    },
+    "pages/fullcalendar-io/docs/eventLongPressDelay-md.md": {
+      "url": "https://fullcalendar.io/docs/eventLongPressDelay.md",
+      "sha256": "a00ff701877ae9856efcad91d48bf8c4a99c00bdd891f1c3a2b068c574804186"
+    },
+    "pages/fullcalendar-io/docs/eventMaxStack-md.md": {
+      "url": "https://fullcalendar.io/docs/eventMaxStack.md",
+      "sha256": "f10622d7ce130fc848c6f66c41afd78f0460a3d3da57750cf863030dd89927bb"
+    },
+    "pages/fullcalendar-io/docs/eventMinHeight-md.md": {
+      "url": "https://fullcalendar.io/docs/eventMinHeight.md",
+      "sha256": "14ba77d73a6fb07961e62c5c52f086cee786a58a25a31f5cb513ffae9302a0fa"
+    },
+    "pages/fullcalendar-io/docs/eventMouseEnter-md.md": {
+      "url": "https://fullcalendar.io/docs/eventMouseEnter.md",
+      "sha256": "9b06bb4c52e09361018ef646255fd905984527b5d478b69a3ff450eadf2610ac"
+    },
+    "pages/fullcalendar-io/docs/eventMouseLeave-md.md": {
+      "url": "https://fullcalendar.io/docs/eventMouseLeave.md",
+      "sha256": "ed1f7c804a4203e1e5b76230e9d3071ad15d4d2107028cb41254529421879ce0"
+    },
+    "pages/fullcalendar-io/docs/eventOrder-md.md": {
+      "url": "https://fullcalendar.io/docs/eventOrder.md",
+      "sha256": "12fa12b01eeab5f8e4fa044a7a16d32a21d6abe282a3f35d3a38dbcdf9a0c5a2"
+    },
+    "pages/fullcalendar-io/docs/eventOrderStrict-md.md": {
+      "url": "https://fullcalendar.io/docs/eventOrderStrict.md",
+      "sha256": "21bb6b2e42a81844ecc89e8d014e5e1a51c416ff9b0f72dda0bcfacb77d9ab53"
+    },
+    "pages/fullcalendar-io/docs/eventOverlap-md.md": {
+      "url": "https://fullcalendar.io/docs/eventOverlap.md",
+      "sha256": "c288e2f10cc5923feedcb56556e18041bddaa2a5897794f47f5ea72553264f8d"
+    },
+    "pages/fullcalendar-io/docs/eventPrintLayout-md.md": {
+      "url": "https://fullcalendar.io/docs/eventPrintLayout.md",
+      "sha256": "64088f1c8199696447c4d0b91fc359d45a07b7c934e63764860adf875f7ed726"
+    },
+    "pages/fullcalendar-io/docs/eventReceive-md.md": {
+      "url": "https://fullcalendar.io/docs/eventReceive.md",
+      "sha256": "d6b9086cf6ea3dbb316b7efbc64e46c7967817ab2a486d54a362243ea6a18e06"
+    },
+    "pages/fullcalendar-io/docs/eventRemove-md.md": {
+      "url": "https://fullcalendar.io/docs/eventRemove.md",
+      "sha256": "2f71097fc0a84e63528695d70ae527d7d70fe7968a12f4b0f689eb738f47c519"
+    },
+    "pages/fullcalendar-io/docs/eventResizableFromStart-md.md": {
+      "url": "https://fullcalendar.io/docs/eventResizableFromStart.md",
+      "sha256": "10d4db9adf1db21c93fdd0a3d288573b7eb229cc5e24be252bf50da564720de8"
+    },
+    "pages/fullcalendar-io/docs/eventResize-md.md": {
+      "url": "https://fullcalendar.io/docs/eventResize.md",
+      "sha256": "ac8cad5dd33aed8e1ffbd3b85d48bf96d01518ea3a7d36720aaf26cd45734e2d"
+    },
+    "pages/fullcalendar-io/docs/eventResizeStart-md.md": {
+      "url": "https://fullcalendar.io/docs/eventResizeStart.md",
+      "sha256": "f2a2e602bbdf45313ef79e6751f2b55d88381ec55962ccd0ff56fc02e290d31a"
+    },
+    "pages/fullcalendar-io/docs/eventResizeStop-md.md": {
+      "url": "https://fullcalendar.io/docs/eventResizeStop.md",
+      "sha256": "0a9b8993e3c18c04999e0865761eab7eca8496b16a501a0f9d9c630c8b2feb9c"
+    },
+    "pages/fullcalendar-io/docs/events-array-md.md": {
+      "url": "https://fullcalendar.io/docs/events-array.md",
+      "sha256": "841a5145db3fb34090f8bd8a6bd369a9b8b7a97f04f83b4947eca830358eedf9"
+    },
+    "pages/fullcalendar-io/docs/events-function-md.md": {
+      "url": "https://fullcalendar.io/docs/events-function.md",
+      "sha256": "ebefcd405b6551e0b59ab56410f0503f330bbd2aed05b410d653a49f72dd43ba"
+    },
+    "pages/fullcalendar-io/docs/events-json-feed-md.md": {
+      "url": "https://fullcalendar.io/docs/events-json-feed.md",
+      "sha256": "2c72395b5f5aa0e377b1681d586fcb2629af05fd47103403fbfa9a371c7de15f"
+    },
+    "pages/fullcalendar-io/docs/eventShortHeight-md.md": {
+      "url": "https://fullcalendar.io/docs/eventShortHeight.md",
+      "sha256": "60daca6cfa830ca42e46310200396d2b1333c3a664a4999ea4be0d497ac481b6"
+    },
+    "pages/fullcalendar-io/docs/eventSlicing-md.md": {
+      "url": "https://fullcalendar.io/docs/eventSlicing.md",
+      "sha256": "d186e6edec927040900b5ef2d8ea3ee440879d18c16c6e17beb5d6a5a016f20d"
+    },
+    "pages/fullcalendar-io/docs/EventSource-refetch-md.md": {
+      "url": "https://fullcalendar.io/docs/EventSource-refetch.md",
+      "sha256": "4a1b7bf2e173bf0b9efc786c6e58de4e2781ac680a3db5e5911a008c408be7a1"
+    },
+    "pages/fullcalendar-io/docs/EventSource-remove-md.md": {
+      "url": "https://fullcalendar.io/docs/EventSource-remove.md",
+      "sha256": "883b3854811188728f7f36c474d5e405ee0636aa76bf9e89be7c3f0b2836a1ec"
+    },
+    "pages/fullcalendar-io/docs/eventSourceFailure-md.md": {
+      "url": "https://fullcalendar.io/docs/eventSourceFailure.md",
+      "sha256": "6011ce4768d99f310e4af5577c9ee83fcde487eb5ce66a70807a4a95508e2c95"
+    },
+    "pages/fullcalendar-io/docs/eventSources-md.md": {
+      "url": "https://fullcalendar.io/docs/eventSources.md",
+      "sha256": "a3a52141ddca75f9b4aafd375e4fef474720dcf223848b3a266d70c9193816db"
+    },
+    "pages/fullcalendar-io/docs/eventSourceSuccess-md.md": {
+      "url": "https://fullcalendar.io/docs/eventSourceSuccess.md",
+      "sha256": "20b58e7a7af1c532342ed30c1e2664fd96fb1c77fb29f9b25b9e08ab894c4408"
+    },
+    "pages/fullcalendar-io/docs/eventsSet-md.md": {
+      "url": "https://fullcalendar.io/docs/eventsSet.md",
+      "sha256": "126605b28641efddab8fda7f87815d0aec8b121fadb9a404c11a387b7eb172c2"
+    },
+    "pages/fullcalendar-io/docs/eventStartEditable-md.md": {
+      "url": "https://fullcalendar.io/docs/eventStartEditable.md",
+      "sha256": "03d83314ee24fba819817735e0bd92d51ce5df66b370dbd7d7e042e301a90975"
+    },
+    "pages/fullcalendar-io/docs/eventTimeFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/eventTimeFormat.md",
+      "sha256": "b01d329d0dd8274daea1b47a8c1873070c3e20b87d4707b64c7c15afe9acfef8"
+    },
+    "pages/fullcalendar-io/docs/expandRows-md.md": {
+      "url": "https://fullcalendar.io/docs/expandRows.md",
+      "sha256": "702b4e8fcefe38724a64624bf58084679faa14bbcfee660a45690d3667d37a67"
+    },
+    "pages/fullcalendar-io/docs/external-dragging-md.md": {
+      "url": "https://fullcalendar.io/docs/external-dragging.md",
+      "sha256": "b628b7c60bdee15d8a7026b47c00d4705ff1cbc105b1fe78c8fe598833032cd2"
+    },
+    "pages/fullcalendar-io/docs/filler-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/filler-render-hooks.md",
+      "sha256": "b72e5fbb2365f0907bad1582767e63829a7ebdc8ba530402d786b8463b791133"
+    },
+    "pages/fullcalendar-io/docs/firstDay-md.md": {
+      "url": "https://fullcalendar.io/docs/firstDay.md",
+      "sha256": "e5b7826d0686e081ee2da16d0c81145c27898a463b55a5d47b0cc6af19e81193"
+    },
+    "pages/fullcalendar-io/docs/fixedWeekCount-md.md": {
+      "url": "https://fullcalendar.io/docs/fixedWeekCount.md",
+      "sha256": "43addef02f354864e8791892f2891cdc911fc57d1aefee868d539b5bab4bb61c"
+    },
+    "pages/fullcalendar-io/docs/footerScrollbarSticky-md.md": {
+      "url": "https://fullcalendar.io/docs/footerScrollbarSticky.md",
+      "sha256": "04af8ff759c3cdf86c58e3f7bfd1c15cb8163bf108962960495a27a3ddfbe255"
+    },
+    "pages/fullcalendar-io/docs/footerToolbar-md.md": {
+      "url": "https://fullcalendar.io/docs/footerToolbar.md",
+      "sha256": "0963f4b26825daa6392f4f853e9e1aa39cf2d9300d90f57fe9232e9ee2209893"
+    },
+    "pages/fullcalendar-io/docs/forceEventDuration-md.md": {
+      "url": "https://fullcalendar.io/docs/forceEventDuration.md",
+      "sha256": "2f40a115fee74a0a7c1cd2c5f89b946f9bcf45f729f2e9ba1fe3040604538d5c"
+    },
+    "pages/fullcalendar-io/docs/format-luxon3-md.md": {
+      "url": "https://fullcalendar.io/docs/format-luxon3.md",
+      "sha256": "8742b1fd21848874908f451eacc885ac12dc5ca2ded5fc8a141557649b1aef9f"
+    },
+    "pages/fullcalendar-io/docs/format-moment-md.md": {
+      "url": "https://fullcalendar.io/docs/format-moment.md",
+      "sha256": "a2812d5295ca3bd5e6f58c01c3b6d828c424e64289070f93033e7c25233b0686"
+    },
+    "pages/fullcalendar-io/docs/formatDate-md.md": {
+      "url": "https://fullcalendar.io/docs/formatDate.md",
+      "sha256": "5f64cbc580186ee4d0283dca0a2c6ebb6451ceba535ad3d92b53ed5c0699a964"
+    },
+    "pages/fullcalendar-io/docs/formatRange-md.md": {
+      "url": "https://fullcalendar.io/docs/formatRange.md",
+      "sha256": "4d5bca2843180b956e71b9a299258eb4acb93ddeaa120d6ede36fdf78e67b841"
+    },
+    "pages/fullcalendar-io/docs/google-calendar-md.md": {
+      "url": "https://fullcalendar.io/docs/google-calendar.md",
+      "sha256": "d52f943e0c2a86839dacbb4358037fabeb28ccf1b3ed3c080d3f95de9fba0235"
+    },
+    "pages/fullcalendar-io/docs/handlers-md.md": {
+      "url": "https://fullcalendar.io/docs/handlers.md",
+      "sha256": "a03bcc03aa6602b4c103173b27b83dfd97116f668b85cda005005704e7960982"
+    },
+    "pages/fullcalendar-io/docs/headerToolbar-md.md": {
+      "url": "https://fullcalendar.io/docs/headerToolbar.md",
+      "sha256": "9718a92f7d123d05554c116e1c2b9d1f74b9c9d4bece4a0ab28c6af008e2f378"
+    },
+    "pages/fullcalendar-io/docs/headingLevel-md.md": {
+      "url": "https://fullcalendar.io/docs/headingLevel.md",
+      "sha256": "0f0eaa5e2e7892dd80e5912fc3e6e63ca412dd7ad4a990506061ac22e70a6709"
+    },
+    "pages/fullcalendar-io/docs/height-md.md": {
+      "url": "https://fullcalendar.io/docs/height.md",
+      "sha256": "e0fa5b99f7d75c73a4ae6f4e3210b5e9cdd36258a2704599e52e3903912b8119"
+    },
+    "pages/fullcalendar-io/docs/hiddenDays-md.md": {
+      "url": "https://fullcalendar.io/docs/hiddenDays.md",
+      "sha256": "b22bb4abd7545a4dc8c851da98957ceafc94f54fb67b1594224dcd652736d141"
+    },
+    "pages/fullcalendar-io/docs/highlight-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/highlight-render-hooks.md",
+      "sha256": "d32c9f05a6f07ec51304190432dd367fd67d50277060114b21715edf43a549dc"
+    },
+    "pages/fullcalendar-io/docs/hints-md.md": {
+      "url": "https://fullcalendar.io/docs/hints.md",
+      "sha256": "4e17342b0f8c253035f88b91b56da065a54763fe88d5bce0ceeb081efe37a9dc"
+    },
+    "pages/fullcalendar-io/docs/icalendar-md.md": {
+      "url": "https://fullcalendar.io/docs/icalendar.md",
+      "sha256": "0705b9d550b82516e6cbc86fbf39dcaf796d5bcf8d3e3cb87c44ea9e78ad1f85"
+    },
+    "pages/fullcalendar-io/docs/initialDate-md.md": {
+      "url": "https://fullcalendar.io/docs/initialDate.md",
+      "sha256": "25bad808170ba6bd9de6be851ae323414dc47174fbe606f4c90384f2f7a84e18"
+    },
+    "pages/fullcalendar-io/docs/initialEvents-md.md": {
+      "url": "https://fullcalendar.io/docs/initialEvents.md",
+      "sha256": "bf745f431e8233584b5e69a38f2571eb6dd7db1847b029ab099a42174f134b70"
+    },
+    "pages/fullcalendar-io/docs/initialView-md.md": {
+      "url": "https://fullcalendar.io/docs/initialView.md",
+      "sha256": "0ed183087e0a639e6a2a7874c9af4f70fa30c0aee00130c308971bad1f7b2b24"
+    },
+    "pages/fullcalendar-io/docs/inline-week-number-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/inline-week-number-render-hooks.md",
+      "sha256": "2918b15faf5c7cb13d830d63cf5acbab61490945021ae1dd517b8feb83744247"
+    },
+    "pages/fullcalendar-io/docs/lazyFetching-md.md": {
+      "url": "https://fullcalendar.io/docs/lazyFetching.md",
+      "sha256": "cb5c8fcb3a0372f72ab24fcad47b4a84b35e33ac469161be707b7f6e81d72494"
+    },
+    "pages/fullcalendar-io/docs/list-day-header-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/list-day-header-render-hooks.md",
+      "sha256": "8fca01e1c2f854a167c5d5f86e79c0e138541c5e4f8d04101abc68c7892824e3"
+    },
+    "pages/fullcalendar-io/docs/list-day-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/list-day-render-hooks.md",
+      "sha256": "15db5df007a9d343153fc822853bd22162ff95dd319f512df531d98a08779c9b"
+    },
+    "pages/fullcalendar-io/docs/list-item-event-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/list-item-event-render-hooks.md",
+      "sha256": "025a86219b10714aee93d7dfc9bc1d1d9c14de91be02a163b7e4591e35b6338e"
+    },
+    "pages/fullcalendar-io/docs/list-view-md.md": {
+      "url": "https://fullcalendar.io/docs/list-view.md",
+      "sha256": "215ea73c318a37bff1be575fe6484518843f1ab8b53e86f67e2ff56636bced76"
+    },
+    "pages/fullcalendar-io/docs/listDayAltFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/listDayAltFormat.md",
+      "sha256": "09e1c5211bc69aa1c38f38da5d9b7ac87b6b07e96cba898a262d2a7ac5a6bdd3"
+    },
+    "pages/fullcalendar-io/docs/listDayFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/listDayFormat.md",
+      "sha256": "cc5375e9acd44dc2f8d027dd42683d3e3e6f5d3b3c861c7acaea99577b95adb0"
+    },
+    "pages/fullcalendar-io/docs/llms-txt.md": {
+      "url": "https://fullcalendar.io/docs/llms.txt",
+      "sha256": "dcc4620a440ba1aedb768f25c9929f4af6b26073ee8ad535ed23114027365647"
+    },
+    "pages/fullcalendar-io/docs/loading-md.md": {
+      "url": "https://fullcalendar.io/docs/loading.md",
+      "sha256": "aa48d45709e0a8c33155b14e035d99e7d7bfee281b0f06b5a47395c81b18ca49"
+    },
+    "pages/fullcalendar-io/docs/locale-md.md": {
+      "url": "https://fullcalendar.io/docs/locale.md",
+      "sha256": "ced8ffce39e2fd2c8aab561c810adcc0a8638b88d35d4a6a63a023b982da1ab8"
+    },
+    "pages/fullcalendar-io/docs/locale-text-md.md": {
+      "url": "https://fullcalendar.io/docs/locale-text.md",
+      "sha256": "a7dbbba785593f2081337d9b2214abe335aeeb51faaa2dab001766e751bf0194"
+    },
+    "pages/fullcalendar-io/docs/localization-md.md": {
+      "url": "https://fullcalendar.io/docs/localization.md",
+      "sha256": "012d787c63a5ca7cc29b246322ae35ddc6765f88c23b5ea2c0b9ec9a6971d7f5"
+    },
+    "pages/fullcalendar-io/docs/longPressDelay-md.md": {
+      "url": "https://fullcalendar.io/docs/longPressDelay.md",
+      "sha256": "15945b2f770710b207cd9650f8a83c4751e7a00d9c4ab3471652e282b210140c"
+    },
+    "pages/fullcalendar-io/docs/month-view-md.md": {
+      "url": "https://fullcalendar.io/docs/month-view.md",
+      "sha256": "dbfe15a4c0863dc9bfcd537885254b7fd1115eb54afa299c352184e7a3e661b8"
+    },
+    "pages/fullcalendar-io/docs/monthStartFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/monthStartFormat.md",
+      "sha256": "f3f84fc251769dbf17949f54bd96c02d1e290252458b5fd740b734090d4e6984"
+    },
+    "pages/fullcalendar-io/docs/more-link-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/more-link-render-hooks.md",
+      "sha256": "cf897a75f8edd1cca5dc0f9e3524f8ccbe1d2ba0f6b58317be9b82a55f2eae3c"
+    },
+    "pages/fullcalendar-io/docs/moreLinkClick-md.md": {
+      "url": "https://fullcalendar.io/docs/moreLinkClick.md",
+      "sha256": "6b5b003072b9b6a2951c5fe6aec03ef8af3408e808e6a23b703e284568d6e020"
+    },
+    "pages/fullcalendar-io/docs/multimonth-grid-md.md": {
+      "url": "https://fullcalendar.io/docs/multimonth-grid.md",
+      "sha256": "b1e5d463a254b9051d942003bb39b2b0309a0ba8e069b2d63cd68a95ca0df3ac"
+    },
+    "pages/fullcalendar-io/docs/multimonth-stack-md.md": {
+      "url": "https://fullcalendar.io/docs/multimonth-stack.md",
+      "sha256": "cf9c432a17e40dd0f779303e6f7b064d925efde67b9d530c1151ca16dd14df35"
+    },
+    "pages/fullcalendar-io/docs/multiMonthMaxColumns-md.md": {
+      "url": "https://fullcalendar.io/docs/multiMonthMaxColumns.md",
+      "sha256": "8b0f4ab93cc69ff52b61a1209b78dfd134909eaf21ee649b097ff9b0284b26d2"
+    },
+    "pages/fullcalendar-io/docs/navLinkClass-md.md": {
+      "url": "https://fullcalendar.io/docs/navLinkClass.md",
+      "sha256": "ca257d5aa648591cbc31f1bca706a9be741ed9cd37d3cf0065f20d6d8bfd4270"
+    },
+    "pages/fullcalendar-io/docs/navLinkDayClick-md.md": {
+      "url": "https://fullcalendar.io/docs/navLinkDayClick.md",
+      "sha256": "784e8d69c7d215c64a79dc9f5a429e622b2b39ff97266d59ec250df82be35ff5"
+    },
+    "pages/fullcalendar-io/docs/navLinks-md.md": {
+      "url": "https://fullcalendar.io/docs/navLinks.md",
+      "sha256": "0c1ef557dc988deba06e04d1cf8b9733e087211c3ca89e50c870f24d2203e5a9"
+    },
+    "pages/fullcalendar-io/docs/navLinkWeekClick-md.md": {
+      "url": "https://fullcalendar.io/docs/navLinkWeekClick.md",
+      "sha256": "14b723c33acf9f9bedcdf67fbfbca6b4814df38d4b8f7e6236ded65d8bedd9b4"
+    },
+    "pages/fullcalendar-io/docs/nextDayThreshold-md.md": {
+      "url": "https://fullcalendar.io/docs/nextDayThreshold.md",
+      "sha256": "46ef0f2e1deb0c6ffd531c332cd11022bc366a8c7d5a3c67a25c3d4f0d38886c"
+    },
+    "pages/fullcalendar-io/docs/no-events-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/no-events-render-hooks.md",
+      "sha256": "94c89bfb9c4c8a3af8fa725812aed40d1fb31ba201070b1f9ffadc97b60f4d98"
+    },
+    "pages/fullcalendar-io/docs/now-indicator-dot-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/now-indicator-dot-render-hooks.md",
+      "sha256": "bc14658084c5bfd438e97bed7a0fc2a4c0a452f4d80ae3630c17a3dfbd1f92b8"
+    },
+    "pages/fullcalendar-io/docs/now-indicator-header-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/now-indicator-header-render-hooks.md",
+      "sha256": "2fc1f3dfe7defa1bdaff7b144e50f10b0eb15ab15919642e6ec13ccd207bda95"
+    },
+    "pages/fullcalendar-io/docs/now-indicator-line-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/now-indicator-line-render-hooks.md",
+      "sha256": "e37ba0a85065691ecbf8c6481d38fcc161a03a39268d5b12a5b56c98b5daf3db"
+    },
+    "pages/fullcalendar-io/docs/now-indicator-md.md": {
+      "url": "https://fullcalendar.io/docs/now-indicator.md",
+      "sha256": "6a020bdf72eddb70ee0fd435ed984af25b92bb74226b4c41d58ff05697a70292"
+    },
+    "pages/fullcalendar-io/docs/now-md.md": {
+      "url": "https://fullcalendar.io/docs/now.md",
+      "sha256": "88bcba422a0c56e96909c1593792509e766cf1a40a4d863274ab8b1dc101b798"
+    },
+    "pages/fullcalendar-io/docs/nowIndicator-md.md": {
+      "url": "https://fullcalendar.io/docs/nowIndicator.md",
+      "sha256": "041c8bc73abd8ca1c210be6b1b671ab82e9029cb61d432b79f2d992b53170887"
+    },
+    "pages/fullcalendar-io/docs/nowIndicatorSnap-md.md": {
+      "url": "https://fullcalendar.io/docs/nowIndicatorSnap.md",
+      "sha256": "7c8b5ba4af39f178e9c33c17b4b79dd971f4609d324b010444170ab935ea4a86"
+    },
+    "pages/fullcalendar-io/docs/other-calendar-dragging-md.md": {
+      "url": "https://fullcalendar.io/docs/other-calendar-dragging.md",
+      "sha256": "b39a0bec93df1e52444908e51ebc6f216ffec7a7ef3ba79bbc9173b0d675c5ca"
+    },
+    "pages/fullcalendar-io/docs/plugin-index-md.md": {
+      "url": "https://fullcalendar.io/docs/plugin-index.md",
+      "sha256": "f57822f21e9212da11d2a571fd4317373e55a71daaaa2b2c5ce0c8ca1e746380"
+    },
+    "pages/fullcalendar-io/docs/popover-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/popover-render-hooks.md",
+      "sha256": "94da7f8965b1dd2b6691e169fca73491d668333c9f321690c2d73a5eebf66b9e"
+    },
+    "pages/fullcalendar-io/docs/popoverFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/popoverFormat.md",
+      "sha256": "6330c9971f04a63dd6794706c3d728ee8b993e8afe8ff2d8ca785518ea718884"
+    },
+    "pages/fullcalendar-io/docs/premium-md.md": {
+      "url": "https://fullcalendar.io/docs/premium.md",
+      "sha256": "bb099d92f2500b120e34e6073d200133c247858bac5e24fe952e9148f020e114"
+    },
+    "pages/fullcalendar-io/docs/print-md.md": {
+      "url": "https://fullcalendar.io/docs/print.md",
+      "sha256": "4a0ab6cb18d5422755246b64a19bd2215d399e325297ed594855c03e677890e9"
+    },
+    "pages/fullcalendar-io/docs/progressiveEventRendering-md.md": {
+      "url": "https://fullcalendar.io/docs/progressiveEventRendering.md",
+      "sha256": "6ceb5dafc0eba68cee949aefe60873c9dfa0aeaec42c2dfd1923579a435d2781"
+    },
+    "pages/fullcalendar-io/docs/recurring-events-md.md": {
+      "url": "https://fullcalendar.io/docs/recurring-events.md",
+      "sha256": "f35900f0825eed6a00f995d81dd2dcdb27c8b41608d93906451fa3d383b8358c"
+    },
+    "pages/fullcalendar-io/docs/render-hook-index-md.md": {
+      "url": "https://fullcalendar.io/docs/render-hook-index.md",
+      "sha256": "9b671679dd9741e21250ee7b9db378538aa7f0eea884a11fcef99a17913d2046"
+    },
+    "pages/fullcalendar-io/docs/rerenderDelay-md.md": {
+      "url": "https://fullcalendar.io/docs/rerenderDelay.md",
+      "sha256": "70f0c2c750911e7fdb5d0daece82f7d84701f14f0ba5d8477d5cddfa028b3304"
+    },
+    "pages/fullcalendar-io/docs/row-event-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/row-event-render-hooks.md",
+      "sha256": "75b2ac93dad82e603ea15dbeb09086b2c37ed6abcd191f06d102ac7b16e35ee4"
+    },
+    "pages/fullcalendar-io/docs/row-more-link-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/row-more-link-render-hooks.md",
+      "sha256": "d7301c41ca7838d95c8b591b7006a3c09f6f9edc4337668521c95821eaa1a488"
+    },
+    "pages/fullcalendar-io/docs/rrule-plugin-md.md": {
+      "url": "https://fullcalendar.io/docs/rrule-plugin.md",
+      "sha256": "00a78379dd7b9f310576d05fe2ec0260f1d54065ea422cbe76f77d07e5b5ac1d"
+    },
+    "pages/fullcalendar-io/docs/schedulerLicenseKey-md.md": {
+      "url": "https://fullcalendar.io/docs/schedulerLicenseKey.md",
+      "sha256": "e2fa65b4fa22056db3f9246b0fbc58b27d398ff39593bfde33ff4fee19ddc41e"
+    },
+    "pages/fullcalendar-io/docs/scrollTime-md.md": {
+      "url": "https://fullcalendar.io/docs/scrollTime.md",
+      "sha256": "9421466e419cc0c310ab623f65cf5ecc792b165d6a7ba186e60d1082b924b51a"
+    },
+    "pages/fullcalendar-io/docs/scrollTimeReset-md.md": {
+      "url": "https://fullcalendar.io/docs/scrollTimeReset.md",
+      "sha256": "1cfbe9f9f4d3b80c2ae122ca712eeade62da94418d2575bdace4715b7bf26c1d"
+    },
+    "pages/fullcalendar-io/docs/scrollToTime-md.md": {
+      "url": "https://fullcalendar.io/docs/scrollToTime.md",
+      "sha256": "9728bd051e1daf5ee40f85ea99c76d7ce2acc0ab637e0f04e8dfff46b571806b"
+    },
+    "pages/fullcalendar-io/docs/select-callback-md.md": {
+      "url": "https://fullcalendar.io/docs/select-callback.md",
+      "sha256": "aeb98a3ee3fa44f9c8e37e02e138fba4c13f306b4ad2f8f9f5edbde7184919f4"
+    },
+    "pages/fullcalendar-io/docs/selectable-md.md": {
+      "url": "https://fullcalendar.io/docs/selectable.md",
+      "sha256": "c88efb419275cad936567061bc4ba976a310166635329b0c1adeb6f3630b2b08"
+    },
+    "pages/fullcalendar-io/docs/selectAllow-md.md": {
+      "url": "https://fullcalendar.io/docs/selectAllow.md",
+      "sha256": "ea57c3d9303ef843ed2f28a29d35048b738e76bd6566cb8766f5395897e8130f"
+    },
+    "pages/fullcalendar-io/docs/selectConstraint-md.md": {
+      "url": "https://fullcalendar.io/docs/selectConstraint.md",
+      "sha256": "1d92ff71c88c28778f2a126d91d13c916d6c447bcecd7b72ab899bb46b24cd44"
+    },
+    "pages/fullcalendar-io/docs/selectLongPressDelay-md.md": {
+      "url": "https://fullcalendar.io/docs/selectLongPressDelay.md",
+      "sha256": "e30cf6085d29f7e34680238173f81340e7fac088f7b50af9225abb7c35efb87c"
+    },
+    "pages/fullcalendar-io/docs/selectMinDistance-md.md": {
+      "url": "https://fullcalendar.io/docs/selectMinDistance.md",
+      "sha256": "d38c0c7d4b79b94c16a225630a622a33298219628056bedb78abdae6bcf1b73d"
+    },
+    "pages/fullcalendar-io/docs/selectMirror-md.md": {
+      "url": "https://fullcalendar.io/docs/selectMirror.md",
+      "sha256": "5bb1983b0c2a823ca9a56c7f8565a5885b76c3eb07dd509f7964bb8f6b0e653c"
+    },
+    "pages/fullcalendar-io/docs/selectOverlap-md.md": {
+      "url": "https://fullcalendar.io/docs/selectOverlap.md",
+      "sha256": "b912a093996e8839eb79d4ea51f2c6be044f689bc14c6a8413ce1e47570c8153"
+    },
+    "pages/fullcalendar-io/docs/showNonCurrentDates-md.md": {
+      "url": "https://fullcalendar.io/docs/showNonCurrentDates.md",
+      "sha256": "1d02fcfaf143cb8cc72df7733d8dacc3b7c6871fdda0b9c0c3e0ecaa8af572a6"
+    },
+    "pages/fullcalendar-io/docs/single-month-header-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/single-month-header-render-hooks.md",
+      "sha256": "c7ba9f93c685c43ca6eeaee76fdf5c4b63213b1b54d0d12edb85d06099c54c74"
+    },
+    "pages/fullcalendar-io/docs/single-month-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/single-month-render-hooks.md",
+      "sha256": "62ba25e10944426e5f9dd0a64d3305013bc6d834283f9e7b1ea38e10ce3feb91"
+    },
+    "pages/fullcalendar-io/docs/singleMonthMinWidth-md.md": {
+      "url": "https://fullcalendar.io/docs/singleMonthMinWidth.md",
+      "sha256": "8c6f3c0e97329055be40178a8368818ba78c212b81514acb7c1379a166d7200d"
+    },
+    "pages/fullcalendar-io/docs/singleMonthTitleFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/singleMonthTitleFormat.md",
+      "sha256": "db925dc8591315ff9b5565893ee1e39e36f9d1dba597d650f22824b06d67d550"
+    },
+    "pages/fullcalendar-io/docs/sizing-md.md": {
+      "url": "https://fullcalendar.io/docs/sizing.md",
+      "sha256": "af95dde47b9e70a134bdba0061ff4cd543f3b4f18046b6471782e85116a3a492"
+    },
+    "pages/fullcalendar-io/docs/slot-header-divider-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/slot-header-divider-render-hooks.md",
+      "sha256": "6832c9adfd55e6d659e4b4132d60cabfa5c297c35ae2319f596833e6d65f375e"
+    },
+    "pages/fullcalendar-io/docs/slot-header-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/slot-header-render-hooks.md",
+      "sha256": "8d581388d7a31dc11292129f4e087329c36dc33fd0609f3c3fb70b365b175bd9"
+    },
+    "pages/fullcalendar-io/docs/slot-header-row-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/slot-header-row-render-hooks.md",
+      "sha256": "1656bdda148c6cbe6c6d6e366c8e8f2afb74cd92c4c0c2cd2e9623a9b152c31b"
+    },
+    "pages/fullcalendar-io/docs/slot-lane-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/slot-lane-render-hooks.md",
+      "sha256": "c4c3f992802aa7766f94bfccf192fff2922cbc365e45f7b92bfd25a7a421a232"
+    },
+    "pages/fullcalendar-io/docs/slotDuration-md.md": {
+      "url": "https://fullcalendar.io/docs/slotDuration.md",
+      "sha256": "acc5566ba8e349ae1edbbb03929c03c7fd75b6c6d4988286535c74e0d6339366"
+    },
+    "pages/fullcalendar-io/docs/slotEventOverlap-md.md": {
+      "url": "https://fullcalendar.io/docs/slotEventOverlap.md",
+      "sha256": "d4401f7817949dd926bd68eb31b7c8950e4f7204f8afd490c8f97a8939ab8931"
+    },
+    "pages/fullcalendar-io/docs/slotHeaderFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/slotHeaderFormat.md",
+      "sha256": "a6a18b36619e3f2271fe72744b38634e27aa52918fcb773c116168e6bfe837e7"
+    },
+    "pages/fullcalendar-io/docs/slotHeaderInterval-md.md": {
+      "url": "https://fullcalendar.io/docs/slotHeaderInterval.md",
+      "sha256": "9d9cdeda93ef5939e660c568fdf9a6bc9f297da7efe26b8383cd90643bcff6a3"
+    },
+    "pages/fullcalendar-io/docs/slotMaxTime-md.md": {
+      "url": "https://fullcalendar.io/docs/slotMaxTime.md",
+      "sha256": "2dea260f1017accc6aff0426711843ad6f1de27389dae3b6291b5a9e2ed0883f"
+    },
+    "pages/fullcalendar-io/docs/slotMinHeight-md.md": {
+      "url": "https://fullcalendar.io/docs/slotMinHeight.md",
+      "sha256": "e156acd8a19d792155c682054a79108022f6825b573326a435e2b9c71e64bfdd"
+    },
+    "pages/fullcalendar-io/docs/slotMinTime-md.md": {
+      "url": "https://fullcalendar.io/docs/slotMinTime.md",
+      "sha256": "68f3966d589bd6448098907fefc58199a6f8983c461938095a9c0f124917f7a3"
+    },
+    "pages/fullcalendar-io/docs/snapDuration-md.md": {
+      "url": "https://fullcalendar.io/docs/snapDuration.md",
+      "sha256": "b187b79f21fe709f562675a0e1c52149d1f15015a7b60da284c0adf5cff752e5"
+    },
+    "pages/fullcalendar-io/docs/startParam-md.md": {
+      "url": "https://fullcalendar.io/docs/startParam.md",
+      "sha256": "348433bf3d77c6e1362ff4f2db14f37eb63b7b374f47bf58e72e79a3ab58123b"
+    },
+    "pages/fullcalendar-io/docs/stock-themes-md.md": {
+      "url": "https://fullcalendar.io/docs/stock-themes.md",
+      "sha256": "e7ee3a5689f2998f76a701d7cda4091413c4ee608e07909ee29019dad5a05123"
+    },
+    "pages/fullcalendar-io/docs/table-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/table-render-hooks.md",
+      "sha256": "42e05e34e460f9513397f33bfe1c8a7e8ca717c4667326a4d17f4071f37f00f1"
+    },
+    "pages/fullcalendar-io/docs/tableHeaderSticky-md.md": {
+      "url": "https://fullcalendar.io/docs/tableHeaderSticky.md",
+      "sha256": "77a0885d0d6ca9f7de77ebd9daacaf47bf074756f7ae0f1745524d1fed7f9e80"
+    },
+    "pages/fullcalendar-io/docs/temporal-polyfill-md.md": {
+      "url": "https://fullcalendar.io/docs/temporal-polyfill.md",
+      "sha256": "c680cd5a2d0ef2b1753ff0ef2b5e45639d67c746bba3b77d3725b59b829ef825"
+    },
+    "pages/fullcalendar-io/docs/theming-md.md": {
+      "url": "https://fullcalendar.io/docs/theming.md",
+      "sha256": "08adb3843af339b97e1238483801480824dafe66c3892b65975139452b00f603"
+    },
+    "pages/fullcalendar-io/docs/third-party-dragging-md.md": {
+      "url": "https://fullcalendar.io/docs/third-party-dragging.md",
+      "sha256": "b4f72a5025b9b2e826bac769eb06abc2674587b36e6299c80db924f64e8c2392"
+    },
+    "pages/fullcalendar-io/docs/timegrid-view-md.md": {
+      "url": "https://fullcalendar.io/docs/timegrid-view.md",
+      "sha256": "38458394a314e9132587683b56ba1ead32ed6639f1dd99cd22429ac39673b298"
+    },
+    "pages/fullcalendar-io/docs/timeZone-md.md": {
+      "url": "https://fullcalendar.io/docs/timeZone.md",
+      "sha256": "870875234c37bc72e0117458350cb232bf18f2e9ec38e8bf938914785a102d3e"
+    },
+    "pages/fullcalendar-io/docs/timeZoneParam-md.md": {
+      "url": "https://fullcalendar.io/docs/timeZoneParam.md",
+      "sha256": "9a72bcd1dca577d723396cacd226488a9207737ae210e270e68b16810a80708c"
+    },
+    "pages/fullcalendar-io/docs/titleFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/titleFormat.md",
+      "sha256": "3140387f525a08cd31135af25bb3e9d66361868b0f90f59b642e4533680df719"
+    },
+    "pages/fullcalendar-io/docs/toolbar-md.md": {
+      "url": "https://fullcalendar.io/docs/toolbar.md",
+      "sha256": "c209aa45949dbb2bfca8bab5ad34c532a5601ce7358b97176a604135769333a5"
+    },
+    "pages/fullcalendar-io/docs/toolbar-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/toolbar-render-hooks.md",
+      "sha256": "9cd1309413d6c6fff890e35d622e13d72ea89691968fc7f4c44e3698d4e8aa98"
+    },
+    "pages/fullcalendar-io/docs/toolbarElements-md.md": {
+      "url": "https://fullcalendar.io/docs/toolbarElements.md",
+      "sha256": "ae3bbc2062e23103e10369a92c51143c9f47765ba758cd33851c63df7ab056b5"
+    },
+    "pages/fullcalendar-io/docs/touch-md.md": {
+      "url": "https://fullcalendar.io/docs/touch.md",
+      "sha256": "38625a79893846b9b20a33f780e099b833174fbf818393fc0eca3045d6dc4e18"
+    },
+    "pages/fullcalendar-io/docs/unselect-callback-md.md": {
+      "url": "https://fullcalendar.io/docs/unselect-callback.md",
+      "sha256": "189d48bdbf617977b5fa4f65ef963cce6ba52bf66c59bbefd26deeaa8fb3f99d"
+    },
+    "pages/fullcalendar-io/docs/unselectAuto-md.md": {
+      "url": "https://fullcalendar.io/docs/unselectAuto.md",
+      "sha256": "d2181fae59ff60190f8bfa49bda2b45c35c01c3d5158ebed7554135619a3192b"
+    },
+    "pages/fullcalendar-io/docs/unselectCancel-md.md": {
+      "url": "https://fullcalendar.io/docs/unselectCancel.md",
+      "sha256": "9e652d63ab18047134dfc92d542cc88f74ea33a5e47f49bdf02bd1ca15359e50"
+    },
+    "pages/fullcalendar-io/docs/upgrading-from-v6-css-md.md": {
+      "url": "https://fullcalendar.io/docs/upgrading-from-v6-css.md",
+      "sha256": "0de51538415e5352d9b2b544e9c414b7aedc733e4cab68559f4947e5b7df3f2d"
+    },
+    "pages/fullcalendar-io/docs/upgrading-from-v6-js-md.md": {
+      "url": "https://fullcalendar.io/docs/upgrading-from-v6-js.md",
+      "sha256": "96f3fcab16dd8ee3b64611a047ad53c312a9cba0457bea3732b253b558422820"
+    },
+    "pages/fullcalendar-io/docs/upgrading-from-v6-md.md": {
+      "url": "https://fullcalendar.io/docs/upgrading-from-v6.md",
+      "sha256": "551214d59e773e212048dd26021d498c0c48442d0e41ae5b78ef246645f9e9d9"
+    },
+    "pages/fullcalendar-io/docs/v7-md.md": {
+      "url": "https://fullcalendar.io/docs/v7.md",
+      "sha256": "89f13f2517a0d8b5814365a06152c1caa24ca4cc7bae78bfa434a8c422874cfd"
+    },
+    "pages/fullcalendar-io/docs/validRange-md.md": {
+      "url": "https://fullcalendar.io/docs/validRange.md",
+      "sha256": "94360866592a259695f3dcd6a900465591ab4b2141c7eefdcf54af25210905f9"
+    },
+    "pages/fullcalendar-io/docs/vanilla-js-md.md": {
+      "url": "https://fullcalendar.io/docs/vanilla-js.md",
+      "sha256": "6b0d9312227b8e7bfa46fe53aa83d90840c23b1218f76d0158924689a7b6aa07"
+    },
+    "pages/fullcalendar-io/docs/view-api-md.md": {
+      "url": "https://fullcalendar.io/docs/view-api.md",
+      "sha256": "9ad1b91a5efa9ae1fb611c7046fdda27a11f3491397544b77d9288c3df74fe21"
+    },
+    "pages/fullcalendar-io/docs/view-object-md.md": {
+      "url": "https://fullcalendar.io/docs/view-object.md",
+      "sha256": "83000a2f369d67f6ea12c78915342d846af8c90c4ee22d796877cca75751e093"
+    },
+    "pages/fullcalendar-io/docs/view-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/view-render-hooks.md",
+      "sha256": "15f2ba19875494b092cc9157c302991b78f06e56f8722a8a51725f5d3a176004"
+    },
+    "pages/fullcalendar-io/docs/view-specific-options-md.md": {
+      "url": "https://fullcalendar.io/docs/view-specific-options.md",
+      "sha256": "e397403d077589d67b01d2dd13fff0283f8521591c89fde063bb28f5087e4651"
+    },
+    "pages/fullcalendar-io/docs/virtual-rendering-md.md": {
+      "url": "https://fullcalendar.io/docs/virtual-rendering.md",
+      "sha256": "69dbd0af646d5946430044465c6be618a02622324401190a6b8c370138b3b445"
+    },
+    "pages/fullcalendar-io/docs/virtualization-md.md": {
+      "url": "https://fullcalendar.io/docs/virtualization.md",
+      "sha256": "07b747cace85fa3256fac3f96d73a1d344c36bc0d560a33c24233dcb48e1602e"
+    },
+    "pages/fullcalendar-io/docs/visibleRange-md.md": {
+      "url": "https://fullcalendar.io/docs/visibleRange.md",
+      "sha256": "7356a6a77a23235d3ae2a9ff370e88d2cd1b360baa8a5755b191e97f9529c61a"
+    },
+    "pages/fullcalendar-io/docs/web-component-md.md": {
+      "url": "https://fullcalendar.io/docs/web-component.md",
+      "sha256": "bd265eeefb1aa1d839fbe3e7446d5c60a7f5c0b748e4546fe4143e299c943530"
+    },
+    "pages/fullcalendar-io/docs/week-number-header-render-hooks-md.md": {
+      "url": "https://fullcalendar.io/docs/week-number-header-render-hooks.md",
+      "sha256": "cdfea589d5e58899519845238c8f687808631aaefe7fc70b00ab4eea538961e3"
+    },
+    "pages/fullcalendar-io/docs/week-numbers-md.md": {
+      "url": "https://fullcalendar.io/docs/week-numbers.md",
+      "sha256": "19acb866c5c0b688a6be375524270bb84b52e7db494b0b86e4275f536b0132c4"
+    },
+    "pages/fullcalendar-io/docs/weekends-md.md": {
+      "url": "https://fullcalendar.io/docs/weekends.md",
+      "sha256": "72d311cb8ea07c1f7c5391a9a712e48530fac6c83fc7db40224235c2d7208342"
+    },
+    "pages/fullcalendar-io/docs/weekNumberCalculation-md.md": {
+      "url": "https://fullcalendar.io/docs/weekNumberCalculation.md",
+      "sha256": "9282e0b4271d9021c1be151d560c041dd33dfcaedf2cd62001edb182eeb9c08e"
+    },
+    "pages/fullcalendar-io/docs/weekNumberFormat-md.md": {
+      "url": "https://fullcalendar.io/docs/weekNumberFormat.md",
+      "sha256": "40943ef3c80887b4d2c877ed0d6c2cb33c55b7be6ba162ca4dc33d68493c0d04"
+    },
+    "pages/fullcalendar-io/docs/weekNumbers-md.md": {
+      "url": "https://fullcalendar.io/docs/weekNumbers.md",
+      "sha256": "e673ff0203969eaad23a489dc43f02c4e13ae1df6c125655956f2a35f2f03aaf"
+    },
+    "pages/fullcalendar-io/docs/weekTextLong-md.md": {
+      "url": "https://fullcalendar.io/docs/weekTextLong.md",
+      "sha256": "7b1d086cc6f44fc644441eb3e4befb01301bc6699a0b9e158363525ec1038748"
+    },
+    "pages/fullcalendar-io/docs/weekTextShort-md.md": {
+      "url": "https://fullcalendar.io/docs/weekTextShort.md",
+      "sha256": "8b660fa7c9077b58e8587757c89d5fbc92adbe58f850fa19abd5dd49ea9397e0"
+    },
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/CHANGELOG.md",
+      "sha256": "fd8a85d0170f159e0d7989e717e5fffa1baaffbd68aaa8495d91cc88f0ddf6a2"
+    },
+    "repo/LICENSE.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/LICENSE.md",
+      "sha256": "000882c713ee4c9729c7eeafbebb04a98a633517c2e95f1258fc488853124df3"
+    },
+    "repo/packages/core-types/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/core-types/README.md",
+      "sha256": "099b18109fa277d0406ff61fc0eba7b303131e96a2268a433d9da9c6777ba64e"
+    },
+    "repo/packages/format-luxon3/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/format-luxon3/README.md",
+      "sha256": "8a759db035846aba391698048ed0727ee39ca32c871840e954531945ebbb37e8"
+    },
+    "repo/packages/format-moment/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/format-moment/README.md",
+      "sha256": "7528ceac4fd8bcf5f54d9c61bc1ab0b8bbcc8820ca40e7540e2c93b07078242a"
+    },
+    "repo/packages/headless-calendar/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/headless-calendar/README.md",
+      "sha256": "95169536c1a33c06ad001b0613530d3a5dde9c41dd315911d985cf5cba7522ec"
+    },
+    "repo/packages/icalendar/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/icalendar/README.md",
+      "sha256": "ebff55d0e7941a2da7a4ece6031bfad7c0689f0d887392b119cbfd152453bff1"
+    },
+    "repo/packages/rrule/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/rrule/README.md",
+      "sha256": "3075154ca197d1af829430b0d02627d69f27eea0112d99633340122d12324815"
+    },
+    "repo/packages/vanilla/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/README.md",
+      "sha256": "8b2e72511b598ec97d3ca2ce1d628f0be3c18a29997ec762c57b2271a41e6da9"
+    },
+    "repo/packages/vanilla/src/all.global.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/all.global.ts",
+      "sha256": "dddc22472243c1ebe3f6799d2b9217f551e44f1d2716b8a5f122d861661b5d3f"
+    },
+    "repo/packages/vanilla/src/all.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/all.ts",
+      "sha256": "ce1993c11fffb97efdfe07f9837b5e3db7821df2719adf1b3476f158eab4153d"
+    },
+    "repo/packages/vanilla/src/Calendar.tsx": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/Calendar.tsx",
+      "sha256": "6f7c34536862235e77fc048887362953d90cd261d66207f8fcf54ea99e204c48"
+    },
+    "repo/packages/vanilla/src/daygrid.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/daygrid.ts",
+      "sha256": "7741d7ecb64e8a94d76ae77f3a8c622e512e366a208c53e8d7b817a36f25a579"
+    },
+    "repo/packages/vanilla/src/index.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/index.ts",
+      "sha256": "e08cf02418b876fe265c3739b07e83370a3e625d0fd1e45be0a80c27de62b07a"
+    },
+    "repo/packages/vanilla/src/interaction.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/interaction.ts",
+      "sha256": "69439b85dffbb435dafbe8d3962c39cdf64eefafba4cff237148f20d84e729c8"
+    },
+    "repo/packages/vanilla/src/list.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/list.ts",
+      "sha256": "8240ee4b2edf01d9accf71c3d7382fe2032fcbd2b408703b23a19423df3f09ac"
+    },
+    "repo/packages/vanilla/src/locales-all.global.js.tpl": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/locales-all.global.js.tpl",
+      "sha256": "23339b8853c2b2b917519885a9f08d1d4ec96dcb5fd9e2f20b5bd00495b3013b"
+    },
+    "repo/packages/vanilla/src/locales-all.js.tpl": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/locales-all.js.tpl",
+      "sha256": "d9127a69ed4acad757ff0ce4585af1a9f8e4fe16db401d062552148bdce36dc3"
+    },
+    "repo/packages/vanilla/src/locales-all.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/locales-all.ts",
+      "sha256": "d04b7db41185dfb6006d5b151295a7008fe6281a804bd418faa487eba520ecf2"
+    },
+    "repo/packages/vanilla/src/locales/locale.global.js.tpl": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/locales/locale.global.js.tpl",
+      "sha256": "acd7ef69d61482efc09c6bb2356869baa899298980fb916e4e478aadcdb7ceb4"
+    },
+    "repo/packages/vanilla/src/locales/locale.js.tpl": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/locales/locale.js.tpl",
+      "sha256": "bf5c72ead002650a617f82dbc7f7e565cd10f285726b435778505085bf032f25"
+    },
+    "repo/packages/vanilla/src/locales/locale.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/locales/locale.ts",
+      "sha256": "edf90080ba092ad0cdf982c897d4129ede9287aa660e8d9e399daae5766da4fd"
+    },
+    "repo/packages/vanilla/src/multimonth.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/multimonth.ts",
+      "sha256": "de7516bc823d8b2a2e30e8a4b1b616691a89f76a4526c815d3d76754cba0414d"
+    },
+    "repo/packages/vanilla/src/preact.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/preact.ts",
+      "sha256": "1f0fe4e8f27c82227a4fc0878dcc92706025528cc56b60ac0939e235af0d1f33"
+    },
+    "repo/packages/vanilla/src/protected-api.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/protected-api.ts",
+      "sha256": "80b02f86e121f5ee13c2f4c990f83b0033fc899c5c64a989ff747fa6b8ee311d"
+    },
+    "repo/packages/vanilla/src/protected-styles.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/protected-styles.ts",
+      "sha256": "bc8d9038709a746bcc6d41039e01df3c1a6cc78d22fd718c04f9b6f2b9ee324c"
+    },
+    "repo/packages/vanilla/src/public-api.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/public-api.ts",
+      "sha256": "7d8eda14ed52b722ff1ad82426548a62af3bae8d84a673079e5e1dec390e3360"
+    },
+    "repo/packages/vanilla/src/public-components.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/public-components.ts",
+      "sha256": "02de3da25a649ef4774d6c5c9a37604a1f00ac948243bf22efb94f200a2654ce"
+    },
+    "repo/packages/vanilla/src/themes/breezy/global.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/breezy/global.ts",
+      "sha256": "47417568b78fbd2d51a520f99a9d3d59f9f295a4a88f446528ddd689e5b654eb"
+    },
+    "repo/packages/vanilla/src/themes/breezy/index.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/breezy/index.ts",
+      "sha256": "4551b8aed7fede2759c62441125cadf7ce1e072eae98edd0752a152717044906"
+    },
+    "repo/packages/vanilla/src/themes/classic/global.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/classic/global.ts",
+      "sha256": "0728c299f4ea7ab04410f66f32daadf20629e2e43c49bed9fb28ca9e53ac4bdf"
+    },
+    "repo/packages/vanilla/src/themes/classic/index.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/classic/index.ts",
+      "sha256": "0d62297a3f650aaf1d0e7f99c7e40e9c10de3e46ad46e0592b4f75869b758837"
+    },
+    "repo/packages/vanilla/src/themes/forma/global.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/forma/global.ts",
+      "sha256": "c5ff38b52dc2a495ac51820ee35d2ba941911aed6da5984b537862941bb3e5cf"
+    },
+    "repo/packages/vanilla/src/themes/forma/index.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/forma/index.ts",
+      "sha256": "0e2054facb54d01c78011cc21236dbcc588e7a9a29f289ebc1fc95188efb4dcf"
+    },
+    "repo/packages/vanilla/src/themes/monarch/global.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/monarch/global.ts",
+      "sha256": "32ebd81f8a09d7bc5bfaf81fafd569c4239254fb64013e603242e8517ac28569"
+    },
+    "repo/packages/vanilla/src/themes/monarch/index.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/monarch/index.ts",
+      "sha256": "df676edce0bdceb208ef655b1027618faf9db6a5b30e00bbe5e3a305c4f94036"
+    },
+    "repo/packages/vanilla/src/themes/pulse/global.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/pulse/global.ts",
+      "sha256": "1860f8b6e6befc06fae31e9bfa23e896059bcb8804dd3e50eb409178107405a1"
+    },
+    "repo/packages/vanilla/src/themes/pulse/index.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/themes/pulse/index.ts",
+      "sha256": "b112587e1acf1e149213e70c61ec1100fbf8a86170b6e116c13923559217ae63"
+    },
+    "repo/packages/vanilla/src/timegrid.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/timegrid.ts",
+      "sha256": "e5b4866034d56bad0ad475b9c19abaf8b349af0ff76640203a5577d1faf2a496"
+    },
+    "repo/packages/vanilla/src/vdom-config.ts": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/vanilla/src/vdom-config.ts",
+      "sha256": "1f260478ef812b91c5098a06c3ebfc2549c6bb6c22a75bc2836cf2f0b843924e"
+    },
+    "repo/packages/web-component/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/packages/web-component/README.md",
+      "sha256": "10daac682f6a9f8ba467a39a3f3aacd60ace2816fd47d4e5b86c49ddd7bc664d"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/fullcalendar/fullcalendar/blob/82a373d1e6d9fa6e97d73e44924b54f7ecb4f985/README.md",
+      "sha256": "f7b473014333c8840f94c7ab7fcb8af506881b810d0eadd83cfdd50d12568cf9"
+    }
+  }
+}

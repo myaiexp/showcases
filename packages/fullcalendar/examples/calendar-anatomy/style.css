@@ -1,0 +1,8 @@
+/* Calendar Anatomy: the outline the chosen class-name prop adds */
+[data-example='fullcalendar/calendar-anatomy'] {
+  .anatomy-hl {
+    outline: 2px solid #facc15;
+    outline-offset: -2px;
+    background-color: rgb(250 204 21 / 0.14);
+  }
+}

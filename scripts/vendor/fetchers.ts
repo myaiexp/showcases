@@ -76,18 +76,44 @@ interface TfishEnvelope {
   errors?: { url: string; error: string }[];
 }
 
-/** Fetches pages as markdown through tfish, 10 per call (tfish's per-call limit). */
-export function fetchPages(urls: readonly string[]): FetchedPage[] {
+/** A URL whose path names a plain-text file: a site's raw markdown copy of a page, or llms.txt. */
+export const isTextUrl = (url: string): boolean => /\.(md|markdown|txt)$/i.test(new URL(url).pathname);
+
+/**
+ * Fetches pages as markdown. Text URLs (`.md`, `.txt`) are stored as served: tfish treats
+ * them as HTML and loses whatever an HTML snippet in a code fence swallows (a page's whole
+ * first half, on fullcalendar.io). A text URL answered with HTML falls back to tfish. The
+ * rest go through tfish, 10 per call (its per-call limit).
+ */
+export async function fetchPages(urls: readonly string[]): Promise<FetchedPage[]> {
+  for (const url of urls) if (!/^https?:\/\//.test(url)) throw new Error(`not an http(s) URL: ${url}`);
   const pages: FetchedPage[] = [];
-  for (let i = 0; i < urls.length; i += 10) {
-    const batch = urls.slice(i, i + 10);
-    for (const url of batch) if (!/^https?:\/\//.test(url)) throw new Error(`not an http(s) URL: ${url}`);
+  const viaTfish: string[] = [];
+  for (const url of urls) {
+    const page = isTextUrl(url) ? await fetchText(url) : null;
+    if (page) pages.push(page);
+    else viaTfish.push(url);
+  }
+  if (pages.length) console.log(`  fetched ${pages.length} text pages as served`);
+  for (let i = 0; i < viaTfish.length; i += 10) {
+    const batch = viaTfish.slice(i, i + 10);
     const env = JSON.parse(tfishFetch(batch)) as TfishEnvelope;
     for (const err of env.errors ?? []) console.warn(`  ! ${err.url}: ${err.error}`);
     for (const r of env.results) pages.push({ url: r.url, markdown: r.text });
-    console.log(`  fetched ${Math.min(i + 10, urls.length)}/${urls.length}`);
+    console.log(`  fetched ${Math.min(i + 10, viaTfish.length)}/${viaTfish.length} through tfish`);
   }
   return pages;
+}
+
+/** One text page as served, or null when it fails or turns out to be HTML (then tfish reads it). */
+async function fetchText(url: string): Promise<FetchedPage | null> {
+  const res = await fetch(url, { headers: { 'user-agent': 'showcases-vendor-docs' } });
+  const type = res.headers.get('content-type') ?? '';
+  if (!res.ok || /html/i.test(type)) {
+    console.warn(`  ! ${url}: ${res.ok ? `served as ${type}` : `HTTP ${res.status}`}, falling back to tfish`);
+    return null;
+  }
+  return { url, markdown: (await res.text()).trimEnd() };
 }
 
 const RATE_LIMITED = /\b429\b|RATE_LIMIT/;

@@ -345,3 +345,14 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   fails requests, non-`blob:`/`data:` `url`s, bare timers/rAF, listeners without a signal, a `bb.generate` without
   `bindto` or outside `stage.own`, missing resolver calls, theme CSS imports, and canvas, themed or defaults examples
   outside a frame.
+- FullCalendar (`fullcalendar` v7, with `@fullcalendar/rrule` and `@fullcalendar/icalendar`; Premium resource and timeline
+  views stay out): build on `packages/fullcalendar/shared/stage.ts` (`createStage`; traps in `shared/traps.md`), which holds
+  no FullCalendar code: each example writes its own `stage.own(new Calendar(stage.root, { ...stage.options, plugins: [<theme>,
+  <views>] }))`, imports its theme's `theme.css` and calls `render()`. `shared/setup.ts` loads `skeleton.css` and each stock
+  theme's default palette page-wide (popovers and drag mirrors are appended to `<body>`, so a palette has to reach it);
+  any other palette declares the same `:root` variables, so it is imported `?inline` and scoped with `stage.palette(css)`.
+  Cards draw the calendar at twice the card size and scale it by 0.5, and show interaction through the API on a timer.
+  `test/fullcalendar-offline.test.ts` fails requests, URLs other than example.com link targets and `blob:` feeds, Google
+  Calendar sources, bare timers/rAF, listeners without a signal, a `new Calendar`/`Draggable` outside `stage.own`, a
+  calendar without `...stage.options`, a theme plugin without its `theme.css`, palette or skeleton CSS imports,
+  `globalPlugins`/`globalLocales`, `global.js` builds, and `{ html }` content built from anything but a literal.

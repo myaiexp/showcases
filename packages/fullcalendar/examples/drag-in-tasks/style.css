@@ -1,0 +1,15 @@
+/* Drag In Tasks: backlog chips coloured by task */
+[data-example='fullcalendar/drag-in-tasks'] {
+  .task {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 4px solid var(--task);
+    background: color-mix(in srgb, var(--task) 18%, #1b1e27);
+    color: #eef0f5;
+    cursor: grab;
+    user-select: none;
+  }
+  .task.done {
+    opacity: 0.3;
+  }
+}
