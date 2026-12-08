@@ -1,0 +1,4 @@
+/* Hash Navigation Links: frame host (the slider is styled inside the iframe) */
+[data-example='swiper/hash-navigation-links'] {
+  .sw-frame { border: 0; }
+}

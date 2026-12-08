@@ -1,0 +1,34 @@
+/* Pagination Progress Bar: styles, nested under this example's selector */
+[data-example='swiper/pagination-progressbar'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .swiper {
+    --swiper-pagination-progressbar-bg-color: rgb(255 255 255 / 0.25);
+  }
+}

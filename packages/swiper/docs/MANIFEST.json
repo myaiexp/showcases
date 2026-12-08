@@ -1,0 +1,706 @@
+{
+  "fetched": "2026-12-08T18:12:29.127Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/nolimits4web/Swiper",
+      "ref": "v14.5.0",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
+        "src/*.ts",
+        "src/types",
+        "src/core",
+        "src/modules",
+        "src/shared",
+        "src/components-shared",
+        "src/copy"
+      ],
+      "commit": "34cb13c712aa3061651ce0056a73cfb29288ffa2"
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/nolimits4web/swiper-website",
+      "ref": "076ffbcb45d5ee23e6f47668fb0f98275132da9f",
+      "paths": [
+        "src/pages/get-started.mdx",
+        "src/pages/swiper-api.mdx",
+        "src/pages/element.mdx",
+        "src/pages/migration-guide-v9.mdx",
+        "src/pages/migration-guide-v10.mdx",
+        "src/pages/migration-guide-v11.mdx",
+        "src/pages/blog/swiper-v14.mdx",
+        "src/pages/blog/swiper-v12.mdx",
+        "src/pages/blog/swiper-v11-back-to-basics.mdx",
+        "src/pages/blog/swiper-v10.mdx",
+        "src/pages/blog/slide-slots-in-v10-1-0.mdx",
+        "build/api",
+        "build/build-api.mjs"
+      ],
+      "commit": "076ffbcb45d5ee23e6f47668fb0f98275132da9f"
+    }
+  ],
+  "files": {
+    "repo/build/api/build-events.mjs": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/build/api/build-events.mjs",
+      "sha256": "6005bbb56bb7c3339ec0c4112623c3fd15356ed679e0a3d8d354376d81d29e5c"
+    },
+    "repo/build/api/build-methods.mjs": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/build/api/build-methods.mjs",
+      "sha256": "3a20e7310bf2cf5ac4c0a961146c7587ef89088af51cfb1ed9dc37d954800c5b"
+    },
+    "repo/build/api/build-options.mjs": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/build/api/build-options.mjs",
+      "sha256": "cca3f8c0436300439f54d3d821d5d81c29d91c19b425cf4aa80e4ff938de3b59"
+    },
+    "repo/build/api/description.mjs": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/build/api/description.mjs",
+      "sha256": "a72f4b625dbeeaa7a34921d5d0b6d948b1b40ea69c75f56ad054aa17c6bbc3db"
+    },
+    "repo/build/build-api.mjs": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/build/build-api.mjs",
+      "sha256": "f5f2fb671c71868a157ed96a552f7f3e26e729a2087c72d15af85c4a1fa4c0d5"
+    },
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/CHANGELOG.md",
+      "sha256": "6555c9583eadff8f96a8b759f1f71ec63ee3fa19e7711453028dacba13229d1b"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/LICENSE",
+      "sha256": "99f08e3e3ee0799fe1488fcbcb41dc933b14873e9556693209daf9e1007601d6"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/README.md",
+      "sha256": "c645a95291a047b8d22c2025b662cd681c4b758b74421656b791d062af38e5a5"
+    },
+    "repo/src/components-shared/get-changed-params.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/get-changed-params.ts",
+      "sha256": "865b7c66ec777fcbe0e1f8e33b7301ff71c02e4b19a59bdddca33b17e1dcd8d9"
+    },
+    "repo/src/components-shared/get-element-params.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/get-element-params.ts",
+      "sha256": "ccbb53163094ba4f8ffb32e77d98e2807b3ac5c5d6b27c59741377a4eb2af2d4"
+    },
+    "repo/src/components-shared/get-params.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/get-params.ts",
+      "sha256": "c5db0d86f92c6eec610d640ddcbfa31a7ed33b615746af9906a62ef8e0a63cfc"
+    },
+    "repo/src/components-shared/mount-swiper.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/mount-swiper.ts",
+      "sha256": "f6404f8cf6dbacfbc80e07089207dd6ba37b130191acdd2e4c1acfd9c098a916"
+    },
+    "repo/src/components-shared/params-list.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/params-list.ts",
+      "sha256": "4a80ed84db71516206a8f5aea1173326bb401ce0708fc95c50ec31802f706ddb"
+    },
+    "repo/src/components-shared/update-on-virtual-data.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/update-on-virtual-data.ts",
+      "sha256": "d7f97368b877d80d0fb5add2ff838cd087b710b68099cb676dc27da4397e4ca7"
+    },
+    "repo/src/components-shared/update-swiper.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/update-swiper.ts",
+      "sha256": "f9bc4205caa99032666c6543b62f12b6496e7496f8242122c0a1ab58a66a0ed6"
+    },
+    "repo/src/components-shared/utils.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/components-shared/utils.ts",
+      "sha256": "c19d54310b6142643e244d74b2baa4f1bb8e992e6f129cdf48cf0c818d8661e6"
+    },
+    "repo/src/copy/LICENSE": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/copy/LICENSE",
+      "sha256": "99f08e3e3ee0799fe1488fcbcb41dc933b14873e9556693209daf9e1007601d6"
+    },
+    "repo/src/copy/package.json": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/copy/package.json",
+      "sha256": "8060ae34225a1ed13348dd3ea22ab6fab0af070cbb4672e6e8743121e82deaed"
+    },
+    "repo/src/copy/README.md": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/copy/README.md",
+      "sha256": "63ba5f7ffe03809a6a455a845320a63f6f6de24d0f980926308e7220e948bd95"
+    },
+    "repo/src/core/breakpoints/getBreakpoint.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/breakpoints/getBreakpoint.ts",
+      "sha256": "68faf584e3242fe31f81d464bb1d9ad209a7e1e4559ab5cc65dfca2fa02b6db6"
+    },
+    "repo/src/core/breakpoints/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/breakpoints/index.ts",
+      "sha256": "2b56f885d324274a66fd95cfe316a1897d6b7d1252b8dff6cbf6375c1414c5a9"
+    },
+    "repo/src/core/breakpoints/setBreakpoint.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/breakpoints/setBreakpoint.ts",
+      "sha256": "ba5232ee93359da1133f50be425136b9e98eb717821a0d886435b4cf2046bda9"
+    },
+    "repo/src/core/check-overflow/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/check-overflow/index.ts",
+      "sha256": "b7e0afaf425bcf86eb8ab568dad7d90bb50ea03c5c83c560045ff187563517d9"
+    },
+    "repo/src/core/classes/addClasses.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/classes/addClasses.ts",
+      "sha256": "3c3fd1fb6b339e12e59f53f10620f93613bda75417ca49a7d00837c64cb2a0fd"
+    },
+    "repo/src/core/classes/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/classes/index.ts",
+      "sha256": "0ad621cbb2feb5568d210c88c0a3053e09e430a3cd82ff81dbacd5ebd34b9b23"
+    },
+    "repo/src/core/classes/removeClasses.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/classes/removeClasses.ts",
+      "sha256": "08f6cef201c6543293402692bcd45bd3057350c023625fa3dce1288bcca3dfc4"
+    },
+    "repo/src/core/core.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/core.ts",
+      "sha256": "08cbc00cf0aee27770a5dac375553428bda18639a3c7550a8e3cc084e649e150"
+    },
+    "repo/src/core/defaults.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/defaults.ts",
+      "sha256": "fa4bd9c89ad2ddd622680d139e17ee58c16622529763d78393a78b57a5ae3e2b"
+    },
+    "repo/src/core/events-emitter.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events-emitter.ts",
+      "sha256": "082c76d772c957852a271d209f8b565cb8468f19d55cf84e7926f9aeb7e32f58"
+    },
+    "repo/src/core/events/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/index.ts",
+      "sha256": "6a3d00e15437f55346b66b9db9c2132d25a0254abcb8739c8aaf6c52173e9125"
+    },
+    "repo/src/core/events/onClick.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onClick.ts",
+      "sha256": "54ac0046aac1ac5d7ee0b5d52382434b09a0a3b0030a2876729904bf6674a5ec"
+    },
+    "repo/src/core/events/onDocumentTouchStart.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onDocumentTouchStart.ts",
+      "sha256": "8a1ac45d8906af9f537a602e5e439c3048eece47c31fe59229d5e063c046fd85"
+    },
+    "repo/src/core/events/onLoad.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onLoad.ts",
+      "sha256": "631abcb2f07d80b2c96714ddc6fb6898684db705dc3b98ef70c2c3e52e07d25a"
+    },
+    "repo/src/core/events/onResize.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onResize.ts",
+      "sha256": "4d682ec66fd6e5010ba267d28347241c081f31815a4ffbddef68aebc70aa7467"
+    },
+    "repo/src/core/events/onScroll.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onScroll.ts",
+      "sha256": "916d3170dc4125897b04482d10fa149e7c5be44a65c4f96c3bbd75c9197d7dee"
+    },
+    "repo/src/core/events/onTouchEnd.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onTouchEnd.ts",
+      "sha256": "39cca0fd0be30f957f00afe0f4d637124190defcd75a2108614981c564f4827e"
+    },
+    "repo/src/core/events/onTouchMove.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onTouchMove.ts",
+      "sha256": "a178f88b431346dbd17c2e0973c3f94685f0e9c1f29767e87f03f423c0f38526"
+    },
+    "repo/src/core/events/onTouchStart.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/events/onTouchStart.ts",
+      "sha256": "a7142098c8add4514f2ce0467d039d588969c6b8b3745538b9928bf65d4f56a7"
+    },
+    "repo/src/core/grab-cursor/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/grab-cursor/index.ts",
+      "sha256": "135f42d7de45a66da011ebcb1ba087556c5524f7ec22f5c075701f7b533b7090"
+    },
+    "repo/src/core/grab-cursor/setGrabCursor.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/grab-cursor/setGrabCursor.ts",
+      "sha256": "1cd965935d0caca94417353596504b8f0d58b9d5e5b095a85a24bee53fa6b58c"
+    },
+    "repo/src/core/grab-cursor/unsetGrabCursor.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/grab-cursor/unsetGrabCursor.ts",
+      "sha256": "b0e42ac7d16d6fa6c0beb0b77caca8a80e02485064e694f39b4a9f4d55a80930"
+    },
+    "repo/src/core/loop/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/loop/index.ts",
+      "sha256": "b489eeee049e5c9b5d649ed934f9398d6382b6eef909b8ca012d80c78bb336e9"
+    },
+    "repo/src/core/loop/loopCreate.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/loop/loopCreate.ts",
+      "sha256": "f68a62d655b56e889d6757ac598f38343197dd17c1c24c6100bfd6515f8fa6ad"
+    },
+    "repo/src/core/loop/loopDestroy.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/loop/loopDestroy.ts",
+      "sha256": "9acfd6d10a1c927620c0288d52361286e8bdb8ddd297b7de26d8e71a8036aaaf"
+    },
+    "repo/src/core/loop/loopFix.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/loop/loopFix.ts",
+      "sha256": "56a881f4f9c7c54934a2379e3d789e21012b084a1faf673d446f554b4d521d39"
+    },
+    "repo/src/core/moduleExtendParams.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/moduleExtendParams.ts",
+      "sha256": "a9f4ff339883c7acb4d8f2cc0d4227854436cea4bdac44803a5964d7879cbfea"
+    },
+    "repo/src/core/modules/observer/observer.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/modules/observer/observer.ts",
+      "sha256": "86d4cbd5f3c368b39f7d9667f9d9b80ec382ad8794659e08ba2c8fe6bc88f055"
+    },
+    "repo/src/core/modules/resize/resize.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/modules/resize/resize.ts",
+      "sha256": "a36f19f8a77ea22cf344ab6ef118d2c0bc5ac46dae8d0474d9dc037da88359ef"
+    },
+    "repo/src/core/slide/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/index.ts",
+      "sha256": "9ec937447150cba12f961b1af0944519b6f936d01a1a35a073e5bf7752bf6014"
+    },
+    "repo/src/core/slide/slideNext.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/slideNext.ts",
+      "sha256": "3abec2fe4aabcc302a272a7026936ac9e0b489b244882f050834877fb977f51d"
+    },
+    "repo/src/core/slide/slidePrev.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/slidePrev.ts",
+      "sha256": "8ad3f8794e7a3dc455207174edd1af7ac9b3f498ea36efcf2ca908fd652a4014"
+    },
+    "repo/src/core/slide/slideReset.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/slideReset.ts",
+      "sha256": "8034d10c161a78b5b8d39197db9a54ad2db9e04bdacfa7327d2a1829df7c8dbb"
+    },
+    "repo/src/core/slide/slideTo.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/slideTo.ts",
+      "sha256": "207a8ad76e80e0cd795054bb1fb7f2331f9ee71097ac0c351d7f40724d711daf"
+    },
+    "repo/src/core/slide/slideToClickedSlide.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/slideToClickedSlide.ts",
+      "sha256": "8301d23d564d74d69829feb467bda4c67c9b9e7de604a6f74b86d6e3565e0ea2"
+    },
+    "repo/src/core/slide/slideToClosest.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/slideToClosest.ts",
+      "sha256": "1d5e3cff7ce41aa967cff5f14c0210568014901e581298138233621aed6d9fd8"
+    },
+    "repo/src/core/slide/slideToLoop.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/slide/slideToLoop.ts",
+      "sha256": "8ae625ad1e0e22db1dffccb1d93cc53d275f6ecdea2aabe9d6b0841c83bd5393"
+    },
+    "repo/src/core/transition/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/transition/index.ts",
+      "sha256": "e35e9f3ceace36a7afdb45cadc59f3c262ab46b7b0563c6b12814ea30ea1c734"
+    },
+    "repo/src/core/transition/setTransition.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/transition/setTransition.ts",
+      "sha256": "da65242b7e086c543539f8c23abd2a8d99f0fd07c2cd98c470ff284e760ff9d0"
+    },
+    "repo/src/core/transition/transitionEmit.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/transition/transitionEmit.ts",
+      "sha256": "9d2946b9e0654efea1e8da33d0e2ec0085655deb02587005a0af62bf825885e8"
+    },
+    "repo/src/core/transition/transitionEnd.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/transition/transitionEnd.ts",
+      "sha256": "1ce0bfa0bd8dd9364e2df3fed1a21df5113909c887ccf2cff138759741303874"
+    },
+    "repo/src/core/transition/transitionStart.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/transition/transitionStart.ts",
+      "sha256": "6c7cdf54b6d654398a600bd910197a8e3a85c51e437b8617d15049fa08511fa4"
+    },
+    "repo/src/core/translate/getTranslate.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/translate/getTranslate.ts",
+      "sha256": "3f8b563a137c1e8a7b8a435d50873f201e571e6874add062ef286d8abc643d5d"
+    },
+    "repo/src/core/translate/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/translate/index.ts",
+      "sha256": "19bf3044c9c2d2defb68a66fac90d7c5c3e9439930ce4417b5cc3129c0d2f60e"
+    },
+    "repo/src/core/translate/maxTranslate.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/translate/maxTranslate.ts",
+      "sha256": "86ce28ef737f0b5e05e47ba24fc83d580b8e87832b1e799703033a0687cf6641"
+    },
+    "repo/src/core/translate/minTranslate.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/translate/minTranslate.ts",
+      "sha256": "45ce2c6fda960240853d9e4fc643ed10bd13081c6271dc106d93337efadfe445"
+    },
+    "repo/src/core/translate/setTranslate.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/translate/setTranslate.ts",
+      "sha256": "b1e30168cfe7ff476e860ebd2c9fde1ee6727d115cd532ee16b4b1a02c5606f5"
+    },
+    "repo/src/core/translate/translateTo.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/translate/translateTo.ts",
+      "sha256": "021c07b7ca0fcc4a28eb921ec274a3b6c5d44eaf57e823e38f741b44f62d5fe3"
+    },
+    "repo/src/core/update/index.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/index.ts",
+      "sha256": "328b24461770eabe80d6dffbccc4cf30d00147512f8486a26572e4fadf29c296"
+    },
+    "repo/src/core/update/updateActiveIndex.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateActiveIndex.ts",
+      "sha256": "2b49ff63e3fe1b0160dd1889f25944f36175ab9862ef243d6ef1485b86620d65"
+    },
+    "repo/src/core/update/updateAutoHeight.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateAutoHeight.ts",
+      "sha256": "63dcf762f5a04a5e74b2dac7fcb3aa76c01c0337a46b552e074bdbc77a64aab5"
+    },
+    "repo/src/core/update/updateClickedSlide.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateClickedSlide.ts",
+      "sha256": "c50a1d55764ed185b4ef270343cbd9be81e5f40c7e7e06e2644fa5b37c3d124a"
+    },
+    "repo/src/core/update/updateProgress.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateProgress.ts",
+      "sha256": "8b41dfbbfe68d6a31fbcae4005e602a2640509650258a1ed5f824212c6f58338"
+    },
+    "repo/src/core/update/updateSize.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateSize.ts",
+      "sha256": "c5c0dec5aad3799374d3637c6f162e44222214be706570e3538d95269076069d"
+    },
+    "repo/src/core/update/updateSlides.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateSlides.ts",
+      "sha256": "e0783b2843de295cabc251a3a4ce24ff3e96800dc3ef055b0616faefb0252cce"
+    },
+    "repo/src/core/update/updateSlidesClasses.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateSlidesClasses.ts",
+      "sha256": "e0ebb6654ff3860198c7b2690e1cefa3290253b2a1d78096d302369c83e47b6a"
+    },
+    "repo/src/core/update/updateSlidesOffset.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateSlidesOffset.ts",
+      "sha256": "e93dd21a89d8b643fce13938f199d149a5c6f3c6204532b63362ade80d358258"
+    },
+    "repo/src/core/update/updateSlidesProgress.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/core/update/updateSlidesProgress.ts",
+      "sha256": "07b4cab0fae634b25a59eef32272713a363d8aea826ec39f218628dcaa7f0e8a"
+    },
+    "repo/src/modules/a11y/a11y.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/a11y/a11y.css",
+      "sha256": "fc973ceb8529bde5089d261918d1d230b6617f79aede07a9c7377451a4490663"
+    },
+    "repo/src/modules/a11y/a11y.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/a11y/a11y.ts",
+      "sha256": "1e79cca07ce3f824dc9b3eb4d4bb72921a60829cc7324c00eb84728ad449edd3"
+    },
+    "repo/src/modules/autoplay/autoplay.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/autoplay/autoplay.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/autoplay/autoplay.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/autoplay/autoplay.ts",
+      "sha256": "297eb2a2b6cdf43422225e3086007d60be25429b27555723748d9a5c76dc9853"
+    },
+    "repo/src/modules/controller/controller.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/controller/controller.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/controller/controller.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/controller/controller.ts",
+      "sha256": "ffdf01351c1adf65b587ecb8874b2f852b72b3d8d86459c232e984f37e213300"
+    },
+    "repo/src/modules/effect-cards/effect-cards.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-cards/effect-cards.css",
+      "sha256": "c1e48fca67d2d5227228d3ec73cdae6668e9896b5484dadb93bcc4c9a7989d7f"
+    },
+    "repo/src/modules/effect-cards/effect-cards.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-cards/effect-cards.ts",
+      "sha256": "f24c073fcd46a54f1694a4edbd6099babb2a458765dd1d2b4123f4eed168e82b"
+    },
+    "repo/src/modules/effect-coverflow/effect-coverflow.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-coverflow/effect-coverflow.css",
+      "sha256": "b1498e76eda52cac8fbfb6963d514a0dee68c22131d0b10a3ca1b8787ae99ce6"
+    },
+    "repo/src/modules/effect-coverflow/effect-coverflow.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-coverflow/effect-coverflow.ts",
+      "sha256": "3b34b9839239a4a95a958d6c6300eab4508aa3f92f3678a729319c334d543f44"
+    },
+    "repo/src/modules/effect-creative/effect-creative.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-creative/effect-creative.css",
+      "sha256": "5423b5dce8be851d1eae80294f442b974a4574da84351bc59fb11327eca8cb6f"
+    },
+    "repo/src/modules/effect-creative/effect-creative.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-creative/effect-creative.ts",
+      "sha256": "1f2df7c5b9abdaf2de43ff6d9c0092efd354ddcc533678e87325d623148c8fe2"
+    },
+    "repo/src/modules/effect-cube/effect-cube.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-cube/effect-cube.css",
+      "sha256": "a5548ea144c8cfa95760cc73b893d42d06e91c494437a6548c4dffc56ae73179"
+    },
+    "repo/src/modules/effect-cube/effect-cube.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-cube/effect-cube.ts",
+      "sha256": "6fa739b13ea0c762525bc24b9a950d9e74b8f8c6e1c2139bca91bfed2177e5fa"
+    },
+    "repo/src/modules/effect-fade/effect-fade.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-fade/effect-fade.css",
+      "sha256": "62cfd2e7d371d28551d31dee38efdc83cd4b009169be8794b50c4771061f99de"
+    },
+    "repo/src/modules/effect-fade/effect-fade.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-fade/effect-fade.ts",
+      "sha256": "6fa29a3a9c2483679554c7377fa98ea4126b5c0ea5b12469a9555d5a66106459"
+    },
+    "repo/src/modules/effect-flip/effect-flip.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-flip/effect-flip.css",
+      "sha256": "d3a02dd54f5d2cb72f8037c6e342280d5d195d8bc5913c1df6ea31bc26033fa1"
+    },
+    "repo/src/modules/effect-flip/effect-flip.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/effect-flip/effect-flip.ts",
+      "sha256": "e6677537d650538d7dfa6942b9da894d096b1b9fea649f24159a7099add7cbf9"
+    },
+    "repo/src/modules/free-mode/free-mode.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/free-mode/free-mode.css",
+      "sha256": "818de13672e4408c5a7b576e7ded21e02f0c0584bb2d8314539f5ef1c239f353"
+    },
+    "repo/src/modules/free-mode/free-mode.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/free-mode/free-mode.ts",
+      "sha256": "46a5d421f039ce54a4f42be3a458b3f9a682e2b5121f7e49c799674fbd08dd30"
+    },
+    "repo/src/modules/grid/grid.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/grid/grid.css",
+      "sha256": "4b82a4da0de62cd2364e0ba043e7ee1cf76792896dc937c48a653762efd6702a"
+    },
+    "repo/src/modules/grid/grid.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/grid/grid.ts",
+      "sha256": "0e2e16443826246689c3d27ec13fcfb6affaa1a87a2664e4d5e8399322b5ef2e"
+    },
+    "repo/src/modules/hash-navigation/hash-navigation.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/hash-navigation/hash-navigation.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/hash-navigation/hash-navigation.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/hash-navigation/hash-navigation.ts",
+      "sha256": "f543966c1fa9efe04e1634e4ca0f55eef84995331e1dedcb30cdc2eebcc550ff"
+    },
+    "repo/src/modules/history/history.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/history/history.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/history/history.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/history/history.ts",
+      "sha256": "583936e656a627fa75674c24f884c3fca3bbcfb055f58a2c175ee180df5adca6"
+    },
+    "repo/src/modules/keyboard/keyboard.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/keyboard/keyboard.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/keyboard/keyboard.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/keyboard/keyboard.ts",
+      "sha256": "82ffafb3f0cc0ad4e7c5bda921e3907f309214a28968c4ec69199f1f5821920a"
+    },
+    "repo/src/modules/manipulation/manipulation.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/manipulation/manipulation.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/manipulation/manipulation.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/manipulation/manipulation.ts",
+      "sha256": "d51f8a09d7d17a72482632813dc26cce783a16437143cbdf7db76185becead49"
+    },
+    "repo/src/modules/manipulation/methods/addSlide.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/manipulation/methods/addSlide.ts",
+      "sha256": "01c58285edc842f9bac986aa5d7ec18b911e142792213da9e57dcc2cefb11d7d"
+    },
+    "repo/src/modules/manipulation/methods/appendSlide.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/manipulation/methods/appendSlide.ts",
+      "sha256": "3817a76491f7fcb523187976024ba70e70935f8242cb5cb3b7af7c277a32ea86"
+    },
+    "repo/src/modules/manipulation/methods/prependSlide.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/manipulation/methods/prependSlide.ts",
+      "sha256": "027bd21d3de0bd2f420c0d11b706ee8753ebee0c5beff36b4a26693c55792168"
+    },
+    "repo/src/modules/manipulation/methods/removeAllSlides.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/manipulation/methods/removeAllSlides.ts",
+      "sha256": "21cf51334eea954673cc76950afb98ddc726ff8fb9a71f52c099e72afae546e2"
+    },
+    "repo/src/modules/manipulation/methods/removeSlide.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/manipulation/methods/removeSlide.ts",
+      "sha256": "009fba63fec21956dcac9accce45305fae187f6019ade52e73bc89be2722d372"
+    },
+    "repo/src/modules/mousewheel/mousewheel.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/mousewheel/mousewheel.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/mousewheel/mousewheel.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/mousewheel/mousewheel.ts",
+      "sha256": "fd77fb9c77f33501a351a32bb8f7d64796aa0c0ab234f5bb3358aa78869f9383"
+    },
+    "repo/src/modules/navigation/navigation.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/navigation/navigation.css",
+      "sha256": "7a69d23e622bede0f908892c8b0b11be090d4fc593c1f02bd138e9fc76ee2341"
+    },
+    "repo/src/modules/navigation/navigation.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/navigation/navigation.ts",
+      "sha256": "61cf4cf763b72fb853f741de03ee9aa61a272fca1cb25a1bf22f163ca8727544"
+    },
+    "repo/src/modules/pagination/pagination.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/pagination/pagination.css",
+      "sha256": "b89add4a532643d9689243c14f4f19704dd7ecde6fcc2d81b70f5cd137a039f8"
+    },
+    "repo/src/modules/pagination/pagination.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/pagination/pagination.ts",
+      "sha256": "8e21f2cf035eec55c277031fac56ae700f9d762077249cb3191d6f2d33ea4fa0"
+    },
+    "repo/src/modules/parallax/parallax.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/parallax/parallax.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repo/src/modules/parallax/parallax.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/parallax/parallax.ts",
+      "sha256": "5b1f6b3308e3700fc8cdba96703288cad9eefbe218bc586fdb686444d298ce31"
+    },
+    "repo/src/modules/scrollbar/scrollbar.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/scrollbar/scrollbar.css",
+      "sha256": "458b0284e3b940da79b673df8a7de37af11bb387f4d3736497ecb0a373a11aa6"
+    },
+    "repo/src/modules/scrollbar/scrollbar.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/scrollbar/scrollbar.ts",
+      "sha256": "87db792663ea9368b07a54959339a70d80c3641021daf23aa1c7dfccf8a588ae"
+    },
+    "repo/src/modules/thumbs/thumbs.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/thumbs/thumbs.css",
+      "sha256": "f157e2fdb7c9d4f6d485a93cf4a059508cfb56a0b76f122e192a85eff73539c2"
+    },
+    "repo/src/modules/thumbs/thumbs.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/thumbs/thumbs.ts",
+      "sha256": "41e870a497ce9efdc1196e614d964f1b74e06311769302dddcaa3f78e76aa015"
+    },
+    "repo/src/modules/virtual/virtual.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/virtual/virtual.css",
+      "sha256": "63ebec73a6a4f9f0fc8bc40343b81404bdd30532f10d2c5088d7de97fd1f81cc"
+    },
+    "repo/src/modules/virtual/virtual.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/virtual/virtual.ts",
+      "sha256": "15b93f8bba63ac4edb7b25ddd84287c909473aa43242d19cc2907c4359f0e3a6"
+    },
+    "repo/src/modules/zoom/zoom.css": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/zoom/zoom.css",
+      "sha256": "a5f3a3d9b399aea86d6988952c4e18fe889c3adf354579b5a0537c2e6a691dda"
+    },
+    "repo/src/modules/zoom/zoom.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/modules/zoom/zoom.ts",
+      "sha256": "9768b725bc1c77231d43dee52cdfa3bad5ccb29201815103cd02daf685027abd"
+    },
+    "repo/src/pages/blog/slide-slots-in-v10-1-0.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/blog/slide-slots-in-v10-1-0.mdx",
+      "sha256": "7e0ede48955491189d237cd8f8dd7047efd8889aaab187d916c75a7c99fa6e64"
+    },
+    "repo/src/pages/blog/swiper-v10.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/blog/swiper-v10.mdx",
+      "sha256": "b9fa7e1ce908d071763e617510607db46c930803841501865e3a82471766faae"
+    },
+    "repo/src/pages/blog/swiper-v11-back-to-basics.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/blog/swiper-v11-back-to-basics.mdx",
+      "sha256": "54024d7ba4656851a4cf359794652afe43cdbd97c51d085e859d280fbc470733"
+    },
+    "repo/src/pages/blog/swiper-v12.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/blog/swiper-v12.mdx",
+      "sha256": "2ca331c5218f30341e19481f9687ba7f9e8a0832b3709036ab96cb60b3b82985"
+    },
+    "repo/src/pages/blog/swiper-v14.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/blog/swiper-v14.mdx",
+      "sha256": "802bdf6cf56af00f293373ef731e19c599d877783141db9ea0a140859d1a9894"
+    },
+    "repo/src/pages/element.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/element.mdx",
+      "sha256": "27963e1fe76c499fe0c52aff982fa3fc0ac7dbdf15d50295021cc42476d5d5a3"
+    },
+    "repo/src/pages/get-started.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/get-started.mdx",
+      "sha256": "c268cd5c43c508f432884d54cf5afda5618d55fd54bf8c57b202e6f6d9dfd1f3"
+    },
+    "repo/src/pages/migration-guide-v10.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/migration-guide-v10.mdx",
+      "sha256": "ccaeab7eb76928004597dae7aebbaa30841b28011424ac6e8c45a2990da749ce"
+    },
+    "repo/src/pages/migration-guide-v11.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/migration-guide-v11.mdx",
+      "sha256": "dc2bf0af6f5d24f11064f48793e422fb3066c2d8c37af4e7b458238465c1072c"
+    },
+    "repo/src/pages/migration-guide-v9.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/migration-guide-v9.mdx",
+      "sha256": "342919a0e22b08b9fe647f36d05c89f560e0c8945c48912e13fc6bd770b8132d"
+    },
+    "repo/src/pages/swiper-api.mdx": {
+      "url": "https://github.com/nolimits4web/swiper-website/blob/076ffbcb45d5ee23e6f47668fb0f98275132da9f/src/pages/swiper-api.mdx",
+      "sha256": "9f578603ca928ea4e16dafbd6c20baddffd74455a4698412b38fdf5f4fbaac93"
+    },
+    "repo/src/shared/classes-to-selector.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/classes-to-selector.ts",
+      "sha256": "df8b9c163e1c0a1174562d29d4d92b172ba2523354d715d6e6f421b74688e30d"
+    },
+    "repo/src/shared/classes-to-tokens.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/classes-to-tokens.ts",
+      "sha256": "b3409275a759ce63a5c092fc4bf1beec4f66b030129bb1c3c0749dcbc9eb3d6a"
+    },
+    "repo/src/shared/create-element-if-not-defined.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/create-element-if-not-defined.ts",
+      "sha256": "d88587061ed97f1d7ff4886b8a43fec3b1d3186cdd22ad5fec9a282f077549f1"
+    },
+    "repo/src/shared/create-shadow.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/create-shadow.ts",
+      "sha256": "e434284d1d7c2787c3d593926196f550a0cce97935e9e3a0395c5763b0ae73e7"
+    },
+    "repo/src/shared/effect-init.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/effect-init.ts",
+      "sha256": "0c79ac4031d61b6755bf9840d318e2e70f30eed906fd12fd095a8db94c449b20"
+    },
+    "repo/src/shared/effect-target.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/effect-target.ts",
+      "sha256": "8ad387a280e24695fa81a93be1082c016ffc4bec58f53a3e51034b701a13b08d"
+    },
+    "repo/src/shared/effect-virtual-transition-end.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/effect-virtual-transition-end.ts",
+      "sha256": "96395fa570e4065f15f7578a371f435af68296d71cb379929288ef4087492f58"
+    },
+    "repo/src/shared/get-browser.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/get-browser.ts",
+      "sha256": "b0170f856b6b8be15f8c0fc1b1cac986141a2991c628bd3b8ee43419248063ea"
+    },
+    "repo/src/shared/get-device.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/get-device.ts",
+      "sha256": "09beb6bc134ffd502dcf5a48130454892a17f8b5895e0fe1b84d5b84a87d135e"
+    },
+    "repo/src/shared/get-support.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/get-support.ts",
+      "sha256": "fa5aff6b9edb8e50b82ca44592ac516e0e436c9ba8adc314dea4057dba3cd714"
+    },
+    "repo/src/shared/process-lazy-preloader.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/process-lazy-preloader.ts",
+      "sha256": "d6323c1dfd79220195556c10f9d22d554e5891825602923da1e20320e1099cd5"
+    },
+    "repo/src/shared/utils.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/shared/utils.ts",
+      "sha256": "2d42886863d8c93c09cebd62408adbee121b6270fb8db5f178a76849d3ceaab4"
+    },
+    "repo/src/swiper-bundle.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-bundle.ts",
+      "sha256": "8ec5d93801b95019974c1b0cb6d44f536b19d63891c1c03953fb11c744ab6464"
+    },
+    "repo/src/swiper-effect-utils.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-effect-utils.ts",
+      "sha256": "a509a15c79b39c40c638d5042d4a13ebe770ff41d646702aecf30f87906a8d91"
+    },
+    "repo/src/swiper-element.d.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-element.d.ts",
+      "sha256": "546f388b210ec82bdef98ef2cf2b6d060abc48d3a82dd6680a6f163759095a34"
+    },
+    "repo/src/swiper-element.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-element.ts",
+      "sha256": "4ead4e634eb7353705d011d0b67e97b15337bd6b8cd3e4e2e851ae94814c5410"
+    },
+    "repo/src/swiper-react.d.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-react.d.ts",
+      "sha256": "a6383641b4298b6be271b01075665329b5edf3fb91285e64728e0bd495a66353"
+    },
+    "repo/src/swiper-react.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-react.ts",
+      "sha256": "15817c394dc21f2cc8d25404eb411c7992402726427b2673097a71c18a3262c0"
+    },
+    "repo/src/swiper-vue.d.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-vue.d.ts",
+      "sha256": "1d5b52cd11797b2f650295fe6361a126970fa8facd84af1c36c9eb3a08ae0346"
+    },
+    "repo/src/swiper-vue.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper-vue.ts",
+      "sha256": "418c7fc20bf95afbe016e6f40e4672172eed972a9a3e9c25aec15ec95ccd6659"
+    },
+    "repo/src/swiper.css.d.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper.css.d.ts",
+      "sha256": "3f525fce1450b6950a37cc9dd8abda67056b2bff7e7e014a9957cd4a018a6527"
+    },
+    "repo/src/swiper.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/swiper.ts",
+      "sha256": "191caafa26613856cc45f2f98183a2625328e2532b2197ebcf59ef2aee46b649"
+    },
+    "repo/src/types/events.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/types/events.ts",
+      "sha256": "fd15ce387d19721c66513562e29ef6a3a610c93b380ac2b40f7c37c08da2b8bb"
+    },
+    "repo/src/types/options.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/types/options.ts",
+      "sha256": "683f69b444ed4f8971580b7d76f08b3d5fbdfb8d158f1695f4b0ec52bc8a3caf"
+    },
+    "repo/src/types/public.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/types/public.ts",
+      "sha256": "ad808c1689f4e159c8822be797fb379e5a38b29f6d5682dab1830240abad7fcf"
+    },
+    "repo/src/types/shared.ts": {
+      "url": "https://github.com/nolimits4web/Swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/types/shared.ts",
+      "sha256": "c9319035e712e34e1b456164ecf2221dd25f5d9a9fa2fb9ef02940de7eef42f6"
+    }
+  }
+}

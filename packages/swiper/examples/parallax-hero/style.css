@@ -1,0 +1,62 @@
+/* Parallax Hero: a wide background layer and stacked text layers */
+[data-example='swiper/parallax-hero'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-navigation-color: #fff;
+    --swiper-pagination-color: #fff;
+    --swiper-pagination-bullet-inactive-color: #fff;
+  }
+  .parallax-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 130%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+  }
+  .swiper-slide {
+    box-sizing: border-box;
+    padding: 40px 70px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgb(0 0 0 / 0.55);
+  }
+  .kicker {
+    font: 12px/1 ui-monospace, monospace;
+    letter-spacing: 0.2em;
+    opacity: 0.8;
+  }
+  .title {
+    margin-top: 12px;
+    font-size: 44px;
+    font-weight: 700;
+  }
+  .subtitle {
+    font-size: 20px;
+    opacity: 0.9;
+  }
+  .text {
+    max-width: 380px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .sw-card .swiper-slide {
+    padding: 18px 22px;
+  }
+  .sw-card .title {
+    font-size: 24px;
+    margin-top: 6px;
+  }
+  .sw-card .subtitle {
+    font-size: 13px;
+  }
+  .sw-card .text,
+  .sw-card .swiper-button-prev,
+  .sw-card .swiper-button-next {
+    display: none;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+}

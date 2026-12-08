@@ -1,0 +1,4 @@
+/* History Root And Query: frame host (the slider is styled inside the iframe) */
+[data-example='swiper/history-root-and-query'] {
+  .sw-frame { border: 0; }
+}

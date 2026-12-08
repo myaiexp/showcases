@@ -1,0 +1,43 @@
+{
+  "license": "Library repo MIT (LICENSE); the swiperjs.com source repo (nolimits4web/swiper-website) has no licence, so nothing is committed",
+  "redistribute": false,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/nolimits4web/Swiper",
+      "ref": "v14.5.0",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
+        "src/*.ts",
+        "src/types",
+        "src/core",
+        "src/modules",
+        "src/shared",
+        "src/components-shared",
+        "src/copy"
+      ]
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/nolimits4web/swiper-website",
+      "ref": "076ffbcb45d5ee23e6f47668fb0f98275132da9f",
+      "paths": [
+        "src/pages/get-started.mdx",
+        "src/pages/swiper-api.mdx",
+        "src/pages/element.mdx",
+        "src/pages/migration-guide-v9.mdx",
+        "src/pages/migration-guide-v10.mdx",
+        "src/pages/migration-guide-v11.mdx",
+        "src/pages/blog/swiper-v14.mdx",
+        "src/pages/blog/swiper-v12.mdx",
+        "src/pages/blog/swiper-v11-back-to-basics.mdx",
+        "src/pages/blog/swiper-v10.mdx",
+        "src/pages/blog/slide-slots-in-v10-1-0.mdx",
+        "build/api",
+        "build/build-api.mjs"
+      ]
+    }
+  ]
+}

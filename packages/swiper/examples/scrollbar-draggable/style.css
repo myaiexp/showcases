@@ -1,0 +1,52 @@
+/* Scrollbar Draggable: styles, nested under this example's selector */
+[data-example='swiper/scrollbar-draggable'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .swiper {
+    box-sizing: border-box;
+    padding-bottom: 36px;
+    --swiper-scrollbar-bg-color: rgb(255 255 255 / 0.12);
+    --swiper-scrollbar-drag-bg-color: rgb(255 255 255 / 0.6);
+    --swiper-scrollbar-size: 8px;
+    --swiper-scrollbar-bottom: 14px;
+  }
+  .swiper-slide img {
+    border-radius: 10px;
+  }
+  .cap {
+    bottom: 10px;
+  }
+  .sw-card .swiper {
+    padding-bottom: 44px;
+    --swiper-scrollbar-bottom: 24px;
+  }
+  .sw-card .cap {
+    bottom: 8px;
+  }
+}

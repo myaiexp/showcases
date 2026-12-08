@@ -1,0 +1,34 @@
+/* Full HTML Layout: colour slides under the module controls */
+[data-example='swiper/full-html-layout'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 10px;
+    color: #fff;
+    font: 700 30px/1.1 system-ui, sans-serif;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+  .swiper-slide small {
+    font: 500 12px/1.3 ui-monospace, monospace;
+    opacity: 0.85;
+  }
+  .sw-card .swiper-slide {
+    font-size: 20px;
+  }
+  .swiper {
+    --swiper-navigation-color: #fff;
+    --swiper-pagination-color: #fff;
+    --swiper-scrollbar-drag-bg-color: rgb(255 255 255 / 0.7);
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+    --swiper-navigation-size: 26px;
+  }
+}

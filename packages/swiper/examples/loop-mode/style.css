@@ -1,0 +1,43 @@
+/* Loop Mode: colour slides with their data index */
+[data-example='swiper/loop-mode'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 10px;
+    color: #fff;
+    font: 700 30px/1.1 system-ui, sans-serif;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+  .swiper-slide small {
+    font: 500 12px/1.3 ui-monospace, monospace;
+    opacity: 0.85;
+  }
+  .sw-card .swiper-slide {
+    font-size: 20px;
+  }
+  .swiper {
+    padding: 18px 0 34px;
+    box-sizing: border-box;
+    --swiper-navigation-color: #fff;
+    --swiper-pagination-color: #fff;
+  }
+  .swiper-slide-active {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+  }
+  .sw-card .swiper {
+    padding-bottom: 38px;
+    --swiper-pagination-bottom: 22px;
+  }
+  .sw-card .swiper-button-prev,
+  .sw-card .swiper-button-next {
+    display: none;
+  }
+}

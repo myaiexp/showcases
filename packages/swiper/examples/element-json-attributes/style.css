@@ -1,0 +1,9 @@
+/* Swiper Element JSON Attributes: slide and slider layout */
+[data-example='swiper/element-json-attributes'] {
+  & swiper-container { display: block; width: 100%; height: 100%; --swiper-theme-color: #7aa2ff; }
+  .sw-card swiper-container { height: calc(100% - 20px); }
+  & swiper-slide { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #fff; text-align: center; border-radius: 10px; background: linear-gradient(135deg, var(--c), #10131a); }
+  & swiper-slide b { font-size: 34px; line-height: 1; }
+  & swiper-slide span { font-size: 12px; opacity: 0.85; }
+  .sw-card swiper-slide b { font-size: 24px; }
+}

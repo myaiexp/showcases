@@ -1,0 +1,50 @@
+/* Edge Events: glowing edge labels at both ends */
+[data-example='swiper/edge-events'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 10px;
+    color: #fff;
+    font: 700 30px/1.1 system-ui, sans-serif;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+  .swiper-slide small {
+    font: 500 12px/1.3 ui-monospace, monospace;
+    opacity: 0.85;
+  }
+  .sw-card .swiper-slide {
+    font-size: 20px;
+  }
+  .edge {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 10px ui-monospace, monospace;
+    color: transparent;
+    background: transparent;
+    transition: background 250ms, color 250ms;
+  }
+  .edge.on {
+    background: #5fd39b;
+    color: #0f1218;
+  }
+  .start {
+    left: 0;
+  }
+  .end {
+    right: 0;
+  }
+}

@@ -1,0 +1,54 @@
+/* Vertical Feed: phone-shaped feed, overlay text and a like counter */
+[data-example='swiper/vertical-feed'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-color: #fff;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-right: 6px;
+  }
+  .swiper-slide {
+    position: relative;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .side {
+    position: absolute;
+    right: 18px;
+    bottom: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    font-size: 12px;
+  }
+  .side b {
+    font-size: 26px;
+    color: #ff5a7a;
+  }
+  .post {
+    position: absolute;
+    left: 14px;
+    bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-size: 14px;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+  }
+  .post span {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .sw-card .post {
+    bottom: 24px;
+    font-size: 11px;
+  }
+  .sw-card .side {
+    bottom: 26px;
+  }
+}

@@ -1,0 +1,79 @@
+/* App Onboarding: centred welcome screens, bullets and two buttons below */
+[data-example='swiper/app-onboarding'] {
+  .sw-full,
+  .sw-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .swiper {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    --swiper-pagination-bottom: 4px;
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 28px 30px;
+    text-align: center;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    border: 2px solid;
+    border-radius: 50%;
+    font-size: 38px;
+  }
+  h3 {
+    margin: 18px 0 6px;
+    font-size: 22px;
+  }
+  p {
+    margin: 0;
+    color: #b9c0cf;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 18px 18px;
+  }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font: 600 14px system-ui, sans-serif;
+    cursor: pointer;
+    background: transparent;
+    color: #9aa3b5;
+  }
+  .next {
+    background: #7aa2ff;
+    color: #0f1218;
+  }
+  .next.done {
+    background: #5fd39b;
+  }
+  .sw-card .icon {
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+  }
+  .sw-card h3 {
+    margin: 8px 0 0;
+    font-size: 15px;
+  }
+  .sw-card p,
+  .sw-card .actions {
+    display: none;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+}

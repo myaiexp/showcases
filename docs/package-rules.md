@@ -323,3 +323,11 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   define from `number-flow/lite` a unique `nf-` name. `test/number-flow-offline.test.ts` fails requests and URLs, bare
   timers/rAF, listeners without a signal, `defaultProps`, `customElements.define`, duplicate or non-`nf-` `define()`
   names, and an example that creates an element without importing the module that defines it.
+- Swiper (`swiper`): build on `packages/swiper/shared/stage.ts` (`createStage`; traps in `shared/traps.md`), which holds
+  no Swiper code: each example writes its own markup with `h()` (`shared/dom.ts`), its own `stage.own(new Swiper(el, {
+  modules: [...] }))` and its own `swiper/css/*` imports. Pictures are painted in code (`shared/art.ts`); cards drag and tap
+  through `shared/ghost.ts` (PointerEvents with their own pointerId). Hash Navigation and History rewrite the URL the
+  gallery routes on, so they run in `shared/frame.ts`'s iframe with the UMD build. `destroy(true, true)` strips slide
+  `style` attributes, so rebuilt sliders keep colours on a child. `test/swiper-offline.test.ts` fails requests, URLs,
+  non-`data:` image sources, `injectStylesUrls`, bare timers/rAF, listeners without a signal, `new Swiper` outside
+  `stage.own`, and HashNavigation, History, `swiper/bundle` or URL writes outside the frame.

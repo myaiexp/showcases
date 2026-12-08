@@ -1,0 +1,4 @@
+/* Hash Navigation Replace State: frame host (the slider is styled inside the iframe) */
+[data-example='swiper/hash-navigation-replace-state'] {
+  .sw-frame { border: 0; }
+}

@@ -242,6 +242,7 @@
     "rxjs": "^7.8.2",
     "sigma": "4.0.6",
     "sortablejs": "^1.15.7",
+    "swiper": "14.5.0",
     "sync-ammo": "0.1.2",
     "tegaki": "1.1.0",
     "textmode.figlet.js": "^1.0.7",

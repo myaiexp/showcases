@@ -1,0 +1,63 @@
+/* Parallax Background: styles, nested under this example's selector */
+[data-example='swiper/parallax-background'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .swiper {
+    overflow: hidden;
+  }
+  .parallax-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 130%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+  }
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .title {
+    font-size: 34px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px #000;
+  }
+  .sub {
+    font-size: 15px;
+    text-shadow: 0 1px 4px #000;
+  }
+  .sw-card .title {
+    font-size: 24px;
+  }
+}

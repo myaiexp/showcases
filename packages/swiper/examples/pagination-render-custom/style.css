@@ -1,0 +1,54 @@
+/* Pagination Custom Type: styles, nested under this example's selector */
+[data-example='swiper/pagination-render-custom'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .swiper-pagination-custom {
+    width: auto;
+    left: 12px;
+    right: auto;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .squares {
+    margin-left: 6px;
+    letter-spacing: 1px;
+    color: #7aa2ff;
+  }
+  .sw-card .swiper-pagination-custom {
+    bottom: 28px;
+    font-size: 11px;
+  }
+  .sw-card .cap {
+    left: auto;
+    right: 12px;
+  }
+}

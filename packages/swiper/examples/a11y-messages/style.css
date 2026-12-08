@@ -1,0 +1,58 @@
+/* Accessibility Messages: styles, nested under this example's selector */
+[data-example='swiper/a11y-messages'] {
+  .swiper {
+    width: 100%;
+    height: 100%;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cap {
+    position: absolute;
+    left: 12px;
+    bottom: 34px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.55);
+    font-size: 13px;
+  }
+  .sw-card .cap {
+    bottom: 30px;
+    font-size: 11px;
+  }
+  .sw-card .swiper {
+    --swiper-pagination-bottom: 22px;
+  }
+  .sr {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 5;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.65);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sr b {
+    color: #7aa2ff;
+  }
+  .sw-card .sr {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    font-size: 11px;
+  }
+  .swiper-button-prev,
+  .swiper-button-next {
+    --swiper-navigation-color: #fff;
+  }
+}
