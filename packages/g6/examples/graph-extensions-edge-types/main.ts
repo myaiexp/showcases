@@ -7,8 +7,10 @@ const TYPES = ['line', 'polyline', 'quadratic', 'cubic', 'cubic-horizontal', 'cu
 
 const mount: Mount = (el, ctx) =>
   mountGraph(el, ctx, async (stage) => {
+    // cubic-radial bends around the first tree root (getRootsData()[0]), and G6 only builds
+    // that tree when some node lists children; without one the edge throws on render.
     const nodes = TYPES.flatMap((type, i) => [
-      { id: `${type}-s`, style: { x: 0, y: i * 60 } },
+      { id: `${type}-s`, children: [`${type}-t`], style: { x: 0, y: i * 60 } },
       { id: `${type}-t`, style: { x: 220, y: i * 60 + (i % 2 ? 30 : -20) } },
     ]);
     const graph = stage.keep(

@@ -1,6 +1,7 @@
 // Shared Spark setup: renderer, SparkRenderer, camera, loop and teardown
 import * as THREE from 'three';
 import { SparkRenderer, SplatMesh, type SparkRendererOptions } from '@sparkjsdev/spark';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createOrbit, type Orbit } from './orbit.ts';
 
@@ -27,7 +28,10 @@ export interface Stage {
   orbit: Orbit | null;
   /** Starts the render loop; `onFrame` runs before each render with seconds since start and since last frame. */
   run(onFrame?: (time: number, dt: number) => void): void;
-  /** Stops the loop and frees splats, meshes, Spark's workers and the GL context. */
+  /**
+   * Stops the loop and frees splats, meshes, Spark's workers and the GL context. Safe to
+   * call twice; a step that throws is logged and the rest still run.
+   */
   dispose(): void;
 }
 
@@ -38,11 +42,16 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
   canvas.style.height = preview ? '200px' : `${options.height ?? 440}px`;
   canvas.style.touchAction = 'none';
   el.append(canvas);
+  // Teardown steps run last registered first, so each is registered as its resource appears.
+  const life = createLifecycle({ label: 'spark stage' });
+  life.onDispose(() => canvas.remove());
 
   // Spark's docs: keep antialias off, multisampling only costs time with splats.
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
   renderer.setPixelRatio(preview ? 1 : Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(new THREE.Color(options.background ?? 0x0c0e12));
+  life.onDispose(() => renderer.forceContextLoss());
+  life.onDispose(() => renderer.dispose());
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(options.fov ?? 60, 2, 0.01, 1000);
@@ -50,6 +59,19 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
 
   const spark = new SparkRenderer({ renderer, ...options.spark });
   scene.add(spark);
+  // Terminates the renderer's sort and LoD workers too.
+  life.onDispose(() => spark.dispose());
+  // Walks the scene at dispose time, so it frees what examples added after setup.
+  life.onDispose(() =>
+    scene.traverse((obj) => {
+      if (obj === spark) return;
+      if (obj instanceof SplatMesh) obj.dispose();
+      else if (obj instanceof THREE.Mesh) {
+        obj.geometry.dispose();
+        for (const m of [obj.material].flat()) m.dispose();
+      }
+    }),
+  );
 
   const target = new THREE.Vector3(...(options.target ?? [0, 0, 0]));
   const orbit =
@@ -59,7 +81,8 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
           interactive: !preview,
           autoRotate: typeof options.orbit === 'number' ? options.orbit : 0.25,
         });
-  if (!orbit) camera.lookAt(target);
+  if (orbit) life.onDispose(() => orbit.dispose());
+  else camera.lookAt(target);
 
   const resize = (): void => {
     const { clientWidth: w, clientHeight: h } = canvas;
@@ -70,6 +93,8 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
   };
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
+  life.onDispose(() => observer.disconnect());
+  life.onDispose(() => renderer.setAnimationLoop(null));
   resize();
 
   let last = -1;
@@ -90,23 +115,6 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
         renderer.render(scene, camera);
       });
     },
-    dispose() {
-      renderer.setAnimationLoop(null);
-      observer.disconnect();
-      orbit?.dispose();
-      scene.traverse((obj) => {
-        if (obj === spark) return;
-        if (obj instanceof SplatMesh) obj.dispose();
-        else if (obj instanceof THREE.Mesh) {
-          obj.geometry.dispose();
-          for (const m of [obj.material].flat()) m.dispose();
-        }
-      });
-      // Terminates the renderer's sort and LoD workers too.
-      spark.dispose();
-      renderer.dispose();
-      renderer.forceContextLoss();
-      canvas.remove();
-    },
+    dispose: () => life.dispose(),
   };
 }

@@ -1,5 +1,6 @@
 // Shared Chart.js stage: a sized canvas box, a release, card timers, trap list
 import type { Chart as ChartType } from 'chart.js';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { Chart } from './setup.ts';
 
@@ -77,7 +78,10 @@ export interface Stage {
   /** The relatively positioned box that holds only the canvas (responsive.md). */
   box: HTMLDivElement;
   canvas: HTMLCanvasElement;
-  /** Destroys the chart(s) and removes the box. */
+  /**
+   * Destroys the chart(s) and removes the box. Only the first call acts; a destroy that
+   * throws is logged and the rest still run.
+   */
   release(...charts: (ChartType | null | undefined)[]): void;
 }
 
@@ -99,12 +103,16 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
   const canvas = document.createElement('canvas');
   box.append(canvas);
   (options.parent ?? el).append(box);
+  const life = createLifecycle({ label: 'chart.js stage' });
+  life.onDispose(() => box.remove());
   return {
     box,
     canvas,
     release(...charts) {
-      for (const c of charts) c?.destroy();
-      box.remove();
+      if (life.disposed) return;
+      // Cleanups run last registered first: register in reverse so charts go in the order given.
+      for (const c of charts.toReversed()) if (c) life.onDispose(() => c.destroy());
+      life.dispose();
     },
   };
 }

@@ -165,9 +165,10 @@ The pattern takes only these changes:
    It mounts each card with `preview: true` into a 280×200 box, one at a time and without
    the gallery's frame-rate governor, so a slow headless browser (SwiftShader) shows every
    card instead of blanking some. Each label reads OK / EMPTY / THROW and the mount time;
-   `window.__cards` has `results` (filled as cards land), `done`, and `unmount()`, which
-   runs every cleanup and reports CLEANUP-THROW. WebGL cards slow each other down under
-   SwiftShader, so poll `__cards.results.length` rather than awaiting `done` in one eval.
+   `window.__cards` has `results` (filled as cards land, each with the `errors` it logged),
+   `finished`, `pageErrors`, `done`, and `unmount()`, which runs every cleanup and reports
+   CLEANUP-THROW. WebGL cards slow each other down under SwiftShader, so poll
+   `__cards.finished` rather than awaiting `done` in one eval.
    caxi's Chrome is killed at 1.2 GB. Chrome itself is ~330 MB and the page ~90 MB, but a
    heavy card can cost far more: the first Mosaic (DuckDB) card adds ~330 MB, so 16 live
    cards crash. `&keep=<N>` keeps only the newest N mounted, running older cards'
@@ -175,6 +176,14 @@ The pattern takes only these changes:
    `&limit=24&keep=2` checked 24 Mosaic cards at a 780 MB peak. Memory a package holds
    page-wide (datasets loaded once, WASM heaps) still grows with each card, so page
    through with `offset` rather than one huge `limit`.
+
+   A change that touches many galleries gets a before/after check:
+   `pnpm cards:snapshot before.json <pkg>... --base <dev url>` on master's code, the same
+   into `after.json` on yours, then `pnpm cards:compare before.json after.json`, which
+   lists status regressions and new error lines and exits 1 on any. The snapshot drives
+   its own caxi browser and frees the slot at the end, retries a page that never loads,
+   and writes `done: true` only once every package finished. Defaults: `--limit 16
+   --keep 4`; cesium and zephyr3d need `--keep 1`.
 
 A rich package aims at hundreds of examples. Aim for one example per documented feature
 or option, plus combinations the docs describe. Each example should show one idea

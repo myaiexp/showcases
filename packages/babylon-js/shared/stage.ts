@@ -1,5 +1,6 @@
 // Shared canvas, WebGL Engine and Scene setup with resize and teardown
 import { Engine, Scene } from '@babylonjs/core';
+import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 
 export interface Stage {
@@ -8,7 +9,10 @@ export interface Stage {
   scene: Scene;
   /** Starts the render loop; `beforeRender` runs each frame before scene.render(). */
   run(beforeRender?: () => void): void;
-  /** Stops the loop and disposes the scene and engine (and with them every mesh, texture and observer). */
+  /**
+   * Stops the loop and disposes the scene and engine (and with them every mesh, texture and
+   * observer). Safe to call twice; a step that throws is logged and the rest still run.
+   */
   dispose(): void;
 }
 
@@ -32,6 +36,9 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
   canvas.style.outline = 'none';
   canvas.style.touchAction = 'none';
   el.append(canvas);
+  // Teardown steps run last registered first, so each is registered as its resource appears.
+  const life = createLifecycle({ label: 'babylon.js stage' });
+  life.onDispose(() => canvas.remove());
 
   const engine = new Engine(canvas, true, {
     preserveDrawingBuffer: false,
@@ -39,10 +46,14 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
     adaptToDeviceRatio: !preview,
     ...options.engineOptions,
   });
+  life.onDispose(() => engine.dispose());
   const scene = new Scene(engine);
+  life.onDispose(() => scene.dispose());
+  life.onDispose(() => engine.stopRenderLoop());
 
   const observer = new ResizeObserver(() => engine.resize());
   observer.observe(canvas);
+  life.onDispose(() => observer.disconnect());
 
   let running = false;
   return {
@@ -57,12 +68,6 @@ export function createStage(el: HTMLElement, { preview }: MountContext, options:
         scene.render();
       });
     },
-    dispose() {
-      observer.disconnect();
-      engine.stopRenderLoop();
-      scene.dispose();
-      engine.dispose();
-      canvas.remove();
-    },
+    dispose: () => life.dispose(),
   };
 }

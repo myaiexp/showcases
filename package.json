@@ -20,7 +20,9 @@
     "vendor-docs": "node scripts/vendor-docs.ts",
     "new-package": "node scripts/new-package.ts",
     "new-example": "node scripts/new-example.ts",
-    "raylib-build": "node scripts/raylib/build.ts"
+    "raylib-build": "node scripts/raylib/build.ts",
+    "cards:snapshot": "node scripts/dev/cards-snapshot.ts",
+    "cards:compare": "node scripts/dev/cards-compare.ts"
   },
   "dependencies": {
     "3d-force-graph": "^1.80.2",
