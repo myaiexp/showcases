@@ -1,0 +1,35 @@
+---
+layout: doc
+editLink: false
+title: layering
+description: All modules and types related to multi-layered textmode rendering.
+category: Namespaces
+api: true
+kind: Namespace
+lastModified: 2026-08-24
+---
+
+[textmode.js](../../index.md) / layering
+
+# layering
+
+All modules and types related to multi-layered textmode rendering.
+
+## Enumerations
+
+| Enumeration | Description |
+| ------ | ------ |
+| [LayerBlendMode](enumerations/LayerBlendMode.md) | Numeric blend mode constants for layer compositing. |
+
+## Classes
+
+| Class | Description |
+| ------ | ------ |
+| [TextmodeLayer](classes/TextmodeLayer.md) | A single layer within a multi-layered textmode rendering context. |
+| [TextmodeLayerManager](classes/TextmodeLayerManager.md) | Manages the stack of layers within a [Textmodifier](../../classes/Textmodifier.md) instance. |
+
+## Interfaces
+
+| Interface | Description |
+| ------ | ------ |
+| [TextmodeLayerOptions](interfaces/TextmodeLayerOptions.md) | Options for layers created with [TextmodeLayerManager.add](classes/TextmodeLayerManager/methods/add.md). |

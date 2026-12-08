@@ -1,0 +1,42 @@
+---
+layout: doc
+editLink: false
+title: withAlpha
+description: Create a copy of this color with a different alpha value.
+category: Methods
+api: true
+owner: TextmodeColor
+namespace: color
+kind: Method
+lastModified: 2026-11-28
+---
+
+[textmode.js](../../../../../index.md) / [color](../../../index.md) / [TextmodeColor](../../TextmodeColor.md) / withAlpha
+
+# Method: withAlpha()
+
+```ts
+withAlpha(alpha): TextmodeColor;
+```
+
+Create a copy of this color with a different alpha value.
+
+Useful for creating semi-transparent variations of existing colors without
+manually copying RGB components.
+
+## Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `alpha` | `number` | The new alpha value (0-255). Values outside this range will be clamped. |
+
+## Returns
+
+[`TextmodeColor`](../../TextmodeColor.md)
+
+A new TextmodeColor instance with the updated alpha.
+
+## Example
+
+<TextmodeApiSandbox profile="textmode.js" language="javascript" title="withAlpha" encoded-code="Y29uc3QgdCA9IHRleHRtb2RlLmNyZWF0ZSh7Cgl3aWR0aDogd2luZG93LmlubmVyV2lkdGgsCgloZWlnaHQ6IHdpbmRvdy5pbm5lckhlaWdodCwKCWZvbnRTaXplOiB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNiwKfSk7Cgpjb25zdCBsYXllcnMgPSBBcnJheS5mcm9tKHsgbGVuZ3RoOiA1IH0sICgpID0-IHQubGF5ZXJzLmFkZCh7IGZvbnRTaXplOiB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNiB9KSk7CmNvbnN0IGxhYmVsTGF5ZXIgPSB0LmxheWVycy5hZGQoeyBmb250U2l6ZTogd2luZG93LmlubmVyV2lkdGggPCA3MDAgPyA4IDogMTYgfSk7CgpmdW5jdGlvbiBkcmF3TGFiZWwobGluZXMpIHsKCWNvbnN0IHsgY29scywgcm93cyB9ID0gbGFiZWxMYXllci5ncmlkOwoJY29uc3QgW2xlZnQsIHRvcF0gPSBbLU1hdGguZmxvb3IoKGNvbHMgLSAxKSAvIDIpLCAtTWF0aC5mbG9vcihyb3dzIC8gMildOwoJY29uc3Qgd2lkdGggPSBNYXRoLm1heCguLi5saW5lcy5tYXAoKFt0ZXh0XSkgPT4gWy4uLnRleHRdLmxlbmd0aCkpICsgMjsKCXQucHVzaCgpOwoJdC50cmFuc2xhdGUobGVmdCArICh3aWR0aCArIDMpIC8gMiwgdG9wICsgKGxpbmVzLmxlbmd0aCArIDUpIC8gMik7Cgl0LmNlbGxDb2xvcig2LCAxMCwgMjIpOwoJdC5yZWN0KHdpZHRoLCBsaW5lcy5sZW5ndGggKyAyKTsKCXQucmVzZXRNYXRyaXgoKTsKCXQucHJpbnRBbGlnbignbGVmdCcsICd0b3AnKTsKCWxpbmVzLmZvckVhY2goKFt0ZXh0LCBjb2xvcl0sIGkpID0-IHsKCQl0LmNoYXJDb2xvciguLi5jb2xvcik7CgkJdC5wcmludCh0ZXh0LCBsZWZ0ICsgMywgdG9wICsgMyArIGkpOwoJfSk7Cgl0LnBvcCgpOwp9Cgp0LmRyYXcoKCkgPT4gewoJdC5iYWNrZ3JvdW5kKDApOwp9KTsKCmxheWVycy5mb3JFYWNoKChsYXllciwgaSkgPT4gewoJbGF5ZXIuZHJhdygoKSA9PiB7CgkJdC5jbGVhcigpOwoKCQljb25zdCBiYXNlID0gdC5jb2xvcig1MCwgMTUwLCAyNTUpOwoJCWNvbnN0IG9wYWNpdHkgPSAxMDAgKyBpICogMzA7CgoJCXQucHVzaCgpOwoJCXQudHJhbnNsYXRlKChpIC0gMikgKiA1LCBNYXRoLnNpbih0LmZyYW1lQ291bnQgKiAwLjA1ICsgaSkgKiA1KTsKCQl0LmNoYXJDb2xvcihiYXNlLndpdGhBbHBoYShvcGFjaXR5KSk7CgkJdC5jZWxsQ29sb3IoMCwgMCwgMCwgMCk7CgkJdC5jaGFyKFN0cmluZy5mcm9tQ2hhckNvZGUoNjUgKyBpKSk7CgkJdC5yZWN0KDEyLCAxMik7CgkJdC5wb3AoKTsKCX0pOwp9KTsKCmxhYmVsTGF5ZXIuZHJhdygoKSA9PiB7Cgl0LmNsZWFyKCk7CglkcmF3TGFiZWwoWwoJCVsnVEVYVE1PREVDT0xPUi5XSVRIQUxQSEEnLCBbMTIwLCAyNDAsIDE4MF1dLAoJCVsnLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tJywgWzcwLCAxMDAsIDE0MF1dLAoJCVsnQ09OQ0VQVDogQ0xPTkUgQ09MT1IgV0lUSCBORVcgQUxQSEEnLCBbMTQwLCAyMTAsIDI1NV1dLAoJCVsnUmV0dXJucyBjb3B5IHdpdGggYWRqdXN0ZWQgb3BhY2l0eS4nLCBbMTQwLCAxNjAsIDE5MF1dLAoJCVsnLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tJywgWzcwLCAxMDAsIDE0MF1dLAoJCVsnQUxQSEE6IDEwMCBUTyAyMjAgQUNST1NTIEEtRScsIFsxNDAsIDI1NSwgMjAwXV0sCgldKTsKfSk7Cgp0LndpbmRvd1Jlc2l6ZWQoKCkgPT4gewoJdC5yZXNpemVDYW52YXMod2luZG93LmlubmVyV2lkdGgsIHdpbmRvdy5pbm5lckhlaWdodCk7Cgljb25zdCBzaXplID0gd2luZG93LmlubmVyV2lkdGggPCA3MDAgPyA4IDogMTY7Cgl0LmZvbnRTaXplKHNpemUpOwoJZm9yIChjb25zdCBsYXllciBvZiB0LmxheWVycy5hbGwpIGxheWVyLmZvbnRTaXplKHNpemUpOwp9KTs" />
+

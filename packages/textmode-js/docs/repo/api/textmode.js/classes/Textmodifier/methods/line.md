@@ -1,0 +1,44 @@
+---
+layout: doc
+editLink: false
+title: line
+description: Draw a line from (x1, y1) to (x2, y2).
+category: Methods
+api: true
+owner: Textmodifier
+kind: Method
+lastModified: 2026-11-28
+---
+
+[textmode.js](../../../index.md) / [Textmodifier](../../Textmodifier.md) / line
+
+# Method: line()
+
+```ts
+line(
+   x1, 
+   y1, 
+   x2, 
+   y2
+): void;
+```
+
+Draw a line from `(x1, y1)` to `(x2, y2)`.
+
+## Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `x1` | `number` | Start X coordinate in grid cells. |
+| `y1` | `number` | Start Y coordinate in grid cells. |
+| `x2` | `number` | End X coordinate in grid cells. |
+| `y2` | `number` | End Y coordinate in grid cells. |
+
+## Returns
+
+`void`
+
+## Example
+
+<TextmodeApiSandbox profile="textmode.js" language="javascript" title="line" encoded-code="Y29uc3QgdCA9IHRleHRtb2RlLmNyZWF0ZSh7Cgl3aWR0aDogd2luZG93LmlubmVyV2lkdGgsCgloZWlnaHQ6IHdpbmRvdy5pbm5lckhlaWdodCwKCWZvbnRTaXplOiB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNiwKfSk7Cgpjb25zdCBsYWJlbExheWVyID0gdC5sYXllcnMuYWRkKHsgZm9udFNpemU6IHdpbmRvdy5pbm5lcldpZHRoIDwgNzAwID8gOCA6IDE2IH0pOwoKZnVuY3Rpb24gZHJhd0xhYmVsKHJvd3MpIHsKCWNvbnN0IGxlZnQgPSAtTWF0aC5mbG9vcigobGFiZWxMYXllci5ncmlkLmNvbHMgLSAxKSAvIDIpOwoJY29uc3QgdG9wID0gLU1hdGguZmxvb3IobGFiZWxMYXllci5ncmlkLnJvd3MgLyAyKTsKCWNvbnN0IHdpZHRoID0gTWF0aC5tYXgoLi4ucm93cy5tYXAoKFt0ZXh0XSkgPT4gWy4uLnRleHRdLmxlbmd0aCkpICsgMjsKCgl0LmNsZWFyKCk7Cgl0LnByaW50QWxpZ24oJ2xlZnQnLCAndG9wJyk7Cgl0LmNlbGxDb2xvcig2LCAxMCwgMjIpOwoJdC5wdXNoKCk7Cgl0LnRyYW5zbGF0ZShsZWZ0ICsgMiArICh3aWR0aCAtIDEpIC8gMiwgdG9wICsgMiArIChyb3dzLmxlbmd0aCArIDEpIC8gMik7Cgl0LmNoYXIoJyAnKTsKCXQucmVjdCh3aWR0aCwgcm93cy5sZW5ndGggKyAyKTsKCXQucG9wKCk7CgoJcm93cy5mb3JFYWNoKChbdGV4dCwgY29sb3JdLCByb3dJbmRleCkgPT4gewoJCXQuY2hhckNvbG9yKGNvbG9yWzBdLCBjb2xvclsxXSwgY29sb3JbMl0pOwoJCXQucHJpbnQodGV4dCwgbGVmdCArIDMsIHRvcCArIDMgKyByb3dJbmRleCk7Cgl9KTsKfQoKbGV0IHN3aW5nWCA9IDA7CmxldCBzd2luZ1kgPSAwOwoKdC5kcmF3KCgpID0-IHsKCXQuYmFja2dyb3VuZCg2LCAxMCwgMjIpOwoJY29uc3QgdGltZSA9IHQuZnJhbWVDb3VudCAqIDAuMDI1OwoJY29uc3QgcmVhY2hYID0gTWF0aC5taW4oMTgsICh0LmdyaWQuY29scyAtIDYpIC8gMik7Cgljb25zdCByZWFjaFkgPSBNYXRoLm1pbigxMCwgKHQuZ3JpZC5yb3dzIC0gMTUpIC8gMik7Cglzd2luZ1ggPSBNYXRoLnNpbih0aW1lKSAqIHJlYWNoWCAqIDAuNjsKCXN3aW5nWSA9IE1hdGguY29zKHRpbWUgKiAwLjcpICogcmVhY2hZICogMC43OwoKCS8vIEEgZGltIGNyb3NzaGFpciBtYXJrcyB0aGUgY3Jvc3NpbmcgcG9pbnQuCgl0LmNoYXIoJy4nKTsKCXQuY2hhckNvbG9yKDYwLCA3MCwgMTAwKTsKCXQubGluZSgtcmVhY2hYLCAwLCByZWFjaFgsIDApOwoJdC5saW5lKDAsIC1yZWFjaFksIDAsIHJlYWNoWSk7CgoJLy8gVGhlIGZlYXR1cmVkIGNhbGw6IGVhY2ggc2VnbWVudCBjb25uZWN0cyB0d28gZ3JpZCBjb29yZGluYXRlcy4KCXQuY2hhcignIycpOwoJdC5jaGFyQ29sb3IoMTIwLCAyMjAsIDI1NSk7Cgl0LmxpbmUoLXJlYWNoWCwgLXN3aW5nWSwgcmVhY2hYLCBzd2luZ1kpOwoJdC5jaGFyQ29sb3IoMjU1LCAyMTAsIDEyMCk7Cgl0LmxpbmUoLXN3aW5nWCwgLXJlYWNoWSwgc3dpbmdYLCByZWFjaFkpOwp9KTsKCmxhYmVsTGF5ZXIuZHJhdygoKSA9PiB7CglkcmF3TGFiZWwoWwoJCVsnVEVYVE1PRElGSUVSLkxJTkUnLCBbMTIwLCAyNDAsIDE4MF1dLAoJCVsnLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tJywgWzcwLCAxMDAsIDE0MF1dLAoJCVsnQ09OQ0VQVDogQ09OTkVDVCBUV08gUE9JTlRTJywgWzE0MCwgMjEwLCAyNTVdXSwKCQlbJ3QubGluZSh4MSwgeTEsIHgyLCB5MikgZHJhd3MgYScsIFsxNDAsIDE2MCwgMTkwXV0sCgkJWydzZWdtZW50IGJldHdlZW4gZ3JpZCBjb29yZGluYXRlcy4nLCBbMTQwLCAxNjAsIDE5MF1dLAoJCVsnLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tJywgWzcwLCAxMDAsIDE0MF1dLAoJCVtgU1dJTkcgWDogJHtzd2luZ1gudG9GaXhlZCgxKX0gQ0VMTFNgLCBbMTQwLCAyNTUsIDIwMF1dLAoJCVtgU1dJTkcgWTogJHtzd2luZ1kudG9GaXhlZCgxKX0gQ0VMTFNgLCBbMTQwLCAyNTUsIDIwMF1dLAoJXSk7Cn0pOwoKdC53aW5kb3dSZXNpemVkKCgpID0-IHsKCXQucmVzaXplQ2FudmFzKHdpbmRvdy5pbm5lcldpZHRoLCB3aW5kb3cuaW5uZXJIZWlnaHQpOwoJY29uc3QgZm9udFNpemUgPSB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNjsKCXQuZm9udFNpemUoZm9udFNpemUpOwoJZm9yIChjb25zdCBsYXllciBvZiB0LmxheWVycy5hbGwpIGxheWVyLmZvbnRTaXplKGZvbnRTaXplKTsKfSk7" />
+

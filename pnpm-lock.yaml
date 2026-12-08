@@ -566,6 +566,15 @@ importers:
       sync-ammo:
         specifier: 0.1.2
         version: 0.1.2
+      textmode.figlet.js:
+        specifier: ^1.0.7
+        version: 1.0.7(textmode.js@0.19.0)
+      textmode.filters.js:
+        specifier: ^1.3.1
+        version: 1.3.1(textmode.js@0.19.0)
+      textmode.js:
+        specifier: 0.19.0
+        version: 0.19.0
       three:
         specifier: 0.187.0
         version: 0.187.0
@@ -6372,6 +6381,20 @@ packages:
 
   text-segmentation@1.0.3:
     resolution: {integrity: sha512-iOiPUo/BGnZ6+54OsWxZidGCsdU8YbE4PSpdPinp7DeMtUJNJBoJ/ouUSTJjHkh1KntHaltHl/gDs2FC4i5+Nw==}
+
+  textmode.figlet.js@1.0.7:
+    resolution: {integrity: sha512-hPBeKQImERSbwmP0EX/WPrzCcN873R5ctwxlkSSFO26/53tW5HuENcMaC7X6iY31U+NwdT/8TYMGBWOr717THg==}
+    peerDependencies:
+      textmode.js: '>=0.18.0 <1.0.0'
+
+  textmode.filters.js@1.3.1:
+    resolution: {integrity: sha512-YEsIMcyfzuW9h8manLXSHNNTyPUvYPXXlJTzTB0pEguwJvkgndD+P990a7g8j+gvGGO504Vexl/CxksTJ4xgog==}
+    peerDependencies:
+      textmode.js: '>=0.18.0 <1.0.0'
+
+  textmode.js@0.19.0:
+    resolution: {integrity: sha512-aZp9feIMyq24U9b2KecfwojIKs+H2kB0O8B9mmJC46t1vrSMF20nG3jqbH49+g1UpHy292F6FaAI+TLlo36ZQg==}
+    engines: {node: '>=20.8.1'}
 
   texture-compressor@1.0.2:
     resolution: {integrity: sha512-dStVgoaQ11mA5htJ+RzZ51ZxIZqNOgWKAIvtjLrW1AliQQLCmrDqNzQZ8Jh91YealQ95DXt4MEduLzJmbs6lig==}
@@ -13844,6 +13867,16 @@ snapshots:
   text-segmentation@1.0.3:
     dependencies:
       utrie: 1.0.2
+
+  textmode.figlet.js@1.0.7(textmode.js@0.19.0):
+    dependencies:
+      textmode.js: 0.19.0
+
+  textmode.filters.js@1.3.1(textmode.js@0.19.0):
+    dependencies:
+      textmode.js: 0.19.0
+
+  textmode.js@0.19.0: {}
 
   texture-compressor@1.0.2:
     dependencies:

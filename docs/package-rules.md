@@ -249,3 +249,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
 - raylib (C, not on npm; docs/pattern.md § A package not on npm): read `packages/raylib/shared/traps.md`. Each
   example is `main.c` built into `build/` and run by `shared/stage.ts` in an iframe (raylib's web shell); cards pass
   `--preview` in argv. `test/raylib-builds.test.ts` fails a build older than its C; nothing loads from files.
+- textmode.js (`textmode.js`, with the `textmode.filters.js` and `textmode.figlet.js` add-ons): build on
+  `packages/textmode-js/shared/stage.ts` (`createStage`; traps in `shared/traps.md`). Every sketch is
+  `stage.own(textmode.create({ ...stage.size, … }))`, which moves its body-appended canvas into the pane and
+  destroys it (loop, listeners, WebGL context) on cleanup. Key listeners are on `window`, so every mounted card hears
+  every key; cards drive the mouse with `stage.ghost(t)`. Images, video and FIGfonts are made in code.
+  `test/textmode-js-offline.test.ts` fails URLs, non-`data:` loader paths, unowned sketches and bare rAF/timers.

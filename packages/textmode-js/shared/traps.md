@@ -1,0 +1,78 @@
+# textmode.js traps
+
+What surprised you while building this gallery: docs claims that are wrong for the
+installed version, page-wide state, cleanup the library does not do. One entry each,
+newest last, with the version it applies to.
+
+- **Every sketch goes through `stage.own()`** (0.19.0). `textmode.create()` without `canvas`
+  appends its canvas to `document.body`; `stage.own(t)` moves it into the pane and calls
+  `t.destroy()` on cleanup, which stops the loop, removes input listeners and loses the WebGL
+  context (browsers cap live contexts at ~16, and cards mount and unmount all the time).
+  `test/textmode-js-offline.test.ts` fails a `textmode.create(` that is not `stage.own(`'d.
+- **Spread `stage.size` into `textmode.create()`** (0.19.0). It carries `width`, `height`,
+  `pixelDensity` (1 in cards) and `frameRate` (30 in cards). `pixelDensity` has no effect when
+  you pass your own `canvas`, so let textmode create it.
+- **Coordinates are centred** (0.19.0). `(0, 0)` is the grid's centre and sizes are in cells,
+  so size shapes from `t.grid.cols` / `t.grid.rows`: a card at `fontSize: 8` is about 35×25
+  cells, a full view at 16 about 45×27.
+- **Keyboard listeners are on `window`** (0.19.0). Every mounted sketch hears every key,
+  including typing in the gallery's search box. Keep key handlers harmless, and in cards
+  drive key-driven examples from a timer instead.
+- **Mouse listeners are on the canvas** (0.19.0), and cards have `pointer-events: none`.
+  `stage.ghost(t, { path, clickEvery, drag })` sends non-bubbling MouseEvents to the canvas in
+  cards only, so mouse handlers and `t.mouse` work there unchanged; it is a no-op in full views.
+- **Errors inside `setup`/`draw` show on the canvas's own error layer**, not as a mount throw
+  (0.19.0): `/dev/cards.html` reports such a card OK. Look at the card, or check the console.
+- **FIGlet ships no fonts** (textmode.figlet.js 1.0.7). `loadFigFont` needs a `.flf` URL, so
+  examples parse FIGfont text built in code with `t.parseFigFont(name, flf)`.
+- **`t.grid` is typed `TextmodeGrid | undefined`** (0.19.0): it is undefined until the renderer
+  is ready. Inside `setup()` and `draw()` it is always set, so write `t.grid!.cols`.
+- **`t.grid` is also undefined in mount-time code and early timers** (0.19.0). Do the first layout in
+  `t.setup(...)`, and guard `stage.every` callbacks with `t.grid &&`; a mount-time `t.grid!` throws.
+- **`applyMatrix()` rejects shear** (0.19.0): only affine rotation/scale/translation matrices; a shear
+  throws "only supports affine transform matrices without shear or perspective" on the error layer.
+- **Runtime `t.pixelDensity(n)` scales `t.width`, `t.height`, the CSS size and the grid** (0.19.0),
+  although the docs say they stay logical. `examples/pixel-density` pins the CSS size to the pane.
+- **Colour strings are hex only** (0.19.0). `hsl(...)` throws "Invalid hex color" in `charColor`,
+  although the docs say "CSS color strings". Use `colorMode('hsl', …)` with numbers.
+- **`TextmodeVector.heading()` returns degrees** (0.19.0), ready for `charRotation()`.
+- **`t.movedX`/`movedY` are CSS pixels, not cells** (0.19.0): divide by `grid.cellWidth`/`cellHeight`.
+- **Custom fonts draw a black cell background** (0.19.0): set `cellColor` to the scene background.
+- **Fontsource fonts (Caveat, Kalam) render with glyph tops clipped into the row above** (0.19.0);
+  KaTeX's bundled `.woff` fonts (`katex/dist/fonts/…?url`) render cleanly, so the font examples use them.
+  Custom-font cells are wide: a card at fontSize 18 fits about 14 columns.
+- **The middle dot `·` renders garbled in the default UrsaFont** (0.19.0): use `.` or `,`.
+- **Key-driven cards dispatch real `KeyboardEvent`s on `window`** (`keyboard-polling`, `key-events`),
+  so every mounted textmode card hears them; the gallery shell itself has no key listeners.
+- **`requestPointerLock` is document-wide**: an example that takes it calls `exitPointerLock` on dispose.
+- **Wheel input in cards** needs a synthetic `WheelEvent` on `t.canvas` (`stage.ghost` sends mouse events only).
+- **`noise()` mirrors negative inputs** (0.19.0): `noise(-x, y) === noise(x, y)`, so a field sampled
+  on the centred grid is symmetric about the middle row and column. Offset the inputs (`100 + x * k`).
+- **The default font is a 256-glyph code page 437 set** (UrsaFont): no `▁▂▃▅▆▇`, `●`, `▪` or CJK.
+  `test/textmode-js-offline.test.ts` fails a glyph literal outside it unless the example loads a font.
+- **Colour names are not parsed** (0.19.0): `t.color('lime')` throws, and in print markup `[fg=lime]` and
+  `[bg=red]` draw nothing although the docs' own markup examples use `lime` (`yellow` and `cyan` happen to
+  work). Write colours as hex strings or numbers everywhere.
+- **The default font's extended code points hold its own artwork** (UrsaFont): `█` draws a `┣`-like bar,
+  `░` a small ring, the card suits blobs. Look before using one; for solid fills draw a space with a
+  `cellColor` (or `[bg=#…]` in markup).
+- **A shader glyph index is the glyph's position in `t.font.characters`, not its character code**
+  (0.19.0). Look it up (`characters.findIndex(…)`, or the `.color` of `characterMap.get(ch)`, whose
+  `.xy` goes into `o_character.rg`). The docs' packing section does not say where the index comes from.
+- **`createMaterialShader`, `createShader` and `t.filters.register` take GLSL source** (the docs show
+  paths). A `createShader` vertex stage gets `a_position` (xy in -0.5..0.5 for `rect()`) and `a_texCoord`;
+  a custom filter gets `u_texture`, `u_resolution`, `v_uv` and writes `out vec4 fragColor`.
+- **`t.filters.register()` is async** (textmode.filters.js 1.3.1): await it in `setup()`; filtering
+  with the name before it resolves throws.
+- **`t.color` has no `.hsl()`** although the docs mention `t.color.hsl(h, s, l)`: it is a method.
+- **`figText(text, col, row)` uses centred coordinates** (textmode.figlet.js 1.0.7), like every other
+  drawing call; a top-left banner sits at `(-cols / 2, -rows / 2)`.
+- **The FIGfont parser strips every trailing endmark from a row** and needs the required code points
+  (32–126, then 196, 214, 220, 228, 246, 252, 223) in order. `shared/figfont.ts` builds valid fonts.
+  Smushed layout on its solid block font collapses letters together.
+- **Inside a layer's `draw()`, `t.grid` is that layer's grid**: read the base one as `t.layers.base.grid`.
+- **`textmode.setErrorLevel` is page-wide**: an example that sets it must restore it on dispose.
+- **A card left in textmode's error state froze `/dev/cards.html` under SwiftShader** on several runs
+  (the full view is fine), so `errors-custom-screen` calls its renderer directly in cards instead of throwing.
+- **No `loadVideo` example**: there are no video files. `video-element-texture` feeds a `<video>` from
+  `canvas.captureStream()` and reads it with `createTexture`.

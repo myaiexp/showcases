@@ -1,0 +1,48 @@
+---
+layout: doc
+editLink: false
+title: lookAt
+description: Update the look-at target and optional up vector for the active camera.
+category: Methods
+api: true
+owner: Textmodifier
+kind: Method
+lastModified: 2026-11-28
+---
+
+[textmode.js](../../../index.md) / [Textmodifier](../../Textmodifier.md) / lookAt
+
+# Method: lookAt()
+
+```ts
+lookAt(
+   targetX, 
+   targetY, 
+   targetZ, 
+   upX?, 
+   upY?, 
+   upZ?
+): void;
+```
+
+Update the look-at target and optional up vector for the active camera.
+
+## Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `targetX` | `number` | Look-at target X position. |
+| `targetY` | `number` | Look-at target Y position. |
+| `targetZ` | `number` | Look-at target Z position. |
+| `upX?` | `number` | Optional up vector X component. |
+| `upY?` | `number` | Optional up vector Y component. |
+| `upZ?` | `number` | Optional up vector Z component. |
+
+## Returns
+
+`void`
+
+## Example
+
+<TextmodeApiSandbox profile="textmode.js" language="javascript" title="lookAt" encoded-code="Y29uc3QgdCA9IHRleHRtb2RlLmNyZWF0ZSh7Cgl3aWR0aDogd2luZG93LmlubmVyV2lkdGgsCgloZWlnaHQ6IHdpbmRvdy5pbm5lckhlaWdodCwKCWZvbnRTaXplOiB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNiwKfSk7CmNvbnN0IGxhYmVsTGF5ZXIgPSB0LmxheWVycy5hZGQoeyBmb250U2l6ZTogd2luZG93LmlubmVyV2lkdGggPCA3MDAgPyA4IDogMTYgfSk7CgpsZXQgdHggPSAwOwpsZXQgdHkgPSAwOwpsZXQgdHogPSAwOwoKZnVuY3Rpb24gZHJhd0xhYmVsKGxpbmVzKSB7Cgljb25zdCB7IGNvbHMsIHJvd3MgfSA9IGxhYmVsTGF5ZXIuZ3JpZDsKCWNvbnN0IFtsZWZ0LCB0b3BdID0gWy1NYXRoLmZsb29yKChjb2xzIC0gMSkgLyAyKSwgLU1hdGguZmxvb3Iocm93cyAvIDIpXTsKCWNvbnN0IHdpZHRoID0gTWF0aC5tYXgoLi4ubGluZXMubWFwKChbdGV4dF0pID0-IFsuLi50ZXh0XS5sZW5ndGgpKSArIDI7Cgl0LmNlbGxDb2xvcig2LCAxMCwgMjIpOwoJdC5wdXNoKCk7Cgl0LnRyYW5zbGF0ZShsZWZ0ICsgKHdpZHRoICsgMykgLyAyLCB0b3AgKyAobGluZXMubGVuZ3RoICsgNSkgLyAyKTsKCXQucmVjdCh3aWR0aCwgbGluZXMubGVuZ3RoICsgMik7Cgl0LnBvcCgpOwoJdC5wcmludEFsaWduKCdsZWZ0JywgJ3RvcCcpOwoJbGluZXMuZm9yRWFjaCgoW3RleHQsIGNvbG9yXSwgaSkgPT4gewoJCXQuY2hhckNvbG9yKGNvbG9yWzBdLCBjb2xvclsxXSwgY29sb3JbMl0pOwoJCXQucHJpbnQodGV4dCwgbGVmdCArIDMsIHRvcCArIDMgKyBpKTsKCX0pOwp9Cgp0LmRyYXcoKCkgPT4gewoJdC5iYWNrZ3JvdW5kKDYsIDEwLCAyNCk7Cgljb25zdCB0aW1lID0gdC5mcmFtZUNvdW50ICogMC4wMzU7CgoJLy8gT3JiaXRpbmcgdGFyZ2V0IGJlYWNvbiBjb29yZGluYXRlcwoJdHggPSBNYXRoLnNpbih0aW1lKSAqIDE2OwoJdHkgPSBNYXRoLnNpbih0aW1lICogMS42KSAqIDY7Cgl0eiA9IE1hdGguY29zKHRpbWUpICogMTI7CgoJdC5wZXJzcGVjdGl2ZSg2MCwgMC4xLCA0MDk2KTsKCXQuY2FtZXJhKDAsIC04LCAzOCk7Cgl0Lmxvb2tBdCh0eCwgdHksIHR6KTsKCgkvLyAzRCBzY2VuZSBsaWdodGluZwoJdC5hbWJpZW50TGlnaHQoMjUsIDMwLCA0NSk7Cgl0LnBvaW50TGlnaHQoWzI1NSwgMjE1LCAxNDBdLCB7IHg6IDE4LCB5OiAtMTYsIHo6IDI4IH0pOwoKCS8vIEZpeGVkIHBlcmltZXRlciBsYW5kbWFyayBwaWxsYXJzIHRvIGRlbW9uc3RyYXRlIHBhcmFsbGF4Cglmb3IgKGxldCBpID0gMDsgaSA8IDY7IGkrKykgewoJCWNvbnN0IGEgPSAoaSAqIE1hdGguUEkgKiAyKSAvIDY7CgkJdC5wdXNoKCk7CgkJdC50cmFuc2xhdGUoTWF0aC5jb3MoYSkgKiAyMCwgMCwgTWF0aC5zaW4oYSkgKiAyMCk7CgkJdC5jaGFyQ29sb3IoMzAsIDU4LCAxMzgpOwoJCXQuY2VsbENvbG9yKDEwLCAyMCwgNDIsIDE0MCk7CgkJdC5jaGFyKCd8Jyk7CgkJdC5ib3goMiwgMTQsIDIpOwoJCXQucG9wKCk7Cgl9CgoJLy8gRHluYW1pYyBsaXQgdGFyZ2V0IGJlYWNvbgoJdC5wdXNoKCk7Cgl0LnRyYW5zbGF0ZSh0eCwgdHksIHR6KTsKCXQuY2hhckNvbG9yKDI1MCwgMjA0LCAyMSk7Cgl0LmNoYXIoJyonKTsKCXQuYm94KDQsIDQsIDQpOwoJdC5wb3AoKTsKfSk7CgpsYWJlbExheWVyLmRyYXcoKCkgPT4gewoJdC5jbGVhcigpOwoJZHJhd0xhYmVsKFsKCQlbJ1RFWFRNT0RJRklFUi5MT09LQVQnLCBbMTIwLCAyNDAsIDE4MF1dLAoJCVsnLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tJywgWzcwLCAxMDAsIDE0MF1dLAoJCVsnQ09OQ0VQVDogRFlOQU1JQyBGT0NBTCBUUkFDS0lORycsIFsxNDAsIDIxMCwgMjU1XV0sCgkJWydDYW1lcmEgZXllIHN0YXlzIGZpeGVkIGF0ICgwLC04LDM4KS4nLCBbMTQwLCAxNjAsIDE5MF1dLAoJCVsnVmlldyBtYXRyaXggdHVybnMgdG93YXJkIHRoZSBiZWFjb24uJywgWzE0MCwgMTYwLCAxOTBdXSwKCQlbYFRBUkdFVCBYOiAke3R4LnRvRml4ZWQoMSl9YCwgWzE0MCwgMjU1LCAyMDBdXSwKCQlbYFRBUkdFVCBZOiAke3R5LnRvRml4ZWQoMSl9YCwgWzE0MCwgMjU1LCAyMDBdXSwKCQlbYFRBUkdFVCBaOiAke3R6LnRvRml4ZWQoMSl9YCwgWzE0MCwgMjU1LCAyMDBdXSwKCV0pOwp9KTsKCnQud2luZG93UmVzaXplZCgoKSA9PiB7Cgl0LnJlc2l6ZUNhbnZhcyh3aW5kb3cuaW5uZXJXaWR0aCwgd2luZG93LmlubmVySGVpZ2h0KTsKCWNvbnN0IHNpemUgPSB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNjsKCXQuZm9udFNpemUoc2l6ZSk7Cglmb3IgKGNvbnN0IGxheWVyIG9mIHQubGF5ZXJzLmFsbCkgbGF5ZXIuZm9udFNpemUoc2l6ZSk7Cn0pOw" />
+

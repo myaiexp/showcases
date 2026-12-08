@@ -1,0 +1,21 @@
+{
+  "license": "CC BY 4.0 for the documentation text, MIT for its code snippets (code.textmode.art LICENSE.md); credited in package.ts",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/humanbydefinition/code.textmode.art",
+      "ref": "1bc217735fd89536d23175208b50a4ef0ed67f5a",
+      "paths": [
+        "LICENSE.md",
+        "docs/*.md",
+        "!docs/contributors.md",
+        "!docs/support.md",
+        "!docs/examples.md",
+        "api/textmode.js/**/*.md",
+        "api/textmode.filters.js/**/*.md",
+        "api/textmode.figlet.js/**/*.md"
+      ]
+    }
+  ]
+}
