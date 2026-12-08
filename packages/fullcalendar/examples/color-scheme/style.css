@@ -1,0 +1,12 @@
+/* Light and Dark: two calendars side by side */
+[data-example='fullcalendar/color-scheme'] {
+  /* minmax(0, 1fr): grid items otherwise size to their content, and a calendar that
+     measures its own width then grows its cell on every pass. */
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    height: 100%;
+  }
+}

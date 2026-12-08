@@ -1,0 +1,9 @@
+/* View Class and Mount Hooks: styles for the injected classes */
+[data-example='fullcalendar/view-class-hooks'] {
+  .view-timeGridWeek {
+    box-shadow: inset 0 3px 0 #38bdf8;
+  }
+  .view-dayGridMonth {
+    background: rgba(167, 139, 250, 0.08);
+  }
+}

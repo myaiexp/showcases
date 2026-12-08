@@ -1,0 +1,14 @@
+/* Event Colour CSS Variables: a tinted card from the event's colour variable */
+[data-example='fullcalendar/event-css-variables'] {
+  .tint {
+    background: color-mix(in oklab, var(--fc-event-color) 22%, transparent);
+    border: 0;
+    border-left: 4px solid var(--fc-event-color);
+    border-radius: 6px;
+  }
+  .tint-inner {
+    color: var(--fc-event-color);
+    font-weight: 600;
+    filter: brightness(1.5);
+  }
+}

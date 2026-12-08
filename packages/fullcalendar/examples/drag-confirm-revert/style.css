@@ -1,0 +1,19 @@
+/* Confirm a Change, or Revert It: the side panel's buttons */
+[data-example='fullcalendar/drag-confirm-revert'] {
+  .confirm {
+    justify-content: center;
+    font-size: 13px;
+  }
+  .confirm button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .confirm button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}

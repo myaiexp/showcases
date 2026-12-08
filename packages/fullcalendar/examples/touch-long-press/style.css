@@ -1,0 +1,23 @@
+/* Touch Long-Press Delays: two delay gauges in the side column */
+[data-example='fullcalendar/touch-long-press'] {
+  .delays {
+    justify-content: center;
+    gap: 14px;
+    font:
+      12px ui-monospace,
+      monospace;
+  }
+  .delays .bar {
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 0.12);
+    overflow: hidden;
+  }
+  .delays i {
+    display: block;
+    height: 100%;
+    background: #f97316;
+    transition: width 0.3s;
+  }
+}

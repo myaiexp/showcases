@@ -1,0 +1,21 @@
+/* List Day Sections: styles for the injected classes */
+[data-example='fullcalendar/list-day-sections'] {
+  .days {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+  .day {
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+  .day-head {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), transparent);
+  }
+  .day-body {
+    border-inline-start: 4px solid #38bdf8;
+  }
+}

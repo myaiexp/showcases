@@ -1,0 +1,7 @@
+/* Event Parsing Properties */
+[data-example='fullcalendar/event-parsing-props'] {
+  .launch {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}

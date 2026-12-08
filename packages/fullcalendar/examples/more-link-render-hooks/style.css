@@ -1,0 +1,22 @@
+/* Custom +More Links: coloured count pills */
+[data-example='fullcalendar/more-link-render-hooks'] {
+  .pill {
+    font-weight: 700;
+  }
+  .pill-row {
+    padding: 0 2px;
+  }
+  .warm,
+  .hot {
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: 999px;
+    color: #111;
+  }
+  .warm {
+    background: #fbbf24;
+  }
+  .hot {
+    background: #f87171;
+  }
+}

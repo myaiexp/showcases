@@ -1,0 +1,17 @@
+/* Async Events and a Loading Indicator: the status pill in the side column */
+[data-example='fullcalendar/source-function-async'] {
+  &.loader,
+  .loader {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font:
+      13px ui-monospace,
+      monospace;
+    opacity: 0.6;
+  }
+  .loader.busy {
+    opacity: 1;
+    color: #fbbf24;
+  }
+}

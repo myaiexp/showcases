@@ -29,7 +29,10 @@ Purity rule).
   links each file to its blob URL. Several `git` sources share `docs/repo/`, each file
   keeping its own repo's URL; two repos shipping the same path fail the run.
 - **`pages`**: a fixed list of docs pages, fetched with `tfish fetch` as markdown into
-  `docs/pages/<host>/<path>.md`. The first line of each file is its source URL.
+  `docs/pages/<host>/<path>.md`. The first line of each file is its source URL. A URL
+  ending in `.md`, `.markdown` or `.txt` (a site's raw-markdown copy, or `llms.txt`) is
+  stored as served instead: tfish reads it as HTML and drops whatever an HTML snippet in a
+  code fence swallows. Prefer those copies when a site offers them.
 - **`crawl`**: starts at `start` and follows links under `prefix`, breadth-first, up to
   `max` pages. Links come from each page's raw HTML, because tfish's extracted markdown
   drops navigation. Content comes from tfish.

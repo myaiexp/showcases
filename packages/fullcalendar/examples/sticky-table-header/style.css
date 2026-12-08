@@ -1,0 +1,7 @@
+/* Sticky Table Header: styles for the injected classes */
+[data-example='fullcalendar/sticky-table-header'] {
+  /* The stage clips its box; letting it scroll gives the sticky header something to stick in. */
+  .fcs-scene {
+    overflow: auto;
+  }
+}

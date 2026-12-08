@@ -1,0 +1,18 @@
+/* Event Class Hooks */
+[data-example='fullcalendar/event-class-hooks'] {
+  .is-past {
+    opacity: 0.45;
+    filter: saturate(0.4);
+  }
+  .is-today {
+    outline: 2px solid #fbbf24;
+    outline-offset: -2px;
+  }
+  .ev-title {
+    font-weight: 700;
+  }
+  .ev-time {
+    font-family: ui-monospace, monospace;
+    font-size: 0.85em;
+  }
+}

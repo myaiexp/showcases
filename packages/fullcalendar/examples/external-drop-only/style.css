@@ -1,0 +1,17 @@
+/* Drop Without Creating an Event: task chips that gain a date */
+[data-example='fullcalendar/external-drop-only'] {
+  .task {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px dashed #64748b;
+    background: #1b1e27;
+    color: #eef0f5;
+    cursor: grab;
+    user-select: none;
+    font-size: 13px;
+  }
+  .task.placed {
+    border-style: solid;
+    border-color: #22c55e;
+  }
+}

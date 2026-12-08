@@ -1,0 +1,13 @@
+/* List Day Header Content: styles for the injected classes */
+[data-example='fullcalendar/list-day-header-content'] {
+  .rel {
+    font-weight: 700;
+  }
+  .rel.today {
+    color: #fbbf24;
+  }
+  .count {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+}
