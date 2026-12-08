@@ -306,3 +306,12 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   the canvas; colour the frame with `app.renderer.backgroundColor.parseCSS(…)`. Art, maps and sound are made in code.
   `test/melonjs-offline.test.ts` fails requests, non-`data:` sources, an Application without `stage.settings`,
   `setFocusEvents`, window timers/rAF, and sound in an example without `audio: true`.
+- Univer (`@univerjs/presets` and the Apache `@univerjs/preset-*` packages; Pro `@univerjs-pro/*` stays out): every
+  example is `export default univerExample(import.meta.url, async (stage) => {…})` (`packages/univer/shared/example.ts`;
+  stage in `shared/stage.ts`, traps in `shared/traps.md`) and writes its own `stage.own(createUniver({…}))` with
+  `darkMode: true` and `container: stage.pane()`, `disableAutoFocus: true` in the core preset. `shared/setup.ts` injects
+  every preset's CSS once, minus its page-wide scrollbar reset. Dark mode (a class on `<html>`) and the theme (CSS
+  variables on `:root`) are page-wide, so light mode, `theme`, `setTheme` and `toggleDarkMode` run with `{ frame: true }`
+  in an iframe (`shared/host.ts`). UI calls wait for `stage.rendered(univerAPI)`. `test/univer-offline.test.ts` fails
+  requests, URLs other than example.com link targets, Workers, Pro imports, Univer CSS imports, unowned instances, bare
+  timers/rAF, listeners without a signal, light or themed instances outside a frame, and presets without disableAutoFocus.

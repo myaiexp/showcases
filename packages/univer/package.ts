@@ -14,7 +14,15 @@ export default definePackage({
   repo: 'https://github.com/dream-num/univer',
   added: '2026-12-08',
   // The gallery opens on what the SDK does at full stretch.
-  lead: [],
+  lead: [
+    'live-portfolio',
+    'formula-game-of-life',
+    'formula-plasma',
+    'project-tracker',
+    'mortgage-what-if',
+    'invoice',
+    'typed-report',
+  ],
   // Showcase first, then the docs' own order: getting started, the data model, the Sheets
   // core features (general API, workbooks and sheets, permissions, formulas, number formats,
   // rows and columns, ranges and selection, freeze, styles, rich text, defined names), the

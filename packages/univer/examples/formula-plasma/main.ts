@@ -52,10 +52,11 @@ export default univerExample(import.meta.url, async (stage) => {
   await stage.rendered(univerAPI);
   grid.setRowHeaderWidth(0).setColumnHeaderHeight(0);
 
+  // Dark mode flips each colour's lightness: the pale blue below is drawn as deep navy.
   const rule = grid
     .newConditionalFormattingRule()
     .setColorScale([
-      { index: 0, color: '#0b1d51', value: { type: CFValueType.num, value: -3 } },
+      { index: 0, color: '#c3d0f7', value: { type: CFValueType.num, value: -3 } },
       { index: 1, color: '#7b2cbf', value: { type: CFValueType.num, value: 0 } },
       { index: 2, color: '#ffb703', value: { type: CFValueType.num, value: 3 } },
     ])

@@ -149,10 +149,10 @@ importers:
         version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/player':
         specifier: 0.9.104
-        version: 0.9.104(canvas@3.2.3)
+        version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/sdk':
         specifier: 0.9.104
-        version: 0.9.104(canvas@3.2.3)
+        version: 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/shader-transitions':
         specifier: 0.9.104
         version: 0.9.104
@@ -369,6 +369,9 @@ importers:
       '@univerjs/docs-find-replace':
         specifier: 1.6.3
         version: 1.6.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@univerjs/docs-thread-comment':
+        specifier: 1.6.3
+        version: 1.6.3(react@19.3.1)(rxjs@7.8.2)
       '@univerjs/docs-toc':
         specifier: 1.6.3
         version: 1.6.3(react@19.3.1)(rxjs@7.8.2)
@@ -426,6 +429,9 @@ importers:
       '@univerjs/sheets-crosshair-highlight':
         specifier: 1.6.3
         version: 1.6.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@univerjs/thread-comment':
+        specifier: 1.6.3
+        version: 1.6.3(react@19.3.1)(rxjs@7.8.2)
       '@univerjs/ui-adapter-web-component':
         specifier: 1.6.3
         version: 1.6.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
@@ -9152,18 +9158,20 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@hyperframes/player@0.9.104(canvas@3.2.3)':
+  '@hyperframes/player@0.9.104(@types/node@24.19.2)(canvas@3.2.3)':
     dependencies:
       '@hyperframes/core': 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
     transitivePeerDependencies:
+      - '@types/node'
       - canvas
 
-  '@hyperframes/sdk@0.9.104(canvas@3.2.3)':
+  '@hyperframes/sdk@0.9.104(@types/node@24.19.2)(canvas@3.2.3)':
     dependencies:
       '@hyperframes/core': 0.9.104(@types/node@24.19.2)(canvas@3.2.3)
       '@hyperframes/parsers': 0.9.104(canvas@3.2.3)
       linkedom: 0.18.15(canvas@3.2.3)
     transitivePeerDependencies:
+      - '@types/node'
       - canvas
 
   '@hyperframes/shader-transitions@0.9.104':
