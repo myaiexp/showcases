@@ -9,6 +9,7 @@ export default defineMeta({
   tags: ['edge.type', 'line', 'polyline', 'quadratic', 'cubic', 'cubic-horizontal', 'cubic-vertical', 'cubic-radial'],
   docs: [
     'repo/packages/site/docs/manual/graph/extensions.en.md',
+    'repo/packages/site/docs/manual/data.en.md',
   ],
   provenance: 'pure',
   added: '2026-11-14',
