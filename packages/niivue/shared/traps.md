@@ -32,3 +32,24 @@ Read before building an example; add every new trap you hit.
   `lh.mz3`, `tracts.tck`); spread the FileRef into the load options: `{ ...tstat, colormap }`.
 - Generated files are made once per page (`once` in `shared/data.ts`); their urls are shared,
   so never revoke them in an example.
+
+## Meshes
+
+- `loadMeshes` and `loadConnectome` both empty `nv.meshes` before loading. To show a connectome
+  with a cortex, call `loadConnectome` first and add the surfaces after with `addMeshesFromUrl`.
+- `setMeshProperty(index, key, value)` takes the mesh's index in `nv.meshes`, not its id.
+- A mesh layer in load options is typed as the full `NVMeshLayer`: give `cal_minNeg`,
+  `cal_maxNeg`, `frame4D`, `nFrame4D` and `values: []` too (loading fills the values in).
+- `shared/meshes.ts` cortex surfaces are extracted from MNI152 with surface nets, so they line
+  up with the volume; the first one on a page costs about a second.
+
+## Clip planes
+
+- A clip plane paints `clipPlaneColor` over every ray it empties: the default translucent purple
+  draws a big square. Pass `clipPlaneColor: [0, 0, 0, 0]` for none, or a negative alpha to tint
+  only the cut face of the volume.
+
+## Checking cards
+
+- caxi's Chrome is killed at 1.2 GB and a NiiVue card holds its volume and textures in software
+  WebGL memory: open `/dev/cards.html?pkg=niivue` with `&keep=2` and a handful of slugs.

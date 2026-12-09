@@ -1,84 +1,66 @@
-// Meshes made in code: folded cortex (MZ3), vertex layers and fibre tracts (TCK)
-import { once, seeded, type FileRef } from './data.ts';
-
-/** An icosphere: unit-sphere vertices and counter-clockwise triangles, subdivided `level` times. */
-function icosphere(level: number): { pts: number[][]; tris: number[][] } {
-  const t = (1 + Math.sqrt(5)) / 2;
-  const pts = [
-    [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t],
-    [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
-  ].map((p) => norm(p));
-  let tris = [
-    [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2],
-    [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5],
-    [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
-  ];
-  for (let l = 0; l < level; l++) {
-    const mid = new Map<string, number>();
-    const half = (a: number, b: number): number => {
-      const key = a < b ? `${a},${b}` : `${b},${a}`;
-      let m = mid.get(key);
-      if (m === undefined) {
-        m = pts.length;
-        pts.push(norm(pts[a]!.map((v, i) => v + pts[b]![i]!)));
-        mid.set(key, m);
-      }
-      return m;
-    };
-    tris = tris.flatMap(([a, b, c]) => {
-      const [ab, bc, ca] = [half(a!, b!), half(b!, c!), half(c!, a!)];
-      return [[a!, ab, ca], [b!, bc, ab], [c!, ca, bc], [ab, bc, ca]];
-    });
-  }
-  return { pts, tris };
-}
-
-function norm(p: number[]): number[] {
-  const l = Math.hypot(p[0]!, p[1]!, p[2]!);
-  return p.map((v) => v / l);
-}
-
-/** Folding depth at a point: ridged waves, positive on gyri, negative in sulci (mm). */
-function fold(x: number, y: number, z: number): number {
-  const w1 = Math.sin(0.21 * y + 1.6 * Math.sin(0.11 * z) + 0.8 * Math.sin(0.09 * x));
-  const w2 = Math.sin(0.17 * z - 1.2 * Math.cos(0.13 * y) + 0.5 * Math.sin(0.15 * x));
-  return 2.6 * (0.7 - Math.abs(w1)) + 1.4 * (0.7 - Math.abs(w2));
-}
+// Meshes made in code: MNI152 cortex (MZ3), vertex layers and fibre tracts (TCK)
+import { mni152Voxels, once, sampleMNI, seeded, type FileRef } from './data.ts';
+import { convexity, surfaceNets } from './surface.ts';
 
 export interface Hemisphere {
   /** Vertex positions in MNI millimetres, xyz per vertex. */
   pts: Float32Array;
   /** Triangle vertex indices, three per triangle, counter-clockwise from outside. */
   tris: Uint32Array;
-  /** Folding depth per vertex (positive on gyri), the way FreeSurfer stores curvature. */
+  /** Convexity per vertex (positive on gyri, negative in sulci), the way FreeSurfer stores curvature. */
   depth: Float32Array;
 }
 
-const hemis = new Map<string, Hemisphere>();
-/** A folded cortical hemisphere in MNI space ('lh' left, 'rh' right): 10,242 vertices. */
-export function hemisphere(side: 'lh' | 'rh'): Hemisphere {
+/** Grid the hemisphere surfaces are extracted on: 1.5 mm over the MNI152 brain. */
+const STEP = 1.5;
+const ORIGIN = [-78, -114, -74] as const;
+const GRID: [number, number, number] = [105, 128, 108];
+
+/** MNI152 intensity on the grid, blurred once and kept to one side of the midline. */
+async function hemisphereField(side: 'lh' | 'rh'): Promise<Float32Array> {
+  const mni = await mni152Voxels();
+  const [nx, ny, nz] = GRID;
+  const raw = new Float32Array(nx * ny * nz);
+  for (let k = 0, n = 0; k < nz; k++)
+    for (let j = 0; j < ny; j++)
+      for (let i = 0; i < nx; i++, n++) {
+        const x = ORIGIN[0] + i * STEP;
+        // A 3 mm gap at the midline separates the hemispheres.
+        if (side === 'lh' ? x > -1.5 : x < 1.5) continue;
+        raw[n] = sampleMNI(mni, x, ORIGIN[1] + j * STEP, ORIGIN[2] + k * STEP);
+      }
+  // A 3×3×3 box blur turns the voxel staircase into a smooth surface.
+  const out = new Float32Array(raw.length);
+  for (let k = 1; k < nz - 1; k++)
+    for (let j = 1; j < ny - 1; j++)
+      for (let i = 1; i < nx - 1; i++) {
+        let sum = 0;
+        for (let c = -1; c <= 1; c++)
+          for (let b = -1; b <= 1; b++)
+            for (let a = -1; a <= 1; a++) sum += raw[i + a + nx * (j + b + ny * (k + c))]!;
+        out[i + nx * (j + ny * k)] = sum / 27;
+      }
+  return out;
+}
+
+const hemis = new Map<string, Promise<Hemisphere>>();
+/**
+ * A cortical hemisphere ('lh' left, 'rh' right): the boundary of the MNI152 brain on that side,
+ * extracted with surface nets, so its folds are the template's own.
+ */
+export function hemisphere(side: 'lh' | 'rh'): Promise<Hemisphere> {
   let h = hemis.get(side);
-  if (h) return h;
-  const sign = side === 'lh' ? -1 : 1;
-  const { pts, tris } = icosphere(5);
-  const out = new Float32Array(pts.length * 3);
-  const depth = new Float32Array(pts.length);
-  pts.forEach(([ux, uy, uz], i) => {
-    let x = sign * 36 + ux! * 34;
-    const y = -18 + uy! * 86 + (uz! < -0.2 && uy! > -0.3 ? 10 * uy! : 0);
-    let z = 14 + uz! * 58;
-    // A flat medial wall, and a temporal lobe that hangs below the frontal lobe.
-    if (sign * x < 3) x = sign * (3 + Math.abs(ux!) * 2);
-    if (uz! < -0.3 && uy! > -0.5 && uy! < 0.4) z -= 14 * (-uz! - 0.3);
-    const d = fold(x, y, z);
-    const n = norm([x - sign * 36, (y + 18) / 2.5, (z - 14) / 1.7]);
-    out.set([x + n[0]! * d, y + n[1]! * d, z + n[2]! * d], i * 3);
-    depth[i] = d;
-  });
-  const flat = new Uint32Array(tris.length * 3);
-  tris.forEach(([a, b, c], i) => flat.set(sign > 0 ? [a!, b!, c!] : [a!, c!, b!], i * 3));
-  h = { pts: out, tris: flat, depth };
-  hemis.set(side, h);
+  if (!h) {
+    h = hemisphereField(side).then((field) => {
+      const s = surfaceNets(field, GRID, 70, (i, j, k) => [
+        ORIGIN[0] + i * STEP,
+        ORIGIN[1] + j * STEP,
+        ORIGIN[2] + k * STEP,
+      ]);
+      return { ...s, depth: convexity(s) };
+    });
+    hemis.set(side, h);
+  }
   return h;
 }
 
@@ -104,8 +86,8 @@ export function mz3(pts: Float32Array | null, tris: Uint32Array | null, scalars:
 
 /** A hemisphere's surface as an MZ3 file ('lh.mz3' or 'rh.mz3'). */
 export function cortex(side: 'lh' | 'rh' = 'lh'): Promise<FileRef> {
-  return once(`${side}.mz3`, () => {
-    const h = hemisphere(side);
+  return once(`${side}.mz3`, async () => {
+    const h = await hemisphere(side);
     return mz3(h.pts, h.tris);
   });
 }
@@ -116,8 +98,8 @@ export function vertexLayer(
   side: 'lh' | 'rh',
   fn: (x: number, y: number, z: number, depth: number) => number,
 ): Promise<FileRef> {
-  return once(name, () => {
-    const h = hemisphere(side);
+  return once(name, async () => {
+    const h = await hemisphere(side);
     const vals = new Float32Array(h.depth.length);
     for (let i = 0; i < vals.length; i++) vals[i] = fn(h.pts[i * 3]!, h.pts[i * 3 + 1]!, h.pts[i * 3 + 2]!, h.depth[i]!);
     return mz3(null, null, vals);
