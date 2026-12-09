@@ -53,3 +53,56 @@ Read before building an example; add every new trap you hit.
 
 - caxi's Chrome is killed at 1.2 GB and a NiiVue card holds its volume and textures in software
   WebGL memory: open `/dev/cards.html?pkg=niivue` with `&keep=2` and a handful of slugs.
+
+## Drawing
+
+- `drawPenLine` and the shape masks loop until coordinates match (`!==`), so pass integer voxels:
+  `Array.from(nv.frac2vox(nv.scene.crosshairPos), Math.round)` (a `vec3` has no `.map`).
+- `setDrawColormap` is typed `(name: string)` but takes the `{R, G, B, labels}` object the docs show:
+  cast it.
+- `getDescriptives` takes an options object (`{ layer, drawingIsMask, roiIsMask, startVox, endVox }`),
+  not the `(0, [], true)` in drawing.mdx; with `roiIsMask` one of the box's dimensions must be constant.
+- `drawFloodFill` with growSelectedCluster `0` fills by drawing colour; use ±Infinity with raw-voxel
+  min/max for an intensity fill. A 3D fill over a big region hangs the page (`queue.shift()`): use 2D.
+- `getDescriptives`, `drawFloodFill` and `interpolateMaskSlices` scan all 11M MNI152 voxels: card timers
+  tick every 1.5 s or slower, and `interpolateMaskSlices` gets `useIntensityGuided: false,
+  applySmoothingToSlices: false` in cards. `drawGrowCut` in a card kills the page: full view only.
+
+## Interaction and sync
+
+- `setDragMode` sets only the right and middle buttons; the left button is `dragModePrimary`
+  (`setMouseEventConfig({ leftButton: { primary } })`).
+- `broadcastTo` only sends while the sending canvas has focus: in cards call `canvas.focus()` first.
+- Synthetic `MouseEvent`s dispatched on the canvas drive the measurement and angle tools in cards.
+- `moveCrosshairInVox` is relative; to jump, set `nv.scene.crosshairPos = nv.vox2frac([...])` and
+  `drawScene()`.
+- `locationChange` detail is typed `unknown`; it carries `string` and `values[]`.
+
+## Images and documents
+
+- `cloneVolume` leaves `dims` unset, so `createConnectedLabelImage` labels nothing: load a real NIfTI.
+- `NVMeshLayerDefaults` has `opacity: 0`: spread it first, then set the opacity.
+- `addLabel` with an anchor is corner text and a line width above 0 throws; without an anchor it goes
+  in the legend with leader lines to its points (`number[][]`).
+
+## Speed and page-wide state
+
+- `setColormap`, `setGamma`, `setOpacity`, `updateGLVolume`, `setVolumeRenderIllumination` and the
+  affine calls re-upload the whole volume: seconds per call on the 1 mm MNI152 in software WebGL.
+  Cards that change them on a timer load `mniLowRes()` (`shared/lowres.ts`, 2 mm) and step every
+  1.5 s or slower. Multiplanar cards pass `multiplanarShowRender: SHOW_RENDER.NEVER` unless the
+  render tile is the subject.
+- `nv.addColormap` writes a page-wide table: prefix names `nvg-…`. `nv.setGamma` writes the
+  page-wide `cmapper.gamma`: put it back to 1 in `stage.onDispose`.
+- Constructor options missing from `DEFAULT_OPTIONS` are dropped silently (`boundsBorderThickness`
+  is in the docs but not in 0.69.0).
+- `bounds` work only in multiplanar view; single-slice views ignore them. After a second instance
+  loads on a shared canvas, call `drawScene()` on both.
+- `moveVolumeToTop` makes a volume the last (top) layer; `moveVolumeToBottom` makes it the background.
+- The `dtiMaps()` V1 file has no vector intent code: call `volumes[1].loadImgV1()` before
+  `setModulationImage`.
+- `getValue` uses native voxels; `getVolumeData` and `frac2vox` use RAS voxels.
+- `ColorMap` and `COLORMAP_TYPE` are not exported: use `Parameters<Niivue['addColormap']>[1]` and 0/1/2.
+- Checking cards: when caxi's Chrome comes up with `--use-gl=disabled` (no WebGL at all), use
+  `laxi screenshot '<cards url>' out.png --script 'wait 60000 ; eval JSON.stringify(window.__cards.results)'`,
+  whose chrome-headless-shell keeps WebGL2 and starts fresh each call.

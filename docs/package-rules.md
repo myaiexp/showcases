@@ -384,9 +384,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   `await nv.attachToCanvas(stage.canvas)`; `own` runs `nv.cleanup()` and loses the WebGL context, which `cleanup`
   alone keeps. Multi-viewer examples take canvases from `stage.canvases(n)`, and cards turn renders with
   `stage.spin(nv)`. The only real scan is the docs' MNI152 template, vendored with the docs and served by the app
-  (`shared/data.ts` `MNI152`); stat maps, atlases, CT and Shepp-Logan phantoms, DTI maps, a 4D run, cortex surfaces
+  (`shared/data.ts` `MNI152`); stat maps, atlases, CT and Shepp-Logan phantoms, DTI maps, a 4D run, a 2 mm MNI152 for busy cards (`shared/lowres.ts`), cortex surfaces
   (surface nets on MNI152), tracts and connectome regions are generated once per page as blob: files with a
   `name` (`shared/volumes.ts`, `phantoms.ts`, `meshes.ts`). `test/niivue-offline.test.ts` fails requests, URLs,
   literal `url:` strings, a `new Niivue` outside `stage.own` or without `...stage.options`, bare timers/rAF,
   listeners without a signal, saves outside a full-view button, and `registerLoader` (per instance:
-  `nv.useLoader`). Check cards with `&keep=2`: Chrome's 1.2 GB cap holds only a few live NiiVue cards.
+  `nv.useLoader`). Check cards with `&keep=2` (Chrome's 1.2 GB cap holds only a few live NiiVue cards), or with `laxi screenshot` when caxi's Chrome has no WebGL. `addColormap` names are prefixed `nvg-` and `setGamma` is reset on dispose: both are page-wide.
