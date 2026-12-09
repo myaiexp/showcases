@@ -72,6 +72,102 @@ importers:
       '@babylonjs/viewer':
         specifier: 9.36.0
         version: 9.36.0(@babylonjs/core@9.36.0)(@babylonjs/loaders@9.36.0(@babylonjs/core@9.36.0)(babylonjs-gltf2interface@9.36.0))
+      '@blockly/block-dynamic-connection':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/block-plus-minus':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/block-shareable-procedures':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/continuous-toolbox':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/disable-top-blocks':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-angle':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-bitmap':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-colour':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-colour-hsv-sliders':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-date':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-dependent-dropdown':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-grid-dropdown':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-multilineinput':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/field-slider':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/fixed-edges':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/plugin-modal':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/plugin-scroll-options':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/plugin-strict-connection-checker':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/plugin-typed-variable-modal':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/plugin-workspace-search':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/shadow-block-converter':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/suggested-blocks':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/theme-dark':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/theme-deuteranopia':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/theme-highcontrast':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/theme-modern':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/theme-tritanopia':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/toolbox-search':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/workspace-backpack':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/workspace-content-highlight':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/workspace-minimap':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      '@blockly/zoom-to-fit':
+        specifier: 13.5.1
+        version: 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
       '@chenglou/pretext':
         specifier: ^1.0.0
         version: 1.0.0
@@ -510,6 +606,9 @@ importers:
       billboard.js:
         specifier: 4.1.5
         version: 4.1.5(react@19.3.1)
+      blockly:
+        specifier: 13.5.1
+        version: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
       cesium:
         specifier: 1.147.0
         version: 1.147.0
@@ -600,6 +699,9 @@ importers:
       ical.js:
         specifier: 2.2.1
         version: 2.2.1
+      js-interpreter:
+        specifier: 6.0.2
+        version: 6.0.2
       katex:
         specifier: 0.18.10
         version: 0.18.10
@@ -1023,6 +1125,166 @@ packages:
     peerDependenciesMeta:
       '@babylonjs/lite':
         optional: true
+
+  '@blockly/block-dynamic-connection@13.5.1':
+    resolution: {integrity: sha512-su6KJdg+z096QrdsBbEqgV5o4fBC7HdiWMqdShyUt5+KdcwdCGs3ZGzU8ODxJklcZvQtJdemaaSLzvExFQlU8w==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/block-plus-minus@13.5.1':
+    resolution: {integrity: sha512-31XjlRVSkUS+KR1KQT5WwW/h2GLjGVj6QCWxbFG6L99amT2rJ8wOnPy7WB+KFHOAUNFA6JT6b056R3Hm1lF6Bw==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/block-shareable-procedures@13.5.1':
+    resolution: {integrity: sha512-TMCLVw4W0d5fgqI1/PoRmbXCJ8nEFJbJf6Fgu6PkKEK/RpvPOvjmSoDVT/YF/+znv9wZTC4Pa5MIu43K2vIwjA==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/continuous-toolbox@13.5.1':
+    resolution: {integrity: sha512-FQ6eqsUL2ymb31BXmW95EHpS7PxAbvffeKVjFMoVC+0Df4cBY5s4d1DEy77LZRgq9wL43Uy2Elf9tznZVzNx4Q==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/disable-top-blocks@13.5.1':
+    resolution: {integrity: sha512-t/OPP7H4/XrUOPwkSVvZJpoA51n+uk4DvZOYqKNqKOszxSoaopISv0dnWHLMoy3KztSWYqIldco4vpJlv5uuRg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-angle@13.5.1':
+    resolution: {integrity: sha512-SCnNRNDmLOtn1iB6XIqvDmUFnBQ17TxwJZ1wgs8+z2Ije3ARH2ftTfuM0E8eHwAtDt7DHsR8NJL/gB+NZNMlLg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-bitmap@13.5.1':
+    resolution: {integrity: sha512-w7KPNRV1o28+IIH9TLIvywoLPBjW5jhh6UYJ4+HCtMA/BBzI1f3SdsG/h7AAEXd5TCAXn7ijRKmTYosvWMxvoQ==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-colour-hsv-sliders@13.5.1':
+    resolution: {integrity: sha512-WrM/m6Vru7y5cksNWYOizfSepID6JN9l7jb9bfBF6+bOFZuFtt8RqAlfAsuOHgF/AVETr+heHwIZmGIUUlOLjw==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-colour@13.5.1':
+    resolution: {integrity: sha512-3RvAZB2oNoaP9qic5mmcIJu7kbNDxRUVSpgOoWXea3F7wGtLr0umE3E098/Tnmrz5lvYqs7mM9Evr2BKkrewzg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-date@13.5.1':
+    resolution: {integrity: sha512-m3Sk8GVQQhdW0dvfTUlg9MFEN261tin5zcvSpo/IydTbDuOS7rZ24GZOGIUDHUNPUOCtn5Sso/8vY9ucxPucOg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-dependent-dropdown@13.5.1':
+    resolution: {integrity: sha512-kF/ltbWB6LRL/cumHjoM8lWH8smF6LFAg6sJNnC58aXLA5VqPYPMKLmm7/QMo/bjxaj/001Vql9xA5X9nuraJA==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-grid-dropdown@13.5.1':
+    resolution: {integrity: sha512-TfCtJ6R5MUFlDOGW2bwQ4luMDGH4DldZPKZbWw4mw0YVSZueL/T1Yh86bhuPlc/VMFpqbhTrJN9wcr3QKIfzZg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-multilineinput@13.5.1':
+    resolution: {integrity: sha512-CMrc50Tyt9vJVB19fYGKD318YQey5GEB9xr/oOni+HxH/gObx3Egj4YOW/eC5EQQMmHcIo4O0DLPaOfqeHL8TQ==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/field-slider@13.5.1':
+    resolution: {integrity: sha512-OdHNcu3bvXTN2lzpfBT9mRW30IfHvW6NVh7jKONcsDnSJTMaDoPVl9K4VS9MqxyxnWGW2NcfKnpC6SNY2F/jFg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/fixed-edges@13.5.1':
+    resolution: {integrity: sha512-w7/+JHlzQkEeUaQ+Gmbn7gT1l7vHdPCO4kJXPN/ZweBS+5AtLcHg9jPKNOVwsiHuSZhHY3L5ZnflS7VkkFXA4g==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/plugin-modal@13.5.1':
+    resolution: {integrity: sha512-FR++qCvkEQyTswb4cRlQBWg+z/ttYF2pdCMq8nDj8m4ngh4UV7uJN5XoG1yQIbm6Iqqczap8vMSuTSw1RkOzpA==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/plugin-scroll-options@13.5.1':
+    resolution: {integrity: sha512-tnEOUHnqwlwufGOf8p1sONoIg/JKw+oJdxoKk8egUJ7j+BaP02906G16CRvjp0hOq7YxIPA2gLrhpr4rgAcSbA==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/plugin-strict-connection-checker@13.5.1':
+    resolution: {integrity: sha512-GWjW6ThqlgnILfsFmol5fk5yglBOzvQLwmNYz4XgvFD3yCz3zxI/WlA+SjWmYbWTyZzKOkmhSWzFVZCdkIrlQA==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/plugin-typed-variable-modal@13.5.1':
+    resolution: {integrity: sha512-yVNeIzdYRIaA8UHxTUXtoXbnOq8i9892o8JrNBUMAV5NxyXe4zjaNY5XlAUAQJnO+FS0r2FFnKO0P4LMvSVxAw==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/plugin-workspace-search@13.5.1':
+    resolution: {integrity: sha512-j2I3RR/ZZ7NWrkENaO31fILL46wvJS9opXhjbg7JHErr3jQRtk99v9AKwbMbJC5edtwklXPjyWSDdrMa6e9DHQ==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/shadow-block-converter@13.5.1':
+    resolution: {integrity: sha512-t2QDd/nHeaB0bwzSty7Vymfc2c+TBoH+LT/FWQshpw6MrrZShUCaCrrdZs8EPFD8KZAEVxeHyoWdJPDJwqBQug==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/suggested-blocks@13.5.1':
+    resolution: {integrity: sha512-rcn3dgRc/rJ7Q20gFgzf15ZuVFFkXacbjfukjQ0blIy6IHcABw4LOYf71tOT+Id0tzrxqDXA+pav7b9LUa/jPQ==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/theme-dark@13.5.1':
+    resolution: {integrity: sha512-eaKNdGfHrrkCVsRkVfrt5R4T3xPUqQ0+6oyVu+4gPFUkzMJtuHljnxKhwof2BHdt+nNLV+EKqpCOls/jeOUgJw==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/theme-deuteranopia@13.5.1':
+    resolution: {integrity: sha512-ZJ7LTuDJh/wRPQIZdbLG4S5PDw4H4hIwDIIO/x3csz5gFoK/2bd+qbOHcZtawxVb5KNGnZTPCL7ckS2q5bAhow==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/theme-highcontrast@13.5.1':
+    resolution: {integrity: sha512-bj2JuDVYFs45I6AJn8TaD3M8/ah0/kyM16PlBqoPVodUuVLuBKyuGE9doBDZdN53exITb7n1KWqMNmL6jXjglg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/theme-modern@13.5.1':
+    resolution: {integrity: sha512-OpH8fmFpdnXULrd+rktEMe/r3J57HvEO7FaZ2ikQzGCPi84EG5ufxLKN4M/FM1Lc1W0o2vl03dbfgBnV8j4Mwg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/theme-tritanopia@13.5.1':
+    resolution: {integrity: sha512-Mxt/Lo/fEkJY7EzEV8EJZAR/U3X1afb0LHHoc1H3s0w1l1Dlx+vby/yMoXH4j6lrzmECqi6DNSvqCgevuxWRFg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/toolbox-search@13.5.1':
+    resolution: {integrity: sha512-lL4wIiqkIb9vKJqJ7JM3B+vQK0vy+OLZptkZXSoM5XfEQf1MJyEo6p/K/6KpP8nGPJxKIiv6d+np6ovDq/6qkA==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/workspace-backpack@13.5.1':
+    resolution: {integrity: sha512-F1YUJvS50K0ED5wm+foqwOmGDtmw1/PnL4Qr8QqMB2aps7dFr4PhFz06hdoXRxswzZ1PWqsJypimrBUyFb9rbQ==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/workspace-content-highlight@13.5.1':
+    resolution: {integrity: sha512-t/B0EGOsWm+ZDlC5YcYUPvtZ53f2MYJ952p9j9MEsOJZ8gAHZUGnDb5IqFFBFxNzlyN+w8ZxlzFwCBipyPlqDg==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/workspace-minimap@13.5.1':
+    resolution: {integrity: sha512-Lgc9js/iuxs05Si01dqP3rUyUo+5w0CvV28xmoRUe7iRHDwRHjPFxv3zRTQRSc0h2TbZZob0drJCD3efGYPZkQ==}
+    peerDependencies:
+      blockly: ^13.5.1
+
+  '@blockly/zoom-to-fit@13.5.1':
+    resolution: {integrity: sha512-q8Dawua6ehSKJoAjIRDz8EZeZV03dTfm78GG8qYwWvaBbYN17vNfEQqcf1LuU3eJqrnF4sdIAl6WnQmvji3h3A==}
+    peerDependencies:
+      blockly: ^13.5.1
 
   '@braintree/sanitize-url@7.1.2':
     resolution: {integrity: sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA==}
@@ -4726,6 +4988,12 @@ packages:
   bl@4.1.0:
     resolution: {integrity: sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==}
 
+  blockly@13.5.1:
+    resolution: {integrity: sha512-rZ2ZT2y3D6LUyt2ZdmgWQ95FQBBWPObnl/kyZVT2UPdInc6ZJioyn4+nWbU90fjKCW296Qug5g+GletnvXBavA==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      jsdom: '>=27.4.0 <32.0.0'
+
   bn.js@5.2.5:
     resolution: {integrity: sha512-Vq886eXykuP5E6HcKSSStP3bJgrE6In5WKxVUvJ8XGpWWYs2xZHWqUwzCtGgEtBcxyd57KBFDPFoUfNzdaHCNg==}
 
@@ -6253,6 +6521,10 @@ packages:
 
   js-binary-schema-parser@2.0.3:
     resolution: {integrity: sha512-xezGJmOb4lk/M1ZZLTR/jaBHQ4gG/lqQnJqdIv4721DMggsa1bDVlHXNeHYogaIEHD9vCRv0fcL4hMA+Coarkg==}
+
+  js-interpreter@6.0.2:
+    resolution: {integrity: sha512-I6a360J54bx4MF81llKQ59qcP4T4b+7/8VKMiC96l/Lm4sWeNhl6zyFtj/aV9pqYKGJYyqmhIW+JYB7hV1peFQ==}
+    hasBin: true
 
   jsdom@26.1.0:
     resolution: {integrity: sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg==}
@@ -8546,7 +8818,6 @@ snapshots:
       '@csstools/css-parser-algorithms': 3.0.5(@csstools/css-tokenizer@3.0.4)
       '@csstools/css-tokenizer': 3.0.4
       lru-cache: 10.4.3
-    optional: true
 
   '@babel/helper-string-parser@7.29.15': {}
 
@@ -8606,6 +8877,137 @@ snapshots:
       '@babylonjs/core': 9.36.0
       '@babylonjs/loaders': 9.36.0(@babylonjs/core@9.36.0)(babylonjs-gltf2interface@9.36.0)
       lit: 3.3.3
+
+  '@blockly/block-dynamic-connection@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/block-plus-minus@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/block-shareable-procedures@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/continuous-toolbox@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/disable-top-blocks@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-angle@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-bitmap@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-colour-hsv-sliders@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      '@blockly/field-colour': 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-colour@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      '@blockly/field-grid-dropdown': 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-date@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-dependent-dropdown@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-grid-dropdown@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-multilineinput@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/field-slider@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/fixed-edges@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/plugin-modal@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/plugin-scroll-options@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/plugin-strict-connection-checker@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/plugin-typed-variable-modal@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      '@blockly/plugin-modal': 13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/plugin-workspace-search@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/shadow-block-converter@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/suggested-blocks@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/theme-dark@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/theme-deuteranopia@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/theme-highcontrast@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/theme-modern@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/theme-tritanopia@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/toolbox-search@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/workspace-backpack@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/workspace-content-highlight@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/workspace-minimap@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
+
+  '@blockly/zoom-to-fit@13.5.1(blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)))':
+    dependencies:
+      blockly: 13.5.1(jsdom@26.1.0(canvas@3.2.3))
 
   '@braintree/sanitize-url@7.1.2': {}
 
@@ -8710,14 +9112,12 @@ snapshots:
     dependencies:
       css-doodle: 0.69.0
 
-  '@csstools/color-helpers@5.1.0':
-    optional: true
+  '@csstools/color-helpers@5.1.0': {}
 
   '@csstools/css-calc@2.1.4(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)':
     dependencies:
       '@csstools/css-parser-algorithms': 3.0.5(@csstools/css-tokenizer@3.0.4)
       '@csstools/css-tokenizer': 3.0.4
-    optional: true
 
   '@csstools/css-color-parser@3.1.0(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)':
     dependencies:
@@ -8725,15 +9125,12 @@ snapshots:
       '@csstools/css-calc': 2.1.4(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)
       '@csstools/css-parser-algorithms': 3.0.5(@csstools/css-tokenizer@3.0.4)
       '@csstools/css-tokenizer': 3.0.4
-    optional: true
 
   '@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4)':
     dependencies:
       '@csstools/css-tokenizer': 3.0.4
-    optional: true
 
-  '@csstools/css-tokenizer@3.0.4':
-    optional: true
+  '@csstools/css-tokenizer@3.0.4': {}
 
   '@datastructures-js/queue@4.3.0': {}
 
@@ -13139,8 +13536,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  agent-base@7.1.4:
-    optional: true
+  agent-base@7.1.4: {}
 
   an-array@1.0.0: {}
 
@@ -13278,6 +13674,10 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
     optional: true
+
+  blockly@13.5.1(jsdom@26.1.0(canvas@3.2.3)):
+    dependencies:
+      jsdom: 26.1.0(canvas@3.2.3)
 
   bn.js@5.2.5: {}
 
@@ -13627,7 +14027,6 @@ snapshots:
     dependencies:
       '@asamuzakjp/css-color': 3.2.0
       rrweb-cssom: 0.8.0
-    optional: true
 
   csstype@3.2.3: {}
 
@@ -13990,7 +14389,6 @@ snapshots:
     dependencies:
       whatwg-mimetype: 4.0.0
       whatwg-url: 14.2.0
-    optional: true
 
   dayjs@1.11.23: {}
 
@@ -14189,8 +14587,7 @@ snapshots:
 
   entities@4.5.0: {}
 
-  entities@6.0.1:
-    optional: true
+  entities@6.0.1: {}
 
   entities@7.0.1: {}
 
@@ -14776,7 +15173,6 @@ snapshots:
   html-encoding-sniffer@4.0.0:
     dependencies:
       whatwg-encoding: 3.1.1
-    optional: true
 
   html-escaper@3.0.3: {}
 
@@ -14800,7 +15196,6 @@ snapshots:
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   https-proxy-agent@7.0.6:
     dependencies:
@@ -14808,7 +15203,6 @@ snapshots:
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   hyparquet@1.33.2: {}
 
@@ -14904,8 +15298,7 @@ snapshots:
     dependencies:
       isobject: 3.0.1
 
-  is-potential-custom-element-name@1.0.1:
-    optional: true
+  is-potential-custom-element-name@1.0.1: {}
 
   is-reference@1.2.1:
     dependencies:
@@ -14946,6 +15339,10 @@ snapshots:
 
   js-binary-schema-parser@2.0.3: {}
 
+  js-interpreter@6.0.2:
+    dependencies:
+      minimist: 1.2.8
+
   jsdom@26.1.0(canvas@3.2.3):
     dependencies:
       cssstyle: 4.6.0
@@ -14974,7 +15371,6 @@ snapshots:
       - bufferutil
       - supports-color
       - utf-8-validate
-    optional: true
 
   jsep@0.3.5: {}
 
@@ -15153,8 +15549,7 @@ snapshots:
 
   lottie-web@5.13.0: {}
 
-  lru-cache@10.4.3:
-    optional: true
+  lru-cache@10.4.3: {}
 
   luxon@3.7.2: {}
 
@@ -15483,8 +15878,7 @@ snapshots:
     dependencies:
       is-finite: 1.1.0
 
-  nwsapi@2.2.28:
-    optional: true
+  nwsapi@2.2.28: {}
 
   object-assign@4.1.1: {}
 
@@ -15559,7 +15953,6 @@ snapshots:
   parse5@7.3.0:
     dependencies:
       entities: 6.0.1
-    optional: true
 
   parse5@8.0.1:
     dependencies:
@@ -15806,8 +16199,7 @@ snapshots:
       once: 1.4.0
     optional: true
 
-  punycode@2.3.1:
-    optional: true
+  punycode@2.3.1: {}
 
   qs@6.17.1:
     dependencies:
@@ -16107,8 +16499,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  rrweb-cssom@0.8.0:
-    optional: true
+  rrweb-cssom@0.8.0: {}
 
   rw@1.3.3: {}
 
@@ -16127,7 +16518,6 @@ snapshots:
   saxes@6.0.0:
     dependencies:
       xmlchars: 2.2.0
-    optional: true
 
   scheduler@0.28.0: {}
 
@@ -16406,8 +16796,7 @@ snapshots:
 
   swiper@14.5.0: {}
 
-  symbol-tree@3.2.4:
-    optional: true
+  symbol-tree@3.2.4: {}
 
   sync-ammo@0.1.2: {}
 
@@ -16591,13 +16980,11 @@ snapshots:
     dependencies:
       '@popperjs/core': 2.11.8
 
-  tldts-core@6.1.86:
-    optional: true
+  tldts-core@6.1.86: {}
 
   tldts@6.1.86:
     dependencies:
       tldts-core: 6.1.86
-    optional: true
 
   to-float32@1.1.0: {}
 
@@ -16621,12 +17008,10 @@ snapshots:
   tough-cookie@5.1.2:
     dependencies:
       tldts: 6.1.86
-    optional: true
 
   tr46@5.1.1:
     dependencies:
       punycode: 2.3.1
-    optional: true
 
   trigram-utils@2.0.1:
     dependencies:
@@ -17030,7 +17415,6 @@ snapshots:
   w3c-xmlserializer@5.0.0:
     dependencies:
       xml-name-validator: 5.0.0
-    optional: true
 
   wavesurfer.js@8.1.1: {}
 
@@ -17044,26 +17428,22 @@ snapshots:
     dependencies:
       get-canvas-context: 1.0.2
 
-  webidl-conversions@7.0.0:
-    optional: true
+  webidl-conversions@7.0.0: {}
 
   westures@1.1.1: {}
 
   whatwg-encoding@3.1.1:
     dependencies:
       iconv-lite: 0.6.3
-    optional: true
 
   whatwg-mimetype@3.0.0: {}
 
-  whatwg-mimetype@4.0.0:
-    optional: true
+  whatwg-mimetype@4.0.0: {}
 
   whatwg-url@14.2.0:
     dependencies:
       tr46: 5.1.1
       webidl-conversions: 7.0.0
-    optional: true
 
   which@1.3.1:
     dependencies:
@@ -17102,8 +17482,7 @@ snapshots:
       parse-headers: 2.0.6
       xtend: 4.0.2
 
-  xml-name-validator@5.0.0:
-    optional: true
+  xml-name-validator@5.0.0: {}
 
   xml-naming@0.3.0: {}
 
@@ -17118,8 +17497,7 @@ snapshots:
 
   xmlbuilder@11.0.1: {}
 
-  xmlchars@2.2.0:
-    optional: true
+  xmlchars@2.2.0: {}
 
   xmldoc@2.0.3:
     dependencies:

@@ -1,0 +1,116 @@
+/* Blockly stage chrome: scene, card scaling, side panes, caption, bar, log */
+.bls-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.bls-scene {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #1e1e1e;
+}
+.bls-card .bls-scene {
+  border-radius: 0;
+}
+.bls-inner {
+  display: flex;
+  transform-origin: 0 0;
+  box-sizing: border-box;
+}
+.bls-workspace {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.bls-aside {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #15171d;
+  border-left: 1px solid #2c2f38;
+  color: var(--fg-1, #eef0f5);
+  font-size: 13px;
+}
+.bls-code {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.bls-code h4 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-3, #8a90a0);
+}
+.bls-code pre {
+  flex: 1;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border-radius: 6px;
+  background: #0d0f14;
+  color: #d6deeb;
+  font:
+    12px/1.45 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre;
+}
+.bls-caption {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--fg-1);
+  text-align: center;
+  max-width: 980px;
+}
+.bls-card .bls-caption {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 4px;
+  z-index: 40;
+  font:
+    11px/1.3 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: #e8ecf4;
+  text-shadow: 0 1px 2px #000;
+  text-align: left;
+  pointer-events: none;
+}
+.bls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: center;
+  align-items: center;
+}
+.bls-hint {
+  font-size: 13px;
+  color: var(--fg-3);
+}
+.bls-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(980px, 100%);
+  font:
+    12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--fg-2);
+}
