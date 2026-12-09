@@ -6,11 +6,21 @@
 // ghost sends to whichever one listens. Events do not bubble, so no other card hears them.
 // Coordinates are CSS px inside the scene.
 
+export interface Point {
+  x: number;
+  y: number;
+}
+
 export interface Ghost {
   /** Moves the dot to (x, y) and sends a pointermove there. */
   move(x: number, y: number): void;
   /** Moves there, then sends pointerdown, pointerup and click (onClick modes fire on pointerup). */
   click(x: number, y: number): void;
+  /**
+   * Presses at `from`, moves to `to` over `ms` and releases there (drag, cannon and pop modes
+   * need a held press). Resolves after the release.
+   */
+  drag(from: Point, to: Point, ms?: number): Promise<void>;
   /** Sends pointerleave (hover modes end) and hides the dot. */
   leave(): void;
   /**
@@ -70,6 +80,21 @@ export function createGhost(
       send('pointerdown', x, y);
       send('pointerup', x, y);
       send('click', x, y, MouseEvent);
+    },
+    drag(from, to, ms = 1200) {
+      ghost.move(from.x, from.y);
+      send('pointerdown', from.x, from.y);
+      const start = performance.now();
+      return new Promise<void>((resolve) => {
+        const stop = frame((t) => {
+          const k = Math.min(1, (t - start) / ms);
+          ghost.move(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k);
+          if (k < 1) return;
+          stop();
+          send('pointerup', to.x, to.y);
+          resolve();
+        });
+      });
     },
     leave() {
       send('pointerleave', -1, -1);

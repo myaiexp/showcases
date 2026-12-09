@@ -35,3 +35,37 @@ Read before building an example. Add to it when you hit a new one.
 - **Plugin options are loosely typed.** `ISourceOptions` does not know `canvasMask`,
   `emitters` and the like in detail, so a typo there is silent and function-valued options
   need explicit parameter types (`(pixel: IRgba) => …`).
+- **Docs older than 4.6.** `markdown/Plugins.md` shows `tsParticles.addShape(name, (ctx, particle,
+  radius) => …)`; 4.6 has `pluginManager.addShape(['name'], () => Promise.resolve({ draw(data) }))`
+  inside `pluginManager.register(...)` (the published shape packages' own `index.js` do this).
+  Number.md's `limit: 200` and `density.area` are `limit: { mode, value }` and
+  `density: { width, height }` in the types. Trust `node_modules/@tsparticles/*/types`.
+- **Polygon mask**: the option key is `polygon`; inline SVG goes in `data: { path, size }`.
+  `type: 'inline'` with `move.radius` keeps particles near their spot only when
+  `particles.move.outModes` is `'bounce'` (the check lives in the plugin's bounce hook).
+- **Absorber `orbits: true`** sets each captured particle's position on a circle at its spawn
+  distance (velocity 0), clamped to the canvas: particles that start far away pin to the edges.
+  Spawn them near the absorber (a circle emitter around it), or leave `orbits` off for plain pull.
+- **Emitter spray cone**: emitted particles spread over `particles.move.angle.value` degrees
+  (90 by default) around the emitter `direction`; narrow it for a stream.
+- **The infection plugin keeps its state on `particle.infection`** (`stage`, `time`), untyped.
+  With `cure: true` a small population can burn out; check and `refresh()` to reseed.
+- **Trails are the root `trail` plugin** (`trail: { enable, length, fill: { color } }`); Move.md's
+  `particles.move.trail` is not in 4.6.
+- **Path generator names are the registered ones**: `curlNoise`, `fractalNoise`, `perlinNoise`,
+  `simplexNoise`, and otherwise the long form (`branchesPathGenerator`, `brownianPathGenerator`,
+  `curvesPathGenerator`, `gridPathGenerator`, `levyPathGenerator`, `polygonPathGenerator`,
+  `randomPathGenerator`, `spiralPathGenerator`, `svgPathGenerator`, `zigZagPathGenerator`).
+- **Emitters**: spawn colour is `emitters.spawn.fill.color: { value, animation }` (not
+  `spawnFillColor`); the `path` emitter shape takes `points` in percent of the emitter size.
+- **Held-press click modes** (`drag`, `cannon`, `pop`) need `stage.ghost.drag(from, to, ms)`;
+  `ghost.click` presses and releases at once. Particle positions are device pixels: divide by
+  `container.retina.pixelRatio` before handing them to the ghost.
+- **Modes that destroy particles** (remove, pop, destroy) empty a card: refill with
+  `container.particles.push(n)` when the count drops.
+- **canvasMask.element** is cloned by the options merge and yields no pixels, and `selector`
+  throws "OffscreenCanvas transfer failed": use `image: { src: dataURL }`.
+- **`effect.filter` options take plain numbers**; a `{ min, max }` range throws.
+- **Shape `cog` options** (`holeRadius`, `innerRadius`) are percentages.
+- **Cards page memory**: Chrome hits caxi's 1.2 GB cap at about 13 live tsParticles cards;
+  check 12 at a time.
