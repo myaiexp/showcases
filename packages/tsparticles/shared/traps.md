@@ -69,3 +69,17 @@ Read before building an example. Add to it when you hit a new one.
 - **Shape `cog` options** (`holeRadius`, `innerRadius`) are percentages.
 - **Cards page memory**: Chrome hits caxi's 1.2 GB cap at about 13 live tsParticles cards;
   check 12 at a time.
+- **`duration` destroys the container** when it runs out; `refresh()` does nothing after that, so
+  load a new container to repeat.
+- **Plugin options on `container.options` are `unknown`**: cast them, or reload with
+  `container.reset({ ...options, fullScreen: false })`.
+- **Container API drift**: `exportImage`/`exportConfiguration` are `container.export('image' |
+  'json')` (a Blob); `loadTheme` is added by the themes plugin at run time and needs a cast.
+- **Presets assume a window-sized scene**: cards override counts, sizes and density (`big-circles`
+  size, `bubbles` emitter delay, `links`/`triangles` number with density off). `confetti` and
+  `confetti-parade` fire once at load, so cards `refresh()` them. The cannon preset fires on a drag.
+- **More option drift**: `particles.repulse` reads `enabled`; twinkle uses `links` and
+  `particles.fillColor`/`strokeColor`; easings are only read by `modes.attract.easing` and
+  `modes.repulse.easing`; no `bounce-horizontal`/`bounce-vertical` out modes; no `move.attract`;
+  `move.spin` turns around `spin.position`; `move.drift` is an acceleration.
+- **`zIndex` rates are exponents** on `(1 - z / zLayers)`: large `sizeRate` makes particles vanish.

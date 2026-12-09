@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("poisson: { radius: 28 }");
+  stage.say('poisson: { radius: 28 }');
   return stage.dispose;
 };
 

@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("effect filter: hueRotate + blur + brightness");
+  stage.say('effect filter: hueRotate + blur + brightness');
   return stage.dispose;
 };
 

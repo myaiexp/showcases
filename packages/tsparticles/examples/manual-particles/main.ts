@@ -16,19 +16,17 @@ const mount: Mount = async (el, ctx) => {
   });
 
   const options: ISourceOptions = {
-  // number.value 0: only the hand-placed particles exist.
-  particles: { number: { value: 0 }, move: { enable: false } },
-  manualParticles: [
-    {
-      position: { x: 50, y: 50 },
-      options: { paint: { fill: { enable: true, color: { value: '#ffffff' } } }, size: { value: card ? 16 : 26 } },
-    },
-    ...ring,
-  ],
+    // number.value 0: only the hand-placed particles exist.
+    particles: { number: { value: 0 }, move: { enable: false } },
+    manualParticles: [
+      {
+        position: { x: 50, y: 50 },
+        options: { paint: { fill: { enable: true, color: { value: '#ffffff' } } }, size: { value: card ? 16 : 26 } },
+      },
+      ...ring,
+    ],
   };
-  stage.own(
-    await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
-  );
+  stage.own(await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }));
 
   stage.say('manualParticles: [{ position, options }]');
   return stage.dispose;

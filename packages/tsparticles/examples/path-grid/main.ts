@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("gridPathGenerator: cellSize 30");
+  stage.say('gridPathGenerator: cellSize 30');
   return stage.dispose;
 };
 

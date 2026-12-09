@@ -46,15 +46,16 @@ const mount: Mount = async (el, ctx) => {
         },
         interactivity: {
           detectsOn: 'canvas',
-          events: { onHover: { enable: true, mode: 'repulse' } },
-          modes: { repulse: { distance: 60, speed: 0.6 } },
+          // Bubble only changes size near the pointer, so the ring keeps its shape.
+          events: { onHover: { enable: true, mode: 'bubble' } },
+          modes: { bubble: { distance: 50, size: stage.preview ? 4 : 6, duration: 0.4 } },
         },
       },
     }),
   );
 
   if (stage.preview) stage.ghost.wander(0.8);
-  stage.say("canvasMask.override.color: pixel colours");
+  stage.say('canvasMask.override.color: pixel colours');
   return stage.dispose;
 };
 

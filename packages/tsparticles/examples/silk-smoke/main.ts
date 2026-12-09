@@ -1,4 +1,4 @@
-// Particles follow a curl-noise field while the trail plugin fades the frame behind them
+// Particles ride a curl-noise field while the trail plugin fades the frame
 import { tsParticles } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -20,7 +20,10 @@ const mount: Mount = async (el, ctx) => {
             fill: {
               enable: true,
               // Each particle starts somewhere between cyan and magenta and drifts slowly round the wheel.
-              color: { value: { h: { min: 180, max: 300 }, s: 90, l: 65 }, animation: { h: { enable: true, speed: 2 } } },
+              color: {
+                value: { h: { min: 180, max: 300 }, s: 90, l: 65 },
+                animation: { h: { enable: true, speed: 2 } },
+              },
             },
           },
           size: { value: { min: 0.6, max: 1.6 } },

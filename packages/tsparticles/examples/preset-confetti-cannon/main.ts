@@ -8,38 +8,21 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  // Look the preset up by name. Everything else in the preset's options still applies.
-  preset: 'confettiCannon',
-  interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
+    // Look the preset up by name. Everything else in the preset's options still applies.
+    preset: 'confettiCannon',
+    interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
   };
-  const container = stage.own(
+  stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
   );
   // The cannon is aimed by a drag: press, pull back (down), release, and it fires the opposite way, like a slingshot.
-  // Cards have no pointer, so the example sends the three pointer events itself.
-  const send = (type: string, x: number, y: number): void => {
-    const canvas = stage.root.querySelector('canvas');
-    const r = stage.root.getBoundingClientRect();
-    canvas?.dispatchEvent(
-      new PointerEvent(type, { clientX: r.left + x, clientY: r.top + y, view: window, pointerType: 'mouse', isPrimary: true, buttons: type === 'pointerup' ? 0 : 1 }),
-    );
-  };
+  // Cards have no pointer: the ghost presses, pulls back and releases.
   let shot = 0;
-  stage.demo(2200, () => {
-    const x = 70 + (shot++ % 3) * 70;
-    stage.play(async () => {
-      stage.ghost.move(x, 150);
-      send('pointerdown', x, 150);
-      await stage.wait(120);
-      stage.ghost.move(x - 30, 195);
-      send('pointermove', x - 30, 195);
-      await stage.wait(120);
-      send('pointerup', x - 30, 195);
-      stage.ghost.leave();
-    });
+  stage.demo(1800, () => {
+    const x = stage.width * (0.3 + (shot++ % 3) * 0.2);
+    void stage.ghost.drag({ x, y: stage.height * 0.55 }, { x: x - 40, y: stage.height * 0.98 }, 300);
   });
-  void container;
-  stage.say('preset: \'confettiCannon\'');
+  stage.say("preset: 'confettiCannon'");
   return stage.dispose;
 };
 

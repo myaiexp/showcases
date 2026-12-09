@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("polygon: { sides: 6 }");
+  stage.say('polygon: { sides: 6 }');
   return stage.dispose;
 };
 

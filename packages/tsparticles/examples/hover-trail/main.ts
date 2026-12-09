@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Move the pointer over the scene." });
+  const stage = await createStage(el, ctx, { hint: 'Move the pointer over the scene.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -17,7 +17,10 @@ const mount: Mount = async (el, ctx) => {
           move: { enable: true, speed: 1 },
           // Particles leave through the edges, so they do not pile up.
           life: { duration: { value: 2 }, count: 1 },
-          opacity: { value: { min: 0.4, max: 1 }, animation: { enable: true, speed: 0.6, startValue: 'max', destroy: 'min' } },
+          opacity: {
+            value: { min: 0.4, max: 1 },
+            animation: { enable: true, speed: 0.6, startValue: 'max', destroy: 'min' },
+          },
         },
         interactivity: {
           detectsOn: 'canvas',

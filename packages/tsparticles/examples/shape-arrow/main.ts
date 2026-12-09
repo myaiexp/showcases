@@ -13,7 +13,10 @@ const mount: Mount = async (el, ctx) => {
         particles: {
           number: { value: stage.preview ? 14 : 30 },
           paint: { fill: { enable: true, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } } },
-          shape: { type: 'arrow', options: { arrow: { heightFactor: 2, bodyHeightFactor: 0.5, headWidthFactor: 0.6 } } },
+          shape: {
+            type: 'arrow',
+            options: { arrow: { heightFactor: 2, bodyHeightFactor: 0.5, headWidthFactor: 0.6 } },
+          },
           size: { value: { min: 10, max: 20 } },
           rotate: { value: { min: 0, max: 360 }, direction: 'random', animation: { enable: true, speed: 8 } },
           move: { enable: true, speed: 1, outModes: 'bounce' },
@@ -22,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("arrow: heightFactor, bodyHeightFactor, headWidthFactor");
+  stage.say('arrow: heightFactor, bodyHeightFactor, headWidthFactor');
   return stage.dispose;
 };
 

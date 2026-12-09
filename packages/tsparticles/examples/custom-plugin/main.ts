@@ -1,4 +1,4 @@
-// A custom plugin whose draw hook paints the particles' centre of mass every frame
+// A custom plugin whose draw hook paints the particles' centre of mass
 import type { Container, IContainerPlugin, IPlugin } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { freshEngine } from '../../shared/fresh-engine.ts';
@@ -67,7 +67,7 @@ const mount: Mount = async (el, ctx) => {
     }),
   );
 
-  stage.say("addPlugin({ id, needsPlugin, getPlugin }) with a draw() hook");
+  stage.say('addPlugin({ id, needsPlugin, getPlugin }) with a draw() hook');
   return stage.dispose;
 };
 

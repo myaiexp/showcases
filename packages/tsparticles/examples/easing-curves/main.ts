@@ -4,9 +4,20 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: 'Each curve is pluginManager.getEasing(name) sampled from 0 to 1; the dot rides it.' });
+  const stage = await createStage(el, ctx, {
+    hint: 'Each curve is pluginManager.getEasing(name) sampled from 0 to 1; the dot rides it.',
+  });
   // Names registered by the easing plugins that @tsparticles/all loads.
-  const names = ['ease-out-quad', 'ease-in-out-cubic', 'ease-out-back', 'ease-out-bounce', 'ease-out-elastic', 'ease-in-out-sine', 'ease-out-expo', 'ease-in-out-smoothstep'];
+  const names = [
+    'ease-out-quad',
+    'ease-in-out-cubic',
+    'ease-out-back',
+    'ease-out-bounce',
+    'ease-out-elastic',
+    'ease-in-out-sine',
+    'ease-out-expo',
+    'ease-in-out-smoothstep',
+  ];
   const shown = stage.preview ? names.slice(0, 4) : names;
   const cols = stage.preview ? 2 : 4;
   const rows = Math.ceil(shown.length / cols);

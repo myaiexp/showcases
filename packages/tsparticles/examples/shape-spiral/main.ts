@@ -12,7 +12,10 @@ const mount: Mount = async (el, ctx) => {
         fullScreen: false,
         particles: {
           number: { value: stage.preview ? 14 : 30 },
-          paint: { fill: { enable: false, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } }, stroke: { width: 2, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } } },
+          paint: {
+            fill: { enable: false, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } },
+            stroke: { width: 2, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } },
+          },
           shape: { type: 'spiral', options: { spiral: { innerRadius: 2, lineSpacing: 1.5, widthFactor: 1 } } },
           size: { value: { min: 14, max: 26 } },
           rotate: { value: { min: 0, max: 360 }, direction: 'random', animation: { enable: true, speed: 8 } },
@@ -22,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("spiral: innerRadius, lineSpacing");
+  stage.say('spiral: innerRadius, lineSpacing');
   return stage.dispose;
 };
 

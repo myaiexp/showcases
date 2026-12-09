@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Move the pointer into the particles." });
+  const stage = await createStage(el, ctx, { hint: 'Move the pointer into the particles.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,

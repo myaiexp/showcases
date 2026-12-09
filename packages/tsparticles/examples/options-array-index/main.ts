@@ -7,14 +7,32 @@ const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx, { hint: 'Pick which entry of the options array is loaded.' });
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
   const sets: ISourceOptions[] = [
-    { particles: { number: { value: card ? 30 : 50 }, paint: { fill: { enable: true, color: { value: '#7dd3fc' } } }, move: { enable: true, speed: 1.5, direction: 'top' } } },
-    { particles: { number: { value: card ? 30 : 50 }, paint: { fill: { enable: true, color: { value: '#f9a8d4' } } }, move: { enable: true, speed: 1.5, direction: 'bottom' } } },
-    { particles: { number: { value: card ? 30 : 50 }, paint: { fill: { enable: true, color: { value: '#bef264' } } }, move: { enable: true, speed: 4, direction: 'none', random: true } } },
+    {
+      particles: {
+        number: { value: card ? 30 : 50 },
+        paint: { fill: { enable: true, color: { value: '#7dd3fc' } } },
+        move: { enable: true, speed: 1.5, direction: 'top' },
+      },
+    },
+    {
+      particles: {
+        number: { value: card ? 30 : 50 },
+        paint: { fill: { enable: true, color: { value: '#f9a8d4' } } },
+        move: { enable: true, speed: 1.5, direction: 'bottom' },
+      },
+    },
+    {
+      particles: {
+        number: { value: card ? 30 : 50 },
+        paint: { fill: { enable: true, color: { value: '#bef264' } } },
+        move: { enable: true, speed: 4, direction: 'none', random: true },
+      },
+    },
   ];
   let index = 0;
 
   const options: ISourceOptions = {
-  ...sets[index],
+    ...sets[index],
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
@@ -26,7 +44,11 @@ const mount: Mount = async (el, ctx) => {
     stage.say(`index: ${i} (${['blue, rising', 'pink, falling', 'green, wild'][i]})`);
   };
   stage.select<number>('index', {
-    options: [{ value: 0, label: '0' }, { value: 1, label: '1' }, { value: 2, label: '2' }],
+    options: [
+      { value: 0, label: '0' },
+      { value: 1, label: '1' },
+      { value: 2, label: '2' },
+    ],
     value: 0,
     onChange: (i) => void pick(i),
   });

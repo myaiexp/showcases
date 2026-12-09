@@ -13,7 +13,12 @@ const mount: Mount = async (el, ctx) => {
         particles: {
           number: { value: stage.preview ? 36 : 70 },
           // Each particle picks one of these.
-          paint: { fill: { enable: true, color: { value: ['hwb(200 10% 5%)', 'hwb(260 20% 10%)', 'hwb(330 15% 8%)', 'hwb(45 10% 5%)'] } } },
+          paint: {
+            fill: {
+              enable: true,
+              color: { value: ['hwb(200 10% 5%)', 'hwb(260 20% 10%)', 'hwb(330 15% 8%)', 'hwb(45 10% 5%)'] },
+            },
+          },
           size: { value: { min: 5, max: 12 } },
           opacity: { value: 0.9 },
           move: { enable: true, speed: 1, outModes: 'bounce' },

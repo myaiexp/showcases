@@ -8,17 +8,17 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  // Look the preset up by name. Everything else in the preset's options still applies.
-  preset: 'confetti',
-  interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
+    // Look the preset up by name. Everything else in the preset's options still applies.
+    preset: 'confetti',
+    interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
   );
 
   // The preset fires its burst once at load: cards fire it again from time to time.
-  if (stage.preview) stage.demo(4500, () => void container.refresh());
-  stage.say('preset: \'confetti\'');
+  if (stage.preview) stage.demo(3200, () => void container.refresh());
+  stage.say("preset: 'confetti'");
   return stage.dispose;
 };
 

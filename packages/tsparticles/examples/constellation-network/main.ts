@@ -1,4 +1,4 @@
-// The classic network: linked particles, grab lines to the pointer, a click adds stars
+// The classic network: links, grab lines to the pointer, clicks add stars
 import { tsParticles } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

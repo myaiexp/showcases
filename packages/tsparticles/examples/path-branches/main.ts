@@ -21,14 +21,18 @@ const mount: Mount = async (el, ctx) => {
             enable: true,
             speed: 2,
             // Each frame the generator adds a vector to the particle's movement.
-            path: { enable: true, generator: 'branchesPathGenerator', options: { segmentLength: 20, branchChance: 0.2, maxAngle: 1.0 } },
+            path: {
+              enable: true,
+              generator: 'branchesPathGenerator',
+              options: { segmentLength: 20, branchChance: 0.2, maxAngle: 1.0 },
+            },
             outModes: { default: 'out' },
           },
         },
       },
     }),
   );
-  stage.say("branchesPathGenerator: branchChance 0.2");
+  stage.say('branchesPathGenerator: branchChance 0.2');
   return stage.dispose;
 };
 

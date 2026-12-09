@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("brownianPathGenerator: angleDelta, damping");
+  stage.say('brownianPathGenerator: angleDelta, damping');
   return stage.dispose;
 };
 

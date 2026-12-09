@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "The disc is a real element: the particles keep out of its area." });
+  const stage = await createStage(el, ctx, { hint: 'The disc is a real element: the particles keep out of its area.' });
   // A real element inside the scene; its box is the area the mode works on.
   const size = stage.preview ? 80 : 130;
   const box = document.createElement('div');

@@ -12,7 +12,12 @@ const mount: Mount = async (el, ctx) => {
   stage.root.append(canvas);
 
   const instance = stage.own(
-    await particles.create(canvas, { count: stage.preview ? 40 : 90, links: true, color: '#c3a6ff', linksColor: '#8f6bff' }),
+    await particles.create(canvas, {
+      count: stage.preview ? 40 : 90,
+      links: true,
+      color: '#c3a6ff',
+      linksColor: '#8f6bff',
+    }),
   );
 
   stage.button('pause()', () => (instance.pause(), stage.say('instance.pause()')));

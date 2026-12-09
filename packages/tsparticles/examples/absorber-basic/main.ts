@@ -29,7 +29,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("absorbers: size, color, opacity");
+  stage.say('absorbers: size, color, opacity');
   return stage.dispose;
 };
 

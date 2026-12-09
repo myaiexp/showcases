@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("emitters.direction: 45 (degrees)");
+  stage.say('emitters.direction: 45 (degrees)');
   return stage.dispose;
 };
 

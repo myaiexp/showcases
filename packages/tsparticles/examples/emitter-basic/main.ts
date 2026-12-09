@@ -24,12 +24,15 @@ const mount: Mount = async (el, ctx) => {
           // quantity particles every delay seconds.
           rate: { quantity: 4, delay: 0.12 },
           // move.angle.value is the spread of the cone around the direction (default 90 degrees).
-          particles: { move: { speed: { min: 3, max: 6 }, angle: { value: 15, offset: 0 } }, life: { duration: { value: 3 }, count: 1 } },
+          particles: {
+            move: { speed: { min: 3, max: 6 }, angle: { value: 15, offset: 0 } },
+            life: { duration: { value: 3 }, count: 1 },
+          },
         },
       },
     }),
   );
-  stage.say("emitters: rate { quantity, delay }, direction -90");
+  stage.say('emitters: rate { quantity, delay }, direction -90');
   return stage.dispose;
 };
 

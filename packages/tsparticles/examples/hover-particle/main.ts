@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Move the pointer over the scene." });
+  const stage = await createStage(el, ctx, { hint: 'Move the pointer over the scene.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -23,7 +23,12 @@ const mount: Mount = async (el, ctx) => {
           modes: {
             particle: {
               // The cursor particle: a big yellow star that does not move by itself.
-              options: { shape: { type: 'star', options: { star: { sides: 5 } } }, size: { value: 14 }, paint: { fill: { enable: true, color: { value: '#fde68a' } } }, opacity: { value: 1 } },
+              options: {
+                shape: { type: 'star', options: { star: { sides: 5 } } },
+                size: { value: 14 },
+                paint: { fill: { enable: true, color: { value: '#fde68a' } } },
+                opacity: { value: 1 },
+              },
               replaceCursor: false,
               pauseOnStop: false,
             },

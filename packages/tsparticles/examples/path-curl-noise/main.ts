@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("curlNoise: { speed: 0.4, step: 200 }");
+  stage.say('curlNoise: { speed: 0.4, step: 200 }');
   return stage.dispose;
 };
 

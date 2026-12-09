@@ -1,4 +1,4 @@
-// The FireworksInstance returned by create(): pause() freezes it, play() resumes it
+// The FireworksInstance from create(): pause() freezes, play() resumes
 import { fireworks } from '@tsparticles/fireworks';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -11,7 +11,9 @@ const mount: Mount = async (el, ctx) => {
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
   stage.root.append(canvas);
 
-  const show = stage.own(await fireworks.create(canvas, { sounds: false, rate: 4, splitCount: stage.preview ? 40 : 90 }));
+  const show = stage.own(
+    await fireworks.create(canvas, { sounds: false, rate: 4, splitCount: stage.preview ? 40 : 90 }),
+  );
 
   let paused = false;
   const toggle = (): void => {

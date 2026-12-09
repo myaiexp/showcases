@@ -1,4 +1,4 @@
-// Collisions in "fluid" mode: a poured stream of particles settles into a sloshing pool
+// Fluid collisions: a poured stream of particles settles into a pool
 import { tsParticles } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

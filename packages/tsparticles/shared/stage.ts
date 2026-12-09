@@ -82,7 +82,8 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
   let bar: HTMLDivElement | null = null;
   if (!preview) {
     bar = document.createElement('div');
-    bar.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:780px';
+    bar.style.cssText =
+      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:780px';
     box.append(bar);
   }
 

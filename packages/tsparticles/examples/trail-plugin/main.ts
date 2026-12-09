@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("trail: { length: 40, fill.color }");
+  stage.say('trail: { length: 40, fill.color }');
   return stage.dispose;
 };
 

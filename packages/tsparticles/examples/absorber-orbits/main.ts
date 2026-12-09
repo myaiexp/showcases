@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("absorbers.orbits: true");
+  stage.say('absorbers.orbits: true');
   return stage.dispose;
 };
 

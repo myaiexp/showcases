@@ -8,26 +8,31 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  particles: {
-    number: { value: card ? 20 : 40 },
-    paint: { fill: { enable: true, color: { value: '#f0abfc' } } },
-    size: { value: 5 },
-    move: { enable: true, speed: 3, outModes: { default: 'bounce' } },
-  },
+    particles: {
+      number: { value: card ? 20 : 40 },
+      paint: { fill: { enable: true, color: { value: '#f0abfc' } } },
+      size: { value: 5 },
+      move: { enable: true, speed: 3, outModes: { default: 'bounce' } },
+    },
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
   );
   const modes = ['bounce', 'out', 'destroy', 'none'] as const;
   const use = (m: (typeof modes)[number]): void => {
-    void container.reset({ ...options, fullScreen: false, particles: { ...options.particles, move: { enable: true, speed: 3, outModes: { default: m } } } })
+    void container
+      .reset({
+        ...options,
+        fullScreen: false,
+        particles: { ...options.particles, move: { enable: true, speed: 3, outModes: { default: m } } },
+      })
       .then(() => stage.say(`move.outModes.default: '${m}'`));
   };
   stage.select('default', { options: modes.map((m) => ({ value: m, label: m })), value: 'bounce', onChange: use });
   let n = 0;
   stage.demo(2600, () => use(modes[++n % 2] ?? 'bounce')); // cards alternate bounce and out
 
-  stage.say('move.outModes.default: \'bounce\'');
+  stage.say("move.outModes.default: 'bounce'");
   return stage.dispose;
 };
 

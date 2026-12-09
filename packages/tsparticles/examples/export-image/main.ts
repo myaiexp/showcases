@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Use the button under the scene to save a file." });
+  const stage = await createStage(el, ctx, { hint: 'Use the button under the scene to save a file.' });
   const container = stage.own(
     await tsParticles.load({
       element: stage.root,

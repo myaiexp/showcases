@@ -8,12 +8,20 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  particles: {
-    number: { value: card ? 30 : 60 },
-    paint: { fill: { enable: true, color: { value: '#86efac' } } },
-    size: { value: 3 },
-    move: { enable: true, direction: 'right', speed: 3, straight: false, random: true, vibrate: false, outModes: { default: 'out' } },
-  },
+    particles: {
+      number: { value: card ? 30 : 60 },
+      paint: { fill: { enable: true, color: { value: '#86efac' } } },
+      size: { value: 3 },
+      move: {
+        enable: true,
+        direction: 'right',
+        speed: 3,
+        straight: false,
+        random: true,
+        vibrate: false,
+        outModes: { default: 'out' },
+      },
+    },
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
@@ -24,7 +32,10 @@ const mount: Mount = async (el, ctx) => {
   };
   stage.toggle('straight', { checked: false, onChange: use });
   let on = false;
-  stage.demo(2500, () => { on = !on; use(on); });
+  stage.demo(2500, () => {
+    on = !on;
+    use(on);
+  });
 
   stage.say('move: { straight: false }');
   return stage.dispose;

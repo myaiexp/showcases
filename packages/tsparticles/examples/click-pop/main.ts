@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Click a particle to pop it." });
+  const stage = await createStage(el, ctx, { hint: 'Click a particle to pop it.' });
   const container = stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -30,7 +30,7 @@ const mount: Mount = async (el, ctx) => {
     const p = container.particles.filter(() => true)[0];
     if (p) stage.ghost.click(p.getPosition().x, p.getPosition().y);
   });
-  
+
   // Refill when the scene runs empty, so the card keeps showing something.
   stage.every(1000, () => {
     if (container.particles.count < 8) container.particles.push(30);

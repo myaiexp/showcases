@@ -1,4 +1,4 @@
-// Small bursts from both edges every frame-step make a continuous two-colour stream
+// Tiny bursts from both edges add up to a steady two-colour stream
 import { confetti } from '@tsparticles/confetti';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -18,8 +18,24 @@ const mount: Mount = async (el, ctx) => {
   const colors = ['#2a9d8f', '#f4a261'];
   // Two pieces from each side every 60 ms: many small fires read as one continuous stream.
   stage.every(60, () => {
-    void fire({ count: 2, angle: 60, spread: 55, position: { x: 0, y: 70 }, colors, scalar: small, startVelocity: 40 * small });
-    void fire({ count: 2, angle: 120, spread: 55, position: { x: 100, y: 70 }, colors, scalar: small, startVelocity: 40 * small });
+    void fire({
+      count: 2,
+      angle: 60,
+      spread: 55,
+      position: { x: 0, y: 70 },
+      colors,
+      scalar: small,
+      startVelocity: 40 * small,
+    });
+    void fire({
+      count: 2,
+      angle: 120,
+      spread: 55,
+      position: { x: 100, y: 70 },
+      colors,
+      scalar: small,
+      startVelocity: 40 * small,
+    });
   });
 
   stage.say('fire({ count: 2 }) every 60 ms from both edges');

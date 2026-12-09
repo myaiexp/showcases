@@ -4,17 +4,19 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: 'Destroy removes the canvas; Load builds a new container with new random colours.' });
+  const stage = await createStage(el, ctx, {
+    hint: 'Destroy removes the canvas; Load builds a new container with new random colours.',
+  });
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
   let live: { destroy(): void } | undefined;
   const hue = (): string => `hsl(${Math.floor(Math.random() * 360)} 80% 65%)`;
 
   const options: ISourceOptions = {
-  particles: {
-    number: { value: card ? 36 : 60 },
-    paint: { fill: { enable: true, color: { value: hue() } } },
-    move: { enable: true, speed: 2 },
-  },
+    particles: {
+      number: { value: card ? 36 : 60 },
+      paint: { fill: { enable: true, color: { value: hue() } } },
+      move: { enable: true, speed: 2 },
+    },
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
@@ -25,7 +27,11 @@ const mount: Mount = async (el, ctx) => {
     live = stage.own(
       await tsParticles.load({
         element: stage.root,
-        options: { ...options, fullScreen: false, particles: { ...options.particles, paint: { fill: { enable: true, color: { value: hue() } } } } },
+        options: {
+          ...options,
+          fullScreen: false,
+          particles: { ...options.particles, paint: { fill: { enable: true, color: { value: hue() } } } },
+        },
       }),
     );
     stage.say('load() again: a new container');

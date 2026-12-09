@@ -6,7 +6,16 @@ export default defineMeta({
   summary:
     'Two emitters fire streams past the centre, and an absorber in the middle bends them into curves, swallowing the ones that come too close and growing as it feeds. Drag it to steer the streams.',
   section: 'Showcase',
-  tags: ['emitters', 'emitters.direction', 'emitters.rate', 'absorbers', 'absorbers.destroy', 'absorbers.size.density', 'absorbers.draggable', 'life'],
+  tags: [
+    'emitters',
+    'emitters.direction',
+    'emitters.rate',
+    'absorbers',
+    'absorbers.destroy',
+    'absorbers.size.density',
+    'absorbers.draggable',
+    'life',
+  ],
   docs: [
     'repo/markdown/Options/Plugins/Emitters.md',
     'repo/markdown/Options/Plugins/Absorbers.md',

@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Click to drop an absorber." });
+  const stage = await createStage(el, ctx, { hint: 'Click to drop an absorber.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -22,7 +22,12 @@ const mount: Mount = async (el, ctx) => {
           detectsOn: 'canvas',
           events: { onClick: { enable: true, mode: 'absorber' } },
           modes: {
-            absorbers: { color: '#7dd3fc', opacity: 0.8, size: { value: 24, density: 5 }, life: { count: 1, duration: 2 } },
+            absorbers: {
+              color: '#7dd3fc',
+              opacity: 0.8,
+              size: { value: 24, density: 5 },
+              life: { count: 1, duration: 2 },
+            },
           },
         },
       },

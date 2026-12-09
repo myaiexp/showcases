@@ -23,7 +23,9 @@ const mount: Mount = async (el, ctx) => {
       // Any shape the bundle loads: hearts, stars, polygons, squares, circles and the four suits.
       shapes: ['heart', 'star', 'spades', 'clubs', 'diamonds', 'hearts'],
       colors: ['#ef476f', '#ffd166', '#f8f9fa', '#e63946'],
-      position: { x: 50, y: 70 },
+      position: { x: 50, y: 90 },
+      // Slower in a card, so the burst stays inside its 200 px.
+      startVelocity: stage.preview ? 22 : 45,
     });
   stage.demo(2400, burst);
   stage.button('Fire', burst);

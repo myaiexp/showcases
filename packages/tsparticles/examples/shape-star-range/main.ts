@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("star: sides 4-9, inset 2-4");
+  stage.say('star: sides 4-9, inset 2-4');
   return stage.dispose;
 };
 

@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("effect trail: length 20, fade, widths");
+  stage.say('effect trail: length 20, fade, widths');
   return stage.dispose;
 };
 

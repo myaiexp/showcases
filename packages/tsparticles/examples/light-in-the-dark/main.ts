@@ -1,4 +1,4 @@
-// Hover mode "light": the pointer is a torch, and every particle casts a long shadow from it
+// Hover mode light: the pointer is a torch and particles cast shadows
 import { tsParticles } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Scroll the wheel over the scene, or use the slider." });
+  const stage = await createStage(el, ctx, { hint: 'Scroll the wheel over the scene, or use the slider.' });
   const container = stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -25,7 +25,7 @@ const mount: Mount = async (el, ctx) => {
   const zoomTo = (z: number): void => container.canvas.setZoom(z, { x: stage.width / 2, y: stage.height / 2 });
   if (stage.preview) stage.frame((t) => zoomTo(1.6 + Math.sin(t / 1200)));
   stage.slider('zoom', { min: 0.5, max: 4, step: 0.1, value: 1, onInput: zoomTo });
-  stage.say("zoom: { enable, min: 0.5, max: 4 }");
+  stage.say('zoom: { enable, min: 0.5, max: 4 }');
   return stage.dispose;
 };
 

@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Drag the box to move the emitter." });
+  const stage = await createStage(el, ctx, { hint: 'Drag the box to move the emitter.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("emitters.draw + draggable");
+  stage.say('emitters.draw + draggable');
   return stage.dispose;
 };
 

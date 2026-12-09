@@ -40,7 +40,10 @@ const mount: Mount = async (el, ctx) => {
         particles: {
           number: { value: stage.preview ? 14 : 30 },
           // The shape's own options arrive on each particle as particle.shapeData.
-          shape: { type: 'spiral', options: { spiral: { innerRadius: 1, lineSpacing: 1.2, close: false, fill: false } } },
+          shape: {
+            type: 'spiral',
+            options: { spiral: { innerRadius: 1, lineSpacing: 1.2, close: false, fill: false } },
+          },
           paint: { stroke: { width: 1.5, color: { value: ['#ffd6a5', '#caffbf', '#9bf6ff', '#ffc6ff'] } } },
           size: { value: { min: 10, max: stage.preview ? 18 : 30 } },
           rotate: { value: { min: 0, max: 360 }, animation: { enable: true, speed: 15 } },

@@ -35,7 +35,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("polygon.draw: enable + stroke");
+  stage.say('polygon.draw: enable + stroke');
   return stage.dispose;
 };
 

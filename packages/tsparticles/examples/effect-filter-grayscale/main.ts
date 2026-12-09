@@ -21,7 +21,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("effect filter: sepia 1, grayscale 0.4");
+  stage.say('effect filter: sepia 1, grayscale 0.4');
   return stage.dispose;
 };
 

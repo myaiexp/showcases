@@ -27,7 +27,11 @@ const mount: Mount = async (el, ctx) => {
               scale: stage.preview ? 1.4 : 2.6,
               pixels: { offset: 4 },
               filter: (pixel: { a: number }) => pixel.a > 0.5,
-              text: { text: 'emit', color: '#ffffff', font: { family: 'sans-serif', size: stage.preview ? 30 : 40, weight: '800' } },
+              text: {
+                text: 'emit',
+                color: '#ffffff',
+                font: { family: 'sans-serif', size: stage.preview ? 30 : 40, weight: '800' },
+              },
             },
           },
         },

@@ -22,12 +22,15 @@ const mount: Mount = async (el, ctx) => {
           rate: { quantity: 10, delay: 0.05 },
           // On for 0.6 s, off for 1.4 s, forever.
           life: { duration: 0.6, delay: 1.4, count: 0, wait: false },
-          particles: { move: { speed: { min: 2, max: 6 }, direction: 'none', outModes: { default: 'destroy' } }, life: { duration: { value: 2 }, count: 1 } },
+          particles: {
+            move: { speed: { min: 2, max: 6 }, direction: 'none', outModes: { default: 'destroy' } },
+            life: { duration: { value: 2 }, count: 1 },
+          },
         },
       },
     }),
   );
-  stage.say("emitters.life: duration 1, delay 1.5, count 0");
+  stage.say('emitters.life: duration 1, delay 1.5, count 0');
   return stage.dispose;
 };
 

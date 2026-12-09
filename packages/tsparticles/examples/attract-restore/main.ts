@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Click to pull particles in; they drift back." });
+  const stage = await createStage(el, ctx, { hint: 'Click to pull particles in; they drift back.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -21,7 +21,11 @@ const mount: Mount = async (el, ctx) => {
           events: { onClick: { enable: true, mode: 'attract' } },
           modes: {
             attract: {
-              distance: 260, duration: 0.8, speed: 4, factor: 1, easing: 'ease-out-quad',
+              distance: 260,
+              duration: 0.8,
+              speed: 4,
+              factor: 1,
+              easing: 'ease-out-quad',
               // Walk back to the starting point, 0.5s after the pull ends.
               restore: { enable: true, delay: 0.5, speed: 1, follow: false },
             },
@@ -37,7 +41,7 @@ const mount: Mount = async (el, ctx) => {
     const k = i++;
     stage.ghost.click(stage.width * (0.2 + 0.2 * (k % 4)), stage.height * (k % 2 ? 0.65 : 0.35));
   });
-  stage.say("modes.attract.restore: { enable, delay, speed }");
+  stage.say('modes.attract.restore: { enable, delay, speed }');
   return stage.dispose;
 };
 

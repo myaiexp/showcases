@@ -8,15 +8,15 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  palette: 'nebula',
-  particles: {
-    number: { value: card ? 40 : 90 },
-    size: { value: { min: 6, max: 14 } },
-    opacity: { value: { min: 0.3, max: 0.8 } },
-    move: { enable: true, speed: 0.8 },
-    // Explicit values for paint.fill override the palette's.
-    paint: { fill: { enable: true, color: { value: '#f472b6' } } },
-  },
+    palette: 'nebula',
+    particles: {
+      number: { value: card ? 40 : 90 },
+      size: { value: { min: 6, max: 14 } },
+      opacity: { value: { min: 0.3, max: 0.8 } },
+      move: { enable: true, speed: 0.8 },
+      // Explicit values for paint.fill override the palette's.
+      paint: { fill: { enable: true, color: { value: '#f472b6' } } },
+    },
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
@@ -35,7 +35,7 @@ const mount: Mount = async (el, ctx) => {
     void container.reset({ ...options, fullScreen: false, particles: { ...options.particles, paint } });
   });
 
-  stage.say('palette: \'nebula\' + paint.fill.color override');
+  stage.say("palette: 'nebula' + paint.fill.color override");
   return stage.dispose;
 };
 

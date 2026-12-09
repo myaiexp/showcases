@@ -4,7 +4,9 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Particles swell inside each element, with that element's own colour." });
+  const stage = await createStage(el, ctx, {
+    hint: "Particles swell inside each element, with that element's own colour.",
+  });
   // Two elements, each with its own bubble settings below.
   const place = (id: string, x: number, colour: string): void => {
     const size = stage.preview ? 70 : 110;
@@ -30,13 +32,39 @@ const mount: Mount = async (el, ctx) => {
         },
         interactivity: {
           detectsOn: 'canvas',
-          events: { onDiv: { enable: true, selectors: ['#tsp-div-bubble-a', '#tsp-div-bubble-b'], mode: 'bubble', type: 'circle' } },
+          events: {
+            onDiv: {
+              enable: true,
+              selectors: ['#tsp-div-bubble-a', '#tsp-div-bubble-b'],
+              mode: 'bubble',
+              type: 'circle',
+            },
+          },
           modes: {
             bubble: {
-              distance: 60, duration: 0.5, size: 6, opacity: 1,
+              distance: 60,
+              duration: 0.5,
+              size: 6,
+              opacity: 1,
               divs: [
-                { selectors: '#tsp-div-bubble-a', distance: 60, duration: 0.5, mix: false, size: 9, opacity: 1, color: '#7dd3fc' },
-                { selectors: '#tsp-div-bubble-b', distance: 60, duration: 0.5, mix: false, size: 4, opacity: 1, color: '#f472b6' },
+                {
+                  selectors: '#tsp-div-bubble-a',
+                  distance: 60,
+                  duration: 0.5,
+                  mix: false,
+                  size: 9,
+                  opacity: 1,
+                  color: '#7dd3fc',
+                },
+                {
+                  selectors: '#tsp-div-bubble-b',
+                  distance: 60,
+                  duration: 0.5,
+                  mix: false,
+                  size: 4,
+                  opacity: 1,
+                  color: '#f472b6',
+                },
               ],
             },
           },
@@ -44,7 +72,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("modes.bubble.divs: one setting per selector");
+  stage.say('modes.bubble.divs: one setting per selector');
   return stage.dispose;
 };
 

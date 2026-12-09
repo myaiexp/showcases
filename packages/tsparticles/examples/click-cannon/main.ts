@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Press, drag away from the target and release to fire." });
+  const stage = await createStage(el, ctx, { hint: 'Press, drag away from the target and release to fire.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -14,7 +14,12 @@ const mount: Mount = async (el, ctx) => {
           number: { value: 0 },
           paint: { fill: { enable: true, color: { value: ['#7dd3fc', '#c084fc', '#f472b6'] } } },
           size: { value: { min: 2, max: 4 } },
-          move: { enable: true, speed: 3, gravity: { enable: true, acceleration: 6 }, outModes: { default: 'bounce', top: 'none' } },
+          move: {
+            enable: true,
+            speed: 3,
+            gravity: { enable: true, acceleration: 6 },
+            outModes: { default: 'bounce', top: 'none' },
+          },
         },
         interactivity: {
           detectsOn: 'canvas',

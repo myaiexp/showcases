@@ -30,10 +30,7 @@ export interface Ghost {
   wander(speed?: number): () => void;
 }
 
-export function createGhost(
-  scene: HTMLElement,
-  frame: (fn: (t: number) => void) => () => void,
-): Ghost {
+export function createGhost(scene: HTMLElement, frame: (fn: (t: number) => void) => () => void): Ghost {
   let dot: HTMLDivElement | null = null;
 
   const place = (x: number, y: number): HTMLDivElement => {

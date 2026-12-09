@@ -1,10 +1,12 @@
-// duration ends the effect after some seconds and destroys the container; reload to repeat
+// duration ends the effect and destroys the container; reload to repeat
 import { tsParticles, type Container, type ISourceOptions } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: 'The effect lasts 3 seconds, then the container destroys itself; Restart loads a new one.' });
+  const stage = await createStage(el, ctx, {
+    hint: 'The effect lasts 3 seconds, then the container destroys itself; Restart loads a new one.',
+  });
   const card = stage.preview;
 
   const options: ISourceOptions = {

@@ -39,7 +39,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("path: segments of move / line");
+  stage.say('path: segments of move / line');
   return stage.dispose;
 };
 

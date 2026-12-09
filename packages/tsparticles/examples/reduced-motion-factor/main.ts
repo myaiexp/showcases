@@ -1,4 +1,4 @@
-// motion.reduce slows the animation for visitors who ask their system for less motion
+// motion.reduce slows the animation for visitors who ask for less motion
 import { tsParticles, type ISourceOptions } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -8,17 +8,15 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  motion: { disable: false, reduce: { value: true, factor: 4 } },
-  particles: {
-    number: { value: card ? 30 : 60 },
-    paint: { fill: { enable: true, color: { value: '#fda4af' } } },
-    size: { value: { min: 1, max: 4 } },
-    move: { enable: true, speed: 4 },
-  },
+    motion: { disable: false, reduce: { value: true, factor: 4 } },
+    particles: {
+      number: { value: card ? 30 : 60 },
+      paint: { fill: { enable: true, color: { value: '#fda4af' } } },
+      size: { value: { min: 1, max: 4 } },
+      move: { enable: true, speed: 4 },
+    },
   };
-  stage.own(
-    await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
-  );
+  stage.own(await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   stage.say(
     reduced

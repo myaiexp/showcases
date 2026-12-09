@@ -17,8 +17,22 @@ const mount: Mount = async (el, ctx) => {
 
   const volley = (): void => {
     // angle is in degrees, counter-clockwise from the right: 60 leans right, 120 leans left.
-    void fire({ position: { x: 0, y: 100 }, angle: 60, spread: 55, count: 60, startVelocity: 55 * small, scalar: small });
-    void fire({ position: { x: 100, y: 100 }, angle: 120, spread: 55, count: 60, startVelocity: 55 * small, scalar: small });
+    void fire({
+      position: { x: 0, y: 100 },
+      angle: 60,
+      spread: 55,
+      count: 60,
+      startVelocity: 55 * small,
+      scalar: small,
+    });
+    void fire({
+      position: { x: 100, y: 100 },
+      angle: 120,
+      spread: 55,
+      count: 60,
+      startVelocity: 55 * small,
+      scalar: small,
+    });
   };
   stage.demo(2600, volley);
   stage.button('Fire both', volley);

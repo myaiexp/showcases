@@ -23,12 +23,15 @@ const mount: Mount = async (el, ctx) => {
           size: { width: 100, height: 0, mode: 'percent' },
           direction: 90,
           rate: { quantity: 2, delay: 0.1 },
-          particles: { move: { speed: { min: 1, max: 3 }, angle: { value: 10, offset: 0 } }, size: { value: { min: 1, max: 3 } } },
+          particles: {
+            move: { speed: { min: 1, max: 3 }, angle: { value: 10, offset: 0 } },
+            size: { value: { min: 1, max: 3 } },
+          },
         },
       },
     }),
   );
-  stage.say("emitters.size: width 100%, height 0");
+  stage.say('emitters.size: width 100%, height 0');
   return stage.dispose;
 };
 

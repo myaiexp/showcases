@@ -20,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("effect shadow: blur 18, offset");
+  stage.say('effect shadow: blur 18, offset');
   return stage.dispose;
 };
 

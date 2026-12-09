@@ -21,14 +21,18 @@ const mount: Mount = async (el, ctx) => {
             enable: true,
             speed: 1.5,
             // Each frame the generator adds a vector to the particle's movement.
-            path: { enable: true, generator: 'zigZagPathGenerator', options: { waveHeight: { min: 2, max: 5 }, waveLength: { min: 2, max: 6 } } },
+            path: {
+              enable: true,
+              generator: 'zigZagPathGenerator',
+              options: { waveHeight: { min: 2, max: 5 }, waveLength: { min: 2, max: 6 } },
+            },
             outModes: { default: 'out' },
           },
         },
       },
     }),
   );
-  stage.say("zigZagPathGenerator: waveHeight, waveLength");
+  stage.say('zigZagPathGenerator: waveHeight, waveLength');
   return stage.dispose;
 };
 

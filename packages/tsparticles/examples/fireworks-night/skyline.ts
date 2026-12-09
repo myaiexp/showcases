@@ -6,7 +6,7 @@ export function skyline(scene: HTMLElement, height: number): void {
     align-items:flex-end;gap:2px;pointer-events:none;z-index:2`;
   // A fixed pseudo-random sequence, so the skyline is the same on every mount.
   let seed = 7;
-  const rand = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rand = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 28; i++) {
     const b = document.createElement('div');
     const h = height * (0.35 + rand() * 0.65);

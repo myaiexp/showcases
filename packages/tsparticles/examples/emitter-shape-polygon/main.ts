@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
           number: { value: 0 },
           paint: { fill: { enable: true, color: { value: ['#7dd3fc', '#c084fc', '#f472b6'] } } },
           size: { value: 2.5 },
-          move: { enable: true, speed: 0.4, direction: 'none', outModes: { default: 'destroy' }, },
+          move: { enable: true, speed: 0.4, direction: 'none', outModes: { default: 'destroy' } },
           life: { duration: { value: 3 }, count: 1 },
           opacity: { value: 0.9 },
         },
@@ -30,7 +30,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("polygon: { sides: 6, angle: 0 }");
+  stage.say('polygon: { sides: 6, angle: 0 }');
   return stage.dispose;
 };
 

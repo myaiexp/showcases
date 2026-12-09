@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("gridPathGenerator: autoMaze");
+  stage.say('gridPathGenerator: autoMaze');
   return stage.dispose;
 };
 

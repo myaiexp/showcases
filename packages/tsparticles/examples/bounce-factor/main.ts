@@ -8,13 +8,18 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  particles: {
-    number: { value: card ? 20 : 30 },
-    paint: { fill: { enable: true, color: { value: '#67e8f9' } } },
-    size: { value: { min: 5, max: 9 } },
-    bounce: { horizontal: { value: 1 }, vertical: { value: 0.85 } },
-    move: { enable: true, speed: 3, gravity: { enable: true, acceleration: 9.81, maxSpeed: 50 }, outModes: { default: 'bounce', top: 'none' } },
-  },
+    particles: {
+      number: { value: card ? 20 : 30 },
+      paint: { fill: { enable: true, color: { value: '#67e8f9' } } },
+      size: { value: { min: 5, max: 9 } },
+      bounce: { horizontal: { value: 1 }, vertical: { value: 0.85 } },
+      move: {
+        enable: true,
+        speed: 3,
+        gravity: { enable: true, acceleration: 9.81, maxSpeed: 50 },
+        outModes: { default: 'bounce', top: 'none' },
+      },
+    },
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),

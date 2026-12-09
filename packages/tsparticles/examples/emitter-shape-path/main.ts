@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
           number: { value: 0 },
           paint: { fill: { enable: true, color: { value: ['#7dd3fc', '#c084fc', '#f472b6'] } } },
           size: { value: 2.5 },
-          move: { enable: true, speed: 0.4, direction: 'none', outModes: { default: 'destroy' }, },
+          move: { enable: true, speed: 0.4, direction: 'none', outModes: { default: 'destroy' } },
           life: { duration: { value: 3 }, count: 1 },
           opacity: { value: 0.9 },
         },
@@ -30,8 +30,13 @@ const mount: Mount = async (el, ctx) => {
             options: {
               // A closed outline of points in percent of the emitter size: an arrow pointing right.
               points: [
-                { x: 0, y: 35 }, { x: 55, y: 35 }, { x: 55, y: 10 }, { x: 100, y: 50 },
-                { x: 55, y: 90 }, { x: 55, y: 65 }, { x: 0, y: 65 },
+                { x: 0, y: 35 },
+                { x: 55, y: 35 },
+                { x: 55, y: 10 },
+                { x: 100, y: 50 },
+                { x: 55, y: 90 },
+                { x: 55, y: 65 },
+                { x: 0, y: 65 },
               ],
             },
           },
@@ -39,7 +44,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("path: { points: [...] }");
+  stage.say('path: { points: [...] }');
   return stage.dispose;
 };
 

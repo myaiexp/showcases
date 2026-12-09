@@ -8,17 +8,15 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  // Look the preset up by name. Everything else in the preset's options still applies.
-  preset: 'links',
-  // Override a few fields for a small scene: fewer particles, shorter links.
-  particles: { number: { value: card ? 30 : 80, density: { enable: false } }, links: { distance: card ? 80 : 130 } },
-  interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
+    // Look the preset up by name. Everything else in the preset's options still applies.
+    preset: 'links',
+    // Override a few fields for a small scene: fewer particles, shorter links.
+    particles: { number: { value: card ? 30 : 80, density: { enable: false } }, links: { distance: card ? 80 : 130 } },
+    interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
   };
-  stage.own(
-    await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
-  );
+  stage.own(await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }));
 
-  stage.say('preset: \'links\'');
+  stage.say("preset: 'links'");
   return stage.dispose;
 };
 

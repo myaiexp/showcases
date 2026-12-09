@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("matrix: { interval: 150 }");
+  stage.say('matrix: { interval: 150 }');
   return stage.dispose;
 };
 

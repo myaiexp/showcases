@@ -4,7 +4,7 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: "Drag the absorber to move it." });
+  const stage = await createStage(el, ctx, { hint: 'Drag the absorber to move it.' });
   stage.own(
     await tsParticles.load({
       element: stage.root,
@@ -27,7 +27,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("absorbers.draggable: true");
+  stage.say('absorbers.draggable: true');
   return stage.dispose;
 };
 

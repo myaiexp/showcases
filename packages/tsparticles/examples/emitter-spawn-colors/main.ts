@@ -21,13 +21,20 @@ const mount: Mount = async (el, ctx) => {
           direction: -90,
           rate: { quantity: 3, delay: 0.1 },
           // Particles start red and the hue turns around the wheel as the emitter runs.
-          spawn: { fill: { color: { value: { h: 0, s: 90, l: 60 }, animation: { h: { enable: true, speed: 60, sync: false } } } } },
-          particles: { move: { speed: { min: 3, max: 6 }, angle: { value: 15, offset: 0 } }, life: { duration: { value: 3 }, count: 1 } },
+          spawn: {
+            fill: {
+              color: { value: { h: 0, s: 90, l: 60 }, animation: { h: { enable: true, speed: 60, sync: false } } },
+            },
+          },
+          particles: {
+            move: { speed: { min: 3, max: 6 }, angle: { value: 15, offset: 0 } },
+            life: { duration: { value: 3 }, count: 1 },
+          },
         },
       },
     }),
   );
-  stage.say("emitters.spawn.fill.color animates hue");
+  stage.say('emitters.spawn.fill.color animates hue');
   return stage.dispose;
 };
 

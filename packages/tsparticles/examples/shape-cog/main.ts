@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("cog: notches 8, holeRadius 40 (percent)");
+  stage.say('cog: notches 8, holeRadius 40 (percent)');
   return stage.dispose;
 };
 

@@ -43,7 +43,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("canvasMask.image: { src: data URL }");
+  stage.say('canvasMask.image: { src: data URL }');
   return stage.dispose;
 };
 

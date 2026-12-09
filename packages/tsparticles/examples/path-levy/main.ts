@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("levyPathGenerator: alpha 1.5");
+  stage.say('levyPathGenerator: alpha 1.5');
   return stage.dispose;
 };
 

@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("polygonPathGenerator: sides 5");
+  stage.say('polygonPathGenerator: sides 5');
   return stage.dispose;
 };
 

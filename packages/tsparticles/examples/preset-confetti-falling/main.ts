@@ -8,17 +8,15 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  // Look the preset up by name. Everything else in the preset's options still applies.
-  preset: 'confettiFalling',
-  // Override one field: a fixed count instead of the preset's window-sized density.
-  particles: { number: { value: card ? 50 : 150, density: { enable: false } } },
-  interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
+    // Look the preset up by name. Everything else in the preset's options still applies.
+    preset: 'confettiFalling',
+    // Override one field: a fixed count instead of the preset's window-sized density.
+    particles: { number: { value: card ? 50 : 150, density: { enable: false } } },
+    interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
   };
-  stage.own(
-    await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
-  );
+  stage.own(await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }));
 
-  stage.say('preset: \'confettiFalling\'');
+  stage.say("preset: 'confettiFalling'");
   return stage.dispose;
 };
 

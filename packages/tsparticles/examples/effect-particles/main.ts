@@ -25,7 +25,10 @@ const mount: Mount = async (el, ctx) => {
                   particles: {
                     size: { value: 3 },
                     move: { speed: 0.3 },
-                    opacity: { value: 0.8, animation: { enable: true, speed: 0.8, startValue: 'max', destroy: 'min', sync: true } },
+                    opacity: {
+                      value: 0.8,
+                      animation: { enable: true, speed: 0.8, startValue: 'max', destroy: 'min', sync: true },
+                    },
                   },
                 },
               },
@@ -35,7 +38,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("effect particles: each particle spawns particles");
+  stage.say('effect particles: each particle spawns particles');
   return stage.dispose;
 };
 

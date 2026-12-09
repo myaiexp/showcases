@@ -24,7 +24,10 @@ const mount: Mount = async (el, ctx) => {
               generator: 'svgPathGenerator',
               options: {
                 // Inline path data in a 200x100 box; no file or URL is read.
-                path: { data: ['M0,50 C0,0 100,0 100,50 C100,100 200,100 200,50 C200,0 100,0 100,50 C100,100 0,100 0,50 Z'], size: { width: 200, height: 100 } },
+                path: {
+                  data: ['M0,50 C0,0 100,0 100,50 C100,100 200,100 200,50 C200,0 100,0 100,50 C100,100 0,100 0,50 Z'],
+                  size: { width: 200, height: 100 },
+                },
                 scale: stage.preview ? 0.9 : 2,
                 // Spread the particles a few pixels around the line.
                 width: 8,
@@ -37,7 +40,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("svgPathGenerator: path.data (inline)");
+  stage.say('svgPathGenerator: path.data (inline)');
   return stage.dispose;
 };
 

@@ -21,14 +21,22 @@ const mount: Mount = async (el, ctx) => {
             enable: true,
             speed: 2,
             // Each frame the generator adds a vector to the particle's movement.
-            path: { enable: true, generator: 'spiralPathGenerator', options: { maxRadius: { min: 20, max: 60 }, angularSpeed: { min: 0.02, max: 0.05 }, radialSpeed: { min: 0.1, max: 0.3 } } },
+            path: {
+              enable: true,
+              generator: 'spiralPathGenerator',
+              options: {
+                maxRadius: { min: 20, max: 60 },
+                angularSpeed: { min: 0.02, max: 0.05 },
+                radialSpeed: { min: 0.1, max: 0.3 },
+              },
+            },
             outModes: { default: 'out' },
           },
         },
       },
     }),
   );
-  stage.say("spiralPathGenerator: radii and speeds");
+  stage.say('spiralPathGenerator: radii and speeds');
   return stage.dispose;
 };
 

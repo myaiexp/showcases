@@ -13,7 +13,9 @@ const mount: Mount = async (el, ctx) => {
         particles: {
           number: { value: stage.preview ? 36 : 70 },
           // Each particle picks one of these.
-          paint: { fill: { enable: true, color: { value: ['deepskyblue', 'mediumpurple', 'hotpink', 'gold', 'tomato'] } } },
+          paint: {
+            fill: { enable: true, color: { value: ['deepskyblue', 'mediumpurple', 'hotpink', 'gold', 'tomato'] } },
+          },
           size: { value: { min: 5, max: 12 } },
           opacity: { value: 0.9 },
           move: { enable: true, speed: 1, outModes: 'bounce' },

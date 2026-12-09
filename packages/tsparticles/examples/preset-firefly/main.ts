@@ -8,16 +8,14 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  // Look the preset up by name. Everything else in the preset's options still applies.
-  preset: 'firefly',
-  interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
+    // Look the preset up by name. Everything else in the preset's options still applies.
+    preset: 'firefly',
+    interactivity: { detectsOn: 'canvas' }, // the presets listen on the window by default
   };
-  stage.own(
-    await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
-  );
+  stage.own(await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }));
   if (stage.preview) stage.ghost.wander(1.2);
 
-  stage.say('preset: \'firefly\'');
+  stage.say("preset: 'firefly'");
   return stage.dispose;
 };
 

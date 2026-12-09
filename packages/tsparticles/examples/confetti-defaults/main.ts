@@ -16,7 +16,8 @@ const mount: Mount = async (el, ctx) => {
   const small = stage.preview ? 0.6 : 1;
 
   // Every option left at its default: 50 pieces, straight up (90°), a 45° fan, from the centre.
-  stage.demo(2200, () => void fire({}));
+  // A card is 200 px tall, so there the only change is a slower launch that keeps it in view.
+  stage.demo(2200, () => void fire(stage.preview ? { startVelocity: 25 } : {}));
   stage.button('Fire', () => void fire({}));
 
   stage.say('fire({}): count 50, angle 90, spread 45, position 50/50');

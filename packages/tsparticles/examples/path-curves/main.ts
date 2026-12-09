@@ -21,14 +21,18 @@ const mount: Mount = async (el, ctx) => {
             enable: true,
             speed: 2,
             // Each frame the generator adds a vector to the particle's movement.
-            path: { enable: true, generator: 'curvesPathGenerator', options: { period: 100, nbHarmonics: 3, attenHarmonics: 0.7, lowValue: -0.06, highValue: 0.06 } },
+            path: {
+              enable: true,
+              generator: 'curvesPathGenerator',
+              options: { period: 100, nbHarmonics: 3, attenHarmonics: 0.7, lowValue: -0.06, highValue: 0.06 },
+            },
             outModes: { default: 'out' },
           },
         },
       },
     }),
   );
-  stage.say("curvesPathGenerator: period, harmonics");
+  stage.say('curvesPathGenerator: period, harmonics');
   return stage.dispose;
 };
 

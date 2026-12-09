@@ -8,26 +8,30 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  background: { color: '#0d1117' },
-  particles: { number: { value: card ? 40 : 80 }, move: { enable: true, speed: 1.5 }, size: { value: { min: 2, max: 5 } } },
-  themes: [
-    {
-      name: 'night',
-      default: { value: true, mode: 'dark' },
-      options: {
-        background: { color: '#0d1117' },
-        particles: { paint: { fill: { enable: true, color: { value: ['#e2e8f0', '#93c5fd'] } } } },
-      },
+    background: { color: '#0d1117' },
+    particles: {
+      number: { value: card ? 40 : 80 },
+      move: { enable: true, speed: 1.5 },
+      size: { value: { min: 2, max: 5 } },
     },
-    {
-      name: 'day',
-      default: { value: false, mode: 'light' },
-      options: {
-        background: { color: '#fef3c7' },
-        particles: { paint: { fill: { enable: true, color: { value: ['#b45309', '#ea580c'] } } } },
+    themes: [
+      {
+        name: 'night',
+        default: { value: true, mode: 'dark' },
+        options: {
+          background: { color: '#0d1117' },
+          particles: { paint: { fill: { enable: true, color: { value: ['#e2e8f0', '#93c5fd'] } } } },
+        },
       },
-    },
-  ],
+      {
+        name: 'day',
+        default: { value: false, mode: 'light' },
+        options: {
+          background: { color: '#fef3c7' },
+          particles: { paint: { fill: { enable: true, color: { value: ['#b45309', '#ea580c'] } } } },
+        },
+      },
+    ],
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
@@ -43,7 +47,7 @@ const mount: Mount = async (el, ctx) => {
   let flip = 0;
   stage.demo(2400, () => void use(++flip % 2 ? 'day' : 'night'));
 
-  stage.say('container.loadTheme(\'night\' | \'day\')');
+  stage.say("container.loadTheme('night' | 'day')");
   return stage.dispose;
 };
 

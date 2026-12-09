@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx);
-  stage.own(
+  const container = stage.own(
     await tsParticles.load({
       element: stage.root,
       options: {
@@ -22,12 +22,17 @@ const mount: Mount = async (el, ctx) => {
           startCount: 60,
           // After the first burst, a trickle.
           rate: { quantity: 1, delay: 0.3 },
-          particles: { move: { speed: { min: 1, max: 4 }, direction: 'none' }, life: { duration: { value: 4 }, count: 1 } },
+          particles: {
+            move: { speed: { min: 1, max: 4 }, direction: 'none' },
+            life: { duration: { value: 4 }, count: 1 },
+          },
         },
       },
     }),
   );
-  stage.say("emitters.startCount: 60");
+  // refresh() restarts the container, and with it the opening burst.
+  stage.demo(3500, () => void container.refresh());
+  stage.say('emitters.startCount: 60');
   return stage.dispose;
 };
 

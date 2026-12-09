@@ -1,4 +1,4 @@
-// An orbiting absorber turns particles scattered over a disc into a turning galaxy
+// An orbiting absorber turns a disc of particles into a turning galaxy
 import { tsParticles } from '@tsparticles/engine';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

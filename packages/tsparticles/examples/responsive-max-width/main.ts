@@ -4,20 +4,28 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: 'Drag the width slider below 400 px and the few big particles become many small ones.' });
+  const stage = await createStage(el, ctx, {
+    hint: 'Drag the width slider below 400 px and the few big particles become many small ones.',
+  });
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  particles: {
-    number: { value: 12 },
-    paint: { fill: { enable: true, color: { value: '#c084fc' } } },
-    size: { value: 12 },
-    move: { enable: true, speed: 1.5, outModes: { default: 'bounce' } },
-  },
-  responsive: [
-    // Applies while the canvas is at most 400px wide (mode 'canvas').
-    { maxWidth: 400, mode: 'canvas', options: { particles: { number: { value: 60 }, size: { value: 3 }, paint: { fill: { color: { value: '#fbbf24' } } } } } },
-  ],
+    particles: {
+      number: { value: 12 },
+      paint: { fill: { enable: true, color: { value: '#c084fc' } } },
+      size: { value: 12 },
+      move: { enable: true, speed: 1.5, outModes: { default: 'bounce' } },
+    },
+    responsive: [
+      // Applies while the canvas is at most 400px wide (mode 'canvas').
+      {
+        maxWidth: 400,
+        mode: 'canvas',
+        options: {
+          particles: { number: { value: 60 }, size: { value: 3 }, paint: { fill: { color: { value: '#fbbf24' } } } },
+        },
+      },
+    ],
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),

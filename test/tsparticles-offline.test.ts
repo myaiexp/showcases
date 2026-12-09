@@ -38,7 +38,9 @@ describe('tsparticles examples make no network requests', () => {
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
     const code = strip(src);
-    expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(|\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker)\b|\bsendBeacon\b/);
+    expect(code).not.toMatch(
+      /(?<![\w$.])fetch\s*\(|\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker)\b|\bsendBeacon\b/,
+    );
     expect(code, 'no remote URLs').not.toMatch(/https?:\/\//i);
     expect(code, 'no protocol-relative URLs').not.toMatch(/['"`]\/\/[a-z0-9-]+\./i);
     // load({ url }) fetches the options; image/gif shapes, canvasMask.image and polygonMask.url
@@ -67,7 +69,9 @@ describe('tsparticles examples stay inside their stage', () => {
       expect(code, 'fireworks.create(canvas, { sounds: false, ... })').toMatch(/\bsounds\s*:\s*false\b/);
     }
     if (/\bpreset\s*:[^\n]*['"]fireworks['"]/.test(code)) {
-      expect(code, "preset 'fireworks' needs sounds: { enable: false }").toMatch(/\bsounds\s*:\s*\{\s*enable\s*:\s*false\b/);
+      expect(code, "preset 'fireworks' needs sounds: { enable: false }").toMatch(
+        /\bsounds\s*:\s*\{\s*enable\s*:\s*false\b/,
+      );
     }
     // The bundles' direct calls take a fixed id and a full-window canvas: use .create(canvas).
     expect(code, 'use confetti.create(canvas, ...)').not.toMatch(/(?<![.\w])(confetti|fireworks|ribbons)\s*\(/);
@@ -78,9 +82,13 @@ describe('tsparticles examples stay inside their stage', () => {
     const raw = strip(src);
     if (/\binteractivity\s*:/.test(code)) {
       // The default, 'window', puts the listeners on the document.
-      expect(raw, "interactivity sets detectsOn: 'canvas' or 'parent'").toMatch(/detectsOn\s*:\s*['"](canvas|parent)['"]/);
+      expect(raw, "interactivity sets detectsOn: 'canvas' or 'parent'").toMatch(
+        /detectsOn\s*:\s*['"](canvas|parent)['"]/,
+      );
     }
-    expect(raw, "detectsOn 'window' follows the pointer over the whole gallery").not.toMatch(/detectsOn\s*:\s*['"]window/);
+    expect(raw, "detectsOn 'window' follows the pointer over the whole gallery").not.toMatch(
+      /detectsOn\s*:\s*['"]window/,
+    );
   });
 });
 
@@ -88,7 +96,9 @@ describe('tsparticles examples free what they start', () => {
   it.each(examples)('%s', (name, src) => {
     const code = noStrings(strip(src));
     expect(code, 'animate with stage.frame, not requestAnimationFrame').not.toMatch(/\brequestAnimationFrame\s*\(/);
-    expect(code, 'time with stage.every/after/wait, not bare timers').not.toMatch(/(?<![.\w])set(Interval|Timeout)\s*\(/);
+    expect(code, 'time with stage.every/after/wait, not bare timers').not.toMatch(
+      /(?<![.\w])set(Interval|Timeout)\s*\(/,
+    );
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);
     for (const { args } of callArgs(code, '\\baddEventListener')) {
       expect(args, 'listeners pass { signal: stage.signal }').toMatch(/\bsignal\b/);

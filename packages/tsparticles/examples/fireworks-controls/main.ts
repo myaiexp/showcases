@@ -27,9 +27,27 @@ const mount: Mount = async (el, ctx) => {
       }),
     );
   };
-  stage.slider('rate (launches/s)', { min: 0.5, max: 10, step: 0.5, value: opts.rate, onInput: (v) => ((opts.rate = v), void restart()) });
-  stage.slider('gravity', { min: 5, max: 80, step: 5, value: opts.gravity, onInput: (v) => ((opts.gravity = v), void restart()) });
-  stage.slider('minHeight (% from top)', { min: 5, max: 60, step: 5, value: opts.minHeight, onInput: (v) => ((opts.minHeight = v), void restart()) });
+  stage.slider('rate (launches/s)', {
+    min: 0.5,
+    max: 10,
+    step: 0.5,
+    value: opts.rate,
+    onInput: (v) => ((opts.rate = v), void restart()),
+  });
+  stage.slider('gravity', {
+    min: 5,
+    max: 80,
+    step: 5,
+    value: opts.gravity,
+    onInput: (v) => ((opts.gravity = v), void restart()),
+  });
+  stage.slider('minHeight (% from top)', {
+    min: 5,
+    max: 60,
+    step: 5,
+    value: opts.minHeight,
+    onInput: (v) => ((opts.minHeight = v), void restart()),
+  });
 
   stage.say('fireworks.create(canvas, { rate, gravity, minHeight })');
   return stage.dispose;

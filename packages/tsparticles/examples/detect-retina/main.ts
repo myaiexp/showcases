@@ -8,20 +8,23 @@ const mount: Mount = async (el, ctx) => {
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  detectRetina: true,
-  particles: {
-    number: { value: card ? 25 : 50 },
-    paint: { fill: { enable: false }, stroke: { width: 1, color: { value: '#a5f3fc' } } },
-    size: { value: { min: 4, max: 10 } },
-    move: { enable: true, speed: 1 },
-  },
+    detectRetina: true,
+    particles: {
+      number: { value: card ? 25 : 50 },
+      paint: { fill: { enable: false }, stroke: { width: 1, color: { value: '#a5f3fc' } } },
+      size: { value: { min: 4, max: 10 } },
+      move: { enable: true, speed: 1 },
+    },
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),
   );
   const report = (): void => {
     const canvas = stage.root.querySelector('canvas');
-    if (canvas) stage.say(`detectRetina: ${String(container.options.detectRetina)}, canvas ${canvas.width}px for ${canvas.clientWidth}px, ratio ${devicePixelRatio}`);
+    if (canvas)
+      stage.say(
+        `detectRetina: ${String(container.options.detectRetina)}, canvas ${canvas.width}px for ${canvas.clientWidth}px, ratio ${devicePixelRatio}`,
+      );
   };
   stage.toggle('detectRetina', {
     checked: true,

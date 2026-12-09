@@ -13,7 +13,10 @@ const mount: Mount = async (el, ctx) => {
         particles: {
           number: { value: stage.preview ? 14 : 30 },
           paint: { fill: { enable: true, color: { value: ['#4ade80'] } } },
-          shape: { type: 'character', options: { character: { value: ['0', '1'], font: 'monospace', style: '', weight: '700' } } },
+          shape: {
+            type: 'character',
+            options: { character: { value: ['0', '1'], font: 'monospace', style: '', weight: '700' } },
+          },
           size: { value: { min: 10, max: 18 } },
           rotate: { value: { min: 0, max: 360 }, direction: 'random', animation: { enable: false, speed: 8 } },
           move: { enable: true, speed: 1, outModes: 'bounce' },

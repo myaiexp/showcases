@@ -4,16 +4,18 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
-  const stage = await createStage(el, ctx, { hint: 'Drag a slider: the example writes the number into container.options and refreshes.' });
+  const stage = await createStage(el, ctx, {
+    hint: 'Drag a slider: the example writes the number into container.options and refreshes.',
+  });
   const card = stage.preview; // cards are 280x200: fewer, smaller particles
 
   const options: ISourceOptions = {
-  particles: {
-    number: { value: card ? 30 : 60 },
-    paint: { fill: { enable: true, color: { value: '#fbbf24' } } },
-    size: { value: { min: 2, max: 4 } },
-    move: { enable: true, speed: 1 },
-  },
+    particles: {
+      number: { value: card ? 30 : 60 },
+      paint: { fill: { enable: true, color: { value: '#fbbf24' } } },
+      size: { value: { min: 2, max: 4 } },
+      move: { enable: true, speed: 1 },
+    },
   };
   const container = stage.own(
     await tsParticles.load({ element: stage.root, options: { fullScreen: false, ...options } }),

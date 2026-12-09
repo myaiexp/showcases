@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("squircle: { exponent: 4 }");
+  stage.say('squircle: { exponent: 4 }');
   return stage.dispose;
 };
 

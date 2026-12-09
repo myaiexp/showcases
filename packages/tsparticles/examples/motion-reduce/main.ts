@@ -23,7 +23,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("motion.reduce: { value: true, factor: 4 }");
+  stage.say('motion.reduce: { value: true, factor: 4 }');
   return stage.dispose;
 };
 

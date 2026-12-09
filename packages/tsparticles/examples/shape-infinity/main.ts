@@ -12,7 +12,10 @@ const mount: Mount = async (el, ctx) => {
         fullScreen: false,
         particles: {
           number: { value: stage.preview ? 14 : 30 },
-          paint: { fill: { enable: false, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } }, stroke: { width: 2, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } } },
+          paint: {
+            fill: { enable: false, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } },
+            stroke: { width: 2, color: { value: ['#7dd3fc', '#c084fc', '#f472b6', '#fde68a'] } },
+          },
           shape: { type: 'infinity' },
           size: { value: { min: 12, max: 24 } },
           rotate: { value: { min: 0, max: 360 }, direction: 'random', animation: { enable: true, speed: 8 } },

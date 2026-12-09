@@ -31,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("infection: stages with colour, radius, rate");
+  stage.say('infection: stages with colour, radius, rate');
   return stage.dispose;
 };
 

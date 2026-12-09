@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
       },
     }),
   );
-  stage.say("ribbon: { count, thickness, drag }");
+  stage.say('ribbon: { count, thickness, drag }');
   return stage.dispose;
 };
 
