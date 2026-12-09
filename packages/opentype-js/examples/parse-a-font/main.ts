@@ -24,9 +24,9 @@ const mount: Mount = async (el, ctx) => {
   function draw() {
     const { font, bytes } = fonts[current]!;
     stage.clear();
-    const size = Math.min(stage.height * 0.3, (stage.width * 0.86) / font.getAdvanceWidth(text, 1));
+    const size = Math.min(stage.height * (stage.preview ? 0.27 : 0.3), (stage.width * 0.86) / font.getAdvanceWidth(text, 1));
     const x = (stage.width - font.getAdvanceWidth(text, size)) / 2;
-    const baseline = stage.height * 0.4;
+    const baseline = stage.height * (stage.preview ? 0.36 : 0.4);
     const scale = size / font.unitsPerEm;
 
     // ascender and descender are in font units: scale them to pixels to see where they sit.
@@ -54,6 +54,18 @@ const mount: Mount = async (el, ctx) => {
       ['descender', String(font.descender)],
       ['file', `${(bytes / 1024).toFixed(0)} KB ${font.outlinesFormat}`],
     ];
+    if (stage.preview) {
+      // A card has room for two lines: the name, and the headline numbers.
+      g.font = '12px ui-monospace, monospace';
+      g.textBaseline = 'middle';
+      g.textAlign = 'center';
+      g.fillStyle = ACCENT;
+      g.fillText(rows[0]![1], stage.width / 2, stage.height * 0.8);
+      g.fillStyle = GUIDE;
+      g.fillText(`${font.numGlyphs} glyphs · ${font.unitsPerEm} upm`, stage.width / 2, stage.height * 0.8 + 18);
+      g.textAlign = 'start';
+      return;
+    }
     const top = stage.height * 0.68;
     const rowH = stage.preview ? 14 : 20;
     g.font = `${stage.preview ? 11 : 14}px ui-monospace, monospace`;

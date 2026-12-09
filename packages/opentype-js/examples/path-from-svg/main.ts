@@ -24,6 +24,7 @@ const mount: Mount = async (el, ctx) => {
     b.fromSVG(HEART, { flipY: false, scale: scale / 2, x: x + 1000 * scale + 20, y: y + 250 * scale });
     b.fill = INK;
     b.draw(c);
+    if (stage.preview) return;
     c.fillStyle = '#9aa3b5';
     c.font = `${stage.preview ? 11 : 13}px ui-monospace, monospace`;
     c.textAlign = 'left';
@@ -32,9 +33,9 @@ const mount: Mount = async (el, ctx) => {
 
   stage.frame((t) => {
     if (!auto) return;
-    scale = (stage.preview ? 0.16 : 0.2) + 0.06 * Math.sin(t / 700);
+    scale = stage.preview ? 0.12 + 0.03 * Math.sin(t / 700) : 0.2 + 0.06 * Math.sin(t / 700);
     x = 30 + 10 * Math.sin(t / 1100);
-    y = 20 + 10 * Math.cos(t / 900);
+    y = (stage.preview ? 24 : 20) + 8 * Math.cos(t / 900);
     render();
   });
   render();

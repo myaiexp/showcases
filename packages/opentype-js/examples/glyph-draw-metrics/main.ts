@@ -14,9 +14,9 @@ const mount: Mount = async (el, ctx) => {
     const c = stage.ctx;
     stage.clear();
     const glyph = font.charToGlyph(char);
-    const size = stage.height * scaleBy;
+    const size = stage.height * (stage.preview ? 0.4 : scaleBy);
     const x = (stage.width - glyph.advanceWidth * (size / font.unitsPerEm)) / 2;
-    const y = stage.height * 0.7;
+    const y = stage.height * (stage.preview ? 0.62 : 0.7);
     glyph.draw(c, x, y, size, { fill: PAPER_INK });
     glyph.drawMetrics(c, x, y, size);
   };

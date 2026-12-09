@@ -26,6 +26,7 @@ const mount: Mount = async (el, ctx) => {
     };
     draw(0, !swap);
     draw(1, swap);
+    if (stage.preview) return;
     c.fillStyle = ACCENT;
     c.font = '12px ui-monospace, monospace';
     c.textAlign = 'left';

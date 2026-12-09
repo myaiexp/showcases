@@ -397,7 +397,7 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   default export). Fonts are the opentype.js repo's own OFL/Apache test fonts, vendored with the docs and loaded with
   `opentype.parse(await fontFile('…'))` (`shared/fonts.ts`, one fetch per file per page); colour (COLR/CPAL) fonts are built in
   code (`shared/color-font.ts`), since none of the vendored fonts has those tables. `Font.prototype.defaultRenderOptions` is one
-  object for every font on the page: replace a font's copy, never write into it. A crafted glyph needs an explicit `index`, and a
+  object for every font on the page: replace a font's copy, never write into it. `Font.getPath`/`Font.draw` ignore the `fill` option: set `path.fill` on the result. A crafted glyph needs an explicit `index`, and a
   crafted font `kerningPairs = {}`. A `FontFace` made from `toArrayBuffer()` is named `otjs-…` and deleted on dispose.
   `test/opentype-js-offline.test.ts` fails fetches outside `shared/fonts.ts`, URLs, `load()`/`loadSync()`/`download()`, bare
   timers/rAF, listeners without a signal, `innerHTML`, unrevoked blob: urls, writes into `defaultRenderOptions` or any

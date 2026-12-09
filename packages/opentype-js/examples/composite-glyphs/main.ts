@@ -17,23 +17,24 @@ const mount: Mount = async (el, ctx) => {
     const glyph = font.charToGlyph(char);
     // Components are filled in when the path is first read.
     void glyph.path;
-    const size = stage.height * 0.6;
+    const size = stage.height * (stage.preview ? 0.5 : 0.6);
     const scale = size / font.unitsPerEm;
-    const k = spread >= 0 ? spread : 0.5 - 0.5 * Math.cos(t / 800);
+    const k = stage.preview ? 0 : spread >= 0 ? spread : 0.5 - 0.5 * Math.cos(t / 800);
     const x = (stage.width - glyph.advanceWidth * scale) / 2;
-    const y = stage.height * 0.8;
+    const y = stage.height * (stage.preview ? 0.82 : 0.8);
     c.font = `${stage.preview ? 11 : 13}px ui-monospace, monospace`;
     c.textAlign = 'left';
     if (!glyph.isComposite) {
       glyph.draw(c, x, y, size, { fill: INK });
       c.fillStyle = ACCENT;
-      c.fillText(`${char}: not a composite (glyph ${glyph.index})`, 10, 20);
+      if (!stage.preview) c.fillText(`${char}: not a composite (glyph ${glyph.index})`, 10, 20);
       return;
     }
     glyph.components!.forEach((comp, i) => {
       const part = font.glyphs.get(comp.glyphIndex);
       const lift = i * k * size * 0.45;
       part.draw(c, x + comp.dx * scale, y - comp.dy * scale - lift, size, { fill: colors[i % 3]! });
+      if (stage.preview) return;
       c.fillStyle = colors[i % 3]!;
       c.fillText(`component ${i}: glyph ${comp.glyphIndex}  dx ${comp.dx} dy ${comp.dy}`, 10, 20 + i * 16);
     });

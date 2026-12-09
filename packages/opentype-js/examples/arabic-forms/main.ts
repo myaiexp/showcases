@@ -40,7 +40,7 @@ const mount: Mount = async (el, ctx) => {
       c.fillText(label, 10, r * rowH + 16);
     };
     row(isolated, 0, INK, 'charToGlyph', false);
-    row(shaped, 1, ACCENT, 'stringToGlyphs', true);
+    row(shaped, 1, ACCENT, 'stringToGlyphs', !stage.preview);
     const w = font.getAdvanceWidth(text, size);
     const joined = font.getPath(text, (stage.width - w) / 2, 2 * rowH + rowH * 0.62, size);
     joined.fill = INK;

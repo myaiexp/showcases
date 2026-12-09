@@ -46,16 +46,17 @@ const mount: Mount = async (el, ctx) => {
       const y = r * rowH + rowH * 0.72;
       // drawSVG/drawLayers off: draw the plain outlines even for colour fonts.
       {
-        const p = font.getPath(sample, 12, y, rowH * 0.62, { drawSVG: false, drawLayers: false });
+        const fit = stage.preview ? (stage.width * 0.52) / Math.max(1, font.getAdvanceWidth(sample, 1)) : Infinity;
+        const p = font.getPath(sample, 12, y, Math.min(rowH * 0.62, fit), { drawSVG: false, drawLayers: false });
         p.fill = INK;
         p.draw(g);
       }
-      g.font = '11px ui-monospace, monospace';
+      g.font = `${stage.preview ? 9 : 11}px ui-monospace, monospace`;
       g.textAlign = 'right';
       g.fillStyle = ACCENT;
-      g.fillText(font.getEnglishName('fontFamily') ?? name, stage.width - 10, y - 12);
+      g.fillText((font.getEnglishName('fontFamily') ?? name).slice(0, stage.preview ? 16 : 40), stage.width - 8, stage.preview ? y - 4 : y - 12);
       g.fillStyle = GUIDE;
-      g.fillText(`${font.numGlyphs} glyphs · ${font.outlinesFormat}`, stage.width - 10, y + 2);
+      if (!stage.preview) g.fillText(`${font.numGlyphs} glyphs · ${font.outlinesFormat}`, stage.width - 10, y + 2);
       g.textAlign = 'start';
     }
   }

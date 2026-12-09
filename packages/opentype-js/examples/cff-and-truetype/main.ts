@@ -15,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
   let text = WORDS[0]!;
 
   function drawRow(font: opentype.Font, top: number, height: number) {
-    const size = Math.min(height * 0.8, (stage.width * 0.8) / font.getAdvanceWidth(text, 1));
+    const size = Math.min(height * (stage.preview ? 0.58 : 0.8), (stage.width * 0.8) / font.getAdvanceWidth(text, 1));
     const x = (stage.width - font.getAdvanceWidth(text, size)) / 2;
     const baseline = top + height * 0.72;
     // getPath gives pixel-space commands. Walk them, stroking each segment in its own colour.
@@ -42,8 +42,16 @@ const mount: Mount = async (el, ctx) => {
       cx = cmd.x;
       cy = cmd.y;
     }
+    if (stage.preview) {
+      // One short line under the word: the outline format and its counts.
+      g.font = '9px ui-monospace, monospace';
+      g.textBaseline = 'alphabetic';
+      g.fillStyle = GUIDE;
+      g.fillText(`${font.outlinesFormat}: C ${count.C} · Q ${count.Q} · L ${count.L}`, 10, top + height - 4);
+      return;
+    }
     g.fillStyle = INK;
-    g.font = `${stage.preview ? 11 : 13}px ui-monospace, monospace`;
+    g.font = `13px ui-monospace, monospace`;
     g.textBaseline = 'top';
     g.fillText(`${font.getEnglishName('fontFamily')}: ${font.outlinesFormat}`, 10, top + 6);
     g.fillStyle = ACCENT;

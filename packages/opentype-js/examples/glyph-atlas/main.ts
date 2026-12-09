@@ -46,6 +46,7 @@ const mount: Mount = async (el, ctx) => {
         }
       }
     }
+    if (stage.preview) return;
     c.fillStyle = ACCENT;
     c.font = '12px ui-monospace, monospace';
     c.textAlign = 'right';

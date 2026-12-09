@@ -35,9 +35,9 @@ const mount: Mount = async (el, ctx) => {
       p.draw(g);
       g.font = `${stage.preview ? 9 : 11}px ui-monospace, monospace`;
       g.fillStyle = missing ? ACCENT : INK;
-      g.fillText(missing ? '.notdef' : `#${glyph.index}`, cx + cell / 2, stage.height * 0.3 + cell * 1.3 + 16);
+      g.fillText(missing ? (stage.preview ? '#0' : '.notdef') : `#${glyph.index}`, cx + cell / 2, stage.height * 0.3 + cell * 1.3 + 16);
       g.fillStyle = GUIDE;
-      g.fillText(`hasChar ${font.hasChar(ch)}`, cx + cell / 2, stage.height * 0.3 + cell * 1.3 + 30);
+      if (!stage.preview) g.fillText(`hasChar ${font.hasChar(ch)}`, cx + cell / 2, stage.height * 0.3 + cell * 1.3 + 30);
     });
     g.textAlign = 'start';
   }

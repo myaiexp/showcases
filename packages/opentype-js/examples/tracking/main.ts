@@ -22,11 +22,19 @@ const mount: Mount = async (el, ctx) => {
       const path = font.getPath(text, x, y, size, options);
       path.fill = i === 3 ? ACCENT : INK;
       path.draw(g);
+      if (stage.preview) return;
       g.font = '11px ui-monospace, monospace';
       g.fillStyle = GUIDE;
       g.fillText(`tracking ${value.toFixed(0)}`, 8, y - size * 0.45);
       g.fillText(`${((value / 1000) * size).toFixed(1)}px gap`, 8, y - size * 0.45 + 13);
     });
+    if (stage.preview) {
+      g.font = '10px ui-monospace, monospace';
+      g.fillStyle = ACCENT;
+      g.textAlign = 'right';
+      g.fillText(`tracking ${tracking.toFixed(0)}`, stage.width - 8, 14);
+      g.textAlign = 'start';
+    }
   }
 
   if (stage.preview) {

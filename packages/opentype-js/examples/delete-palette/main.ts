@@ -13,18 +13,20 @@ const mount: Mount = async (el, ctx) => {
     stage.clear();
     const count = font.palettes.getAll().length;
     const col = stage.width / 3;
-    const size = Math.min(col * 0.62, 90);
+    const size = stage.preview ? col * 0.4 : Math.min(col * 0.62, 90);
     for (let i = 0; i < count; i++) {
       const cx = col * (i + 0.5);
       const opts = { usePalette: i };
       // The glyph pieces are plain glyphs, so the layered ones are drawn through their letters.
-      font.getPath('AC', cx - size, stage.height / 2 + size * 0.1, size, opts).draw(c);
-      font.getPath('BD', cx - size, stage.height / 2 + size * 1.2, size, opts).draw(c);
+      const top = stage.preview ? 62 : stage.height / 2 + size * 0.1;
+      font.getPath('AC', cx - size, top, size, opts).draw(c);
+      font.getPath('BD', cx - size, top + size * 1.15, size, opts).draw(c);
       c.fillStyle = i === target ? ACCENT : INK;
       c.font = '13px ui-monospace, monospace';
       c.textAlign = 'center';
-      c.fillText(`usePalette: ${i}`, cx, 28);
+      c.fillText(stage.preview ? String(i) : `usePalette: ${i}`, cx, stage.preview ? 22 : 28);
     }
+    if (stage.preview) return;
     c.fillStyle = INK;
     c.textAlign = 'center';
     c.fillText(`${count} palettes left  (glyph ${GLYPH.badge}+ are layered)`, stage.width / 2, stage.height - 14);

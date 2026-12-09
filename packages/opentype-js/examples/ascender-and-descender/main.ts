@@ -17,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
     const font = new opentype.Font({ familyName: 'MetricsLab', styleName: 'Regular', unitsPerEm, ascender, descender, glyphs: makeSampleGlyphs() });
     font.kerningPairs = {};
     stage.clear();
-    const size = Math.min(stage.height * 0.36, (stage.width * 0.8) / font.getAdvanceWidth(text, 1));
+    const size = Math.min(stage.height * (stage.preview ? 0.3 : 0.36), (stage.width * 0.8) / font.getAdvanceWidth(text, 1));
     const x = (stage.width - font.getAdvanceWidth(text, size)) / 2;
     const baseline = stage.height * 0.5 + size * 0.2;
     const scale = size / font.unitsPerEm;
@@ -46,8 +46,9 @@ const mount: Mount = async (el, ctx) => {
       g.moveTo(10, y);
       g.lineTo(stage.width - 10, y);
       g.stroke();
-      g.fillText(label, 14, y - 4);
+      if (!stage.preview) g.fillText(label, 14, y - 4);
     }
+    if (stage.preview) return;
     g.fillStyle = GUIDE;
     g.fillText(`unitsPerEm ${font.unitsPerEm}  ·  line box ${font.ascender - font.descender} units = ${((font.ascender - font.descender) * scale).toFixed(0)} px`, 14, stage.height - 12);
   }
