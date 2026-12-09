@@ -23,10 +23,34 @@ Read before building an example; add every new trap you hit, newest last in its 
 - The package ships no types: `shared/opentype.d.ts` declares them from the README and src.
   If you use something it lacks, add it there (from the source), never `as any`.
 
+## Crafting
+
+- `new opentype.Font({ glyphs })` never sets `glyph.index` (src/glyphset.mjs): every crafted
+  glyph keeps index 0 unless its options pass `index`. Kerning pairs, COLR layers and
+  substitutions are keyed by index, so pass `index: <position in the glyphs array>` for every
+  crafted glyph. A font parsed back from `toArrayBuffer()` has the right indexes.
+- A crafted Font has no `kerningPairs` (undefined), and `getPath`/`getAdvanceWidth` read it
+  while kerning is on (the default): set `font.kerningPairs = {}` right after crafting, or
+  every call throws `Cannot read properties of undefined`.
+- The default `names.*` fields are a single space, and a font parsed back from
+  `toArrayBuffer()` has only `names.windows`.
+- `post` v3 fonts (Roboto, Fira Sans, Abril, Source Sans) have no glyph names for
+  `nameToGlyph`/`glyphIndexToName`; Changa, Scheherazade, Jomhuria and Vibur do. In
+  Glyph.getPath the `Z` command is dropped unless the path is stroked: read `glyph.path.commands`
+  for closes.
+- `layers.add(glyphIndex, { glyphID, paletteIndex })`, the README's second form, throws in 2.0.0
+  (`layer.glyph.index` is read unconditionally): pass `{ glyph: font.glyphs.get(id), paletteIndex }`.
+- `layers.get` and `Glyph.getLayers` return `[]` while the font has no CPAL table, and `layers.add`
+  then overwrites the glyph's layers each call: `palettes.add([...])` first. `palettes.add` returns
+  nothing, so the new palette's index is `getAll().length - 1`.
+- A crafted font has no `glyphNames`: `nameToGlyphIndex` throws. Keep your own name to id map.
+
 ## Drawing
 
-- A Path's default fill is `'black'`, invisible on the dark pane: pass `fill` in the render
-  options (`font.getPath(text, x, y, size, { fill: INK })`) or set `path.fill`.
+- A Path's default fill is `'black'`, invisible on the dark pane. The `fill` render option
+  reaches only per-glyph paths (`Glyph.getPath`, `Font.getPaths`): the one Path that
+  `Font.getPath` returns, and so `Font.draw`, stays black whatever `fill` says. Set `path.fill`
+  on the result (`const p = font.getPath(…); p.fill = INK; p.draw(ctx)`).
 - `drawPoints` and `drawMetrics` draw in hard-coded black, blue, red and green: give those
   examples `createStage(el, ctx, { paper: true })` and draw text with `PAPER_INK`.
 - Glyph space is y-up, `getPath` output is y-down canvas pixels. `glyph.path.commands` are raw
@@ -36,6 +60,12 @@ Read before building an example; add every new trap you hit, newest last in its 
   the default suits raw `glyph.path` (font units).
 - `toSVG`/`toDOMElement` cannot write COLR layers or SVG glyphs (they warn and write the
   fallback outline). Draw those on the canvas.
+
+## Glyph
+
+- TrueType glyphs parse lazily: `isComposite`, `components` and `points` are filled only after
+  `glyph.path` (or `getPath`) was touched once. Glyph names are undefined in `post` v3 fonts.
+- `Glyph.fromSVG` exists only on an instance (it fills that glyph's path); there is no static form.
 
 ## Render options
 
@@ -48,6 +78,11 @@ Read before building an example; add every new trap you hit, newest last in its 
   `font.substitution` (Substitution section) and draw the substituted glyphs yourself.
 - `stringToGlyphs(text, options)` throws when `options` has no `features`
   (`updateFeatures(undefined)`): pass `{ features: { liga: true, rlig: true } }` or no options.
+- `script` and `language` render options only choose which kerning table is read: Arabic joining
+  (init/medi/fina/rlig) comes from the text itself and cannot be switched off, so
+  `script: 'latn'` and `'arab'` give identical outlines.
+- `hinting: true` snaps outlines to the pixel grid but leaves advance widths unchanged
+  (needs a font with `fpgm`/`prep`, i.e. Roboto Black, Changa, Scheherazade).
 - `letterSpacing` (ems) and `tracking` (1/1000 em) are render options the README omits
   (`Font.forEachGlyph`).
 
@@ -58,6 +93,11 @@ Read before building an example; add every new trap you hit, newest last in its 
   right after the call that set it.
 - `font.variation` exists only for variable fonts (`Changa Variable`, `Zycon`): it is
   undefined elsewhere.
+- `process.getNormalizedCoords({ wght })` returns an array of numbers (one per axis, fvar order),
+  not the object the README says: read `[0]`.
+- `getAdvanceWidth` and `getPath`'s layout use each glyph's `advanceWidth` as it is when read, and
+  only `getPath` (via getTransform and HVAR) writes the varied advance onto the glyphs: call
+  `font.getPath(text, 0, 0, size, { variation })` before measuring with `getAdvanceWidth`.
 - Zycon's axis tags are four characters with trailing spaces (`'T1  '`); `getTransform` and
   `variation.set` accept the trimmed `'T1'` too.
 

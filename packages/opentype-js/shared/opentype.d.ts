@@ -164,6 +164,8 @@ declare module 'opentype.js' {
 
   export interface GlyphSet {
     length: number;
+    /** Index to Glyph, or to its loader function until first `get` (always, in lowMemory mode). */
+    glyphs: Record<number, Glyph | (() => Glyph)>;
     get(index: number): Glyph;
   }
 
@@ -218,7 +220,8 @@ declare module 'opentype.js' {
   }
 
   export interface VariationProcessor {
-    getNormalizedCoords(coords?: Record<string, number>): Record<string, number>;
+    /** One normalized value (-1…1) per axis in fvar order: an array, not the object the README says. */
+    getNormalizedCoords(coords?: Record<string, number>): number[];
     getTransform(glyph: Glyph | number, coords?: Record<string, number>): Glyph;
     getBlendVector(): number[];
   }
@@ -241,13 +244,13 @@ declare module 'opentype.js' {
     getAll(colorFormat?: ColorFormat): string[][];
     get(paletteIndex: number, colorFormat?: ColorFormat): string[];
     getColor(index: number, paletteIndex?: number, colorFormat?: ColorFormat): string;
-    setColor(index: number, colors: string | string[], paletteIndex?: number): void;
+    setColor(index: number, colors: string | number | (string | number)[], paletteIndex?: number): void;
     add(colors?: string[]): number;
     delete(paletteIndex: number): void;
     deleteColor(colorIndex: number, replacementIndex: number): void;
     ensureCPAL(colors?: string[]): boolean;
     extend(num: number): void;
-    fillPalette(palette: number | number[], colors?: string[], colorCount?: number): number[];
+    fillPalette(palette: number | (string | number)[], colors?: (string | number)[], colorCount?: number): number[];
     toCPALcolor(color: string): number;
   }
 
@@ -308,6 +311,11 @@ declare module 'opentype.js' {
     svgImages: SVGImageManager;
     variation?: VariationManager;
     hinting: unknown;
+    /** Lookup maps on the Font prototype (src/font.mjs): name to number. */
+    usWeightClasses: Record<string, number>;
+    usWidthClasses: Record<string, number>;
+    fsSelectionValues: Record<string, number>;
+    macStyleValues: Record<string, number>;
     /** Shared with every Font through the prototype: replace it, never write into it. */
     defaultRenderOptions: GlyphRenderOptions;
     constructor(options: FontOptions);

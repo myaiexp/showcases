@@ -7,7 +7,7 @@ import { ACCENT, createStage, GUIDE, INK } from '../../shared/stage.ts';
 const FONTS: FontName[] = ['Abril Fatface', 'Fira Sans', 'Vibur', 'Roboto Black', 'Source Sans Pro', 'Changa', 'Jomhuria'];
 
 const mount: Mount = async (el, ctx) => {
-  const stage = createStage(el, ctx, { height: 440, hint: 'Everything on the sheet is drawn with Font.draw from the font itself; the labels come from its name table.' });
+  const stage = createStage(el, ctx, { height: 440, hint: 'Everything on the sheet is drawn with Font.getPath from the font itself; the labels come from its name table.' });
   const fonts = await Promise.all(FONTS.map(async (name) => opentype.parse(await fontFile(name))));
   let current = 0;
   let sample = 'Sphinx of black quartz, judge my vow';
@@ -25,7 +25,10 @@ const mount: Mount = async (el, ctx) => {
     // Big "Aa" on the left, sized from the font's own ascender and descender.
     const big = (H * 0.62 * font.unitsPerEm) / (font.ascender - font.descender);
     const baseline = H * 0.12 + (font.ascender / font.unitsPerEm) * big;
-    font.draw(c, 'Aa', W * 0.04, baseline, big, { fill: ACCENT });
+    // Font.getPath returns one black path whatever fill option it gets (see traps): colour it after.
+    const aa = font.getPath('Aa', W * 0.04, baseline, big);
+    aa.fill = ACCENT;
+    aa.draw(c);
 
     // Name records from the font's name table, and its glyph and outline facts.
     const right = W * 0.04 + font.getAdvanceWidth('Aa', big) + W * 0.04;
@@ -47,7 +50,9 @@ const mount: Mount = async (el, ctx) => {
     for (const line of lines) {
       const size = Math.min(stage.preview ? 26 : 34, room / font.getAdvanceWidth(line, 1));
       y += size * 1.25;
-      font.draw(c, line, right, y, size, { fill: INK });
+      const path = font.getPath(line, right, y, size);
+      path.fill = INK;
+      path.draw(c);
     }
     c.globalAlpha = 1;
   });
