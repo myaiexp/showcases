@@ -1,0 +1,794 @@
+{
+  "fetched": "2026-12-09T02:12:01.727Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/ag-grid/ag-charts",
+      "ref": "42d3bd59d12dde56784628a973b5a224e2b72c9e",
+      "paths": [
+        "LICENSE.txt",
+        "packages/ag-charts-community/README.md",
+        "packages/ag-charts-community/LICENSE.txt",
+        "packages/ag-charts-types/src",
+        "!packages/ag-charts-types/src/**/*.typecheck.ts",
+        "!packages/ag-charts-types/src/**/*.test.ts",
+        "packages/ag-charts-website/src/content/docs/quick-start/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/key-features/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/community-vs-enterprise/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/installation/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/module-registry/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/dev-validation/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/migration/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/create-a-basic-chart/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/security/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/supported-browsers/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/data-configuration/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/large-dataset-interactivity/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/high-frequency-data/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/high-performance-charts/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/transactions/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-configuration/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-types/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-intervals/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-domain/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-position/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-labels/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-time/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-grid-lines/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-secondary/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/axes-cross-lines/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/legend/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/formatters/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/stylers/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/bars/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/fills/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/series-labels/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/markers/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/style-segments/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/accessibility/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/localisation/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/series-highlighting/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/tooltips/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/touch/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/background/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/colours/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/fills-borders/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/layout/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/overlays/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/rtl/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/text/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/themes/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/theme-parameters/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/bar-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/line-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/area-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/scatter-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/bubble-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/pie-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/donut-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/combination-series/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/api-create-update/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/events/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/api-download/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/api-state/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/context/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/ts-generics/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-1/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-2/index.mdoc",
+        "packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-3/index.mdoc"
+      ],
+      "commit": "42d3bd59d12dde56784628a973b5a224e2b72c9e"
+    }
+  ],
+  "files": {
+    "repo/LICENSE.txt": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/LICENSE.txt",
+      "sha256": "b161748f4799c7fdf66a1c068bb3e9cc75bdaffd3df860d34ae6d2bca04bf8b3"
+    },
+    "repo/packages/ag-charts-community/LICENSE.txt": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-community/LICENSE.txt",
+      "sha256": "31636f0472dda16bba11a7b78204e1f677b77452092e185a65cddd45b6c9fb29"
+    },
+    "repo/packages/ag-charts-community/README.md": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-community/README.md",
+      "sha256": "6b94a451aa36f30d1924808b8f60e8699219f6d3d3a5e76fcb9aac3804707f64"
+    },
+    "repo/packages/ag-charts-types/src/api/activeState.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/api/activeState.ts",
+      "sha256": "fefa38f79a91a9879922cfe6b8cfe9365107590b8aa6802ca6435941223f1779"
+    },
+    "repo/packages/ag-charts-types/src/api/agCharts.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/api/agCharts.ts",
+      "sha256": "ae715270388f187af39befafa26c8680b12839e7afc65f179081c0773a49c87a"
+    },
+    "repo/packages/ag-charts-types/src/api/chartParams.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/api/chartParams.ts",
+      "sha256": "d77ecfc7d67078c3c23050db9f92e25e0dec690864f3ed801f3cc897951ebbf6"
+    },
+    "repo/packages/ag-charts-types/src/api/initialStateOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/api/initialStateOptions.ts",
+      "sha256": "a86e34c733cc4ec34b9e17fa75b2d16b4455609d83743f42337c5c3d4ba4da99"
+    },
+    "repo/packages/ag-charts-types/src/api/stateTypes.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/api/stateTypes.ts",
+      "sha256": "6cc5d90946ccaa2e8c4955b0c51735baded363ba7d86d556497d8e57625861c7"
+    },
+    "repo/packages/ag-charts-types/src/chart/animationOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/animationOptions.ts",
+      "sha256": "41cf61f6776b3e26a022536e94fc5dd222eb7daf68155087cc1eb6f0644bd565"
+    },
+    "repo/packages/ag-charts-types/src/chart/annotationsOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/annotationsOptions.ts",
+      "sha256": "62220b51044d75daceea41d7fb41eab5db80997db19cf01f575370ebd0e37aaa"
+    },
+    "repo/packages/ag-charts-types/src/chart/axisOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/axisOptions.ts",
+      "sha256": "c235d7a28c40354c4cbdcd5b8f47094ed98be1e73cc8789033bbc7ccdae26ea3"
+    },
+    "repo/packages/ag-charts-types/src/chart/backgroundOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/backgroundOptions.ts",
+      "sha256": "72346bf637e7361694a05f1ca808fe4510f1ada95c0eaeff3755fbaadc0445cc"
+    },
+    "repo/packages/ag-charts-types/src/chart/bandHighlightOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/bandHighlightOptions.ts",
+      "sha256": "1dc2b5ba187533108bc1020a93f9a2d9c98de1bbf683bcb70f1bc81e3751b271"
+    },
+    "repo/packages/ag-charts-types/src/chart/buttonOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/buttonOptions.ts",
+      "sha256": "d038edb31137dca3601a1d31be586f1d14641d71caa62f88c386bc3546e9f303"
+    },
+    "repo/packages/ag-charts-types/src/chart/callbackOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/callbackOptions.ts",
+      "sha256": "252d3b3a91df835445d68294e64357ad3f6224183b6ec1ae7c3c264d9d03bc20"
+    },
+    "repo/packages/ag-charts-types/src/chart/cartesianOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/cartesianOptions.ts",
+      "sha256": "d9fe94ffa004a8802ae918a9ad8bc0221af7c7441a165908a7ddb0162c46aba8"
+    },
+    "repo/packages/ag-charts-types/src/chart/chartOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/chartOptions.ts",
+      "sha256": "fd2eb65e3cee89c0b01dd9913f2e383ef360806a0349d6afe82e5af8873287d6"
+    },
+    "repo/packages/ag-charts-types/src/chart/chartToolbarOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/chartToolbarOptions.ts",
+      "sha256": "077f8e1ff4556dfc25df5e4779343046a8349e5f0a2f0950be3e970f0de97107"
+    },
+    "repo/packages/ag-charts-types/src/chart/collisionAvoidanceOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/collisionAvoidanceOptions.ts",
+      "sha256": "cf66266503138bc208f2a63491c669e93c3ac91942dbec0511b1a3c16ac88c39"
+    },
+    "repo/packages/ag-charts-types/src/chart/contextMenuOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/contextMenuOptions.ts",
+      "sha256": "70d3362cc633b05476177ab553e82aefaffd085342ef536f77cda3dd0946ee97"
+    },
+    "repo/packages/ag-charts-types/src/chart/crosshairOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/crosshairOptions.ts",
+      "sha256": "fa8c4a286435ea537eff4a83788cd21202ffcd2325b5f206e390b61ecc21f766"
+    },
+    "repo/packages/ag-charts-types/src/chart/crossLineOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/crossLineOptions.ts",
+      "sha256": "3092a78c280b22634e129124a57db28ac9bc8729fb4157f909d98acdb902850d"
+    },
+    "repo/packages/ag-charts-types/src/chart/dataSourceOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/dataSourceOptions.ts",
+      "sha256": "254c3d142d2a98d0e263b91dfdd61de8165e750ba90aae583846a7cb7c04bd3a"
+    },
+    "repo/packages/ag-charts-types/src/chart/dataTransaction.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/dataTransaction.ts",
+      "sha256": "bf838dda9833c879abbdf77df25ae12f0a0c1a8d983ef8c0e80db2cd1d7016a8"
+    },
+    "repo/packages/ag-charts-types/src/chart/dataValues.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/dataValues.ts",
+      "sha256": "87ed3673aa2f9e24ec7948da79904d7f4805938a13327f208757e23315e4b185"
+    },
+    "repo/packages/ag-charts-types/src/chart/dropShadowOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/dropShadowOptions.ts",
+      "sha256": "f1645ef2c91b3409f0309d2d05c5d072626983701cdca1f6d16b5ace5bc4dfc0"
+    },
+    "repo/packages/ag-charts-types/src/chart/errorBarOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/errorBarOptions.ts",
+      "sha256": "ccd840ad46cc9f39010464e4f8eac9a348bb922e9e443ac27c453cd6ef3dea15"
+    },
+    "repo/packages/ag-charts-types/src/chart/eventOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/eventOptions.ts",
+      "sha256": "d3e3ea354f89bb55cec595c30096d648ca37fd93a81150e83d0d7e7575fa7452"
+    },
+    "repo/packages/ag-charts-types/src/chart/flashOnUpdateOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/flashOnUpdateOptions.ts",
+      "sha256": "e03e1a1334bd8e3a6c5e613985c3cdfe7b98c044897203c50b979bce50a5d281"
+    },
+    "repo/packages/ag-charts-types/src/chart/formatterOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/formatterOptions.ts",
+      "sha256": "2174baab185c60164214c512c21fe97d3b4334fa60b5d859e2015335666e8e3a"
+    },
+    "repo/packages/ag-charts-types/src/chart/gradientLegendOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/gradientLegendOptions.ts",
+      "sha256": "bdc9288b7c922eba9cc811bf46c82dce8e316e03c5d853c9819c83595eebe4c5"
+    },
+    "repo/packages/ag-charts-types/src/chart/icons.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/icons.ts",
+      "sha256": "45cbc3e17c28d918b287ba0b1fcc470224eeb3fccf059566c49ddc8adaa59769"
+    },
+    "repo/packages/ag-charts-types/src/chart/labelOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/labelOptions.ts",
+      "sha256": "cc9e9cb0d0ce1f5178f3da61b88fb3e88c2967695453f530d6b434a5f61810c0"
+    },
+    "repo/packages/ag-charts-types/src/chart/legendOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/legendOptions.ts",
+      "sha256": "fcf100dabe2d692c05e94b349f8e29cbc9b57ed6602e30f0d2d9e6c80110f5df"
+    },
+    "repo/packages/ag-charts-types/src/chart/localeOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/localeOptions.ts",
+      "sha256": "43a1a17d342c3072d5b3f25b8cbebcd0a1a83b24e750b36e6b2c57602b0a1132"
+    },
+    "repo/packages/ag-charts-types/src/chart/navigatorOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/navigatorOptions.ts",
+      "sha256": "fd6ef58fb445bcfa4fa89b8880c5f94db8f112ed7b5e9fa2b7b26c5a1810c872"
+    },
+    "repo/packages/ag-charts-types/src/chart/operationOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/operationOptions.ts",
+      "sha256": "b592cfc8ce4ad354cd9549e07d5cb39534d6fcdf9931ca9076dfb870b61dea01"
+    },
+    "repo/packages/ag-charts-types/src/chart/polarAxisOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/polarAxisOptions.ts",
+      "sha256": "cdde8913583ea8598dad307b3ecaba77c87d826a8d92ffba60cc38b401a1b33b"
+    },
+    "repo/packages/ag-charts-types/src/chart/polarOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/polarOptions.ts",
+      "sha256": "39e7a39a22f98bf8a2870bb87a28093936f75c9d39683401ff1504430dad6d34"
+    },
+    "repo/packages/ag-charts-types/src/chart/radiusAxisOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/radiusAxisOptions.ts",
+      "sha256": "931586ac5275eb48f797cd93b39398066dcc9cab2d0b3019bd6ac3c1876cf667"
+    },
+    "repo/packages/ag-charts-types/src/chart/rangesOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/rangesOptions.ts",
+      "sha256": "8b9f0b4d5f9dd22303c99ae41b02f9ae5d8cf6f1ec299018f3379990d35addf0"
+    },
+    "repo/packages/ag-charts-types/src/chart/scrollbarOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/scrollbarOptions.ts",
+      "sha256": "554445fb400edfa944deed728db05540ebe922fc80f3724c9ee09857b13d7509"
+    },
+    "repo/packages/ag-charts-types/src/chart/selectionOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/selectionOptions.ts",
+      "sha256": "657833b45a525e5f17a9088bfe01da2e967c84486d8461f9acced5656ae5cc96"
+    },
+    "repo/packages/ag-charts-types/src/chart/themeMap.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/themeMap.ts",
+      "sha256": "cf66ab8d826289b6a2ab80f491533507b384e494cd4a172c257418e65cd94825"
+    },
+    "repo/packages/ag-charts-types/src/chart/themeOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/themeOptions.ts",
+      "sha256": "34d685511573f76d24b9e36d64b30e38619850e7271b5b11cdd010dd9c513bbc"
+    },
+    "repo/packages/ag-charts-types/src/chart/themeParamsOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/themeParamsOptions.ts",
+      "sha256": "69cdb69d0056ed17dd1790e30cfe344ab28bbbf550312fe6271cc46f8a9c3149"
+    },
+    "repo/packages/ag-charts-types/src/chart/tooltipOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/tooltipOptions.ts",
+      "sha256": "63a595f4381f3dea1ac3257350feb74e7b86e1f3fb5fa1b16c5eea040dace954"
+    },
+    "repo/packages/ag-charts-types/src/chart/types.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/types.ts",
+      "sha256": "3dcb7eafbec76a7d858b439042bb20697ac817f80ff6a316ca17040fcf2cb7ae"
+    },
+    "repo/packages/ag-charts-types/src/chart/zoomOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chart/zoomOptions.ts",
+      "sha256": "4c3e00e00f3a85f426866fc11f06cdeea942cae8c8c6d26dc2984e9cae75d15f"
+    },
+    "repo/packages/ag-charts-types/src/chartBuilderOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/chartBuilderOptions.ts",
+      "sha256": "ecd93694d5b0495a9de05cc1b30104c59c814bb31877c69f39447f1c7f66cbb3"
+    },
+    "repo/packages/ag-charts-types/src/integratedCharts.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/integratedCharts.ts",
+      "sha256": "e0b5d648adde55fd491917c16532ff43f3f7b5e4142f3bf66495e0fcef595ffc"
+    },
+    "repo/packages/ag-charts-types/src/main.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/main.ts",
+      "sha256": "65a232605af857eff5c2eb146fb754038bdea36731f712e51352be608030ca44"
+    },
+    "repo/packages/ag-charts-types/src/presets/financial/financialOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/financial/financialOptions.ts",
+      "sha256": "25a702610e66ee3e8d2870a4c838194c2009a599825c175052ec7137f7d08bd7"
+    },
+    "repo/packages/ag-charts-types/src/presets/financial/priceVolumeOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/financial/priceVolumeOptions.ts",
+      "sha256": "8b8af232535d10eb1d5e33e94133e53607726f4ddb6ab6d877a453d2ff853b2e"
+    },
+    "repo/packages/ag-charts-types/src/presets/financial/volumeProfileChartOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/financial/volumeProfileChartOptions.ts",
+      "sha256": "dddf48f950e04f4196a880b72a1a5ae34ca7204c642ba950407d614d432e9c4f"
+    },
+    "repo/packages/ag-charts-types/src/presets/gauge/commonOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/gauge/commonOptions.ts",
+      "sha256": "a79a1079f3f26dc68d975443b4f621bea427904d810d65157b3b2bdc5119a115"
+    },
+    "repo/packages/ag-charts-types/src/presets/gauge/gaugeOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/gauge/gaugeOptions.ts",
+      "sha256": "5a1af69c836f3c92552565c33e4e93b7e6ee0f97380a5468aaf66f3434a21527"
+    },
+    "repo/packages/ag-charts-types/src/presets/gauge/linearGaugeOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/gauge/linearGaugeOptions.ts",
+      "sha256": "65339d6c102ec5fc69c789bf696b714e93b7ee02c244a81ac0f32067013f9e9b"
+    },
+    "repo/packages/ag-charts-types/src/presets/gauge/radialGaugeOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/gauge/radialGaugeOptions.ts",
+      "sha256": "d246f3d2d0de2fb6d5fc9401e0726e44e1a888e114981a4f2ee41b451da2b22e"
+    },
+    "repo/packages/ag-charts-types/src/presets/quadrant/quadrantOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/quadrant/quadrantOptions.ts",
+      "sha256": "4068ba19018bf6b4e9d41d98d67ef3adcdcf4f5273a57bdfc71b8958e0a6967d"
+    },
+    "repo/packages/ag-charts-types/src/presets/sparkline/sparklineAxisOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/sparkline/sparklineAxisOptions.ts",
+      "sha256": "32856108e920350cde58581b70c321ea77f8b269c086013d252920b5b953341a"
+    },
+    "repo/packages/ag-charts-types/src/presets/sparkline/sparklineOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/presets/sparkline/sparklineOptions.ts",
+      "sha256": "4d1e46ca7a7cf8683cd164791f405d9faa79179b9301a76a93ec542dd8cbd858"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/areaOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/areaOptions.ts",
+      "sha256": "5cf3294711a9c60333334ae523994bf6c16b50e39c8e2b7651e198dfbb6feac7"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/barOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/barOptions.ts",
+      "sha256": "28f752d50d680765b055f1e74b2c4e4cd01054c69dba72f701e9e8e849c7ebd0"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/boxPlotOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/boxPlotOptions.ts",
+      "sha256": "d4e387a7e8158e3179072e675bc93ccaa6949fb9a26d7656803354bf82773f99"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/bubbleOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/bubbleOptions.ts",
+      "sha256": "00d6e1aa1013807cc7b45a1972a6b2c78738af9b3e5a006f634266b7816ea729"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/candlestickOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/candlestickOptions.ts",
+      "sha256": "8f4e07d35c60ffc5552812b0cc2a9544905f6d2e046d5fed3786955fc6b47b97"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/cartesianSeriesTooltipOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/cartesianSeriesTooltipOptions.ts",
+      "sha256": "79fea351417eab8459d99113361402f518b4fc64ca8ec0ee25a944b94d3191d0"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/cartesianSeriesTypes.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/cartesianSeriesTypes.ts",
+      "sha256": "4f05d48e3e260c51fbd3db7490a9da51b8ff85d11c3fe373be5bc505eef3d6fb"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/commonOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/commonOptions.ts",
+      "sha256": "e92ce54ea554724f3fef90240fc62b7b2cc0a08141aaa556f9c108cae5d268ed"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/coneFunnelOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/coneFunnelOptions.ts",
+      "sha256": "7a93094019579e3aeda235931a77a1601299b6bf64825611d1f4abf83d7f4f50"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/funnelOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/funnelOptions.ts",
+      "sha256": "f550ba9b6f070f6c9d97763c0be986b07c09d3321a8d268928aeb122ff5f65e6"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/heatmapOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/heatmapOptions.ts",
+      "sha256": "9fff8dd97e3ef55bc6f0d8dd446a7624bb4da9b58f09b1661d2f2e85a9608afd"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/histogramOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/histogramOptions.ts",
+      "sha256": "dddb3b538b3ce7d69a746380819b60260d83b2fd61f93a620fe9797427003dbd"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/hlcOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/hlcOptions.ts",
+      "sha256": "854f27b693e39d3515f1c3fc6ee23389a8ec5285ca2736959dc4786f64cc8e70"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/lineOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/lineOptions.ts",
+      "sha256": "cec00f80ffc653d2f461f6d3a2f54510bc3bb1aa78f65282d621e9161cd22c07"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/ohlcBaseOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/ohlcBaseOptions.ts",
+      "sha256": "e3cee5658e4eeaed5d50c1fce7806e73b2ed95c8c179e42acc03ef71dbc160dd"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/ohlcOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/ohlcOptions.ts",
+      "sha256": "883874821aaf400a5d3a2183eb7a6bdb00bff0857d8f78ce78feba6cf59542cb"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/rangeAreaOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/rangeAreaOptions.ts",
+      "sha256": "3835798398ccabebd4fdee9931de324a1d12e006a8159f388d6663ea05b91235"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/rangeBarOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/rangeBarOptions.ts",
+      "sha256": "860a9fa16eed7bf02e5973b70df8f3acd6873b2e746df3344de9c8d5eced4f94"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/scatterOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/scatterOptions.ts",
+      "sha256": "cee3b33c3efdadccd6e16c860ee554aae8fef711b8b4cb7292aa5a2bf79d6eb9"
+    },
+    "repo/packages/ag-charts-types/src/series/cartesian/waterfallOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/cartesian/waterfallOptions.ts",
+      "sha256": "e403fc0eb905b836dcc159c50c30eadc93045b1c8dcc71af3a4d8f7ce93aca74"
+    },
+    "repo/packages/ag-charts-types/src/series/interpolationOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/interpolationOptions.ts",
+      "sha256": "5e7a0d7e4688d873e1964685b072964b3fca8bf75686d20ac04194ff8d67b5b7"
+    },
+    "repo/packages/ag-charts-types/src/series/markerOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/markerOptions.ts",
+      "sha256": "1f94bee5a9da5f9831f75549a7a649a1bdd39c6828c02d3c399802d5e03750af"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/donutOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/donutOptions.ts",
+      "sha256": "42ec58182e1a38b22e06b9e4e91867f2d65de9ce69d753aa33539b799686c45a"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/nightingaleOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/nightingaleOptions.ts",
+      "sha256": "fb026dc0c237f9301d9bb11ef0357d5a5501400fae0ac4914fcb92f0cd9cac99"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/pieOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/pieOptions.ts",
+      "sha256": "9a684910f43110d4a0c1114339bce9118283629c49bfed12d688f2678ffa1dd9"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/radarAreaOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/radarAreaOptions.ts",
+      "sha256": "9d3351e216918d0c3ba32cc38c448e47d8354b30a4ba28913579cbc97db16361"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/radarLineOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/radarLineOptions.ts",
+      "sha256": "0f2692d77342dbbd1a41b5bed09190eff58a9545d07f3b050fcc7c4a6c3e1ce6"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/radarOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/radarOptions.ts",
+      "sha256": "b142766153468ac116b676b788c56200a01a021857c0ed6d670189a35edacd42"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/radialBarOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/radialBarOptions.ts",
+      "sha256": "8981e67b2fa155a668209809710fda609ce513082d95943587e369b7b84cb8b5"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/radialColumnOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/radialColumnOptions.ts",
+      "sha256": "5e706c4882c374dd64a6514d3217616135424d2f6f27543fcd37c3623188eb8b"
+    },
+    "repo/packages/ag-charts-types/src/series/polar/radialOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/polar/radialOptions.ts",
+      "sha256": "1b1bceb24cd4b7897baee9e3a6202efb08fbb102adb6c1e38dd750b696b30504"
+    },
+    "repo/packages/ag-charts-types/src/series/seriesOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/seriesOptions.ts",
+      "sha256": "ac57e94bc7b93432f65eaa33adc8864058fd7f6985276c627357b59ed022d460"
+    },
+    "repo/packages/ag-charts-types/src/series/seriesTypes.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/seriesTypes.ts",
+      "sha256": "8a2c09d98f58f2112cf655bb1da29b52df9a96608cdce0e34f9cb6c8646c4653"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/chordOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/chordOptions.ts",
+      "sha256": "3bff2573ffb94d1e46a24b8e3811fc02d60ac3edc13664b4bc61cf3272031ddf"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/flowProportionOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/flowProportionOptions.ts",
+      "sha256": "7a3432389ca94ba13bca1222f0e412b11b1e61704fe0dcf448e9292a4db0d2e4"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/hierarchyOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/hierarchyOptions.ts",
+      "sha256": "af57d18b1739554fe9fbc1dd1df4fbc1e8727ec6b6433f78964af4dbad4e9819"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/networkOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/networkOptions.ts",
+      "sha256": "b3c97af8db339cc26ff3309dac761523d61399183ca863d988fefad9c5f838ea"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/organizationOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/organizationOptions.ts",
+      "sha256": "4957c903068a642aaaee67b4f9c0bfb0fb8d0590a808a965fb0a9997a13b7e41"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/pyramidOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/pyramidOptions.ts",
+      "sha256": "d0a6b26d1e05b370d11f791f148bab7a9b4d2bc020ea294355b3ebf70cfdbb94"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/sankeyOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/sankeyOptions.ts",
+      "sha256": "8aaf25d52bc6273bacb70c91621358c940788d611b505204ee3f1d7f4d0252e6"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/standaloneOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/standaloneOptions.ts",
+      "sha256": "c53843f9ab2a4aada595ce3735d593983c6f0067e95d42a9246ac18e922bd81a"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/sunburstOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/sunburstOptions.ts",
+      "sha256": "0086ab9e70c521455ac7383662f7d44fe7b8d7900ff03efe235f2102378cbfb7"
+    },
+    "repo/packages/ag-charts-types/src/series/standalone/treemapOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/standalone/treemapOptions.ts",
+      "sha256": "e2651a8cdd5495ec201250001aedf910e58fd648a0e2383f1049be32456cf915"
+    },
+    "repo/packages/ag-charts-types/src/series/topology/mapLineBackgroundOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/topology/mapLineBackgroundOptions.ts",
+      "sha256": "653ff06d1ee6b0cd59638eafa6ec813d28b7b73edffc71591a619655a6392b80"
+    },
+    "repo/packages/ag-charts-types/src/series/topology/mapLineOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/topology/mapLineOptions.ts",
+      "sha256": "167f47143d2155d3a6bd6c9104c084e964907adfd8e71649e9c5cdd0fa71ff1f"
+    },
+    "repo/packages/ag-charts-types/src/series/topology/mapMarkerOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/topology/mapMarkerOptions.ts",
+      "sha256": "52fe0f169d5949be3151ffad5cde2b64b8731bdde65c4c74fa14ca494c1a7edd"
+    },
+    "repo/packages/ag-charts-types/src/series/topology/mapShapeBackgroundOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/topology/mapShapeBackgroundOptions.ts",
+      "sha256": "63afcf01a1e6726dd857eb17d0984877ab5c0d17e3b9e6d799754864c59fca0f"
+    },
+    "repo/packages/ag-charts-types/src/series/topology/mapShapeOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/topology/mapShapeOptions.ts",
+      "sha256": "aff81967d93534e84f0a03ec4f026ac145251c11046f69d87836798afdfdab79"
+    },
+    "repo/packages/ag-charts-types/src/series/topology/topologyOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/series/topology/topologyOptions.ts",
+      "sha256": "56459deaa5344acbfd597e8bbb0e12fa5ba7ce92f4c4df3bb4073a8c9e9b3278"
+    },
+    "repo/packages/ag-charts-types/src/serverSideRenderingOptions.ts": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-types/src/serverSideRenderingOptions.ts",
+      "sha256": "9a10f8608548f55fb8c9b42fc498af7655bf3cc93b18d4eaeec1422c742d718f"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/accessibility/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/accessibility/index.mdoc",
+      "sha256": "8e877af1fd3f3e03d9fad1e0ecafa51138fc3bf77b65e4849d876feaa8d5f7f7"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/api-create-update/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/api-create-update/index.mdoc",
+      "sha256": "3cee6bd770baceb39ffec480a86862a3026e3dfc66a6d81f79f16f51ed462dc6"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/api-download/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/api-download/index.mdoc",
+      "sha256": "77368f60350bbec4eea9a3eb6b652e30de0ee9241e4f6afd6c33b066ef2831bf"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/api-state/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/api-state/index.mdoc",
+      "sha256": "6cc08cc619c8272db170eb91ed9c1531117545a0cbdeefda3325f83fa049d61b"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/area-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/area-series/index.mdoc",
+      "sha256": "4630f1b21dedd40d6120bd7fefec2ff7c97fb29795b2d423b9f47592fbab3f62"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-configuration/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-configuration/index.mdoc",
+      "sha256": "5e62ff98427dc5139e3df3c110aa10a46a9a9aa811a8efa1ee34ec3d5d7f0516"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-cross-lines/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-cross-lines/index.mdoc",
+      "sha256": "619cefefa8c284686cc6e18739582e0cf051688edb1cc9371b5b055605083259"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-domain/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-domain/index.mdoc",
+      "sha256": "85b2c63b0f0fc28753ea4410998dc1596133df2306963081577b8e93ff53bd50"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-grid-lines/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-grid-lines/index.mdoc",
+      "sha256": "1d6d6800854fbe1ea7bb8915e046cd107b734731c368946b2669c5cf4dda70b5"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-intervals/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-intervals/index.mdoc",
+      "sha256": "80517dddbcc1b256122eaf7a40afa8dfd4769a090e79e1deaeaa366fa5c2b7a8"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-labels/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-labels/index.mdoc",
+      "sha256": "0642117abe7f5c7db5be2572a75a13600482c0b4ea572395f72217efc0921b68"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-position/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-position/index.mdoc",
+      "sha256": "810115b1d286761df2bbd1808118b7fde087ed5be20fff8481de6788ec95b0a1"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-secondary/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-secondary/index.mdoc",
+      "sha256": "1926791533e00af34d4f30ea1cf31cdefca06181d65d6761afa5b68e928356dd"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-time/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-time/index.mdoc",
+      "sha256": "084403346a9c78f06e584bae1afba76b0c2bf0c6203184648a99d0cd985e490c"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/axes-types/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/axes-types/index.mdoc",
+      "sha256": "e944e00ec1fb754d971a9b997fb8c952f7cb36907ead03e93dcf880b5d8ab961"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/background/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/background/index.mdoc",
+      "sha256": "645d3c0e80338c5d580c1aa0e800670dd7a059b7f84850450ebbd5c9c9e04435"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/bar-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/bar-series/index.mdoc",
+      "sha256": "29758a09c6e4ee906b4ac34e441981001bb6b2860acc9c05960acc6f283cc10e"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/bars/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/bars/index.mdoc",
+      "sha256": "4a2bee48271a217b82963590d9e6d690638ebb4c78e3a2c192f4e1adf3004b00"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/bubble-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/bubble-series/index.mdoc",
+      "sha256": "e8bcc687784a39836a290c0fb3dde956a49696cd231adb03212f21dc3b4ff031"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/colours/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/colours/index.mdoc",
+      "sha256": "440194ad2e153535b8d91a4cb2b15983d734fa98176e30d18f2f1b2f886693f8"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/combination-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/combination-series/index.mdoc",
+      "sha256": "d77f166d8e151bdf3666b3994982e71a9258911e761d627ad83908d22d37fc62"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/community-vs-enterprise/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/community-vs-enterprise/index.mdoc",
+      "sha256": "30b6fe0101525e25a0d6e36ee132dbefb70613d1e4b038991e9fd8292357eccb"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/context/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/context/index.mdoc",
+      "sha256": "fc36374204dc5d1d0627e17d10eb178d0b9e9d6b3599033d13c137eb7f8edfb3"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/create-a-basic-chart/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/create-a-basic-chart/index.mdoc",
+      "sha256": "b3189df742f73c0c848e4491b72877779081cc655c973aad15c4ef7a7cfd4b57"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/data-configuration/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/data-configuration/index.mdoc",
+      "sha256": "b6870786fa868b273317b669ac55494485b4025f892be386ec2b5edff6949221"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/dev-validation/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/dev-validation/index.mdoc",
+      "sha256": "7452c72eee9e69754b58b6623cefeb1e90f94d2fa88eff01bfa504d1e989564e"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/donut-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/donut-series/index.mdoc",
+      "sha256": "d76eee0564c41c925e7f4bc83a16799fdd3288a6f5d579b60155e6bedd9a2a40"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/events/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/events/index.mdoc",
+      "sha256": "0a38f530f23548f2b10e2a4d031319b82575cc91f27fba1378836b58e6ede8b1"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/fills-borders/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/fills-borders/index.mdoc",
+      "sha256": "098c696e3369adf16c2f9765b1be5a2e240bcac2d9efdbc7be4944822d5e2c92"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/fills/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/fills/index.mdoc",
+      "sha256": "27b277566c21d1f29315c227e09be8da60a439ef8d1c0cfd385aa1335e697962"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/formatters/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/formatters/index.mdoc",
+      "sha256": "505a84d24cec1ba768a2bfd8fec916477f6524057f9d7a42ca9a886d3e0d7f52"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/high-frequency-data/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/high-frequency-data/index.mdoc",
+      "sha256": "2704432884bdc5db2a41c695222cbccd87a4431f30b59c8ead505f4a8d5a4e53"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/high-performance-charts/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/high-performance-charts/index.mdoc",
+      "sha256": "fbadc8d65e8c950a629539276c5b0eae5778bc0461c4e2b4b331f58baf94d655"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/installation/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/installation/index.mdoc",
+      "sha256": "8241e7a555c1b2c7e0aeeb462d5e9cc8c6091e47b8a4fc8bbd0625d9580ed7db"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/key-features/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/key-features/index.mdoc",
+      "sha256": "cff8ecc6c676e667b211cd9ec80e39c6d082635cdefd06cde058fc3d85f0cdfd"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/large-dataset-interactivity/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/large-dataset-interactivity/index.mdoc",
+      "sha256": "afe2fb17ab2b507cc2b56ea385d7fcf1c30377d0d8ca3cee43f72b49c3ad282c"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/layout/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/layout/index.mdoc",
+      "sha256": "c0cc419aaee43214177af864a03961273fec5ec3faf001ef892257627cf02a3c"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/legend/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/legend/index.mdoc",
+      "sha256": "7245d3fb7b9d9dad1b21aed3f8bbfea344ab35868eea848c67e8d069e944b562"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/line-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/line-series/index.mdoc",
+      "sha256": "bb39dd129d86116a6bb23a068162e8c36da690e6245e3cf1770326e7466233c1"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/localisation/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/localisation/index.mdoc",
+      "sha256": "b4b39d9932a3beb118a8c343bb0fa63cc001a5d7b79dda253d0435f7943201f0"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/markers/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/markers/index.mdoc",
+      "sha256": "4e4f991bcc80febf639658fa2a5dbe9c1492d6cb2fb66f9412b20e4e184a92b1"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/migration/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/migration/index.mdoc",
+      "sha256": "a267dffd92c75a7a4d5b5b0f999f716ab053eaec4eb529c276ad7116cb8b5510"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/module-registry/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/module-registry/index.mdoc",
+      "sha256": "fa552add4a99c9994738c7d0fc04cefb741876abec0624eef00dc0be8829998e"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/overlays/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/overlays/index.mdoc",
+      "sha256": "5908a1423a66414fa7a5274a3cc0867f391c039e683322bd9bfae9728128d258"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/pie-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/pie-series/index.mdoc",
+      "sha256": "ca6c89963f3223a3807618bf6fdad1335a2cc7879f83b13e4e6599bf0e16d02c"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/quick-start/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/quick-start/index.mdoc",
+      "sha256": "cabf8f687e881622424023660a9ffeb889855d23fe8ac0b905891e615df46c5b"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/rtl/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/rtl/index.mdoc",
+      "sha256": "7eaefa4c6b99277c3275f281889f5fee115de5dbcbb6c07336355772f1e8a957"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/scatter-series/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/scatter-series/index.mdoc",
+      "sha256": "f0d736bc7c03e4c533a7f00e59bb5b7c5ba94b735ac6c2ca634a6da60cc1ffc0"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/security/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/security/index.mdoc",
+      "sha256": "6b1c0ec9cf2fc2eb92152aeec2583c7b962779063dd22dd844b0f66290ab1522"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/series-highlighting/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/series-highlighting/index.mdoc",
+      "sha256": "910c729b136b1d6ad8c7b917137e0eac433d1ea1c221547cc8ead5b1092991b9"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/series-labels/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/series-labels/index.mdoc",
+      "sha256": "d83bd96a839e26377d9e7c71b42271be79d0523ff633e3b271ecb6fed706e553"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/style-segments/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/style-segments/index.mdoc",
+      "sha256": "e3d2ed379351d6832f02fff964f4bd0f6902a1879d7bd354b9bb1419a3d82bfe"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/stylers/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/stylers/index.mdoc",
+      "sha256": "aa170f2e5bb2f4eb53ca431d6cf481df9dbf3e4242db23ad5c272a5cac86f45c"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/supported-browsers/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/supported-browsers/index.mdoc",
+      "sha256": "15deb5dac756c508c927b8f49c0cd91d84f3ccdf4a725d13de0125f315e00151"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/text/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/text/index.mdoc",
+      "sha256": "cfc23e44c381d43b99ddc98df310839e0e5fcc00232d09e0e82c87bb2eaf8f6d"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/theme-parameters/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/theme-parameters/index.mdoc",
+      "sha256": "8a039021ea255d91b6df65121aa28edcaa2e268b587687598f3fcf824e247337"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/themes/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/themes/index.mdoc",
+      "sha256": "0f684e02f80317d91a34943f30c32c168283095f4e9239a3962b453deb68c6a8"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/tooltips/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/tooltips/index.mdoc",
+      "sha256": "a48aabf4be78832e568f527a1fd2c6e8306fe6ba16689dd0734f63a4512f5126"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/touch/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/touch/index.mdoc",
+      "sha256": "63ef8a7eb6bd55f4aa3d5fde7bbc782359d01f67f1bc3c153eb19949b3b7306c"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/transactions/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/transactions/index.mdoc",
+      "sha256": "73c2db66682b94a00d7ffcb780d25e621820da2f2c88a1cb20998832f310692a"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/ts-generics/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/ts-generics/index.mdoc",
+      "sha256": "767cb7403c15ce514e91b32a498f9a5beaa6765cc99d2607f58c9b90721d16f6"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-1/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-1/index.mdoc",
+      "sha256": "c0e9b33ebd98d852a106ed50284b2fdd2af56890c15d772087a63e356e2a0a9a"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-2/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-2/index.mdoc",
+      "sha256": "f482e7a8da5b5072f7549f9133101e99e4ea0dc411e146560ae4b285eb7a5c8b"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-3/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14-3/index.mdoc",
+      "sha256": "3a84f33769b381cff10a5808a86568f57be60b8c1f5424b98a2d49225ac2481d"
+    },
+    "repo/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14/index.mdoc": {
+      "url": "https://github.com/ag-grid/ag-charts/blob/42d3bd59d12dde56784628a973b5a224e2b72c9e/packages/ag-charts-website/src/content/docs/upgrade-to-ag-charts-14/index.mdoc",
+      "sha256": "4aac1ae1b3a21e2e18f087d1f2e062289741271bfcac79542d178474eeaea93a"
+    }
+  }
+}
