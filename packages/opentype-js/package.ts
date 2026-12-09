@@ -17,7 +17,21 @@ export default definePackage({
   repo: 'https://github.com/opentypejs/opentype.js',
   added: '2026-12-09',
   // The Showcase opens on what opentype.js does best: text as editable outlines.
-  lead: [],
+  lead: [
+    'weight-wave',
+    'color-font-from-code',
+    'font-from-a-formula',
+    'neon-signature',
+    'particle-type',
+    'kinetic-type',
+    'text-on-a-circle',
+    'arabic-joined',
+    'emoji-outlines',
+    'glyph-anatomy',
+    'letter-morph',
+    'outline-echoes',
+    'type-specimen',
+  ],
   // Showcase first, then the README's chapter order (loading, crafting, saving, the Font
   // object and its options, palettes, layers, variation, Glyph, Path, path commands), then
   // the parts the README names but only src/ documents: tables, substitution, SVG glyphs.

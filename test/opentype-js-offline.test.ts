@@ -44,10 +44,14 @@ describe('opentype-js examples make no network requests', () => {
     expect(code).not.toMatch(/https?:\/\//i);
     expect(code).not.toMatch(/['"`]\/\/[a-z0-9-]+\./i);
     // 2.0 keeps load/loadSync only to log a deprecation error; download() does the same.
-    expect(code, 'parse bytes from fontFile() instead of load()').not.toMatch(/\b(opentype\.)?load(Sync)?\s*\(/);
+    expect(code, 'parse bytes from fontFile() instead of load()').not.toMatch(/\bopentype\.load(Sync)?\s*\(/);
+    expect(code, 'parse bytes from fontFile() instead of load()').not.toMatch(
+      /\bimport\s*\{[^}]*\bload(Sync)?\b[^}]*\}\s*from\s*['"]opentype\.js['"]/,
+    );
     expect(code, 'Font.download() only logs in 2.0: save through toArrayBuffer').not.toMatch(/\.download\s*\(/);
     // An image or font in example code would be a request to the gallery's own host.
-    expect(code, 'no url() in FontFace sources or styles').not.toMatch(/\burl\(\s*['"`]?(?!data:|blob:|\$\{)/);
+    // url(#id) points inside the page's own SVG (filters, gradients) and is allowed.
+    expect(code, 'no url() in FontFace sources or styles').not.toMatch(/\burl\(\s*['"`]?(?!data:|blob:|#|\$\{)/);
   });
 });
 
