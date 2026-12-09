@@ -62,6 +62,13 @@ describe('tsparticles examples stay inside their stage', () => {
       const before = code.slice(Math.max(0, index - 80), index);
       expect(before, 'every container is stage.own()ed').toMatch(/\bown\(|\bown\(\s*await\s*$/);
     }
+    // The fireworks bundle and preset turn sounds on by default, with MP3s from particles.js.org.
+    if (/fireworks\.create\(/.test(code)) {
+      expect(code, 'fireworks.create(canvas, { sounds: false, ... })').toMatch(/\bsounds\s*:\s*false\b/);
+    }
+    if (/\bpreset\s*:[^\n]*['"]fireworks['"]/.test(code)) {
+      expect(code, "preset 'fireworks' needs sounds: { enable: false }").toMatch(/\bsounds\s*:\s*\{\s*enable\s*:\s*false\b/);
+    }
     // The bundles' direct calls take a fixed id and a full-window canvas: use .create(canvas).
     expect(code, 'use confetti.create(canvas, ...)').not.toMatch(/(?<![.\w])(confetti|fireworks|ribbons)\s*\(/);
   });
@@ -93,8 +100,8 @@ describe('tsparticles examples free what they start', () => {
     const created = (code.match(/\bURL\.createObjectURL\s*\(/g) ?? []).length;
     const revoked = (code.match(/\bURL\.revokeObjectURL\s*\(/g) ?? []).length;
     expect(revoked, 'every blob: url is revoked').toBeGreaterThanOrEqual(created);
-    // Sounds play audio in cards, where the gallery forbids it.
-    expect(code, 'no sounds option').not.toMatch(/\bsounds\s*:/);
+    // Sounds play audio in cards, where the gallery forbids it, and fetch remote MP3s.
+    expect(code, 'sounds only ever switched off').not.toMatch(/\bsounds\s*:(?!\s*(false\b|\{\s*enable\s*:\s*false\b))/);
     if (name.endsWith('/main.ts')) {
       expect(code, 'main.ts builds on the shared stage').toMatch(/\bcreateStage\(/);
       expect(code, 'main.ts returns stage.dispose').toMatch(/return\s+stage\.dispose\b/);

@@ -69,7 +69,7 @@ export async function createStage(el: HTMLElement, ctx: MountContext, opts: Stag
 
   const caption = document.createElement('div');
   caption.style.cssText = preview
-    ? 'position:absolute;left:6px;bottom:4px;z-index:3;font:11px/1.3 ui-monospace,monospace;color:var(--fg-2);pointer-events:none;text-shadow:0 1px 2px #000'
+    ? 'position:absolute;left:6px;right:6px;bottom:4px;z-index:3;font:11px/1.3 ui-monospace,monospace;color:var(--fg-2);pointer-events:none;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'
     : 'font:12px/1.4 ui-monospace,monospace;color:var(--fg-2);text-align:center;max-width:760px;min-height:1.4em';
   if (preview) root.append(caption);
   else box.append(caption);

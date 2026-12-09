@@ -28,3 +28,10 @@ Read before building an example. Add to it when you hit a new one.
   scrambles the image. Grow a mask with `scale` (it spreads pixel positions apart) instead.
 - **Ghost pointer**: cards drive hover and click modes through `stage.ghost` (`move`, `click`,
   `leave`, `wander`). onClick modes fire on `pointerup` after a `pointermove` set the position.
+- **Fireworks make noise and fetch.** The `fireworks` bundle defaults to `sounds: true` and the
+  `fireworks` preset sets `sounds.enable: true`, both with MP3s from particles.js.org: pass
+  `sounds: false` to `fireworks.create` and `sounds: { enable: false }` with the preset (the
+  test checks). No other bundle or preset has URLs.
+- **Plugin options are loosely typed.** `ISourceOptions` does not know `canvasMask`,
+  `emitters` and the like in detail, so a typo there is silent and function-valued options
+  need explicit parameter types (`(pixel: IRgba) => …`).
