@@ -38,3 +38,21 @@ newest last, with the version it applies to. All checked against `ag-charts-comm
   prints every console warning from the page (`[console.warn] AG Charts - …`): read it.
 - **The tooltip escapes the card's scale.** It is drawn full size over the scaled chart, so a
   card's tooltip reads at normal size. Keep card tooltips short.
+- **The offline test reads `...stage.options` inside the `AgCharts.create({ … })` call**, so
+  `AgCharts.create(build())` fails it, and so does a full `update(build())`. Write
+  `create({ ...stage.options, ...build() })`.
+- **`ordinal-time` axes are Enterprise** (`OrdinalTimeAxisModule`), though `axes-types` and
+  `axes-time` document them without an Enterprise mark: the card logs "required modules are
+  not registered".
+- **A bubble series on a `type: 'time'` x axis draws nothing and logs nothing** (Date x
+  values). A number axis of decimal years works.
+- **`applyTransaction` leaves the caller's data array alone.** Keep your own array in step
+  (splice it as you add and remove) when later transactions need object references.
+- **`'left-top'` is a documented cross-line label placement** that works at runtime but is
+  missing from the `AgCrossLineLabelPosition` type; cast it.
+- **bigint y values reach formatters as floats** (31.000000000000007 in a tooltip) unless a
+  `label.formatter` rounds them.
+- **`stage.say` in a card covers the bottom axis labels.** Caption only the full view
+  (`if (!stage.preview) stage.say(…)`).
+- **`/dev/cards.html` with more than about 10 AG Charts cards can pass caxi's 1.2 GB cap**:
+  check 6 to 9 slugs at a time.

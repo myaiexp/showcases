@@ -369,3 +369,13 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   an inject outside `stage.own` or without `...stage.options`, `eval`, unpaired registry registrations, `setLocale`,
   `Css.register`, `dialog` handlers, changed built-in `Msg` keys, unrestored shared-generator settings, and a block type
   defined by two examples or redefining a built-in.
+- AG Charts (`ag-charts-community` 14, Community only: every Enterprise page and block stays out, and nothing imports
+  `ag-charts-enterprise`): build on `packages/ag-charts/shared/stage.ts` (`createStage`; traps in `shared/traps.md`), which
+  holds no chart options: each example writes its own `stage.own(AgCharts.create({ ...stage.options, … }))`, where
+  `stage.options` is the stage's sized container and `theme: 'ag-default-dark'`, and spreads it into every full `update()`
+  too. `shared/setup.ts` registers `AllCommunityModule` once per page; the module-registry examples pass `modules` per
+  chart. Cards draw the chart at 466×333 scaled by 0.6, and show hover tooltips and highlighting with `shared/ghost.ts`
+  (mouse and pointer events on the chart's series area, positions as fractions of that area). Animation is Enterprise,
+  so live cards change data on a stage timer. `test/ag-charts-offline.test.ts` fails requests, URLs, non-`data:`/`blob:`
+  image urls, bare timers/rAF, listeners without a signal, an `AgCharts.create` outside `stage.own` or without
+  `...stage.options`, `ModuleRegistry` calls, licence keys, `innerHTML` writes, and `download()` outside a full-view button.
