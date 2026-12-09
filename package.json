@@ -221,6 +221,7 @@
     "@zephyr3d/scene": "0.10.0",
     "a5-js": "1.0.0",
     "aframe": "1.8.0",
+    "ag-charts-community": "14.3.0",
     "animejs": "^4.5.0",
     "billboard.js": "4.1.5",
     "blockly": "13.5.1",

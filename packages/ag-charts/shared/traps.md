@@ -1,0 +1,40 @@
+# AG Charts traps
+
+What surprised you while building this gallery: docs claims that are wrong for the
+installed version, page-wide state, cleanup the library does not do. One entry each,
+newest last, with the version it applies to. All checked against `ag-charts-community` 14.3.0.
+
+- **Community only.** The docs cover Community and Enterprise together. Pages and sections
+  marked Enterprise in the docs nav (`docs-nav`: zoom, navigator, animation, context menu,
+  crosshairs, annotations, error bars, background regions, colour scale, sync, financial,
+  maps, gauges, heatmap, histogram, box plot, range, radar, radial, waterfall, sunburst,
+  treemap, sankey, chord, funnel series, async data) and per-example blocks with
+  `options={ "enterprise": true }` stay out. Without the Enterprise module an Enterprise
+  option is ignored with a console warning, which `/dev/cards.html` lists in the card's
+  `errors`: an example whose card logs one is using an Enterprise feature.
+- **Modules are registered once, page-wide**, by `shared/setup.ts` (`AllCommunityModule`),
+  which `shared/stage.ts` imports. Examples never call `ModuleRegistry.registerModules`;
+  the module-registry examples pass `modules` to `AgCharts.create(options, { modules })`.
+- **The chart sizes itself to its container.** `stage.options.container` is a box the stage
+  sizes (full view 900×460 by default, `createStage(el, ctx, { height })` to change it).
+  A card draws the chart at 466×333 and scales it by 0.6, so write options for the
+  full-size chart. Without a sized container the chart falls back to its 300px minimum.
+- **`theme: 'ag-default-dark'` comes from `stage.options`.** A theme example sets `theme`
+  after the spread; a custom theme object should use a `-dark` `baseTheme` so it reads on
+  the dark stage.
+- **Animation is Enterprise**, so `update()`, `updateDelta()` and `applyTransaction()`
+  redraw at once in Community. A card that should look alive changes data on a timer
+  (`stage.every`) or every frame (`stage.frame`).
+- **Cards take no pointer input.** Tooltips and hover highlighting in a card come from
+  `shared/ghost.ts`, which dispatches mouse and pointer events on the chart's
+  `.ag-charts-series-area` element; AG Charts reads clientX/clientY from them, and the
+  card's CSS scale is handled. Positions are fractions of the series area, so (0.5, 0.5) is over the data.
+- **`update()` takes the full options**, not a partial (api-create-update): spread
+  `...stage.options` into it too, or the chart drops back to the light default theme.
+  `updateDelta()` takes a partial.
+- **`inside-*` label placements are deprecated on line cross lines** (the docs' snippet uses
+  `inside-top-left` on a range): on a `type: 'line'` cross line they log "Placement
+  `inside-top-right` is deprecated … Use `top-right` instead". The dev server's terminal
+  prints every console warning from the page (`[console.warn] AG Charts - …`): read it.
+- **The tooltip escapes the card's scale.** It is drawn full size over the scaled chart, so a
+  card's tooltip reads at normal size. Keep card tooltips short.
