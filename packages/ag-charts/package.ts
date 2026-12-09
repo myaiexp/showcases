@@ -18,6 +18,20 @@ export default definePackage({
   docsUrl: 'https://www.ag-grid.com/charts/javascript/quick-start/',
   repo: 'https://github.com/ag-grid/ag-charts',
   added: '2026-12-09',
+  // The Showcase opens on what AG Charts Community can do with live data and real layouts.
+  lead: [
+    'live-telemetry',
+    'revenue-dashboard',
+    'world-bubbles',
+    'bar-race',
+    'population-pyramid',
+    'portfolio-donuts',
+    'temperature-anomaly',
+    'energy-mix',
+    'best-and-worst-months',
+    'scatter-clusters',
+    'theme-carousel',
+  ],
   // Showcase first, then the docs' navigation order: getting started, the Core Features
   // chapters (data, axes, data elements, interactivity, layout and styling), the Community
   // series pages, then the API menu (chart API, events, download, state, context).

@@ -72,7 +72,8 @@ export function ghost(stage: Stage, box: HTMLElement = stage.root): Ghost {
       return new Promise((resolve) => {
         const start = performance.now();
         const stop = stage.frame((t) => {
-          const k = Math.min(1, (t - start) / ms);
+          // A frame time can be earlier than performance.now() at the call, so clamp at 0 too.
+          const k = Math.min(1, Math.max(0, (t - start) / ms));
           const seg = Math.min(points.length - 2, Math.floor(k * (points.length - 1)));
           const local = k * (points.length - 1) - seg;
           const [x0, y0] = points[seg]!;
