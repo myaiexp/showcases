@@ -106,3 +106,10 @@ Read before building an example; add every new trap you hit.
 - Checking cards: when caxi's Chrome comes up with `--use-gl=disabled` (no WebGL at all), use
   `laxi screenshot '<cards url>' out.png --script 'wait 60000 ; eval JSON.stringify(window.__cards.results)'`,
   whose chrome-headless-shell keeps WebGL2 and starts fresh each call.
+
+## Built site
+
+- NiiVue takes the format from the end of the url (`.nii.gz`), but the build hashes assets to
+  `mni152.nii-<hash>.gz`. `MNI152` appends `#mni152.nii.gz`, which fetch ignores. Any new served
+  asset needs the same, or a `name`. The dev server keeps the plain name, so only the built site
+  shows this.

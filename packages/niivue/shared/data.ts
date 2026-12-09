@@ -2,8 +2,12 @@
 import { NVImage } from '@niivue/niivue';
 import mni152Url from '../docs/repo/mni152.nii.gz?url';
 
-/** The MNI152 T1 template the docs load in every snippet, served by the app (nothing leaves the site). */
-export const MNI152 = mni152Url;
+/**
+ * The MNI152 T1 template the docs load in every snippet, served by the app (nothing leaves the site).
+ * NiiVue picks the format from the url's ending, and the build hashes the file to
+ * `mni152.nii-<hash>.gz`, so the url carries the real name as a fragment, which fetch ignores.
+ */
+export const MNI152 = `${mni152Url}#mni152.nii.gz`;
 
 /** A file made in code: a blob: url plus a name whose extension tells NiiVue the format. */
 export interface FileRef {
