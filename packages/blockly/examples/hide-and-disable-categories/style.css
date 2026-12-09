@@ -1,0 +1,4 @@
+/* Hide and Disable Categories: styles, all nested under this example's own selector */
+[data-example='blockly/hide-and-disable-categories'] {
+  .blocklyToolboxCategoryContainer[disabled='true'] { opacity: 0.35; }
+}

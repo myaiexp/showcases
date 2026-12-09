@@ -1,0 +1,8 @@
+/* Custom Connection Previewer: styles, all nested under this example's own selector */
+[data-example='blockly/connection-custom-previewer'] {
+  .cpv-doomed .blocklyPath {
+    stroke: #ff5252;
+    stroke-width: 3px;
+    stroke-dasharray: 5 3;
+  }
+}

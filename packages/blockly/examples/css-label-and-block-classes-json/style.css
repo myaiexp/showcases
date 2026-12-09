@@ -1,0 +1,6 @@
+/* Classes from a Block Definition: styles, all nested under this example's own selector */
+[data-example='blockly/css-label-and-block-classes-json'] {
+  .apSensorBlock > .blocklyPath { stroke-dasharray: 5 3; }
+  .apStateLabel { fill: #ffd54f !important; font-weight: 700; }
+  .apStateLabel.apOpen { fill: #69f0ae !important; }
+}

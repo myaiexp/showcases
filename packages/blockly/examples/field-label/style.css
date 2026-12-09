@@ -1,0 +1,8 @@
+/* Field Label: styles, all nested under this example's own selector */
+[data-example='blockly/field-label'] {
+  .fdlbl-warn {
+    fill: #ffb703 !important;
+    font-weight: 700;
+    font-style: italic;
+  }
+}

@@ -1,0 +1,4 @@
+/* Buttons and Labels in the Flyout: styles, all nested under this example's own selector */
+[data-example='blockly/toolbox-buttons-labels'] {
+  .tbLabel > .blocklyFlyoutLabelText { font-style: italic; fill: #7fd67f; }
+}

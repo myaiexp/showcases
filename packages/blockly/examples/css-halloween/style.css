@@ -1,0 +1,15 @@
+/* Restyle Everything with CSS: styles, all nested under this example's own selector */
+[data-example='blockly/css-halloween'] {
+  .logic_blocks:not(.blocklyDisabledPattern) > .blocklyPath { fill: #8b4513; stroke: #c5eaff; }
+  .logic_blocks.blocklyShadow:not(.blocklyDisabledPattern) > .blocklyPath { fill: #ff0000; stroke: none; }
+  .logic_blocks > .blocklyDropdownField .blocklyDropdownText tspan { fill: #8b4513 !important; }
+  .loop_blocks:not(.blocklyDisabledPattern) > .blocklyPath { fill: #85e21f; stroke: #c5eaff; }
+  .text_blocks:not(.blocklyDisabledPattern) > .blocklyPath { fill: #fe9b13; stroke: #c5eaff; }
+  .variable_blocks:not(.blocklyDisabledPattern) > .blocklyPath { fill: #a55b80; stroke: #c5eaff; }
+  .apLogic { border-left: 8px solid #8b4513; }
+  .apLogic.blocklyToolboxSelected { background-color: #8b4513 !important; }
+  .apLoop { border-left: 8px solid #85e21f; }
+  .apLoop.blocklyToolboxSelected { background-color: #85e21f !important; }
+  .apText { border-left: 8px solid #fe9b13; }
+  .apText.blocklyToolboxSelected { background-color: #fe9b13 !important; }
+}

@@ -1,0 +1,1044 @@
+{
+  "fetched": "2026-12-09T00:10:05.973Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/RaspberryPiFoundation/blockly",
+      "ref": "blockly-v13.5.1",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "packages/docs/docs/guides/**/*.mdx",
+        "packages/docs/docs/guides/**/*.md",
+        "!packages/docs/docs/guides/contribute",
+        "packages/docs/docs/codelabs/**/*.mdx",
+        "!packages/docs/docs/codelabs/*/complete-code",
+        "!packages/docs/docs/codelabs/*/starter-code",
+        "packages/plugins/field-colour/README.md",
+        "packages/plugins/field-angle/README.md",
+        "packages/plugins/field-slider/README.md",
+        "packages/plugins/field-multilineinput/README.md",
+        "packages/plugins/field-bitmap/README.md",
+        "packages/plugins/field-date/README.md",
+        "packages/plugins/field-grid-dropdown/README.md",
+        "packages/plugins/field-dependent-dropdown/README.md",
+        "packages/plugins/field-colour-hsv-sliders/README.md",
+        "packages/plugins/theme-dark/README.md",
+        "packages/plugins/theme-modern/README.md",
+        "packages/plugins/theme-highcontrast/README.md",
+        "packages/plugins/theme-deuteranopia/README.md",
+        "packages/plugins/theme-tritanopia/README.md",
+        "packages/plugins/workspace-minimap/README.md",
+        "packages/plugins/workspace-backpack/README.md",
+        "packages/plugins/workspace-search/README.md",
+        "packages/plugins/continuous-toolbox/README.md",
+        "packages/plugins/toolbox-search/README.md",
+        "packages/plugins/zoom-to-fit/README.md",
+        "packages/plugins/block-plus-minus/README.md",
+        "packages/plugins/block-dynamic-connection/README.md",
+        "packages/plugins/content-highlight/README.md",
+        "packages/plugins/disable-top-blocks/README.md",
+        "packages/plugins/fixed-edges/README.md",
+        "packages/plugins/scroll-options/README.md",
+        "packages/plugins/strict-connection-checker/README.md",
+        "packages/plugins/suggested-blocks/README.md",
+        "packages/plugins/modal/README.md",
+        "packages/plugins/typed-variable-modal/README.md",
+        "packages/plugins/shadow-block-converter/README.md",
+        "packages/plugins/block-shareable-procedures/README.md"
+      ],
+      "commit": "0663c868eaf6ffadfa23ef582ec233b0aa0ad28f"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/CHANGELOG.md",
+      "sha256": "df95fadb573793b146a038b93badeae8c73a1efa2dcae87323ee1ed3acfc311b"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/add-a-context-menu-item.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/add-a-context-menu-item.mdx",
+      "sha256": "18aa0109f9b93592901cf040629494f24fd8c1dfade08ea60807e343b6a7e7c9"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/callback.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/callback.mdx",
+      "sha256": "a6905da02f54db319809551d6c30a0450e8bfa4c7c64b87c9dda575843ecfa1a"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/codelab-overview.mdx",
+      "sha256": "56ffe49f32e66166ab4b5c76d275a220b8d8878c88df6f0ec51da0068c86cd47"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/display-text.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/display-text.mdx",
+      "sha256": "71440acf1752d2f89830f387fe407ba74386f97041363d29ee96ce91ef0ac915"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/precondition-blockly-state.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/precondition-blockly-state.mdx",
+      "sha256": "b22f3790dbfc0a508b3486c3ca7dc47ac11dbe2e16105e7729886910c5182ae1"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/precondition-external-state.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/precondition-external-state.mdx",
+      "sha256": "9ba858e90f368812ee7c6372b15c2cfd4f79795098a81f9e18dfcea9f8edf645"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/precondition-node-type.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/precondition-node-type.mdx",
+      "sha256": "050833cedc39534fdf21204d086d6ada16c8dea363ea93a8068ff9322af80676"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/separators.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/separators.mdx",
+      "sha256": "460b4c26586c14cc25afdac61d42b0707310238ed4cec11b0bb8098f88bb12f1"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/setup.mdx",
+      "sha256": "95a1f998f3e9767b32b5845fc0319c9cfcfbd41965d26c0af22579909ce77697"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/summary.mdx",
+      "sha256": "6ce5f4d4f2b877ed785b11bb9c2c4b142ab6159a64b7ef3da3055b9ff2af5197"
+    },
+    "repo/packages/docs/docs/codelabs/context-menu-option/weight-and-id.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/context-menu-option/weight-and-id.mdx",
+      "sha256": "0925179a51f6e3a3af3c76dd0ec9d71c4de8ccd02e64b12bf6035e055543413e"
+    },
+    "repo/packages/docs/docs/codelabs/css/blocks.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/css/blocks.mdx",
+      "sha256": "10d444cd0ac668cf3d1bf4f84f6cb0e5739ec3cdbe6be1b0a69dc290d4a345a5"
+    },
+    "repo/packages/docs/docs/codelabs/css/categories.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/css/categories.mdx",
+      "sha256": "79d7f3a5959231615a433edef759dd5d3d8f9d2f4bf72c452885394228e71df9"
+    },
+    "repo/packages/docs/docs/codelabs/css/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/css/codelab-overview.mdx",
+      "sha256": "d742d52cfdd0577ff3a2d0bc4e7fce77a79849392b40624f16fc2dfdd5a6004c"
+    },
+    "repo/packages/docs/docs/codelabs/css/components.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/css/components.mdx",
+      "sha256": "7b76a55a9e019fada073ce0c5abd198d929ff573202ba82bc20a24d00d42148b"
+    },
+    "repo/packages/docs/docs/codelabs/css/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/css/setup.mdx",
+      "sha256": "f974745813e9c504983d844f2d9faca112a3a37b1e9f05198e9f309318470fec"
+    },
+    "repo/packages/docs/docs/codelabs/css/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/css/summary.mdx",
+      "sha256": "1222eb7c9b92819adf278d81c1dffe43d3b08bf615338e3937eaf4d74a819c0f"
+    },
+    "repo/packages/docs/docs/codelabs/css/tour.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/css/tour.mdx",
+      "sha256": "215f1c662137f143e205f9d651e63dd18bdbe1ba770ec26fa77e513e491c052a"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/array-block-generator.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/array-block-generator.mdx",
+      "sha256": "16de7c6c5a504f41b0f2e01bf6d1f3f7a1f15ece3c5a0bcefa7cb6dde7e1da7b"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/block-generator-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/block-generator-overview.mdx",
+      "sha256": "639fa44cfe1a6c76de599e66916eff25359057d1261399574e4ff67b3f769c66"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/codelab-overview.mdx",
+      "sha256": "caa0cfe4955885105710321ca663305124af004f69feb070c65daf4d2bfc0132"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/generating-a-stack.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/generating-a-stack.mdx",
+      "sha256": "a5e889a02de1792e9d569d73bb264724f6ec67de21495824c8875ceb491c1bdf"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/member-block-generator.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/member-block-generator.mdx",
+      "sha256": "11b0c671d6592035c5033e54f468915af2e0bde0c6f1b12ba0ab4c6a61367c2b"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/object-block-generator.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/object-block-generator.mdx",
+      "sha256": "ecf397d7951004cc82f075f66ac46512e749673b8a0a95f4463a10127800c0bf"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/setup.mdx",
+      "sha256": "1d1ee5ea5eeee50b8996bc18dd2486bd1ba3a039b30ec01a1a050dd0895cf9fc"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/summary.mdx",
+      "sha256": "eb4db9ce177420c80bd5492c33d83bdda79e62c905941776e784068dd09e699a"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/the-basics.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/the-basics.mdx",
+      "sha256": "144f8814586a35507a02b65f7b942cf16b61eef1c08fae00c15a39b14cb5cb9c"
+    },
+    "repo/packages/docs/docs/codelabs/custom-generator/value-block-generators.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-generator/value-block-generators.mdx",
+      "sha256": "33b922bca0261c70dba0a72ad4818f52a8f60f3fbab7ff86b934521ee2667d62"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/code-generation.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/code-generation.mdx",
+      "sha256": "5ede5f887dcdd195494b8b1984f2c430766d5c1753e5f5ffa16808e7626caf42"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/codelab-overview.mdx",
+      "sha256": "4397c0cf92fc59cffd583b11ae6c6b862e8cb47b6a1c4e56f3fba8f762fe3852"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/create-the-mutator.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/create-the-mutator.mdx",
+      "sha256": "2ec7f290c6b86d7dd5032a543636e149589e8298c4149e12e3ed323777cf47ad"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/custom-ui.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/custom-ui.mdx",
+      "sha256": "a6fb3a61cfe3f9a7e4bf102b5228e53951de2180699a856acba4ffd935aa7fe1"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/event-handling.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/event-handling.mdx",
+      "sha256": "355b414cef3f34712641a56e6d3d495f2577357d8f4a7f8cb7b6c390f9c9b7b1"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/setup.mdx",
+      "sha256": "c5528524893a7546e1fa8db3d9d581a3be999bfd040912fa5fa811fcbbbea15e"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/summary.mdx",
+      "sha256": "5ff82f838aca815a3ac140ad3f356f2e8a621072cba93b7aae9d43443e5f9c44"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/the-basics.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/the-basics.mdx",
+      "sha256": "435cd434231b0a8aef3c66c9f346de2f3e03b76c094bad5fd69e0bedb5c9c4aa"
+    },
+    "repo/packages/docs/docs/codelabs/custom-mutator/update-shape.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-mutator/update-shape.mdx",
+      "sha256": "81209d827b4a4345078481520edba7d8e84bfd2117653e7681ef8bb59cec3818"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/change-connection-shapes.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/change-connection-shapes.mdx",
+      "sha256": "c31fb8e4beedc8e33c9ee59775a07949be79e5786005855212ef687c9e169322"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/codelab-overview.mdx",
+      "sha256": "62ddd944aaa8ae19dbbc71225eae0c0af1119f37cd4b687235fceee13719ed75"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/define-and-register-a-custom-renderer.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/define-and-register-a-custom-renderer.mdx",
+      "sha256": "46fc2c03dbc79cbdd58911c77ed380a1fc506ac2693905a2f24408159b669d77"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/observe-the-built-in-renderers.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/observe-the-built-in-renderers.mdx",
+      "sha256": "9efbbfd873ee26e1ece3c35d7c77666532bf53cffb2e1bcf6cd05a8ab4851e7e"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/override-constants.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/override-constants.mdx",
+      "sha256": "131279a91311450bdab1c3cdcde504c6f7438b087d7cc829c2f4c026e18734f3"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/setup.mdx",
+      "sha256": "53bfabe1eb5e3eadc236a06726eae1b48d9999d5263c124b152dec0b3282b827"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/summary.mdx",
+      "sha256": "bcae03aee310530be38a75fcaebdfee5ab644e3cb63502adef3f470bab189c50"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/typed-connection-shapes.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/typed-connection-shapes.mdx",
+      "sha256": "2ab9ca5086f62f7edf0763fcc2e6375edb9cb9586a1949bc702d63838c26b143"
+    },
+    "repo/packages/docs/docs/codelabs/custom-renderer/understand-connection-shapes.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-renderer/understand-connection-shapes.mdx",
+      "sha256": "26567840dddb2ca35f182848e33e65f2a14891df591681a5a9882eb5906fe625"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/add-a-custom-category.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/add-a-custom-category.mdx",
+      "sha256": "3a55d74ad374351c11718031662cc76e755c5ad00c08c42f0b25dd85e8b6a8f4"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/add-an-icon-to-your-category.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/add-an-icon-to-your-category.mdx",
+      "sha256": "ca2f9fee54262656d35963a52ea338647566ca4b89b5de0fb9021d2e95e703af"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/adding-a-custom-toolbox-item.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/adding-a-custom-toolbox-item.mdx",
+      "sha256": "66024889bf3b274b3b49e0793337e3cb358217d7f8571000adea466d02b4ceb8"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/change-the-category-HTML.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/change-the-category-HTML.mdx",
+      "sha256": "4b603c8532520ed9084ee32bcc8551bdde0a48f2f81987252f36861854647c58"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/change-the-look-of-a-category.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/change-the-look-of-a-category.mdx",
+      "sha256": "7992ce9f97ebfe7f756c6ea914c2c1825fcf882e37c144358585a96482b31cad"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/change-the-look-of-a-selected-category.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/change-the-look-of-a-selected-category.mdx",
+      "sha256": "b6533a1617fa7b5eeb9d178980c715b107d2ca77325ddcc47b7710ba49b4f36b"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/codelab-overview.mdx",
+      "sha256": "680642006141eabd165f0680084866e333b0b6c3cf00dad97a266c1599d3ea90"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/setup.mdx",
+      "sha256": "450f001c2498c194d2e823ea75e8c4343bd0b4b6fcdc2a70fc1a69176e3a8ba7"
+    },
+    "repo/packages/docs/docs/codelabs/custom-toolbox/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/custom-toolbox/summary.mdx",
+      "sha256": "5e76b2ffd5d95af76533bb5cd8715071225aa1e542976686ce71ae64debe9901"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/add-blockly-libraries.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/add-blockly-libraries.mdx",
+      "sha256": "e85dd3f5b6a8ec0fdf4417733de13d9c6c4418f2e01a74b17591e4ac833510e0"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/codelab-overview.mdx",
+      "sha256": "a3be438e233702e549fd0583454d1afd0359bf52df47ec51c690a35d6b082ae7"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/create-a-blockly-workspace.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/create-a-blockly-workspace.mdx",
+      "sha256": "59ffd873d3b4772550bd7a48b90714dd3e8ac732cce99112594c36d55cf4271c"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/create-a-custom-block.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/create-a-custom-block.mdx",
+      "sha256": "27d0d921bb1bc38c33518e05cb39cb8743c4efd55515f2580e5dc1bcd61baa33"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/create-base-app.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/create-base-app.mdx",
+      "sha256": "5636e2ed515ce728781dbcc0fc5eb27ed6f7cb1806d628add95de7e77c629999"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/generate-javaScript-code.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/generate-javaScript-code.mdx",
+      "sha256": "abffe3d7f0b6b40b1401572b0e0b003b54f238a1ef929e3036a4bd097ed0fecf"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/run-generated-code.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/run-generated-code.mdx",
+      "sha256": "ea44ddb13d0045d98e4a9f37d77db2e50291820eecc2803c3f2c2a79c0cb516e"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/save-load-workspace.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/save-load-workspace.mdx",
+      "sha256": "a43b1174fae4a43f8421aea44aa8ae43b985b17fb978d1657aaf0b162b58713d"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/setup.mdx",
+      "sha256": "85c4cabbabd64976987ee507c9b2e0b89a63fab775559923d64a6adc1602e0f9"
+    },
+    "repo/packages/docs/docs/codelabs/getting-started/the-end.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/getting-started/the-end.mdx",
+      "sha256": "b4439443d965648b9bf12ade766b633610fc8d61e6ef559de34e6f93d1069445"
+    },
+    "repo/packages/docs/docs/codelabs/index.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/index.mdx",
+      "sha256": "34b7f18930bacb3b22944d66e6ba96e01210f1a5d3123d5568bb61329febb2cf"
+    },
+    "repo/packages/docs/docs/codelabs/theme-extension-identifier/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/theme-extension-identifier/codelab-overview.mdx",
+      "sha256": "ab0581d54cc97dc84eab6c4c926e4a3d23de09a6cf57b23f7a465b98c8fc25d0"
+    },
+    "repo/packages/docs/docs/codelabs/theme-extension-identifier/customize-block-styles.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/theme-extension-identifier/customize-block-styles.mdx",
+      "sha256": "660a445e2ba40534c6bd6cabe5119e162d2a27b7b78048eab2e8196afcdf79f5"
+    },
+    "repo/packages/docs/docs/codelabs/theme-extension-identifier/customize-category-styles.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/theme-extension-identifier/customize-category-styles.mdx",
+      "sha256": "bd242f7dd035d2950f97582c750efbdfece0835ac58e22f3752a215996c77fff"
+    },
+    "repo/packages/docs/docs/codelabs/theme-extension-identifier/customize-components.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/theme-extension-identifier/customize-components.mdx",
+      "sha256": "015835ce8441971e35a971dd8affb7858e43e8b2944472fde0f9f201afa82766"
+    },
+    "repo/packages/docs/docs/codelabs/theme-extension-identifier/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/theme-extension-identifier/setup.mdx",
+      "sha256": "2ae5689ca84715f5608b376575466279a2dcbfe463d24de259ed7ff43564b91c"
+    },
+    "repo/packages/docs/docs/codelabs/theme-extension-identifier/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/theme-extension-identifier/summary.mdx",
+      "sha256": "98bd4cc4bc1a1e065946bf24322e12df08efff861b2b692319a45f18827858a7"
+    },
+    "repo/packages/docs/docs/codelabs/theme-extension-identifier/workspace-theme.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/theme-extension-identifier/workspace-theme.mdx",
+      "sha256": "5245e0833fd63d0cc21c3af266bd1dfa9d4db4f05969c6d50b4945641d49f84a"
+    },
+    "repo/packages/docs/docs/codelabs/validation-and-warnings/codelab-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/validation-and-warnings/codelab-overview.mdx",
+      "sha256": "ba8143c078362283e7a31400ad2ee8aac490eedd9787331924505e9df62963ae"
+    },
+    "repo/packages/docs/docs/codelabs/validation-and-warnings/creating-the-block.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/validation-and-warnings/creating-the-block.mdx",
+      "sha256": "9d2db7551aae3f6e01fbf8d530254d75040f8d7c355571336a91f0cfb019b7ed"
+    },
+    "repo/packages/docs/docs/codelabs/validation-and-warnings/displaying-warnings.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/validation-and-warnings/displaying-warnings.mdx",
+      "sha256": "27975cd689df633a7714d7d3b3162171353db7c1c285130f138967ad475991b1"
+    },
+    "repo/packages/docs/docs/codelabs/validation-and-warnings/setup.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/validation-and-warnings/setup.mdx",
+      "sha256": "eab24d7d44d6b51b2fbb3f8dfa910a5a45a12c7e427e4dbadce8c0f615243e85"
+    },
+    "repo/packages/docs/docs/codelabs/validation-and-warnings/summary.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/validation-and-warnings/summary.mdx",
+      "sha256": "9b6c12c4d5c3afd8a5d959881b041ad2f2ab2f926ca530367832914fc42e1fe0"
+    },
+    "repo/packages/docs/docs/codelabs/validation-and-warnings/validating-blocks.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/codelabs/validation-and-warnings/validating-blocks.mdx",
+      "sha256": "c4d70e5dba99436e217bfeb5dee74f29e36621bf6de86572d59d765494ba0fd2"
+    },
+    "repo/packages/docs/docs/guides/app-integration/accessibility/best-practices.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/app-integration/accessibility/best-practices.mdx",
+      "sha256": "ebf39975a49bc4ff6bbd7dab90c59cc36d51c73f17dfacd2dd9eab0abbecf0d5"
+    },
+    "repo/packages/docs/docs/guides/app-integration/accessibility/compliance.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/app-integration/accessibility/compliance.mdx",
+      "sha256": "6458779bf6555c5f0f6ed5ed8805542163abcb3ce4129c33ed7f1f158ad554aa"
+    },
+    "repo/packages/docs/docs/guides/app-integration/attribution.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/app-integration/attribution.mdx",
+      "sha256": "614b24a76faa0da60edcf556f59c54e87cebb2165e4394188a51d08cc3394d92"
+    },
+    "repo/packages/docs/docs/guides/app-integration/run-code.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/app-integration/run-code.mdx",
+      "sha256": "daf8c4255d84afa27b4a9db14bdc1e78196ce565436cce14b4eadc4e221fb92d"
+    },
+    "repo/packages/docs/docs/guides/app-integration/running-javascript.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/app-integration/running-javascript.mdx",
+      "sha256": "37fe7e404b9a7eb7fbc1f0fabc84c82f3e18df397aa9f1dc3fb3e9d0f506df1a"
+    },
+    "repo/packages/docs/docs/guides/configure/appearance/block-colour.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/appearance/block-colour.mdx",
+      "sha256": "96e6d65851f591ac5a58e86c39d759fe2e6e49746f5bfa7b7621d9e4d0b300fe"
+    },
+    "repo/packages/docs/docs/guides/configure/appearance/colour-formats.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/appearance/colour-formats.mdx",
+      "sha256": "0a26a8dbc072f37553718737ed2976c2acd0cfaf25bf890d8d416c2219ede58e"
+    },
+    "repo/packages/docs/docs/guides/configure/appearance/css.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/appearance/css.mdx",
+      "sha256": "11d8d15a5aa0921a6faee4f936450ffaae601ef8efd4c4e5f5fb3d7745cb8f28"
+    },
+    "repo/packages/docs/docs/guides/configure/appearance/themes.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/appearance/themes.mdx",
+      "sha256": "5e95a152cfe8404a37fd9beeb56308cfe826875a89c74cf6d37ca4f2fec8aedd"
+    },
+    "repo/packages/docs/docs/guides/configure/block_comment.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/block_comment.mdx",
+      "sha256": "dd6919cef72484aa80b2b1b6a7d1c111c421d7dda02889ad3da599d7d81d73cf"
+    },
+    "repo/packages/docs/docs/guides/configure/colour-a11y.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/colour-a11y.mdx",
+      "sha256": "1576279139bb143505f0e2971f2c06ffcf3b8a7386cac71c4670026e4ac86696"
+    },
+    "repo/packages/docs/docs/guides/configure/configuration_struct.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/configuration_struct.mdx",
+      "sha256": "304a3c2037102e9dd3ecfa964078b3f86981f6c1ef3e4cc0eb434be579848689"
+    },
+    "repo/packages/docs/docs/guides/configure/context-menus.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/context-menus.mdx",
+      "sha256": "56e3d2e59c80eca518a7e2f0d13ae532060e2fd4324c33386ddf331276951ce1"
+    },
+    "repo/packages/docs/docs/guides/configure/copy-paste.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/copy-paste.mdx",
+      "sha256": "48b86a026187a1ed34269a9a5f6cd95b128000b816ef7b06852fa3b7f8bc8ddc"
+    },
+    "repo/packages/docs/docs/guides/configure/customization.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/customization.mdx",
+      "sha256": "a0aef00ad60a2be5b4c6c8b2656092b5009997c4a67bc27af93de95a8c14c7cf"
+    },
+    "repo/packages/docs/docs/guides/configure/dragging/block-drag-strategies.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/dragging/block-drag-strategies.mdx",
+      "sha256": "169d9c67d9b1e9ca03f0979217b5705dc77ade6932f7d798bd63f969176ed6ac"
+    },
+    "repo/packages/docs/docs/guides/configure/dragging/draggable.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/dragging/draggable.mdx",
+      "sha256": "1537408f677137e130df896052376d70eb22b2eea395daea268bcd54f63e699a"
+    },
+    "repo/packages/docs/docs/guides/configure/dragging/dragger.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/dragging/dragger.mdx",
+      "sha256": "cdd018ed42c97a817b74840074c48dee41a5627b03454e3e7f5913ed88053641"
+    },
+    "repo/packages/docs/docs/guides/configure/events.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/events.mdx",
+      "sha256": "3f48798d7c4b96c3804b16bdcfdf8a6a7628e850e471c9e360195b54781aad4b"
+    },
+    "repo/packages/docs/docs/guides/configure/fixed-size.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/fixed-size.mdx",
+      "sha256": "ea8c606f98726fdcaf0dc90019875d2cbc491491b7b1731362684ce0f3d1caa6"
+    },
+    "repo/packages/docs/docs/guides/configure/focus.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/focus.mdx",
+      "sha256": "64dd9f9dc91850f452e0a4569cba6b283ad6612458d3f103660f5733fc8da14f"
+    },
+    "repo/packages/docs/docs/guides/configure/grid.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/grid.mdx",
+      "sha256": "4a387616604ee295be40a4577e2f1d15c6b0012f4ab4e02430b2c42b18755c1a"
+    },
+    "repo/packages/docs/docs/guides/configure/json-serialization-migration.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/json-serialization-migration.mdx",
+      "sha256": "eee12e59befad25495a4732ef8fd8524868dc24853bc70c1a866d893ed6b7036"
+    },
+    "repo/packages/docs/docs/guides/configure/keyboard-nav.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/keyboard-nav.mdx",
+      "sha256": "348cf9754dda2d673a8d8d8816ea6f58f400eefd9bb90fcc8a799291612c7431"
+    },
+    "repo/packages/docs/docs/guides/configure/keyboard-shortcuts.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/keyboard-shortcuts.mdx",
+      "sha256": "2a9c58506d8df19a09cbba2986ed0e16ab9cade4eb82dd42fdda8c22568cf116"
+    },
+    "repo/packages/docs/docs/guides/configure/media.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/media.mdx",
+      "sha256": "5ae8d21f0916e9a65b0139aec6cb8820873b33f7b5be0db9c54cf7c61675b3c9"
+    },
+    "repo/packages/docs/docs/guides/configure/metrics_manager.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/metrics_manager.mdx",
+      "sha256": "d65891e811dca27499ba725c57a7fb2940603e4b3d68d1ddcc92925eb0466f21"
+    },
+    "repo/packages/docs/docs/guides/configure/move.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/move.mdx",
+      "sha256": "75b9f51f0b94fecd22a8cd683e04a98714e5b518c8eee083fdeab5d5340abaa7"
+    },
+    "repo/packages/docs/docs/guides/configure/resizable.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/resizable.mdx",
+      "sha256": "c79d4828d0348eba51cf2c7aaae770b7980dda8ae529edfb4e4efa6034e1bf88"
+    },
+    "repo/packages/docs/docs/guides/configure/screen-reader.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/screen-reader.mdx",
+      "sha256": "c091c1a83986f105193c086e498e0883b0ce3ab6436ff79be7c1161d7d0fffce"
+    },
+    "repo/packages/docs/docs/guides/configure/serialization.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/serialization.mdx",
+      "sha256": "ba9c2b9a0f31028a1c5145da8e434893de44ffcfc3d9810cc4f5bd6c8dc7c482"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/appearance.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/appearance.mdx",
+      "sha256": "4a140112cb45a52d5361c1e05b4b8cbed4b0b1fc319ed274d350e9ef85dd0bb6"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/buttons.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/buttons.mdx",
+      "sha256": "eb70091762634bbb0af7a4f42bd5a7dc3df484d0ec6b90a800e39b31b04b132a"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/category.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/category.mdx",
+      "sha256": "1d5d4df0eb087c4145b8a2c0a4e17e0f562bcfea96bce6ff5da00164f10da267"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/disable-categories.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/disable-categories.mdx",
+      "sha256": "9d2f5fa3db902b80ca01b8d84271c8482b7c9473110c581b0f46f6f7f00eb8cc"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/dynamic.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/dynamic.mdx",
+      "sha256": "c15d4a0654b64dd0d37041042f05d28c6b042d5e83ee8f8f5e288a9eb41b3906"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/flyout.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/flyout.mdx",
+      "sha256": "a9b82c175835fe7ad9516da4f719ee43a5311297e7c4645594a6bd71413a54be"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/modify.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/modify.mdx",
+      "sha256": "92a599d7e8b3d5b068f0e2cd339d30319c03e5b2cb397eea85ba5a432e90ea81"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/nested.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/nested.mdx",
+      "sha256": "c8ae7757a4c5923694e34d6198f3e6bfd6c548111aea1087c11e7ad7634b3598"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/preset.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/preset.mdx",
+      "sha256": "05c35715ef047deb3508c70bccd2fc36506eb4c10f2592a6f403185f84eec618"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/programmatic.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/programmatic.mdx",
+      "sha256": "872cf6571ed139171953df9ca2d41fef1b0bff57672e97a621827d7c2d984865"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/separators.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/separators.mdx",
+      "sha256": "2a291255670b5ed62519ead7390a99b65f84a1f75b251ad9bc5aebecc8c9bf3d"
+    },
+    "repo/packages/docs/docs/guides/configure/toolboxes/toolbox.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/toolboxes/toolbox.mdx",
+      "sha256": "d106322d993589307a0a57e368cbf320d28f5892204969cecddf586ffce68ed1"
+    },
+    "repo/packages/docs/docs/guides/configure/translations.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/translations.mdx",
+      "sha256": "9712a9c25ac0cd03c51e46cd6c812216ecbd1f2094157667a3f1a5b4d84511e5"
+    },
+    "repo/packages/docs/docs/guides/configure/workspace_comment.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/workspace_comment.mdx",
+      "sha256": "fed3e1f2c823633d774594f9e87e0cc69b8daf599dc93b30703b84d4ff992702"
+    },
+    "repo/packages/docs/docs/guides/configure/zoom.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/configure/zoom.mdx",
+      "sha256": "78ed03f8e6e2de5a2729526f1a410f1ce74a4322499e6738bd8120fee617ca9e"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/blockly-developer-tools.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/blockly-developer-tools.md",
+      "sha256": "a10dacfaa3cce26b50eb64750ef1aa6219efd2ccafb948582b15ea99a02c651d"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/code-generation/block-code.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/code-generation/block-code.mdx",
+      "sha256": "1464d1e56d1d0f1524821ac64c4f957c6a13b2f8f09be696a921c76d73bd5167"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/code-generation/caching-arguments.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/code-generation/caching-arguments.mdx",
+      "sha256": "8346596216f8304ca9d89d6957447552c30927f3c477fd7d4b76b27b1973e6d4"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/code-generation/fields.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/code-generation/fields.mdx",
+      "sha256": "98296e08f89870c72e96d505a1556d2d7d4a6a9abcc9d3b6059d7f3cdd2ba59f"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/code-generation/operator-precedence.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/code-generation/operator-precedence.mdx",
+      "sha256": "82f79ea909f84b6b38e454659d6de5ccb3fe6abd3e5e0358827f3a67985572f8"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/code-generation/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/code-generation/overview.mdx",
+      "sha256": "36a5cdf824e37fd64c4544d40b8df12f4aa4bb1faca3ccf4eaad68760e829da5"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/block-anatomy.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/block-anatomy.mdx",
+      "sha256": "ce415e47435c172d6d3a8cbf589cac0acd3a9767e260aa26ba02e7222ccf5a74"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/block-definitions.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/block-definitions.mdx",
+      "sha256": "336e9ad96945cb12bb7214df81c9de0d0615c75ce1654032edd3c3be3e62b281"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/block-help.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/block-help.mdx",
+      "sha256": "ac7afbf8e4326a3e870edb677031177bc4904090e1fa47edd4928417425bb8ba"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/block-state.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/block-state.mdx",
+      "sha256": "e515a328ec0b135e5d10119df961153c84fe580f4d854d5e557bf2ebf7aa850e"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/destroy.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/destroy.mdx",
+      "sha256": "a702c716bdf34925538b77bdaaf565a30557c02d706b04ac461ae224141352cf"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/extensions.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/extensions.mdx",
+      "sha256": "f1cfb4113ae3641de2a047e5ce4417f4a5d8a291586a5da24d0e7433dee639b8"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/inline-vs-external.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/inline-vs-external.mdx",
+      "sha256": "8583d909ce52561bd97e02b5167f30c2706cd8a0edbf5d7cf21c06bbe1b63594"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/json-and-js.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/json-and-js.mdx",
+      "sha256": "5d9fe163656444d8b4f5e14734ad769f93e7d68c95a796b34fa5c04e139173c3"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/modify-definitions.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/modify-definitions.mdx",
+      "sha256": "d2e151d3cfe22fd4a8526eb8e30fa7815d5e63f4f0633f3b226e1cd20b114cbc"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/structure-js.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/structure-js.mdx",
+      "sha256": "8c21093a55169d2e8644bff0cdf5bd9d280fa5f8a33b2a1cf50bee8cfe3eb6cd"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/structure-json.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/structure-json.mdx",
+      "sha256": "eff4b40cafce2bc7c4de62fe453adb361964b17e65299685248e4860cde16f51"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/define/top-level-connections.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/define/top-level-connections.mdx",
+      "sha256": "f20635b9e4ec795902127561957120ac8fd0f06433f672e2b0cc59ab90547b43"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/anatomy-of-a-field.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/anatomy-of-a-field.mdx",
+      "sha256": "75a6f102976e3c3848a017a8e21c27e96242a3e3bdcf2d1a95f58d2b1013e0c1"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/checkbox.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/checkbox.mdx",
+      "sha256": "e10b2760586eb9bf7fc94fb9e71c761a57d3139fd9c5bfead27b23ade64b9071"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/dropdown.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/dropdown.mdx",
+      "sha256": "898bb14efbc333ec036948638118c9773838d7fe77fae30b36bb1d5cebd4a791"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/image.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/image.mdx",
+      "sha256": "dae34dc6212484afd0c40dc5c1bc6227f64cbcf27a6183f82427d32145390be6"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/label-serializable.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/label-serializable.mdx",
+      "sha256": "4d8750694abe50e82b9d888d143d37020294a36f8254bdf4a254dfcf7b49587c"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/label.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/label.mdx",
+      "sha256": "e5d18bbe7b28c47bb6f0de7a77dcdf334bd77530e9b8502027d5bd897b956f04"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/number.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/number.mdx",
+      "sha256": "bae0c72cedbd6e7f8ed666d2f2ba18fa9d683b8c7751578c4e705395825dc82a"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/overview.mdx",
+      "sha256": "a57a755bb6c0a65de0f00086d67b3dd291d8536043ab2ce64e93e98fd0835595"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/text-input.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/text-input.mdx",
+      "sha256": "b58efc322fa1d372d1fe3ec86cf6403b4c3dca6a76e9e7bbbd7cab38c25b7ca5"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/variable.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/built-in-fields/variable.mdx",
+      "sha256": "a0454a70bff34ea8d5068fcda4191a8fff0ca9d451d438596913990a56ff36cc"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/creating.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/creating.mdx",
+      "sha256": "020e82508d5d1dcc1de957b534409710b04ef3339e8897d4acc27fe309a487a6"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/extending.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/extending.mdx",
+      "sha256": "1dc4d846e605496ee4548bd28b3b6fde25ba8a3c1f4d5cdf5177f188cc1bd545"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/overview.mdx",
+      "sha256": "4914f7e7e1f8b875d9167fe487618e4abde7228fb6bd0282ab88624cc554a7f6"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/upgrading.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/customizing-fields/upgrading.mdx",
+      "sha256": "d6bd2bb60a4900e6da88fa1920b865901c9220248e66456d05089ef26580da55"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/fields-vs-icons.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/fields-vs-icons.mdx",
+      "sha256": "849526a3d10e960c295a03e918ef809d7719362fc13b1281d6263960222cef15"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/lifecycle.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/lifecycle.mdx",
+      "sha256": "c47e165ef2fee8901210ebbb410853f4fc3d2a1c8a5014e7b312c94c19d29ccb"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/overview.mdx",
+      "sha256": "cef1c3fb83848a5d80d10be92c310669e0a129327fa25a19cf24492c6d5ed282"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/fields/validators.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/fields/validators.mdx",
+      "sha256": "57fd43e7f9317b347cdb0f7e770a6c946b1f5aff17d3ccdcb68e493197c13134"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/basic-implementation.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/basic-implementation.mdx",
+      "sha256": "c161abb31b9edc2e19acfaa6f1cd36a195467da51024df0835ad17b06755cb19"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/creating-custom-bubbles.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/creating-custom-bubbles.mdx",
+      "sha256": "5894a925ce5224e185506c978f61e03b1f6313f2a3414f312858ea6f20c28e90"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/override-built-in.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/override-built-in.mdx",
+      "sha256": "4acaf22893a61bdb436bf66bde8769f5649f9fbf0d001ba6519de276a8bf9752"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/save-and-load.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/save-and-load.mdx",
+      "sha256": "ef5e02df5e3036fd03e932c031a31966a5acc7e958cf726b5f1ce0b8c5755a9b"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/use-bubbles.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/use-bubbles.mdx",
+      "sha256": "8a9581824f66b6900b3313a1b1304c413551fbab856516717815f348a2300ea3"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/use-custom-icons.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/icons/creating-custom-icons/use-custom-icons.mdx",
+      "sha256": "553b71368f515f5b75a615c6fe4d5b1d704ffbd652cd05f05f1b5cd864031d3f"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/icons/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/icons/overview.mdx",
+      "sha256": "971aa73fe25ba706d84529b8fc52561b1dfde5577ea4ad6027f5f0872ee5003b"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/inputs/connection_checker.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/inputs/connection_checker.mdx",
+      "sha256": "829fa8179d0caf00c6440a550421c6e369ca57ac1d147ffddc48d7b360754daa"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/inputs/connection-check-playbook.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/inputs/connection-check-playbook.mdx",
+      "sha256": "52891c225dd8036a5afd536b55462e71744a6e1c0a6e425217efd99fcd1bdbbc"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/inputs/connection-checks.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/inputs/connection-checks.mdx",
+      "sha256": "21d3fc0fce8b4ef8a74c7d0f7faa1982f4ee369439abe697229139294561ff4f"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/inputs/connection-previews.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/inputs/connection-previews.mdx",
+      "sha256": "66c1db8cdd19edae4ceb28b66cd7839ceec3e04f3380ebfc397fcc84410a4c26"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/inputs/creating-custom-inputs.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/inputs/creating-custom-inputs.mdx",
+      "sha256": "37ba58090f5393f04d94d28a1e53560eb318ae871bda913240af820bfe49cece"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/mutators.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/mutators.mdx",
+      "sha256": "9ebc12e9fb0f6512c8962ea5e149e6cbe21a33b47b1cbdb85ec0037579a6d826"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/overview.mdx",
+      "sha256": "3fcdaa51f5810bc947f9790de97a1aed6376bea30727352b715b76c9f8360995"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/procedures/creating-custom-procedure-blocks.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/procedures/creating-custom-procedure-blocks.mdx",
+      "sha256": "fa009706c8fb2b3f5b37aad1fe0fa0c6bcda6c3bc4b6125d1beb069f7e429989"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/procedures/creating-custom-procedure-data-models.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/procedures/creating-custom-procedure-data-models.mdx",
+      "sha256": "80d44cf706c662e20afe36a7f75b34f26394e76989f653920985bd6fcb225438"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/procedures/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/procedures/overview.mdx",
+      "sha256": "f74d394f032e9d2a6934a3c72813683fe52b3d87684a6aded2f444ad774ac50f"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/procedures/using-procedures.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/procedures/using-procedures.mdx",
+      "sha256": "92e9c9cc9266e9201bb703ed92402c151a63764b215db744fb9722c06cb69dab"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/constants.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/constants.mdx",
+      "sha256": "cce082e9012240335b355e82c5cae59eee015c2f6a5436d2c4566797be33b2cb"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/drawer.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/drawer.mdx",
+      "sha256": "b87a0439cb06893d46620b13b62c56c347e87510f7517124149274b8ba5caaa9"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/elements.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/elements.mdx",
+      "sha256": "c61fd8657072c3e22b77b90a1fbbcf83820f5e412feca026536de3690f0b5011"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/info.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/info.mdx",
+      "sha256": "18619dd849dc2321e70fdff989307904cf72cf98f1bc9b4ad0076be885f49b97"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/overview.mdx",
+      "sha256": "1357453d660e9a7a89107706269e4217da8d862ba77bb87a549757fa1976a811"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/path-object.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/path-object.mdx",
+      "sha256": "6200dd271e2e3e822e1c796706cdc4346c410cb2c1c67d689d621828f30dfc89"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/renderer.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/renderer.mdx",
+      "sha256": "c5f3ec94c28c33528eed4ab00a1909afa3cf2b0f92b9119e66e57086b8583be8"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/rows.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/concepts/rows.mdx",
+      "sha256": "08ff796f6ceb0cab55a508f74381dea6ede3d67eb135515f000cf4330c1fff0b"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/create-custom-renderers/basic-implementation.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/create-custom-renderers/basic-implementation.mdx",
+      "sha256": "5b1aa61fb2e442a65968c6fe4f6f818c1d5d311b2998200fcc61030e00e0f7d1"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/create-custom-renderers/connection-shapes.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/create-custom-renderers/connection-shapes.mdx",
+      "sha256": "a49ccbf8755bf9bc6871bd5c097209cda6d2906fd10e231af314f70730fdc44f"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/renderers/overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/renderers/overview.mdx",
+      "sha256": "6ec39e79247bd4d9cef077ebfb96a7785518efbdf74cb723b3036e71198a1c8a"
+    },
+    "repo/packages/docs/docs/guides/create-custom-blocks/variables.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/create-custom-blocks/variables.mdx",
+      "sha256": "a979de352be2de1f32fd9737cd41a6d660eb114d78fd7bc23b4113c19703ead7"
+    },
+    "repo/packages/docs/docs/guides/design/accessibility.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/design/accessibility.mdx",
+      "sha256": "2d8b8802e8d9c9d565e8b9cb6d1c0e3b6700cdf8780c8cd86f64e64c6b30aab7"
+    },
+    "repo/packages/docs/docs/guides/design/app-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/design/app-overview.mdx",
+      "sha256": "5f814e44c7755ce399c49f5f8e40db2285f5a21d2873bb31b4709d97a4395254"
+    },
+    "repo/packages/docs/docs/guides/design/appearance.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/design/appearance.mdx",
+      "sha256": "4be5648653aa42483d82c33e25baa2acc8aeabaa924b7e817940c5d680866bcf"
+    },
+    "repo/packages/docs/docs/guides/design/applications.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/design/applications.mdx",
+      "sha256": "dc641a5b02a717fbde8cdcaef255fdc1b2e358b7b378a26d615e64aec60847cd"
+    },
+    "repo/packages/docs/docs/guides/design/blocks.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/design/blocks.mdx",
+      "sha256": "e8c738e4fa9e14778037d019904622f3067e4cf26b5519dda2019ab6cdd0f492"
+    },
+    "repo/packages/docs/docs/guides/design/education.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/design/education.mdx",
+      "sha256": "db359d6a916e1197764f7cb5ff0274b16a9324080e01a9355583d5b12f8547e6"
+    },
+    "repo/packages/docs/docs/guides/design/languages.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/design/languages.mdx",
+      "sha256": "0cf8e41483235495d3b04cec66619fca01db3e3d0c0104fb7402591e331cca0a"
+    },
+    "repo/packages/docs/docs/guides/get-started/blocks.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/blocks.mdx",
+      "sha256": "4793eeb35073c64d131ff3d17d6d1f8acf021eb9589ba92bf5fdd721d7118c7c"
+    },
+    "repo/packages/docs/docs/guides/get-started/code-generation.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/code-generation.mdx",
+      "sha256": "3b25d361e9fca6fc7845aceea2ecd8e96110af738d44868fefcf7ef234afddd0"
+    },
+    "repo/packages/docs/docs/guides/get-started/get-the-code.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/get-the-code.mdx",
+      "sha256": "4c02cdae965e0d3a349acadd92f4baa6d603247977ac522e5a2db8a0c1298e93"
+    },
+    "repo/packages/docs/docs/guides/get-started/sample-app-overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/sample-app-overview.mdx",
+      "sha256": "67900e27f335906d81b62dcbaf6b30ccf4365f5ed939aa96b63eeae1e16b10dc"
+    },
+    "repo/packages/docs/docs/guides/get-started/save-and-load.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/save-and-load.mdx",
+      "sha256": "78005434b9fbf8d082b8a38271b5b1f1677e50183d84ceaca035d2f84a53c90d"
+    },
+    "repo/packages/docs/docs/guides/get-started/toolbox.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/toolbox.mdx",
+      "sha256": "e10a9bee37c28ca9652726a04ec54c522f641992b23d53cd311096f9691f3b7a"
+    },
+    "repo/packages/docs/docs/guides/get-started/what-is-blockly.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/what-is-blockly.mdx",
+      "sha256": "a75a736a801451c9c3b9e36e1cf690a768c47740a9ec3ce2c09f766e10693bb8"
+    },
+    "repo/packages/docs/docs/guides/get-started/why-blockly.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/why-blockly.mdx",
+      "sha256": "8ce9a10bae76cd33f8e9006464c9f101c84542b510f1b74c2cad59a4e8b62913"
+    },
+    "repo/packages/docs/docs/guides/get-started/workspace-anatomy.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/workspace-anatomy.mdx",
+      "sha256": "bc17d3c973f2ae74ec1aa497622c2cade3360744f9b33e45dc61435bcc89d6c1"
+    },
+    "repo/packages/docs/docs/guides/get-started/workspace-creation.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/get-started/workspace-creation.mdx",
+      "sha256": "f124cfddd58decca3d76d587b27c206bfc75379390c857fa812a518e5e1ce01f"
+    },
+    "repo/packages/docs/docs/guides/programming/forking_blockly.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/programming/forking_blockly.mdx",
+      "sha256": "a0e2905672e04677e5aebe3b6a503488b08a975951c31a4119fd462240bbaa61"
+    },
+    "repo/packages/docs/docs/guides/programming/plugin_overview.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/programming/plugin_overview.mdx",
+      "sha256": "18cddb761e2a1a4115a01a5cc14e6afabe624d42e2fd370b2b0f1888b2d45933"
+    },
+    "repo/packages/docs/docs/guides/programming/unforking_blockly.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/programming/unforking_blockly.mdx",
+      "sha256": "69e893b1f181230eae15e114568d251e1457917ea4c0fb51fbdffc057e618dc9"
+    },
+    "repo/packages/docs/docs/guides/programming/using_blockly_apis.mdx": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/docs/docs/guides/programming/using_blockly_apis.mdx",
+      "sha256": "01c63e91a83717552d645e719cbf89454c442e3bc81235d5935dab9d60d1d32a"
+    },
+    "repo/packages/plugins/block-dynamic-connection/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/block-dynamic-connection/README.md",
+      "sha256": "44c0589bc36bbad72c7e2557eeadb7195e50b0654d97281337df5db15531350e"
+    },
+    "repo/packages/plugins/block-plus-minus/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/block-plus-minus/README.md",
+      "sha256": "cc3cf92604ce9a0fe3489a1efeedc5384968d047ef8e1f4ee67de5e22a67e9e0"
+    },
+    "repo/packages/plugins/block-shareable-procedures/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/block-shareable-procedures/README.md",
+      "sha256": "3fb295984785e538bb2e2e2e940915b2fd86e9fde487f2c67f11e93e587ea14d"
+    },
+    "repo/packages/plugins/content-highlight/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/content-highlight/README.md",
+      "sha256": "f139856c7e745711cb8b6af395d0a0980036fbd08c4c6978a32ca680981bb770"
+    },
+    "repo/packages/plugins/continuous-toolbox/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/continuous-toolbox/README.md",
+      "sha256": "d0ca717c9fe66d98d4833ced5ac6236c706a02363884b3a2c2f577dfda72717b"
+    },
+    "repo/packages/plugins/disable-top-blocks/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/disable-top-blocks/README.md",
+      "sha256": "3b1db7f5f9f985e35784447f5f528c3e50b933d33c1f3d0c19e826f6167a7d67"
+    },
+    "repo/packages/plugins/field-angle/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-angle/README.md",
+      "sha256": "7346a2e02889d65c6b1f8cf16e36dc87d28541487b2b630ca46a349d786fa431"
+    },
+    "repo/packages/plugins/field-bitmap/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-bitmap/README.md",
+      "sha256": "b7878b179c472aba52b31324ec4b2133a2d28c4a873d6e50303e5ed13a337498"
+    },
+    "repo/packages/plugins/field-colour-hsv-sliders/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-colour-hsv-sliders/README.md",
+      "sha256": "4cfefe9188deef6e04bc195fcc21b43ef6bd65b5681db3954c789bbdad79679d"
+    },
+    "repo/packages/plugins/field-colour/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-colour/README.md",
+      "sha256": "cac818eaf823533f3d06758041c5b8ad3e264dfae5b5229fee7ebd6165736760"
+    },
+    "repo/packages/plugins/field-date/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-date/README.md",
+      "sha256": "f6a84d0f108d8177a11cfd9d17cbcbd34a896d9accfd628db76c2e94544b7ae5"
+    },
+    "repo/packages/plugins/field-dependent-dropdown/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-dependent-dropdown/README.md",
+      "sha256": "acaa7ce46b8873da4e5ab3c9c941877606e2193ca1c1edcbc0057ccd8ad39557"
+    },
+    "repo/packages/plugins/field-grid-dropdown/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-grid-dropdown/README.md",
+      "sha256": "6739b5abbaffb6e042c631b415564cf5f01a80878bc9b8e13f4f3b4ad088ca79"
+    },
+    "repo/packages/plugins/field-multilineinput/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-multilineinput/README.md",
+      "sha256": "3c2801b3a45da5daa446649bbdf5ede916cdcf5b61ba0abc7dbaf6fb0f79bbb3"
+    },
+    "repo/packages/plugins/field-slider/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/field-slider/README.md",
+      "sha256": "232e74b10eb8d3c5f944b763766183a7aca4520126e0fc39e13553926683d8b6"
+    },
+    "repo/packages/plugins/fixed-edges/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/fixed-edges/README.md",
+      "sha256": "51ab6b5ebf5aa9046872d69b7a82c9b54dee596c81c91e8a3d7148ee84bc6490"
+    },
+    "repo/packages/plugins/modal/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/modal/README.md",
+      "sha256": "43e1bb869770c41ef4398db372d90da3493fa6bfd49386baef74dc7e543ad39e"
+    },
+    "repo/packages/plugins/scroll-options/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/scroll-options/README.md",
+      "sha256": "771a0f23c372ca7884fc27176e37e869e079efa38808c5dce5f3cc0314f121b2"
+    },
+    "repo/packages/plugins/shadow-block-converter/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/shadow-block-converter/README.md",
+      "sha256": "548fe8be9a32a78c08a5ce8d8d9e4acd76d17f10d62da4d6410f000ace3e8c6f"
+    },
+    "repo/packages/plugins/strict-connection-checker/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/strict-connection-checker/README.md",
+      "sha256": "ad4e8c261a55b542444f2ca3e32ef4f2fe0ac0a31858942ac17fd0418885600d"
+    },
+    "repo/packages/plugins/suggested-blocks/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/suggested-blocks/README.md",
+      "sha256": "2ca81e0ef495a76353746c149c0e71cad6d551025dd2c94149982861a01790d3"
+    },
+    "repo/packages/plugins/theme-dark/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/theme-dark/README.md",
+      "sha256": "a16ad526cc6f1808d46f1241e25e44338bec665cd9e7e3d111478f4f23e71399"
+    },
+    "repo/packages/plugins/theme-deuteranopia/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/theme-deuteranopia/README.md",
+      "sha256": "46b99e43479a580742021d4d5d78dfc77ff633366257f1100f2a6ea7893a69cd"
+    },
+    "repo/packages/plugins/theme-highcontrast/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/theme-highcontrast/README.md",
+      "sha256": "8c5a2b07826d5e51782f348a26d517640dbc8d3439bbba9bc20a5e2507c2a076"
+    },
+    "repo/packages/plugins/theme-modern/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/theme-modern/README.md",
+      "sha256": "d195eaa620d27cb3b3f60bed871c2b7e8dd4f723842f6961765987eaadd91766"
+    },
+    "repo/packages/plugins/theme-tritanopia/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/theme-tritanopia/README.md",
+      "sha256": "74c9f42f9ce506544cc2cd1644067d1b5e7e38cd500e4cb980eb06738528f021"
+    },
+    "repo/packages/plugins/toolbox-search/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/toolbox-search/README.md",
+      "sha256": "d448e74751f47253c002e13bfc59529f17a6997eb43abd10cf87253d759e0062"
+    },
+    "repo/packages/plugins/typed-variable-modal/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/typed-variable-modal/README.md",
+      "sha256": "fd40e34b508ceeb8a92d9c4171289b5635475814618cb4228ed6b74a4bfd10c3"
+    },
+    "repo/packages/plugins/workspace-backpack/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/workspace-backpack/README.md",
+      "sha256": "b14a2af18ddf534954ae0d9f4ae1f950dae3531cb3ac653c99a9805700d8152f"
+    },
+    "repo/packages/plugins/workspace-minimap/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/workspace-minimap/README.md",
+      "sha256": "6e7a8c7befdebfa6a7e53cb66b3228de0f46dce671d316c4757658a423f09a21"
+    },
+    "repo/packages/plugins/workspace-search/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/workspace-search/README.md",
+      "sha256": "2f1d3ef6054862169ce20e316d430f5f14110472ecf3ecc60467797a09fce50c"
+    },
+    "repo/packages/plugins/zoom-to-fit/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/packages/plugins/zoom-to-fit/README.md",
+      "sha256": "d9899ccb2f4bf6f5435a550d763a68c609a8332dc3f82049864b2b66dfc579ee"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/RaspberryPiFoundation/blockly/blob/0663c868eaf6ffadfa23ef582ec233b0aa0ad28f/README.md",
+      "sha256": "46cc5b26164a2afcffce9748a775ce19a2dbe7dcff9baa7c15fd7ce98bb29953"
+    }
+  }
+}
