@@ -1,0 +1,9 @@
+/* Workspace Comment Classes: styles, all nested under this example's own selector */
+[data-example='blockly/workspace-comment-classes'] {
+  .blocklyCommentTopbarBackground { height: 36px; }
+  .blocklyDeleteIcon { display: block; }
+  .blocklySelected .blocklyCommentHighlight { stroke: #fc3; stroke-width: 3px; }
+  .blocklyCollapsed.blocklySelected .blocklyCommentHighlight { stroke: none; }
+  .blocklyCollapsed.blocklySelected .blocklyCommentTopbarBackground { stroke: #fc3; stroke-width: 3px; }
+  .blocklyComment .blocklyCommentPreview.blocklyText { fill: #8ecbff; }
+}

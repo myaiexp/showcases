@@ -1,4 +1,4 @@
-// Smart Home Rules: event hats compiled by a custom generator run a simulated house
+// Smart Home Rules: event hats run a simulated house via a custom generator
 import * as Blockly from 'blockly';
 import type { MountContext } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

@@ -45,3 +45,47 @@ the `@blockly/*` plugins at 13.5.1 (published in lockstep from the same monorepo
   options for the full-size workspace. Cards take no pointer input: show interaction by
   calling the API on a timer (`stage.every`), e.g. `highlightBlock`, `setFieldValue`,
   `scroll`, `zoomCenter`, appending blocks from JSON.
+- **Selection is page-wide.** `Blockly.common.getSelected()` returns the last block selected in
+  *any* workspace, and selecting in one card fires a deselect `SELECTED` event in another. Read
+  `(e as Blockly.Events.Selected).newElementId` and look it up in your own workspace.
+- **`ContextMenuRegistry.getContextMenuOptions` needs `scope.block` or `scope.workspace`** as
+  well as `focusedNode` to list the built-in items. Options pushed in `configureContextMenu`
+  need `id`, `scope` and `weight`.
+- **`ShortcutRegistry.register` throws on a mapped key or a registered name.** D and G are taken
+  by built-ins (`allowCollision: true`). `registerNavigationShortcuts()` has no unregister.
+- **`@blockly/toolbox-search` registers one shortcut name, `startSearch`, per search category**,
+  and its dispose unregisters that name whoever owns it, so a card must give it up at once
+  (`plugin-toolbox-search`). Only one example uses the plugin.
+- **`@blockly/block-plus-minus` replaces `controls_if`, `text_join`, `lists_create_with` and
+  the `procedures_def*` blocks and their extensions on import**; `block-plugin-plus-minus`
+  snapshots the core versions first and swaps them in and out, reference-counted, per mount.
+  `@blockly/block-shareable-procedures` reuses the core procedure type names the same way
+  (`procedures-shareable-model`). Blocks other cards create while either is mounted get the
+  plugin's version.
+- **`registerContinuousToolbox()` overrides the `category` toolbox item and the `block` flyout
+  inflater page-wide** and throws if called twice; `plugin-continuous-toolbox` restores the
+  stock classes right after its `inject`.
+- **The backpack plugin registers five context-menu items and a serializer**: pass
+  `skipSerializerRegistration: true` and unregister the items on dispose. Its `types` field
+  points at a missing file, so import `@blockly/workspace-backpack/dist/index.js`.
+- **Plugins without types**: `fixed-edges`, `disable-top-blocks`, `plugin-modal`,
+  `suggested-blocks`, `plugin-strict-connection-checker` and `plugin-typed-variable-modal`
+  ship no `.d.ts`; each example declares the module in its own folder (one per plugin).
+- **The Modal README is wrong**: the constructor is `new Modal(title, workspace)`.
+- **Toolbox JSON types reject `cssConfig`, `web-class`, `callbackKey` and `toolboxitemid`**,
+  which the docs use; cast through `unknown`.
+- **`Blockly.utils.colour` names are the HTML4 set**: `'crimson'` throws, `'maroon'` works.
+- **`moveBy`/`moveTo` and `Block.connect` throw "Block has parent"** on an attached block:
+  move top blocks only, `unplug()` before connecting elsewhere.
+- **`VariableMap.getVariable(name)` looks in type `''`**: pass the type for typed variables.
+  Deleting a variable deletes the blocks that use it.
+- **`FieldColour` is not in core 13**: it is `@blockly/field-colour` (`registerFieldColour()`).
+- **`@blockly/block-dynamic-connection` defines `dynamic_*` blocks without generators.**
+- **Renderer class names are minified**, so `row.constructor.name` is meaningless; inspect
+  `topRow`, `bottomRow` and `hasStatement`.
+- **Vite reloads every open page when a file under `packages/` changes**, so a `/dev/cards.html`
+  run during edits comes back empty; check cards when nothing is being written.
+- **Card demos fight the reader in the full view.** A timer that selects, moves or edits blocks
+  undoes what the reader is doing. Use `stage.demo(ms, fn)` for scripted demos: it runs for a
+  card's whole life and, in the full view, stops at the first pointer or key press in the stage.
+  `stage.every` is for simulations that should keep running (`smart-home`'s clock).

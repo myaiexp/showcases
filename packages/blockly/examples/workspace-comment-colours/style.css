@@ -1,0 +1,5 @@
+/* Workspace Comment Colours: styles, all nested under this example's own selector */
+[data-example='blockly/workspace-comment-colours'] {
+  .blocklyWorkspace { --commentFillColour: #264653; --commentBorderColour: #e9c46a; }
+  .blocklyComment .blocklyText { color: #fff; }
+}

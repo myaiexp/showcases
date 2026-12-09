@@ -1,0 +1,5 @@
+/* CSS Classes on Blocks: styles, all nested under this example's own selector */
+[data-example='blockly/css-block-classes'] {
+  .apHot > .blocklyPath { stroke: #ff5252 !important; stroke-width: 3px; }
+  .apHot { filter: drop-shadow(0 0 6px #ff5252); }
+}

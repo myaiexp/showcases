@@ -1,0 +1,4 @@
+/* Separators and Block Gaps: styles, all nested under this example's own selector */
+[data-example='blockly/toolbox-separators-gaps'] {
+  .gapLine { border-top: 2px dashed #f5a623 !important; margin: 6px 0; }
+}

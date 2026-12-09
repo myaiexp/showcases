@@ -1,0 +1,6 @@
+/* Theme Name as a CSS Class: styles, all nested under this example's own selector */
+[data-example='blockly/theme-class-css'] {
+  .apNeon-theme .blocklyFlyoutBackground { fill-opacity: 0.4; }
+  .apNeon-theme .blocklyMainBackground { stroke: #0ff; stroke-width: 2px; }
+  .apNeon-theme .logic_blocks > .blocklyPath { filter: drop-shadow(0 0 3px #0ff); }
+}

@@ -1,0 +1,7 @@
+/* Category CSS Classes: styles, all nested under this example's own selector */
+[data-example='blockly/category-css-classes'] {
+  .tbHome { background: #3b2a5e; }
+  .tbWork { background: #2a5e49; }
+  .tbHome.blocklyToolboxSelected, .tbWork.blocklyToolboxSelected { background: #f5a623 !important; }
+  .blocklyToolboxCategoryLabel { color: #fff; }
+}

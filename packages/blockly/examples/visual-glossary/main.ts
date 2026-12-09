@@ -1,4 +1,4 @@
-// Visual Glossary: a tour of the parts of a workspace, each one pointed out in turn
+// Visual Glossary: a tour of a workspace's parts, each pointed out in turn
 import * as Blockly from 'blockly';
 import type { MountContext } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

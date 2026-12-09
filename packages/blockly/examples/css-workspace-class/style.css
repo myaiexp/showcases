@@ -1,0 +1,6 @@
+/* CSS Class on the Workspace: styles, all nested under this example's own selector */
+[data-example='blockly/css-workspace-class'] {
+  .apBlueprint .blocklyMainBackground { fill: #0d3b66 !important; }
+  .apBlueprint .blocklyPath { fill-opacity: 0.35; stroke: #cfe8ff; stroke-width: 1.5px; }
+  .apBlueprint .blocklyText { fill: #fff !important; }
+}

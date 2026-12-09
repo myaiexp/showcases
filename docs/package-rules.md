@@ -356,3 +356,16 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   Calendar sources, bare timers/rAF, listeners without a signal, a `new Calendar`/`Draggable` outside `stage.own`, a
   calendar without `...stage.options`, a theme plugin without its `theme.css`, palette or skeleton CSS imports,
   `globalPlugins`/`globalLocales`, `global.js` builds, and `{ html }` content built from anything but a literal.
+- Blockly (`blockly` 13 and the lockstep `@blockly/*` plugins): build on `packages/blockly/shared/stage.ts` (`createStage`;
+  traps in `shared/traps.md`), which holds no block, toolbox or generator code: each example writes
+  `stage.own(Blockly.inject(stage.root, { ...stage.options, … }))`. `stage.options` carries `media`, which
+  `scripts/vite/blockly-media.ts` serves from the installed `blockly/media` (the sprite and cursor CSS is injected once per page
+  from the first workspace's path), plus the dark theme and no sounds in cards. Scripted card demos use `stage.demo`, which
+  stops in the full view at the reader's first pointer or key press. Blockly's registries are page-wide: block
+  types, generators, fields, extensions, renderers and themes are defined at module level under example-unique names;
+  context-menu items, shortcuts and serializers are registered per mount and unregistered on dispose; shared generators'
+  `STATEMENT_PREFIX`-style settings are restored in `finally`. Generated JavaScript runs in `js-interpreter`, never `eval`.
+  `test/blockly-offline.test.ts` fails requests and URLs, a `media` option, bare timers/rAF, listeners without a signal,
+  an inject outside `stage.own` or without `...stage.options`, `eval`, unpaired registry registrations, `setLocale`,
+  `Css.register`, `dialog` handlers, changed built-in `Msg` keys, unrestored shared-generator settings, and a block type
+  defined by two examples or redefining a built-in.

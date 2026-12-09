@@ -50,6 +50,12 @@ export interface Stage extends Lifecycle {
   own<T extends Freeable>(thing: T): T;
   /** Disposes an owned `thing` now (a workspace being rebuilt) and forgets it. */
   drop(thing: Freeable): void;
+  /**
+   * A scripted demo step every `ms`, for showing interaction without input. It runs for the
+   * whole life of a card; in the full view it stops at the reader's first pointer or key press
+   * in the stage, so it never undoes their edits. Returns a stop function.
+   */
+  demo(ms: number, fn: (i: number) => void): () => void;
   /** Sets the plain-English line under the stage (an overlay line in cards). */
   say(text: string): void;
   /** Adds a line to the event log under the stage (full view only; keeps the last 8). */
@@ -182,6 +188,13 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       owned.splice(i, 1);
       if (thing instanceof Blockly.WorkspaceSvg) workspaces.delete(thing);
       free(thing);
+    },
+    demo(ms, fn) {
+      const stop = life.every(ms, fn);
+      if (!preview) {
+        for (const type of ['pointerdown', 'keydown'] as const) wrap.addEventListener(type, stop, { once: true, signal });
+      }
+      return stop;
     },
     say(text) {
       caption.textContent = text;
