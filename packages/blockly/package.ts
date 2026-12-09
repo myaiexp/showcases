@@ -14,7 +14,7 @@ export default definePackage({
   repo: 'https://github.com/RaspberryPiFoundation/blockly',
   added: '2026-12-09',
   // The Showcase opens on what Blockly does in real products.
-  lead: ['code-studio'],
+  lead: ['code-studio', 'turtle-spirals', 'robot-maze', 'smart-home', 'sprite-studio', 'theme-tour', 'renderer-tour', 'large-workspace'],
   // Showcase first, then the docs' order (packages/docs/docs/guides): Get started, Configure,
   // Create custom blocks, App integration, then the @blockly plugins.
   sections: [
