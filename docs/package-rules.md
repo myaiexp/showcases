@@ -402,3 +402,14 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   `test/opentype-js-offline.test.ts` fails fetches outside `shared/fonts.ts`, URLs, `load()`/`loadSync()`/`download()`, bare
   timers/rAF, listeners without a signal, `innerHTML`, unrevoked blob: urls, writes into `defaultRenderOptions` or any
   prototype, a `FontFace` without `document.fonts.delete`, and file downloads outside a full-view button.
+- tsParticles (`@tsparticles/engine` 4.6, Canvas 2D): build on `packages/tsparticles/shared/stage.ts` (`await createStage`;
+  traps in `shared/traps.md`). The page has one engine, `tsParticles`, and it closes registration on its first load, so
+  `shared/engine.ts` registers `@tsparticles/all`, all 22 presets, eight palettes and the confetti, fireworks, ribbons and
+  particles bundles once, before any example loads. An example that registers its own shape, preset, palette, easing or
+  plugin does it on `freshEngine()` (`shared/fresh-engine.ts`). Every load is
+  `stage.own(await tsParticles.load({ element: stage.root, options: { fullScreen: false, … } }))`, with
+  `interactivity.detectsOn: 'canvas'` (the default `'window'` listens on the document). Bundles fire through
+  `.create(canvas)` on a canvas in the stage. Cards drive hover and click modes with `stage.ghost`.
+  `test/tsparticles-offline.test.ts` fails requests, URLs, non-`data:`/`blob:` image sources, loads without `element`,
+  `fullScreen: false` or `stage.own`, missing or `'window'` `detectsOn`, registration on the page engine, the bundles'
+  direct calls, `sounds`, bare timers/rAF, listeners without a signal and `innerHTML`.

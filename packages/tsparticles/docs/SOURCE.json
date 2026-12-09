@@ -1,0 +1,36 @@
+{
+  "license": "MIT (tsparticles repo LICENSE; the docs are the repo's markdown/ options reference plus each published sub-package's README; eight palette packages the gallery installs add theirs). utils/configs (a collection of demo option sets) and utils/tests stay out as examples and test helpers",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/tsparticles/tsparticles",
+      "ref": "v4.6.0",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "markdown",
+        "engine/README.md",
+        "bundles/*/README.md",
+        "effects/*/README.md",
+        "interactions/**/README.md",
+        "paths/*/README.md",
+        "plugins/**/README.md",
+        "presets/*/README.md",
+        "shapes/*/README.md",
+        "updaters/*/README.md",
+        "utils/*/README.md",
+        "palettes/space/nebula/README.md",
+        "palettes/space/auroraBorealis/README.md",
+        "palettes/fire/embersAndAsh/README.md",
+        "palettes/nature/cherryBlossom/README.md",
+        "palettes/tech/vaporwave/README.md",
+        "palettes/optics/bokehGold/README.md",
+        "palettes/water/deepOcean/README.md",
+        "palettes/fantasy/bioluminescence/README.md",
+        "!utils/configs",
+        "!utils/tests"
+      ]
+    }
+  ]
+}

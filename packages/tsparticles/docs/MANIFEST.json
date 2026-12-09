@@ -1,0 +1,1022 @@
+{
+  "fetched": "2026-12-09T22:07:39.132Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/tsparticles/tsparticles",
+      "ref": "v4.6.0",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "markdown",
+        "engine/README.md",
+        "bundles/*/README.md",
+        "effects/*/README.md",
+        "interactions/**/README.md",
+        "paths/*/README.md",
+        "plugins/**/README.md",
+        "presets/*/README.md",
+        "shapes/*/README.md",
+        "updaters/*/README.md",
+        "utils/*/README.md",
+        "palettes/space/nebula/README.md",
+        "palettes/space/auroraBorealis/README.md",
+        "palettes/fire/embersAndAsh/README.md",
+        "palettes/nature/cherryBlossom/README.md",
+        "palettes/tech/vaporwave/README.md",
+        "palettes/optics/bokehGold/README.md",
+        "palettes/water/deepOcean/README.md",
+        "palettes/fantasy/bioluminescence/README.md",
+        "!utils/configs",
+        "!utils/tests"
+      ],
+      "commit": "8c572f3f979a0115f6ff489cbedecffd8dec68ef"
+    }
+  ],
+  "files": {
+    "repo/bundles/all/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/all/README.md",
+      "sha256": "00011d0ff6eeb5a81488572965649f3b0c257bc90fd0128ded58a1f6c4de6283"
+    },
+    "repo/bundles/basic/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/basic/README.md",
+      "sha256": "0728bd6bddd6771237f2c41ea35f052e296108f47b8862c6b3f92bfae498ef29"
+    },
+    "repo/bundles/confetti/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/confetti/README.md",
+      "sha256": "37d0f1b7a7699e076c69ff841250727fffd30e32735b6b05b29d1759a1ef2eaa"
+    },
+    "repo/bundles/fireworks/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/fireworks/README.md",
+      "sha256": "beaaf341f8f137ff0efad592cf74e577fca8d7027f132f8be34be7bb8c73f40a"
+    },
+    "repo/bundles/full/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/full/README.md",
+      "sha256": "2ee5ac19ade0b65d43f86eaa409445e1056a5e87d0143e44d6fe1aea58208f27"
+    },
+    "repo/bundles/particles/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/particles/README.md",
+      "sha256": "b934d9ca114632a7099a90ace00a8a34792dd6851c4734b897f8f56ca50368b7"
+    },
+    "repo/bundles/pjs/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/pjs/README.md",
+      "sha256": "4959dbca385ea7c338bbc9acb8ad003cbdbd7087e2cf3351dc86e02da6a84ff6"
+    },
+    "repo/bundles/ribbons/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/ribbons/README.md",
+      "sha256": "9f8b18df08cd69c2f76192d83adb6e075b03a23196196058485139d089428abd"
+    },
+    "repo/bundles/slim/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/bundles/slim/README.md",
+      "sha256": "8f0b3ad6d0a76790faddc19ce72f88d4143c620fd4454d25f2ebcd0b6b47455e"
+    },
+    "repo/effects/bubble/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/effects/bubble/README.md",
+      "sha256": "62e5a787b517a0fa86e0575596b0bc1147570d1d3fbbf2da6614594cb530f764"
+    },
+    "repo/effects/filter/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/effects/filter/README.md",
+      "sha256": "e111bbbbaa1e8410a56de37c3722f5c26698f8b0422eae41192cc8623ae3dd0e"
+    },
+    "repo/effects/particles/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/effects/particles/README.md",
+      "sha256": "9ad86480c25d4fda091a6333b1324602d1bb47f9a93d58d58ce22eebd705dd5e"
+    },
+    "repo/effects/shadow/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/effects/shadow/README.md",
+      "sha256": "c56de99dcb8464b77fe84e08848c648f4e0eec2ee08fbd70bab070195b5056e2"
+    },
+    "repo/effects/trail/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/effects/trail/README.md",
+      "sha256": "10b1c4ac2879a3e737425314b32a925fcc76b4eb364b64965fc2612657db7e62"
+    },
+    "repo/engine/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/engine/README.md",
+      "sha256": "a3d8da85742ec5d8d247a18682a5858acfd30480aa3f70a46af02ab3aac83cb1"
+    },
+    "repo/interactions/external/attract/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/attract/README.md",
+      "sha256": "06ba64ebf6c739e34a0233d54babc98cfb7a73cfc24b268a69842031203da70e"
+    },
+    "repo/interactions/external/bounce/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/bounce/README.md",
+      "sha256": "63eca3868dad13503692db754348f724916e63ee0a855b012e1331ab08228193"
+    },
+    "repo/interactions/external/bubble/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/bubble/README.md",
+      "sha256": "5659b85f003a1fdd12a6025f0c1a45f75600a83ff442e8ea6cb9ad0333116fe4"
+    },
+    "repo/interactions/external/cannon/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/cannon/README.md",
+      "sha256": "9b9fa95b0cb83c0a75107def17039e0924648f68190c00303c6ebe7e13a44dbd"
+    },
+    "repo/interactions/external/connect/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/connect/README.md",
+      "sha256": "297861a159f35c76b09b54cc45a8d5ca0d64337cb333314739a4a9ea5e13ed7b"
+    },
+    "repo/interactions/external/destroy/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/destroy/README.md",
+      "sha256": "38d43e06fd6928278aaec56d1d4d21fb70e7b20cad01dfc56f53fab844c47f40"
+    },
+    "repo/interactions/external/drag/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/drag/README.md",
+      "sha256": "6f166a5e9442c7c35cd716d285a31b18c0e9dd42869d59cd4b4411e4713d6147"
+    },
+    "repo/interactions/external/grab/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/grab/README.md",
+      "sha256": "71159125499f3b93a4b6a93622fc24159ec671745062a41f3f315f40d9ad8235"
+    },
+    "repo/interactions/external/parallax/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/parallax/README.md",
+      "sha256": "388269c77edfa1a18f616d3aeccd7250cc67a226f20483cc66e72a5771050ff5"
+    },
+    "repo/interactions/external/particle/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/particle/README.md",
+      "sha256": "f9c3ae8625bc8738048e59283008c2656df690e4fe75597d62597df1e58a34e3"
+    },
+    "repo/interactions/external/pause/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/pause/README.md",
+      "sha256": "d9f47284600dc00cd36b7f928c73be5b79aa6a7981c158c9397dbea092979bf4"
+    },
+    "repo/interactions/external/pop/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/pop/README.md",
+      "sha256": "104359e5bd95db13d30361b15aebe06bba077ed14b166f04f30946eca7c18319"
+    },
+    "repo/interactions/external/push/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/push/README.md",
+      "sha256": "4f9a39db80b3a179558c4d7b74ce60cb3d1e252b856c6581ed63904486e83264"
+    },
+    "repo/interactions/external/remove/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/remove/README.md",
+      "sha256": "c69f032396fba99f4217778ec355caba4c3afc46faee00f67b6c1292a2d2fbdd"
+    },
+    "repo/interactions/external/repulse/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/repulse/README.md",
+      "sha256": "b2dbf50b3a7b9d20631fac4ab185067d684e531c556c9512a197675fe2761b37"
+    },
+    "repo/interactions/external/slow/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/slow/README.md",
+      "sha256": "01be16a33d423a0e9a7cb6f7a367e53b0cc547df43c422321e1d1e453e427a8c"
+    },
+    "repo/interactions/external/trail/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/external/trail/README.md",
+      "sha256": "e05bdac6ccf26fa836d4004f294747311ff6b1902034c15611ff3df690e331ea"
+    },
+    "repo/interactions/light/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/light/README.md",
+      "sha256": "a43c0afcaaefee3ce0902abf282d9defbf63453dfdf6f479bc13e1756a42463f"
+    },
+    "repo/interactions/particles/attract/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/particles/attract/README.md",
+      "sha256": "e5b486ee0e381bf9577b74a73ba3b2a01328ac4599b63a30d476869d51a0fa87"
+    },
+    "repo/interactions/particles/collisions/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/particles/collisions/README.md",
+      "sha256": "39a5e2d677594f4af53d909c33845bba0b28c623e0cc5fd3e34fa4886802a56e"
+    },
+    "repo/interactions/particles/links/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/particles/links/README.md",
+      "sha256": "8138d5a18e8a29c9ebf20c143bcffb9a41f0cc02a8afca07b1af7c0c42589ec7"
+    },
+    "repo/interactions/particles/repulse/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/interactions/particles/repulse/README.md",
+      "sha256": "aa2ad73f48f9cc79e074b0be23124667d920eb891a14263b39c5c81bbdc15af6"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/LICENSE",
+      "sha256": "c5c18dbc27f490f2ef90e0b574b8c40f534e495d2cb8a6f1c4bb1183a9c381a4"
+    },
+    "repo/markdown/Color.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Color.md",
+      "sha256": "88e35bd2204413d6a5a37d084c06a4c5b25aa2dfb7d3440daaa584dbd43598b6"
+    },
+    "repo/markdown/Container.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Container.md",
+      "sha256": "adf2af20bd47af53a99f7b206ab9849e44ebc698331d4c2c8ef56b652e095f05"
+    },
+    "repo/markdown/Errors.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Errors.md",
+      "sha256": "301924a25a7026f1b2eac1be35e675278592aa49df0fcefd9b3df5a6f9d84d23"
+    },
+    "repo/markdown/Options.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options.md",
+      "sha256": "532196d6a4408558c763f1fd4b2f5d9a5c310efb102f16a3a745d72e8e013a22"
+    },
+    "repo/markdown/Options/Background.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Background.md",
+      "sha256": "4561bccb57042c019d9552c89f8b20e18184893fb3e5a4bc8042c9147651afee"
+    },
+    "repo/markdown/Options/BackgroundMask.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/BackgroundMask.md",
+      "sha256": "9846dc6d3eebad6513ec2d6d953b3ebcd8aa1d18e6d99047d2f928ad57f6a808"
+    },
+    "repo/markdown/Options/Blend.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Blend.md",
+      "sha256": "e3235f3d32e2a97cb8594a9ddd1586fe02440911dbf8b640786cab01a5659dff"
+    },
+    "repo/markdown/Options/FullScreen.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/FullScreen.md",
+      "sha256": "092d9156d85aca162d41410d8f01ea1c3e2bf0be73fcd0990b03809560514b97"
+    },
+    "repo/markdown/Options/HDR.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/HDR.md",
+      "sha256": "056d93358867d849249dea8a9099efef9237598d979f36b84483ecb506045d88"
+    },
+    "repo/markdown/Options/Interactivity.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Interactivity.md",
+      "sha256": "5abea97bf51c0fcfb330e0f948673ce36d9a11494674a29427eaa6ed15a1da4e"
+    },
+    "repo/markdown/Options/Interactivity/Click.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Interactivity/Click.md",
+      "sha256": "1323039bd70e9567f0385a11bbf87ee84aed46d701b6541903cacda222b61d89"
+    },
+    "repo/markdown/Options/Interactivity/Div.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Interactivity/Div.md",
+      "sha256": "9369e0e31da8178e3df8f6b0e0c285dd5bf8868e35ea94f2860bcfc244cb86a7"
+    },
+    "repo/markdown/Options/Interactivity/Events.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Interactivity/Events.md",
+      "sha256": "c8d527b87e0f4dfd88427f034f6b248695b9f920fc7bbc5ac671755139761903"
+    },
+    "repo/markdown/Options/Interactivity/Hover.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Interactivity/Hover.md",
+      "sha256": "b20565f7986ca0d5b109d9aa708ad97d353cf42b2ee3ba01c59b2ac1af2cc43b"
+    },
+    "repo/markdown/Options/Interactivity/Modes.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Interactivity/Modes.md",
+      "sha256": "c206ad91f84a28ad3520ddcca26ebc42e337178ff030b524e31efe2040b97a55"
+    },
+    "repo/markdown/Options/ManualParticles.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/ManualParticles.md",
+      "sha256": "591531c00230a1224caaa0d11fc0e7c0b6e007531ea5ec4af3ee9f9609a4114f"
+    },
+    "repo/markdown/Options/Motion.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Motion.md",
+      "sha256": "d37402d56c909cd6547ce083a354260df12866cbed67f8f41cf8e97f66e6ff2b"
+    },
+    "repo/markdown/Options/Particles.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles.md",
+      "sha256": "ade84148a3fe45cb0d8c21970e14560e2943f9f91a17b47b64cf9ed3f7771ab2"
+    },
+    "repo/markdown/Options/Particles/Bounce.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Bounce.md",
+      "sha256": "a2e6fd4c27117b8dbaa8cb97d97be5a8f9a2cef43037f4d033abc57867d4f7db"
+    },
+    "repo/markdown/Options/Particles/Collisions.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Collisions.md",
+      "sha256": "771070429b0a0bcbc478e8d4339b878a844f61bd8cb305a33228f0d016822fb5"
+    },
+    "repo/markdown/Options/Particles/Color.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Color.md",
+      "sha256": "12176c803a750abc1ade494990ae33e0acd3c6ab4eb1f802c5526f23e15b63d9"
+    },
+    "repo/markdown/Options/Particles/Destroy.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Destroy.md",
+      "sha256": "e518fadb8692c7f9aa7898378de2c533287dd4b13250b8c6fa53cadca8302ab5"
+    },
+    "repo/markdown/Options/Particles/Effect.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Effect.md",
+      "sha256": "95338ddcfc60fb3cc7727e95b88f2c0d570607b972539b1c27b02eef76952be6"
+    },
+    "repo/markdown/Options/Particles/Fill.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Fill.md",
+      "sha256": "a208ab32f551292e73fdb2f18845e595daa87c2f49d5b0c37c097b2188b7746a"
+    },
+    "repo/markdown/Options/Particles/Gradient.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Gradient.md",
+      "sha256": "2e887cbf822805b55b00fcee7af6c5aa778124956273198855947637c4b5dcf0"
+    },
+    "repo/markdown/Options/Particles/Group.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Group.md",
+      "sha256": "afa87a65ecf8237f3ff4f2ecb82d76ace3214b8fbea06c810d1acd8517d8ed6b"
+    },
+    "repo/markdown/Options/Particles/Life.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Life.md",
+      "sha256": "8d34f8f701dfc9f0dec8955e60935e5cd2400f55e50c0956a0aecf5585e2f7b4"
+    },
+    "repo/markdown/Options/Particles/Links.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Links.md",
+      "sha256": "0de55cb9f4959698d2398aab23a933868c1b67ae0dfd7805c992c8f402bf0a31"
+    },
+    "repo/markdown/Options/Particles/Move.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Move.md",
+      "sha256": "e992b01ba4586426a5111299530d5701de253067b156bd19945efc93fb4258ab"
+    },
+    "repo/markdown/Options/Particles/Number.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Number.md",
+      "sha256": "03c279b38bee5266b87df6c24c6ccc2f97a8759ca9aa7f3efe6d3fd0748d4e81"
+    },
+    "repo/markdown/Options/Particles/Opacity.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Opacity.md",
+      "sha256": "2835b039150576155e103213731b92463cb2809d0a865beb628a448aa0f2b09e"
+    },
+    "repo/markdown/Options/Particles/Orbit.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Orbit.md",
+      "sha256": "8475572279abcc56302b98bc670c8e3894bad6d59204c7ce90eff0fdd3993a03"
+    },
+    "repo/markdown/Options/Particles/OutModes.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/OutModes.md",
+      "sha256": "286d7b18b140798586146fcacf79345bca0b33c07fbe9da23428edec843d08a1"
+    },
+    "repo/markdown/Options/Particles/Paint.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Paint.md",
+      "sha256": "17d52f505ffed51766811ea740f68629661d2b6912fae63010c3666329dec7d5"
+    },
+    "repo/markdown/Options/Particles/Palette.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Palette.md",
+      "sha256": "b4fc4c9950e3f1ba1c92b376af19c2ae56f445d22beb8056e860de3e783f44f9"
+    },
+    "repo/markdown/Options/Particles/Repulse.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Repulse.md",
+      "sha256": "e31dc46d2840982668c4329ad493cb0c24f563f895ab7ac75b63e4cabf187d00"
+    },
+    "repo/markdown/Options/Particles/Roll.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Roll.md",
+      "sha256": "2e144a29c3d1b5aa983b1f142a5103c2681c76ce37271c5baee3d0ca9c4d6877"
+    },
+    "repo/markdown/Options/Particles/Rotate.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Rotate.md",
+      "sha256": "be59abbec71e3d152c75905bc902afb8c5a94d87dd65d9c1139d3fc5794213a6"
+    },
+    "repo/markdown/Options/Particles/Shadow.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Shadow.md",
+      "sha256": "a2355a85bd352f2159d8ae12d0bcf83a2f003eb160f19e19992b8082c5fab43d"
+    },
+    "repo/markdown/Options/Particles/Shape.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Shape.md",
+      "sha256": "fb7247b5849f62d67f8a8b5b3ccf270aefb0929c34f3ed3f01d266ff2891d846"
+    },
+    "repo/markdown/Options/Particles/Size.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Size.md",
+      "sha256": "743ffc3ee6426d35f80be258233f2e25e8be626d20b4dc7feb8a5d45ca656cff"
+    },
+    "repo/markdown/Options/Particles/Stroke.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Stroke.md",
+      "sha256": "64fe86d64f458026360579c87417f1ed9f9f358431c79d672ee0fce4d643782d"
+    },
+    "repo/markdown/Options/Particles/Tilt.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Tilt.md",
+      "sha256": "e8cfc416f3c298fda85e9fc3ee6d6649056f4744066dc29ef75133745c9c1639"
+    },
+    "repo/markdown/Options/Particles/Twinkle.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Twinkle.md",
+      "sha256": "62890c4e636bd5ec80cc096b0e4286429f5669cc60acc6a11e780359dc5ba97d"
+    },
+    "repo/markdown/Options/Particles/Wobble.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/Wobble.md",
+      "sha256": "fd75446d85b8e1eff8ff76800b3650b92a7672daece4c297b1c59242a26c876a"
+    },
+    "repo/markdown/Options/Particles/ZIndex.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Particles/ZIndex.md",
+      "sha256": "cd5f685d4e340e243c93067f9d15fc37952f192e97b07d240ca8f47fbd174a21"
+    },
+    "repo/markdown/Options/Plugins/Absorbers.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Absorbers.md",
+      "sha256": "0acb2116824fa145da797e173537484c4b2150f0be9fffcafc2e39f11c032a14"
+    },
+    "repo/markdown/Options/Plugins/BackgroundMask.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/BackgroundMask.md",
+      "sha256": "f0a8602f3d4c539459388860ec91bc3b532bbad3f7eb684dba7c103d9fcd26c0"
+    },
+    "repo/markdown/Options/Plugins/CanvasMask.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/CanvasMask.md",
+      "sha256": "d5538a7631f37ab0e3b65fd0733495c3fb4719eb1cc85ce7e96b78ac021fef7b"
+    },
+    "repo/markdown/Options/Plugins/Colors.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Colors.md",
+      "sha256": "3aaceaccf34373888077f7742b4c764b98ea750b8bbcf37a0a3cd1e03ebd0238"
+    },
+    "repo/markdown/Options/Plugins/Easings.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Easings.md",
+      "sha256": "20cf75b95c1d0d044888a12aea36410d30924ce54f3f22ee4dc4e7c73d6ca529"
+    },
+    "repo/markdown/Options/Plugins/Effects.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Effects.md",
+      "sha256": "50e2eb08dc868522711b6aa5689b5c838066e4c2d24454f0a0ff9d56bd73b285"
+    },
+    "repo/markdown/Options/Plugins/Emitters.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Emitters.md",
+      "sha256": "9d985daf9832f0b1cc3d846ae0cececf7fa0a0a7e96695f83359d84b7cd33711"
+    },
+    "repo/markdown/Options/Plugins/EmittersShapes.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/EmittersShapes.md",
+      "sha256": "f61281869a5089e02d77cdc4f187bce9b918363cf2690fd4fc0b8fc341f90c4c"
+    },
+    "repo/markdown/Options/Plugins/Exports.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Exports.md",
+      "sha256": "661812f12fb130744923317fbfd9a51f6ea7b8dc03095c79a1bd391bb8c5b6fe"
+    },
+    "repo/markdown/Options/Plugins/Infection.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Infection.md",
+      "sha256": "6ea0f060447fc48e120f1987d61a2cda4bb7477af1998783b24a8c86aa77759c"
+    },
+    "repo/markdown/Options/Plugins/Interactions.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Interactions.md",
+      "sha256": "98b8b95087f705e00f82c00400f6e495cce5e171afdc9d683a6a83959b6ee807"
+    },
+    "repo/markdown/Options/Plugins/Motion.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Motion.md",
+      "sha256": "6fc4d5500841b1dd21b0ffd12b5afb2968552080a232d4053c66957be1f8f55d"
+    },
+    "repo/markdown/Options/Plugins/PathGenerators.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/PathGenerators.md",
+      "sha256": "490e4d2d65f87932cca852f111c3a5ab4175e0179013bf816d92ea0fe43d38a5"
+    },
+    "repo/markdown/Options/Plugins/Poisson.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Poisson.md",
+      "sha256": "ccd9e46dc27318c5ec8e417bd137df7b3d2a2355971144788cb589b1474b8b86"
+    },
+    "repo/markdown/Options/Plugins/PolygonMask.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/PolygonMask.md",
+      "sha256": "1b09bd6e6cff579dff7abc2e7eeede5b547d2fada8df8b7248fc9bc58084ad91"
+    },
+    "repo/markdown/Options/Plugins/Responsive.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Responsive.md",
+      "sha256": "21adf04c79dd3211333331ad8e782b787d07d9074ae886559b2f50cef8e9530d"
+    },
+    "repo/markdown/Options/Plugins/Shapes.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Shapes.md",
+      "sha256": "fac30c5b36f50f15eb42275320e587f5172b81c674d6a4e31f6e1a5b54036871"
+    },
+    "repo/markdown/Options/Plugins/Sounds.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Sounds.md",
+      "sha256": "65e18fe702821a05fcc462bf3f3abe052e05889fbff7328567bdaf70e12a0e71"
+    },
+    "repo/markdown/Options/Plugins/Themes.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Themes.md",
+      "sha256": "18e55a571204d3f54c49bed998f08c56741bc05a13d0dd2b9b93974d2c2d06ac"
+    },
+    "repo/markdown/Options/Plugins/Trail.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Trail.md",
+      "sha256": "2219dc595a03306ad46b8fc980456ebcd2c9a06a02d49d78a1f512e89fa2dd8f"
+    },
+    "repo/markdown/Options/Plugins/Updaters.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Updaters.md",
+      "sha256": "bd17fefd2d113523f40aa5301b257a46545a7d2c0fb56d2b71a3c6b238c668a8"
+    },
+    "repo/markdown/Options/Plugins/Zoom.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Plugins/Zoom.md",
+      "sha256": "47e344424eadb3326b9d891179c953a3a18b5f7b8dcad95a4dbc4ef37a03102a"
+    },
+    "repo/markdown/Options/Themes.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Options/Themes.md",
+      "sha256": "f49693ad78a4e4d133bf25b3c5eae37782c778899ea2fdda95cf6e7460c5d194"
+    },
+    "repo/markdown/Pages/index.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Pages/index.md",
+      "sha256": "f4dc3d51c6efcc7d28f06e8885f416c69d83b96f917e0804d52fb312f6ef4d1e"
+    },
+    "repo/markdown/pjsMigration.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/pjsMigration.md",
+      "sha256": "71419056219290faade4a242649b2dedc41582b2fc8659c7cb468e3ae64c8249"
+    },
+    "repo/markdown/Plugins.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/markdown/Plugins.md",
+      "sha256": "073614a490653bf35ea640fbd16810b656cb1817366abf000162ab56ebf20cca"
+    },
+    "repo/palettes/fantasy/bioluminescence/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/fantasy/bioluminescence/README.md",
+      "sha256": "38147fb2980ee0408d16c727907bd4dc88bcbbf4ec2a4058555f585f4c935679"
+    },
+    "repo/palettes/fire/embersAndAsh/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/fire/embersAndAsh/README.md",
+      "sha256": "553b864fcf465bb33fcff7108f42b105b7eceb600ad957ee971aabd17d287105"
+    },
+    "repo/palettes/nature/cherryBlossom/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/nature/cherryBlossom/README.md",
+      "sha256": "10f7267be0dd81020d363f146ea525b5b2b5236e74170c16318763df989e394e"
+    },
+    "repo/palettes/optics/bokehGold/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/optics/bokehGold/README.md",
+      "sha256": "b36ec607e56036a23710a66c9f4bfd4a56ea16b80bb14f7a6f2d506a76220cbc"
+    },
+    "repo/palettes/space/auroraBorealis/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/space/auroraBorealis/README.md",
+      "sha256": "04b2851c7730b6e9bf3138226f46ab3ea26e80c3f6820c1c4ce2bca98edbfc6f"
+    },
+    "repo/palettes/space/nebula/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/space/nebula/README.md",
+      "sha256": "a17fe4c894c19df7d02310ee52cc19e1895f62834c90839a30784050b2310e8b"
+    },
+    "repo/palettes/tech/vaporwave/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/tech/vaporwave/README.md",
+      "sha256": "b425fd0530764e7c87d84f44232c119984916c824b1c9f691fd732d3282a2805"
+    },
+    "repo/palettes/water/deepOcean/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/palettes/water/deepOcean/README.md",
+      "sha256": "7046d0a6e630c14008adc86aa90fe5965acc6416d8290f3add512f82137c6053"
+    },
+    "repo/paths/branches/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/branches/README.md",
+      "sha256": "04350330e394cde73d755116554adb1ad62bad4b72c8d33cc7165e8b7a18ae08"
+    },
+    "repo/paths/brownian/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/brownian/README.md",
+      "sha256": "1c1d16b3ab99c7983432d2ae4adf120b69e5d5c23f2b79ff4c464abed01e7b76"
+    },
+    "repo/paths/curlNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/curlNoise/README.md",
+      "sha256": "42d8c4c7e67b06604095a291396861a1b90391250d75fec4b626cb2379bfc91d"
+    },
+    "repo/paths/curves/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/curves/README.md",
+      "sha256": "dd82878b31530817ab95298baecc4145572cd7ed4aba487c079c2126d214c60a"
+    },
+    "repo/paths/fractalNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/fractalNoise/README.md",
+      "sha256": "0faf15818b627d438d12a4a11519b81db9e599e43a8416ed0e952f845d7dfc93"
+    },
+    "repo/paths/grid/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/grid/README.md",
+      "sha256": "d50ea799ac4084ffca125b857733ab9710fc152f677eb9e5976d302a8ef60b0f"
+    },
+    "repo/paths/levy/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/levy/README.md",
+      "sha256": "912b56fde4b1ceae3e6a86d73e8de73dca426963816f57637f5166fd17c3a7b5"
+    },
+    "repo/paths/perlinNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/perlinNoise/README.md",
+      "sha256": "d7b934354f70961f181a3c6b3fc8fcf5292c067c374c5a8aced6e680b217db57"
+    },
+    "repo/paths/polygon/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/polygon/README.md",
+      "sha256": "040f2fcbc967d1be8de26d0e9dcc428f25ff007ba89098df2feff1173a082b7f"
+    },
+    "repo/paths/random/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/random/README.md",
+      "sha256": "7bb42c4260de7bb4b59399b8e9932cf8b421801b9ab9ad01203dd5af17a0bafa"
+    },
+    "repo/paths/simplexNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/simplexNoise/README.md",
+      "sha256": "feb925bb816357556999fd8879c50d5ead6011e905758fb1bd72fde2e5120b90"
+    },
+    "repo/paths/spiral/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/spiral/README.md",
+      "sha256": "fced9f107c81a5cab67482d7d57efa45c2f2dd129e23b187a96e8b2297a81a0a"
+    },
+    "repo/paths/svg/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/svg/README.md",
+      "sha256": "eb6956eedaaa357decffc2d41650c94fa36592a023443dfee12bd8171163dd43"
+    },
+    "repo/paths/zigzag/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/paths/zigzag/README.md",
+      "sha256": "75088a3dae025e77bf349877efec1c0117c8e73cf60250860166b713f930d9b6"
+    },
+    "repo/plugins/absorbers/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/absorbers/README.md",
+      "sha256": "4ed78e35d5a716021a37e729d62152b2dd91155779bd542f8438d647a8dfacff"
+    },
+    "repo/plugins/backgroundMask/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/backgroundMask/README.md",
+      "sha256": "5e8ee8dd63c4e9724e6b8172954ec704d784f58310db0c14d0ce7d506fb3a609"
+    },
+    "repo/plugins/blend/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/blend/README.md",
+      "sha256": "32bc7fd50157f5ce73373a7505ef6fa9e6febaffb6a74df20ee7804ffcf8e97a"
+    },
+    "repo/plugins/canvasMask/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/canvasMask/README.md",
+      "sha256": "55ee1b527b7ea2424d69d6bb35451fadc55dbf2647e985e0111708aec6001858"
+    },
+    "repo/plugins/colors/hex/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/hex/README.md",
+      "sha256": "c476beafc0298e1d95b9827f3a18eceb99f6ec6c0750833f9c99c0937b34d27b"
+    },
+    "repo/plugins/colors/hsl/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/hsl/README.md",
+      "sha256": "be7e4b847c82d61bdedd3fb9f4229cfdc5dce7e9200ee0c755e61d1ddc6aef10"
+    },
+    "repo/plugins/colors/hsv/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/hsv/README.md",
+      "sha256": "ce25fd5311216058d86509976675e950eb66635cc9904007220b807329d2a63e"
+    },
+    "repo/plugins/colors/hwb/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/hwb/README.md",
+      "sha256": "87264c44ba038bd75bed616a205b720e79f563994248e460db9c7ca8eb4682ab"
+    },
+    "repo/plugins/colors/lab/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/lab/README.md",
+      "sha256": "d9b25cf7b078996b7bff82c667c5c2a9684f023378c489c3b154b4c9f7e8f6a8"
+    },
+    "repo/plugins/colors/lch/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/lch/README.md",
+      "sha256": "ebecd0b38729493aa45f00a9a5d5970f3edd18b43e4280db20ea902a91f30d0c"
+    },
+    "repo/plugins/colors/named/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/named/README.md",
+      "sha256": "92bed0e43d50d00fa944ea88b7127abb70a25734eb167f96248727d513457295"
+    },
+    "repo/plugins/colors/oklab/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/oklab/README.md",
+      "sha256": "59c88b1e148b65fd6721a179cd265284074a63a5dcedf8a595e32ba24d387192"
+    },
+    "repo/plugins/colors/oklch/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/oklch/README.md",
+      "sha256": "6eef7d4ce82f645f470538311766bb9900e8fa6b0b4df3edaf199840afaf7136"
+    },
+    "repo/plugins/colors/rgb/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/colors/rgb/README.md",
+      "sha256": "c6ef0183ea115b4d621cae7c6eaa1b907c57f1083f93c559be8851fcb1240e9a"
+    },
+    "repo/plugins/easings/back/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/back/README.md",
+      "sha256": "7c4266a2b76b68535e67dd6c4f5067db4c9701d3d4cebe79be6eed41b5c69f38"
+    },
+    "repo/plugins/easings/bounce/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/bounce/README.md",
+      "sha256": "940a8fb14b62e4c529773e3d569c7e88f537418b21a8814b067c08cdda4f1d61"
+    },
+    "repo/plugins/easings/circ/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/circ/README.md",
+      "sha256": "52cccbf1af77f6094ff926d1a3c966d93860c6b7c31ec31a734005de11670c3d"
+    },
+    "repo/plugins/easings/cubic/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/cubic/README.md",
+      "sha256": "c592ccbd6d5706a248c5215887429daa7f2db360a3f46b41065a839134c94740"
+    },
+    "repo/plugins/easings/elastic/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/elastic/README.md",
+      "sha256": "e1ff20c59be9dceac4f7ad41339833dc07606a5d088ecf0a39d0b44470a4e58f"
+    },
+    "repo/plugins/easings/expo/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/expo/README.md",
+      "sha256": "e38c570fdbe701308673f40b5646159882fdc4ff1a156ac65680494d85f82ed2"
+    },
+    "repo/plugins/easings/gaussian/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/gaussian/README.md",
+      "sha256": "629f424c7d2ced8b957ed38f30e0e85d6924441d75e3e656f5d71931225654e6"
+    },
+    "repo/plugins/easings/linear/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/linear/README.md",
+      "sha256": "b5c7829427f9f926d0c252d603c34321968f399d176c313b652d9e055c59d88d"
+    },
+    "repo/plugins/easings/quad/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/quad/README.md",
+      "sha256": "0b9e6a3c0eeeab7370625611b3140568eac66149afcf3c2a60931cc3ee8d5e98"
+    },
+    "repo/plugins/easings/quart/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/quart/README.md",
+      "sha256": "d660a05ef3bcadef984d33f0212c8a15ecc758535c926baf732798e74fb0177e"
+    },
+    "repo/plugins/easings/quint/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/quint/README.md",
+      "sha256": "16ebad9d8788f6875f09e9e674658d2c0e97e5561e6e1b9f548776ba5be5360d"
+    },
+    "repo/plugins/easings/sigmoid/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/sigmoid/README.md",
+      "sha256": "d1423a16fffe87bf918546594dbd7154d9e68417ef2cab36b700480401afcf0b"
+    },
+    "repo/plugins/easings/sine/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/sine/README.md",
+      "sha256": "6907b2f1890d732126aa4f4d437a3171c81e178e6413a7b7e367788c580320b0"
+    },
+    "repo/plugins/easings/smoothstep/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/easings/smoothstep/README.md",
+      "sha256": "afcea90e6b0315a90ade64373ba5cd7f45c8e364e77237ed661c9997da7ab091"
+    },
+    "repo/plugins/emitters/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/emitters/README.md",
+      "sha256": "286db2aaaaa212af5c2d165743cdd3bd8315466d70ef265515b859ddb1b58b1a"
+    },
+    "repo/plugins/emittersShapes/canvas/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/emittersShapes/canvas/README.md",
+      "sha256": "65ff33219c668c379635d6ffc529e3d1e3190609a9877225aabe2995c22c45a6"
+    },
+    "repo/plugins/emittersShapes/circle/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/emittersShapes/circle/README.md",
+      "sha256": "cc0baeb9ed5b6fdc27e90b8744cde58c162cf0e424529a1ad906ae5ab72f5a5d"
+    },
+    "repo/plugins/emittersShapes/path/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/emittersShapes/path/README.md",
+      "sha256": "31f6370f24383672f70c03763ecf867dc13bddaa6f8b6e32b9119a6c8dc903d1"
+    },
+    "repo/plugins/emittersShapes/polygon/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/emittersShapes/polygon/README.md",
+      "sha256": "0efea19dd4cda00bd6fb09b38e4b98cbab07298642c8a65edccbb996402485c6"
+    },
+    "repo/plugins/emittersShapes/square/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/emittersShapes/square/README.md",
+      "sha256": "de676803be0ba145311fc27312dab4e91e3cf21078c358be93b59e9b415630f7"
+    },
+    "repo/plugins/exports/image/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/exports/image/README.md",
+      "sha256": "69fd7a9aa30cd84ada0c2813078bb33e0738986bf969cfec830b32750dcb7255"
+    },
+    "repo/plugins/exports/json/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/exports/json/README.md",
+      "sha256": "5a42dd0782f59222cf7e467f22f0a2ebd6f1ec61dfebc0b513e91dd278f753fb"
+    },
+    "repo/plugins/exports/video/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/exports/video/README.md",
+      "sha256": "e5ed72ea367a1b5bbf3062a171cad4087969816cf75b6f725dd3cffda901bf54"
+    },
+    "repo/plugins/infection/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/infection/README.md",
+      "sha256": "918e48a4394d086868a9f88ac3b590aacb12caea732a978e21f7765f314c4ccf"
+    },
+    "repo/plugins/interactivity/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/interactivity/README.md",
+      "sha256": "e3babcff2a1ec4df056a11695e856065108a36ad01d853539351d5e1539f8521"
+    },
+    "repo/plugins/manualParticles/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/manualParticles/README.md",
+      "sha256": "9e3d9916bd5261108499977ffd589e16b43639626257e0166df969e0ff7efaf2"
+    },
+    "repo/plugins/motion/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/motion/README.md",
+      "sha256": "1283a76656bf5f4bb9a58f78ff6a8ca46c469242507f90ee29eae1e81455de85"
+    },
+    "repo/plugins/move/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/move/README.md",
+      "sha256": "5b757df879cc70bd2303a88b806f71f68222717931d00bab912576709b4efa18"
+    },
+    "repo/plugins/poisson/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/poisson/README.md",
+      "sha256": "6123c367646274886c41d0d2194d98f878f0dab34f6587109d5b48bc79788ce7"
+    },
+    "repo/plugins/polygonMask/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/polygonMask/README.md",
+      "sha256": "c2e39170cbb02dfca31b934acd22a5596f7b8dd0246766c185be0be89bbc7779"
+    },
+    "repo/plugins/responsive/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/responsive/README.md",
+      "sha256": "63ccb08597f7b9f5e441a4bc3334c754b0e8cf5e258bfc014ed9d367ba35636e"
+    },
+    "repo/plugins/sounds/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/sounds/README.md",
+      "sha256": "7da574a04cd800286651240e28a77d6c39c4e157e520838409e676b3d4376e0a"
+    },
+    "repo/plugins/themes/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/themes/README.md",
+      "sha256": "b8a822b9c06336ae57aec13d0f4cfb99d8c60e5e31b1e5545b0cba3785f67c01"
+    },
+    "repo/plugins/trail/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/trail/README.md",
+      "sha256": "3ab99e82204ea309b14a9e5e0200dcf2e0bfc4b9ea3be18328742fd1725aeb3d"
+    },
+    "repo/plugins/zoom/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/plugins/zoom/README.md",
+      "sha256": "696547e052d2219b1d65851ba20959fee0b6cd382117592bc8e9e5db5af88951"
+    },
+    "repo/presets/ambient/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/ambient/README.md",
+      "sha256": "5878b97470de922c17e3f4bef4a134f4e3defe3e706ddea02c663e6ff9516d33"
+    },
+    "repo/presets/bigCircles/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/bigCircles/README.md",
+      "sha256": "e105af1426ee56aa133ecb13ad1347222c568f27add806e0ae22eaea790d4ac0"
+    },
+    "repo/presets/bubbles/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/bubbles/README.md",
+      "sha256": "3c15abee6f7796b810000c4d203c8f6bd68c63a14eddf3805db558a32e51a8a7"
+    },
+    "repo/presets/confetti/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/confetti/README.md",
+      "sha256": "9aef4598a44e176e12cdacc66cbd46f25e7f1c29014cc1e3adc9ea3f037fe8da"
+    },
+    "repo/presets/confettiCannon/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/confettiCannon/README.md",
+      "sha256": "6f8298d60970df962b8bf3cc69b019568a676d40810e0b3a707e90a394fbd679"
+    },
+    "repo/presets/confettiExplosions/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/confettiExplosions/README.md",
+      "sha256": "6a8a407758ca740a402fc4a4af134b8f73ba5d44d83c64060803743c4ce9a875"
+    },
+    "repo/presets/confettiFalling/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/confettiFalling/README.md",
+      "sha256": "497677319d92e8b277ef4d0f7f9b1f68965fc9b0a6c85c6eae988eee4af5f6ac"
+    },
+    "repo/presets/confettiParade/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/confettiParade/README.md",
+      "sha256": "2819a1a1eafdd76da160da57df71e5e6b660d32963c7fb5c77eea189e791e19a"
+    },
+    "repo/presets/fire/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/fire/README.md",
+      "sha256": "2e229bc221e799307eaf383ff838d88253d16c781532b7cd35f262b66c2c9496"
+    },
+    "repo/presets/firefly/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/firefly/README.md",
+      "sha256": "47721311b56f915afd845d3a97003a3dd48186f76e3daa1b770400eb6557f0f4"
+    },
+    "repo/presets/fireworks/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/fireworks/README.md",
+      "sha256": "1f36cd29e499e96426a0a08360354d0e6eaf9ab353d55fb42ab2d9c63bfa584a"
+    },
+    "repo/presets/fountain/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/fountain/README.md",
+      "sha256": "140b313b3d0d300a97d30e1785d18c0b3f4b581342b10cec6cfbba29aa9b4e41"
+    },
+    "repo/presets/hyperspace/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/hyperspace/README.md",
+      "sha256": "50926f2ed74d5f18e14416103d6f05b8beabcd922f1fbd85c94a5841ceedc488"
+    },
+    "repo/presets/links/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/links/README.md",
+      "sha256": "a20c60d4adfbf57115cb51dce417e03b72922132e41a8c73db11c68d9664617c"
+    },
+    "repo/presets/matrix/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/matrix/README.md",
+      "sha256": "950528fe3b816ef4ddf88db0fadd35cb4987af3b3dac9d909f49849af98a1551"
+    },
+    "repo/presets/meteors/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/meteors/README.md",
+      "sha256": "be7a164d581e280a5d0baa90a2550c1e44a3a5e5f7cfaa1202d5402f7606178a"
+    },
+    "repo/presets/party/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/party/README.md",
+      "sha256": "7ae3680655b5a19f0d4d2a1633e6b88e8375fa96f4fb47cef4f85f9eee9b6200"
+    },
+    "repo/presets/seaAnemone/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/seaAnemone/README.md",
+      "sha256": "19ec6445498717f6be0e10bc9e7ca0cf71b09dfde4e80a64e763c147a18496b4"
+    },
+    "repo/presets/snow/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/snow/README.md",
+      "sha256": "b8065b4db368ca570789fd49cdcfdadfc88c878da80bae61768ecaf6c3d08e63"
+    },
+    "repo/presets/squares/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/squares/README.md",
+      "sha256": "83e355a9c5482716b0d6d070bfdbe7a00039ef25a8ec8b6c7b641c3be5d7957c"
+    },
+    "repo/presets/stars/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/stars/README.md",
+      "sha256": "ea9668fa9131345272b2edf6c027b1cceac2e451e3cfdafcefea36a460536db7"
+    },
+    "repo/presets/triangles/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/presets/triangles/README.md",
+      "sha256": "277d62a7fbbfb22c7fa1c801970a4b5c32897575abf74d5bc01dec4845f2d3fd"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/README.md",
+      "sha256": "fe394ce84286915128e79fe2ad2bcba2aaea3ed16abd30271be69ec0fde8da4e"
+    },
+    "repo/shapes/arrow/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/arrow/README.md",
+      "sha256": "06376140c447d7e84e73d3225d31fc4596627b3621507645f9b422fa71d1d795"
+    },
+    "repo/shapes/cards/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/cards/README.md",
+      "sha256": "8a1ce6127e6c584a392dbc054742f1037291ada1fd2c78d15fd7d0588c01d86a"
+    },
+    "repo/shapes/circle/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/circle/README.md",
+      "sha256": "c606011965d3f3e6885f63774560d670376c39e941dc89f888a353030634e911"
+    },
+    "repo/shapes/cog/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/cog/README.md",
+      "sha256": "d2e1b031cb456178b87039e0cb0b520d5510c9d89d40d060966dca5638e3ee63"
+    },
+    "repo/shapes/emoji/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/emoji/README.md",
+      "sha256": "ff64cbf11b87ae669f8b2a98715e07d18fd3ca6603ebacaa6e93ee1cad2ef6e5"
+    },
+    "repo/shapes/gif/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/gif/README.md",
+      "sha256": "dc2712a425a8880776aa167f67ec5918bc2a481a83d4e6439a7e34d228e61741"
+    },
+    "repo/shapes/heart/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/heart/README.md",
+      "sha256": "09f812a000badd5e6b6961d9a60169754c119aaab9f0fb312cac07c36678f7c6"
+    },
+    "repo/shapes/image/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/image/README.md",
+      "sha256": "dc0b606c2a6890b84d208592674e6231e7799afa762ab8b720bdd617873e854e"
+    },
+    "repo/shapes/infinity/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/infinity/README.md",
+      "sha256": "5fe7c30c9aa1b180242df260bca789fc9231ff405659c960949f66649a272889"
+    },
+    "repo/shapes/line/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/line/README.md",
+      "sha256": "c62a2f3a84e8de6a4f6e622ab51755c24856fa2d85119c80cd2c4f7416abcbd4"
+    },
+    "repo/shapes/matrix/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/matrix/README.md",
+      "sha256": "f5ed50be62ce5ccd790b1f7b71996c1aff03329b0234beabd8bea60c3cceb0e5"
+    },
+    "repo/shapes/path/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/path/README.md",
+      "sha256": "24d5b865609e618c48432a2c69cf1a98b8dc5fec8ae916ed5263d08f27124fbe"
+    },
+    "repo/shapes/polygon/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/polygon/README.md",
+      "sha256": "9bde405ecdec0b29dec73eb2a5815617daf63229bbf98fd7ed154bd404dd175f"
+    },
+    "repo/shapes/ribbon/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/ribbon/README.md",
+      "sha256": "f98e1e8fbf88893fdc03352edde261cd10cafb3cf7f868be624e123ebd2e48fb"
+    },
+    "repo/shapes/rounded-polygon/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/rounded-polygon/README.md",
+      "sha256": "5373a2b91b639af510ea248214e7dd9ef39a1a589cf8def78fb2658ae8aa5213"
+    },
+    "repo/shapes/rounded-rect/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/rounded-rect/README.md",
+      "sha256": "a5439650cbb5a42cef42584e6b3375fbd1b723333bfc0c6e2235888191575550"
+    },
+    "repo/shapes/spiral/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/spiral/README.md",
+      "sha256": "782e87d683b3b0b2fb746e1646ed4360917d538f23e4a9e0e0d1fbf53b903352"
+    },
+    "repo/shapes/square/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/square/README.md",
+      "sha256": "c4d695e1c48ba462a58753584dc7d72d9704ae040697c09afd445efdae8aa760"
+    },
+    "repo/shapes/squircle/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/squircle/README.md",
+      "sha256": "e1ada12bb1b338daaf723f3e3583198d02de1519ed973f70b95e7b75557673d2"
+    },
+    "repo/shapes/star/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/star/README.md",
+      "sha256": "c6c7d4d6dab4891b92e6b9b1514c2500357e04b24997c1d80c1c1efbf7779d6e"
+    },
+    "repo/shapes/text/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/shapes/text/README.md",
+      "sha256": "2befac65068df51f60792d1fb92b469131c4792c051d5d2aa8bd95b8727c5cec"
+    },
+    "repo/updaters/destroy/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/destroy/README.md",
+      "sha256": "9c2e510bf7b32ec9890bfa465c80ef761831e7aa31128e25e1cc05428cd2fbd9"
+    },
+    "repo/updaters/gradient/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/gradient/README.md",
+      "sha256": "c48df2495f57a3b74a0034813f11aa848d0c2cd538126ac32578c56ba7980fbd"
+    },
+    "repo/updaters/life/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/life/README.md",
+      "sha256": "93573acb785d022775f271ce9bb3074b94bb48cc7f383fedbb79b934ef64f86c"
+    },
+    "repo/updaters/opacity/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/opacity/README.md",
+      "sha256": "bf8933b12647b36bcacafb410a58312d8abbf72b41769ea7c96a3fe23dfc7da8"
+    },
+    "repo/updaters/orbit/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/orbit/README.md",
+      "sha256": "2bbb48dc51f29c8cc992c23ac1c8c903a751e6acbc8444b47f780d7669870a0d"
+    },
+    "repo/updaters/outModes/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/outModes/README.md",
+      "sha256": "6263e0bea73a94d98774a0d03a8bad5cc55e31198851e86261aa0ccd237f3126"
+    },
+    "repo/updaters/paint/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/paint/README.md",
+      "sha256": "372183ec24f4af8661b5c74573680959519b5ecc1b340e87cfe60b21058a07f2"
+    },
+    "repo/updaters/roll/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/roll/README.md",
+      "sha256": "a79970b4a844a702770d8f33d08e4915d215bd79d0991e59cf1126852197ebfd"
+    },
+    "repo/updaters/rotate/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/rotate/README.md",
+      "sha256": "f643cdcef5f137f773940360da696a94aa560dd81a81369ca79c3fda69d959b1"
+    },
+    "repo/updaters/size/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/size/README.md",
+      "sha256": "14391c3a3975722706ff3ce07aba61ee676d4ecf09279a560b1bb4798d406604"
+    },
+    "repo/updaters/tilt/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/tilt/README.md",
+      "sha256": "db9055f6f2068fad533b5fea40b4cb5ecb9bcf732449cc99e62aaf97f5d9f21c"
+    },
+    "repo/updaters/twinkle/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/twinkle/README.md",
+      "sha256": "54fdfcd0bd9a16eb641833a0ae71d9e93c414c20a3c53f1736e77be3befa0e07"
+    },
+    "repo/updaters/wobble/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/updaters/wobble/README.md",
+      "sha256": "e1ae7e727ecf79358c74c48d96094935307ec756c29aacc395bb4a80f32c6767"
+    },
+    "repo/utils/animationUtils/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/animationUtils/README.md",
+      "sha256": "d274ce020be6287c12920cf5d43a1b9d5bf9ea5a24838bd3aeac6773433f3988"
+    },
+    "repo/utils/canvasUtils/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/canvasUtils/README.md",
+      "sha256": "2af66fc0f27bda394621e022821f0531250007262f83f0668355080836b9bbaf"
+    },
+    "repo/utils/fractalNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/fractalNoise/README.md",
+      "sha256": "b8d3377e09e02d002fa6bd39f157c98263500f61deb2fd88fd5de2f1b8cbf4ce"
+    },
+    "repo/utils/noiseField/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/noiseField/README.md",
+      "sha256": "b8d3377e09e02d002fa6bd39f157c98263500f61deb2fd88fd5de2f1b8cbf4ce"
+    },
+    "repo/utils/pathUtils/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/pathUtils/README.md",
+      "sha256": "7185a0789b16bd2a10f081fd11e583109e9c3221d81c317ff8e5752940e9aa20"
+    },
+    "repo/utils/perlinNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/perlinNoise/README.md",
+      "sha256": "bcf2075ec6af3ff70d35f8edc5d07789bb66024c26176e68c11209f15d50ca0b"
+    },
+    "repo/utils/simplexNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/simplexNoise/README.md",
+      "sha256": "f53c0295db9bf623fc4a86216e1f755fca719b114474d57c11fa74952c92f045"
+    },
+    "repo/utils/smoothValueNoise/README.md": {
+      "url": "https://github.com/tsparticles/tsparticles/blob/8c572f3f979a0115f6ff489cbedecffd8dec68ef/utils/smoothValueNoise/README.md",
+      "sha256": "876b0067b41ced2ba2108c12d90a4a6b6926c7978c0bb721606b55ce5fc05705"
+    }
+  }
+}
