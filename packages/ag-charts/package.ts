@@ -9,7 +9,7 @@ export default definePackage({
   about: [
     'AG Charts draws a chart from a single AgCharts.create({...}) call: an array of data records, a list of series that name the keys they plot, and options for axes, legend, tooltip, labels, markers and theme.',
     'The MIT-licensed Community package covers the Cartesian and polar basics: grouped, stacked and normalised bars, lines with interpolation and segment styles, stacked and normalised areas, scatter and bubble series, pie and donut charts, and any combination of them on primary and secondary axes.',
-    'Number, log, category, grouped-category, time and ordinal-time axes take intervals, domains, label formats and cross lines. Formatters, stylers and itemStyler callbacks restyle any datum, fills take gradients, patterns and images, and themes (ten stock themes plus custom ones built from params, palettes and overrides) restyle everything at once.',
+    'Number, log, category, grouped-category, time and unit-time axes take intervals, domains, label formats and cross lines. Formatters, stylers and itemStyler callbacks restyle any datum, fills take gradients, patterns and images, and themes (ten stock themes plus custom ones built from params, palettes and overrides) restyle everything at once.',
     'A chart stays live after it is drawn: update and updateDelta replace options, transactions add, update and remove records, and events report clicks, hovers and legend toggles.',
     'This gallery shows the Community package only: Enterprise features such as zoom, animation, navigator, maps and financial charts watermark without a licence, so they stay out. Every example runs on numbers made in code; nothing is fetched.',
   ].join(' '),

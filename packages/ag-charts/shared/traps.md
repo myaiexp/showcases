@@ -73,3 +73,9 @@ newest last, with the version it applies to. All checked against `ag-charts-comm
 - **`ag-charts-locale` is not importable from the gallery** (it is only a nested dependency
   under `node_modules/.pnpm`). Localisation examples use `AG_CHARTS_LOCALE_EN_US` from
   `ag-charts-community` and dictionaries written in the example.
+- **The data-configuration snippet's time column logs a warning**: it mixes
+  `'2023-02-01'` with `'2023-02-01T14:30:00Z'`, and 14.3.0 warns that a column holding
+  timezone-explicit and timezone-implicit strings is ambiguous. Keep one kind per column.
+- **`/dev/cards.html` records `console.error` only**, and AG Charts reports misuse with
+  `console.warn` ("is not used by any series", "Max iterations reached", Enterprise
+  modules). Read the dev server's terminal, which prints the page's warnings, after a sweep.

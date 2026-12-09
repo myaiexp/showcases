@@ -12,7 +12,7 @@ const STEP_MS = 250; // simulated time between samples
 export default function mount(el: HTMLElement, ctx: MountContext) {
   const stage = createStage(el, ctx, { hint: 'CPU turns red above 80%. Every 50 ms a transaction removes the oldest sample and adds a new one.' });
 
-  // A simulated sensor: CPU wanders with bursts, memory creeps up and is freed in steps.
+  // A simulated sensor: CPU wanders with bursts; memory creeps up until a collection frees 30%.
   const rand = seeded(3);
   let t = Date.UTC(2026, 11, 9, 12, 0, 0);
   let cpu = 45;
@@ -20,7 +20,7 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   const next = (): Sample => {
     t += STEP_MS;
     cpu = Math.min(99, Math.max(5, cpu + (rand() - 0.5) * 9 + (rand() < 0.02 ? 30 : 0) - (cpu - 50) * 0.03));
-    memory = rand() < 0.01 ? memory - 20 : Math.min(95, memory + rand() * 0.25);
+    memory = memory > 88 ? memory - 30 : memory + rand() * 0.3;
     return { time: new Date(t), cpu: Math.round(cpu * 10) / 10, memory: Math.round(memory * 10) / 10 };
   };
   const data: Sample[] = Array.from({ length: WINDOW }, next);
@@ -57,7 +57,8 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
         },
       ],
       axes: {
-        x: { type: 'time', label: { format: '%H:%M:%S' } },
+        // nice: false keeps the axis on the data, so the newest sample sits at the right edge.
+        x: { type: 'time', nice: false, label: { format: '%H:%M:%S' } },
         y: { type: 'number', min: 0, max: 100, label: { formatter: ({ value }) => `${value}%` } },
       },
       legend: { position: 'top' },

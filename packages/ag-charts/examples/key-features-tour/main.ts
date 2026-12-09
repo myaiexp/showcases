@@ -49,15 +49,16 @@ function build(step: number): AgChartOptions {
         type: 'number',
         position: 'left',
         title: step >= 1 ? { text: 'Units sold' } : undefined,
+        // Step 2: label.formatter adds the unit to every axis label.
+        label: step >= 2 ? { formatter: ({ value }) => `${value} pcs` } : undefined,
         // Step 5: a cross line marks a target value.
         crossLines: step >= 5 ? [{ type: 'line', value: 200, stroke: '#ff6b6b', lineDash: [6, 4], label: { text: 'Target' } }] : [],
       },
-      score: {
-        type: 'number',
-        position: 'right',
-        // Step 2: label.formatter turns 0.8 into 80%.
-        label: step >= 2 ? { formatter: ({ value }) => `${Math.round(value * 100)}%` } : undefined,
-      },
+      // Step 3: the `score` axis exists only once a series uses it (an unused axis logs a
+      // warning); its formatter turns 0.8 into 80%.
+      ...(step >= 3
+        ? { score: { type: 'number', position: 'right', label: { formatter: ({ value }) => `${Math.round(value * 100)}%` } } }
+        : {}),
     },
     legend: { enabled: step >= 3, position: step >= 4 ? 'top' : 'bottom' },
   };
