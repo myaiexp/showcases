@@ -1,0 +1,400 @@
+{
+  "fetched": "2026-12-09T21:01:27.748Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/opentypejs/opentype.js",
+      "ref": "2.0.0",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "src",
+        "test/fonts/LICENSE",
+        "test/fonts/AbrilFatface-Regular.otf",
+        "test/fonts/CFF1SingleLinePaintTypeTEST.otf",
+        "test/fonts/Changa-Regular.ttf",
+        "test/fonts/Changa-VariableFont_wght.ttf",
+        "test/fonts/FiraSansMedium.woff",
+        "test/fonts/FiraSansOT-Medium.otf",
+        "test/fonts/Jomhuria-Regular.ttf",
+        "test/fonts/noto-emoji.ttf",
+        "test/fonts/Roboto-Black.ttf",
+        "test/fonts/Scheherazade-Bold.ttf",
+        "test/fonts/SourceSansPro-Regular.otf",
+        "test/fonts/sub5.ttf",
+        "test/fonts/TestCMAP14.otf",
+        "test/fonts/TestSVGgradientTransform.otf",
+        "test/fonts/TestSVGmultiGlyphs.otf",
+        "test/fonts/Vibur.woff",
+        "test/fonts/Zycon.ttf"
+      ],
+      "commit": "e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48"
+    }
+  ],
+  "files": {
+    "repo/LICENSE": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/LICENSE",
+      "sha256": "a5b87c9bc191e7f9c06b07bd7cbbed3ed846dfdb50e859484b2c245aa1ab2e61"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/README.md",
+      "sha256": "fda484e177abe827aa2e26c873801dfb5e5bc00b82e9dbdd3070ac906fd40c23"
+    },
+    "repo/src/bbox.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/bbox.mjs",
+      "sha256": "15f202cc297722761185551b292b7dc4eeca18b4cc43cda6c396dfeccd117d4c"
+    },
+    "repo/src/bidi.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/bidi.mjs",
+      "sha256": "7f6a4a816ca2881cdae44aebf8795233ef6954362c02701d38200aa23bcf4642"
+    },
+    "repo/src/char.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/char.mjs",
+      "sha256": "6ebed02a66a0dd6df3ba30ffd6f2bf189e0f171d00f147f2704d592e7dbe93e4"
+    },
+    "repo/src/check.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/check.mjs",
+      "sha256": "c59dd4296d03429482ba766919ad7fd8f69ed0171a3a08eb014612fea93f718c"
+    },
+    "repo/src/draw.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/draw.mjs",
+      "sha256": "1fa59d1dd9a3fde1e678edbdd600ccc895dfcd3f408af256286262116748c7be"
+    },
+    "repo/src/encoding.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/encoding.mjs",
+      "sha256": "5f317c55dc08c42df4538e3721f7ace1d1011fb8e4cb03df29e6f892f826c7e1"
+    },
+    "repo/src/features/applySubstitution.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/applySubstitution.mjs",
+      "sha256": "991368839ae63a222bf651460ed33a505c95e597569cf40880a9b70a2cb0c178"
+    },
+    "repo/src/features/arab/arabicPresentationForms.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/arab/arabicPresentationForms.mjs",
+      "sha256": "ed7c79cf74b3ba699ad30fc15e667bb4b4705cc4c8ae34e5777d0229126550fc"
+    },
+    "repo/src/features/arab/arabicRequiredLigatures.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/arab/arabicRequiredLigatures.mjs",
+      "sha256": "473ec68cbf25fe100c49a34ccd3153efadf73e91dbd9e592802c15f366e9dabb"
+    },
+    "repo/src/features/arab/contextCheck/arabicSentence.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/arab/contextCheck/arabicSentence.mjs",
+      "sha256": "5721e998fe2d60ffee3969aeb3bcddbc384634cffd403e8d675b49108fd53476"
+    },
+    "repo/src/features/arab/contextCheck/arabicWord.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/arab/contextCheck/arabicWord.mjs",
+      "sha256": "eb232bea55ba9dcff289f2aee5ba4149a80e53dff49d29854b0b97c59b1d82eb"
+    },
+    "repo/src/features/ccmp/ccmpReplacementLigatures.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/ccmp/ccmpReplacementLigatures.mjs",
+      "sha256": "ff1c9934764cbc586ce2f349a35d67fc46c8dc70f74d3764954ee7ef02df6259"
+    },
+    "repo/src/features/ccmp/contextCheck/ccmpReplacement.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/ccmp/contextCheck/ccmpReplacement.mjs",
+      "sha256": "12365fad6e00740bfc550ee1054ce57eca1dbf5c1dfe9fb617f07be88c3aab60"
+    },
+    "repo/src/features/featureQuery.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/featureQuery.mjs",
+      "sha256": "c02e45da7d3f1972bf107b81f6a4e0abeee45e6d07856fe5f1f9a53f4e36ddcd"
+    },
+    "repo/src/features/latn/contextCheck/latinWord.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/latn/contextCheck/latinWord.mjs",
+      "sha256": "8a28d4db67cbdcb0273d00ec23d21ef788ad9f5b42d64c26668c28a00f7472d3"
+    },
+    "repo/src/features/latn/latinLigatures.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/latn/latinLigatures.mjs",
+      "sha256": "27994c16b08033dc75b15b3f8d8a7d3ae9704048c73900b7583db049e6d034c2"
+    },
+    "repo/src/features/thai/contextCheck/thaiWord.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/thai/contextCheck/thaiWord.mjs",
+      "sha256": "da8a97cc122319d8f77f589ee899e67c0c0779e66cb912fb452be4734ce5bc8b"
+    },
+    "repo/src/features/thai/thaiGlyphComposition.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/thai/thaiGlyphComposition.mjs",
+      "sha256": "b1ceb521cd924259a330a603702515d5583262b23f7fcae572b5f3e978df72f8"
+    },
+    "repo/src/features/thai/thaiLigatures.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/thai/thaiLigatures.mjs",
+      "sha256": "4a6abd5c3bf79b896bde858e589f416b543f9f5846f35a565247059991b48188"
+    },
+    "repo/src/features/thai/thaiRequiredLigatures.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/thai/thaiRequiredLigatures.mjs",
+      "sha256": "ebec6b0007bc76ef40679ab9d03085674ece7714d6d62ef4cc57e228884e9b72"
+    },
+    "repo/src/features/unicode/contextCheck/variationSequenceCheck.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/unicode/contextCheck/variationSequenceCheck.mjs",
+      "sha256": "6a4f41c7130dcced99dc2eae1ad51be5b5dac557c5bf95ab64a4b5c91a98c226"
+    },
+    "repo/src/features/unicode/variationSequences.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/features/unicode/variationSequences.mjs",
+      "sha256": "e420fb0120569cdb060d7b2a042f92e7f7dd6057319ed3d8e46a92e8da6241cb"
+    },
+    "repo/src/font.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/font.mjs",
+      "sha256": "b33349e540013ec2343349525a91ea9523cb91f97836f0a467d982fe67dc4dce"
+    },
+    "repo/src/glyph.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/glyph.mjs",
+      "sha256": "5bee1b53133d58a101fed897539eb140d2f74517fa33f582db43cba0dc6a02fd"
+    },
+    "repo/src/glyphset.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/glyphset.mjs",
+      "sha256": "98616fd0e78142ba0af68cf132b3e52473d95a2dc6b5dd7a920cc00c6f88cdc2"
+    },
+    "repo/src/hintingtt.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/hintingtt.mjs",
+      "sha256": "807c703e304813311463d3d564d4c94872cd4bee727a753fe360959e25ee4909"
+    },
+    "repo/src/index.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/index.mjs",
+      "sha256": "fd169c6cea4af8444615bfb315b0833f7a5f69b2fcaeb38277329a9b602462de"
+    },
+    "repo/src/layers.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/layers.mjs",
+      "sha256": "ef6bcff43c4c0b08a8454939445cf4e9bf98f2d7070f42bca1cccbcd164ab363"
+    },
+    "repo/src/layout.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/layout.mjs",
+      "sha256": "724275578cf85e51b35fc857bc04e5d3f4caedd0b6fc165e3c3c145e3cb853bd"
+    },
+    "repo/src/opentype.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/opentype.mjs",
+      "sha256": "b9e1e4e0cd724e1dde4ba0d7bb152a7680d343f7a564bffbc8c8fc4930bff034"
+    },
+    "repo/src/palettes.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/palettes.mjs",
+      "sha256": "c881cfadd5580fb93aabc9fc2f01b106f67c8afa084ae5cd591f5507a10674b4"
+    },
+    "repo/src/parse.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/parse.mjs",
+      "sha256": "7abf754946800e0d33cb173548f057707c7cdde888508e167b3171d7739ca887"
+    },
+    "repo/src/path.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/path.mjs",
+      "sha256": "951bf1703623a7935290969db14563fc9df1df02163be0284a8551c7d23aabf5"
+    },
+    "repo/src/position.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/position.mjs",
+      "sha256": "cc24de79f19f17074593aa5b5129cb52fca49ca54da37da5fbf175d01badac43"
+    },
+    "repo/src/substitution.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/substitution.mjs",
+      "sha256": "909044cf56d7d52739619a85fbaeef955853056b45467283157ee8dd9fb4333e"
+    },
+    "repo/src/svgimages.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/svgimages.mjs",
+      "sha256": "b9ebb93061df5177c5a1d4bd51a82ab79439f365ad7cc19880d409e6d4a956cf"
+    },
+    "repo/src/table.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/table.mjs",
+      "sha256": "f1cc43ef1da8eb465eb81a61f4988ccfe4653e410f4fecfd9e0e40ac9ffdf33d"
+    },
+    "repo/src/tables/avar.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/avar.mjs",
+      "sha256": "21a2ecc08d32f69bfe1f02e6957b00811ff6364ad501aba8523b3b32998cf2c0"
+    },
+    "repo/src/tables/cff.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/cff.mjs",
+      "sha256": "e610951836c6de9d9dfce582f1e1807ca9fdf4b5bbffb49e8efe53f03ccbc652"
+    },
+    "repo/src/tables/cmap.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/cmap.mjs",
+      "sha256": "3530bc33d6a03df4c93e22484cc2a166870f3312c53ac9ae1bb5392ed3ee509a"
+    },
+    "repo/src/tables/colr.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/colr.mjs",
+      "sha256": "0cf7a8157f4c2523cba8b9be17e5008ac9864073c4546d0f6e4435b1a911a77d"
+    },
+    "repo/src/tables/cpal.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/cpal.mjs",
+      "sha256": "473c93cd91a6d1a2cb034951a40581a5d14cb19c7117362e3287a7f098fa3628"
+    },
+    "repo/src/tables/cvar.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/cvar.mjs",
+      "sha256": "b1fe9ab4c490cc9dc07ea3008be06affa151ff8bc39aa1c7ff7ae79ac60f176c"
+    },
+    "repo/src/tables/fvar.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/fvar.mjs",
+      "sha256": "2dc7fe6886e461ec8819bf3f926a2c664564d1c49432ed78561afd5baf47bd22"
+    },
+    "repo/src/tables/gasp.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/gasp.mjs",
+      "sha256": "1d2c8cb423e56a1d0ef1ad7e6801cdf7c3e3c7c999137c6d68c3a76b77e804d1"
+    },
+    "repo/src/tables/gdef.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/gdef.mjs",
+      "sha256": "2d704fec2958d9ef6197978bf9b7b7a9b8ba8c009a0a7b2eccf6eaad11d7edc8"
+    },
+    "repo/src/tables/glyf.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/glyf.mjs",
+      "sha256": "888bbb7dff8c63c06ed5931ed3bc31fbeac2f355bc795b07312669162638a8be"
+    },
+    "repo/src/tables/gpos.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/gpos.mjs",
+      "sha256": "a126052078d46b430ef16eed276772e54c99cf819d5439f8cee032d00ecb6663"
+    },
+    "repo/src/tables/gsub.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/gsub.mjs",
+      "sha256": "48461c5aa816d48438da81a2512dacdeeedeff1772a8bde7da1857c44e3018ed"
+    },
+    "repo/src/tables/gvar.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/gvar.mjs",
+      "sha256": "bbede5414719e272b76402988c5fb42f9258c6e6dde35383bfd14c331779bcfa"
+    },
+    "repo/src/tables/head.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/head.mjs",
+      "sha256": "88e48701d0219e04c66c63730606b37bb2d481177bf10e413760e2bdd10b8e36"
+    },
+    "repo/src/tables/hhea.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/hhea.mjs",
+      "sha256": "03e40f28442affd194d4ec38a56e286d37b15fc5baf31af3791047df6aee1ab2"
+    },
+    "repo/src/tables/hmtx.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/hmtx.mjs",
+      "sha256": "c9a53be66113969d749d10c3564374f0de03d42252b998d0cc5fc71ad3eb81ab"
+    },
+    "repo/src/tables/hvar.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/hvar.mjs",
+      "sha256": "20e09f8ab085196d78ea94272696a9d4cc1500efdeb372bc35e7eeee7c5a8074"
+    },
+    "repo/src/tables/kern.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/kern.mjs",
+      "sha256": "f66365d60babb5360316e9e2bd90246bbaf7e16813241836914a3f8ccf975607"
+    },
+    "repo/src/tables/loca.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/loca.mjs",
+      "sha256": "0a3bcc89ace1625581f6d4e4ddb0ed76360e0b09da838f20cdfad16d586e2f0b"
+    },
+    "repo/src/tables/ltag.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/ltag.mjs",
+      "sha256": "b84e6e486772bd67772dc7f91c42167011f290dcc072f409368d90eddc0a9f8b"
+    },
+    "repo/src/tables/maxp.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/maxp.mjs",
+      "sha256": "cc555c80792d2a3dd08f689d9554401721576465a6b48aecd736da8a15590e32"
+    },
+    "repo/src/tables/meta.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/meta.mjs",
+      "sha256": "d030c9b036dee67ae61221330eb0c4f092322035891b3d6664752f4d0064cc43"
+    },
+    "repo/src/tables/name.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/name.mjs",
+      "sha256": "ee99b01dba6bf9f8ad77f91d6e6cf86c13f9aa4f08c77d01548d32982b20b221"
+    },
+    "repo/src/tables/os2.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/os2.mjs",
+      "sha256": "ae0d681fc28c4a5f526169e37063c494ec3683b5acdaf7fd1a453d7388e539b1"
+    },
+    "repo/src/tables/post.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/post.mjs",
+      "sha256": "c58d35c21efe2a099762cd780efd54c3dcd6f463f0e231786e0280cadcc33e2e"
+    },
+    "repo/src/tables/sfnt.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/sfnt.mjs",
+      "sha256": "d4c0b2b9ee259682e37a435653b27566444eee4de38a88c85b313009c4998898"
+    },
+    "repo/src/tables/stat.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/stat.mjs",
+      "sha256": "84dc8081d4f14f01ec2757aaa5b47b42cee059dcf54239491b12afa6acc2720a"
+    },
+    "repo/src/tables/svg.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tables/svg.mjs",
+      "sha256": "7d485f98eaaa4431fb7ae3a3920f4811454aa01bc24d3790869fb0cccafbdc05"
+    },
+    "repo/src/tiny-inflate@1.0.3.esm.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tiny-inflate@1.0.3.esm.mjs",
+      "sha256": "961d49e9aa0b5823e235e5667e0384919291bfac9788f7aff2c72a515e3dc8f7"
+    },
+    "repo/src/tokenizer.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/tokenizer.mjs",
+      "sha256": "736aab3da7b9470d04d3f5ace46c9df3deb2a3a2ba8d54bc6ccef1ab11c95b86"
+    },
+    "repo/src/types.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/types.mjs",
+      "sha256": "216190af300d2c7fa5925ff43ffc4707717ba81b18c53764321d1a4cd5cc2f65"
+    },
+    "repo/src/util.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/util.mjs",
+      "sha256": "ed129a1d19c3d69b42a67210368421275470e6534ba77435e71478534f3dff68"
+    },
+    "repo/src/variation.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/variation.mjs",
+      "sha256": "38a54d0c2a0fa3d92aeb4a08623be0e006916f3c7bc5515f28e1bf6449eab71b"
+    },
+    "repo/src/variationprocessor.mjs": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/src/variationprocessor.mjs",
+      "sha256": "c43146b524d8b71a7522ce2ab4c53e1bc17aef714d920b074c1fa2e00de9af75"
+    },
+    "repo/test/fonts/AbrilFatface-Regular.otf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/AbrilFatface-Regular.otf",
+      "sha256": "f835ad819848c253507d32d8c538859874caf9caec5a1fedd1e43a170c167b6c"
+    },
+    "repo/test/fonts/CFF1SingleLinePaintTypeTEST.otf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/CFF1SingleLinePaintTypeTEST.otf",
+      "sha256": "a1c652400b5e01cd8ffe005f51b1cd81ed05e8cf00f55ea248fb05a9f27b167f"
+    },
+    "repo/test/fonts/Changa-Regular.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/Changa-Regular.ttf",
+      "sha256": "64efd0f9ef5de29f6ac8d20214b043e348ee86a19ec505a1777ef6593adddf98"
+    },
+    "repo/test/fonts/Changa-VariableFont_wght.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/Changa-VariableFont_wght.ttf",
+      "sha256": "e1de5d8d030eeadeccc99ebcf4292d82d9665b20d8fd9784d964552fea43f322"
+    },
+    "repo/test/fonts/FiraSansMedium.woff": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/FiraSansMedium.woff",
+      "sha256": "399f7a610a90a1537ba95506116b5b8af1d979c186ba448562ba6257a1ec8e84"
+    },
+    "repo/test/fonts/FiraSansOT-Medium.otf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/FiraSansOT-Medium.otf",
+      "sha256": "3fd52d9958c91e865b153dc87fb01368a9ba95fcb9fcd1ca89236ebf1c803acd"
+    },
+    "repo/test/fonts/Jomhuria-Regular.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/Jomhuria-Regular.ttf",
+      "sha256": "2556f9c027a883ba0dc23f4d561f2d7adcb821d4ef19eb1c28639e13cdfa408c"
+    },
+    "repo/test/fonts/LICENSE": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/LICENSE",
+      "sha256": "443a164e457d2cec3043f281400767e9021e29c03d201815ecac32997c05692e"
+    },
+    "repo/test/fonts/noto-emoji.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/noto-emoji.ttf",
+      "sha256": "be260679d6e414a6a9e5fb5dbaa2ae583244104179aeb9ebb91b6eb81f62f04d"
+    },
+    "repo/test/fonts/Roboto-Black.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/Roboto-Black.ttf",
+      "sha256": "3872e9b39760a1b59ac1e192633dbb3b58e595b4d423930ac7ded525e9ae25e0"
+    },
+    "repo/test/fonts/Scheherazade-Bold.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/Scheherazade-Bold.ttf",
+      "sha256": "62dde529b296df074efbf75b40a986e8ff82e997b98cec9ad7ab6795bb17a622"
+    },
+    "repo/test/fonts/SourceSansPro-Regular.otf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/SourceSansPro-Regular.otf",
+      "sha256": "2b92de018f47ad48c371f8ae1a5ace7c3031836c9b0144f34b81be9332cb5e5c"
+    },
+    "repo/test/fonts/sub5.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/sub5.ttf",
+      "sha256": "8005c767b5d158b255d83352c67a093faf38c3d68b5aae645732fb31e791d478"
+    },
+    "repo/test/fonts/TestCMAP14.otf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/TestCMAP14.otf",
+      "sha256": "fded5b7abfcf22c204f8956629cfa278e9295fddf77b772123a09f1a18b610da"
+    },
+    "repo/test/fonts/TestSVGgradientTransform.otf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/TestSVGgradientTransform.otf",
+      "sha256": "78a584eb302d8777cd7f1007521d70538b0013c9027cb50d7e93195e43136064"
+    },
+    "repo/test/fonts/TestSVGmultiGlyphs.otf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/TestSVGmultiGlyphs.otf",
+      "sha256": "59f006d381996cee4d616fc941d1e83e0fe7b48123886bf7353ad5e3a9477087"
+    },
+    "repo/test/fonts/Vibur.woff": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/Vibur.woff",
+      "sha256": "04388ccb3fef0ad75583d0e645f4dad41c435ecb0bec29752c7cdc937225324f"
+    },
+    "repo/test/fonts/Zycon.ttf": {
+      "url": "https://github.com/opentypejs/opentype.js/blob/e2eaedebfa6187c1b435a87e6b7b02e6f1ba1b48/test/fonts/Zycon.ttf",
+      "sha256": "5188939e66d3fd5b20eef5bb9b3e44d0ef73465a7cb9a2b74cd8af0abc8fe903"
+    }
+  }
+}

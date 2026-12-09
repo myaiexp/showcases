@@ -390,3 +390,15 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   literal `url:` strings, a `new Niivue` outside `stage.own` or without `...stage.options`, bare timers/rAF,
   listeners without a signal, saves outside a full-view button, and `registerLoader` (per instance:
   `nv.useLoader`). Check cards with `&keep=2` (Chrome's 1.2 GB cap holds only a few live NiiVue cards), or with `laxi screenshot` when caxi's Chrome has no WebGL. `addColormap` names are prefixed `nvg-` and `setGamma` is reset on dispose: both are page-wide.
+- opentype.js (`opentype.js` 2.0, Canvas 2D and SVG; no types shipped, so `packages/opentype-js/shared/opentype.d.ts`
+  declares them from the README and `src/`): build on `packages/opentype-js/shared/stage.ts` (`createStage`; traps in
+  `shared/traps.md`), which gives a DPR-scaled canvas, or an `<svg>` with `{ svg: true }`, and a light pane with `{ paper: true }`
+  for `drawPoints`/`drawMetrics`, whose colours are hard-coded for white. Import with `import * as opentype` (the ESM build has no
+  default export). Fonts are the opentype.js repo's own OFL/Apache test fonts, vendored with the docs and loaded with
+  `opentype.parse(await fontFile('…'))` (`shared/fonts.ts`, one fetch per file per page); colour (COLR/CPAL) fonts are built in
+  code (`shared/color-font.ts`), since none of the vendored fonts has those tables. `Font.prototype.defaultRenderOptions` is one
+  object for every font on the page: replace a font's copy, never write into it. `Font.getPath`/`Font.draw` ignore the `fill` option: set `path.fill` on the result. A crafted glyph needs an explicit `index`, and a
+  crafted font `kerningPairs = {}`. A `FontFace` made from `toArrayBuffer()` is named `otjs-…` and deleted on dispose.
+  `test/opentype-js-offline.test.ts` fails fetches outside `shared/fonts.ts`, URLs, `load()`/`loadSync()`/`download()`, bare
+  timers/rAF, listeners without a signal, `innerHTML`, unrevoked blob: urls, writes into `defaultRenderOptions` or any
+  prototype, a `FontFace` without `document.fonts.delete`, and file downloads outside a full-view button.
