@@ -28,7 +28,7 @@ const mount: Mount = async (el, ctx) => {
 
   stage.spin(nv);
   stage.every(1500, (i) => {
-    if (stage.preview) apply(0.5, [0, 0.5, 0.9][i % 3]!);
+    if (stage.preview) apply(0.15, [0, 0.5, 0.9][i % 3]!);
   });
 
   return stage.dispose;

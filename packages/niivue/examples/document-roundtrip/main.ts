@@ -2,6 +2,7 @@
 import { NVDocument, Niivue, SLICE_TYPE } from '@niivue/niivue';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
+import { mniLowRes } from '../../shared/lowres.ts';
 import { statMap } from '../../shared/volumes.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -11,7 +12,8 @@ const mount: Mount = async (el, ctx) => {
   const b = stage.own(new Niivue({ ...stage.options }));
   await a.attachToCanvas(canvasA!);
   await b.attachToCanvas(canvasB!);
-  await a.loadVolumes([{ ...(await statMap()), colormap: 'warm', cal_min: 2, cal_max: 7 }]);
+  // A 2 mm MNI152 under the t-map keeps the document a few megabytes.
+  await a.loadVolumes([{ ...(await mniLowRes()) }, { ...(await statMap()), colormap: 'warm', cal_min: 2, cal_max: 7 }]);
   a.setRenderAzimuthElevation(40, 20);
 
   // Export the left scene as data, rebuild a document from it, and load that into the right viewer.
@@ -21,14 +23,14 @@ const mount: Mount = async (el, ctx) => {
     stage.say('The right viewer now shows a copy of the left scene.');
   };
   const maps = ['warm', 'viridis', 'hot', 'plasma'];
-  stage.select('Left colormap', { options: maps.map((c) => ({ value: c, label: c })), onChange: (c) => a.setColormap(a.volumes[0]!.id, c) });
+  stage.select('Left colormap', { options: maps.map((c) => ({ value: c, label: c })), onChange: (c) => a.setColormap(a.volumes[1]!.id, c) });
   stage.button('Copy to right', { onClick: () => void copy() });
 
   if (stage.preview) {
     stage.spin(a);
     stage.after(600, () => void copy());
     stage.every(3000, (i) => {
-      a.setColormap(a.volumes[0]!.id, maps[(i + 1) % maps.length]!);
+      a.setColormap(a.volumes[1]!.id, maps[(i + 1) % maps.length]!);
       void copy();
     });
   }

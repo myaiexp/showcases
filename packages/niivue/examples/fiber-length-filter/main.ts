@@ -19,7 +19,8 @@ const mount: Mount = async (el, ctx) => {
 
   if (stage.preview) {
     stage.spin(nv, 20);
-    stage.every(600, (i) => minLength(((i % 24) / 24) * 160));
+    // The bundles run 100–150 mm, so the card sweeps up to 130 mm and starts again.
+    stage.every(600, (i) => minLength(((i % 14) / 14) * 130));
   }
   return stage.dispose;
 };

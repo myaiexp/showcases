@@ -94,16 +94,20 @@ export function sheppLogan(): Promise<FileRef> {
   });
 }
 
-/** Principal fibre direction and anisotropy at (x, y, z) mm inside the brain. */
-function fibre(x: number, y: number, z: number): [number, number, number, number] {
+/** Principal fibre direction at (x, y, z) mm: three bundles blended smoothly by distance. */
+function fibre(x: number, y: number, z: number): [number, number, number] {
+  const g = (d: number, w: number): number => Math.exp(-(d * d) / (2 * w * w));
   const ax = Math.abs(x);
-  // Corpus callosum: left-right fibres arching over the ventricles.
-  if (ax < 34 && y > -40 && y < 32 && z > 6 && z < 30) return [1, 0, ax / 60, 0.8];
-  // Corticospinal tract: superior-inferior fibres either side of the midline.
-  if (ax > 14 && ax < 34 && y > -34 && y < 2 && z > -30 && z < 60) return [0.1, 0.1, 1, 0.7];
-  // Cingulum and longitudinal fasciculi: anterior-posterior fibres.
-  if ((ax < 14 && z > 26 && z < 44) || (ax > 32 && ax < 44 && z > 0 && z < 30)) return [0, 1, 0.2, 0.65];
-  return [Math.sin(x / 9), Math.cos(y / 11), Math.sin(z / 13), 0.2];
+  // Corpus callosum: left-right fibres arching over the ventricles, strongest near the midline.
+  const cc = g(z - 18 - 0.004 * x * x, 9) * g(x, 38) * g(y + 4, 34);
+  // Corticospinal tracts: superior-inferior fibres either side of the midline.
+  const cst = g(ax - 24, 9) * g(y + 16, 16);
+  // Longitudinal fasciculi and cingulum: anterior-posterior fibres everywhere else.
+  const ap = 0.35 + g(ax - 38, 10) + g(ax - 6, 6) * g(z - 34, 8);
+  const v: [number, number, number] = [cc * 2.2 + 0.08, ap + 0.05 * Math.sin(z / 9), cst * 2 + 0.12 * Math.cos(y / 14)];
+  // Fibres arching over the top bend towards the vertex.
+  v[2] += cc * (x / 60) * Math.sign(x);
+  return v;
 }
 
 /** Fractional anisotropy (float32, 2 mm) and its principal eigenvector V1 (float32, 3 frames). */
@@ -126,10 +130,10 @@ function makeDti(): Promise<{ fa: FileRef; v1: FileRef }> {
           const [x, y, z] = voxToMM(MNI2MM.affine, i, j, k);
           const t1 = sampleMNI(mni, x, y, z);
           if (t1 < 30) continue;
-          const [dx, dy, dz, a] = fibre(x, y, z);
+          const [dx, dy, dz] = fibre(x, y, z);
           const len = Math.hypot(dx, dy, dz) || 1;
           // White matter (bright on T1) is anisotropic; grey matter much less so.
-          fa[n] = a * (t1 > 140 ? 1 : 0.35);
+          fa[n] = 0.08 + 0.72 * Math.min(1, Math.max(0, (t1 - 120) / 90));
           v1[n] = dx / len;
           v1[n + nvox] = dy / len;
           v1[n + 2 * nvox] = dz / len;

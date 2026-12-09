@@ -2,13 +2,15 @@
 import { Niivue, SLICE_TYPE } from '@niivue/niivue';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
+import { mniLowRes } from '../../shared/lowres.ts';
 import { statMap } from '../../shared/volumes.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Arrange the scene, then save: scene.nvd downloads.' });
   const nv = stage.own(new Niivue({ ...stage.options, sliceType: SLICE_TYPE.RENDER }));
   await nv.attachToCanvas(stage.canvas);
-  await nv.loadVolumes([{ ...(await statMap()), colormap: 'warm', cal_min: 2, cal_max: 7 }]);
+  // A 2 mm MNI152 under the t-map keeps the document a few megabytes.
+  await nv.loadVolumes([{ ...(await mniLowRes()) }, { ...(await statMap()), colormap: 'warm', cal_min: 2, cal_max: 7 }]);
   nv.setRenderAzimuthElevation(40, 20);
   stage.spin(nv);
 
