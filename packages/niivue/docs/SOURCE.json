@@ -1,0 +1,28 @@
+{
+  "license": "BSD-2-Clause (niivue repo LICENSE; the docs site is packages/docs in the same repo). mni152.nii.gz comes from niivue/niivue-demo-images (BSD-2-Clause; its README credits the ICBM 152 Nonlinear 2009 atlases), the sample image the docs load",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/niivue/niivue",
+      "ref": "@niivue/niivue-v0.69.0",
+      "paths": [
+        "LICENSE",
+        "packages/docs/docs/*.mdx",
+        "packages/niivue/README.md",
+        "packages/niivue/src",
+        "!packages/niivue/src/**/*.png",
+        "!packages/niivue/src/**/*.jpg"
+      ]
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/niivue/niivue-demo-images",
+      "ref": "33c87f134cb8c04f7a630d0385f6fea67de9ca85",
+      "paths": [
+        "README.md",
+        "mni152.nii.gz"
+      ]
+    }
+  ]
+}
