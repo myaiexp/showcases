@@ -156,6 +156,7 @@
     "@math.gl/core": "4.1.0",
     "@mermaid-js/layout-tidy-tree": "1.0.1",
     "@mermaid-js/mermaid-zenuml": "^1.0.1",
+    "@niivue/niivue": "0.69.0",
     "@observablehq/plot": "^0.6.19",
     "@paper-design/shaders": "0.0.82",
     "@penrose/core": "3.3.1",

@@ -1,0 +1,867 @@
+{
+  "fetched": "2026-12-09T04:06:26.304Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/niivue/niivue",
+      "ref": "@niivue/niivue-v0.69.0",
+      "paths": [
+        "LICENSE",
+        "packages/docs/docs/*.mdx",
+        "packages/niivue/README.md",
+        "packages/niivue/src",
+        "!packages/niivue/src/**/*.png",
+        "!packages/niivue/src/**/*.jpg"
+      ],
+      "commit": "53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c"
+    },
+    {
+      "kind": "git",
+      "repo": "https://github.com/niivue/niivue-demo-images",
+      "ref": "33c87f134cb8c04f7a630d0385f6fea67de9ca85",
+      "paths": [
+        "README.md",
+        "mni152.nii.gz"
+      ],
+      "commit": "33c87f134cb8c04f7a630d0385f6fea67de9ca85"
+    }
+  ],
+  "files": {
+    "repo/LICENSE": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/LICENSE",
+      "sha256": "604be23eceeef93996165e2cd46eefd4d713f98f1b4a5414ab109516dc1b30bf"
+    },
+    "repo/mni152.nii.gz": {
+      "url": "https://github.com/niivue/niivue-demo-images/blob/33c87f134cb8c04f7a630d0385f6fea67de9ca85/mni152.nii.gz",
+      "sha256": "dbbd4542823c1e2b12265c9b7e3cf959ee02ff7829bbf05cdcfbecc0013a00fa"
+    },
+    "repo/packages/docs/docs/atlas.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/atlas.mdx",
+      "sha256": "bbda36ca2d3f30673fb3a03f1d35c7c251658004602fa2a44eee5f1b2e96b276"
+    },
+    "repo/packages/docs/docs/bounds.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/bounds.mdx",
+      "sha256": "52daa0dbaedbd50f8c9e67f8efe0a89b892bc966390e7be549a11b65c24372c0"
+    },
+    "repo/packages/docs/docs/clip.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/clip.mdx",
+      "sha256": "cc8fd59f3b6edb06b87a5ec1d923b30ab5f3d32bb977ea10c7c2d6162101a931"
+    },
+    "repo/packages/docs/docs/colormaps.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/colormaps.mdx",
+      "sha256": "3c298f3c981daee208a85166eab587ca28b634a538666376768f7f7b0c4c2be7"
+    },
+    "repo/packages/docs/docs/colormaps2.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/colormaps2.mdx",
+      "sha256": "f6549b7f10a95929d18d6edd58f384a90db7037d0b2e927220c0aab3aef6a43e"
+    },
+    "repo/packages/docs/docs/contribute.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/contribute.mdx",
+      "sha256": "61c80b879e009fa79f15be4c0a0a5b5b98ed40367f5d8ed43f6940a32ea1cfca"
+    },
+    "repo/packages/docs/docs/ct.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/ct.mdx",
+      "sha256": "1f39f633b5d3a410a4914134681de2a9ffff280d55eec93a22ee867ab1255ed4"
+    },
+    "repo/packages/docs/docs/develop.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/develop.mdx",
+      "sha256": "0b48d6d20770471c35aea6bb684329cfd1da80666184d6b545516c92f79afb8c"
+    },
+    "repo/packages/docs/docs/dicom.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/dicom.mdx",
+      "sha256": "8516f39d0c11998a41e7c67283427c6769ac7fae52204294c0c86e0817ef9b73"
+    },
+    "repo/packages/docs/docs/drawing.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/drawing.mdx",
+      "sha256": "383cba3b2b9c2d08fb7be74518545696c176c4398b641d0a3a86511696bba0d9"
+    },
+    "repo/packages/docs/docs/events.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/events.mdx",
+      "sha256": "282d84721a2aea8b9a3731e7ccd93148197ddb662800251f58632f567e568e5f"
+    },
+    "repo/packages/docs/docs/fonts.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/fonts.mdx",
+      "sha256": "1bb01c50890889f1e250aff8c5975cb7e4b59decb7dc347bfb13237c15eb9c97"
+    },
+    "repo/packages/docs/docs/gestures.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/gestures.mdx",
+      "sha256": "b4ad3946c02c0a5f9ea3e2740afcedd6c27ba1bfff6f61314534c079aff7b3c0"
+    },
+    "repo/packages/docs/docs/index.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/index.mdx",
+      "sha256": "33c76c5d1e9c364f6f76585bcfd65572e46dbc8f9308ee2850e4e9d86d2313b1"
+    },
+    "repo/packages/docs/docs/layouts.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/layouts.mdx",
+      "sha256": "56ea80d59a0d0deee9f834919d63be335cef059aa05eab7684cf5560617fda61"
+    },
+    "repo/packages/docs/docs/loading.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/loading.mdx",
+      "sha256": "37bb56411568cf1ae213de734e440ad87305e5fa8657b6e8d52753b3c78877c2"
+    },
+    "repo/packages/docs/docs/mesh.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/mesh.mdx",
+      "sha256": "cf4f73dfa2d90eddc64a4a5ae5574381a840b5d8b89a038cb990e4787f18e548"
+    },
+    "repo/packages/docs/docs/options.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/options.mdx",
+      "sha256": "6e26d347071ddd963319744e0e7f84242466aae1a0b2f1a2472520d74aadc988"
+    },
+    "repo/packages/docs/docs/plugins.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/plugins.mdx",
+      "sha256": "f71055bbd07472176bb42755381bc741b9a35325157e361c36fd914e39aa55b7"
+    },
+    "repo/packages/docs/docs/registration.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/registration.mdx",
+      "sha256": "4e1159f25172f43a341a3036cbb80846c0366582b78425fa8a60cfe9ed73ebb1"
+    },
+    "repo/packages/docs/docs/syncing.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/syncing.mdx",
+      "sha256": "a104bc92a549eee36050990b6fa20b690a50ea11a8d057e6a946ff22c90d83e3"
+    },
+    "repo/packages/docs/docs/thresholding.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/thresholding.mdx",
+      "sha256": "9ca01ddae7a7ff7296b92ff7ba24df9da7caea4677dc4c7a4d346fe9098e2c2e"
+    },
+    "repo/packages/docs/docs/webgl.mdx": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/docs/docs/webgl.mdx",
+      "sha256": "6234d93711e8c14cce0728ff585d1955669c53f9ca7e0c712905aab8c0f1385f"
+    },
+    "repo/packages/niivue/README.md": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/README.md",
+      "sha256": "23b115a59de65ac6281fe8ea7c8b3a5aa8135f99c64627746b4b291765f09165"
+    },
+    "repo/packages/niivue/src/cmaps/_itksnap.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/_itksnap.json",
+      "sha256": "197085a097444fa42000f17e0b8e14dab86ef76df1492511758ef4b13684fcd8"
+    },
+    "repo/packages/niivue/src/cmaps/_slicer3d.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/_slicer3d.json",
+      "sha256": "dfd51b104e86361f680aa43fc172303e7d2adf38ace4e6d2cdf33c088e84c840"
+    },
+    "repo/packages/niivue/src/cmaps/actc.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/actc.json",
+      "sha256": "6739525913126851f8bc3eafb7907c5bcf351f325b264918af245c48155f672f"
+    },
+    "repo/packages/niivue/src/cmaps/afni_blues_inv.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/afni_blues_inv.json",
+      "sha256": "490d198951cc7cc4cece0aa16baf209b7a0d889f243719dec6e973ad770d817e"
+    },
+    "repo/packages/niivue/src/cmaps/afni_reds_inv.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/afni_reds_inv.json",
+      "sha256": "a004dc58998d758176b24dadd0cba0cc9f001d2f0e9407de93aadfd1d623211c"
+    },
+    "repo/packages/niivue/src/cmaps/batlow.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/batlow.json",
+      "sha256": "cb55df9b0bff6ba0a33b16ec71a466bc8003f874ca0ef76815164e5416746a28"
+    },
+    "repo/packages/niivue/src/cmaps/bcgwhw_dark.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/bcgwhw_dark.json",
+      "sha256": "b1c97733065d4ad2e00d5c4a3d75d71ffb36a929230637a797110f4e7be932a5"
+    },
+    "repo/packages/niivue/src/cmaps/bcgwhw.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/bcgwhw.json",
+      "sha256": "88535b811f19634d69e6f182c866f9a75f5b4ed6112e365a7a8ef7131efab9a2"
+    },
+    "repo/packages/niivue/src/cmaps/blue.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/blue.json",
+      "sha256": "573ca4d6b460b398fb9f7e51318e1cf035c6739ee209a02781e7ce1e94ec8da8"
+    },
+    "repo/packages/niivue/src/cmaps/blue2cyan.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/blue2cyan.json",
+      "sha256": "37cd6619ce067e6d278ae206c518784335f346415c647bcd532077e9a12dc57a"
+    },
+    "repo/packages/niivue/src/cmaps/blue2magenta.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/blue2magenta.json",
+      "sha256": "118db45a3dd8b2d0f7368d78e4073dd13f56a9b6adf8dbe40c288f54851bccd8"
+    },
+    "repo/packages/niivue/src/cmaps/blue2red.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/blue2red.json",
+      "sha256": "07468610d73d8390a5222d843ffe992a2bf9bab22111331e3b1579e655aadb7d"
+    },
+    "repo/packages/niivue/src/cmaps/bluegrn.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/bluegrn.json",
+      "sha256": "26414f3282a018918d34d80cca51d8f0ad67bc7b3dc96eac061c7dca149f83d2"
+    },
+    "repo/packages/niivue/src/cmaps/bone.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/bone.json",
+      "sha256": "e66e3b083c1e4e87b7a05483b2f1339e638ea009e00209f8c4c9f196da1793d7"
+    },
+    "repo/packages/niivue/src/cmaps/bronze.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/bronze.json",
+      "sha256": "ceaaecc0622d418020c9f70cce9e4579247bb944b72d5f5cd020fee81289127c"
+    },
+    "repo/packages/niivue/src/cmaps/cet_l17.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/cet_l17.json",
+      "sha256": "df5b356e86c8bd228ab59c1b17128f812e290a42b9ddb273e7cc856f14a95d08"
+    },
+    "repo/packages/niivue/src/cmaps/cividis.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/cividis.json",
+      "sha256": "4feaacd38861dbab889c8130abf12dd0e66a67e8b2a69ddd73392f945c5cd919"
+    },
+    "repo/packages/niivue/src/cmaps/cool.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/cool.json",
+      "sha256": "98d4c4bda842aff3b1028c03188d787eb6bb1fbd23be5196440c8265c77d42aa"
+    },
+    "repo/packages/niivue/src/cmaps/copper.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/copper.json",
+      "sha256": "3f512b237a3f5cf52fedb6e7df5d8a5f595fe9a921d11cb42d9d93ba88e9ea0f"
+    },
+    "repo/packages/niivue/src/cmaps/copper2.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/copper2.json",
+      "sha256": "702ea11b99d13dc830076fb470651c1a89f88d6073e19e9c281dd58aac4eff43"
+    },
+    "repo/packages/niivue/src/cmaps/ct_airways.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_airways.json",
+      "sha256": "b01a3f6596f7c1b3c2352af62e8c2f67e6aead6d3549ca4057d18803512aa107"
+    },
+    "repo/packages/niivue/src/cmaps/ct_artery.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_artery.json",
+      "sha256": "1917c385ad331dfa4a4f1d1adf1fa486dc57484a8ff1f15bd652a9242a74deec"
+    },
+    "repo/packages/niivue/src/cmaps/ct_bones.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_bones.json",
+      "sha256": "fd18f54a005316b0f668af3ad12263dd462f3bee33e7e6c01e63c6b7d02c0704"
+    },
+    "repo/packages/niivue/src/cmaps/ct_brain_gray.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_brain_gray.json",
+      "sha256": "3cc19a68a48e6acce327c20b2166bd5b5a28e1cc15d0afa2cf0a366b6b56d22b"
+    },
+    "repo/packages/niivue/src/cmaps/ct_brain.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_brain.json",
+      "sha256": "e3fd37242c86f5963fdacd4f251943af6962799d5287e326f6e2d4d043471a3e"
+    },
+    "repo/packages/niivue/src/cmaps/ct_cardiac.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_cardiac.json",
+      "sha256": "0ea8c839b8309003089d77182d45d5cdf6423a6ee6c0b2140439a9f577d2a713"
+    },
+    "repo/packages/niivue/src/cmaps/ct_head.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_head.json",
+      "sha256": "dad6d475afd5bec9e03f5a6a370394587febc54bcabf32e210080e0ea4d84be3"
+    },
+    "repo/packages/niivue/src/cmaps/ct_kidneys.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_kidneys.json",
+      "sha256": "dc878de5923523dc3d9f2f00154804bedfa7b395a4242b6597212651a90e0ee2"
+    },
+    "repo/packages/niivue/src/cmaps/ct_liver.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_liver.json",
+      "sha256": "4c9eaab75ecba4d9a2064623299c1ab34e4071028028dc1f24ed2aaa19d32fea"
+    },
+    "repo/packages/niivue/src/cmaps/ct_muscles.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_muscles.json",
+      "sha256": "498749fb24fdf1ac46a6872d41638d6f04ceb60078880cb8968bdf7f07e86121"
+    },
+    "repo/packages/niivue/src/cmaps/ct_scalp.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_scalp.json",
+      "sha256": "2e9b52989631d56d5dd80546e01e5227bcef977688a6f2ee11dc30bccceabd91"
+    },
+    "repo/packages/niivue/src/cmaps/ct_skull.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_skull.json",
+      "sha256": "6b93242ec9a4e78629eb8d03921f1a61347f4ffbf85d6fa96a7909ae422f8675"
+    },
+    "repo/packages/niivue/src/cmaps/ct_soft_tissue.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_soft_tissue.json",
+      "sha256": "e3fd37242c86f5963fdacd4f251943af6962799d5287e326f6e2d4d043471a3e"
+    },
+    "repo/packages/niivue/src/cmaps/ct_soft.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_soft.json",
+      "sha256": "9b378e1328511040cf87e1e476835edb31d594a391859c1c0908bc419aedcfa6"
+    },
+    "repo/packages/niivue/src/cmaps/ct_surface.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_surface.json",
+      "sha256": "d15d744550e028e3efc8f2ec208967bcf22237381862e8ae67a80b66194f96c7"
+    },
+    "repo/packages/niivue/src/cmaps/ct_vessels.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_vessels.json",
+      "sha256": "2a88a8c937eb969979293a40f1c87336aa995a30f38e435e14720f45427a7880"
+    },
+    "repo/packages/niivue/src/cmaps/ct_w_contrast.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ct_w_contrast.json",
+      "sha256": "a5ebaddfd357206f3ab679fa282a967c19fd1c28843a4f4f08b6b9d0f45ca3be"
+    },
+    "repo/packages/niivue/src/cmaps/cubehelix.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/cubehelix.json",
+      "sha256": "cda1d5cbf0c69bf8b5f26402bedd26304d18294fbbec9c7e843363276caca3dc"
+    },
+    "repo/packages/niivue/src/cmaps/electric_blue.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/electric_blue.json",
+      "sha256": "a0905548ba2aae05bc7da455d48aa2b663b03d3309e9a5919168f77bcddc8d6b"
+    },
+    "repo/packages/niivue/src/cmaps/freesurfer.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/freesurfer.json",
+      "sha256": "841bfe534fa6dc109ba7e45693315fc539ced3f8bc6e23cc40847ac802125fd4"
+    },
+    "repo/packages/niivue/src/cmaps/ge_color.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/ge_color.json",
+      "sha256": "0c7e4b10343e712eaf5c6b706d0ce133ef819436bbc687db390fc583f86e7c56"
+    },
+    "repo/packages/niivue/src/cmaps/gold.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/gold.json",
+      "sha256": "4cee9b22b4ef7efa13e7f90de2b4a9b416562682a774ef009e5cec903e2c3e54"
+    },
+    "repo/packages/niivue/src/cmaps/gray.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/gray.json",
+      "sha256": "b43801faa5fa84518103d516be695c912592a0267963029f400c97c91fb4f27e"
+    },
+    "repo/packages/niivue/src/cmaps/green.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/green.json",
+      "sha256": "caa4ab23dfdc2344c102ce5a81bc69154e497f852384505dfe6ef52276945da6"
+    },
+    "repo/packages/niivue/src/cmaps/green2cyan.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/green2cyan.json",
+      "sha256": "494372e9fc0b3405664a16ec7bc75489a98cd6df6f1e895abe955bfab12097d9"
+    },
+    "repo/packages/niivue/src/cmaps/green2orange.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/green2orange.json",
+      "sha256": "843709766e2f7e47cab2bca1a8f0a4d1e9948e16364b6992506d6053eaef01be"
+    },
+    "repo/packages/niivue/src/cmaps/hot.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/hot.json",
+      "sha256": "8614624ff8f711286394772eb5223e2cd931b3745c87db06e23ffed35d6c10ff"
+    },
+    "repo/packages/niivue/src/cmaps/hotiron.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/hotiron.json",
+      "sha256": "ba7900299cb4d05f6411699b1f29ae1104a616ab5d196a4b0371e9402604219c"
+    },
+    "repo/packages/niivue/src/cmaps/hsv.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/hsv.json",
+      "sha256": "f0442264fafb92c9cac8a94bce767a6aa818862bfe94da95681746ea3b7c3974"
+    },
+    "repo/packages/niivue/src/cmaps/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/index.ts",
+      "sha256": "33116e4d2907e227bffdc8198db5bb3cfd663e9543e6d122bb226eac09e8b8c7"
+    },
+    "repo/packages/niivue/src/cmaps/inferno.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/inferno.json",
+      "sha256": "1eaa1f403dadb62982f6c59710e32b6a3ebe2e9b9018ae8838e1a94105b5b045"
+    },
+    "repo/packages/niivue/src/cmaps/jet.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/jet.json",
+      "sha256": "9f2d4f51ff093546b56a4b1703b74fb3fe08c4ea8352ab28f55e91fa0e1a7598"
+    },
+    "repo/packages/niivue/src/cmaps/kry.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/kry.json",
+      "sha256": "7d1f04e8cd3b3fe0a91919121459963aafe56cba68a95bfbeaef98c7e3d7b187"
+    },
+    "repo/packages/niivue/src/cmaps/linspecer.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/linspecer.json",
+      "sha256": "bd5859dd707015ac46e3d34c70ac9e1bc95b2ad540fb67f34e705efeea5a7ef1"
+    },
+    "repo/packages/niivue/src/cmaps/lipari.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/lipari.json",
+      "sha256": "8614c5663f38711158aeb801be856c0af20410be358625c599f2a91bb1a13fd8"
+    },
+    "repo/packages/niivue/src/cmaps/magma.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/magma.json",
+      "sha256": "05d2842e603b65bdad930972b5718af19a1c419a541dd4a004b8895ec5619a99"
+    },
+    "repo/packages/niivue/src/cmaps/mako.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/mako.json",
+      "sha256": "5e9637b68f58a9b7521556daf9b280787cdca33d90879521fd3c58c63b499ce7"
+    },
+    "repo/packages/niivue/src/cmaps/navia.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/navia.json",
+      "sha256": "a87f64da04e2dc657d4cc7dff42f4fd004f19c3bce11dbfe5aa553c701fea16b"
+    },
+    "repo/packages/niivue/src/cmaps/nih.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/nih.json",
+      "sha256": "585545e05d0c68c3aeb69b2c0ecf407534a747e5b48e421f7c611f0a5131fac7"
+    },
+    "repo/packages/niivue/src/cmaps/plasma.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/plasma.json",
+      "sha256": "c1b773fa1561dd0aa90111e410378aa01c7d9a5e9de544bb45c508c03ead5f37"
+    },
+    "repo/packages/niivue/src/cmaps/random.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/random.json",
+      "sha256": "068147023b35873704867f913d65bae9c1ae250ee8f02c1624f4b055f48ba236"
+    },
+    "repo/packages/niivue/src/cmaps/red.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/red.json",
+      "sha256": "ff30563d688142fac48369ca115828e2afbe3c44537835920dab3b55a50d32eb"
+    },
+    "repo/packages/niivue/src/cmaps/redyell.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/redyell.json",
+      "sha256": "b5212533d132941a930614cf6281a8622edcb083b2c2d305b8bb0d211e2500ba"
+    },
+    "repo/packages/niivue/src/cmaps/rocket.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/rocket.json",
+      "sha256": "dc2ebddd8ca053f0c3a59f88aba7b5613af9e1812bf7ffae09232a1f6a933442"
+    },
+    "repo/packages/niivue/src/cmaps/roi_i256.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/roi_i256.json",
+      "sha256": "331dec6be4480b72e5a466a2707c2f6ae1179ccc788ee948fc1085d5fceb6b4e"
+    },
+    "repo/packages/niivue/src/cmaps/surface.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/surface.json",
+      "sha256": "8139f762e3d6d5e9106981fe0d7adcaa8c800df764d2db62d37adae909df3742"
+    },
+    "repo/packages/niivue/src/cmaps/thermal.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/thermal.json",
+      "sha256": "56f427eaf45d2fd6684f0605381208c8a9fed7bc8e83406c9f8f583c597c6088"
+    },
+    "repo/packages/niivue/src/cmaps/turbo.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/turbo.json",
+      "sha256": "c5bf527e4881adaadbbedb60fded13db3c239044ad87e361db874495c1f60cdf"
+    },
+    "repo/packages/niivue/src/cmaps/violet.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/violet.json",
+      "sha256": "c0d3bd65240fa225e8b64bc4965ee20bed64dff7ee5cd7d42d019be6db21f294"
+    },
+    "repo/packages/niivue/src/cmaps/viridis.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/viridis.json",
+      "sha256": "b1b251c9067908a73adbd056cf042f34595b8c5c4e8dcd8b5783bc74d540b9c1"
+    },
+    "repo/packages/niivue/src/cmaps/warm.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/warm.json",
+      "sha256": "000715ee4f3845e07de0ce87f400b2635ea4bb18bc8491c79339b5c2fdbedd00"
+    },
+    "repo/packages/niivue/src/cmaps/winter.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/winter.json",
+      "sha256": "8ed522886a36edf7117575d185dd30b29e5a3f4b63740c27796a9572687ae174"
+    },
+    "repo/packages/niivue/src/cmaps/x_rain.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/cmaps/x_rain.json",
+      "sha256": "d48774f6cde56abf4729b8cbc2ad84755e9deb794ff83a6ed25911956b0e1aaa"
+    },
+    "repo/packages/niivue/src/colortables.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/colortables.ts",
+      "sha256": "ea47e298bcb064a6b9ccdac56b27f089f63fb900daaf67b5c91df3e09ad863a7"
+    },
+    "repo/packages/niivue/src/drawing/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/drawing/index.ts",
+      "sha256": "7881b5edee596dc4e9f1705bcac36891029680c0e4d151bba53964278af42ab9"
+    },
+    "repo/packages/niivue/src/drawing/masks.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/drawing/masks.ts",
+      "sha256": "875e1575b60b1fb27597ac945052247a8c395c834b9119900f33aabcb8e34065"
+    },
+    "repo/packages/niivue/src/drawing/rle.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/drawing/rle.ts",
+      "sha256": "2c67b3292fd8314f5139fc42c061c50c5c698304546b196b47c04ec3361c16e9"
+    },
+    "repo/packages/niivue/src/drawing/undo.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/drawing/undo.ts",
+      "sha256": "b8028d76dca46b7724accf61f3d0940be7f52a268a454baa52894806370ec35a"
+    },
+    "repo/packages/niivue/src/events.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/events.ts",
+      "sha256": "011ff37c212752ee7e18397603ed29f83ddfc6508bc9d89607b39a0e33daeac2"
+    },
+    "repo/packages/niivue/src/fonts/Garamond.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/fonts/Garamond.json",
+      "sha256": "ba0ef0e1533443d6956bef4c4ed1e81d043cc7511842ceb74603e4c30bf43ae4"
+    },
+    "repo/packages/niivue/src/fonts/GaramondBold.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/fonts/GaramondBold.json",
+      "sha256": "0d646407406da1f9485bf6cb1dbe756d7a46ff90ba981e211e487cb0ea826bd9"
+    },
+    "repo/packages/niivue/src/fonts/Roboto-Regular.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/fonts/Roboto-Regular.json",
+      "sha256": "e9127f640d24d0838ecf24c902dd8683f5dc08a8ef3ad52b751282fa790ab25e"
+    },
+    "repo/packages/niivue/src/fonts/Ubuntu.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/fonts/Ubuntu.json",
+      "sha256": "4d5dbf82bafbc78683554127985f6ca0fb4c4c99e786477b2a5ba847e338b518"
+    },
+    "repo/packages/niivue/src/fonts/UbuntuBold.json": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/fonts/UbuntuBold.json",
+      "sha256": "fc117a18bb7d5e6d218c1f3b5fa7b94dc522e12be3e6fbe042e1d2f6e8189419"
+    },
+    "repo/packages/niivue/src/index_histo.html": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/index_histo.html",
+      "sha256": "1c130a3e9f3e0cb8fa88a4e4607a20d6d3582bd18a3497cea04b58b47b41dde8"
+    },
+    "repo/packages/niivue/src/index_magic.html": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/index_magic.html",
+      "sha256": "e2ab899ab31a0af0b0d3c4109b718e3edd890e67055fd3f716efabd72284d791"
+    },
+    "repo/packages/niivue/src/index_zarr_viewer.html": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/index_zarr_viewer.html",
+      "sha256": "d7134dd39cc7508a129d0fbf9a44d028eda9bd9679903d9515f66a13c7095754"
+    },
+    "repo/packages/niivue/src/index.html": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/index.html",
+      "sha256": "fc4b4bc2f59192fd759a8225520ae7cef99e519d8dac4430351dc5039669709b"
+    },
+    "repo/packages/niivue/src/logger.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/logger.ts",
+      "sha256": "4010ea76dbc2e2557477b0ee60087ca5854b42c8e524a764423402a3354e0139"
+    },
+    "repo/packages/niivue/src/niivue-object3D.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue-object3D.ts",
+      "sha256": "cc0723054acc4c7e933485177c271b9bb06ccb5185161f5c538cba435913a899"
+    },
+    "repo/packages/niivue/src/niivue.css": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue.css",
+      "sha256": "7adcde7ff8e198b1d4239e8bb64e2cde6409e2389d5d31893b5e92e05f4fda37"
+    },
+    "repo/packages/niivue/src/niivue/core/CoordinateTransform.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/core/CoordinateTransform.ts",
+      "sha256": "6c7907359adacd2960f736ce590aae2179c2665e97043e9ab81016bf310092c0"
+    },
+    "repo/packages/niivue/src/niivue/core/gl.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/core/gl.ts",
+      "sha256": "1ffe594b1c34473a115211bafd9e4da552fc521d78fe4796678403dda6af33a6"
+    },
+    "repo/packages/niivue/src/niivue/core/README.md": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/core/README.md",
+      "sha256": "0c97c4cf9897debd76379b300e8f73c97a91bdc24b47d30cfab3e4bed11f6931"
+    },
+    "repo/packages/niivue/src/niivue/core/ShaderManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/core/ShaderManager.ts",
+      "sha256": "b32b0f96f02632b53f838e515cfa7f9d2081cb557bd1951803c15809657ab17b"
+    },
+    "repo/packages/niivue/src/niivue/data/ConnectomeManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/ConnectomeManager.ts",
+      "sha256": "45110da8b32cf30723ff51007143701876497c211aa4471089e38ab654b57ac7"
+    },
+    "repo/packages/niivue/src/niivue/data/FileLoader.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/FileLoader.ts",
+      "sha256": "8cd2825d1b5243c38b4f42ddca70ac0d40e93b4ff47ab46965bb047ddaf6cfa6"
+    },
+    "repo/packages/niivue/src/niivue/data/MeshManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/MeshManager.ts",
+      "sha256": "69073ffd5652b399454ecbc5b4d5a8fdbdcde07d11452149d5bd0f57dc94612a"
+    },
+    "repo/packages/niivue/src/niivue/data/VolumeColormap.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/VolumeColormap.ts",
+      "sha256": "9254de6065acbfda36c6a9ee181bc79945a7098106b361cad6234e1fe2d18f45"
+    },
+    "repo/packages/niivue/src/niivue/data/VolumeLayerRenderer.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/VolumeLayerRenderer.ts",
+      "sha256": "f5ec3a39485f9d4f8b5fef36081a17fbac6f188e7c70dcd91a04ff10b0e31b04"
+    },
+    "repo/packages/niivue/src/niivue/data/VolumeManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/VolumeManager.ts",
+      "sha256": "c397557ed4f61c472bba8062d83269b8fe108c9adf2ba72fd0664f632e5b497d"
+    },
+    "repo/packages/niivue/src/niivue/data/VolumeModulation.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/VolumeModulation.ts",
+      "sha256": "049a7d2d100239cd7888c71a42fd132b6093d238dcf91eaa92a79c06018b9673"
+    },
+    "repo/packages/niivue/src/niivue/data/VolumeTexture.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/data/VolumeTexture.ts",
+      "sha256": "c26ecd824f82751971bfacacbe26856969493e15ad3f10102d8d18f74db84303"
+    },
+    "repo/packages/niivue/src/niivue/descriptives.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/descriptives.ts",
+      "sha256": "7521661e37adcbcee0de59271fb7e39c60c45618fbc42ff9fb01cf0af435ab59"
+    },
+    "repo/packages/niivue/src/niivue/drawing/DrawingManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/drawing/DrawingManager.ts",
+      "sha256": "0636cdfa10d1e0c98a78901e9f18b62064ee37d630d8d84b8ce82db499acb49b"
+    },
+    "repo/packages/niivue/src/niivue/drawing/FloodFillTool.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/drawing/FloodFillTool.ts",
+      "sha256": "998308f373ad8dbd791ef7904f434edd8aadbe2dae144f5891276f9848b69987"
+    },
+    "repo/packages/niivue/src/niivue/drawing/PenTool.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/drawing/PenTool.ts",
+      "sha256": "5c54f8191f9d4e650ce604963b8acfa24a58f8dab4c87ef3aecd277a3be59bba"
+    },
+    "repo/packages/niivue/src/niivue/drawing/ShapeTool.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/drawing/ShapeTool.ts",
+      "sha256": "b1e2aa5e47803bdd2d1489e9b4f47d481dfffd5a26766ee3843b50d6885a95e2"
+    },
+    "repo/packages/niivue/src/niivue/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/index.ts",
+      "sha256": "ccd2b2532c38015c35a9a55ab2fef9870dc9ce921cf29c17cf1491ef7a644fb4"
+    },
+    "repo/packages/niivue/src/niivue/interaction/DragModeManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/DragModeManager.ts",
+      "sha256": "c7d3afa11822d2a56365652a0b075d832acfd062cb2520060d07d190e05dbb89"
+    },
+    "repo/packages/niivue/src/niivue/interaction/DropHandler.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/DropHandler.ts",
+      "sha256": "6fd08aa8706ba3b44f4a7f200d340e1b22fe4750690183d04ed228c33027c06c"
+    },
+    "repo/packages/niivue/src/niivue/interaction/EventController.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/EventController.ts",
+      "sha256": "4ef2b22e3da6eeb65d409f91e725bc9ce72c7613b18d94bd550cd548c5c0b6b8"
+    },
+    "repo/packages/niivue/src/niivue/interaction/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/index.ts",
+      "sha256": "0c589561fe2af72b612640e621c077ea496dc846d116d1378692472b709ec60e"
+    },
+    "repo/packages/niivue/src/niivue/interaction/KeyboardController.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/KeyboardController.ts",
+      "sha256": "c36bd6593f655bc6715ad39f5eebdd4207a3afcfde1bd4643205827c010a680b"
+    },
+    "repo/packages/niivue/src/niivue/interaction/MouseController.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/MouseController.ts",
+      "sha256": "4dde6146bc547a33cae04ae484a9e60fa68410f0aa9b0dd17441ed4f896d9743"
+    },
+    "repo/packages/niivue/src/niivue/interaction/TouchController.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/TouchController.ts",
+      "sha256": "f77b501937d0c72dba7c4ae504e673e5e8d44bc41f25624ee44a1ccd5d0bcfab"
+    },
+    "repo/packages/niivue/src/niivue/interaction/WheelController.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/interaction/WheelController.ts",
+      "sha256": "ee8d543c8ef2c765294e8243a4cb65af09622681473eb8a48c20f6f8b36d669e"
+    },
+    "repo/packages/niivue/src/niivue/navigation/CameraController.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/navigation/CameraController.ts",
+      "sha256": "ba55858300c5b1847f2692d09704a3e358c4cf9795343ab86683344d72df599b"
+    },
+    "repo/packages/niivue/src/niivue/navigation/ClipPlaneManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/navigation/ClipPlaneManager.ts",
+      "sha256": "c40ca1aa7a6a8f0e133de3b07e3ff56d8cef6770ec8982943721a4fdc78e83f1"
+    },
+    "repo/packages/niivue/src/niivue/navigation/LayoutManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/navigation/LayoutManager.ts",
+      "sha256": "905a8b30961dfac70c5b2718b6ce09d72af6bb425ae1115ada40a9aa124d4ce1"
+    },
+    "repo/packages/niivue/src/niivue/navigation/SliceNavigation.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/navigation/SliceNavigation.ts",
+      "sha256": "5fd93d4aeceaad3c51917ea46dad1ea8a2cd05fb45d765bc580a96149c06f6c9"
+    },
+    "repo/packages/niivue/src/niivue/processing/ImageProcessing.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/processing/ImageProcessing.ts",
+      "sha256": "64bca74b3ba8222fd33ea8c2ba678e02a22f775393cbfdd09453663e4d292925"
+    },
+    "repo/packages/niivue/src/niivue/rendering/MeshRenderer.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/rendering/MeshRenderer.ts",
+      "sha256": "f4c38ca445236bc738770e732529df72f511fa5183c699a59f22023c7b2d45de"
+    },
+    "repo/packages/niivue/src/niivue/rendering/SceneRenderer.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/rendering/SceneRenderer.ts",
+      "sha256": "5249bd8a4210f41c0a9e8c0fc802fffa7e0497398dc12613341293c5fbde5f15"
+    },
+    "repo/packages/niivue/src/niivue/rendering/SliceRenderer.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/rendering/SliceRenderer.ts",
+      "sha256": "7f9360cf00971f6b6b8203358b081fe5afeea1838c9a03ce25a504f62e0e8903"
+    },
+    "repo/packages/niivue/src/niivue/rendering/UIElementRenderer.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/rendering/UIElementRenderer.ts",
+      "sha256": "6aafafdd57da7efae69fe83abdecacafca88ae4b675f989126c91297a1b5b61d"
+    },
+    "repo/packages/niivue/src/niivue/rendering/VolumeRenderer.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/rendering/VolumeRenderer.ts",
+      "sha256": "8a2536a796eae492fc95ea1ae5370c1f1bc7f5984e3a23acba3fdab932dcf982"
+    },
+    "repo/packages/niivue/src/niivue/texture-constants.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/niivue/texture-constants.ts",
+      "sha256": "9a4005c56eac1d251ae5473952b6b9a8b33b5d6e469ac92d01c027101130f875"
+    },
+    "repo/packages/niivue/src/nvconnectome.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvconnectome.ts",
+      "sha256": "93e321859314b9c435dfedda4c4b78888bb598a777ba8e3a8dc05e51374afd15"
+    },
+    "repo/packages/niivue/src/nvdocument.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvdocument.ts",
+      "sha256": "c9c9ba7b2c799cd016885e99484bd900a56e90fe0683ff7a25fd94d9b71f02b4"
+    },
+    "repo/packages/niivue/src/nvimage/AffineProcessor.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/AffineProcessor.ts",
+      "sha256": "7c7a7716268d95b3e22f47be54ec50ba509e6fe74928ffd286f55caa14ac7ec3"
+    },
+    "repo/packages/niivue/src/nvimage/affineUtils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/affineUtils.ts",
+      "sha256": "e798a61c7aef1434a7d42ced85fe21f3e41778fc4ce85c4ef6f8ceff125c1ec9"
+    },
+    "repo/packages/niivue/src/nvimage/ColormapManager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ColormapManager.ts",
+      "sha256": "00e5982f202360799c5e613a1a8f3d0a13bacc606adb2893b271a3ecb5c766de"
+    },
+    "repo/packages/niivue/src/nvimage/CoordinateTransform.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/CoordinateTransform.ts",
+      "sha256": "f2f20beee7e7a6afa99e1fe191361dc46f15df7800de4701a15027ba5057fb39"
+    },
+    "repo/packages/niivue/src/nvimage/ImageDataProcessor.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageDataProcessor.ts",
+      "sha256": "4b11d069856ed79c5d0dd19dafbbeac476cfd1cd617d870db2099bcf02cc3a02"
+    },
+    "repo/packages/niivue/src/nvimage/ImageFactory.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageFactory.ts",
+      "sha256": "2f29810238873df8a279500e31a1cd110910026297e4073436b5479ea4c18ba3"
+    },
+    "repo/packages/niivue/src/nvimage/ImageMetadata.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageMetadata.ts",
+      "sha256": "5b686e7b515f22ce40151591209b5f098ff4117af0a50f712b74d48d934c3e74"
+    },
+    "repo/packages/niivue/src/nvimage/ImageOrientation.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageOrientation.ts",
+      "sha256": "8e57cbc1a53dc3c0d9ccb020d757eeaab23e5fbd7a44f90d3b9120530b55ce82"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/afni.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/afni.ts",
+      "sha256": "c2c704b39dc1b5691d4efb58c2fa83c57a9242e39b8c2dd6734688ced3f7ec5a"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/brainvoyager.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/brainvoyager.ts",
+      "sha256": "e2ac017552d0e87d8647954d70aa1716bfa301dc6f4cabf56013ac94e804c0d4"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/dsistudio.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/dsistudio.ts",
+      "sha256": "caa463142a2f556f0e962e19588627b498157076d2c4a6b9408650a51c60dc55"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/ecat.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/ecat.ts",
+      "sha256": "5d255eb4e31c8b0b31cc270a0f753d966bccf3b74dd78ee9ed8ad3497a280038"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/image.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/image.ts",
+      "sha256": "a17b6e689e2280b54732039d5f24da6c71be55e0d8089348bddf1a93610f1625"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/index.ts",
+      "sha256": "e70cd44d9e304d1a9fc283cbac2479b60cc00d59e4248525bf25bb159523d77e"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/itk.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/itk.ts",
+      "sha256": "b2ea38b90a567580a23156085d4a1e3519f398ee3e4dafa687e39979affedbce"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/mgh.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/mgh.ts",
+      "sha256": "57802c5a59d57c6bccb0d8352634b293ed079ee20e2e9189f3fc70d397a17139"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/mrtrix.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/mrtrix.ts",
+      "sha256": "7a119e25055907281d6fcfa3beeee36e377f84151375dc4a69a7503e0cf1d494"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/nii.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/nii.ts",
+      "sha256": "23dfdd367f1ef0e33307c872811e9752bd87c22297a70b132a2f52ecdafdcb39"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/nrrd.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/nrrd.ts",
+      "sha256": "18008c8bdf01322229d83f9b85a92b5f488bb79f044e9d8e67935728449950c8"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/numpy.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/numpy.ts",
+      "sha256": "882a4651283fe0797a8fe28dfd2c6e188d097172ec725a52452678c300b9221a"
+    },
+    "repo/packages/niivue/src/nvimage/ImageReaders/zarr.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageReaders/zarr.ts",
+      "sha256": "a16a83f3c907a957e2c7fc2e93b846c4c64149735abf4aa98ae23a8d99aa273e"
+    },
+    "repo/packages/niivue/src/nvimage/ImageWriter.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ImageWriter.ts",
+      "sha256": "228d49415fc9a05a78aec5a0a6ab050c7cb98767c993f6139dcedd0516d10000"
+    },
+    "repo/packages/niivue/src/nvimage/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/index.ts",
+      "sha256": "0575fc01cbb18a9a1d7382c7fda331203bd0d339843688c1eb7935b341e2c1dc"
+    },
+    "repo/packages/niivue/src/nvimage/IntensityCalibration.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/IntensityCalibration.ts",
+      "sha256": "c9db1ce37a7d551e44fd251576b8535610f624a4439ef567a015f1b9d1c12f6b"
+    },
+    "repo/packages/niivue/src/nvimage/RenderingUtils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/RenderingUtils.ts",
+      "sha256": "8fd721a961647b268c64b13f38493d8f4a2d5a4292dea6b66fab75107e61f6ea"
+    },
+    "repo/packages/niivue/src/nvimage/StreamingLoader.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/StreamingLoader.ts",
+      "sha256": "d527b17770e6a33cdacdbbb885573710cd111ede2ec6703480f9ee70337e2b6a"
+    },
+    "repo/packages/niivue/src/nvimage/TensorProcessing.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/TensorProcessing.ts",
+      "sha256": "95a734a2ffbe4b56a3735b8622219064f4d7264375b80d3ee7220da5b12fe8b3"
+    },
+    "repo/packages/niivue/src/nvimage/utils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/utils.ts",
+      "sha256": "37d1c12cd459286642e65b38900eac7e18a6efb1afe2794a217efdf701e3eb39"
+    },
+    "repo/packages/niivue/src/nvimage/VolumeUtils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/VolumeUtils.ts",
+      "sha256": "78716fdc646ce46abff2470c7d1943e6ebb3f42be2b2ed7b1ada6bfac8cc500e"
+    },
+    "repo/packages/niivue/src/nvimage/zarr/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/zarr/index.ts",
+      "sha256": "0ef941499f15510af4f2e4c35c208831c2be234ede4b647382f572b84cd68912"
+    },
+    "repo/packages/niivue/src/nvimage/zarr/NVZarrHelper.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/zarr/NVZarrHelper.ts",
+      "sha256": "befc220b44d7c59603f5a24603474db180ad61245e35ec359aecec8182e968a0"
+    },
+    "repo/packages/niivue/src/nvimage/zarr/ZarrChunkCache.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/zarr/ZarrChunkCache.ts",
+      "sha256": "76027fa7736721890d8a758486b6e3eb078d922e6ceb2c5ac0458c5baccc87c2"
+    },
+    "repo/packages/niivue/src/nvimage/zarr/ZarrChunkClient.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/zarr/ZarrChunkClient.ts",
+      "sha256": "36612d1704c8a880441d5d9fed397ae77010af1560a108e7cff3471a317c17d6"
+    },
+    "repo/packages/niivue/src/nvimage/ZarrProcessor.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvimage/ZarrProcessor.ts",
+      "sha256": "3678b360771530dc856be01573ceed4f881a5cf65984a8db5ab786841144547a"
+    },
+    "repo/packages/niivue/src/nvlabel.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvlabel.ts",
+      "sha256": "ee7a44ad87b212f67563a21259ea1dd56dea61e5cf45ec463cd81999e3a287eb"
+    },
+    "repo/packages/niivue/src/nvmesh-loaders.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvmesh-loaders.ts",
+      "sha256": "9940593ad0d4cc5506ac141d37086a0b8bafd018ebbf7998ec825d30b0803ac3"
+    },
+    "repo/packages/niivue/src/nvmesh-types.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvmesh-types.ts",
+      "sha256": "6f113925629f35dbd8c23604aa52c17d24f9c9ae5fd619c6a3d3b6f7234d070d"
+    },
+    "repo/packages/niivue/src/nvmesh-utilities.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvmesh-utilities.ts",
+      "sha256": "56cfdcf60e298699428cb0b33c09274b33689805c1a4b4ea5825085535acf4c7"
+    },
+    "repo/packages/niivue/src/nvmesh.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvmesh.ts",
+      "sha256": "f18e1612d58ea1a045a4da0df03d89f41839237aab35bdf956531f2d0f2bd787"
+    },
+    "repo/packages/niivue/src/nvserializer.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvserializer.ts",
+      "sha256": "268f254d7cfe63245df7cbe5479b15cb534a0194b30ce3188798826aedca004a"
+    },
+    "repo/packages/niivue/src/nvutilities.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/nvutilities.ts",
+      "sha256": "5a3f4c4c9bbaa98ff43c6a25ae7df8e5c7ebbe99a626a7af8b82fd7fa2e975c0"
+    },
+    "repo/packages/niivue/src/orientCube.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/orientCube.ts",
+      "sha256": "3301413b01843041ee1544c9ab08b07d8b547665815846f18f55bfeeaedeee73"
+    },
+    "repo/packages/niivue/src/shader-srcs.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/shader-srcs.ts",
+      "sha256": "a9f0e3f0606276dd58d29e4307c5c5ebbaa1e342cfea0039a258ef8ebdafdc66"
+    },
+    "repo/packages/niivue/src/shader.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/shader.ts",
+      "sha256": "8fee406555e20a94b3bd61128fc4079b058965ab4f14fc054fa779d9e239f2a0"
+    },
+    "repo/packages/niivue/src/types.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/types.ts",
+      "sha256": "6d551d265213b281366ac961e96847fe7178044fc2371627445a22f6cc453a20"
+    },
+    "repo/packages/niivue/src/utils/file-utils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/utils/file-utils.ts",
+      "sha256": "9c719e752477c8012d053b36245765a9dbdbe07393f49dd0242af1492dd0feec"
+    },
+    "repo/packages/niivue/src/utils/image-utils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/utils/image-utils.ts",
+      "sha256": "a7dfec1b44c85bc2ed21fff7f8eb12475094f4170cb54506632263a36c300e03"
+    },
+    "repo/packages/niivue/src/utils/index.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/utils/index.ts",
+      "sha256": "26dde141b457143eadd0e67fdbbe5c1aa299601f040f570303e31745a3a069d1"
+    },
+    "repo/packages/niivue/src/utils/legacy-migrate.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/utils/legacy-migrate.ts",
+      "sha256": "4f3951106fbc6dc2898eb8a621e51bcd7af1834bb331b63a90cbc646f506f962"
+    },
+    "repo/packages/niivue/src/utils/math-utils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/utils/math-utils.ts",
+      "sha256": "6b7578cd6c0cd8dcf74d120347f8f06e39204fa537af0f7b485d3e8ba480aa3f"
+    },
+    "repo/packages/niivue/src/utils/nice.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/utils/nice.ts",
+      "sha256": "c0b8ff4e588ae0810f1f59906e5ee3b200a6cb1b2e17fd4689c991c8d60e5c67"
+    },
+    "repo/packages/niivue/src/utils/webgl-utils.ts": {
+      "url": "https://github.com/niivue/niivue/blob/53d450fe2e43c40c0d4ad6a2d8dc08ee37575f8c/packages/niivue/src/utils/webgl-utils.ts",
+      "sha256": "771048796045d4d949f7dbe59544f0ef5cb1f938f90296f01f7de7deb595bd2b"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/niivue/niivue-demo-images/blob/33c87f134cb8c04f7a630d0385f6fea67de9ca85/README.md",
+      "sha256": "c570a61744910f12d6174f7428a518f3ee1d38b0bccbb77edeca3b138b220940"
+    }
+  }
+}
