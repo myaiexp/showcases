@@ -1,0 +1,34 @@
+{
+  "license": "MIT (opentype.js repo LICENSE; the README is the whole docs and src/ is the library the README describes). The fonts are the repo's test fonts, licensed per test/fonts/LICENSE: SIL OFL 1.1, Roboto Apache-2.0. OpenMoji (CC BY-SA) and the fonts that file lists no licence for are left out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/opentypejs/opentype.js",
+      "ref": "2.0.0",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "src",
+        "test/fonts/LICENSE",
+        "test/fonts/AbrilFatface-Regular.otf",
+        "test/fonts/CFF1SingleLinePaintTypeTEST.otf",
+        "test/fonts/Changa-Regular.ttf",
+        "test/fonts/Changa-VariableFont_wght.ttf",
+        "test/fonts/FiraSansMedium.woff",
+        "test/fonts/FiraSansOT-Medium.otf",
+        "test/fonts/Jomhuria-Regular.ttf",
+        "test/fonts/noto-emoji.ttf",
+        "test/fonts/Roboto-Black.ttf",
+        "test/fonts/Scheherazade-Bold.ttf",
+        "test/fonts/SourceSansPro-Regular.otf",
+        "test/fonts/sub5.ttf",
+        "test/fonts/TestCMAP14.otf",
+        "test/fonts/TestSVGgradientTransform.otf",
+        "test/fonts/TestSVGmultiGlyphs.otf",
+        "test/fonts/Vibur.woff",
+        "test/fonts/Zycon.ttf"
+      ]
+    }
+  ]
+}
