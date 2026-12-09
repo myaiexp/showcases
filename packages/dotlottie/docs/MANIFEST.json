@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-11-29T00:51:10.133Z",
+  "fetched": "2026-12-08T22:53:05.177Z",
   "sources": [
     {
       "kind": "pages",
@@ -67,127 +67,127 @@
   "files": {
     "pages/docs-lottiefiles-com/en/format-md.md": {
       "url": "https://docs.lottiefiles.com/en/format.md",
-      "sha256": "75102627315a27b8e5c82a1ad1e31ee81859fb0cd871fd000be90bd1db0d839a"
+      "sha256": "8b188a82a8284cc6575a78effefa59be121f5d73ae656eef648d98d4ee992ddf"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie.md",
-      "sha256": "e7e16714d383b89d9973f8eeafab9385520673ad9545a2289bc69278978d6b2e"
+      "sha256": "aa61fcd0818f56acc6be1e85c3e76f11c3260890c24cef51ffd0ac715143fb60"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity.md",
-      "sha256": "e5f1109b1a0fe8bf9b76e589630b7f496caa730d1f090a34de4e23e644153443"
+      "sha256": "8a5087abe18d869ff608c16327076125a023e056c89d094f09a88ef1d7a1ee49"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/state-machines-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines.md",
-      "sha256": "585ff5c761087597ec1abc500cfdf300ced8b88439cfbce589ff5d55b4557469"
+      "sha256": "1819e628eeed07c60951f66d6f098a8f5688fabe4ec6403055a5c8b551184beb"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/state-machines/specification-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/state-machines/specification.md",
-      "sha256": "915cdd8eb8e85d408470f6a5189795ce76892453b74fb53de51aac9ca7429933"
+      "sha256": "bbaef498020c49d3512988951e15bc481d949cb71d3b4b266192cb933b57c262"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/theming-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming.md",
-      "sha256": "075ff111cfab554160a526eb4441a7559d1b6c60dda90ae0494c33dd6b70cd27"
+      "sha256": "50f8dda25d82647d3bf99eb489183e6097b5558fde2d866599cb9e47b2ac9201"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/interactivity/theming/specification-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity/theming/specification.md",
-      "sha256": "5f069f7533e1db6d9c0615ce0b1ad210effd3387f28bc6979163fd7fa73458ba"
+      "sha256": "278570b73bcee1db876dab29cd4db6e911eb760f597ac260f00f168af818b089"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/specification-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/specification.md",
-      "sha256": "b681353ab32e85b8cd355b46129959beef3f1cabf16222c5994bd9c2b0e669fe"
+      "sha256": "af383189766e77b4696f0fa50ca24388a26b49802381de0a43511b41301621fb"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/structure-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/structure.md",
-      "sha256": "77b88ee4f4f6fa6b09344daaf04bc8684a368297512929245a192c43ee6dd521"
+      "sha256": "7513080f873f46e74657f77b14f9422ab9ccf4370d7abfc9c95742f8530425df"
     },
     "pages/docs-lottiefiles-com/en/format/dotlottie/why-dotlottie-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/dotlottie/why-dotlottie.md",
-      "sha256": "9ff1759da62feb8956dba4f92c0d4b3fc59bb0942fb7425d64209199768325f2"
+      "sha256": "d1677c026fadf93c9539d3af57572ea24991571f69356cfcbd8b77ce86294aee"
     },
     "pages/docs-lottiefiles-com/en/format/lottie-json-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/lottie-json.md",
-      "sha256": "f7e4ebfe64225691ece8cb0f892a684d4d9e9b18100c481c647a713585ccab72"
+      "sha256": "88a44aea4f79b4088a4f65d4eaae1cc2f53f4784dc0a49e8f6248b7be10dfb6a"
     },
     "pages/docs-lottiefiles-com/en/format/lottie-json/specification-md.md": {
       "url": "https://docs.lottiefiles.com/en/format/lottie-json/specification.md",
-      "sha256": "c9351ef9cc81e0fdd68d9ce91a418000320a77688de3fd478a0e05e6fea46b90"
+      "sha256": "62c59888f12c7bf984bdef304927b50a3d1578da2669f1e154efd51be5055d53"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x.md",
-      "sha256": "b007a00ac6a7fc8f178c677e1dbcc7da7ec7d0bbe398a4826371cfb86d12e099"
+      "sha256": "35b94b782b284e9decd1cb46bb50e96f5d0e41204fc7b555a2cc94bb91fcf453"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced.md",
-      "sha256": "183084a300f24747efeced365e3feefc500ab90a72b271afb0067d500ba390ec"
+      "sha256": "fd2d6f95e1546d2da58786db8deee898e303635ef2dd2a0de642201888d50304"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced/gpu-rendering-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/gpu-rendering.md",
-      "sha256": "7f2ba86c7613f16fe5ea27fc0ed8f8c3b53fa3689fb7aced6d9a4f0b719e0f3b"
+      "sha256": "99bd6dd16de5001fb200a79ab0f1e58cf5b8a0d517db1ba7dd0071bed5246a79"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced/performance-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/performance.md",
-      "sha256": "4f47bfec47f4e55dac6798e788b5643bac3b3d90e577c51f059fdf4eceb3b114"
+      "sha256": "b6a1195167abff641b65bfc4a032bbfe5893cbdb10d41b44c4bf127b862cb13e"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/advanced/web-worker-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/web-worker.md",
-      "sha256": "577f573fccc72d9a4b42964171b5fdde27a3090f3aa7524d336eb3bc9c6d3405"
+      "sha256": "dda227f9412a918b75b95956ecb3f91f9455f1f6d8b1cdb1528baf170a966eed"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/api-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api.md",
-      "sha256": "b4e3af1a97142da1ad8e63fff7f800aa94b1153a20a78daa21abd1bb16f93f7a"
+      "sha256": "957af1995fcc9291d6ce6cd540bec464ca8aca72d952bbd49b295a4d7fb79d2b"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/api/reference-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/api/reference.md",
-      "sha256": "d22fba4a125a69e3a2c3554e571ef5355967b5d83e4cf54961df862339cc2cd7"
+      "sha256": "dfcc6f6943d0e3f523412deb5172ee0b2cf92b12d8a97f6fefec6b06fab2f144"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts.md",
-      "sha256": "6a1196f5f32e1e8bbe7c8210d7371f23c3d2fecc3d17d99dc89ee47b7aa461dd"
+      "sha256": "08454185b36d4ed856ce3ef537a6bd73d6d9543ec0b6aad9f69ff59a8214223c"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/layout-styling-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/layout-styling.md",
-      "sha256": "99279e467cc1dc40cb112fcddcf35675ad3922b6dc09797b4569afa7f6d306c6"
+      "sha256": "4876a5a1290c44a5c4ca5711ebb33af6e09cf5dc8663b07baf40bad5b2126e7c"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/loading-animations-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/loading-animations.md",
-      "sha256": "872d66e230011b96c65f3ea061668a011d6cf4eb27b0746340a2f088ce537c62"
+      "sha256": "b13fe1438cb842a8c744c09a2cc634f35071c27295965ea3ad1cd804021fa920"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/multi-animation-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/multi-animation.md",
-      "sha256": "8ac69af82ac2dbaf0da3a2daabbab76ff1a8c2c79997e0a3b5b9e48782985b52"
+      "sha256": "0afc0a90a1b6104793b3a78c9ed642b49dc5785cdcc1936760720fb6beec23b8"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/playback-control-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/playback-control.md",
-      "sha256": "072edc9b52582cdf5653c9acef92c4d5f925717f1e053f7a45e3b11ef57d9ecf"
+      "sha256": "b9f33bdc840f8bc7aa1cd9b2915e8e1d2843d9f122f17f19f08255db2b146228"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/slots-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/slots.md",
-      "sha256": "d8f2ce0af1a25b359d3c95fc0bb1593ac730b2b931c5d83027badbc7c8399043"
+      "sha256": "6b2280e12afd6e27ee80d5afc699d9c24b235b2e9e6f8f051a786c51a084b5ec"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/theming-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/core-concepts/theming.md",
-      "sha256": "6ad9f600321a043d3f4a42410ae96edf62a3d7c3424a2dce861f16ec111a7c2c"
+      "sha256": "7322dae2f20f72238b744abe5850ca2d61bbaad43f2da8c90eed3c9b5144a038"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/getting-started/basic-usage-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/basic-usage.md",
-      "sha256": "b43efde555ce9a2cb91ff07621e5b007c05d6110f60c4e2fe99fbb52e82b51e2"
+      "sha256": "b53485e88364b7f499af1864c475248159f500a63e9b948ebd5acdc46422006f"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/getting-started/examples-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/examples.md",
-      "sha256": "9e5cef3f03820fb627bc91f0a5a0b5b11725bdf2f61beb310ee1a97909b1ba26"
+      "sha256": "0a5df28c6ad7705458a3cb52302e15ac2a69046bd304922af34eb3b290240fb8"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/getting-started/installation-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/getting-started/installation.md",
-      "sha256": "30e7b9589a94763947d1fec36fb6035cfd49265c433f58c05a71aabdc357dfd8"
+      "sha256": "7eef28b5553eed96c245de8b9010ec634be4421a5c820ceaacb42dca5d2d76cc"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/state-machines-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines.md",
-      "sha256": "4db236f370f05cee07cee6d2867bad7c2ca34fd1bc71de18e6e5a9f441e66d6c"
+      "sha256": "e2dd6dbbc5b4551ced6fc0e4fd12ff5fcaad71884c9ebfecfef3a121e38d7fd5"
     },
     "pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/state-machines/examples-md.md": {
       "url": "https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/state-machines/examples.md",
-      "sha256": "0b0da94f77bb94c5253e4ef4aed802a9b5aa242af1dba8b3d88de29ef88616e5"
+      "sha256": "077ed11274c413e5245281d8fbdb6360be47cf43e7f67161188c6b13d6977a92"
     },
     "repo/COPYING": {
       "url": "https://github.com/LottieFiles/lottie-docs/blob/960b404c2e1147e1d4024caa417eadddc9145319/COPYING",

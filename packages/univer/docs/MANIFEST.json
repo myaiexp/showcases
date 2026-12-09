@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-08T14:03:51.132Z",
+  "fetched": "2026-12-08T22:53:46.338Z",
   "sources": [
     {
       "kind": "pages",
@@ -350,1363 +350,1363 @@
   "files": {
     "pages/docs-univer-ai/guides/docs-md.md": {
       "url": "https://docs.univer.ai/guides/docs.md",
-      "sha256": "3e99fbc3af59dc45adb36ce06b1f4f31043ae8c7bff71e95f0b7840b35d678f8"
+      "sha256": "63ca56362c0ec7c4f8177da19b2b2dd078baec03bdd472aec8004f5a2561a3fb"
     },
     "pages/docs-univer-ai/guides/docs/features/callout-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/callout.md",
-      "sha256": "f8e1e5caac87ffb0fa0ddc3298f8447f00006ecd136b585be9b2bebfd6c46163"
+      "sha256": "cb26f11d424824a9a284acb1fa7c33c758145eaeaa8a905e75099edd03e35d49"
     },
     "pages/docs-univer-ai/guides/docs/features/code-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/code.md",
-      "sha256": "c7a36f1d20af5aa8c91034e491723820c7249ec51300152bb59424d5a66c2fc2"
+      "sha256": "fcac072b8d74a6b9d2644fb5e348d9682f60678f6910fc1eaed7f465924db53c"
     },
     "pages/docs-univer-ai/guides/docs/features/columns-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/columns.md",
-      "sha256": "3e0afd62fb031d9c87ee8fdce4f27b49f882a9d15d3c091b61e5abbb08d0adab"
+      "sha256": "0d31915427405e4de08ba40bbd62ce4e0376c7c0ac9ecc74ac49e5fd5825aa95"
     },
     "pages/docs-univer-ai/guides/docs/features/comments-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/comments.md",
-      "sha256": "e83a56e841a46d20832cda0954e1a0b3739905ffa3e4d1d372299259b301ebc2"
+      "sha256": "d5acb47c7a8c1a753d002f511ff18819c6c9ad48ed5f74389e446696c79b470a"
     },
     "pages/docs-univer-ai/guides/docs/features/content-controls-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/content-controls.md",
-      "sha256": "86e4113572c762ff3d904c7271459bc801c529b728e2d299d0bf78584afd412c"
+      "sha256": "e738d27b87bb2965836172920fd3ace145bfa32933586c0cdc3c61b45c025f01"
     },
     "pages/docs-univer-ai/guides/docs/features/core-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/core.md",
-      "sha256": "3f138be8eb682015ff408dda6e72e40b3ab8129e5e83b9f4e9ad08b8e776a283"
+      "sha256": "28ad8c3ff32f4e8535048fc1040b8b0acc3e0e2d5196b3391a2d44a7ff41fd3d"
     },
     "pages/docs-univer-ai/guides/docs/features/core/docs-api-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/core/docs-api.md",
-      "sha256": "1647053fa4a77d8fcd62e3ac629435388f0998dabdaa7d4dafbb3791e680bba2"
+      "sha256": "5e596e19605fa224b84db7fdbc36fdddab9e71c699e09a8b346985d0ab511f8e"
     },
     "pages/docs-univer-ai/guides/docs/features/core/general-api-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/core/general-api.md",
-      "sha256": "e7f794308ce6abd6aff1b8d7e0d0fa138b585ff40d79805f7d1bf24bad275f6e"
+      "sha256": "05960ebc7d0fd8d6e6e200a12c5e24fd1cd909e301b9f03a1c316dabae4a839f"
     },
     "pages/docs-univer-ai/guides/docs/features/find-replace-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/find-replace.md",
-      "sha256": "e79fda34dd4b7f1a48896d5e1ee3a8949e76158cd8322b67f0e46c78ce2ec994"
+      "sha256": "dc7c8ac3ab9cd20ad082fbbd43f989f30f51f543c7e87fef88234f16823e022d"
     },
     "pages/docs-univer-ai/guides/docs/features/footnotes-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/footnotes.md",
-      "sha256": "4fba0b1bbb02f9bec21173a89e3f4fc61d099d0bc2abaa05112526da72ec9141"
+      "sha256": "3d58f828d783a2c67ccd33d52627d275b7a8d20260152985241c8e0fe5f0aba5"
     },
     "pages/docs-univer-ai/guides/docs/features/hyper-link-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/hyper-link.md",
-      "sha256": "802865edbd68bc741123d70894590072691a1e2cf8eac9b23b94d714a2711e94"
+      "sha256": "cf472a2c3087684f5f9a997ef52ffc00015f93ba9720611620c549ecf7c52374"
     },
     "pages/docs-univer-ai/guides/docs/features/images-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/images.md",
-      "sha256": "9211e9bc17e092729d655ce943faa5ac46e3b179da15038cb701d9b495949c09"
+      "sha256": "c0498239aaf88ac7f31ea7fee1c6f21f71462fbfee1db3a9badb3ffb62f062d7"
     },
     "pages/docs-univer-ai/guides/docs/features/latex-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/latex.md",
-      "sha256": "92edc256018cc76de6d3a7d2c5f0b03eebb786da369e0242ecc0e6c9590f4b81"
+      "sha256": "c86946782d4281242ab750b2f9b705d7f17ac01750b62d8f5440b7c37ba422da"
     },
     "pages/docs-univer-ai/guides/docs/features/list-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/list.md",
-      "sha256": "0c55ee9e7d6ba137a3449c1c5a78753e55dbdf9fcdcdf402fb99146148e20a72"
+      "sha256": "3a17ae2ca743cadeac5c4ec8c50e8d6f43bfffff88a1d20ed63614422755e675"
     },
     "pages/docs-univer-ai/guides/docs/features/quote-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/quote.md",
-      "sha256": "d025ce3fd0d693801f259bab7ce6799b8597b032a0c6bd8ae9c91580fbdd753b"
+      "sha256": "4f56672cec3cd3fcc8615b0a5702b5f2d51ae82c5c43a99da5ca06b065626a62"
     },
     "pages/docs-univer-ai/guides/docs/features/shape-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/shape.md",
-      "sha256": "ed42bcb186aad953a744cff241dd6913d1e6e7da66a2d332adf5dc8d57f70b76"
+      "sha256": "54597068a2754186640bb87069fd0b60e61da7d25d301af5a49c3f0c45a9545c"
     },
     "pages/docs-univer-ai/guides/docs/features/table-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/table.md",
-      "sha256": "eb9752dc73d827a33d0bccb7d2bd069e3b2a4feaecff172589845b28aec0d446"
+      "sha256": "e7a1e5871a2116d5b4b3d5fcc66c20ec9f7821ef2ab1fd5e984b66c36182845a"
     },
     "pages/docs-univer-ai/guides/docs/features/table-of-contents-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/table-of-contents.md",
-      "sha256": "85eb37166d7541a0633e0f4f809bf547e33baee8e55cd2428b90ef3adfc2c7fb"
+      "sha256": "7e7bc6fe5fbb1beb9c9c426e6202e1cd03d108da819e62fd4870dd88e7590e5d"
     },
     "pages/docs-univer-ai/guides/docs/features/watermark-md.md": {
       "url": "https://docs.univer.ai/guides/docs/features/watermark.md",
-      "sha256": "60ee93a6c8f69c16b38173e81c28ab6078a1cf37fca4e2250445f16c7e8cb069"
+      "sha256": "4c1ba11899080212d6c3990ddcea12c619a3e7d9de9e7b4b864206f6fb88669e"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/facade-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/facade.md",
-      "sha256": "21ffc037d0efe5c9ac618e92d925cf9442aad0211c7027552b0f35b823620002"
+      "sha256": "1f999836dbac488d62bfce26a4aae725d43c7703a4838dd0c087267f630d2fcb"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/i18n-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/i18n.md",
-      "sha256": "ed73bceab023f42603f6f06f2f29522edd112953591778cee671c29bf4df34b6"
+      "sha256": "b0a4b42be1afe5d61ea7c66d6b850e971ec070b11c3577baceea0d09d319e9fe"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/installation-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/installation.md",
-      "sha256": "15bd7f13853e4c670e5db31184dd0534624d9827aa798846597b06f92243e7a8"
+      "sha256": "a216f5a559f88326723e8ac0e93d7c362753d57aca764920fbe47fb0622a1545"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/installation/cdn-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/installation/cdn.md",
-      "sha256": "c75499ed910f2eb169b72c33d2759b03c89f904cac65252d01b2363ca492057d"
+      "sha256": "3aa1dcb9c6c7c69a8568e9113eab09c20b8ad5ed1e60fef5bd88a62a1f188e74"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/integrations-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/integrations.md",
-      "sha256": "f00041ac450ecd7910a9e104bcfd8d8a78b96929648b489504416d058444cd49"
+      "sha256": "fdb7d24df1f729243a6549bb5a56fd7b9b5b97d76f16fbcd0d59cddcc6f13247"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/integrations/web-component-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/integrations/web-component.md",
-      "sha256": "5c78580b97f206569a30aa9b49908cbee67bb01aaccceda3731be413b9c49e9c"
+      "sha256": "c65cdb4ec49b6ed7e1a925359781bd2da375ebc27fb54db14ea391d83e867b1b"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/lifecycle-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/lifecycle.md",
-      "sha256": "135e85d09aa795356c0bee19d99a6eb6a6429613f6878c7b1fc42c443c015496"
+      "sha256": "cfe3afa99954ab7fa914572513e7b5494b77fd4f4759cfe2edec223dda593bf6"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/node-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/node.md",
-      "sha256": "a77aa52b796f0a52db998f7f277fd73ce0386aa2fe1d2eb428c5f72a2184e922"
+      "sha256": "e0df72e8710bf0241844eefef7a612534ca79276064362f22636b68601688a7c"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/quickstart-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/quickstart.md",
-      "sha256": "d60855e464839e0f6713adde57e6cab094f2715cf92c5134947922abb10ab415"
+      "sha256": "839ff80acf1cafd54b4e70a9082de6e2ccb99744b57285834837e5f4f1f39b3d"
     },
     "pages/docs-univer-ai/guides/docs/getting-started/worker-md.md": {
       "url": "https://docs.univer.ai/guides/docs/getting-started/worker.md",
-      "sha256": "da78474e81cdf94329f74c09c2820295f10ecfead708d403c25bc35cf7f96ea3"
+      "sha256": "8b5a179c15aca50507057b5fe6f85e07bea908bb1d146a6aeed38d644c8c741a"
     },
     "pages/docs-univer-ai/guides/docs/model/document-body-md.md": {
       "url": "https://docs.univer.ai/guides/docs/model/document-body.md",
-      "sha256": "931c856462f71a4e157f4200d1993cdaa0ea220ecb85b6f3f72fbc01cb2d1ba3"
+      "sha256": "fc59f852f88aaddfcdcfd4f67df3f0b19a50f9d8177b3e67b8624d11b1659566"
     },
     "pages/docs-univer-ai/guides/docs/model/document-data-md.md": {
       "url": "https://docs.univer.ai/guides/docs/model/document-data.md",
-      "sha256": "dd0410c8408d64b287bac11e47d948c35573e1cc5937c3f328f57f1b2dd982c5"
+      "sha256": "bd1409c50a17a1d8a0625faf29f22a29c6c21066ea511d448051d853e888baff"
     },
     "pages/docs-univer-ai/guides/docs/model/text-runs-and-paragraphs-md.md": {
       "url": "https://docs.univer.ai/guides/docs/model/text-runs-and-paragraphs.md",
-      "sha256": "f0a990250d4cc8f35466d53f5cf522304d6adff2d6a1d2fcffabfdaf63aff417"
+      "sha256": "e036d12ad457d0fe15dad336e19a62ad662e6c53be9475c827fc832bff48bda5"
     },
     "pages/docs-univer-ai/guides/docs/ui/components-md.md": {
       "url": "https://docs.univer.ai/guides/docs/ui/components.md",
-      "sha256": "ba07fbf284edecadd38bc9e7a14378a9a7b2db683cb8cf0665b082e6c09808b9"
+      "sha256": "c941a0cc2c96aef550ba3ab979384d8a77bba4aa7e81862941be306e1c8d4f1b"
     },
     "pages/docs-univer-ai/guides/docs/ui/fonts-md.md": {
       "url": "https://docs.univer.ai/guides/docs/ui/fonts.md",
-      "sha256": "d7bf8bc94fb3ab3b72adc9ce67909381431d2b63484239880c04749f28b379e2"
+      "sha256": "e788f3eb4985643736f7718ac5c9a7f767d1ea1705ee8cac4ff95ce7dab63a03"
     },
     "pages/docs-univer-ai/guides/docs/ui/overview-md.md": {
       "url": "https://docs.univer.ai/guides/docs/ui/overview.md",
-      "sha256": "739ee1c3a3d69b08b7ada39570912cb37ed25408766b0fa52011e2b93bc2344f"
+      "sha256": "ca687e373d568f6a092d6baa04bd898f62a4cef15b751325a22e52c5f29bcf45"
     },
     "pages/docs-univer-ai/guides/fundamentals/features/embed-md.md": {
       "url": "https://docs.univer.ai/guides/fundamentals/features/embed.md",
-      "sha256": "95d60f86e8df2f023fb3e0255f6dc62e2f0f01838e389deb1e534ff2d3ed0d59"
+      "sha256": "ae2665d77c569f04060d87bff3bfbcdf994b967afdd3d49eb737db385779a889"
     },
     "pages/docs-univer-ai/guides/fundamentals/ui/themes-md.md": {
       "url": "https://docs.univer.ai/guides/fundamentals/ui/themes.md",
-      "sha256": "c5f073a7e9331b5ee92b0642f7d62a68e38ad04562e779ab0545ff1f31477715"
+      "sha256": "aecfe51db4e19ee65f0777a5a72e04591d2adff5656ee8654b4349b2a9135f14"
     },
     "pages/docs-univer-ai/guides/sheets-md.md": {
       "url": "https://docs.univer.ai/guides/sheets.md",
-      "sha256": "371022e7bdc9aeb71375f5fa1082a67bd22ba1b52867893943de29d2bdb2c8d3"
+      "sha256": "edc03c58a24977bfbad1c75eff384aab80c27abb4e5ebadd62c932e9fa61fc6d"
     },
     "pages/docs-univer-ai/guides/sheets/features/advanced-formula-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/advanced-formula.md",
-      "sha256": "0bbe19d484ff1ab8db97c1655084de5eccc4c741210ba2abcf46405f41fa8a63"
+      "sha256": "61ae1143957a1879de876b78cded452269c4a7ba0ed0629e1ff62da5147f3388"
     },
     "pages/docs-univer-ai/guides/sheets/features/charts-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/charts.md",
-      "sha256": "ded9bb6bf49247a4ded82025c39a92a19b3fd7bf60e52159cee5acd59dcaf52d"
+      "sha256": "25c9c79da70a28079069bdc71300eeb7e40753fa53da3b23ba07c1b3042e2d5c"
     },
     "pages/docs-univer-ai/guides/sheets/features/comments-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/comments.md",
-      "sha256": "47e787002cfdd26e66250c27dbd0f5539bbab2152aa03548347516761c962fd2"
+      "sha256": "c55ce18abb4b7aacc298e66a47c4b6b3c279382830210fea0f6dedb519d323c0"
     },
     "pages/docs-univer-ai/guides/sheets/features/conditional-formatting-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/conditional-formatting.md",
-      "sha256": "02a1f1ee38b15881d665831c7f4568374d9d7a75d1c254250e55851dffbf13de"
+      "sha256": "3a07ba7b12e6f13558db9dfce0d0738ea2eb6741dde7cd2114f67f2038e60fc6"
     },
     "pages/docs-univer-ai/guides/sheets/features/core-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core.md",
-      "sha256": "03ede38f2966fde617b8c89428b84ce0d44cd4ed1e050adc7e4358b5e26d2169"
+      "sha256": "e706fdcebe50857bac29a1677c4841cb9ee2ef53f385ca9e45b7060a8229e5eb"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/clipboard-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/clipboard.md",
-      "sha256": "256ad33567a52d772ac2d70c2e82ed280db4cdaabb4c2d7427d8a69ad3fb21d3"
+      "sha256": "3ac3ffa5618b4648cf6e6e673a5acf5aa52145d9e06da7f8a43949ac088439b7"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/default-style-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/default-style.md",
-      "sha256": "a90f898260a5aece529b51141985dd438ab4fbb0bb546ab3da281a703ea61996"
+      "sha256": "08ac07e91ff255a492af8248baaca9a8012656619c89a958192089202881cb8a"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/defined-names-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/defined-names.md",
-      "sha256": "8c2524b3071a43e579d1c0712216e87e0eb91fcf40ea88dd85e2c288071d95d7"
+      "sha256": "c756141a8b311df27095ffa3ee54ac6319f7c13c0eff44d0fdf942d7eaf9128e"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/formula-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/formula.md",
-      "sha256": "004d2b216653dd865462b10031d69d55956a633bd47bcef03c0f87a3b9a6cc4a"
+      "sha256": "7b4d5c468f6b31618033fff1e9366d41e3232b734b744053a037e45733be01ae"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/freeze-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/freeze.md",
-      "sha256": "a211d8b60a365903371c4742d819bb6711583bb3b4fd0ef49b5879759b485e6e"
+      "sha256": "1236f8208296989242d1769c9e46daed88139fa8d643626052865e89b90ceb9d"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/general-api-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/general-api.md",
-      "sha256": "1d37264118ffa81472e1b80b895995ef5678aabfc865ccd1c963e753d6bfa8a9"
+      "sha256": "06855f1d0ff3ef3655d2f52ac059d7ba951a85b8c16bc1fb83d1b7a10bb855bf"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/gridlines-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/gridlines.md",
-      "sha256": "8f569716b442dd899ce517c44ee747b0773a7ad4330ffe8f85240eee82392801"
+      "sha256": "7ac10af79c33fa2f43e9f4649a50949f683f4d0903aa4b037b45d8bf280cf0ed"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/numfmt-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/numfmt.md",
-      "sha256": "aad5cd19ed72407051826b4e45b796e564d9c7ce3683ae830f5a8079fcb70372"
+      "sha256": "b38fbf44d483775daa9580c8a27243df40302c45e5c918c8e97850f582984df9"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/permission-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/permission.md",
-      "sha256": "80823cb3f835b4816e07128c10f556b7ad7f2aa8742eecee8733abdbbaa283f5"
+      "sha256": "b11f694b13b16e4593b52dcc2a6e1d08e022054077a0a80884821970c9065b4c"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/range-selection-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/range-selection.md",
-      "sha256": "5d334dc5b8994e906172544a84c4a55872bca73f4fbd672e183ef4c123a9092d"
+      "sha256": "e6d323796204db495ae3f510b0bd8abbdbc32bda50b806b0ea552eaab0311ce2"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/range-theme-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/range-theme.md",
-      "sha256": "ddb2ad539cefd037aa181d07430d4903223496976ca9317f0de1a4ddb67469da"
+      "sha256": "27239e7b91e0a608c7e40b961ee1a1c6ace16e169a70a48b3dbdeb4ff1ea7c82"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/rich-text-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/rich-text.md",
-      "sha256": "279bceecc0b46c929f0cf726101b6593245db55bfb7903ad4e26e8878adb3e24"
+      "sha256": "578fb8dbe2bf916850f236ffa8a9c8ccf9d39473b3df01e8eb189edfcecd2b66"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/row-col-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/row-col.md",
-      "sha256": "ccb0dbffa7b2916ab55ed58217f878829ef4993d89501d7ed4af33f6406d58b9"
+      "sha256": "ff07514067da183ffbb4ff84af3576b50937bf225e82acad9b785219a0d1e4e4"
     },
     "pages/docs-univer-ai/guides/sheets/features/core/sheets-api-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/core/sheets-api.md",
-      "sha256": "90387bde59e2ad7460e3ef7cc4ec4f62f2fa20cc5bff972808d4445c39af6567"
+      "sha256": "8f7609926519be304d899478dadf67347f9baad796db0d660c242339877197a2"
     },
     "pages/docs-univer-ai/guides/sheets/features/crosshair-highlighting-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/crosshair-highlighting.md",
-      "sha256": "8c3fd6e75ff9f45499866b77c5f00bda001b0dfee5d891379a55391d276e63ef"
+      "sha256": "59b2f7eac7470d8f54813c3924d70a1c0a0c89c5cd13c662092ed57710c52e44"
     },
     "pages/docs-univer-ai/guides/sheets/features/data-validation-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/data-validation.md",
-      "sha256": "399747784bbec7b884c8a7ac033b464ca1cef3cf96eae917c9df9597b05b076e"
+      "sha256": "03e67d8121a05b173eeea07f64eef4293d4ea8e62539b2b6d2626b554d83d63d"
     },
     "pages/docs-univer-ai/guides/sheets/features/filter-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/filter.md",
-      "sha256": "7af590e78001735a16518e80a79533552d735e8e327b55b2ad9b1c8d62435362"
+      "sha256": "62f4d4aea6d4953e6d542fdcbcca5e72b6e8b3b5aeb21034ca6ed7c2e3e1eed7"
     },
     "pages/docs-univer-ai/guides/sheets/features/find-replace-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/find-replace.md",
-      "sha256": "87f8d3e502de54747612aae079fbca1da6b88931785f746e6df8a166fa5da0e7"
+      "sha256": "cf0d70a31c728b925626850d280482ee54eda6ccaaa34aaf4d20dd34dbc219e3"
     },
     "pages/docs-univer-ai/guides/sheets/features/hyper-link-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/hyper-link.md",
-      "sha256": "84c4a1a787519d92cff08abe0497e4cabc36075ac5f442a7f503334b540d0576"
+      "sha256": "f662bb1a151851b1d99895918e21b91b9cbfd47efde229fec5e48328e6e8faf2"
     },
     "pages/docs-univer-ai/guides/sheets/features/images-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/images.md",
-      "sha256": "9699d476947eddfd48caa555738b317929a878d888bddf3421ac0dc2258f2cb7"
+      "sha256": "2b6257523fc96046e0c8696d63925374a5527d7f240ac3b482be7f7cbd93fa01"
     },
     "pages/docs-univer-ai/guides/sheets/features/notes-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/notes.md",
-      "sha256": "99adfaa4dc27f2747aa864e4283fd13e64423d92686764bc84b158644fffebe0"
+      "sha256": "3ab94c1cba41b71b9f864f9f1179023fefbbe0996df345dd2e6a71d4330ef90e"
     },
     "pages/docs-univer-ai/guides/sheets/features/outline-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/outline.md",
-      "sha256": "f6fd62b69733f742a9d51c45ed9b3e1d15af7abc9a32d017c75679743b6247a4"
+      "sha256": "3ac5f7ddb2ef4a48590e7b14016c6016906100aaf9fed47f0de02b1b8c8101b1"
     },
     "pages/docs-univer-ai/guides/sheets/features/pivot-chart-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/pivot-chart.md",
-      "sha256": "af6b936c3ce44fb8f943fdc33560d63508e290d955deff3bf878d3cf8329de95"
+      "sha256": "b3f88a4b1e17639a258a0e3b14c1aa74a4d1a9c93a68588e990be3a827f314c7"
     },
     "pages/docs-univer-ai/guides/sheets/features/pivot-table-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/pivot-table.md",
-      "sha256": "79c0fb632da2e9b3c90cd2673e2a0d8e1353faaa0d3c973019d0f3662f05f21a"
+      "sha256": "03bf9b96588b96a618aaed07b3fbfb8cce3c883554756742ffb5ccc7b9170002"
     },
     "pages/docs-univer-ai/guides/sheets/features/shapes-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/shapes.md",
-      "sha256": "26514f7e9318094bdff9c3087f8694215f11af47abf87749f04a6ee2ddc19992"
+      "sha256": "34881698eff2d4b05bfb2f6db5d40503fb215f3d3f068681d861cb8a44594e84"
     },
     "pages/docs-univer-ai/guides/sheets/features/slicer-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/slicer.md",
-      "sha256": "fc0ff9babd64c63cf0793dd1569add8e6e5b550032c325ec491a1326292cabe1"
+      "sha256": "afdb672e28aab4a8483c6c97314a4303616ea7d7de96b6e5b5467ec8841ce629"
     },
     "pages/docs-univer-ai/guides/sheets/features/sort-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/sort.md",
-      "sha256": "b0039084c3415f29bcadd179be28cd918b8b7e82739c26edfefdb97c67e6fa24"
+      "sha256": "99b4cb189f584b6c064066015d418d46d081ab8e3523788be13127b524d3de46"
     },
     "pages/docs-univer-ai/guides/sheets/features/sparkline-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/sparkline.md",
-      "sha256": "6a191e46159416b36a19bf92981d6892aa3bec956d60c84bbad1d9bb29c10039"
+      "sha256": "4d07698ebb62872e490a1a45650ddc03372f64af88bdd17f9a61ce614df58484"
     },
     "pages/docs-univer-ai/guides/sheets/features/table-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/table.md",
-      "sha256": "09284e414001e0fbbc2204eb70b7f55faa0e3d175b25bd449feb9538f990abf4"
+      "sha256": "644360634cb76ecde9b75e0fb958b98e6d16562453e7f02a2f8f96cea44b4620"
     },
     "pages/docs-univer-ai/guides/sheets/features/watermark-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/features/watermark.md",
-      "sha256": "a9aeb535792e626ec8c248c64f362b9909358dd5f4bdbf22556882b4a185e584"
+      "sha256": "2b2ea849d7f4db098f4eca1e9fb7fd067e5aa2f4a3a9f2b904b3cbd1a1cf7fd4"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/facade-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/facade.md",
-      "sha256": "6127f706f5704ec2aa3e966dc79895940bdf2d4bd19eb341891615d5e03f0f8b"
+      "sha256": "dce7c029ba3ffba479d9254801f8cd13bb26350ba6a390e2a67b228dba2b9e35"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/i18n-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/i18n.md",
-      "sha256": "5a3f828a91efbeee19c0f1b8b3fd12e0631b3e1c58ebcd791a12b05d2df2af87"
+      "sha256": "3c49a828c84641693b3a3fd45fc2aa30316d74588dd0783ff487bb0dbdf0a806"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/installation-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/installation.md",
-      "sha256": "dc03590264fa7db66af7e26f52ab5275cfc3926b3723a77cef68416fbcb876a9"
+      "sha256": "c0595403c0638e46cded1af0aca66fe7cd1902683d82e6fcde767350b24068f8"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/installation/cdn-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/installation/cdn.md",
-      "sha256": "2a55afffbd2ff6c7958ed07ad50212e7f4231ffdc77468febf5c4130bbc38bf1"
+      "sha256": "5182033e8e68d1291ead45902946046f8865a5f36d61125829b83944bf80ba8f"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/integrations-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/integrations.md",
-      "sha256": "6ba2f15805df0f4d0f4792a009f93c42f671c923aa680499c4d3589b5f26cf43"
+      "sha256": "f669b868b16f256924ac980eb057915889b49aada5c2b9af664c8bb7608e7e77"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/integrations/web-component-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/integrations/web-component.md",
-      "sha256": "74a7606ae604fae45b0b5954ef13cd982bf571e1e3c4a2a212cf49f681855c24"
+      "sha256": "9a7b84e6cd36f51c19f0786ab65d87a4d3029f6a433f19f135cc8f2b8e5d7a64"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/lifecycle-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/lifecycle.md",
-      "sha256": "de46677b99e667d8d9511268510eb8e9da3686bf7bf37a933eb7d5b7c91dadfd"
+      "sha256": "810f338965ed58dc74a26b48305721e846554548abd6b318172817182d0f334b"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/node-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/node.md",
-      "sha256": "1a1975275ab9b36baed3f0be28fad071f4c259a4028b0ef9fa10e60a81bef56e"
+      "sha256": "f09df7faa686eb94362a534a4959e64371a5ddaa07d0eabc8b2b42af81df61ae"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/quickstart-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/quickstart.md",
-      "sha256": "9d9e734847089f9dc8158f0eb59af105f3f15acb4bfab6cd73bf7881838631a6"
+      "sha256": "ed0b08ea03d54023cb147e9ad4aa8348f14e9f3e9f0687432d8bb2b56792e4b3"
     },
     "pages/docs-univer-ai/guides/sheets/getting-started/worker-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/getting-started/worker.md",
-      "sha256": "04a7e1bb9bbdb443648ef9e548b1a31e78e9846bfa25eaa7591a27e9f657e5de"
+      "sha256": "9a4fd45dfd4a1e4c2512ca23e1d7f9d5cc4b1c91a5d89c2070a17c3d733310c2"
     },
     "pages/docs-univer-ai/guides/sheets/model/cell-data-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/model/cell-data.md",
-      "sha256": "cb8b4bc038c02b821801a458a99a690db06c86d53f7518e956b35def64e4c0a7"
+      "sha256": "7d02caf7e37aa730e9b078fa13de3c2ce1e82ee78dcb85f0aa0720aa4639da15"
     },
     "pages/docs-univer-ai/guides/sheets/model/workbook-data-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/model/workbook-data.md",
-      "sha256": "427e2100ce1f7489b2ffed76e51d1e7da946a29e31258f578d4e912f3ac20937"
+      "sha256": "314da7abef8eb533c19a5e679665c14b7d282ee70fd503714f8601abf4f2fb79"
     },
     "pages/docs-univer-ai/guides/sheets/model/worksheet-data-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/model/worksheet-data.md",
-      "sha256": "69f88696dc5ec3ef55a82226b84acd2e3159d003f0858930192efda753e2fded"
+      "sha256": "e4366b7f033639765d714247e107b442db8fff94d0ca92ac49048d54a945bd55"
     },
     "pages/docs-univer-ai/guides/sheets/ui/components-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/ui/components.md",
-      "sha256": "48f211b570c055b38c667ebc93fcbeb36ad317f233ee9eb933652342524f2f04"
+      "sha256": "797ef6fcf6d90db4737f31f84f6745dbd183a80d2855cc019157f69bbc59e646"
     },
     "pages/docs-univer-ai/guides/sheets/ui/fonts-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/ui/fonts.md",
-      "sha256": "99b6cfed02538f3f01980fd3d5727ab7a2dd96b45b8b746060449fddac3977f9"
+      "sha256": "7cc1296d8d869467c768b1f29314d9c351742597babbf6d82db1a4ef5af783d8"
     },
     "pages/docs-univer-ai/guides/sheets/ui/overview-md.md": {
       "url": "https://docs.univer.ai/guides/sheets/ui/overview.md",
-      "sha256": "1e4047082ee14709963b9e0ba629e6b3668cd016ed4625acadb9e61b76a41eb2"
+      "sha256": "bdb15c48aa258c00604456e3d4371f78e7ae8e673e89b0f0a7007c0a2da9205b"
     },
     "pages/docs-univer-ai/reference-md.md": {
       "url": "https://docs.univer.ai/reference.md",
-      "sha256": "0987d8a9cc063738cb5563919c7acd05a64d25c2fc65647bbeb744c0dea768f6"
+      "sha256": "a6a06b545ba7d9f0354a2a4e3b32cff6fb27023f5ed949eb08158c28d77f3b46"
     },
     "pages/docs-univer-ai/reference/classes/univer-md.md": {
       "url": "https://docs.univer.ai/reference/classes/univer.md",
-      "sha256": "eab5e02e66f22de0de3825113624a71a51a26271f7072ed79eb1e8327c35e427"
+      "sha256": "e4b82c6d01dbb219c1c620801594e9617962a591f9137c1511213d69914f17d9"
     },
     "pages/docs-univer-ai/reference/enums-md.md": {
       "url": "https://docs.univer.ai/reference/enums.md",
-      "sha256": "fda7b4287c1519f7f4e0a5e4a37dc39b59b218eae8517430d8d322e5f1db616d"
+      "sha256": "a89cd46422d5d3f7ccee840d9c661bcf7411801f2919754719c629f838e7e7c1"
     },
     "pages/docs-univer-ai/reference/enums/boolean-number-md.md": {
       "url": "https://docs.univer.ai/reference/enums/boolean-number.md",
-      "sha256": "b712674fa8d9ed9a82d1a72d985dd0b9aa664cc78f357dcfb4e9aa6ca66d0841"
+      "sha256": "2593533110ca2589b80543540ed42e955de3b74b3f7722d2f8901b9b664b9e21"
     },
     "pages/docs-univer-ai/reference/enums/border-style-types-md.md": {
       "url": "https://docs.univer.ai/reference/enums/border-style-types.md",
-      "sha256": "9481b1bbdf5000b1c6508eba3afded75a93a851f74e2a7bb2df676eb3a66182e"
+      "sha256": "c98f6ca0c4486e580015cfe91bbb8308058448462e2044c39facb18a41c0c0f7"
     },
     "pages/docs-univer-ai/reference/enums/cell-value-type-md.md": {
       "url": "https://docs.univer.ai/reference/enums/cell-value-type.md",
-      "sha256": "7048191bf5b3f7c9c04848a936fe967293547a53d11a2d623986f0ded72c29a4"
+      "sha256": "75664ba3c9e2b8d39e30dca43ec34fbafdbbdb7bd12cd807d98b9e5a7d548580"
     },
     "pages/docs-univer-ai/reference/enums/horizontal-align-md.md": {
       "url": "https://docs.univer.ai/reference/enums/horizontal-align.md",
-      "sha256": "b004c8dcceeed4870395b5e43212a08c2ead3a948b923447f1cb3c79554ce837"
+      "sha256": "1e82acd4ba837f2ae9a353bda4ccfc7586d6510f7eda861bcdb9ff4d230373a0"
     },
     "pages/docs-univer-ai/reference/enums/lifecycle-stages-md.md": {
       "url": "https://docs.univer.ai/reference/enums/lifecycle-stages.md",
-      "sha256": "ae79d888242801a0960d51b3db887dfa26192ddca99e9a48b7d2467e30e6c373"
+      "sha256": "3dca12981c3e6e55c57053559f120fc81e4e4193916f26d85fe08b90351f43ee"
     },
     "pages/docs-univer-ai/reference/enums/locale-type-md.md": {
       "url": "https://docs.univer.ai/reference/enums/locale-type.md",
-      "sha256": "8c5afb22e8b96e3ef7253a9a155990b0f4d19d0cd16132f9f88f86a5aa5e51d2"
+      "sha256": "14b7f3a279f28dc00e925be9b7370975a8486b2dd6e12cf9f48faa9274b62959"
     },
     "pages/docs-univer-ai/reference/enums/log-level-md.md": {
       "url": "https://docs.univer.ai/reference/enums/log-level.md",
-      "sha256": "d8fde7af8ba352ac9f801be4e91802ce3a0ad44c57cabca648fa5b9e7b03c671"
+      "sha256": "fd2702f039c9084214d4206c2b083fa8b86ae75961f079a1eb43e1c2087579aa"
     },
     "pages/docs-univer-ai/reference/enums/univer-instance-type-md.md": {
       "url": "https://docs.univer.ai/reference/enums/univer-instance-type.md",
-      "sha256": "00937729c72e6fd5d9d8652c8fd3b5ea5ae646406b572507fcb4b253d0656a54"
+      "sha256": "31c52775a9d970ae657c5bc4d7d14ebe682ecfb6e0188a855dcc084072b1f2c3"
     },
     "pages/docs-univer-ai/reference/enums/vertical-align-md.md": {
       "url": "https://docs.univer.ai/reference/enums/vertical-align.md",
-      "sha256": "18d871766e4fc1763ca726821c44083c2a7e5bba4236e213bc06f611700cf99d"
+      "sha256": "f1d6a11ee6530119245c3758b7b744eee1a6128a4f6b5053b88b0640dfe24600"
     },
     "pages/docs-univer-ai/reference/enums/wrap-strategy-md.md": {
       "url": "https://docs.univer.ai/reference/enums/wrap-strategy.md",
-      "sha256": "c697e701c3873e69c018e8d40af3f24af6f0741c8b432b0e989fb1a48f49b01d"
+      "sha256": "a4c3cc03aace9ba938a350219569faca21efdc7b4d55c027e5656f74256b18a2"
     },
     "pages/docs-univer-ai/reference/facade-md.md": {
       "url": "https://docs.univer.ai/reference/facade.md",
-      "sha256": "39efcce07466a5619d47243ccf03dfed0c756ad633678605a2d6bbdc3a11c6b4"
+      "sha256": "dd2f892a0fdd4f850024d823830078bab66c5e7f566add023e49f90326720e56"
     },
     "pages/docs-univer-ai/reference/facade/area-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/area-chart-builder.md",
-      "sha256": "aaeac6776d9c414487ea1a7d958e30f607f03b79f38ce72bd0c17d2c25620a89"
+      "sha256": "530803225d5d56d8718394ca552dd633abd95c86cd545097dd8ab59bd2152424"
     },
     "pages/docs-univer-ai/reference/facade/axis-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/axis-chart-builder.md",
-      "sha256": "b6b522e70123638651ab01c7b63e6ba21c2317d54093a7a72a4f2be4ee0d1427"
+      "sha256": "2677820a223f1f24b485f25ec8232615963fa4f96a1d5ed44308b63934e2301f"
     },
     "pages/docs-univer-ai/reference/facade/axis-three-d-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/axis-three-d-chart-builder.md",
-      "sha256": "58ae936a1e968a8c1c9b37dac251f7ad435e18e48e69ebed769e3d6f3e654934"
+      "sha256": "ba2dbdedd9e7dc2e574b9447e51519666a3240ece617aedbca4301e355d02355"
     },
     "pages/docs-univer-ai/reference/facade/base-dashboard-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-dashboard.md",
-      "sha256": "e7147e35058c4405e955b10cdd38901db135908999739f770a9947b6414b9716"
+      "sha256": "a35092e21f7379ccf479b9c8bff233485525f51a7d1b79fefbe5b98586c3838e"
     },
     "pages/docs-univer-ai/reference/facade/base-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base.md",
-      "sha256": "17c5b257346dd22b1f49f110674f8112888d580ff9fed13ae557259fa48fa03d"
+      "sha256": "c1d3162fd320b7ab260cac6d6756c636b18ae4accff1a4272ae6ba07c9f66676"
     },
     "pages/docs-univer-ai/reference/facade/base-object-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-object-permission.md",
-      "sha256": "a8fed901bc517f7e6aead3d90621c332589780376d1427a626d0a46417880c14"
+      "sha256": "39ccc344019f3ad15439ae6ba543787b97e1626df7d142955437d15f2b20f268"
     },
     "pages/docs-univer-ai/reference/facade/base-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-permission.md",
-      "sha256": "49fdd4d9fd7e189cbdbebb90ebb36846a759e66ea147df8ba2b72e8b2447a81b"
+      "sha256": "b53c584f62e61883a31dfb6bd09ac20f491ace5865ef33d4cd710c9af810128a"
     },
     "pages/docs-univer-ai/reference/facade/base-pivot-view-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-pivot-view.md",
-      "sha256": "4788d00158538eb3d11d1d983f400407393e5d6d847180fe1a6f351edac512f5"
+      "sha256": "a6ebc353884852de40831a8e3bb863b03a8b9c01cca6fd2504736ce287938da6"
     },
     "pages/docs-univer-ai/reference/facade/base-table-field-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-table-field.md",
-      "sha256": "5355fc6c3661bb4d739b394069f0ad16950cd1438bc2f4867f162abdb8643e43"
+      "sha256": "4ab8cbbec00bfb3d8b2a81b7ab14da7f797dec9b495215fc3bdd2969c1604ade"
     },
     "pages/docs-univer-ai/reference/facade/base-table-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-table.md",
-      "sha256": "8f87e0c3c62dc700c98843c775c0511fb37b9c9cecd6e17047f9bd882ba7ff1a"
+      "sha256": "f32c99f084035c504f10a276a6080e176795ed5fe73f91d7e385c803a5e88054"
     },
     "pages/docs-univer-ai/reference/facade/base-table-range-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-table-range.md",
-      "sha256": "991fa776b7d9224272227762dfefd2787044b10ef8418334fa209e17790c1833"
+      "sha256": "8f8ab2734b648b20a88cebf66c08d6c00486108faade6f7b8fbdefd700eb98a1"
     },
     "pages/docs-univer-ai/reference/facade/base-table-record-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-table-record.md",
-      "sha256": "c9cf5c7856956064a154c4977a35ffb0790893cd19af90e35c6f750389ea211b"
+      "sha256": "b95d4fd8615fe37d2df5f0fb041a445ec40abb43ae0e1c1fadab06177ec0e3dc"
     },
     "pages/docs-univer-ai/reference/facade/base-table-view-md.md": {
       "url": "https://docs.univer.ai/reference/facade/base-table-view.md",
-      "sha256": "7f8de40e2cb4b925543c0c1a0544dafc7bf459bf8e3e4d742c68591a1d16f47a"
+      "sha256": "129cc0286583c61abf83df4705b6fd707e9ce9511ae8b67aa9b1fa89d1bb5044"
     },
     "pages/docs-univer-ai/reference/facade/blob-md.md": {
       "url": "https://docs.univer.ai/reference/facade/blob.md",
-      "sha256": "f1f6e3999e9e805ea978127ef3c5928d12f64aa091858acd3dbae1b69ccab2e8"
+      "sha256": "591eff46880ca7d27a95b6c22ea1aa6ef769a0093a3983f8b9e534c165247d7a"
     },
     "pages/docs-univer-ai/reference/facade/board-chart-md.md": {
       "url": "https://docs.univer.ai/reference/facade/board-chart.md",
-      "sha256": "5e04cb0b361fb9d000e3c1ea834ab17ec887bccde4c7f643d280e8f52cd61b04"
+      "sha256": "4212fb46a08714a69e32fc0192a2228555155ba8b300bf6c066aec8bfe09bcbb"
     },
     "pages/docs-univer-ai/reference/facade/board-element-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/board-element-permission.md",
-      "sha256": "940cc60993e815175504981420aaeda74acb29348b88277a2a85385deb3cb32e"
+      "sha256": "6d9ce4416ed0ba65e8b103fcaebb5977940b89ba1351f1be642c08ef22db59ae"
     },
     "pages/docs-univer-ai/reference/facade/board-md.md": {
       "url": "https://docs.univer.ai/reference/facade/board.md",
-      "sha256": "bc084ca7809f174b8e09f9a3e3f190c598f0d570f093ba40da0d1617fce5ad82"
+      "sha256": "00a846a825f4d96841748845db00aa6c508e13393481ff230af31d0c4447497a"
     },
     "pages/docs-univer-ai/reference/facade/board-mind-map-md.md": {
       "url": "https://docs.univer.ai/reference/facade/board-mind-map.md",
-      "sha256": "81c1735dca9cf9ec5aaeb5b9d4e45db6180766f9d45206b6ac69c333463a0130"
+      "sha256": "402654e3be909dac4dc67e73f4b2150960d4cd5fb1c7052435e751dfff0b6223"
     },
     "pages/docs-univer-ai/reference/facade/board-mind-map-node-md.md": {
       "url": "https://docs.univer.ai/reference/facade/board-mind-map-node.md",
-      "sha256": "8e67876f76f647a5110fce9d8c4ba4a25cbcaa2ef4cc6a06b686b203d0b883c8"
+      "sha256": "2be6496e7eabdedb30d044a9df17853f443ba14ffd1c55692a75e3d029a497d9"
     },
     "pages/docs-univer-ai/reference/facade/board-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/board-permission.md",
-      "sha256": "4e6c96e5ab4ef9243020c6c2b976537f6741f5a250aa0b7afc0aa6aaba61fe49"
+      "sha256": "7d6ba6beb27cbf911d93816ff6ea849a9d529173fe86eb39cd8d11855a9cf208"
     },
     "pages/docs-univer-ai/reference/facade/board-table-md.md": {
       "url": "https://docs.univer.ai/reference/facade/board-table.md",
-      "sha256": "f74357433d2202e0db327ceb74b4b18e1821ad5bb66109db26c257bf03d3a3ae"
+      "sha256": "6630d2409560fee21cb2346073646507914a875b061e1da94d2a96447bf4b466"
     },
     "pages/docs-univer-ai/reference/facade/boxplot-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/boxplot-chart-builder.md",
-      "sha256": "0574af1d68e9087dda2b634fb886c391329f982e016eec7b72b3b7ea4d7a2f3c"
+      "sha256": "b04b5b3798d09c474119b103b586dff0c8572a09e27cb6f405955451a4a9ed19"
     },
     "pages/docs-univer-ai/reference/facade/bubble-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/bubble-chart-builder.md",
-      "sha256": "bea92c657224571a72840277db8c338995a636c2cc7e77ab55ae1b723da72500"
+      "sha256": "f4995155ba90a694ec3084d263b9206135adacdb55534478acd4d6a295f63a8a"
     },
     "pages/docs-univer-ai/reference/facade/candlestick-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/candlestick-chart-builder.md",
-      "sha256": "979aaeee744cfb2c36cdb52d8c0397738290c0d42d4ef248908ffa5bdc2d1d72"
+      "sha256": "0e42091f6989ee47a09a7c5819ed5cfb7f5db2b3ab298f9ab2e0bf50ad618a0b"
     },
     "pages/docs-univer-ai/reference/facade/cartesian-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/cartesian-chart-builder.md",
-      "sha256": "86efae10eb1461c4634890e72199b7c10c343de8022c5a132e21d0853038732e"
+      "sha256": "e57484ecd6d2361135ea980b218bbd38a18212d1e7ec53de90465efe2f18b78f"
     },
     "pages/docs-univer-ai/reference/facade/chart-builder-base-md.md": {
       "url": "https://docs.univer.ai/reference/facade/chart-builder-base.md",
-      "sha256": "001162c5c6351107e30d2cac2a7a9f831e2545d84925d8eddd9ed93595166ec7"
+      "sha256": "ebb71921cc20401d08d1c7e82123bd13755b5cda3a206e66f46396628963437e"
     },
     "pages/docs-univer-ai/reference/facade/chart-md.md": {
       "url": "https://docs.univer.ai/reference/facade/chart.md",
-      "sha256": "b50348002a4ac471b920bbd4494f23bcceb8fa4aaa4ce52382cc8fe2c9ec9fcb"
+      "sha256": "bb02a35c426c3f2d2ac2b1824a2b4898063830f7a0c471094ad12d0f989bd3b3"
     },
     "pages/docs-univer-ai/reference/facade/chord-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/chord-chart-builder.md",
-      "sha256": "0a9b471f286309c6007e3377420da0309ab8e14bc4ed4a3d80d5986c006c7779"
+      "sha256": "4a4f726b2a0fdc69353eb870dcb448c10f62d4ea3914ccea052d8a16aeee7cc3"
     },
     "pages/docs-univer-ai/reference/facade/collaboration-md.md": {
       "url": "https://docs.univer.ai/reference/facade/collaboration.md",
-      "sha256": "cc5cbb72042992f4774735c8d6f5b2eef3bb9fd3cc146744cd37ad6553ad2a7c"
+      "sha256": "00dfc9934ccc9466f334f764e5e09c4e200d873f05df8ee825ff0748dff23170"
     },
     "pages/docs-univer-ai/reference/facade/combination-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/combination-chart-builder.md",
-      "sha256": "6500ba54eb5d50caab379557f64d694ee629127bfdea19155c844d603a8b8409"
+      "sha256": "a902a92deead0c7c41083f5ede175c9e0f202a14e6808ee6caaf8b26fa8b5041"
     },
     "pages/docs-univer-ai/reference/facade/conditional-formatting-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/conditional-formatting-builder.md",
-      "sha256": "9d3d69f359783fc0edcf4bc80239e039297c16d619354270a8ef47dcb416dc67"
+      "sha256": "fb00f4c1b49afa8a6758824fd425567db1a86314a565a5a6aef8c24b811c9767"
     },
     "pages/docs-univer-ai/reference/facade/connector-shape-md.md": {
       "url": "https://docs.univer.ai/reference/facade/connector-shape.md",
-      "sha256": "9e714caff5558ded09ef4e3366a648576cea902b5d2798f02d2ce1787daf62ea"
+      "sha256": "2ac8f38b663d7b68138be1519c349331c6ee1d643f81bc65f682c6aabe4e6f3e"
     },
     "pages/docs-univer-ai/reference/facade/data-validation-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/data-validation-builder.md",
-      "sha256": "9315083e5ed94cd3703335aa998711ae8c743d93e4d77dff2e773956020453ae"
+      "sha256": "682c5bd9d587d4c704e94fe877ab8f5d974e8e4354e563ffeed07cc928d6fafb"
     },
     "pages/docs-univer-ai/reference/facade/data-validation-md.md": {
       "url": "https://docs.univer.ai/reference/facade/data-validation.md",
-      "sha256": "7f6c4fffa80f4a0c98d8e8d3245235cda1a643e16dcec72b4df312e1dcfd3264"
+      "sha256": "9a59494ec4f3838b5b7b8ed00221b5afc30658dbb64f05a8302b2f24cbc39ab5"
     },
     "pages/docs-univer-ai/reference/facade/defined-name-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/defined-name-builder.md",
-      "sha256": "4236b1f42c3ea328074b50caf1a0efe8bdb14a545eb06ee0052ffa5eec8a2b6f"
+      "sha256": "be004acb22c4dae6e86a95905518c3f276039e652ec0a1cd379f158594ac94a4"
     },
     "pages/docs-univer-ai/reference/facade/defined-name-md.md": {
       "url": "https://docs.univer.ai/reference/facade/defined-name.md",
-      "sha256": "2a1abfe7f4622244dd5c6cde6e2385d5e5ae7769700ab98cb9e39b7497296d12"
+      "sha256": "5c70314909865fef72970a2ff96ba77c56a0a27ab37419c61a043d8b92d21173"
     },
     "pages/docs-univer-ai/reference/facade/document-callout-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-callout.md",
-      "sha256": "792208862726497aa53b42c581c4778cedb9a152f39828725129d80c84181d18"
+      "sha256": "edf0b47610153e1c8ab6f189b99e92d69d6c260eb609663db35814756ae2dbac"
     },
     "pages/docs-univer-ai/reference/facade/document-chart-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-chart.md",
-      "sha256": "d37972b46df573c186865fc10fb20f244b639b2170ca40bce7fda240022a4e3d"
+      "sha256": "8c03958e6a142d02ea68a02a4e10e5470f5b779b1d311d9478009e38307bbe57"
     },
     "pages/docs-univer-ai/reference/facade/document-code-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-code.md",
-      "sha256": "fe93d7b8a68f47e79ff83fce7e964dc6fec17ed05f6bd65c389c9bca594e72fd"
+      "sha256": "392fa817dc3dacd490f6734ca73dc19cde6c0b04f01d394ab5dd16d07e27ce4d"
     },
     "pages/docs-univer-ai/reference/facade/document-column-group-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-column-group.md",
-      "sha256": "b0308a9ce69ea2224bd3899a8913388809d7e35362cfad1694ccd6f02802f312"
+      "sha256": "6eca10d0dcb40e2dcf2658a07aeeed49d2ad10b66e49a37a6dcaaf1c89612287"
     },
     "pages/docs-univer-ai/reference/facade/document-column-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-column.md",
-      "sha256": "fe506f14d3e3fcd41f7bdd7cc570099d7b5b90aea01d56a6c61944659dc0a328"
+      "sha256": "0e1be21ced22d97d016ed392b5fa6dd55f78cb1f8c8f3cadef80ce449ad0b68c"
     },
     "pages/docs-univer-ai/reference/facade/document-formula-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-formula.md",
-      "sha256": "93efd615a683c57f5c062645317663e1a8473fd20c3e1eefa20db32d3d72e14c"
+      "sha256": "0d5a3d712b489d974862fa359a853450deef60ed88aff39f56527a16da46a64f"
     },
     "pages/docs-univer-ai/reference/facade/document-image-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-image.md",
-      "sha256": "40f39ea4f437cebd680e5e394950716228a28d49b0949955d8a06a7600dde39f"
+      "sha256": "8bd7e53942b3877615cc5d54999e10cb9602b34c1f3eb44535f9347b811c864e"
     },
     "pages/docs-univer-ai/reference/facade/document-latex-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-latex.md",
-      "sha256": "fbd90c5e51d8e8e2ca0a08fe2de58eb9e3c18e9db8e2aa9c6f4df300d445450b"
+      "sha256": "1b6b99f60d238980c2299d8add49af81a340ab2a34f9f57213b70678fd3a73c9"
     },
     "pages/docs-univer-ai/reference/facade/document-list-item-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-list-item.md",
-      "sha256": "1e7cdfc44814da48d08c4ab9d324bee72a20ba5738362fa46c05a294ccd9f871"
+      "sha256": "b258f4db5031595fead8e0803d861c403c9996c5c43ffc089d35487f68a6c413"
     },
     "pages/docs-univer-ai/reference/facade/document-list-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-list.md",
-      "sha256": "b5433a0f4d778b404ecbd68f89ec547554047ea68d2047ede8aa8c9733f22e98"
+      "sha256": "7abfe67b84fe9bb1ab25991b0994eedd3ed78f93ca8db2034df9598a49417efd"
     },
     "pages/docs-univer-ai/reference/facade/document-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document.md",
-      "sha256": "72bcc05e4f58530f4241263f3fc81cfd6e999c393e4e3c4fd946cd7526bcecf6"
+      "sha256": "529f171dcebaf62e466f46299eb3e42d13a52933e7fa74fd59a6540cf4c9055d"
     },
     "pages/docs-univer-ai/reference/facade/document-object-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-object-permission.md",
-      "sha256": "cbfd363cb2ab2c6b205c8a36ab59b57a391ea3e935ae83f629479fa7fd3801f8"
+      "sha256": "a26dd1b2233fc3303a2eec91b5350272cf45a131d8b70ec73eb87a3aa6b45d9d"
     },
     "pages/docs-univer-ai/reference/facade/document-paragraph-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-paragraph.md",
-      "sha256": "0f4c5de2bc53da7a6d1f2583688e945a7f87af0ebca21d4355e9c8460879f336"
+      "sha256": "a0bb81877a635d6906bb37281c107dbb5f6318d5d49e8c33671decabde61bba4"
     },
     "pages/docs-univer-ai/reference/facade/document-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-permission.md",
-      "sha256": "7a361903557fd28ca8d5146901e6610388e73a05f72d7dd6bbd5fefd6418e372"
+      "sha256": "f6d7a8c24a29155f9d5db219eb64a0f787f0f04422e2f96112539e55ca922bf8"
     },
     "pages/docs-univer-ai/reference/facade/document-quote-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-quote.md",
-      "sha256": "c515c41088919094ec1ebd2e7f5414399fd16e8251ab077eaa08bf554c7ca19a"
+      "sha256": "3b39ebb43260fb9e7c5f37c4c12449f647ac8dde897bfb90db11258ffb8e79c0"
     },
     "pages/docs-univer-ai/reference/facade/document-section-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-section.md",
-      "sha256": "322e0117ba325498f529cf46e4bc3dd449934bd8e3f5efc9e86ed2fa5c62e2f4"
+      "sha256": "04fff6f831381bf49fbd1647d31e6ca1ca5be6b615e8380637168ccfe3401c2d"
     },
     "pages/docs-univer-ai/reference/facade/document-table-cell-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-table-cell.md",
-      "sha256": "03a6759fd1e3bf1028f2b5d17b1694b947b15b400c6aaa3c43f7c1009d883d16"
+      "sha256": "400dc2b9234ea46647ac0e1b1a74893b55ea99354f987e8d0ca32ab35ed2e38f"
     },
     "pages/docs-univer-ai/reference/facade/document-table-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-table.md",
-      "sha256": "01bb2dc5b4d7fd2d12311e6dc0b931ce0747b7d4eb340ac5a253adf13433a408"
+      "sha256": "297f78f2bffef4466b7c57a7a76fe9b8b95ce107be8d129187b55427fb78f335"
     },
     "pages/docs-univer-ai/reference/facade/document-text-range-md.md": {
       "url": "https://docs.univer.ai/reference/facade/document-text-range.md",
-      "sha256": "c3f0714615bd1922ad56ff8fe07c3f17c0920639056351df37ec6bdbcdf37e29"
+      "sha256": "d151ccf0c072f518c369215653f6ac48ec11f52cb6df21ada28530d4bf427741"
     },
     "pages/docs-univer-ai/reference/facade/embed-md.md": {
       "url": "https://docs.univer.ai/reference/facade/embed.md",
-      "sha256": "c750933430a1b081be73cb524ff59946f2fa1986b5b8713ef837af143944fb2d"
+      "sha256": "377aaeca99c3765d2833a7a0d966af0896bfeffa3da621201d3dd506452a9d88"
     },
     "pages/docs-univer-ai/reference/facade/enums-md.md": {
       "url": "https://docs.univer.ai/reference/facade/enums.md",
-      "sha256": "d1825561267047d3bf2f6d86b811a26449136e9ff0eb30a4d040e8a8a8a75463"
+      "sha256": "f21c64b443be72f72d5d55f986a899b18e55c0f47575d09c9262627b40403b42"
     },
     "pages/docs-univer-ai/reference/facade/events-md.md": {
       "url": "https://docs.univer.ai/reference/facade/events.md",
-      "sha256": "f17093760ba2d39bda1c90f52bb35adf3088432746293c9b9be78915bc9adfd1"
+      "sha256": "56e7e3fa4a6d6fdad0468fff823663ed21d92aaced3985b0a63512dfe3ee7dc6"
     },
     "pages/docs-univer-ai/reference/facade/filter-md.md": {
       "url": "https://docs.univer.ai/reference/facade/filter.md",
-      "sha256": "493fe1d0a8e2077ec6df44666998cbb8424eb02c174f0575746dc1a2bb87cf9d"
+      "sha256": "81fa6939c4b6dd87a6d83c04c9927ff79448d59ae4b8af71d5e4d3d887ce8912"
     },
     "pages/docs-univer-ai/reference/facade/formula-md.md": {
       "url": "https://docs.univer.ai/reference/facade/formula.md",
-      "sha256": "172bd2a5cd5fae24e887361853239c7bc25fa04cd5215b822cb6682a1cee0bd1"
+      "sha256": "17db17fe51dea88b63e07b5224f8e7e7a4e21ecc206461882c3cf6b1bf3dd987"
     },
     "pages/docs-univer-ai/reference/facade/funnel-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/funnel-chart-builder.md",
-      "sha256": "adb5fc9e143853d4ba1789e536046d0bb1f6a5f005c0e8c8efc512338b514d10"
+      "sha256": "1addb3e587025d392e1eefb1f78b0e739a48096ac302ec4a705a626566514bb3"
     },
     "pages/docs-univer-ai/reference/facade/gauge-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/gauge-chart-builder.md",
-      "sha256": "c7fc7486266d0164f805cce11049b858875cf1a1fd22d7fd7dbe226feb1dc572"
+      "sha256": "f59a88f90ff33312a85003a91f45c37062ba22ed4778374b3056000490eb1321"
     },
     "pages/docs-univer-ai/reference/facade/generic-pivot-table-md.md": {
       "url": "https://docs.univer.ai/reference/facade/generic-pivot-table.md",
-      "sha256": "fbfff1b067907ebc0aaf7989997f1063dbda4a19bb01e09198460e0cfec52e76"
+      "sha256": "27045e3835b0d1fd77c1c6fbdec9b9f55e5034790e725dee63dd78cbeb5cd02f"
     },
     "pages/docs-univer-ai/reference/facade/group-md.md": {
       "url": "https://docs.univer.ai/reference/facade/group.md",
-      "sha256": "35ab6714152a257fc03d5b07b5e121e5c9b8c35c60ba6c7dff2c84f31a7a275a"
+      "sha256": "e0121631daa69f48127d17de053ca7f880852f7d55fc3d7164c0435c2bbd56fa"
     },
     "pages/docs-univer-ai/reference/facade/heatmap-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/heatmap-chart-builder.md",
-      "sha256": "619ab5656e273a2152d6c53a457540fa5f43832916f669667660c7fc16668d0f"
+      "sha256": "3a67ac4713bb66e8acff57a6ebf6ab5ad20457fd94794d3d4933f5129e974a57"
     },
     "pages/docs-univer-ai/reference/facade/histogram-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/histogram-chart-builder.md",
-      "sha256": "c35a49e4c083545fc97261502812c47d6c70871b4a7d6a7da5cbd387faa75e97"
+      "sha256": "9bd4342f3631f2b03f5f394381fe6c9fb02fc7c46993038553f1b0dc992e4550"
     },
     "pages/docs-univer-ai/reference/facade/image-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/image-builder.md",
-      "sha256": "178de614f140bcca654b81bd6fdd1d342dbd568adf5389eb877f90f14f001159"
+      "sha256": "f29e52e7a222ad8aecd202b9e43816be03f7cdaf8828317a504cba3e15f6fb48"
     },
     "pages/docs-univer-ai/reference/facade/image-md.md": {
       "url": "https://docs.univer.ai/reference/facade/image.md",
-      "sha256": "34651348f5f8a835c7c40cffc4be70ea91083d35cd79ed4a05d8575075a7dbaf"
+      "sha256": "1f62cdc1e0785a0b466e02cd6699f87598ad7f4d20d228e6838283fc6dbe3b5d"
     },
     "pages/docs-univer-ai/reference/facade/line-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/line-chart-builder.md",
-      "sha256": "46abf1f51ed88980970719b88a698908c1055851b4b9b6ea5bd6ce930fab442b"
+      "sha256": "c755f7fb9e1bfe4d0be25fe4770699bca55d2882382e11b8885d6b5f26af82a6"
     },
     "pages/docs-univer-ai/reference/facade/menu-md.md": {
       "url": "https://docs.univer.ai/reference/facade/menu.md",
-      "sha256": "70ee7f459150d38604455b618797044d917d6021ad985cf0630d394d73965ff7"
+      "sha256": "da433fe3cd5e7add9d68f1537f4f0a9b343217ecfc1f3e2509440236c0c84315"
     },
     "pages/docs-univer-ai/reference/facade/network-md.md": {
       "url": "https://docs.univer.ai/reference/facade/network.md",
-      "sha256": "207f213d88391be3da03f96beb6d589fb556c9831b0949ef6b05cd1b702417fe"
+      "sha256": "29443e97e98b800e010e8a9f0dee977644f65c8a54a020cce9327a965160ff04"
     },
     "pages/docs-univer-ai/reference/facade/over-grid-image-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/over-grid-image-builder.md",
-      "sha256": "d35bc4038f1122ff307b3a41dc71c00517fdc5f4ac82ad9afbfc1caedb84598d"
+      "sha256": "b4c4e36a5ae137b94d98a4be1ccbcd3c093501f82f6bbb14b07c169a0f122a06"
     },
     "pages/docs-univer-ai/reference/facade/over-grid-image-md.md": {
       "url": "https://docs.univer.ai/reference/facade/over-grid-image.md",
-      "sha256": "81f9c230eb4111f2a436a3c35699a9569a7f0c1382a302dedae0b69e6c93b9ae"
+      "sha256": "05fc4a13793b850ce2aa0959dcf02d21f22afc5b5efd3a8cf20b5f9ae69030d2"
     },
     "pages/docs-univer-ai/reference/facade/page-element-md.md": {
       "url": "https://docs.univer.ai/reference/facade/page-element.md",
-      "sha256": "1a522cb1874319cc6612dcec27ef99fc8add9cb622697b6c9cee3644b5ab6b0f"
+      "sha256": "e35732e4f510f130a0ddfeb47eadcdbb5f042b6332bf7c8914aa6c336a0a9fe2"
     },
     "pages/docs-univer-ai/reference/facade/pareto-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pareto-chart-builder.md",
-      "sha256": "40d3e284d772b8240569d1364cb2b1b5513eea058e439cc5177744d2209a426b"
+      "sha256": "a5dd4250f53fc94a616fd32567bf390e1adb9d2e193ec23ca272c354a7ded4c2"
     },
     "pages/docs-univer-ai/reference/facade/pdf-annotation-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-annotation.md",
-      "sha256": "d2ab7541cac559847309ede17aa237a32125ac94dc983c1adda15d2d34403f66"
+      "sha256": "3fdc74918b309fc800a8477c8fa000fc24705033a367ddc90cf9fea14201e27f"
     },
     "pages/docs-univer-ai/reference/facade/pdf-divider-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-divider.md",
-      "sha256": "78dec638b5a1006c9135db985163d2cfb72876dd6391c86984fbc278a6e37a2e"
+      "sha256": "35c3b93878f50fe9ac6ddf5e0ded68f9acc68804b63fe0ed8e61820cad1ee8d8"
     },
     "pages/docs-univer-ai/reference/facade/pdf-image-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-image-builder.md",
-      "sha256": "09dfbcd164dce936a1071fa09d9775ad485178aa60ab236646fd4c6dc276aa51"
+      "sha256": "168905e464bbeb2294d64429725947a19738b28cbbb88208eea44a35cb202fd4"
     },
     "pages/docs-univer-ai/reference/facade/pdf-image-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-image.md",
-      "sha256": "2fb2d1e36545733ea3898cdc90516b421c49a9e540c336db3897372981f02a81"
+      "sha256": "a7047e8e9376cf9f974e7134a6ec33abc5416494ed566d6402072f2d80ed7d83"
     },
     "pages/docs-univer-ai/reference/facade/pdf-list-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-list.md",
-      "sha256": "9cdfcd578c07aed530e2e806f371b4263a653718add4cf05b1a8d3789868277d"
+      "sha256": "0bdadce564dc8f605de18c8b04620ce17976638778baf73547b9bb070e062c44"
     },
     "pages/docs-univer-ai/reference/facade/pdf-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf.md",
-      "sha256": "b141813dd6332de305f14cfb18ea3cde000db8e151b00c84575c8dc7a9f9ceaa"
+      "sha256": "c7bc4212bc3e478d69450fb4c6e76411424e8ceb184fd2362fb7bc0ee318bd78"
     },
     "pages/docs-univer-ai/reference/facade/pdf-page-element-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-page-element.md",
-      "sha256": "f8dbdd1ddcc309c76b12001786593d664b85cd5227126bb88e529797ce5b6afe"
+      "sha256": "fd5f44da7e5bfdbb32cfd43a22355f022cce02fe5ee5f776675e36f5dcc083a6"
     },
     "pages/docs-univer-ai/reference/facade/pdf-page-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-page.md",
-      "sha256": "57c967fa8ae42f97fd016c5d48ce0f031d66242fa1dbee6240889714e24cfc6c"
+      "sha256": "b4c38fc036f8472ca310b2b39b6dced7dd8216fbce6546fec86c23d32784d781"
     },
     "pages/docs-univer-ai/reference/facade/pdf-paragraph-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-paragraph.md",
-      "sha256": "625ec84d9ba041bd16a32fee40d38490364624dfae73c5eb45fb8e8c28247cbf"
+      "sha256": "298759af80a122c6619baee8fcf3f1007a2c234c7e4a60647ea5bfee2c5b555a"
     },
     "pages/docs-univer-ai/reference/facade/pdf-table-cell-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-table-cell.md",
-      "sha256": "5536c8cbe6b94139ad3fd31561c9bc2f62dce3f5ab0a802290586db237c1bda9"
+      "sha256": "d12110e4215b982a320ef177eeb15f95d3056ae273fe798d5f343aaa878f4f48"
     },
     "pages/docs-univer-ai/reference/facade/pdf-table-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-table.md",
-      "sha256": "c86975a7350edd74884d475f352f170422eb733a0cd096eb8c758309972b324b"
+      "sha256": "49e9d509fcaf774a932ed60c9cd6bef6b61169fe8dbd21ac18fb0c6bf76a3fee"
     },
     "pages/docs-univer-ai/reference/facade/pdf-text-box-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-text-box.md",
-      "sha256": "0069d06a075b957c235f8bc9906b1b01665114d5b6e4ed9ff45ed06f6e9bc52b"
+      "sha256": "91e29ff6a1a02b2496634481fda914564ac231c23802eba8b76ba26b0ce35df9"
     },
     "pages/docs-univer-ai/reference/facade/pdf-text-span-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pdf-text-span.md",
-      "sha256": "b07c0460d73cb569665a4e7631f8822809fe4285037938c084a8f35b2ec3f1be"
+      "sha256": "b2e83186821fc64de5f6857c5b0c530bc645afb56ca6f9ed4939d81a74e9ed65"
     },
     "pages/docs-univer-ai/reference/facade/pie-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pie-chart-builder.md",
-      "sha256": "6370db4fdac29782e495402240b6995b7a50ab553ea54f20a1a87d914c3b9d03"
+      "sha256": "a64a38143a6c71395df7ce7e95d8eb978c71d62df46740bd6e94c9becec5d32b"
     },
     "pages/docs-univer-ai/reference/facade/pie-three-d-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pie-three-d-chart-builder.md",
-      "sha256": "f01c30999e0f8ec82f8dc704ee96a126d515cbd387b95fa98893a044ded00bc4"
+      "sha256": "410142bfd36065bc89595ee09c41aa94e83879fea2a8b8951c7cd437d93a377b"
     },
     "pages/docs-univer-ai/reference/facade/pivot-table-md.md": {
       "url": "https://docs.univer.ai/reference/facade/pivot-table.md",
-      "sha256": "1672afa9b3210a4065dc1f9b9fdca6c9c4bc9220addab388c7308ac72e4cbdd7"
+      "sha256": "3a1756bce8cb4e7d3fd6605c6fcc4a31c17c181fe6c179796ca29f22044257ad"
     },
     "pages/docs-univer-ai/reference/facade/presentation-md.md": {
       "url": "https://docs.univer.ai/reference/facade/presentation.md",
-      "sha256": "b507ede4ba5a39aff3e8d3ff0ddef21df7f52e06a2a777fca374d28a66126404"
+      "sha256": "a7dcd65f5ecde8fd9127ddce90afbe32924fab6fd0a0546d432528e446a24b52"
     },
     "pages/docs-univer-ai/reference/facade/presentation-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/presentation-permission.md",
-      "sha256": "e8ab6720acb142f37ceb64d77cb6e6583838535988b4937ab7dd6f6b04db9a21"
+      "sha256": "5e117a94b0e4f20cece420632221a1ee1c857f61c9d1f6db5284699bdef229cb"
     },
     "pages/docs-univer-ai/reference/facade/radar-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/radar-chart-builder.md",
-      "sha256": "b07531763d4af3133f9de2b0af6f55df73382179f43099b4dd2314f524077009"
+      "sha256": "6414a0afff68d87753596dba18544b49a891d0395f49d85e8de4adc338313c70"
     },
     "pages/docs-univer-ai/reference/facade/range-md.md": {
       "url": "https://docs.univer.ai/reference/facade/range.md",
-      "sha256": "6a6c25fe3d7bbb72889470f8a46ae6d2c4950c4474b12bc9902322198ae6c0fe"
+      "sha256": "8376ebde549d3c8c356bcfa1d33857c2432e23410916d795d1defb5428585d38"
     },
     "pages/docs-univer-ai/reference/facade/range-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/range-permission.md",
-      "sha256": "7c2468fd94d5ab04ef1f46dece6ce8c75bb610716965e4994cc5bae700eec4a5"
+      "sha256": "e2369397c0b06e8e2f5ae61c165d5c6c124577273d8cbedcb5e515c4be3cd197"
     },
     "pages/docs-univer-ai/reference/facade/range-protection-rule-md.md": {
       "url": "https://docs.univer.ai/reference/facade/range-protection-rule.md",
-      "sha256": "b91e7fb193901942d3241164f677ae158586541745be064125a4a6384511bed9"
+      "sha256": "035f555737c169faa7650f95532f6e193f852da56a5019fcd7b5a3fab123484c"
     },
     "pages/docs-univer-ai/reference/facade/relation-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/relation-chart-builder.md",
-      "sha256": "8240af033310bd11336b50ca268401e4e8cb864c6650fb3c04f29ad855e36d80"
+      "sha256": "f95445ad48c7022838c0677ef739824a303e8650b9043b9bcd26f28c32ecfec2"
     },
     "pages/docs-univer-ai/reference/facade/scatter-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/scatter-chart-builder.md",
-      "sha256": "08a00102326a6541e69fe54ef54ab1c97326b04162fb079fea39b601d724d19e"
+      "sha256": "dd51ed6191f46dcd36342e2129264bce7e2848eee4aefe592b04a24681a36930"
     },
     "pages/docs-univer-ai/reference/facade/selection-md.md": {
       "url": "https://docs.univer.ai/reference/facade/selection.md",
-      "sha256": "78701d4324457b061ee0cdba36936e1ffe6d9d8d6790f817af0a99720429b5b4"
+      "sha256": "60e01dd8648968757b84f5fd68e5d18220f4cfb190bb7b824f1580e1411e07d6"
     },
     "pages/docs-univer-ai/reference/facade/shape-md.md": {
       "url": "https://docs.univer.ai/reference/facade/shape.md",
-      "sha256": "93f8dc9696ba23b011dfc4d3f0cdfd71fe00529a668666c39bfc0e26ce374e94"
+      "sha256": "6df9a7ada9eacee8cb844ca1d50b711776623ba651bbff74a6719d69f43fa6d2"
     },
     "pages/docs-univer-ai/reference/facade/shape-text-md.md": {
       "url": "https://docs.univer.ai/reference/facade/shape-text.md",
-      "sha256": "6abe1032be1f95b6404a1b46b50f2fe37945e4ae4b387b8127e4c20b4e986273"
+      "sha256": "404aa161bca1cb205bbaddfaf2f43057e33005b26067583d621baf85ad57d5d1"
     },
     "pages/docs-univer-ai/reference/facade/sheet-pivot-chart-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sheet-pivot-chart.md",
-      "sha256": "1711fa00bbf701429f2f99e1efcfdd1982572e93b5cb82495e3e6b6153766701"
+      "sha256": "3ddd3b0fa44789678322038ebd70392f1b92c44c6944f01504c9f556c2b283d0"
     },
     "pages/docs-univer-ai/reference/facade/sheet-shape-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sheet-shape.md",
-      "sha256": "96c945bb217e99ec5b5bb21f4486022b7ea044a19b934470aa02811e3b42e6cf"
+      "sha256": "83e077cfff572acf87770836df7f8277c3b90868b2959e2ae73399684ce4411f"
     },
     "pages/docs-univer-ai/reference/facade/sheet-slicer-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sheet-slicer-builder.md",
-      "sha256": "05e3aca451b4c28da0b44fc2cbe28dd1522f84cb88310ebeb7559c3cca6b3b42"
+      "sha256": "de48be4eec4b8594e8b153b306d9e850a70be99f1074e908a4f21fb430aea0e6"
     },
     "pages/docs-univer-ai/reference/facade/sheet-slicer-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sheet-slicer.md",
-      "sha256": "b71eaeca01183891a789dd37c7faf13d99cf83c6ebc42026d8aeb9b4e3c968a9"
+      "sha256": "e695b10dafaf7a47add318cf2c96b5abab5374f8ca6f946b0d3b75db0eda086b"
     },
     "pages/docs-univer-ai/reference/facade/sheet-timeline-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sheet-timeline-builder.md",
-      "sha256": "7e26b71684afb94072f8b33da683df1859bd58116792cfb98bf30d95a45a417c"
+      "sha256": "4464ee8cd0f935e704fa60337283b4fb581a2531ca268f3bfba84f195dd7a386"
     },
     "pages/docs-univer-ai/reference/facade/sheet-timeline-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sheet-timeline.md",
-      "sha256": "acc9cde4e2dc4ce5164fc5de4cd910f511a1ab03ba50d46582a76be178d90ec4"
+      "sha256": "34400ecfe1a58571f17b02746b298cce7d1c9c65770f822fd3a275749d15484c"
     },
     "pages/docs-univer-ai/reference/facade/shortcut-md.md": {
       "url": "https://docs.univer.ai/reference/facade/shortcut.md",
-      "sha256": "6dee2717ca53f067df3969c696bdb031ddcb081861619567f4b65dbc18f63c3e"
+      "sha256": "e016a3b01a34bcc5c03aed944d735f9162d3d27cfc98302b9eec5ec00dc1f604"
     },
     "pages/docs-univer-ai/reference/facade/slide-chart-md.md": {
       "url": "https://docs.univer.ai/reference/facade/slide-chart.md",
-      "sha256": "33565618ee3f29ffa0ac0e510442c34306f6853f07a7c051812d4ca1beb95fa7"
+      "sha256": "d725adc008a58a5a2bea49161b4b9bddff0b083f2cfcc322a7e0a3d38299a173"
     },
     "pages/docs-univer-ai/reference/facade/slide-md.md": {
       "url": "https://docs.univer.ai/reference/facade/slide.md",
-      "sha256": "11aa37a19bab1e856787d6abc7f76375683653db2dc5f0efa92da15b7404ba5f"
+      "sha256": "8dfd64f09da04dd602a0622ccca12500b9b1ecf7fcd60152004c144d399b16cb"
     },
     "pages/docs-univer-ai/reference/facade/slide-object-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/slide-object-permission.md",
-      "sha256": "131b18fba08b937c27c054994285c806b60bd89e81e280b7bd766f7d7fbd4385"
+      "sha256": "f5bd205ace38b75716dcd5187fa385f3f9fe04996308ee51f02fbc086a4ae4ae"
     },
     "pages/docs-univer-ai/reference/facade/slide-table-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/slide-table-builder.md",
-      "sha256": "76a543801850afbe598122caa8eb78a32b03cb610940f1f46cb06d808975de6d"
+      "sha256": "13df8a4f40e8857c8e54adcc6ec51ccf88ab05b2da7c68538ca64c8b3d47b7ca"
     },
     "pages/docs-univer-ai/reference/facade/slide-table-cell-md.md": {
       "url": "https://docs.univer.ai/reference/facade/slide-table-cell.md",
-      "sha256": "a86ef385f2a2ff185a04847a9a28cac6623f1bec0261ed269e546e13e60a0ef4"
+      "sha256": "6ed616b5ed313ad21ee602ad372c0e3ea2d28f1e0d0fd99efeb0fe7c11973496"
     },
     "pages/docs-univer-ai/reference/facade/slide-table-md.md": {
       "url": "https://docs.univer.ai/reference/facade/slide-table.md",
-      "sha256": "72e80ca17c235b3dea8f20478035b243dc5ba4838ed842e854c16782b53883be"
+      "sha256": "ae33e8b7c2f5646b5ab3aaeff8f36f7c7f87104c221732f90db08fe9fa336887"
     },
     "pages/docs-univer-ai/reference/facade/sparkline-group-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sparkline-group.md",
-      "sha256": "8787101b0e065ce7bffebd397c387f10eb2cb8941d72247fd02ee8bb18bd4088"
+      "sha256": "60ca4546ef543bfccecfd6cdefd19105a763c002a064f6315e83621189dffe05"
     },
     "pages/docs-univer-ai/reference/facade/sparkline-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sparkline.md",
-      "sha256": "61f9097ad6e45fad4da1aa9e03588b0ae3fe6323bfe99cdfb518e5bf07c77758"
+      "sha256": "2d45bbb452ca3a2f85867d0b016750c9e95b1902ae03e73e8d86f113f48e8988"
     },
     "pages/docs-univer-ai/reference/facade/submenu-md.md": {
       "url": "https://docs.univer.ai/reference/facade/submenu.md",
-      "sha256": "84a212131e703151244d87452e7639309f250bd1e2f8e194824e122b91569b40"
+      "sha256": "7991dec51ffc6ba86f32461ea62faff24e0ea395f9510ae8b766f1b538046f11"
     },
     "pages/docs-univer-ai/reference/facade/sunburst-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/sunburst-chart-builder.md",
-      "sha256": "1ffd58995e9923696e272cb7011b1f678b7209c9fd8d134a1b255b4521c97d53"
+      "sha256": "27f79bb2cbf2fbaa1c73a821394729939c15d920fb6ca195babd2b266c31e645"
     },
     "pages/docs-univer-ai/reference/facade/text-finder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/text-finder.md",
-      "sha256": "72004114c61503abca645af3b80de58e472e8942e87fb9c67e65aa0c48d516a2"
+      "sha256": "6482e93aa42541a085983f9f271674f2afc80fcf46b87c5fcf6a4a321f81aa61"
     },
     "pages/docs-univer-ai/reference/facade/thead-comment-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/thead-comment-builder.md",
-      "sha256": "db9d4deacb33b89492c65e1cbb06d9bd5616b8b1191fd5a1f567766da36e40a6"
+      "sha256": "651525df9a2f680292a5cf67b05b271296aa1ec0794f8d582f7be5d42646a834"
     },
     "pages/docs-univer-ai/reference/facade/thread-comment-md.md": {
       "url": "https://docs.univer.ai/reference/facade/thread-comment.md",
-      "sha256": "0e62eb197303cb6cd27515dd9c0b9bb61818f410ed5d7b3aeb1d06e8be3238ad"
+      "sha256": "4c038c0aa06310edfb9245c8ce1010a4629bd557a75303eff8b0e9c704754cae"
     },
     "pages/docs-univer-ai/reference/facade/three-d-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/three-d-chart-builder.md",
-      "sha256": "edeb6a4518d712832b5480d9f55db801a04070559635179c1bda92c01d4bc2e4"
+      "sha256": "57db260fe0bc0836b756fb3aa60ee7d55a8ca5d589f2760b1b3764b8a66f0170"
     },
     "pages/docs-univer-ai/reference/facade/treemap-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/treemap-chart-builder.md",
-      "sha256": "d09e9496eea8ee31fec6455dae6062ec44819480863c9b915fb082bf4ccf39d6"
+      "sha256": "648d9bbe2383982d1e67e6a2f6913bb5854deb00d749cf8d19d48b0161f5ac1d"
     },
     "pages/docs-univer-ai/reference/facade/unit-comparison-md.md": {
       "url": "https://docs.univer.ai/reference/facade/unit-comparison.md",
-      "sha256": "2e43587b22399a1a64c82138053a1a2b8a7eba3de8d03c04412eed2dfb71db5b"
+      "sha256": "d67e80c3e4698c4d64037075978fb60a766d33f6eba1b5faee683a46bf62798d"
     },
     "pages/docs-univer-ai/reference/facade/univer-md.md": {
       "url": "https://docs.univer.ai/reference/facade/univer.md",
-      "sha256": "74ee80d7e8ed1eb14ec47fe31d0e5b243dd7e1e700dd125502ad0f4732f30199"
+      "sha256": "7db99ada4e83e8fc1e6b2f53dd23010d89f102e27bee0122a36d5d90323c3363"
     },
     "pages/docs-univer-ai/reference/facade/user-manager-md.md": {
       "url": "https://docs.univer.ai/reference/facade/user-manager.md",
-      "sha256": "1d89ce6cf93d64400e1223c22999808f9d977011720fc465719b42e804c9cfd9"
+      "sha256": "486897bb259f020df589347b61efd969862e3690f40cdfb7b3f2206be0879b7d"
     },
     "pages/docs-univer-ai/reference/facade/waterfall-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/waterfall-chart-builder.md",
-      "sha256": "50e91b1c7dd356dc53f12880a18637e671ee60385505b6c1b259840713f6f483"
+      "sha256": "4a34207338e3145ed442cf0e56b5adc0aaca0be60bd17b2556ca5bb4cffe7345"
     },
     "pages/docs-univer-ai/reference/facade/word-cloud-chart-builder-md.md": {
       "url": "https://docs.univer.ai/reference/facade/word-cloud-chart-builder.md",
-      "sha256": "9ecc52f5793f1af4e342e2ad3f2210549e9cbdea41cd7ea94903a75cf68e9bde"
+      "sha256": "8c1f7d710f5f5035167ed7d7a4b56bdb49884b1af1891c362820a9fc265345ec"
     },
     "pages/docs-univer-ai/reference/facade/workbook-md.md": {
       "url": "https://docs.univer.ai/reference/facade/workbook.md",
-      "sha256": "35ff218b01df175eb0b74423fc2f611d9ef3f55f427dfe31e8e650a3b71acc8f"
+      "sha256": "5e6fde74daca259d859a46b200ac46ad5a6ab300455836038726337ff861fd77"
     },
     "pages/docs-univer-ai/reference/facade/workbook-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/workbook-permission.md",
-      "sha256": "8fec65e42f20886a8ea5c4aa79f51520750f246f416ced3cafbde589d72c945f"
+      "sha256": "68a14e8fd970b8cb3d33bca5d7c94772567240119b1abc63dcb4863f92a3b299"
     },
     "pages/docs-univer-ai/reference/facade/worksheet-md.md": {
       "url": "https://docs.univer.ai/reference/facade/worksheet.md",
-      "sha256": "35ff2abf59e0447ae09a8bc61d660c82b166628089241781b431350c1167a8de"
+      "sha256": "49b3f2327cc87ea1eba8b3533419f0bd9b53189df60825f9b460221fd9ca96e7"
     },
     "pages/docs-univer-ai/reference/facade/worksheet-permission-md.md": {
       "url": "https://docs.univer.ai/reference/facade/worksheet-permission.md",
-      "sha256": "01f43babdfacb8702d329c806b9c2cb00a3df5c10704ae1a765d562ee1dee155"
+      "sha256": "d3b40678d8e13dbf70e98a103651de0f514a95232dccc34059bed43eace1fef9"
     },
     "pages/docs-univer-ai/reference/methods/create-univer-md.md": {
       "url": "https://docs.univer.ai/reference/methods/create-univer.md",
-      "sha256": "9fb058354c1d23e36d7b6acb13338ddbb44ffc9d53040b1bccfc23737a4a0d53"
+      "sha256": "ab2a1c9d5ce83fd4111f3364d3176384ada0fe3fb11d2156f96648b060352393"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/action-recorder-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/action-recorder.md",
-      "sha256": "1a5e63601a6c8cc0a29e1255d9bc9f7b67b74d1931966dedc9e8d3cf38831026"
+      "sha256": "aaa10646af97094504e2549674ae10a533a420403b05814940a7d84d51549ff0"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/core-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/core.md",
-      "sha256": "40c7bb95ebdc221738bc40611b13904e4bc9db0ad471c737924d0372af15c49e"
+      "sha256": "d9323717bddc642f3e447861ebda3de9a3b953cde7099e4180df04a0627db1f4"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/data-validation-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/data-validation.md",
-      "sha256": "40976863c0be0acc8f56423a6261b291c32086bd513a8c4667ae477c1591716b"
+      "sha256": "237508d38d3c06cc8e33f12986947cd80889756c3b9414b0efc6081f386c6755"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/design-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/design.md",
-      "sha256": "b41e757b11960f7dfbdd8e7c8279db8270b11f936dc490e962fe59d2c7a992b0"
+      "sha256": "80776b03b2f9dd310a401ce3de261de551357e14b96f6222a3c286b2584f0058"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-drawing-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-drawing.md",
-      "sha256": "d7f9db9772bab1a59fbe8aceeefb5892b3c8d1337caf4eb1761870a5a79dd5d4"
+      "sha256": "961c6463e70d5eaf8a57d85d7aafb7ebfd0f1234e55f57a18168a9c8286ee326"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-drawing-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-drawing-ui.md",
-      "sha256": "0a35981c952bda7fe2fa96a88a3d766164c73d157a2bad4bd5ba9f0c9dc5099e"
+      "sha256": "864ff9cc8532e942195bfc8c8d980ad8c1abecdd611f1038a42fd0b2776f4e9f"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-find-replace-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-find-replace.md",
-      "sha256": "c865111bcc98d7c74cd07241153b0dc9687ba79672cb25d1af0f3a7f364970ff"
+      "sha256": "dc11d51f8360db853ab3c5bc0f68e357a66cca935e96dfa34c73a8c9eeb02ed8"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-hyper-link-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-hyper-link.md",
-      "sha256": "9728410c73b3b9dc014409611b734b1b698f6d070285bde54ca3195200f4b9fa"
+      "sha256": "d221611a18bcdfce2f13f05276306879b5af1a8b4c12a2b068e66f2a568613b7"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-hyper-link-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-hyper-link-ui.md",
-      "sha256": "31a478436b5c692ba0e00c50465dee849cf8b771e390a11a88202c357d917032"
+      "sha256": "7db26f7d1b2428c2c33f9906bf4b19c641d05600621d351b7d6521cadf95f544"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs.md",
-      "sha256": "d80d1ebb9efb5e6b12214f73e6a8cc29ca94921420b78042200377532ba48837"
+      "sha256": "712a71dec074107ff8f94ab932eb06afc98c2996300472be0d72d24ee4048424"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-thread-comment-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-thread-comment.md",
-      "sha256": "9862eaa3761ef0e87107b71a5dc83ba00da4b880b1c00c8471975b25f8d881eb"
+      "sha256": "30e1ff7da8b18854e1e00eb0142efa58f76fa3e02e34b2a517c4911d67849336"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-thread-comment-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-thread-comment-ui.md",
-      "sha256": "b6df6f2ef1a06f0b999ea9e990c5bcd6d04d316401d7f981aff0dc590345ba5c"
+      "sha256": "d9a15a8b05437fc15a869f399a1b03d8ffc83ed2e131f4eeb814b73711f4bb0d"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-toc-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-toc.md",
-      "sha256": "c2547e8cefb39c507515d9b9823c0ca1ed898f8d034483697f8c482b2893e18a"
+      "sha256": "8284aac32cd8e132c5fa664a243d8a47c09810310f212b2305429b3254623efd"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-toc-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-toc-ui.md",
-      "sha256": "7c39f3fff9bbc34aedb07a756fe0181f1a401cbf728a19e286a6be1316d53955"
+      "sha256": "28aaf40788ddc41d57a37e39841b37ad84cab6815a8d14d6be573ffd2066677c"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/docs-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/docs-ui.md",
-      "sha256": "5e4531bf6faaea0a631410612d60691f0ff97553a048d940930bc0504e055717"
+      "sha256": "1dcda21296a0bfe8f8e3630ad32fabafd6cc55d1df48cb14be04bf5af9c7da80"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/drawing-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/drawing.md",
-      "sha256": "413611f648486b72963ab6733f75c36dd6959cc1e7c9f4b5d83610be45a3359a"
+      "sha256": "b9b6ff04ab03886c973a175fdf020aff2d2fe84988e705bea90aa5cae2b70135"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/drawing-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/drawing-ui.md",
-      "sha256": "c7932a2c759df3b54512579ed5cfc2e2c77a7cefa536cdf894ea2b026a69e948"
+      "sha256": "0364327d612e9d5e8692e6e4f6cd78ff9511e46b82e098955f287b054d2672b3"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/engine-formula-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/engine-formula.md",
-      "sha256": "dd6db29d31d864802ae9a7edd58b79bde3278bc5872d043da0ad4b757afbe207"
+      "sha256": "2b761ff079645355bae18605b10549b9e46f1d31574c684593fbd0ed62fd201d"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/engine-render-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/engine-render.md",
-      "sha256": "41ab73c255bab66ad89b0bbf4d88a38a24d053ae81bd8750d1f477e5310dda05"
+      "sha256": "ad0904eaf84096d7639e8b15555d0923d17f67380d2575c6b2d3938941ced3b3"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/find-replace-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/find-replace.md",
-      "sha256": "5f36cf50653fecdfe889ddbfa75f87b30df717945703a9425af628657e807c35"
+      "sha256": "77ecd0079d10267b12653352b73fe84c8a357e999458bb33529ac2e8946edb9b"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/network-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/network.md",
-      "sha256": "60f7cc8e3390e2866a4da00be8e0c988b43a925d9bd51ff16bb1b8830c99233d"
+      "sha256": "c2b4c832c83e49599ff2d37c4969a8ec3b8c9af11ec72bc136afcf48853fc607"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/protocol-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/protocol.md",
-      "sha256": "c52c8bd39b05fde6f2fd9ddcda9e8a61f996ec0133b689cc38c624ae48be2e3c"
+      "sha256": "ddac71ee9332edca438170b6377dd7040ccf42f84998ab15f950b371638c0ad5"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/rpc-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/rpc.md",
-      "sha256": "ff3d886398eed7e8025974a373402c42afb9e73b4f22ecb64ed5f4f18eabb1e9"
+      "sha256": "01faf57224ce64123cd6113ab9ec56c3426aaf6527e2e3a9a774c064cf218be3"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/rpc-node-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/rpc-node.md",
-      "sha256": "d789eb93e0424fdded681f3fc7d78fdc4c93b149bf9c68a32f4310c3807a6ffb"
+      "sha256": "773b5e0e0686d153d15849a277f01538067555bf8809219ae4f2abae8221272d"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-conditional-formatting-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-conditional-formatting.md",
-      "sha256": "6b785a0b9a0a7af409deab6a1431f5190ddecedc69c29b0f51ca8a42bf93e214"
+      "sha256": "772d09a2e97cd323a3c19849319968dab1afea6023cac5e251761b7a6778cddb"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-conditional-formatting-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-conditional-formatting-ui.md",
-      "sha256": "88a08254ffd9c01dfad939636dd43a7923ecb183862ba8790ec1430e824529c1"
+      "sha256": "5bcbbf51d862bb334113cfd82334fb1a4f8e6ac6a385254d4e3ed56dc4c31e20"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-crosshair-highlight-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-crosshair-highlight.md",
-      "sha256": "8c4135ea230c4b2e94efdab4e9329d885fd6ab185414a3e08199689ad5082afb"
+      "sha256": "f47dac30abbea95a89eb98c480c4e758126839d875f25f35cf7064823c104f6f"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-data-validation-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-data-validation.md",
-      "sha256": "d6f08fa4b66125818138fb34e65b8fd1398860cff68ecbc44386a57d699d6e77"
+      "sha256": "7f531283d07d2a2cab8e030efa182623f1ba6a33402888bd5a054c524f12a9ab"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-data-validation-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-data-validation-ui.md",
-      "sha256": "90d10c001aea4ec1ae78d6f9f6cba97f2c350246c1803a141f489b650758d49b"
+      "sha256": "b1d849303224a92e718a95efd8434e580fb8cbadcc672a1a6f603d58963535b2"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-drawing-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-drawing.md",
-      "sha256": "92bf81f8bd17d8a3b42dabd8542537f9697bf3056fd365d10e4a8a523c84d8d5"
+      "sha256": "6b385a1c10617813287ae7ae374bb7f40bedc3ed59bc1c8ec36a4b10a92e2a01"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-drawing-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-drawing-ui.md",
-      "sha256": "3dc89274766a9606ffd492b96ce819ece35aeae7d9fde17ac2dccdcba95d58cd"
+      "sha256": "157272fade685b622ab562bdb49b8f02be1407175bd4dcc4a201efc9421f600f"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-filter-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-filter.md",
-      "sha256": "d22c03150582f6aceb10238078a39288b662e8f61300dfe374ba06c98291cdaf"
+      "sha256": "82e9155d3bbe51ab2b26943da36491a43570364a2c9e79b04a3ffec4fc3983ff"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-filter-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-filter-ui.md",
-      "sha256": "6cf197f3cb9ee385d2f90a5ef88d2a3743c73383bd4d64b0ad1e54f42e523c91"
+      "sha256": "9ffba2fdb28c3a2fdc05f6520afbfcb805156d34e8adc18b0f447348387932b2"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-find-replace-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-find-replace.md",
-      "sha256": "2b0df6768653343dc0009f5b3bd96f3134c1af1decf83075af9f1dc6a333468c"
+      "sha256": "ec5f23dd3d97e607e15e9275319f30e3feea92731cb31b3d149dc968b8c35b59"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-formula-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-formula.md",
-      "sha256": "a3bd790a3baeb473e5f7ccb6bd619e33266a50c8d6931204f370da4265e0ae39"
+      "sha256": "05b0f5445829f4eb2d81039d47efb1a1f6be5bc6813a50d8209472ee3a0cc2ea"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-formula-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-formula-ui.md",
-      "sha256": "c42ca8167039191cba201072153f065ced47c67253e5340d441a5d3d5b514898"
+      "sha256": "057c51e60d9093a1761da665a30c0831069a3e7dd4d1a065e742782fe3cb637f"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-hyper-link-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-hyper-link.md",
-      "sha256": "301ef27c829664c13a61f364e6ed8c77e4043149e971ccd4fe9e516dccd73c6a"
+      "sha256": "5ac3de5f8ee4fac122fae55ce46e8a496ddb2b21190ce06433993f352a532eae"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-hyper-link-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-hyper-link-ui.md",
-      "sha256": "439c6aad9294aefdda090b5229ffff584f1aaa89aea191f53a9552e9348fe064"
+      "sha256": "c12cfb73242dec5ab68b448c51c0f37601205c9926bdb86f2f2966ad38b7966b"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets.md",
-      "sha256": "145c787515d6854858fa6a4093426a8b2379a614e92489e7bc2d655741ba3d0a"
+      "sha256": "4b6b29aefcf52e5f3d7394f95970fee10a4d42991f9d19af177f49ebd55f0ccb"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-note-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-note.md",
-      "sha256": "4d3561fe0fb9a5058c8a1a2891e4ac67dc2d13f1d35a2c74e7df383a42ae6ef7"
+      "sha256": "0efc4772da7acf18ef7055514dd595333327992db99aed3ad1e445e3248a80ab"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-note-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-note-ui.md",
-      "sha256": "607234e9edb02900a26a4ab6e88ffa8cb0b9a7f183df0234e116b98dffd3c6c4"
+      "sha256": "36aea22431b80a1a26af21e21eea69b0a16cc3885011d35741f14dbd95853573"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-numfmt-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-numfmt.md",
-      "sha256": "64c59a8a66d403fcc995d5b9a39645ea5059ffc5bf852e723b49eb0e18cfb786"
+      "sha256": "07bdf9062067e409401263552e8c8d150613071e2e6e0b1f1a137af38f862962"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-numfmt-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-numfmt-ui.md",
-      "sha256": "3611405cf9228a342c807e144a654f68a860bebd8438a9bebc0708c04b0224a0"
+      "sha256": "72185acbe0909078eef2df3278d628fc9b977cbc48dca05885694eebe5777017"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-sort-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-sort.md",
-      "sha256": "a1cf556c2049347bec6d2d6a0d8b6aabcc7272bb5b9b5a9ef801a1711be75325"
+      "sha256": "7e0b7d69f35a00965f8137e9176efcbd99f21dbb0e2214d4af1483640e61bfc5"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-sort-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-sort-ui.md",
-      "sha256": "b2d429fa37425cf90dbcbdc5a041add4911c4587c263293663cb22d7c22ff674"
+      "sha256": "a601dded916ff4d53db5b1bb590c49d7242eb27618b47ae6c5e0dc1a898b5466"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-table-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-table.md",
-      "sha256": "779d0eb78f41e02d1228130afc39fcc647fc49e952e537c32b0f17d714dcf3b9"
+      "sha256": "83d7c469c755a12f11744e0cefed1cb050af7c69d643cbaaacac5a6eb99559c3"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-table-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-table-ui.md",
-      "sha256": "f7587ce01adfbbfb52174bd385a4dea2795e287a7e524be8cf74fc1106faa88f"
+      "sha256": "311674b15e7810e55b6e56a3d3afbdcd803265b1e13259dabbe805e34eef7114"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-thread-comment-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-thread-comment.md",
-      "sha256": "b82f4ef6af87eb7ee41a63fb88d3e3b81c5d54aaa544cda7d1c6ab6e6ffff850"
+      "sha256": "455f1e72689a83c725051dcf451a2f111aa80ae96399d8f974ae1e0ff3f69d2b"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-thread-comment-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-thread-comment-ui.md",
-      "sha256": "f8b2a2cf13a5ad5f6eeeb6950def079e1f412ffff8cfd674f60223602918a430"
+      "sha256": "3d4462b26d59d90ece074f3225363149fdb0aefba09fc0c6961c1dd4eac19c4e"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/sheets-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/sheets-ui.md",
-      "sha256": "2dc84896ffb43cd0c6eb248401cae5f740fd3482c3a6fc5861556d54d96e104f"
+      "sha256": "cfe91bd834858b1304b789c2f5deccd078d846011da10199e5d877b3d28af349"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/telemetry-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/telemetry.md",
-      "sha256": "498d5dace99479f6dafe158437978aa6cadad2c9adedf37da2cd47b41a5f6f6e"
+      "sha256": "148e83ff3ae385c44e2376f4a96f5f420996c6856f454939f2d0866752396ff3"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/themes-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/themes.md",
-      "sha256": "9c22da7cd633a81886a31f719c9f2a1a8f522573ac84b11624eb3ca5b792913d"
+      "sha256": "73662e83193f9df0990ddae29c51486fe6aeba71063e9abed03b960ac69b1beb"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/thread-comment-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/thread-comment.md",
-      "sha256": "732f506a2434644e1f9006a2d9073df0b5ac31b4dbeeab11a3fad657f6710791"
+      "sha256": "99625d74b3a1e15cdaaa7a3e1fa907d00c7e0917dec5c67c2223c45b99ce3f55"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/thread-comment-ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/thread-comment-ui.md",
-      "sha256": "80dd64844febd22a172cf063122411fe1330d160c8e2265acfafe6061598cd0e"
+      "sha256": "da008e5cfcf532ed05a20b962e4469d876afb333675a9222ddb6a8eaf2ce514b"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/ui-adapter-vue3-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/ui-adapter-vue3.md",
-      "sha256": "0ddc96fdbdfe55c284e9a1a846d01004893be5654a2e067c9adc05dc7f1f0814"
+      "sha256": "9e35472a557cae687fdb3e8a6d7030237e7d8b2cd703d3c4d28dd0c34703b236"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/ui-adapter-web-component-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/ui-adapter-web-component.md",
-      "sha256": "bc26237da57bc70648b3512dae3c5b40992197ed6da712763c64dc7cd0ad39ae"
+      "sha256": "10f71dc69e85af43cd37dc6739efe3cd8fd342cc0297e19d197ad49905ee1e93"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/ui-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/ui.md",
-      "sha256": "3a97157bfc0e6a8de918f4ebac655d4ba5084ac21901dbb88c1edf9eae7fed5a"
+      "sha256": "f4855de86d80e7e081c8635456a76dee4c9725cd823f1b4aa5727abfb77ae004"
     },
     "pages/docs-univer-ai/reference/packages/plugins/univerjs/watermark-md.md": {
       "url": "https://docs.univer.ai/reference/packages/plugins/univerjs/watermark.md",
-      "sha256": "8803ca07f57055fdb8069cb6e928c9b1d329583d99997743e1bd3260e6b975e2"
+      "sha256": "cb9998477a742e019868d58dfb9d1efc8f36cb66a1b77764be80bafee09076d2"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-docs-advanced-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-docs-advanced.md",
-      "sha256": "c0b3b93b942e8abf9a09b7d1b5dd9cb47d2535a57f22e3842d6c03af013522f3"
+      "sha256": "919ecba5a656457055178479626d6fdce7da43f18c8f0d5c08c8fb73002f6c80"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-docs-collaboration-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-docs-collaboration.md",
-      "sha256": "cd89aaa87b0ff61cf711f061258668a6e76b4df5727e156f5cfd2807b163af4b"
+      "sha256": "396183e49cecb4d9d33d951d4fac88111db5b776c9f247c8dafabe776be6a4ba"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-docs-core-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-docs-core.md",
-      "sha256": "ba34f62d7bcbc9cca7353bdc85feb23ea2db00b34a6afbc045feb9444b69f182"
+      "sha256": "5a63af32ccce5e1f262eda0d66856cdde8d4a78c7658640ecb19e65f9a50d0c2"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-docs-drawing-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-docs-drawing.md",
-      "sha256": "aee68d1b53109918e1c88ce8d909f96307159f8ef726caa16072ec09df3e7cea"
+      "sha256": "37808ce3790828fb5145f6938c2af19c8995c77bf65844d055918079f84c2a0b"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-docs-hyper-link-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-docs-hyper-link.md",
-      "sha256": "a5afba200db2ef4d0733e268f2f0f86872bb263942699f26ca695ccf27fd5373"
+      "sha256": "ebf276faa0d8d4d85bb40d7e35a290d09a39ea3b86e37302d8f3e917fd0931fa"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-docs-thread-comment-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-docs-thread-comment.md",
-      "sha256": "6376410a69b819b77ed8f88385966b109c95380de8f7394e5328f6d48349668a"
+      "sha256": "6cde438c04262a1c2d0799e91f0c3ea63ff27755104e13a0f301a914417b9954"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-advanced-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-advanced.md",
-      "sha256": "973fe7747095710400afca30a5e516b074639a1010549308cb4222aab0b7a68e"
+      "sha256": "71c91dfdf95319ea1527deba214ef800570574d08fb777dabe341211905fcc13"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-collaboration-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-collaboration.md",
-      "sha256": "cbeb9f4d23bdb9349a16c98879e201372fd741a6931bda293e079b1b32c70629"
+      "sha256": "c6a0b7ec98ad3f1f6f93c39df4397f01dd321f5ed8f6ddd8666733d46f9cf361"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-conditional-formatting-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-conditional-formatting.md",
-      "sha256": "840d97a331b35e6ac2a527d5b5c086766319bf8eb99ef8b176dfaddcebec4f49"
+      "sha256": "0e0fb66da713464cafb4a9d365720de531f2e4a0e67a7d6d89586254ffa53800"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-core-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-core.md",
-      "sha256": "d8b44b7a03d9f72ab80c379fdd2d240527c73da07d92c09d4340ebbf6a2a71d8"
+      "sha256": "d5aacc2b28c797d9ffa78406d4924b384731810b481f8456bf64d2fefcc7614c"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-data-validation-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-data-validation.md",
-      "sha256": "2615088077312562d3890d60a141eacfb80cf588f440a34dfd45129e78b63fa4"
+      "sha256": "43a36230bf1f6178099c1c912657bfa971f8599d0973e73713ae0562d158f8b7"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-drawing-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-drawing.md",
-      "sha256": "ac45d55b8e52e69135500ae64af2c3c0c35f08412b75373ad095ec73219edffc"
+      "sha256": "ca6485dc9b73d13df9813f1f1c71ab8b02735d506b12981a4cf6358eee88f861"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-filter-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-filter.md",
-      "sha256": "f314bbd20b51844d7d095f10d4282bd77f18cf1a5d54cff5d73cef9baa360ed2"
+      "sha256": "133fc9b36c807ee7d5417f204df6c0a9fa0013990c412d221bb97b56f6786b03"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-find-replace-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-find-replace.md",
-      "sha256": "a933bc3d61b81060a805c21678a67715e16d59620f9ae8d6f04d922ae8699837"
+      "sha256": "c956631a2d443591f9af2fb32e8bc0b89884c2ac79f99a9bb8761d6f102a88b8"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-hyper-link-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-hyper-link.md",
-      "sha256": "4c1c03349b16dba5526a8a03b9d89f571b81d3ef6aa3574f7b7c1f1fdb2438f7"
+      "sha256": "1fff8c8af4644abead32bab346b61b7355b97baa29aea5f7de005bfcc748a6b3"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-note-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-note.md",
-      "sha256": "bf204b59050fc432a2ad88f71179bf68aef0fc046b8442b652e91d81055465a6"
+      "sha256": "1054d49d875ddf2d01fbf323a1474b81334839c909a636e5f6c6ce846fc8f6bb"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-sort-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-sort.md",
-      "sha256": "18a4082a3ad4a040bfcf0944dd45d9aeecb1e4ef7a26289298c98fd71ed404b5"
+      "sha256": "4a27801c4ac141c47d92dd7d20a6d33a88f20186bf7d8a9a2acd21c414a81f8d"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-table-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-table.md",
-      "sha256": "fe8bb99cb8ed1197dd7df72a8dd252cb0dd31fd69bc745ecfcdfb9bf9dd52c4b"
+      "sha256": "f54383024d7d73e40839e71e79442b939ffa3f2273a497cc49b70c1284453ada"
     },
     "pages/docs-univer-ai/reference/packages/presets/univerjs/preset-sheets-thread-comment-md.md": {
       "url": "https://docs.univer.ai/reference/packages/presets/univerjs/preset-sheets-thread-comment.md",
-      "sha256": "36e4ad7b88ee409481c15c0b4f1f663a418eb0c848bf05916a4ef70581ba6102"
+      "sha256": "042ce0f62fe5cc426e9cee9aeb305ec673df540dc57d0825f6ae85d8d4c5eb71"
     },
     "pages/docs-univer-ai/reference/types-md.md": {
       "url": "https://docs.univer.ai/reference/types.md",
-      "sha256": "f19bdb38daf77781db66bbef140041f3ffacaf97849e7f78d10829c7efaf28ad"
+      "sha256": "9e00ba6078b6dc3c24f5afa0b2eddf09f81a3f7ca935d2ce912b91e05870069d"
     },
     "pages/docs-univer-ai/reference/types/base-snapshot-md.md": {
       "url": "https://docs.univer.ai/reference/types/base-snapshot.md",
-      "sha256": "6f2e330fcf511bc7f94927317e079e1807521b0c0bed6ce39372cf6a6276cd16"
+      "sha256": "bcc9f77689aac1bd3418d5e7a4c703e17f821e547d85657767476ebee099f3d4"
     },
     "pages/docs-univer-ai/reference/types/bases-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/bases-types.md",
-      "sha256": "5f7d11249f060f89467fe29b1d682af845c1b0ee6fbbc3a74500153305fa9fe9"
+      "sha256": "b45d260c0394c5891cc62e6835aa4a1d4bed823b7811cb60b88e0c6b39792d72"
     },
     "pages/docs-univer-ai/reference/types/board-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/board-data.md",
-      "sha256": "81a476d275e2e794389d8c60c6b241e4c47a920fceeb4509ce5077cbc3499375"
+      "sha256": "14d28757e0a38d28e0a1b94ca3222da106174f57cfbe33f94b9a6749ef1c59f1"
     },
     "pages/docs-univer-ai/reference/types/boards-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/boards-types.md",
-      "sha256": "8c44b1992e6041ea39f3d5c67f278fb1179f616b3617f2dd120608b7ea101f7c"
+      "sha256": "9c14aa19ed28961fd98ffdeba42fdcbebf42e127d4eb7c9f12240b1e6e3bb8f8"
     },
     "pages/docs-univer-ai/reference/types/cell-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/cell-data.md",
-      "sha256": "59411881ad241435babffae75d86d98283b2fc99e2ad0394d33bc9f001e95142"
+      "sha256": "dfa789e45471749bdc25fa89bad8d1018fe36aad68f13520fe2222515153078c"
     },
     "pages/docs-univer-ai/reference/types/cell-value-md.md": {
       "url": "https://docs.univer.ai/reference/types/cell-value.md",
-      "sha256": "2924684e83f657b4996ab78d9bdd5613385acd1bd733e4c9adb492f43ce9e47d"
+      "sha256": "088a932d207e081896230e2740247637c60f8b672e8000edc960b5693f3570dc"
     },
     "pages/docs-univer-ai/reference/types/common-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/common-types.md",
-      "sha256": "b08f8bcc503416e9097e9e43441a249dd53e8e26edbc60089ee3eb38912c95fc"
+      "sha256": "a08f1b96a1aac2b5092c8030e66d4c33685a0d056c896288be13b6f797f67ad0"
     },
     "pages/docs-univer-ai/reference/types/docs-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/docs-types.md",
-      "sha256": "92ec93d9b9e809816a28ad6339c6040a9ad8fc367044a4d08a3bac3e1b457034"
+      "sha256": "e966dd22728912b289acd331e0970755bf0d79ce61ac930e73f9c5398b42107a"
     },
     "pages/docs-univer-ai/reference/types/document-body-md.md": {
       "url": "https://docs.univer.ai/reference/types/document-body.md",
-      "sha256": "cc3e432a349fc15b997adbbfd0d8629085e9be77e908fc64fa083d05ba27d803"
+      "sha256": "388093c1cefb6c154ffcb29d96970cf042c05f7ce57c1de430d58413de8ab537"
     },
     "pages/docs-univer-ai/reference/types/document-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/document-data.md",
-      "sha256": "83cf089fb6e620e206ecd8fe38de9b23ec79fda4cdde27efeee4386402b94447"
+      "sha256": "309f0a7d073afc17120f42afbe3c1946ce4de5c16bf7023f7c830e0d5616debf"
     },
     "pages/docs-univer-ai/reference/types/pdf-unit-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/pdf-unit-data.md",
-      "sha256": "ae9a05ac85aa8b746fa9f872d4652fa7b990a2c91ea96e76b2ab6313da0c9dc5"
+      "sha256": "d6d8459575888e3ee947c5cd5120ac0311e3e0f1ec1c89775363bff1e6410097"
     },
     "pages/docs-univer-ai/reference/types/pdfs-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/pdfs-types.md",
-      "sha256": "58c87614477aa52d7f0152407e0c0a912d28f8ca65e7c2ba2258c4b78f5c71d1"
+      "sha256": "f4a1ab177f2c5d9c4b28e2c36346dc49f0e94bdd68fa2d8125b1d08b1f913fa9"
     },
     "pages/docs-univer-ai/reference/types/range-md.md": {
       "url": "https://docs.univer.ai/reference/types/range.md",
-      "sha256": "7803b9b6e1a9b01a22c513830d0667defafa195d7a69228b031a51cecc68573e"
+      "sha256": "21978f5e2793ce5afd5abb94857869761b3c0617560d0c925159d17c44306b12"
     },
     "pages/docs-univer-ai/reference/types/shapes-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/shapes-types.md",
-      "sha256": "a6e7f96e4bdabb44e87b43bd5386770b1af78cf0392bbaa7e8ad0036e8935251"
+      "sha256": "544473f247b9c3f14c042c190dd6bbf1b64e27335a6d61bf6ec283bfb47074ed"
     },
     "pages/docs-univer-ai/reference/types/sheets-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/sheets-types.md",
-      "sha256": "8c209bde229a1b2e519de75826281188a4425781901231b434d73cd70a65c67d"
+      "sha256": "c3851b72d64949ab9ee8ffd7df58c503de50c44f12ae508e1c231d31f7e99d3b"
     },
     "pages/docs-univer-ai/reference/types/slide-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/slide-data.md",
-      "sha256": "431138a56c9308483d82e5534fd121854a12a977d07e546d31e928cfb0a4bc4a"
+      "sha256": "726a10ff416fb2e3676c445b8a63e0bb5b4ee9e4e904bdcb8d091c00f2d61946"
     },
     "pages/docs-univer-ai/reference/types/slide-page-md.md": {
       "url": "https://docs.univer.ai/reference/types/slide-page.md",
-      "sha256": "5f2fbf1200d2d9b2adc7d96d4ae241d8e1b459a4570e04e72ffce6c701e86f8e"
+      "sha256": "6d3c045626198aa0d863a64108eb5d984a6ddd668c5c55cdba19cd91affa2d58"
     },
     "pages/docs-univer-ai/reference/types/slides-types-md.md": {
       "url": "https://docs.univer.ai/reference/types/slides-types.md",
-      "sha256": "23d81074f5c190d8a1712bc02fa54dea1ec577c19d8c6deb2c023527668b536a"
+      "sha256": "9f8631c03615f2c405866e82a442628b1bb874a66bfec4a80e5bd445e8373a93"
     },
     "pages/docs-univer-ai/reference/types/style-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/style-data.md",
-      "sha256": "d214779438b9ad9d825cf6622a6bc9dbb14f01c9993e558b3349546ea277f24f"
+      "sha256": "ffaf63858fae7e2b28f91fb99f7eda7c3971639b26f0db352be846eb4fb3870f"
     },
     "pages/docs-univer-ai/reference/types/text-run-md.md": {
       "url": "https://docs.univer.ai/reference/types/text-run.md",
-      "sha256": "855ca0d43ad8717bfc1252f7a251d6c5417f71e57eec78ba2fef5990c40e701a"
+      "sha256": "8c6e2ffde1152a1944dd1f08292da10e77810981926d0a792448d4da7099bc7b"
     },
     "pages/docs-univer-ai/reference/types/text-style-md.md": {
       "url": "https://docs.univer.ai/reference/types/text-style.md",
-      "sha256": "e876e541e2d6eacba26efb507a5979113662f167080113964d5b7d1145244c95"
+      "sha256": "d8b123bfa36b3507c782ae8642993650f815f39d902aa2ea47671538f7ac5f51"
     },
     "pages/docs-univer-ai/reference/types/theme-md.md": {
       "url": "https://docs.univer.ai/reference/types/theme.md",
-      "sha256": "6a3bc4e379f03023b6252da451291541c16ffd011bb66572792a5b8bf443f502"
+      "sha256": "1ee55c11e32e0846b30b1281964737bcfb248e05ad618893eaa68dfca5bd2008"
     },
     "pages/docs-univer-ai/reference/types/workbook-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/workbook-data.md",
-      "sha256": "0f49e60992f80dda91cf0fbb0133b20c6d46199b372a1c67c3184b2bc8f3b1b7"
+      "sha256": "6072ebf7082bc7f8659dae53aa02b9a7a5ed600fd7b0171b714e3b719092c0b1"
     },
     "pages/docs-univer-ai/reference/types/worksheet-data-md.md": {
       "url": "https://docs.univer.ai/reference/types/worksheet-data.md",
-      "sha256": "48afab6d2d915454a32e6a57a8cd0ca6a92b295de8c9cadea7ef88b4ef145624"
+      "sha256": "a86bb7678b6ba8d4bde8f383243fa0418c71b33ad6aac2bb0488dc6bb16183b4"
     }
   }
 }

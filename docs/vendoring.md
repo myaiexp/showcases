@@ -64,3 +64,8 @@ The script clears everything in `docs/` except `SOURCE.json`, `MANIFEST.json` an
 `.gitignore`, then refetches. MANIFEST stores a sha256 per file, so `git diff
 MANIFEST.json` shows which pages changed upstream. After a bump, check that examples
 citing changed pages still match the docs.
+
+An unchanged sha for a tfish-fetched page doesn't prove the page is unchanged: on
+2026-12-09 tfish still returned docs.univer.ai pages stamped docs version 1.5.0 and
+1.6.2 when the site served 1.6.3. Pages fetched as served (`.md` URLs, `git`) don't
+have that problem.
