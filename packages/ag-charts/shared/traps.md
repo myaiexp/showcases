@@ -56,3 +56,20 @@ newest last, with the version it applies to. All checked against `ag-charts-comm
   (`if (!stage.preview) stage.say(…)`).
 - **`/dev/cards.html` with more than about 10 AG Charts cards can pass caxi's 1.2 GB cap**:
   check 6 to 9 slugs at a time.
+- **`highlight.bringToFront` is a series option** (`series[].highlight.bringToFront`); the
+  docs show it under the chart-level `highlight`, whose type has no such key.
+- **Legend items and captions are accessibility buttons in the DOM**
+  (`.ag-charts-proxy-legend-toolbar button`, `.ag-charts-proxy-elem`). `.click()` on one
+  fires `legendItemClick` / `captionClick` and toggles the series, so a card can drive them
+  where `ghost` cannot reach.
+- **`background.image` does nothing in Community** (the docs leave `image` out of the
+  Background reference too), so there is no background-image example.
+- **A `\n` in a title is not a line break**: the title is truncated with an ellipsis.
+  Axis labels do break on `\n`.
+- **Mixed series types need a typed options value.** An inline array of several series
+  types does not type-check against `AgCharts.create`; build options in a function typed
+  `AgCartesianChartOptions` (or `AgPolarChartOptions`). `updateDelta` on an inferred instance
+  rejects `legend` and `background`: annotate `const chart: AgChartInstance`.
+- **`ag-charts-locale` is not importable from the gallery** (it is only a nested dependency
+  under `node_modules/.pnpm`). Localisation examples use `AG_CHARTS_LOCALE_EN_US` from
+  `ag-charts-community` and dictionaries written in the example.
