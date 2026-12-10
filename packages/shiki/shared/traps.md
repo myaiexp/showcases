@@ -5,9 +5,13 @@ Read before building an example; add every new trap you hit, newest last in its 
 ## How examples are built
 
 - Every example: `const stage = createStage(el, ctx, { height?, hint? })` (shared/stage.ts) and
-  `return stage.dispose`. Panes with `stage.pane('xx-name')`, Shiki's HTML on the page with
+  `return stage.dispose`; a Monaco example is `export default shikiMonacoExample(import.meta.url, …)`
+  instead (see § Monaco). Panes with `stage.pane('xx-name')`, Shiki's HTML on the page with
   `stage.show(target, html)` (DOMPurify fragment; never innerHTML), captions with `stage.say`,
   full-view controls with `stage.button/slider/toggle/select/text` (null in cards).
+- `stage.every` stops calling back once the reader uses any control in the bar, so a full view's
+  auto-cycle never fights a choice. Anything that must keep running after that (a replay loop, a
+  typing animation the controls only tune) uses `stage.play` or `stage.frame`, or offers a button.
 - Timers and loops only through `stage.every/after/wait/frame/play`; listeners get
   `{ signal: stage.signal }`. A highlighter an example creates is `stage.own(await createHighlighter(…))`
   (it has `dispose()`, which `own` calls).
@@ -37,15 +41,6 @@ Read before building an example; add every new trap you hit, newest last in its 
   `/core` and `MagicMoveRenderer` from `/renderer`, on a `<pre class="shiki-magic-move-container">`.
 - `MagicMoveRenderer.render()` animates from whatever the container shows: call
   `renderer.replace(previous)` first, as the framework wrappers do. `stagger` is milliseconds per token.
-
-## Custom grammars and themes (types)
-
-- `LanguageRegistration` extends RawGrammar, whose `repository` is required in the types even
-  though the load-lang guide's grammars omit it: write `repository: {}` when a grammar has none.
-- `ThemeRegistrationRaw` requires `settings`; a VS Code theme file with only `tokenColors` types
-  as `ThemeRegistration` (all fields optional), which `loadTheme` takes.
-
-## Magic Move options (4.6.1)
 
 - The renderer's real `delayLeave` default is 0.1, not the documented 0 (`defaultOptions` in renderer.ts).
   `renderer.options` is a public mutable object read on every `render()`, so sliders can set `duration`,
@@ -105,7 +100,6 @@ Read before building an example; add every new trap you hit, newest last in its 
   `codeToHtml`, `loadLanguageSync`, `loadThemeSync` and the rest of the core API.
 - `matchAlgorithm` defaults to `'v3'` in 4.6.1 (the docs still say `v1`). For `// [!code highlight:2]` alone on a line,
   `v3` counts from the line below, `v1` counts the comment line itself as the first.
-- A custom grammar passed as an object needs `repository: {}` or it does not type-check as `LanguageInput`.
 - JavaScript engine errors surface at highlight time, not at `createHighlighterCore`. `\K` inside a lookbehind is
   unsupported in strict mode (forgiving: true silently drops the pattern); a class intersection such as
   `[[:alpha:]&&[^aeiou]]` needs `target` ES2024 (or `auto` on a modern browser). All bundled languages compile under ES2018.
@@ -125,3 +119,10 @@ Read before building an example; add every new trap you hit, newest last in its 
 - Spreading an `extra` options object after explicit `lang`/`theme` keys is a TS2783 error: keep the defaults in one
   `base` object and spread `base`, then the overrides, then `transformers`.
 - `// [\!code ++]` inside a template literal needs the backslash doubled in the source (`\\!code`).
+
+## Custom grammars and themes (types)
+
+- `LanguageRegistration` extends RawGrammar, whose `repository` is required in the types even
+  though the load-lang guide's grammars omit it: write `repository: {}` when a grammar has none.
+- `ThemeRegistrationRaw` requires `settings`; a VS Code theme file with only `tokenColors` types
+  as `ThemeRegistration` (all fields optional), which `loadTheme` takes.

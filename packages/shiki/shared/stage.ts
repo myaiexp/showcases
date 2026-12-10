@@ -22,6 +22,8 @@ export interface StageOptions {
 }
 
 export interface Stage extends Lifecycle {
+  // `every` is the lifecycle's, except that it stops calling back once the reader has used a
+  // control in the bar (see createStage).
   /** The scene box: examples append their panes here. */
   root: HTMLDivElement;
   /** Control bar above the scene, or null in a card (cards have no controls). */
@@ -79,11 +81,24 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   });
   const signal = life.signal;
 
+  // Full views auto-cycle through samples with `every`. Once the reader uses a control the
+  // cycle would fight their choice (and leave the control showing a stale value), so any
+  // input, change or click in the bar stops every `every` callback for good.
+  let tookOver = false;
+  if (bar) {
+    for (const type of ['input', 'change', 'click']) {
+      bar.addEventListener(type, () => (tookOver = true), { signal });
+    }
+  }
+
   return {
     ...life,
     get disposed() {
       return life.disposed;
     },
+    every: (ms, fn) => life.every(ms, (i) => {
+      if (!tookOver) fn(i);
+    }),
     root,
     bar,
     preview: ctx.preview,

@@ -17,7 +17,18 @@ export default definePackage({
   repo: 'https://github.com/shikijs/shiki',
   added: '2026-12-10',
   // The Showcase opens on what Shiki does best, strongest first.
-  lead: ['code-morph'],
+  lead: [
+    'code-morph',
+    'live-editor',
+    'day-night',
+    'theme-carousel',
+    'code-review',
+    'scope-inspector',
+    'token-minimap',
+    'terminal-log',
+    'code-snapshot',
+    'polyglot',
+  ],
   // Showcase first, then the shiki.style guide's order (usage, themes and languages, dual themes,
   // theme colours, transformers, decorations, grammar state, engines and bundles), then the
   // package pages for the companion packages.

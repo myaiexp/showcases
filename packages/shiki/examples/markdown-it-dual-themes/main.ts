@@ -32,8 +32,11 @@ const mount: Mount = async (el, ctx) => {
 
   const flip = (dark: boolean) => view.out.classList.toggle('mk-dark', dark);
   stage.say('The page is rendered once. Switching only flips a class that makes the CSS read the dark variables.');
-  stage.toggle('Dark mode', { checked: false, onChange: flip });
-  stage.every(stage.preview ? 1800 : 3500, (n) => flip(n % 2 === 0));
+  const toggle = stage.toggle('Dark mode', { checked: false, onChange: flip });
+  stage.every(stage.preview ? 1800 : 3500, (n) => {
+    flip(n % 2 === 0);
+    toggle?.set(n % 2 === 0);
+  });
 
   return stage.dispose;
 };

@@ -71,7 +71,7 @@ const mount: Mount = async (el, ctx) => {
   for (const pair of spans) {
     pair[0].addEventListener('pointerenter', () => inspect(pair), { signal: stage.signal });
   }
-  inspect(spans[1]!);
+  inspect(spans.find(([, t]) => t.content === 'readFile') ?? spans[0]!);
   stage.say(`${spans.length} tokens, each with its scope stack. "←" marks the theme rule that matched.`);
 
   if (stage.preview) {
