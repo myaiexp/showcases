@@ -1,0 +1,25 @@
+/* transformerCompactLineOptions: look of the classes the transformer adds */
+[data-example='shiki/compact-line-options'] {
+  .clo-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .clo-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .hot {
+    background: #e0b04a2e;
+  }
+  .under {
+    text-decoration: underline wavy #e0b04a88;
+    text-underline-offset: 3px;
+  }
+  .edge {
+    box-shadow: inset 3px 0 #58a6ff;
+    background: #58a6ff22;
+  }
+}

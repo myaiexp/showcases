@@ -1,0 +1,27 @@
+/* transformerRemoveNotationEscape: look of the classes the transformer adds */
+[data-example='shiki/remove-notation-escape'] {
+  .rne-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rne-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .has-diff .line {
+    padding-left: 2.4ch;
+    position: relative;
+  }
+  .diff.add {
+    background: #2ea04326;
+  }
+  .diff.add::before {
+    content: '+';
+    position: absolute;
+    left: 0.6ch;
+    color: #3fb950;
+  }
+}

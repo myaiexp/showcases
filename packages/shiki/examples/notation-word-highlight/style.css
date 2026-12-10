@@ -1,0 +1,15 @@
+/* transformerNotationWordHighlight: look of the classes the transformer adds */
+[data-example='shiki/notation-word-highlight'] {
+  .nwh-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .nwh-tag {
+    font-size: 9.5px;
+  }
+  .highlighted-word {
+    background: #e0b04a44;
+    outline: 1px solid #e0b04a;
+    border-radius: 3px;
+  }
+}

@@ -1,0 +1,17 @@
+/* createCommentNotationTransformer: the bookmark ribbon on marked lines */
+[data-example='shiki/notation-custom-transformer'] {
+  .line {
+    display: inline-block;
+    width: 100%;
+    position: relative;
+  }
+  .bookmark {
+    background: #bb9af72e;
+  }
+  .bookmark::after {
+    content: '★';
+    position: absolute;
+    right: 8px;
+    color: #bb9af7;
+  }
+}

@@ -1,0 +1,23 @@
+/* matchAlgorithm v1 against v3: two labelled blocks with tinted highlighted lines */
+[data-example='shiki/match-algorithm'] {
+  .ma-tag {
+    margin-bottom: 3px;
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .ma-tag {
+    font-size: 9.5px;
+    margin-bottom: 1px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .highlighted {
+    background: #e0b04a33;
+    box-shadow: inset 3px 0 #e0b04a;
+  }
+  .sh-card .sh-scene pre.shiki {
+    padding: 4px 9px;
+  }
+}

@@ -1,0 +1,21 @@
+/* Line numbers from any start: look of the classes the transformer adds */
+[data-example='shiki/render-line-number-start'] {
+  .rlns-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rlns-tag {
+    font-size: 9.5px;
+  }
+  .gutter {
+    display: inline-block;
+    min-width: 3ch;
+    margin-right: 1.5ch;
+    padding-right: 1ch;
+    border-right: 1px solid #ffffff33;
+    text-align: right;
+    user-select: none;
+    color: #e0b04a;
+    opacity: 0.7;
+  }
+}

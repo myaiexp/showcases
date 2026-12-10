@@ -1,0 +1,26 @@
+/* transformerRenderWhitespace position: look of the classes the transformer adds */
+[data-example='shiki/render-whitespace-position'] {
+  .rwp-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rwp-tag {
+    font-size: 9.5px;
+  }
+  .space,
+  .tab {
+    position: relative;
+  }
+  .space::before {
+    content: '·';
+    position: absolute;
+    opacity: 0.45;
+    color: #e0b04a;
+  }
+  .tab::before {
+    content: '⇥';
+    position: absolute;
+    opacity: 0.45;
+    color: #58a6ff;
+  }
+}

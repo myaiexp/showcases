@@ -1,0 +1,27 @@
+/* Whitespace with your own class names: look of the classes the transformer adds */
+[data-example='shiki/render-whitespace-classes'] {
+  .rwc-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rwc-tag {
+    font-size: 9.5px;
+  }
+  .ws-dot,
+  .ws-arrow {
+    position: relative;
+  }
+  .ws-dot::before {
+    content: '●';
+    position: absolute;
+    font-size: 0.5em;
+    top: 0.35em;
+    left: 0.3ch;
+    color: #3fb950;
+  }
+  .ws-arrow::before {
+    content: '→';
+    position: absolute;
+    color: #f0883e;
+  }
+}

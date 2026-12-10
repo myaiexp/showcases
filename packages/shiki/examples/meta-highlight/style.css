@@ -1,0 +1,18 @@
+/* transformerMetaHighlight: look of the classes the transformer adds */
+[data-example='shiki/meta-highlight'] {
+  .mh-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .mh-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .highlighted {
+    background: #e0b04a2e;
+    box-shadow: inset 3px 0 #e0b04a;
+  }
+}

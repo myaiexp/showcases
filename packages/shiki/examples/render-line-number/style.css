@@ -1,0 +1,18 @@
+/* transformerRenderLineNumber: look of the classes the transformer adds */
+[data-example='shiki/render-line-number'] {
+  .rln-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rln-tag {
+    font-size: 9.5px;
+  }
+  .line-number {
+    display: inline-block;
+    width: 2ch;
+    margin-right: 1.5ch;
+    text-align: right;
+    user-select: none;
+    opacity: 0.5;
+  }
+}

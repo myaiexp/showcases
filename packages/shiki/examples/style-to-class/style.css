@@ -1,0 +1,28 @@
+/* transformerStyleToClass with dual themes: pick light or dark from the --shiki-* variables the classes set */
+[data-example='shiki/style-to-class'] {
+  .sc-dark pre.shiki,
+  .sc-dark pre.shiki span {
+    color: var(--shiki-dark);
+  }
+  .sc-light pre.shiki,
+  .sc-light pre.shiki span {
+    color: var(--shiki-light);
+  }
+  .sc-dark pre.shiki {
+    background-color: var(--shiki-dark-bg);
+  }
+  .sc-light pre.shiki {
+    background-color: var(--shiki-light-bg);
+  }
+  .sc-out {
+    color: var(--fg-2);
+    font: 11.5px ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .sc-out {
+    font-size: 9px;
+    max-height: 3.6em;
+    overflow: hidden;
+  }
+}

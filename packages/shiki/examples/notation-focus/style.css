@@ -1,0 +1,21 @@
+/* transformerNotationFocus: look of the classes the transformer adds */
+[data-example='shiki/notation-focus'] {
+  .nf-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .nf-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .has-focused .line:not(.focused) {
+    filter: blur(1.4px);
+    opacity: 0.45;
+  }
+  .focused {
+    background: #ffffff14;
+  }
+}

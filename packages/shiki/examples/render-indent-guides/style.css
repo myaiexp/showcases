@@ -1,0 +1,27 @@
+/* transformerRenderIndentGuides: look of the classes the transformer adds */
+[data-example='shiki/render-indent-guides'] {
+  .rig-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rig-tag {
+    font-size: 9.5px;
+  }
+  .indent {
+    display: inline-block;
+    position: relative;
+    left: var(--indent-offset);
+  }
+  .indent:empty {
+    height: 1lh;
+    vertical-align: bottom;
+  }
+  .indent::before {
+    content: '';
+    position: absolute;
+    opacity: 0.25;
+    width: 1px;
+    height: 100%;
+    background-color: currentColor;
+  }
+}
