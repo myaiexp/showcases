@@ -8,12 +8,6 @@ import { CRS, heightAt } from '../../shared/terrain.ts';
 import { addValleyMap } from '../../shared/b-valley.ts';
 
 /** FirstPersonControls has no dispose of its own: this one only switches itself off, for stage.own. */
-class WalkControls extends FirstPersonControls {
-  public dispose(): void {
-    this.enabled = false;
-  }
-}
-
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Click the view, drag to look around, arrow keys to walk' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#9fb8cc' }));
@@ -34,7 +28,7 @@ const mount: Mount = (el, ctx) => {
   } else {
     camera.up.set(0, 0, 1);
     camera.lookAt(start.x, start.y + 1000, camera.position.z + 40);
-    const walk = stage.own(new WalkControls(instance, { moveSpeed: 120, focusOnClick: true, verticalFOV: 100 }));
+    const walk = new FirstPersonControls(instance, { moveSpeed: 120, focusOnClick: true, verticalFOV: 100 });
     walk.reset(true);
     stage.slider('Walking speed (m/s)', { min: 10, max: 600, step: 10, value: 120, onInput: (v) => { walk.options.moveSpeed = v; } });
   }

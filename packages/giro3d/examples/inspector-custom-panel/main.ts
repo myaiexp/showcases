@@ -8,12 +8,6 @@ import { createStage } from '../../shared/stage.ts';
 import { CRS } from '../../shared/terrain.ts';
 import { addValleyMap } from '../../shared/b-valley.ts';
 
-class OwnedInspector extends Inspector {
-  public dispose(): void {
-    this.detach();
-  }
-}
-
 /** A folder of our own: sliders bound to fields of this object, which drive the map's hillshade. */
 class LightPanel extends Panel {
   public azimuth = 300;
@@ -45,7 +39,7 @@ const mount: Mount = (el, ctx) => {
     const slot = document.createElement('div');
     slot.style.cssText = 'position:absolute;top:8px;right:8px;z-index:5;max-height:calc(100% - 16px);overflow:auto';
     stage.root.parentElement?.append(slot);
-    const inspector = stage.own(new OwnedInspector(slot, instance, { title: 'Inspector', width: 320 }));
+    const inspector = stage.own(new Inspector(slot, instance, { title: 'Inspector', width: 320 }));
     inspector.addPanel(new LightPanel(inspector.gui, instance, map));
     inspector.gui.open();
   } else {

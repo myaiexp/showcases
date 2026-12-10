@@ -7,12 +7,6 @@ import { CRS } from '../../shared/terrain.ts';
 import { addValleyMap } from '../../shared/b-valley.ts';
 
 /** Inspector has detach(), not dispose(): this one detaches itself when the stage frees it. */
-class OwnedInspector extends Inspector {
-  public dispose(): void {
-    this.detach();
-  }
-}
-
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Open the Inspector and expand Entities, then the map and its layers' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#9fb8cc' }));
@@ -23,7 +17,7 @@ const mount: Mount = (el, ctx) => {
     const slot = document.createElement('div');
     slot.style.cssText = 'position:absolute;top:8px;right:8px;z-index:5;max-height:calc(100% - 16px);overflow:auto';
     stage.root.parentElement?.append(slot);
-    const inspector = stage.own(new OwnedInspector(slot, instance, { title: 'Inspector', width: 340 }));
+    const inspector = stage.own(new Inspector(slot, instance, { title: 'Inspector', width: 340 }));
     inspector.gui.open();
   }
 

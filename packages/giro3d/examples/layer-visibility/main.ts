@@ -24,8 +24,7 @@ const mount: Mount = (el, ctx) => {
   for (const layer of layers) {
     map.addLayer(layer);
     // Every layer announces a change of visibility.
-    const listen = layer.addEventListener.bind(layer);
-    listen('visible-property-changed', (e) => stage.say(`${layer.name}: visible-property-changed -> ${e.visible}`));
+    layer.addEventListener('visible-property-changed', (e) => stage.say(`${layer.name}: visible-property-changed -> ${e.visible}`));
     stage.toggle(layer.name ?? 'layer', {
       checked: true,
       onChange: (on) => {

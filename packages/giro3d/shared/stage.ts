@@ -34,8 +34,8 @@ export interface OrbitOptions {
   aboveGround?: boolean;
 }
 
-/** Anything the stage frees on cleanup: Giro3D's `dispose()` or a `destroy()`. */
-type Freeable = { dispose(): void } | { destroy(): void };
+/** Anything the stage frees on cleanup: `dispose()`, `destroy()`, or `detach()` (the Inspector). */
+type Freeable = { dispose(): void } | { destroy(): void } | { detach(): void };
 
 export interface Stage extends Lifecycle {
   /** The empty `<div>` a Giro3D `Instance` takes as its `target`. */
@@ -69,7 +69,8 @@ function isInstance(thing: unknown): thing is Instance {
 
 function free(thing: Freeable): void {
   if ('dispose' in thing) thing.dispose();
-  else thing.destroy();
+  else if ('destroy' in thing) thing.destroy();
+  else thing.detach();
 }
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {

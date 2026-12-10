@@ -435,3 +435,14 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   timers/rAF, listeners without a signal, `innerHTML`, sound without `audio: true` in meta, and
   `GameObjectFactory`/`GameObjectCreator.register` without `remove`, `PluginCache` registration or writes into `Phaser.*`.
   caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell).
+- Giro3D (`@giro3d/giro3d` 3.0.0 on three 0.187, which is past its `^0.180` peer range): build on
+  `packages/giro3d/shared/stage.ts` (`createStage`; traps in `shared/traps.md`). Every Instance is
+  `stage.own(new Instance({ target: stage.root, crs }))`: the stage disposes it last and forces its WebGL context
+  lost, which `Instance.dispose()` never does. Giro3D renders only when notified, so animation goes in
+  `stage.tick(instance, fn)`; `stage.orbit` puts MapControls on flat maps and turns the card camera. Nothing is
+  downloaded: terrain is `HeightFunctionSource` (`shared/terrain.ts`, a custom `ImageSource`), imagery and the world
+  are canvases (`shared/imagery.ts`, `shared/world.ts`). `test/giro3d-offline.test.ts` fails requests, URLs,
+  server-backed sources (WMS, WMTS, vector tiles, Potree, OpenLayers tile services), Instances, controls, DrawTool,
+  Viewshed, SunExposure and `Inspector.attach` outside `stage.own`, bare timers/rAF, listeners without a signal,
+  `innerHTML`, and writes to page-wide state (CRS registry clears, `HttpConfiguration`/`Fetcher`, `ShaderChunk`).
+  caxi needs `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` for WebGL.

@@ -19,9 +19,8 @@ const mount: Mount = (el, ctx) => {
 
   let updates = 0;
   let renders = 0;
-  const on = instance.addEventListener.bind(instance);
-  on('update-start', () => { updates++; });
-  on('after-render', () => { renders++; });
+  instance.addEventListener('update-start', () => { updates++; });
+  instance.addEventListener('after-render', () => { renders++; });
   stage.every(250, () => stage.say(`'update-start' events: ${updates}   'after-render' events: ${renders}`));
 
   stage.orbit(instance, { ...VIEW.steep, spin: 0.4 });

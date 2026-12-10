@@ -14,9 +14,8 @@ const mount: Mount = (el, ctx) => {
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#9fb8cc' }));
 
   const report = (what: string): void => stage.say(`${what}: instance.getEntities().length = ${instance.getEntities().length}`);
-  const on = instance.addEventListener.bind(instance);
-  on('entity-added', () => report('entity-added'));
-  on('entity-removed', () => report('entity-removed'));
+  instance.addEventListener('entity-added', () => report('entity-added'));
+  instance.addEventListener('entity-removed', () => report('entity-removed'));
 
   const maps: Map[] = [];
   let count = 0;

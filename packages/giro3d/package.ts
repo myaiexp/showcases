@@ -22,7 +22,17 @@ export default definePackage({
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   },
   // The Showcase opens on what Giro3D does best, strongest first.
-  lead: ['alpine-valley', 'blue-planet', 'sun-and-shadows'],
+  lead: [
+    'alpine-valley',
+    'forest-lidar',
+    'blue-planet',
+    'topographic-atlas',
+    'watchtower-viewshed',
+    'city-block-sun',
+    'flood-the-valley',
+    'sun-and-shadows',
+    'tile-lab',
+  ],
   // Showcase first, then the API docs' order: the Instance and the getting-started tutorial,
   // Maps and their layers, terrain and shading, map overlays, image sources, vector features,
   // point clouds, shapes, analysis, globes, other entities, camera controls, the inspector.

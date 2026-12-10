@@ -9,12 +9,6 @@ import { createStage } from '../../shared/stage.ts';
 import { CRS } from '../../shared/terrain.ts';
 import { TOWN, TOWN_VIEW, addTownGround, makeBuildings } from '../../shared/b-city.ts';
 
-class OwnedInspector extends Inspector {
-  public dispose(): void {
-    this.detach();
-  }
-}
-
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Open the Inspector and look under Entities for the buildings' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#a9c4dc' }));
@@ -36,7 +30,7 @@ const mount: Mount = (el, ctx) => {
     const slot = document.createElement('div');
     slot.style.cssText = 'position:absolute;top:8px;right:8px;z-index:5;max-height:calc(100% - 16px);overflow:auto';
     stage.root.parentElement?.append(slot);
-    stage.own(new OwnedInspector(slot, instance, { width: 340 })).gui.open();
+    stage.own(new Inspector(slot, instance, { width: 340 })).gui.open();
   }
   stage.orbit(instance, TOWN_VIEW);
   stage.say('Inspector on a FeatureCollection: materials, geometry counts and opacity, live');

@@ -7,12 +7,6 @@ import { createStage } from '../../shared/stage.ts';
 import { CRS } from '../../shared/terrain.ts';
 import { makeCloud, surveyView } from '../../shared/b-cloud.ts';
 
-class OwnedInspector extends Inspector {
-  public dispose(): void {
-    this.detach();
-  }
-}
-
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Open the Inspector, expand Entities and choose the point cloud' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#05070b' }));
@@ -25,7 +19,7 @@ const mount: Mount = (el, ctx) => {
     const slot = document.createElement('div');
     slot.style.cssText = 'position:absolute;top:8px;right:8px;z-index:5;max-height:calc(100% - 16px);overflow:auto';
     stage.root.parentElement?.append(slot);
-    stage.own(new OwnedInspector(slot, instance, { width: 340 })).gui.open();
+    stage.own(new Inspector(slot, instance, { width: 340 })).gui.open();
   }
 
   stage.orbit(instance, surveyView(cloud.floor));

@@ -35,6 +35,10 @@ const mains = examples.filter(([n]) => n.endsWith('/main.ts'));
 const SERVER_SOURCES =
   /\b(WmsSource|WmtsSource|VectorTileSource|PotreeSource|OSM|XYZ|TileWMS|WMTS|BingMaps|StadiaMaps|TileJSON|OGCMapTile|OGCVectorTile|ImageWMS|ImageArcGISRest|TileArcGISRest|GeoTIFF)\s*\(/;
 
+/** Receivers that are Giro3D or three.js event dispatchers, by the names the examples give them. */
+const DISPATCHER =
+  /\b(instance|map|globe|\w*[Ll]ayer|\w*[Ss]ource|\w*[Cc]ontrols|\w*[Tt]ool|\w*[Ee]ntity|\w*[Cc]loud|\w*[Ss]hape|\w*[Cc]ollection|\w*[Ff]eatures|view|viewshed|exposure)\s*\.\s*$/;
+
 describe('Giro3D examples make no network requests', () => {
   it('finds the examples', () => {
     expect(mains.length).toBeGreaterThan(0);
@@ -62,7 +66,10 @@ describe('Giro3D examples free what they start', () => {
       /(?<![.\w])set(Interval|Timeout)\s*\(/,
     );
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);
-    for (const { args } of callArgs(code, '\\baddEventListener')) {
+    for (const { args, index } of callArgs(code, '\\baddEventListener')) {
+      // Giro3D and three.js objects dispatch their own events (EventDispatcher takes no signal);
+      // they are freed with the Instance. DOM targets must pass the stage's signal.
+      if (DISPATCHER.test(code.slice(Math.max(0, index - 60), index))) continue;
       expect(args, 'DOM listeners pass { signal: stage.signal }').toMatch(/\bsignal\b/);
     }
     expect(code, 'elements go in the stage, which removes them').not.toMatch(
@@ -81,9 +88,10 @@ describe('Giro3D examples free what they start', () => {
       const before = code.slice(Math.max(0, m.index - 20), m.index);
       expect(before, 'new Instance(...) goes straight into stage.own(').toMatch(/\bown\(\s*$/);
     }
-    // Controls, tools and inspectors hold DOM listeners until disposed.
+    // Controls, tools and inspectors hold DOM listeners until disposed. FirstPersonControls listens
+    // only on the Instance's canvas and its events, which go with the Instance.
     for (const m of code.matchAll(
-      /\bnew\s+(MapControls|OrbitControls|FirstPersonControls|GlobeControls|DrawTool|Viewshed|SunExposure)\s*\(/g,
+      /\bnew\s+(MapControls|OrbitControls|GlobeControls|DrawTool|Viewshed|SunExposure|Inspector)\s*\(/g,
     )) {
       const before = code.slice(Math.max(0, m.index - 20), m.index);
       expect(before, `new ${m[1]}(...) goes straight into stage.own(`).toMatch(/\bown\(\s*$/);

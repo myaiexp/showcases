@@ -11,12 +11,6 @@ import { createStage } from '../../shared/stage.ts';
 import { CRS, heightAt } from '../../shared/terrain.ts';
 
 /** FirstPersonControls has no dispose of its own: this one only switches itself off, for stage.own. */
-class LookControls extends FirstPersonControls {
-  public dispose(): void {
-    this.enabled = false;
-  }
-}
-
 /** A 2:1 picture of the valley's skyline as seen from its floor, 360° round, with compass marks. */
 function paintPanorama(width: number): HTMLCanvasElement {
   const c = document.createElement('canvas');
@@ -82,7 +76,7 @@ const mount: Mount = (el, ctx) => {
     });
   } else {
     // Drag to turn the head; a 2:1 picture covers the whole sphere.
-    stage.own(new LookControls(instance, { panoramaRatio: 2, moveSpeed: 0 }));
+    new FirstPersonControls(instance, { panoramaRatio: 2, moveSpeed: 0 });
   }
   stage.say('SphericalPanorama + StaticImageSource in the equirectangular CRS, seen with FirstPersonControls');
   return stage.dispose;
