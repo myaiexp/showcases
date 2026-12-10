@@ -424,3 +424,14 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   requests, URLs, three.js loaders, a renderer or WebGL context outside the stage, helpers outside `stage.show`/`stage.own`,
   writes to the shared filters, bare timers/rAF, listeners without a signal, `innerHTML` and downloads outside a full-view button.
   caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell).
+- Phaser (`phaser` 4.2.1, WebGL): every game is `stage.own(new Phaser.Game({ ...stage.config, … }))` on
+  `packages/phaser/shared/stage.ts` (`createStage`; traps in `shared/traps.md`). `stage.own` destroys the game at once
+  (`Game.destroy` only flags it for the next step) and loses its WebGL context, which Phaser never does. The config pins
+  WebGL, FIT scaling at 800×600 into `stage.root`, no audio and `input.keyboard.target: stage.root` (Phaser's default is
+  window, where captured arrows and space stop the page scrolling); a `scale` or `input` key spreads the stage's first.
+  Textures are drawn in code (`graphics.generateTexture`, canvas textures, `data:` URLs). Cards drive pointer handlers
+  with `stage.ghost(game)`, which sends mouse events to the canvas in game pixels. `test/phaser-offline.test.ts` fails
+  requests, URLs, asset file names, games outside `stage.own` or without the config spread, `game.destroy`, bare
+  timers/rAF, listeners without a signal, `innerHTML`, sound without `audio: true` in meta, and
+  `GameObjectFactory`/`GameObjectCreator.register` without `remove`, `PluginCache` registration or writes into `Phaser.*`.
+  caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell).

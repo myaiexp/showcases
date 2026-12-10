@@ -1,0 +1,1914 @@
+{
+  "fetched": "2026-12-10T01:13:30.022Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/phaserjs/phaser",
+      "ref": "v4.2.1",
+      "paths": [
+        "LICENSE.md",
+        "README.md",
+        "CHANGELOG.md",
+        "changelog/v4/**/*.md",
+        "docs/**/*.md",
+        "skills",
+        "src/**/typedefs/*.js"
+      ],
+      "commit": "41be1e462bc600064e498cba370bfa8c5c055a22"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/CHANGELOG.md",
+      "sha256": "e212acd189afe9254e151d654ebdc1020c0b582f74c028f57ab46abee9ab952e"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-4.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-4.md",
+      "sha256": "b89ead1b572437fda2c8da1199333180f9ab9cdfba193a86a3b3cf8a871fa52a"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-5.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-5.md",
+      "sha256": "dc140087b02900413f49c518c74800c2f96f0d93215cf312cb3c456f75f12117"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-6.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-6.md",
+      "sha256": "8679479463b60d47a17e8a3b11724bc548a8a9cad3092332f6f7821e9c4573e1"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-7.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-7.md",
+      "sha256": "c3333feeffd130b2a4335db768cc4804dc8202db48584fbe7e2763e1b50d8c98"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-8.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-beta-8.md",
+      "sha256": "1083a54cee818b817754a453b597489630c16dbac10fed4c6601903c184bd78f"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.1.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.1.md",
+      "sha256": "506faa19c225904f5c67c13e7b0983d3147206c7b53dc1dc8b4afc3abc1e9fc7"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.2.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.2.md",
+      "sha256": "5c74966e0bc97542f4c6f7f24b8f9d6fcb071d2620011ce05b70530d270fd59c"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.3.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.3.md",
+      "sha256": "ba99b8173bb6c599e66e97791c908326cff98ba4e6ddd3a56c894a65cd17d413"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.4.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.4.md",
+      "sha256": "3f304ab4ea328a8994dbb1fcc94c7a2858abda547f82729168aa25005ef94293"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.5.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.5.md",
+      "sha256": "28f614cbf601f30d84bcd3c6504431cc4607622b54c4ec5e10b1c698fdb9f69f"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.6.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0-rc.6.md",
+      "sha256": "6c5ea77a04711d1f06d5276c220cb45c5f42e1c06583bc5345e963fdc078a606"
+    },
+    "repo/changelog/v4/4.0-rc/CHANGELOG-v4.0.0-rc.7.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0-rc/CHANGELOG-v4.0.0-rc.7.md",
+      "sha256": "bc1a716ef3d31c0a7ffa775c3c2e534d1cf92f4cf523099ec50284fb08bafd1f"
+    },
+    "repo/changelog/v4/4.0/CHANGELOG-v4.0.0.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0/CHANGELOG-v4.0.0.md",
+      "sha256": "94561242eb531c2a3a440567611d1ad10790277258f5cf6945951484ca3a445b"
+    },
+    "repo/changelog/v4/4.0/MIGRATION-GUIDE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.0/MIGRATION-GUIDE.md",
+      "sha256": "2e105bcadbabcdd0981ab3fe2d7cb0fe8be2de6c0c86c60bd2268fe9ecdd3222"
+    },
+    "repo/changelog/v4/4.1/CHANGELOG-v4.1.0.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.1/CHANGELOG-v4.1.0.md",
+      "sha256": "c3701f5bca30f3df22bfa78154b8c3dbe20ad6a9c3b78dd120440e0997cfeee5"
+    },
+    "repo/changelog/v4/4.2.1/CHANGELOG-v4.2.1.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.2.1/CHANGELOG-v4.2.1.md",
+      "sha256": "c6c70a7f36944bd08d69911b8223bccb3117078074359011cfb620d81855433a"
+    },
+    "repo/changelog/v4/4.2/CHANGELOG-v4.2.0.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/changelog/v4/4.2/CHANGELOG-v4.2.0.md",
+      "sha256": "226b43d6b275a517e8a12a80dec7485e149cd49ee8635a3e6018823824253dea"
+    },
+    "repo/docs/Phaser 4 Cone Lights/Phaser 4 Cone Lights.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/Phaser 4 Cone Lights/Phaser 4 Cone Lights.md",
+      "sha256": "ecd5e4717a7ca2e5c563ad6147d57b9a211f48eb7a7c169b62821d38d48e9a16"
+    },
+    "repo/docs/Phaser 4 Internal Space Guide/Phaser 4 Internal Space Guide.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/Phaser 4 Internal Space Guide/Phaser 4 Internal Space Guide.md",
+      "sha256": "2b8c09d5902ca3875ff56839e5b2456c7cc2761899a7e09ea758503b93333c7e"
+    },
+    "repo/docs/Phaser 4 Pixel Art Guide/Phaser 4 Pixel Art Guide.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/Phaser 4 Pixel Art Guide/Phaser 4 Pixel Art Guide.md",
+      "sha256": "63030a19e3b083b4d7c0eceb6f9c23af3facd0a16caead7f69c1130164d942c7"
+    },
+    "repo/docs/Phaser 4 Rendering Concepts/Phaser 4 Rendering Concepts.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/Phaser 4 Rendering Concepts/Phaser 4 Rendering Concepts.md",
+      "sha256": "5d4329102fda64d6fc3745822a0ba382e079677c35a65704d83be6f2f373b223"
+    },
+    "repo/docs/Phaser 4 Shader Guide/Phaser 4 Shader Guide.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/Phaser 4 Shader Guide/Phaser 4 Shader Guide.md",
+      "sha256": "374448568c4473d7a0d7b2d4159dc32bfd3694a7bcf9fc5de353d76c06042f8f"
+    },
+    "repo/docs/Phaser Compact Texture Atlas Format Specification/Phaser Compact Texture Atlas Format Specification.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/Phaser Compact Texture Atlas Format Specification/Phaser Compact Texture Atlas Format Specification.md",
+      "sha256": "a2560c5fa819002b30b35385bcb80f211da421b122b9f6542a312cfbf68b098f"
+    },
+    "repo/docs/README.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/README.md",
+      "sha256": "350e208c3e8a56b4183c7d236b6534b6696179cee9bb81ab77e5969c19dbcd81"
+    },
+    "repo/docs/WebGL Compressed Textures/WebGL Compressed Textures in Phaser.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/docs/WebGL Compressed Textures/WebGL Compressed Textures in Phaser.md",
+      "sha256": "b95447bf6e41a7ad7ec0cdd4c32a376e6ba160ce6c5ab60c4c699b62cfa7a8c8"
+    },
+    "repo/LICENSE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/LICENSE.md",
+      "sha256": "c3a9ba7e38d4ef33dccf5fdd1046655c63df06714f84776118fe406f43db5cf2"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/README.md",
+      "sha256": "14735751fff0e0a93fc6fd40e5b1393ff8d5b951ce176d8f430eb754aa386379"
+    },
+    "repo/skills/actions-and-utilities/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/actions-and-utilities/SKILL.md",
+      "sha256": "afcda53523029354d59f51b4abebb2a509e2c08f0372638cd209470a2cff3bdc"
+    },
+    "repo/skills/animations/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/animations/SKILL.md",
+      "sha256": "ea86dbfe87da895799995e36e7a3382be8a069d60f4b075077b1cdac74a68383"
+    },
+    "repo/skills/audio-and-sound/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/audio-and-sound/SKILL.md",
+      "sha256": "c17c36b104d287846157ba5aceaf64f59fb5b5700e80d74ddd2b73beb3b0700a"
+    },
+    "repo/skills/cameras/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/cameras/references/REFERENCE.md",
+      "sha256": "759b6d3e95514efe37ab3b24d9b7d1cc2cddf05fbf215f1f39bd51eac2210b1f"
+    },
+    "repo/skills/cameras/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/cameras/SKILL.md",
+      "sha256": "3c07e8d97539c0df6906612a046c8e86078fa0dc0e4a00485713189a0c0cc9b4"
+    },
+    "repo/skills/curves-and-paths/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/curves-and-paths/SKILL.md",
+      "sha256": "5334b72730b45bcb5c3adffe68831c1890febd99e5cb41afcd4eba603f1838db"
+    },
+    "repo/skills/data-manager/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/data-manager/SKILL.md",
+      "sha256": "401f5aacb4cf6ae849267851071dd7d0ba2e47a86d50c8de664e19ee5a7e41f5"
+    },
+    "repo/skills/events-system/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/events-system/SKILL.md",
+      "sha256": "aa6f05286584e1301f37ff1f4e74bf26166c44d294a05a88b055d42083717957"
+    },
+    "repo/skills/filters-and-postfx/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/filters-and-postfx/SKILL.md",
+      "sha256": "451c4e60b738fb491693b5f4063c622f8e2807a56a39680e4b5ffd140de8c996"
+    },
+    "repo/skills/game-object-components/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/game-object-components/references/REFERENCE.md",
+      "sha256": "23c207ddf2d9571f47ba12afbc941bd7d1902949bcda98a981f8dffb527308b2"
+    },
+    "repo/skills/game-object-components/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/game-object-components/SKILL.md",
+      "sha256": "ccfa17b9df05e0b8d3da34b9cded23b3b239ca47536fa586388ecdedafff6ecc"
+    },
+    "repo/skills/game-setup-and-config/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/game-setup-and-config/SKILL.md",
+      "sha256": "d93abdb3123d74583a6792081c54a90cd8f0e8d3ddeee476d1e96a401b9f12a9"
+    },
+    "repo/skills/geometry-and-math/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/geometry-and-math/SKILL.md",
+      "sha256": "b03b95ae172a541b3ff7447efde10e004e0c12b580324ae50f9f614e7a8cc452"
+    },
+    "repo/skills/graphics-and-shapes/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/graphics-and-shapes/SKILL.md",
+      "sha256": "524e103f0331b73b47c98352555bf3519ed7f01f07be5458bd7f1cb5acddb389"
+    },
+    "repo/skills/groups-and-containers/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/groups-and-containers/SKILL.md",
+      "sha256": "abf1e8a02e292e22cb7e445578351a50d4e3542ae0805287ef8819b856e2f419"
+    },
+    "repo/skills/input-keyboard-mouse-touch/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/input-keyboard-mouse-touch/references/REFERENCE.md",
+      "sha256": "f56106fbffe9ad0c1c9d6c2d49553f6bf62aaffab4d68e6cd3ae9c2815adf0c2"
+    },
+    "repo/skills/input-keyboard-mouse-touch/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/input-keyboard-mouse-touch/SKILL.md",
+      "sha256": "ef3753ade8ec8278af1918c775e1a02cbd0005080478b8f2e5979539f58050d8"
+    },
+    "repo/skills/loading-assets/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/loading-assets/references/REFERENCE.md",
+      "sha256": "ad41bc500a44515179bd1170f5861007b4fd2c4a38be1ba27bae2045625c5787"
+    },
+    "repo/skills/loading-assets/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/loading-assets/SKILL.md",
+      "sha256": "2ba246be24e434d3647dd62cd1b51ac70258a57c1963b97a960a80e1aca8b638"
+    },
+    "repo/skills/particles/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/particles/references/REFERENCE.md",
+      "sha256": "c336894a050e55a5d5738e254e961f4624b7e64f6200e02b66c38a95c460b7e3"
+    },
+    "repo/skills/particles/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/particles/SKILL.md",
+      "sha256": "02d3c380502ece0898933a045868d2a3e5050dc3466d7b3aba94cee0ba5cd2c1"
+    },
+    "repo/skills/physics-arcade/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/physics-arcade/SKILL.md",
+      "sha256": "ebee7a1c98dd6a05e393d33d9aeacf3ef6d247c9fdca0aeab212c18c22c79de7"
+    },
+    "repo/skills/physics-matter/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/physics-matter/SKILL.md",
+      "sha256": "99b889df86e68a9067ed54609d3290606bd3e957f75beb0cc334e381fe095257"
+    },
+    "repo/skills/render-textures/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/render-textures/SKILL.md",
+      "sha256": "9c44b258b4b69e41ff330bb504536cd45aa10be2402e76df876de9da1463f3bd"
+    },
+    "repo/skills/scale-and-responsive/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/scale-and-responsive/SKILL.md",
+      "sha256": "32ddfb9ea66ff2a3640df7adf40d1b0173560bb94737ac79405e09a43cd70e8a"
+    },
+    "repo/skills/scenes/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/scenes/references/REFERENCE.md",
+      "sha256": "448eb141648f23ce43e999f8d835a1f829d85ec9bac5d96a1e7636dff4ace045"
+    },
+    "repo/skills/scenes/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/scenes/SKILL.md",
+      "sha256": "31a07e16634d7b49e33cdb681576e158037d4856d40aaa8f7177d662da47cfa8"
+    },
+    "repo/skills/sprites-and-images/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/sprites-and-images/references/REFERENCE.md",
+      "sha256": "db2b97f06293baa22bc0e42d702339be76684dec5c0edac5ade6d38c35b1daf7"
+    },
+    "repo/skills/sprites-and-images/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/sprites-and-images/SKILL.md",
+      "sha256": "e012da6dd694b5a54f8f708ecee7f085c36a915d4c8d167984e80a08b944c785"
+    },
+    "repo/skills/text-and-bitmaptext/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/text-and-bitmaptext/SKILL.md",
+      "sha256": "12ce613bb1651f82e725fce7fc2d35e1b99b0b90d7a7ae78a80afd0ed8a61846"
+    },
+    "repo/skills/tilemaps/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/tilemaps/SKILL.md",
+      "sha256": "c1754852ce72c05987c41e1e122eea8f2888cdf46f719259b252d2fda66073eb"
+    },
+    "repo/skills/time-and-timers/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/time-and-timers/SKILL.md",
+      "sha256": "f65c4f5be072e911fde9c6f1977dfd42e01e90bf19c1af7f829d7cd87ead22ff"
+    },
+    "repo/skills/tweens/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/tweens/SKILL.md",
+      "sha256": "08bdb1c76848cae80dfc9c7720f79041d46eef2f790399a5d248b254ea87b8b4"
+    },
+    "repo/skills/v3-to-v4-migration/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/v3-to-v4-migration/SKILL.md",
+      "sha256": "a7d2e1533ecb06874f54e4b93383e6b2c14f6c1dac13f0a10a0d7fe56b6020c3"
+    },
+    "repo/skills/v4-new-features/references/REFERENCE.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/v4-new-features/references/REFERENCE.md",
+      "sha256": "2b446dc6f7341acfde8a46188bf0a417943176f66d2c44f9324053b0eb070838"
+    },
+    "repo/skills/v4-new-features/SKILL.md": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/skills/v4-new-features/SKILL.md",
+      "sha256": "6b4e2ae40e31e5537f36e4734191f7bea50907d0cce2aafde8dfa1a5bd03a6cf"
+    },
+    "repo/src/actions/typedefs/AddEffectBloomConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/AddEffectBloomConfig.js",
+      "sha256": "8eaa7816155310711ef6331610bc41673d0909737ac2963ca9db0112beb909c0"
+    },
+    "repo/src/actions/typedefs/AddEffectBloomReturn.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/AddEffectBloomReturn.js",
+      "sha256": "154f94fca297b21dd0bd9806344201ef72c9471970df3e0afccc71b7fbf96a40"
+    },
+    "repo/src/actions/typedefs/AddEffectShineConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/AddEffectShineConfig.js",
+      "sha256": "9b6bc9c7e3960cf0c6e17388cb016a17769ac9ca048660418726ad91697bcebd"
+    },
+    "repo/src/actions/typedefs/AddEffectShineReturn.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/AddEffectShineReturn.js",
+      "sha256": "21cf444cd01a5f9b931f1e958cc689bc12e1ff79c02f9fd3f332a62718e43da7"
+    },
+    "repo/src/actions/typedefs/AddMaskShapeConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/AddMaskShapeConfig.js",
+      "sha256": "39258008dc9b0b81c7d2109b3f764ae1fa4a4789ba6163ee09b77b48fef974fd"
+    },
+    "repo/src/actions/typedefs/CallCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/CallCallback.js",
+      "sha256": "c2d1cc40a9b715920c042578a6811ff9608cc02fa9c2f17afb49084a8fdadca9"
+    },
+    "repo/src/actions/typedefs/FitToRegionItemCoverage.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/FitToRegionItemCoverage.js",
+      "sha256": "3f381117442579fac2f50bec3883ccff7ce4fc95ee8eac18c78680d25ef7df6e"
+    },
+    "repo/src/actions/typedefs/GridAlignConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/GridAlignConfig.js",
+      "sha256": "c753af341424ce878a891b5c647098ac2009bed8695ebaaca6a7459bc9fa2dd5"
+    },
+    "repo/src/actions/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/actions/typedefs/index.js",
+      "sha256": "6a432e1557509140ae46ab1abf3a52fd12593b3bd9b0e99df2c7baa6a6140f88"
+    },
+    "repo/src/animations/typedefs/Animation.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/Animation.js",
+      "sha256": "bf77348cb5d3e4a64f058caacd9a4105499b08d49784089e4449a39d33019f0e"
+    },
+    "repo/src/animations/typedefs/AnimationFrame.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/AnimationFrame.js",
+      "sha256": "ea9a8ead4c8e543be3016bdac03ffad506b4e2f559efdf67de0c0b6fd507fbae"
+    },
+    "repo/src/animations/typedefs/GenerateFrameNames.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/GenerateFrameNames.js",
+      "sha256": "c909b33725a04fd5d6d32457f92dc2a7026ff18d7fc416328eaa0a265da17d6f"
+    },
+    "repo/src/animations/typedefs/GenerateFrameNumbers.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/GenerateFrameNumbers.js",
+      "sha256": "21fb6105ea483b78ac0700b28e46ae9f03916ec64a17104c7f3f6a6f16753107"
+    },
+    "repo/src/animations/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/index.js",
+      "sha256": "029edc3f867c9dae29408807a6bf19382bbf9747ab132d9292793d7360fcd4fc"
+    },
+    "repo/src/animations/typedefs/JSONAnimation.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/JSONAnimation.js",
+      "sha256": "520fe8844c99efe1af5defa45f317a565271775d79c130273b50f9ac701d040f"
+    },
+    "repo/src/animations/typedefs/JSONAnimationFrame.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/JSONAnimationFrame.js",
+      "sha256": "a10e9227793327937b3d997e5766225cd5278c3f4cb8a47056a1fa5b9c2f116a"
+    },
+    "repo/src/animations/typedefs/JSONAnimations.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/JSONAnimations.js",
+      "sha256": "be585210aacb1316ce97c3631a895a42b157c48228b73656fce1b0abc6f4e655"
+    },
+    "repo/src/animations/typedefs/PlayAnimationConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/animations/typedefs/PlayAnimationConfig.js",
+      "sha256": "8fb45620f87d1a40b462eeea979e0356493bd9788d95719d1275f7df9c1cb080"
+    },
+    "repo/src/cameras/2d/typedefs/CameraConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraConfig.js",
+      "sha256": "d817a1f8d04da0ff5d02e47344d0e26d896ab2b25d8258086f98cbad942003f5"
+    },
+    "repo/src/cameras/2d/typedefs/CameraFadeCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraFadeCallback.js",
+      "sha256": "3badd6c0356bff8000a6f52672a4e0aaebf79e807aa87738203d6bf01e98fbca"
+    },
+    "repo/src/cameras/2d/typedefs/CameraFlashCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraFlashCallback.js",
+      "sha256": "b08c24905b8c874a69f853ffe90375a6d522fa1036b19a08e8ba4a0122873c49"
+    },
+    "repo/src/cameras/2d/typedefs/CameraPaddingWrapper.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraPaddingWrapper.js",
+      "sha256": "804ba4fffe282ccb743b812e720a9ff3dfa17ee8ac7e6a20e37a7a4fc1431e3b"
+    },
+    "repo/src/cameras/2d/typedefs/CameraPanCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraPanCallback.js",
+      "sha256": "308693c7599e16feccda97eb30a0749ab46b2275512631a6de075c0a1720ca34"
+    },
+    "repo/src/cameras/2d/typedefs/CameraRotateCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraRotateCallback.js",
+      "sha256": "923cc82c006d7d82691875360e87a91efa671fd3f61840c838e21dbbe05d7fc8"
+    },
+    "repo/src/cameras/2d/typedefs/CameraShakeCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraShakeCallback.js",
+      "sha256": "b1712cf784e35813fb4e4d56946b7775e0f3c372810db4040186166f65aba9e6"
+    },
+    "repo/src/cameras/2d/typedefs/CameraZoomCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/CameraZoomCallback.js",
+      "sha256": "a35d81c27090d6121eadaf2cc0ee5cb496c6556515c5d795e46d3cecf3a85fe9"
+    },
+    "repo/src/cameras/2d/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/index.js",
+      "sha256": "f21bf40e0d8c42c3073ee17a4eda6dfe07374c0b369e30f3bbd0e0cb9077d371"
+    },
+    "repo/src/cameras/2d/typedefs/JSONCamera.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/JSONCamera.js",
+      "sha256": "765d0750391b005b080f7bf4407b41badd72c64a121bd866ae4a40d71cfd2d2a"
+    },
+    "repo/src/cameras/2d/typedefs/JSONCameraBounds.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/2d/typedefs/JSONCameraBounds.js",
+      "sha256": "b65392dfaefd38c5eb5550bc363b052141e407f59899df649fa538869800c769"
+    },
+    "repo/src/cameras/controls/typedefs/FixedKeyControlConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/controls/typedefs/FixedKeyControlConfig.js",
+      "sha256": "aac4da17160f433166481ffbca246ec6195c5e0276e312e298c5f10306568dcc"
+    },
+    "repo/src/cameras/controls/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/controls/typedefs/index.js",
+      "sha256": "92e735a3263b79fbf4c350c313ccf728ab610d705c3031d98928e929094d2cf6"
+    },
+    "repo/src/cameras/controls/typedefs/SmoothedKeyControlConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/cameras/controls/typedefs/SmoothedKeyControlConfig.js",
+      "sha256": "6aafd4cb70bb51b7d10dde8eb8a7b1d78be4cb960ea07fb0bbd0c74d9096e012"
+    },
+    "repo/src/core/typedefs/AudioConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/AudioConfig.js",
+      "sha256": "2d842f969c303bfe936b9363685fa309df9735884bf59f8aa3e7e9a456d8ecce"
+    },
+    "repo/src/core/typedefs/BannerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/BannerConfig.js",
+      "sha256": "901754ad12867b98bd7a6d2eba84ccd8c2a72b9f369478d53e4687af8110a662"
+    },
+    "repo/src/core/typedefs/BootCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/BootCallback.js",
+      "sha256": "6aec8fee2d2d1a4ca8def0f2e9267daf91c970f9422563b08bf6b890d9f5c7ee"
+    },
+    "repo/src/core/typedefs/CallbacksConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/CallbacksConfig.js",
+      "sha256": "0d478d73a9aacff6f205754ac8fe4f912366809fe3f6f14f1bf55e6afbf58231"
+    },
+    "repo/src/core/typedefs/DOMContainerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/DOMContainerConfig.js",
+      "sha256": "823cc2febc1d95722a2d1f4c65a8df21e96c43bb6c4daf00e6ac2d82665317b0"
+    },
+    "repo/src/core/typedefs/FPSConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/FPSConfig.js",
+      "sha256": "bee86eeec7268f012573d1bbc3dac7018debfebeb17977b0304c59d52067400b"
+    },
+    "repo/src/core/typedefs/GameConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/GameConfig.js",
+      "sha256": "0414dc49cb87f4529c849ef2e9121981afa9d9e82b8423b8d7f31e2373635df2"
+    },
+    "repo/src/core/typedefs/GamepadInputConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/GamepadInputConfig.js",
+      "sha256": "3bb95e50db0a781349faf321f3351e3bab76186e05a2ed7a5477288b58684216"
+    },
+    "repo/src/core/typedefs/ImagesConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/ImagesConfig.js",
+      "sha256": "a6ca5618c03dbc5cb5ee4f2ed385cb05c679d7f06f14f87a1b8bbb3679955aac"
+    },
+    "repo/src/core/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/index.js",
+      "sha256": "a4950a1e27144c6fe589eee682a1d39cdaf8cd74bb7980eef0671fb4ecae3fce"
+    },
+    "repo/src/core/typedefs/InputConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/InputConfig.js",
+      "sha256": "80c8ed0e355cfcd0d980ee9ca3e1c874c391b65b6b36dd98e9423f3bff30544d"
+    },
+    "repo/src/core/typedefs/KeyboardInputConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/KeyboardInputConfig.js",
+      "sha256": "6365b2eae5e33354dd0af4dedb49214847998a79754bdfc3a606d6177974b9f7"
+    },
+    "repo/src/core/typedefs/LoaderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/LoaderConfig.js",
+      "sha256": "ab280818a3500cab19878dc1bca5e8a60ca53d03866bc520c485402e500931db"
+    },
+    "repo/src/core/typedefs/MouseInputConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/MouseInputConfig.js",
+      "sha256": "66497554ec44cf44544d66e4df4e83ebb8fad48f8b48071fb03faf03b70ef1ce"
+    },
+    "repo/src/core/typedefs/NOOP.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/NOOP.js",
+      "sha256": "c55a7775a39bf66566fe342e862ffd7a6ac4b5b6b666a2cf7d2d5aaf7d4f53ca"
+    },
+    "repo/src/core/typedefs/PhysicsConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/PhysicsConfig.js",
+      "sha256": "ddfa8ef00ed42bfa0783d4778a70b514b1f3f4480e82bfa3983a5bd9c2f10ac0"
+    },
+    "repo/src/core/typedefs/PluginObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/PluginObject.js",
+      "sha256": "a5862f69021a5fdce0cdebf04bf134fcf99f2604d10f3707870be20e160fc3fe"
+    },
+    "repo/src/core/typedefs/PluginObjectItem.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/PluginObjectItem.js",
+      "sha256": "030665b53be2629451cd18dcf8f5927bf871efdaefb69312a123c750c11af6e6"
+    },
+    "repo/src/core/typedefs/RenderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/RenderConfig.js",
+      "sha256": "7f3b7862243f4a9eb4f27de87e3e699f517a22de08cc80cfe17a9e920f10f5fc"
+    },
+    "repo/src/core/typedefs/RenderNodesConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/RenderNodesConfig.js",
+      "sha256": "36f88bb7dde2e9ddfc04426bde00b076bf1e035605a7bcad73f20088c015958c"
+    },
+    "repo/src/core/typedefs/ScaleConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/ScaleConfig.js",
+      "sha256": "8e5026332a5c7ec3c39ecc2f7705acb1538044b0a9e9c64e9283242fe05532f7"
+    },
+    "repo/src/core/typedefs/TimeStepCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/TimeStepCallback.js",
+      "sha256": "7907934b1b385919681cbee8a7cc64279025465e360b00ef501e53e2067d92b2"
+    },
+    "repo/src/core/typedefs/TouchInputConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/TouchInputConfig.js",
+      "sha256": "d71db245abafe55f457a9d462e3787b8433c10577fba1fe376b591704d5f42d9"
+    },
+    "repo/src/core/typedefs/WidthHeight.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/core/typedefs/WidthHeight.js",
+      "sha256": "a73506ad622c3c36360bdca4ed5f924d73674c42f2a7342d594504c584721f84"
+    },
+    "repo/src/curves/typedefs/EllipseCurveConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/curves/typedefs/EllipseCurveConfig.js",
+      "sha256": "d584dbdccc7fc9a0eb736cca906b333fe153af92a9e5560e789bc154733cce78"
+    },
+    "repo/src/curves/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/curves/typedefs/index.js",
+      "sha256": "503134636747d8957359b7fd56258c06cd8ef14502d946b73e28824f76e193b4"
+    },
+    "repo/src/curves/typedefs/JSONCurve.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/curves/typedefs/JSONCurve.js",
+      "sha256": "54ec87c06861bd5d9c8d46705c01951b504206d5a3583b385210823e262355af"
+    },
+    "repo/src/curves/typedefs/JSONEllipseCurve.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/curves/typedefs/JSONEllipseCurve.js",
+      "sha256": "46695d690b907762057a3a65e136d7b0a8bb1d8465e019a1727061fba3ae50ac"
+    },
+    "repo/src/curves/typedefs/JSONPath.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/curves/typedefs/JSONPath.js",
+      "sha256": "92559a3f787a93c4a43b94e70431faf0d24c2c636c54ef46f97d4376ff8cc151"
+    },
+    "repo/src/display/typedefs/ColorBandConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/display/typedefs/ColorBandConfig.js",
+      "sha256": "d2c70d9be10bbd3eff50a0853204a76a7456f4414add16fb121a702be1fb2766"
+    },
+    "repo/src/display/typedefs/ColorObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/display/typedefs/ColorObject.js",
+      "sha256": "711d0309b19eb8d341adef113241e010ee079a64f350c207c0ff6d2a5cd6a0e2"
+    },
+    "repo/src/display/typedefs/HSVColorObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/display/typedefs/HSVColorObject.js",
+      "sha256": "929fc36c5e8c5b6797b9ee2e99ff47fc96891961bbc1939c9a430fd5d484f64e"
+    },
+    "repo/src/display/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/display/typedefs/index.js",
+      "sha256": "c676087b51b5fd0d16428514dffe2bc9ede5857e978b099e96866a9542952355"
+    },
+    "repo/src/display/typedefs/InputColorObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/display/typedefs/InputColorObject.js",
+      "sha256": "c147b1ebbf58e1c33e930aa928b565c43d50cbb69ef4591e3513b99ff657714b"
+    },
+    "repo/src/filters/typedefs/BlockyConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/BlockyConfig.js",
+      "sha256": "625bf75cdf0b21adf392d6c3fe8f1a845a43fbf740ee5de554818758d87e24fa"
+    },
+    "repo/src/filters/typedefs/GradientMapConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/GradientMapConfig.js",
+      "sha256": "5e06c40b0c48d289cc2780ca674754e141420792dd8a242b3c0cd8a9f042421f"
+    },
+    "repo/src/filters/typedefs/ImageLightConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/ImageLightConfig.js",
+      "sha256": "fc075937b80bbd6daf4f76af7b69be347b796c63057655e0487b9cff52d14376"
+    },
+    "repo/src/filters/typedefs/ImageLightSourceCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/ImageLightSourceCallback.js",
+      "sha256": "ba4f5c41d0bbb3e8b186f95efdc7b4bf912f671372b82bc2190c5105e55cdf0d"
+    },
+    "repo/src/filters/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/index.js",
+      "sha256": "cd716c2115aca7ec1318d997cb255c0b62f38edd18e9a50e25534051a0008c9b"
+    },
+    "repo/src/filters/typedefs/KeyConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/KeyConfig.js",
+      "sha256": "8d35f5e2638b3e53c6db15c261f87af4a4472242904060ced492999fd2bc577f"
+    },
+    "repo/src/filters/typedefs/NormalToolsConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/NormalToolsConfig.js",
+      "sha256": "689799b26a236223b8e40eb7bea5fb3268975dfadbcfbd4444aeb8a2eba5726e"
+    },
+    "repo/src/filters/typedefs/NormalToolsSourceCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/NormalToolsSourceCallback.js",
+      "sha256": "5d6c00432d245eb4b67a6d58ed428947baa84cde9995094e6f217717550ad48f"
+    },
+    "repo/src/filters/typedefs/PanoramaBlurConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/PanoramaBlurConfig.js",
+      "sha256": "9fb4823235739b8bb5a114917d5c58eb23df5c8f9dae0b5defccb7688962f04c"
+    },
+    "repo/src/filters/typedefs/QuantizeConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/filters/typedefs/QuantizeConfig.js",
+      "sha256": "05d14ae0b883a5453044f1abe04b45e9ed45f3b8e5d452de44a29410047aa2ec"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/BitmapFontCharacterData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/BitmapFontCharacterData.js",
+      "sha256": "d8ea80369c9f574ec6412aa874469ed9c100be0d09863706a921f7d24177fd10"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/BitmapFontData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/BitmapFontData.js",
+      "sha256": "d74b42ec27ea0eb26563504bff0b3c0610208be8dad78d26d0cc13640cd3506a"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/BitmapTextCharacter.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/BitmapTextCharacter.js",
+      "sha256": "5b84b86a62eaf769aaaf6148fab00c35068bf6922fe15c91f46be3123b0728c6"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/BitmapTextConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/BitmapTextConfig.js",
+      "sha256": "893d35eabc5e67840bb0be9f8b3226d0a5f8128276be71c6deebfc437f78b4e9"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/BitmapTextLines.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/BitmapTextLines.js",
+      "sha256": "26bcfe9fcbc029d227ac1ea84497a158b922ecfd27441822c4478b3c20eafc22"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/BitmapTextSize.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/BitmapTextSize.js",
+      "sha256": "24fe13326e004f6ca53c496bf1a24adab6cd0199183f5f9a4a22d0b5739e798d"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/BitmapTextWord.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/BitmapTextWord.js",
+      "sha256": "9c8a65e27570c35d0fcc2b1b69b11fc9d2bf7bdc302ea573648fa1e2cb674629"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/DisplayCallbackConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/DisplayCallbackConfig.js",
+      "sha256": "811cda2dcf3a93d76de763744a8fb6aedbdd25e8ca9188f7bd750c7bbe7ea3c2"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/GlobalBitmapTextSize.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/GlobalBitmapTextSize.js",
+      "sha256": "d21f1d78ea4d0055a6201e13b0c7e7f5b35a6614ba48b8d63409a705f4ce4f9d"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/index.js",
+      "sha256": "cf6295dc01b3f85c96621966c572b4bc8cd88047c8694b113b81465d80c97918"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/JSONBitmapText.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/JSONBitmapText.js",
+      "sha256": "a34b1d32e0246776b2920ea3516315cb26dd44be7efea30ded18dd9ea5a6ebca"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/LocalBitmapTextSize.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/LocalBitmapTextSize.js",
+      "sha256": "15b9346aee75e21868c3fb9180a18e827eba0a86008799a0bf8dcb60f268d9f5"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/RetroFontConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/RetroFontConfig.js",
+      "sha256": "08fb58beb388c4950979330d28204939ee91d39cdb862957ee284f64b934c207"
+    },
+    "repo/src/gameobjects/bitmaptext/typedefs/TintConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/bitmaptext/typedefs/TintConfig.js",
+      "sha256": "be660ac6491d9c5e8571d5354d160707b7a75ce9f7d1a8240499ab1a86188610"
+    },
+    "repo/src/gameobjects/container/typedefs/ContainerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/container/typedefs/ContainerConfig.js",
+      "sha256": "9cd7f9dea0b5ff1ac2f71ffc94830f980eafc14b1a5d7f90bfbd2c5513af232e"
+    },
+    "repo/src/gameobjects/container/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/container/typedefs/index.js",
+      "sha256": "abb42fc946d2bb31f60e3f9111ad5270698d1216786efdb25534f87d0e7749fe"
+    },
+    "repo/src/gameobjects/customcontext/typedefs/CustomContextCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/customcontext/typedefs/CustomContextCallback.js",
+      "sha256": "73fc43d8e56e636c17dc05af153f20a1148360258786d1b931e077b3e3612613"
+    },
+    "repo/src/gameobjects/customcontext/typedefs/CustomContextConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/customcontext/typedefs/CustomContextConfig.js",
+      "sha256": "5ae77c819605b4375943bfe15cf8c6bc61680610800d7da1d3a5fc104c529a91"
+    },
+    "repo/src/gameobjects/customcontext/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/customcontext/typedefs/index.js",
+      "sha256": "497a66879f2ec0441803dc9a52ee65e838e5dca5ba4f1a8bd50989f9627001ea"
+    },
+    "repo/src/gameobjects/gradient/typedefs/GradientConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/gradient/typedefs/GradientConfig.js",
+      "sha256": "bb72c7f27d765a03bc5e31cf820ff42bd0daf8d91137df8a634fe832108b5b0b"
+    },
+    "repo/src/gameobjects/gradient/typedefs/GradientQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/gradient/typedefs/GradientQuadConfig.js",
+      "sha256": "94c94d651a6a3a6e42de55e55d96545651e3891d53d54bb237f4f42f0407b508"
+    },
+    "repo/src/gameobjects/gradient/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/gradient/typedefs/index.js",
+      "sha256": "5ec80f0497920c0308d8d5c985a61824321e72f9f12fa2a30b8fb45d644bfa64"
+    },
+    "repo/src/gameobjects/graphics/typedefs/FillStyle.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/graphics/typedefs/FillStyle.js",
+      "sha256": "6b8aec64d1e40bd4df3ab5dda2b4db270d789b31c93da10c63f2927267e6b6d3"
+    },
+    "repo/src/gameobjects/graphics/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/graphics/typedefs/index.js",
+      "sha256": "6343a213bd6e00c6e6f9f93ae4d543776ed81fdf5700de247c02be9caf20acf6"
+    },
+    "repo/src/gameobjects/graphics/typedefs/LineStyle.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/graphics/typedefs/LineStyle.js",
+      "sha256": "bccee09a1a6af39d4cd73e8b83fae1ed1035ee4df6e8e1e10a8779b402e62313"
+    },
+    "repo/src/gameobjects/graphics/typedefs/Options.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/graphics/typedefs/Options.js",
+      "sha256": "6f91bd27fae4ce8f39f6941e5ec02487cfd24cb331fe6ba9a413cdec5a2f4ee9"
+    },
+    "repo/src/gameobjects/graphics/typedefs/RoundedRectRadius.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/graphics/typedefs/RoundedRectRadius.js",
+      "sha256": "14dd88063f073ab1cceff9eef818fd34c9c72663b2e0df00d9a155785b4a5f6b"
+    },
+    "repo/src/gameobjects/graphics/typedefs/Styles.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/graphics/typedefs/Styles.js",
+      "sha256": "c333476282418ad1588fe6bdf0c7e5d441297d5a116d530ec7a46c629f041206"
+    },
+    "repo/src/gameobjects/graphics/typedefs/WidePoint.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/graphics/typedefs/WidePoint.js",
+      "sha256": "3df9efde4dc2c82e4ae11fce4ca2dc4fbf6fc4e79a3024679761a9c352219ccf"
+    },
+    "repo/src/gameobjects/group/typedefs/GroupCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/group/typedefs/GroupCallback.js",
+      "sha256": "5ffcad9677cf10979aab232af2e7e28e3c7315472922e28dbed08577578e9a1c"
+    },
+    "repo/src/gameobjects/group/typedefs/GroupClassTypeConstructor.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/group/typedefs/GroupClassTypeConstructor.js",
+      "sha256": "7e8d663597a263a43f94cbf51a53577fbb087c1f702414c2c74bb7fa4de82b16"
+    },
+    "repo/src/gameobjects/group/typedefs/GroupConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/group/typedefs/GroupConfig.js",
+      "sha256": "952567e0cc316739286dda6b850cd663cc09e69858cd5bd63e8135287f5d8cad"
+    },
+    "repo/src/gameobjects/group/typedefs/GroupCreateConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/group/typedefs/GroupCreateConfig.js",
+      "sha256": "6702a858310b374b1fba5bde074c35e0996db69f70bef35f12ba0854fc55aeaa"
+    },
+    "repo/src/gameobjects/group/typedefs/GroupMultipleCreateCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/group/typedefs/GroupMultipleCreateCallback.js",
+      "sha256": "a06aaa1e63f34bfb063516d8d87da103284f011a70528494f3ffe2baa18093a7"
+    },
+    "repo/src/gameobjects/group/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/group/typedefs/index.js",
+      "sha256": "e352c33d68617092ea894265b6ca2aca20b16db3c102f50255b2c403da0caf7d"
+    },
+    "repo/src/gameobjects/nineslice/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/nineslice/typedefs/index.js",
+      "sha256": "895ea3ee6a4dac57ee2f93acce9ed919d3a00e83361adaff9e215450a14548fe"
+    },
+    "repo/src/gameobjects/nineslice/typedefs/NineSliceConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/nineslice/typedefs/NineSliceConfig.js",
+      "sha256": "fcaa65cfcfb09467d7d107246c5f057ee4927bdea301878c0a7b527eb0dc7461"
+    },
+    "repo/src/gameobjects/noise/noisecell2d/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell2d/typedefs/index.js",
+      "sha256": "e19ace6dd85fe3cfe0693b8edad26f9415b4b7fef14cebb6b9e8aedce6cd7e7e"
+    },
+    "repo/src/gameobjects/noise/noisecell2d/typedefs/NoiseCell2DConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell2d/typedefs/NoiseCell2DConfig.js",
+      "sha256": "67a24968bd8a6ab522ef8cc8a9db57cd89bd947bfc904c59575c57d99763649b"
+    },
+    "repo/src/gameobjects/noise/noisecell2d/typedefs/NoiseCell2DQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell2d/typedefs/NoiseCell2DQuadConfig.js",
+      "sha256": "5d9551660d54384a749dae2a20a26005c8f6f08bf6d592a6d65a262acbe52f59"
+    },
+    "repo/src/gameobjects/noise/noisecell3d/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell3d/typedefs/index.js",
+      "sha256": "3b96cfdad79cd3866597671e32e3597f5fb02561b92135bac2deedde349d8272"
+    },
+    "repo/src/gameobjects/noise/noisecell3d/typedefs/NoiseCell3DConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell3d/typedefs/NoiseCell3DConfig.js",
+      "sha256": "de5c6291b5c7aeb68f7e631a2ca64c8734090df4cdb5828e92d02b2597053c06"
+    },
+    "repo/src/gameobjects/noise/noisecell3d/typedefs/NoiseCell3DQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell3d/typedefs/NoiseCell3DQuadConfig.js",
+      "sha256": "f89a314bf4d91d6a55348c6a4b3338e03a83de4b9a5f371623dccbc2b56c37b9"
+    },
+    "repo/src/gameobjects/noise/noisecell4d/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell4d/typedefs/index.js",
+      "sha256": "cc42f338e3a5392188a98b4918809746d7309d9e5f7f1ffb8bb4a33a4d886432"
+    },
+    "repo/src/gameobjects/noise/noisecell4d/typedefs/NoiseCell4DConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell4d/typedefs/NoiseCell4DConfig.js",
+      "sha256": "484733784a3a8b0e7f21bb525ae20587f135206919acbeecb38e9a547ce7ab05"
+    },
+    "repo/src/gameobjects/noise/noisecell4d/typedefs/NoiseCell4DQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisecell4d/typedefs/NoiseCell4DQuadConfig.js",
+      "sha256": "47e5dd926f104b74264356d4bbb51adb08cf92032fe54aec480b607c63d3b4e8"
+    },
+    "repo/src/gameobjects/noise/noisesimplex2d/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisesimplex2d/typedefs/index.js",
+      "sha256": "66babdeb3a8d7a8748ecc189ed30d1c936ca26fb94dd9b9b9dcf4d89b575d33d"
+    },
+    "repo/src/gameobjects/noise/noisesimplex2d/typedefs/NoiseSimplex2DConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisesimplex2d/typedefs/NoiseSimplex2DConfig.js",
+      "sha256": "bfca10c050c3e02f0b781cdcac6a08e4dfe80c9d6ee1d584c72b08b0224ccce7"
+    },
+    "repo/src/gameobjects/noise/noisesimplex2d/typedefs/NoiseSimplex2DQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisesimplex2d/typedefs/NoiseSimplex2DQuadConfig.js",
+      "sha256": "1e345f6bdbd97f2b11c75e2bad88ace8a626d183a0bbd48088c2a20a9dcb4c7f"
+    },
+    "repo/src/gameobjects/noise/noisesimplex3d/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisesimplex3d/typedefs/index.js",
+      "sha256": "9317028c84608810b3644e077963c3897e43f2361d17d43124bcc6d6ac8a4a53"
+    },
+    "repo/src/gameobjects/noise/noisesimplex3d/typedefs/NoiseSimplex3DConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisesimplex3d/typedefs/NoiseSimplex3DConfig.js",
+      "sha256": "2b9cfe4fdc1dca3773f448b603437e821f268c6fdcd03b33041be7f507640634"
+    },
+    "repo/src/gameobjects/noise/noisesimplex3d/typedefs/NoiseSimplex3DQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/noisesimplex3d/typedefs/NoiseSimplex3DQuadConfig.js",
+      "sha256": "fd14ff674e7df8e8b633ac130a41d5d7626b7a99e27449db3d7ba6a83ee87a7e"
+    },
+    "repo/src/gameobjects/noise/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/typedefs/index.js",
+      "sha256": "7f9dbdba8743f8ef957b4fae87191c3d05a29f23ea6e175d30de4c44497137a7"
+    },
+    "repo/src/gameobjects/noise/typedefs/NoiseConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/typedefs/NoiseConfig.js",
+      "sha256": "8a90f1901ebaadff33b310374452dc7229c2671143f39986e98b84035d59648d"
+    },
+    "repo/src/gameobjects/noise/typedefs/NoiseQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/noise/typedefs/NoiseQuadConfig.js",
+      "sha256": "a6bef80b6d2374379bb26b616944b2de1836fcab7881ad1ff008a894a92079ce"
+    },
+    "repo/src/gameobjects/particles/typedefs/DeathZoneObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/DeathZoneObject.js",
+      "sha256": "6cf2b0a1cd4a8b7c9157e8610a8dc2cf7685cdaf621a943eaaa0287d43a754f2"
+    },
+    "repo/src/gameobjects/particles/typedefs/DeathZoneSource.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/DeathZoneSource.js",
+      "sha256": "4ff3e85b61861e2a40cc071bd15e66c0340da417ba19f47bf75f0eb2628251b7"
+    },
+    "repo/src/gameobjects/particles/typedefs/DeathZoneSourceCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/DeathZoneSourceCallback.js",
+      "sha256": "b781f387b259075668339bee06c3f245313604a5c899d18b704904ead3a3616f"
+    },
+    "repo/src/gameobjects/particles/typedefs/EdgeZoneSource.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EdgeZoneSource.js",
+      "sha256": "90021256751d65df7cb40538e8fdd27f66ec3680e2f9c8668bb1f2476ff79ffa"
+    },
+    "repo/src/gameobjects/particles/typedefs/EdgeZoneSourceCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EdgeZoneSourceCallback.js",
+      "sha256": "94bb0099b19769e62def6304fab74bc402805cc0bb7848cf37cfb4f5566321ea"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpCustomEmitConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpCustomEmitConfig.js",
+      "sha256": "26753622291bf4cc9413e1595e7b03406db846326ae6bf009f32556632e07972"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpCustomUpdateConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpCustomUpdateConfig.js",
+      "sha256": "0c3d38a977e5855e0f1d49be50c2b74353d61da084a633abba57e825e19a3233"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpEaseConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpEaseConfig.js",
+      "sha256": "f916b0ce06701016a12bd7c834dd8e8adfb8e32d9ada84da93dcfdcdf183a3bb"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpInterpolationConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpInterpolationConfig.js",
+      "sha256": "fb5821e453183cb853de42ac497f5a89d12270cbed2004c211f2298ce34b15bf"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpOnEmitCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpOnEmitCallback.js",
+      "sha256": "da6586cbf1feaf469f4972d69a0071643b0f182d173226d551038b0fd7f7eb6b"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpOnEmitType.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpOnEmitType.js",
+      "sha256": "7c731cf97dd5d2ddb949af77acec485de2fdb3854adada8035b5227dc6a589cc"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpOnUpdateCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpOnUpdateCallback.js",
+      "sha256": "e8491b313273c005873e69d7c754f9a5e89db4a8931bac0801790f1da4dee226"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpOnUpdateType.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpOnUpdateType.js",
+      "sha256": "0f63f49d0d460905448cf2a93ab458cefaeb3d9bdb60196893b50cac3f3c70b6"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpRandomConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpRandomConfig.js",
+      "sha256": "f25c5dd70741cd836016e7e343341fef5009c8587c4a4c63e2e85a68010499e2"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpRandomMinMaxConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpRandomMinMaxConfig.js",
+      "sha256": "f5b130a4c589d20b602aeb1c4f81100248ace24266facc4107f8561974016693"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitterOpSteppedConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitterOpSteppedConfig.js",
+      "sha256": "b457cb842c1cb1ccd39b48389e90ad956564728dd508b1a461fdc9db096e5a3f"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitZoneData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitZoneData.js",
+      "sha256": "06b3a6a458d19a60bc082592818abb7c21286b022d2c901b805dc6e72d072eef"
+    },
+    "repo/src/gameobjects/particles/typedefs/EmitZoneObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/EmitZoneObject.js",
+      "sha256": "c28f2db3013c79057e562db80c43be25b0735a3e7b873ea3bf2dfd058128c464"
+    },
+    "repo/src/gameobjects/particles/typedefs/GravityWellConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/GravityWellConfig.js",
+      "sha256": "3dda6bedba652d7fc20202adb534e22fa00377abdc2bf3875c7413757efe1d16"
+    },
+    "repo/src/gameobjects/particles/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/index.js",
+      "sha256": "2127e71cd861adcf8bcdff5f85867a4e193c33c2fad9fe0f5bdaeac72b821ce7"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleClassConstructor.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleClassConstructor.js",
+      "sha256": "d098f96b06156ee1f2675e8dcfe82696a0e3b5c3db03f033142b86ebd9981a6c"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleData.js",
+      "sha256": "03a2aa34340299ced18dbee6b5d74e906a2c25972f19e39942e759c869544517"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleDataValue.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleDataValue.js",
+      "sha256": "4fb8a2583a3c6f0f0ee39cc20528e765208ed6babd4b788afa3050d6bba4edc4"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleDeathCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleDeathCallback.js",
+      "sha256": "7de2c7491bf945031b24b2147cd88b1e33e8bb86f1864fb94856f4dc8e41bc24"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterAnimConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterAnimConfig.js",
+      "sha256": "3b9ed5bae124e13b822f1049af762044c97c613eb737a1ff2f9275f140946869"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterBounds.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterBounds.js",
+      "sha256": "2c9b2ee75b0b55c2fa00d140fb9d9150d9544540c1479238ce102c82012ce97f"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterBoundsAlt.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterBoundsAlt.js",
+      "sha256": "5845301fcf483cda40ebf067acfbdecb0e37b09130b16796bba4c24bf8d3dcf3"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterCallback.js",
+      "sha256": "417305feec46c61391b0d72c0cf135797502edc3b04063c82757d83eb96cb055"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterConfig.js",
+      "sha256": "f6d9542ff2c98354b4c44fb65fddbb18b116a09aa7054a8f79e1388731256ced"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterCreatorConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterCreatorConfig.js",
+      "sha256": "bd5ffd09565b43c7e86370513d7c25175ab8aaf087fa82787602c0fb8892575a"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterDeathZoneConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterDeathZoneConfig.js",
+      "sha256": "ac21b70741508890fb3900ed122e45caf2f484991ffe343787a69934c722dd58"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterEdgeZoneConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterEdgeZoneConfig.js",
+      "sha256": "b603157c7d0b4ce045cd3ce8daa69792114e097f545574adf732336efe42155a"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterFrameConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterFrameConfig.js",
+      "sha256": "c7b21245f3a51b1d0fee72a2c176668e2d837e1d9f9035be0b21d4b83dc55006"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterOps.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterOps.js",
+      "sha256": "9c354882e7edf566e82d1d5a8a54862c2fdc03255553f2da5be6846a9c30b1a2"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleEmitterRandomZoneConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleEmitterRandomZoneConfig.js",
+      "sha256": "19bf72eb612f8584dd9148915b2d2000a97a44115160df54673273fd86320244"
+    },
+    "repo/src/gameobjects/particles/typedefs/ParticleSortCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/ParticleSortCallback.js",
+      "sha256": "6c4cf0a353f1f60f912e60c64f29954af6458ec6c923a9ab69d106de0b3041cd"
+    },
+    "repo/src/gameobjects/particles/typedefs/RandomZoneSource.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/RandomZoneSource.js",
+      "sha256": "8efabef9a2d5eaf82999ad8c0b8d53bbf4eb53c2731df8963bcaf5692408f748"
+    },
+    "repo/src/gameobjects/particles/typedefs/RandomZoneSourceCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/particles/typedefs/RandomZoneSourceCallback.js",
+      "sha256": "37471d3c62efdeec7c917dbc74db2746db07282589b2e3fc640618c37ca8dc9c"
+    },
+    "repo/src/gameobjects/pathfollower/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/pathfollower/typedefs/index.js",
+      "sha256": "87477820dbff3742e04ba213b71a3904ac9c12a308d68069a3e0f2982d813207"
+    },
+    "repo/src/gameobjects/pathfollower/typedefs/PathConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/pathfollower/typedefs/PathConfig.js",
+      "sha256": "cccc0ad697f1462ad996021cd6af07adc6c5373768da3c399e0980057240b94f"
+    },
+    "repo/src/gameobjects/rendertexture/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/rendertexture/typedefs/index.js",
+      "sha256": "51a83182fb4077cbc374e61c907e8dc6c4d7b84737063cffb413eda8f5a4f060"
+    },
+    "repo/src/gameobjects/rendertexture/typedefs/RenderTextureConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/rendertexture/typedefs/RenderTextureConfig.js",
+      "sha256": "2bdf36ba0947c249a6abaaaca3436e37526e2b4b48e80dc859b5cc7d1a9188d3"
+    },
+    "repo/src/gameobjects/rope/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/rope/typedefs/index.js",
+      "sha256": "8f1eb46287c4e4787bfd17326cd410cb52c9c3dda49666f705880ec237fb61f5"
+    },
+    "repo/src/gameobjects/rope/typedefs/RopeConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/rope/typedefs/RopeConfig.js",
+      "sha256": "71ee6924be3fb0b51bf294a2065a056d8685aaa87a482e9d5b4e362e1209f8c2"
+    },
+    "repo/src/gameobjects/shader/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/shader/typedefs/index.js",
+      "sha256": "b14903ef16502464883759d755d4ae49e56a8c61d1eda8987a5fd14ab4df82ff"
+    },
+    "repo/src/gameobjects/shader/typedefs/ShaderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/shader/typedefs/ShaderConfig.js",
+      "sha256": "9622d95d2f898f1f10ebbc69ff05cd5ac54113881eeb3e16ebe1fce7ba0f725d"
+    },
+    "repo/src/gameobjects/shader/typedefs/ShaderQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/shader/typedefs/ShaderQuadConfig.js",
+      "sha256": "ad8d3721c8997fa5d47a1ac3bdb1280e2615251760b27c061b430f63012dddf4"
+    },
+    "repo/src/gameobjects/sprite/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/sprite/typedefs/index.js",
+      "sha256": "71b33bc21eaa8c98511e830d452edd83bab977e5d7c189f7432558c14cf60dc1"
+    },
+    "repo/src/gameobjects/sprite/typedefs/SpriteConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/sprite/typedefs/SpriteConfig.js",
+      "sha256": "af922012e2feb1675424023f5cb13e2eb70a49a45a6666c1d74055727b65ad73"
+    },
+    "repo/src/gameobjects/spritegpulayer/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/spritegpulayer/typedefs/index.js",
+      "sha256": "55d781740be5b8b7e70588f4b4d4b7f129e84236ef87855bc2f6d85136f83fd1"
+    },
+    "repo/src/gameobjects/spritegpulayer/typedefs/Member.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/spritegpulayer/typedefs/Member.js",
+      "sha256": "7f8ceda363cdce9b146f0a00c9c6b91452a0b6ab90af37e3231da89fcd044ebc"
+    },
+    "repo/src/gameobjects/spritegpulayer/typedefs/MemberAnimation.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/spritegpulayer/typedefs/MemberAnimation.js",
+      "sha256": "e5dad24dddb10a214a8d951efc6533566f12fa1c5ea45e9e60f392b00e4d8596"
+    },
+    "repo/src/gameobjects/spritegpulayer/typedefs/SetAnimation.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/spritegpulayer/typedefs/SetAnimation.js",
+      "sha256": "618fc73ad3d904b45fdc33e498c81a0431aa8a6ed990fa919583e79c42dcf689"
+    },
+    "repo/src/gameobjects/spritegpulayer/typedefs/SpriteGPULayerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/spritegpulayer/typedefs/SpriteGPULayerConfig.js",
+      "sha256": "5a24b03fd418040aaae26cd1bb9b87d024e45cc296bf11d1e6aa6f525ee032eb"
+    },
+    "repo/src/gameobjects/stencil/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/stencil/typedefs/index.js",
+      "sha256": "586ba5cc6ca99c023156dd6b452d9e6e6c426c49942872bafca02456aa903ee6"
+    },
+    "repo/src/gameobjects/stencil/typedefs/StencilConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/stencil/typedefs/StencilConfig.js",
+      "sha256": "4d774fe0a61d3c15655107660f7980bd33879082b8aea4aac1448a574fa79689"
+    },
+    "repo/src/gameobjects/stencil/typedefs/StencilLayerModes.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/stencil/typedefs/StencilLayerModes.js",
+      "sha256": "5e82198e3d27de4c1520e2523979633f17dbf24ded138e86e7d1939d08751f4f"
+    },
+    "repo/src/gameobjects/stencil/typedefs/StencilOptions.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/stencil/typedefs/StencilOptions.js",
+      "sha256": "dd76d390c0d9cb1bc8c8adadc39e650ea9d2660420f0d9c3cc9fcb1f82b6f4cd"
+    },
+    "repo/src/gameobjects/stencilreference/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/stencilreference/typedefs/index.js",
+      "sha256": "7fdea7f381f2a7747cbbfb05ca1616352ffb4bedf90db8e45f68ab3ad9dd214d"
+    },
+    "repo/src/gameobjects/stencilreference/typedefs/StencilReferenceConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/stencilreference/typedefs/StencilReferenceConfig.js",
+      "sha256": "9a4d26973bafc0115b9d9ae3e6e7c58a6aef97d8fa25e2a60b776fb52bbf6692"
+    },
+    "repo/src/gameobjects/text/typedefs/GetTextSizeObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/GetTextSizeObject.js",
+      "sha256": "633f70d27d365604a341cdad620d042fe64b03770ee3ea23debde172fdb0176a"
+    },
+    "repo/src/gameobjects/text/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/index.js",
+      "sha256": "df37ea9d60280d01a345e92f4030c3ed6d1ad560c3dd1dc6a93447906b0f87d6"
+    },
+    "repo/src/gameobjects/text/typedefs/TextConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/TextConfig.js",
+      "sha256": "977c2c6d4cfe2ac339bafd4c6608f1c75ab213df107e9f0bbc356dd04c573e65"
+    },
+    "repo/src/gameobjects/text/typedefs/TextMetrics.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/TextMetrics.js",
+      "sha256": "9ed543cd4affeb6c82668507836d1508fa063c31f515021a577fcd84eccb3fd5"
+    },
+    "repo/src/gameobjects/text/typedefs/TextPadding.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/TextPadding.js",
+      "sha256": "4bc141ff3c514e1ca2594d322e876668abc10b4996e742825c240ad56cdf31f8"
+    },
+    "repo/src/gameobjects/text/typedefs/TextShadow.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/TextShadow.js",
+      "sha256": "298736ca402305d09ce82e06617702ee8436d11d888ab7c29ee8d775d4d00458"
+    },
+    "repo/src/gameobjects/text/typedefs/TextStyle.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/TextStyle.js",
+      "sha256": "09beedf24bf1fe664fa2350e71495ff4e14d526c9f38ba1f4b258c8bab9ce0a8"
+    },
+    "repo/src/gameobjects/text/typedefs/TextWordWrap.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/text/typedefs/TextWordWrap.js",
+      "sha256": "2d4df7d74a56d3d464e5efb52390c414644be4f74e7fc06fae491596325d7511"
+    },
+    "repo/src/gameobjects/tilesprite/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/tilesprite/typedefs/index.js",
+      "sha256": "593f1cb9155ef8a9b8faa9966f0538f4a5095f04601d94f4b69c4a5f08d235e5"
+    },
+    "repo/src/gameobjects/tilesprite/typedefs/TileSpriteConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/tilesprite/typedefs/TileSpriteConfig.js",
+      "sha256": "2b51ee36a26cab12b78b1e5aa371166263cf9fda3c9658e6c58e54622719954f"
+    },
+    "repo/src/gameobjects/typedefs/DecomposeMatrixResults.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/typedefs/DecomposeMatrixResults.js",
+      "sha256": "2a902ffbaaedd1870e53723a00b8d386e036db30ea55ce2a6e8d41cf88ea6d3a"
+    },
+    "repo/src/gameobjects/typedefs/FiltersInternalExternal.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/typedefs/FiltersInternalExternal.js",
+      "sha256": "e5c0fca9a7f959f4235cf5b8f1c558b5d1c905e5afaa60b9c1a2f37204e3dbc0"
+    },
+    "repo/src/gameobjects/typedefs/GameObjectConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/typedefs/GameObjectConfig.js",
+      "sha256": "6ed6cecdff9bf72212dea042d69dccb565f170f8dea17bd8bae23a1219073b7d"
+    },
+    "repo/src/gameobjects/typedefs/GetCalcMatrixResults.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/typedefs/GetCalcMatrixResults.js",
+      "sha256": "c5cd9edf09279d0724f5665ba3f27bf831d81134641f4a4bd84bab4253c61b47"
+    },
+    "repo/src/gameobjects/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/typedefs/index.js",
+      "sha256": "87f6524d609a107ad1eaff9a37e4102503f6206d5eb53178cfc3ae23501ea0e6"
+    },
+    "repo/src/gameobjects/typedefs/JSONGameObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/typedefs/JSONGameObject.js",
+      "sha256": "af35e10a1d918ba1f6fc03e704be37afedfc59caa8816145b257350498389880"
+    },
+    "repo/src/gameobjects/typedefs/RenderWebGLStep.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/typedefs/RenderWebGLStep.js",
+      "sha256": "561de7f46696cef5e95b4a9305bd0e93e8271a1a780e94f20a0f39df97330259"
+    },
+    "repo/src/gameobjects/video/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/video/typedefs/index.js",
+      "sha256": "c613b2c5113e5926119d73eeb5296dcd2ba3b28dbd3fa18a607450838b194a48"
+    },
+    "repo/src/gameobjects/video/typedefs/VideoConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/video/typedefs/VideoConfig.js",
+      "sha256": "1f366278c8e8ecd1f0e5ed5f9b519012be2c0c9fc33692c2e770f2f35c3864bd"
+    },
+    "repo/src/gameobjects/zone/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/zone/typedefs/index.js",
+      "sha256": "7656b80d70d41f7011b274f87b84f637dc06af906cd3b32216a24a0752eb70a9"
+    },
+    "repo/src/gameobjects/zone/typedefs/ZoneConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/gameobjects/zone/typedefs/ZoneConfig.js",
+      "sha256": "6f94b542d4c278c5e091688d50da8734425561fced7d2638ebc789b4ab03bd49"
+    },
+    "repo/src/geom/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/geom/typedefs/index.js",
+      "sha256": "89ebc80929c6a72eac720f8946bd4e8471b5e5e26ef7a9507b61ad505bfae91c"
+    },
+    "repo/src/input/gamepad/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/gamepad/typedefs/index.js",
+      "sha256": "9a6e688c27ea9f1fcaf6a97ef7c04ed774170c1aed1a45d8bdb2293aff45dea8"
+    },
+    "repo/src/input/gamepad/typedefs/Pad.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/gamepad/typedefs/Pad.js",
+      "sha256": "cc52a5f34c600b2e8d004729ab414895f3176faff90dc6c285b063a975fef67b"
+    },
+    "repo/src/input/keyboard/typedefs/CursorKeys.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/keyboard/typedefs/CursorKeys.js",
+      "sha256": "24bfceb5dfa26af1c34d48c51587740442191d555deff9a978d956fb1a5c8afb"
+    },
+    "repo/src/input/keyboard/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/keyboard/typedefs/index.js",
+      "sha256": "34c50a27ea3c1dc4cdbd2c5b9bf72d28c53993d5112cb51bb041fe6f752e82c3"
+    },
+    "repo/src/input/keyboard/typedefs/KeyboardKeydownCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/keyboard/typedefs/KeyboardKeydownCallback.js",
+      "sha256": "8ce2eb56c53d373d2f88ad7f6a4e59223cf750c381322738fc787b3dfda0cf9f"
+    },
+    "repo/src/input/keyboard/typedefs/KeyComboConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/keyboard/typedefs/KeyComboConfig.js",
+      "sha256": "dab5217c8a28360b377ce85cd177ffecda2d358aa2e9ef3668c3ea7de89103d1"
+    },
+    "repo/src/input/typedefs/EventData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/typedefs/EventData.js",
+      "sha256": "48d9c601f61d6fe3cfe34e0e9ae7122e29f02b317ab8cd947ab7b27e1c175998"
+    },
+    "repo/src/input/typedefs/HitAreaCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/typedefs/HitAreaCallback.js",
+      "sha256": "c667d160b0565b3f79591ea94de46ad9e95b98d377ce0839af67cfe0e65af094"
+    },
+    "repo/src/input/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/typedefs/index.js",
+      "sha256": "edcd8fbc51a31b7c3b2701a1d816f191b37ad0e016e7b0e935a88ab1c7ad0c38"
+    },
+    "repo/src/input/typedefs/InputConfiguration.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/typedefs/InputConfiguration.js",
+      "sha256": "96977e39d0c02b205b619d27ce044303f98009bfbea1e7a652b24d62ebd091fe"
+    },
+    "repo/src/input/typedefs/InputPluginContainer.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/typedefs/InputPluginContainer.js",
+      "sha256": "2f3c159f6a9d72c786688535521ad52d80f5b2976a1c533281da162c0ca1110c"
+    },
+    "repo/src/input/typedefs/InteractiveObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/input/typedefs/InteractiveObject.js",
+      "sha256": "53829b2c038bbe816da0dd6221593203503f3ac738790f636289d32a03b7ebbd"
+    },
+    "repo/src/loader/filetypes/typedefs/AsepriteFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/AsepriteFileConfig.js",
+      "sha256": "6cc7ce8972109426d19c4e162e314e025fac8bc31b1c78a00f3ce9f7c0c465b7"
+    },
+    "repo/src/loader/filetypes/typedefs/AtlasJSONFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/AtlasJSONFileConfig.js",
+      "sha256": "eec519056633a0584425ca131b0e659c85ee229f441c612ba2a87c6d08e30a94"
+    },
+    "repo/src/loader/filetypes/typedefs/AtlasXMLFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/AtlasXMLFileConfig.js",
+      "sha256": "299449c9c63dda1c97cce1e382b662b34d290a0c8c33e37bdf7c72aab4752cc7"
+    },
+    "repo/src/loader/filetypes/typedefs/AudioFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/AudioFileConfig.js",
+      "sha256": "75b2073448619d6aa9ca53cb43e5b98850417e228dfecd831bced6605107fe23"
+    },
+    "repo/src/loader/filetypes/typedefs/AudioFileURLConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/AudioFileURLConfig.js",
+      "sha256": "f19fdb85487f14019883543c4f61bca3759c5d72bfe676c0df54c801e95f4354"
+    },
+    "repo/src/loader/filetypes/typedefs/AudioSpriteFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/AudioSpriteFileConfig.js",
+      "sha256": "375e5fcab464c0147514ee96ff13de0411be85cd787dfb0d216e4a07961b3f66"
+    },
+    "repo/src/loader/filetypes/typedefs/BinaryFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/BinaryFileConfig.js",
+      "sha256": "2f96017c5adba895477ebc68492d3be670df93462c380d41a45c0c319c844d4a"
+    },
+    "repo/src/loader/filetypes/typedefs/BitmapFontFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/BitmapFontFileConfig.js",
+      "sha256": "a27c846440470c69b6fb3539576c053a1ef1af30a7896c036942b469bb449786"
+    },
+    "repo/src/loader/filetypes/typedefs/CompressedTextureFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/CompressedTextureFileConfig.js",
+      "sha256": "7adca0b35f37db8f2f23aafb5c577eb7d5358bdf1a83bea265327dc7fa6af36e"
+    },
+    "repo/src/loader/filetypes/typedefs/CSSFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/CSSFileConfig.js",
+      "sha256": "ad21436f400d9bad04c5416b46dbaf030b0d587e37e0776f08ff97ecc4347d3b"
+    },
+    "repo/src/loader/filetypes/typedefs/FontFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/FontFileConfig.js",
+      "sha256": "8456f43577d0aa987fe0acf092c34d0eb48f8b69f2049b7487ffa1108e795a69"
+    },
+    "repo/src/loader/filetypes/typedefs/GLSLFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/GLSLFileConfig.js",
+      "sha256": "3ffb96b0f3394699844ff07a02cce26273315ad12c71b83e66f6a7e3406aa9b8"
+    },
+    "repo/src/loader/filetypes/typedefs/HTMLFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/HTMLFileConfig.js",
+      "sha256": "29db1837371bbafc6dd622f42edf0d8f64cdebf7de3ba72fbfa1bfa9cc7d7272"
+    },
+    "repo/src/loader/filetypes/typedefs/HTMLTextureFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/HTMLTextureFileConfig.js",
+      "sha256": "1542606444f59114212745b4dcf60459177c90fcc49e8914d8d646b011e4d7db"
+    },
+    "repo/src/loader/filetypes/typedefs/ImageFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/ImageFileConfig.js",
+      "sha256": "2605d78ed5fb44ca39250a2e020f3fc04d00ff01f6e8360bee0651d520f77e9b"
+    },
+    "repo/src/loader/filetypes/typedefs/ImageFrameConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/ImageFrameConfig.js",
+      "sha256": "8888008454543b54fb4464018ade6b089195b3fdc2bbb2f4644240505191b80a"
+    },
+    "repo/src/loader/filetypes/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/index.js",
+      "sha256": "18821ff44aa4d055f60bd6fa0d3081920d2e3a6604f1125aea05e961025d8687"
+    },
+    "repo/src/loader/filetypes/typedefs/JSONFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/JSONFileConfig.js",
+      "sha256": "6c92c99e15e2c503bf12233a5be25da73d4715f9cc05d3bf15fd82fb375ea36f"
+    },
+    "repo/src/loader/filetypes/typedefs/MultiAtlasFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/MultiAtlasFileConfig.js",
+      "sha256": "b7d75856183e3d1fc8e1e8dbe52ca0aa9c319d8c375a0ba91c58416f44256c2b"
+    },
+    "repo/src/loader/filetypes/typedefs/MultiScriptFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/MultiScriptFileConfig.js",
+      "sha256": "630edd26910ba54bc9e6d16681a9de3bfc4d00b3602d6d07dca6860fa961ec48"
+    },
+    "repo/src/loader/filetypes/typedefs/OBJFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/OBJFileConfig.js",
+      "sha256": "c42929c03a9a7a794f59d6ebc51f306180d94426ba39d98b1e2e14fcf81b2387"
+    },
+    "repo/src/loader/filetypes/typedefs/PackFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/PackFileConfig.js",
+      "sha256": "95533f721b19be8702e0106aa3d5ea3d294a106e175fb74d537f957ab44e1c20"
+    },
+    "repo/src/loader/filetypes/typedefs/PackFileSection.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/PackFileSection.js",
+      "sha256": "a6f9781ca262715ffb2423511bb00c904eac939a2d068957a1cbdb3c2b63b45d"
+    },
+    "repo/src/loader/filetypes/typedefs/PCTAtlasFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/PCTAtlasFileConfig.js",
+      "sha256": "beb8cf06cf5183dfb7a7bb185eb7b4219628e80d5a1724e5b6dcac7c098b8a58"
+    },
+    "repo/src/loader/filetypes/typedefs/PluginFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/PluginFileConfig.js",
+      "sha256": "887f8e964ca7125da6dfdfe4a4d1c94065e951ee32229a37f2da0fcf2810732b"
+    },
+    "repo/src/loader/filetypes/typedefs/SceneFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/SceneFileConfig.js",
+      "sha256": "3e11be785446cc648e80c9af03c55c1a48988aaa7e10364b969f18ae26a798b7"
+    },
+    "repo/src/loader/filetypes/typedefs/ScenePluginFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/ScenePluginFileConfig.js",
+      "sha256": "d4c19c9e48536c95ca158c072adfd35294f304997ac4561f35390077a8418408"
+    },
+    "repo/src/loader/filetypes/typedefs/ScriptFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/ScriptFileConfig.js",
+      "sha256": "d4e5aceab56a1bd8bd3b5a85a166c442585e6d077217bf3b42bae16f99d03236"
+    },
+    "repo/src/loader/filetypes/typedefs/SpriteSheetFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/SpriteSheetFileConfig.js",
+      "sha256": "b3ff15f59a50ad584a21dcd0657b5215b08171dfbb7fcd7c9dc2713288f8d8af"
+    },
+    "repo/src/loader/filetypes/typedefs/SVGFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/SVGFileConfig.js",
+      "sha256": "ab17afb478e4b3ecb3a3289f09c34031d55a092efdfdd120268de8a813cb546d"
+    },
+    "repo/src/loader/filetypes/typedefs/SVGSizeConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/SVGSizeConfig.js",
+      "sha256": "61f81f65dbe020c64e158dda08b4a7058245c1f3cd6774ed5023ccfa56902285"
+    },
+    "repo/src/loader/filetypes/typedefs/TextFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/TextFileConfig.js",
+      "sha256": "e779de3aa315f07e001f2217c0736bca7e7146177b631315bc6efaed441a93da"
+    },
+    "repo/src/loader/filetypes/typedefs/TilemapCSVFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/TilemapCSVFileConfig.js",
+      "sha256": "a661729d1f52d2baa66d9c96336421b2bfff217550c69915fdbd06bfc4949de7"
+    },
+    "repo/src/loader/filetypes/typedefs/TilemapImpactFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/TilemapImpactFileConfig.js",
+      "sha256": "667ae618b84d1b0f7a1966173299e2b4aeb6737bbb6e8296ac3478ec3d770b4f"
+    },
+    "repo/src/loader/filetypes/typedefs/TilemapJSONFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/TilemapJSONFileConfig.js",
+      "sha256": "0b4a05245b36d0bf6b9569d98545d0157b15859e44ec0f86ed50ab89ed3becb1"
+    },
+    "repo/src/loader/filetypes/typedefs/UnityAtlasFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/UnityAtlasFileConfig.js",
+      "sha256": "bd1b68259be45f89fc49e3d6a7d72e9956ccd65bd90024d0c89f83d4638276b7"
+    },
+    "repo/src/loader/filetypes/typedefs/VideoFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/VideoFileConfig.js",
+      "sha256": "a385ddc1763b9818df90765b51e2962c68b0a42c78c6dc680e139e13f1c643c9"
+    },
+    "repo/src/loader/filetypes/typedefs/VideoFileURLConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/VideoFileURLConfig.js",
+      "sha256": "9a54c5c1f89a08258cb413cf38adf95358dbe4e771466a8e66493811cf362baa"
+    },
+    "repo/src/loader/filetypes/typedefs/XMLFileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/filetypes/typedefs/XMLFileConfig.js",
+      "sha256": "1518a41172ef5c49a47a0c4ba3021088c885aa2d4ac1ec317fda894f712a8545"
+    },
+    "repo/src/loader/typedefs/FileConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/typedefs/FileConfig.js",
+      "sha256": "ddb2c0576954b96ab3321bd4e463bc6fadfd3aa9c1aea46e9bc093116b69a694"
+    },
+    "repo/src/loader/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/typedefs/index.js",
+      "sha256": "58d04d22afc9ababc8038c04c4c6db0422669a9b56f43612c9a439f0c9b98518"
+    },
+    "repo/src/loader/typedefs/XHRSettingsObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/loader/typedefs/XHRSettingsObject.js",
+      "sha256": "0735545b9b912fd57819ef8958aa95f74aa8da370b6585d66c70618a16546377"
+    },
+    "repo/src/math/typedefs/HashCellConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/HashCellConfig.js",
+      "sha256": "bc8ee66092932a9332e4a1469f34b8e7b9527e085573d61f1a37d84cf62c35a1"
+    },
+    "repo/src/math/typedefs/HashSimplexConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/HashSimplexConfig.js",
+      "sha256": "a87aa6069b03bf3538b6066a73f837f1e3487f2ee72886533e9cefd4c576d598"
+    },
+    "repo/src/math/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/index.js",
+      "sha256": "53a1f782dbfe93b20b843e825bda40afc4e58ff7ab6663b4d7d3196b5efc2077"
+    },
+    "repo/src/math/typedefs/RectangleLike.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/RectangleLike.js",
+      "sha256": "e94521fbf7aa5082191856e16a9a4a8015d1e72242bed9cf0726cf05aea5e139"
+    },
+    "repo/src/math/typedefs/SinCosTable.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/SinCosTable.js",
+      "sha256": "074c8a1123fccc508c6104f448a52a17bc72c98127d6a18814c516c06f4e1319"
+    },
+    "repo/src/math/typedefs/Vector2Like.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/Vector2Like.js",
+      "sha256": "718db6d20bbca98e7701fd509d4af73fe24f380602f86309e77e210d1a0e3e99"
+    },
+    "repo/src/math/typedefs/Vector3Like.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/Vector3Like.js",
+      "sha256": "e0d0d30e7cf0f65df8bbced574951e0998983f450aac1116b0211659efa18732"
+    },
+    "repo/src/math/typedefs/Vector4Like.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/math/typedefs/Vector4Like.js",
+      "sha256": "f3a5c8034767f4e2bbb6cd1ec1bbc342dd6d61371c6d8dfbd519adaf54ecc0a8"
+    },
+    "repo/src/physics/arcade/typedefs/ArcadeBodyBounds.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ArcadeBodyBounds.js",
+      "sha256": "9e83e26d672e00b0c6c906e3c39128e6e97cfc3651deb5d8341bbeb59c6a9e02"
+    },
+    "repo/src/physics/arcade/typedefs/ArcadeBodyCollision.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ArcadeBodyCollision.js",
+      "sha256": "315b691fb1f2ca833a8cc1f92262c1563ccbbd05b8a969165787752d8dd0ce2c"
+    },
+    "repo/src/physics/arcade/typedefs/ArcadeColliderType.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ArcadeColliderType.js",
+      "sha256": "7252e71dae76156eba7611b60d07fbe2f3aa0624e62e932a1083be30b7dada7c"
+    },
+    "repo/src/physics/arcade/typedefs/ArcadePhysicsCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ArcadePhysicsCallback.js",
+      "sha256": "1d221d119c610cf8749abce13d3f01908e8b4ab6a8e9300cf96a4a2fe029a895"
+    },
+    "repo/src/physics/arcade/typedefs/ArcadeWorldConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ArcadeWorldConfig.js",
+      "sha256": "fdd1bbb584441adb949ee1cd97ac53dffc5a71f249e84e42e94150d5d08b537f"
+    },
+    "repo/src/physics/arcade/typedefs/ArcadeWorldDefaults.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ArcadeWorldDefaults.js",
+      "sha256": "41feea82b5ff4d533ec4a02fae7aa816a3b4bfcf41699f4403c1b099747e5104"
+    },
+    "repo/src/physics/arcade/typedefs/ArcadeWorldTreeMinMax.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ArcadeWorldTreeMinMax.js",
+      "sha256": "77fa7d6d8dcbef40e91b297125efb590e3db1ed2d6049f9939ac70c8e79da29f"
+    },
+    "repo/src/physics/arcade/typedefs/CheckCollisionObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/CheckCollisionObject.js",
+      "sha256": "52d64231c8fa003bbcc0f757a7adb0ba4db72fbed12cf039d6ecd16b139ac51e"
+    },
+    "repo/src/physics/arcade/typedefs/GameObjectWithBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/GameObjectWithBody.js",
+      "sha256": "cc34ed3514d33c05cb6ef7f93f66bb115980f1190cc7e39cf2dce4e1c1e444b7"
+    },
+    "repo/src/physics/arcade/typedefs/GameObjectWithDynamicBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/GameObjectWithDynamicBody.js",
+      "sha256": "bc77274e7b2c7b1979efd4e6dd1c3240c15ead259eee2e50b8a68dc09f4a3070"
+    },
+    "repo/src/physics/arcade/typedefs/GameObjectWithStaticBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/GameObjectWithStaticBody.js",
+      "sha256": "8342bfd34d66663307da595dca3a6fed1a03ced0e5f8fadbaf3eaa0385ec7dc8"
+    },
+    "repo/src/physics/arcade/typedefs/ImageWithDynamicBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ImageWithDynamicBody.js",
+      "sha256": "25cf94ac48f67424507dc1dcad56eab5685eb081794991d24397897f25714809"
+    },
+    "repo/src/physics/arcade/typedefs/ImageWithStaticBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/ImageWithStaticBody.js",
+      "sha256": "5ac3fdce40a597cee2161dee613352aa8c3e67c3e76c80bf45225273627d4f68"
+    },
+    "repo/src/physics/arcade/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/index.js",
+      "sha256": "13079a23e3c5858cf9fedd3910083ddbfbe078dd13be7624d29fe85cb8462b9b"
+    },
+    "repo/src/physics/arcade/typedefs/PhysicsGroupConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/PhysicsGroupConfig.js",
+      "sha256": "4a91f94a4915822ec6302ad0c5e0b3a50dae9cf2a106f5de4a9dfaad204ea891"
+    },
+    "repo/src/physics/arcade/typedefs/PhysicsGroupDefaults.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/PhysicsGroupDefaults.js",
+      "sha256": "61e4bc79349b58734c9fc4bd950b1d09693bc113ae02721f6132da7221754823"
+    },
+    "repo/src/physics/arcade/typedefs/SpriteWithDynamicBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/SpriteWithDynamicBody.js",
+      "sha256": "8d9e1bdd9a12d35389b6e21247666075c439d5a481e8a08735c681d31af7567c"
+    },
+    "repo/src/physics/arcade/typedefs/SpriteWithStaticBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/arcade/typedefs/SpriteWithStaticBody.js",
+      "sha256": "7efe819f572b55d6c80c8c7b003a636f94ca3d0bb3af0ba625eb68c4d9454f06"
+    },
+    "repo/src/physics/matter-js/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/index.js",
+      "sha256": "f4aa912be951aa59b82f804b5d814798b0bd055485b02f2d7576a099ee036402"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterBody.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterBody.js",
+      "sha256": "820d78057fce5ab8bdd8a220a123db0ec20bf3eab03a061693218ae55b596161"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterBodyConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterBodyConfig.js",
+      "sha256": "187174dcb31a671144ccb01760547370418c23f4b841f1c069506733c8cab8bb"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterBodyRenderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterBodyRenderConfig.js",
+      "sha256": "bdff0774fa27b4b4cac57a240cf61dcaa3bb6bfce2e47d49597f6ff456117657"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterBodyTileOptions.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterBodyTileOptions.js",
+      "sha256": "b551f19e00a8256ba0ca71a7e10eca4f0764dc44f69ccfe077ff8ca2af0e48e3"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterChamferConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterChamferConfig.js",
+      "sha256": "8168980ba0990ca44105a05d508868dea190f4ce05f315abbf587d8ff36bfb4a"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterCollisionData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterCollisionData.js",
+      "sha256": "d252d178039c9cb360b1b347a60940a6c5e80f19406df3379894db491766924c"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterCollisionFilter.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterCollisionFilter.js",
+      "sha256": "877bd9870251014cb05c6166b2c35c0d7819de9c341ae305ab754df1b741c339"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterCollisionPair.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterCollisionPair.js",
+      "sha256": "ce350de3188f18b92c3336e654809b6a528bb73c38f6dd1a79b39f43332fef22"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterConstraintConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterConstraintConfig.js",
+      "sha256": "44e157d3cb6e1235094958063c2e171ddca4bb4aec1e44ab78bc76e4574de811"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterConstraintRenderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterConstraintRenderConfig.js",
+      "sha256": "7b426e246021a5b63c35e6ea07c1c70cb37feaac1d05262039926ed57c1a627b"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterDebugConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterDebugConfig.js",
+      "sha256": "1e279cba8eabd7c059b676354fc6005c778c4dc0839491d1a9b580369a44395c"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterRunnerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterRunnerConfig.js",
+      "sha256": "b7151af0ce8ec70c21e9c815672e9e91ddf20f1f750c6b31bfe3e6f09a33ddb6"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterSetBodyConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterSetBodyConfig.js",
+      "sha256": "543ecb2240a7e9396ed50abdde113801c3abfd2adbbf8c35c3857c6506d8270c"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterTileOptions.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterTileOptions.js",
+      "sha256": "48460a380bdc8dba169f44c76ccee1d099b52994c596482fd8ba16a53a61d0bd"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterWalls.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterWalls.js",
+      "sha256": "64f5cd7f921d9744a9a0c19d23504bdafa172e2708a53f4e5febe01c2380cb29"
+    },
+    "repo/src/physics/matter-js/typedefs/MatterWorldConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/physics/matter-js/typedefs/MatterWorldConfig.js",
+      "sha256": "3a13ff1c4a94725b1804aa61357503004af3dd62bad9347cc17f8a20f15ba595"
+    },
+    "repo/src/plugins/typedefs/CorePluginContainer.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/plugins/typedefs/CorePluginContainer.js",
+      "sha256": "86f3ddb0fdb753b7b8f276d34ac40a41d2cf569e9f081515c9397527b8ab827f"
+    },
+    "repo/src/plugins/typedefs/CustomPluginContainer.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/plugins/typedefs/CustomPluginContainer.js",
+      "sha256": "83a74bcb0ab9ae97ca4f6098e57be64e065b71194b83779445075993325b1676"
+    },
+    "repo/src/plugins/typedefs/GlobalPlugin.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/plugins/typedefs/GlobalPlugin.js",
+      "sha256": "c5ae3b5aa16da2bcc00c423753d05f04ee17b9b7c79d72c09920df75c3b1265c"
+    },
+    "repo/src/plugins/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/plugins/typedefs/index.js",
+      "sha256": "2ae846ff065d776ed714a08aad60c2592f2d2283564f5c22a5601bfeced462a6"
+    },
+    "repo/src/renderer/snapshot/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/snapshot/typedefs/index.js",
+      "sha256": "b5006025cd67145ef454620fd0fee8f43fdce402a2e980dfd9d61f080e042bf9"
+    },
+    "repo/src/renderer/snapshot/typedefs/SnapshotCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/snapshot/typedefs/SnapshotCallback.js",
+      "sha256": "2949d529c58bc50c5698ea0bbc0ca43bd0da4f64f192f435367d01872cb7311f"
+    },
+    "repo/src/renderer/snapshot/typedefs/SnapshotState.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/snapshot/typedefs/SnapshotState.js",
+      "sha256": "94c0c4f05ff74a28e6de37f3ebe5c36f15f2fafc26b822b8f4fc4fd12245b373"
+    },
+    "repo/src/renderer/webgl/renderNodes/submitter/typedefs/SubmitterSpriteGPULayerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/renderNodes/submitter/typedefs/SubmitterSpriteGPULayerConfig.js",
+      "sha256": "1e2b312c9e29f3d84392a64c9f11306ee509fbebaea822837eddcdbdc2a7e8c7"
+    },
+    "repo/src/renderer/webgl/renderNodes/typedefs/BatchHandlerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/renderNodes/typedefs/BatchHandlerConfig.js",
+      "sha256": "9c417e4dccbf854aaef723f26424e272e3fa934871ebf4d5d0e02f8ac580561c"
+    },
+    "repo/src/renderer/webgl/renderNodes/typedefs/BatchHandlerQuadRenderOptions.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/renderNodes/typedefs/BatchHandlerQuadRenderOptions.js",
+      "sha256": "e028fa432cf1457aa5a16160c50118d964ca5bc750b0e22cb70af2086dec38cd"
+    },
+    "repo/src/renderer/webgl/renderNodes/typedefs/GameObjectBatcherConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/renderNodes/typedefs/GameObjectBatcherConfig.js",
+      "sha256": "0fd26a345a36f40e51e8ae825283281d14fcabd039a2856139ab0aa5613a712c"
+    },
+    "repo/src/renderer/webgl/renderNodes/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/renderNodes/typedefs/index.js",
+      "sha256": "bb5ca61a793b84fd6cc3c198dac528e8d69af9181267fc2a44378920634f8cd1"
+    },
+    "repo/src/renderer/webgl/renderNodes/typedefs/SubmitterQuadConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/renderNodes/typedefs/SubmitterQuadConfig.js",
+      "sha256": "0b6e5fd9987ebda3130ce7e8146b7964b9271dab1a32ffb69f09cd6c363fdc45"
+    },
+    "repo/src/renderer/webgl/typedefs/AlphaStrategy.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/AlphaStrategy.js",
+      "sha256": "5a8f008c172f22d47adffed08b052685786f020f3f09cc687038286dd0c7f47b"
+    },
+    "repo/src/renderer/webgl/typedefs/DrawingContextOptions.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/DrawingContextOptions.js",
+      "sha256": "2a910f252f01e413f9708f7b49ea37d4bb27618510d8667aae43b409ea4900fb"
+    },
+    "repo/src/renderer/webgl/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/index.js",
+      "sha256": "b9e486be95435aa7b950df48c0137b1697aec6b8f043a54ac1e0d718edee9cee"
+    },
+    "repo/src/renderer/webgl/typedefs/ShaderAdditionConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/ShaderAdditionConfig.js",
+      "sha256": "02bda11460d79cfdf5a779b427be14a7de7d5b94dc6a6eccbf57bd93b7bb1f82"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLAttributeBufferLayout.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLAttributeBufferLayout.js",
+      "sha256": "3995642247b14b6dc9ecda4359ae5b69b1801da129e72dc0370d45bfecaefa03"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLBatchEntry.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLBatchEntry.js",
+      "sha256": "6e0d06fd7213fa33b7880fd7aa62ca01ec644eabba15634206c667da9c7dcbaf"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLBlendParameters.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLBlendParameters.js",
+      "sha256": "950d9ffbba4d1d981c3bbc1fae5310adb141bf1a8e310f954bb905f959683221"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLConst.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLConst.js",
+      "sha256": "bb329093ceed5582e7bfcccd5ab1673162c389a85ee7c0d33718b859bf4b8cf5"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLGlobalParameters.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLGlobalParameters.js",
+      "sha256": "1204fde8848cad1c618f19f32369301ff21a51eb7e73881eab5981c507ec6edb"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLStencilParameters.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLStencilParameters.js",
+      "sha256": "ee948b071113766f483a330c46e2106cfb4bde09723e156838653d0564a7b661"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLTextureCompression.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLTextureCompression.js",
+      "sha256": "aded92d3f011e3e49c45c5319650eb87b2b43ba5ab9cabdd61d9e26dafc5cc70"
+    },
+    "repo/src/renderer/webgl/typedefs/WebGLUniform.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/typedefs/WebGLUniform.js",
+      "sha256": "5a158ed3875bc6971710cb0423a00baca66554420bbe574d426c421fcb362d06"
+    },
+    "repo/src/renderer/webgl/wrappers/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/wrappers/typedefs/index.js",
+      "sha256": "47a45892f29af252ab647e537acb73c36439f8874f6769749bc71bcad61dcd55"
+    },
+    "repo/src/renderer/webgl/wrappers/typedefs/ShaderSetter.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/wrappers/typedefs/ShaderSetter.js",
+      "sha256": "e95514fef3495806245e36fc4e1aa513c5753c68196c0c4c32c5eb454edd2517"
+    },
+    "repo/src/renderer/webgl/wrappers/typedefs/ShaderSetterConstants.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/renderer/webgl/wrappers/typedefs/ShaderSetterConstants.js",
+      "sha256": "0d470db732ce859d370819ac5e070514731728880003e162febb64e35a87b41f"
+    },
+    "repo/src/scene/typedefs/CreateSceneFromObjectConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/CreateSceneFromObjectConfig.js",
+      "sha256": "738414044b7fca1563fc6ac1612353c1709f151a7906f13100cb57abcc625ce5"
+    },
+    "repo/src/scene/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/index.js",
+      "sha256": "0215e539ba8487a09699355afda95878e39fda1db3879b105698543a55be6ad6"
+    },
+    "repo/src/scene/typedefs/SceneCreateCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SceneCreateCallback.js",
+      "sha256": "060e19d318dff29870ad3826b0a5f488250c89d12632a52522a945385c6d5d49"
+    },
+    "repo/src/scene/typedefs/SceneInitCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SceneInitCallback.js",
+      "sha256": "a059920b2038593bc20351ea45ca63e285a173eb9fc43a452eac8f9823fac90e"
+    },
+    "repo/src/scene/typedefs/ScenePreloadCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/ScenePreloadCallback.js",
+      "sha256": "9048642abaf5c03b69e22416d3a0b732128b104f2e078277f5abaac76b9aabcb"
+    },
+    "repo/src/scene/typedefs/SceneTransitionConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SceneTransitionConfig.js",
+      "sha256": "53be936737959a720bf34c5d50990a20eb0a3e11bdcfd0457aa3623f15946f35"
+    },
+    "repo/src/scene/typedefs/SceneTransitionStartCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SceneTransitionStartCallback.js",
+      "sha256": "55c4431cda332f0c46b30c1e40802ba536039fc0d7caad56c0138b5862bca51f"
+    },
+    "repo/src/scene/typedefs/SceneType.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SceneType.js",
+      "sha256": "eade096ea5fdb1a3b1dcf80afb2e0145b995e6f9f77481e876e2cff87fecfed4"
+    },
+    "repo/src/scene/typedefs/SceneUpdateCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SceneUpdateCallback.js",
+      "sha256": "5278b399ef767c0e077a0659ec228bb77d212390d9371879955b404ed62c4536"
+    },
+    "repo/src/scene/typedefs/SettingsConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SettingsConfig.js",
+      "sha256": "a113004aa1443afc8182a42675cc1ce3a62e7dcea0c2401258b7e3db2347337c"
+    },
+    "repo/src/scene/typedefs/SettingsObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/scene/typedefs/SettingsObject.js",
+      "sha256": "862c9bb76348b1da37eb1e915ee494dd7c88de5f4768d284aeb09d787367304f"
+    },
+    "repo/src/sound/typedefs/AudioSpriteSound.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/AudioSpriteSound.js",
+      "sha256": "6b7c7cc40ed9817325ed7f54e98d0dd46cb8fdf8f290e2dcb244567877e1266c"
+    },
+    "repo/src/sound/typedefs/DecodeAudioConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/DecodeAudioConfig.js",
+      "sha256": "b0989778ac79d8a11bb7c1b1e3779e7e66b5b222dc162b14f2cb4e5d7b08099e"
+    },
+    "repo/src/sound/typedefs/EachActiveSoundCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/EachActiveSoundCallback.js",
+      "sha256": "0d18b0df1c34b2874ed29ab7c555a4e01dd0a6ddfbd5d978daa543f5181931ba"
+    },
+    "repo/src/sound/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/index.js",
+      "sha256": "0174af371d0cd1cbbeab487fc122cdbb773b71674acb525ff9006ea7dd6029f7"
+    },
+    "repo/src/sound/typedefs/SoundConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/SoundConfig.js",
+      "sha256": "dba38b575feb533cde9e9ce01b1be57ddf963caa078f81ff1c25a01ee2d71ef9"
+    },
+    "repo/src/sound/typedefs/SoundMarker.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/SoundMarker.js",
+      "sha256": "0eec42b352dbd90355587386d863137616b634373f08d2840a26858973670b22"
+    },
+    "repo/src/sound/typedefs/SpatialSoundConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/SpatialSoundConfig.js",
+      "sha256": "76ed00c4bb8b5425e7840e0bac0f695496d99f3aa9526910b4905b6242e393a3"
+    },
+    "repo/src/sound/typedefs/WebAudioDecodeEntry.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/sound/typedefs/WebAudioDecodeEntry.js",
+      "sha256": "cdffaefbda70f75f501345ede0de1b093c8c43f0ad26650dcbc137b37f9968fe"
+    },
+    "repo/src/textures/typedefs/CaptureConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/CaptureConfig.js",
+      "sha256": "e45b9041b168ad3616e70964117f31db9474d638ef49e086dc12a4cee1c53b84"
+    },
+    "repo/src/textures/typedefs/CompressedTextureData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/CompressedTextureData.js",
+      "sha256": "272a6192925d696f900b79a6c00c4d9acb7ca0aca9421a42492a25cd005ffc3b"
+    },
+    "repo/src/textures/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/index.js",
+      "sha256": "5d4eb4e32eb86024b742051bedf3081ac81ce97306696bbca5a20563caca63b8"
+    },
+    "repo/src/textures/typedefs/MipmapType.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/MipmapType.js",
+      "sha256": "fd8053c7e2a6637cf87b0f93d8dbe8ad565c5076d9763edf35d9ed459dae79ac"
+    },
+    "repo/src/textures/typedefs/PixelConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/PixelConfig.js",
+      "sha256": "612ae81bd925ab9af8e47b864c91fd5e8b9e8266512da7ef8b345f9c7227e7fd"
+    },
+    "repo/src/textures/typedefs/RepeatConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/RepeatConfig.js",
+      "sha256": "3bbdbf38b5d4c6ce32079b43b2b626ad5d5adb5468dc605dfc12db668ae26591"
+    },
+    "repo/src/textures/typedefs/SpriteSheetConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/SpriteSheetConfig.js",
+      "sha256": "51b9269a842f6c6b586dbf32a0894f1a9a69e4e279636320214e1e7f2362153c"
+    },
+    "repo/src/textures/typedefs/SpriteSheetFromAtlasConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/SpriteSheetFromAtlasConfig.js",
+      "sha256": "e2d4ecada7c4e8b11be89e2b0716371c25762deaee0340d45c2501c0ad4b42a0"
+    },
+    "repo/src/textures/typedefs/StampConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/StampConfig.js",
+      "sha256": "a7a148865b3e4960323c9217fc5f82d2ff89ce18633b9a23947de01c81305b72"
+    },
+    "repo/src/textures/typedefs/TextureSource.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/TextureSource.js",
+      "sha256": "62703d080dbcbde61f024800c343c7eba4a12bcc35b85a18df0230d399699b7b"
+    },
+    "repo/src/textures/typedefs/TextureSourceElement.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/textures/typedefs/TextureSourceElement.js",
+      "sha256": "062527f930261b9704539e340a8dfee34df911e8da1a3e87b933c4bacc8e36bc"
+    },
+    "repo/src/tilemaps/typedefs/CreateFromObjectLayerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/CreateFromObjectLayerConfig.js",
+      "sha256": "5da55b08f9e68adcb08127c1010d1f490127ba2b06ffa04935fecc2ab6fb2e8f"
+    },
+    "repo/src/tilemaps/typedefs/CreateFromObjectsClassTypeConstructor.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/CreateFromObjectsClassTypeConstructor.js",
+      "sha256": "cb6c5661ec8b1dbda3f6f3fae9f110b4eaa8d94bb068988e8823370ce086be38"
+    },
+    "repo/src/tilemaps/typedefs/DebugStyleOptions.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/DebugStyleOptions.js",
+      "sha256": "4d443c22477d2f52595133bb7b3c0736dd6ec03c572d60ff77c672d30b4b1c58"
+    },
+    "repo/src/tilemaps/typedefs/FilteringOptions.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/FilteringOptions.js",
+      "sha256": "b20e88e1a8e88742bc60b2a50a8688baa21e0135fcbc19b81da7e504a388ded2"
+    },
+    "repo/src/tilemaps/typedefs/GIDData.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/GIDData.js",
+      "sha256": "32473a3e480d43c2c85cdccbf90b7ca3c46558e79663582ce51d2a3d14690744"
+    },
+    "repo/src/tilemaps/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/index.js",
+      "sha256": "7c0a3a1f02bb3aa8b67b561dbe3d207a46b921f141be194bcee8d0aaa4ea489b"
+    },
+    "repo/src/tilemaps/typedefs/LayerDataConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/LayerDataConfig.js",
+      "sha256": "836cab3130d17a56cbc40bbb149a594b820bb59959bc709170cefe229a64db45"
+    },
+    "repo/src/tilemaps/typedefs/MapDataConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/MapDataConfig.js",
+      "sha256": "5facd5c5fe0d1bb649056072f95d9355397db58ee6260ab7f0f2b002f2d988c2"
+    },
+    "repo/src/tilemaps/typedefs/ObjectLayerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/ObjectLayerConfig.js",
+      "sha256": "06f31b47c12ca6ad6998b96b5cf9ac51fd97baf5190d65b37bb5e5a4a23f6e34"
+    },
+    "repo/src/tilemaps/typedefs/StyleConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/StyleConfig.js",
+      "sha256": "d444108ebb2eef8aaf32d4ab18c95fca102f0a7d9b0a5e359a4789bf7946ecde"
+    },
+    "repo/src/tilemaps/typedefs/TiledObject.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/TiledObject.js",
+      "sha256": "fc16f6340b5b946738ed8a31fbbc1c69c0e77f82244e929a8d8eb2a334d33202"
+    },
+    "repo/src/tilemaps/typedefs/TilemapConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tilemaps/typedefs/TilemapConfig.js",
+      "sha256": "03528d61591f382209d75a85b68221753bf1d645dd5e0e702cfb6667d1507d00"
+    },
+    "repo/src/time/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/time/typedefs/index.js",
+      "sha256": "f8e62c7aac3e15822913742bd925ed11a44628b6ec77bfb8c181ee9724f5be82"
+    },
+    "repo/src/time/typedefs/TimelineEvent.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/time/typedefs/TimelineEvent.js",
+      "sha256": "af491a35d2ca8912455b4e98a6bd36b683781d6f6742944fd78fda2d2206a561"
+    },
+    "repo/src/time/typedefs/TimelineEventConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/time/typedefs/TimelineEventConfig.js",
+      "sha256": "23f9afda783a05da2703dc96b2098fb9986bbe5883e27f631fd1341f36b0dd90"
+    },
+    "repo/src/time/typedefs/TimerEventConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/time/typedefs/TimerEventConfig.js",
+      "sha256": "d0288a3223a660a83f9e60231b81a6de1c9e9f49972359b744e740c939556d2a"
+    },
+    "repo/src/tweens/typedefs/Event.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/Event.js",
+      "sha256": "19cf3c93a731b7f8ec3f0284c38828c812900451fdaa7b4ba828cde770c9dcca"
+    },
+    "repo/src/tweens/typedefs/GetActiveCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/GetActiveCallback.js",
+      "sha256": "6cc183946bc751337d3fb69b90ed4c94c7941ba78351d1cab5a2372c423b28b4"
+    },
+    "repo/src/tweens/typedefs/GetEndCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/GetEndCallback.js",
+      "sha256": "c17a3fe99b5c7b80fc7a4d3dbdcf241a60bdf3ad113a1fc75e32226dd309dd69"
+    },
+    "repo/src/tweens/typedefs/GetStartCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/GetStartCallback.js",
+      "sha256": "d70e9f434ffdf3e6c0379c731d972185da7e0a2824194ee279b1aea66204ea6f"
+    },
+    "repo/src/tweens/typedefs/index.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/index.js",
+      "sha256": "662d7a0bc12a17a6f186e206ba0795aaaa89576e583b566e533bfb7d7512e3c1"
+    },
+    "repo/src/tweens/typedefs/NumberTweenBuilderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/NumberTweenBuilderConfig.js",
+      "sha256": "fe3a5fe46f4611056c716d8b8be3636348deef4570f98dbf2ff712c3b3abf963"
+    },
+    "repo/src/tweens/typedefs/StaggerConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/StaggerConfig.js",
+      "sha256": "1c518a06a64d1c6bfd617d774d6d9909c213d412c8148994e466ad811907e795"
+    },
+    "repo/src/tweens/typedefs/TweenBuilderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenBuilderConfig.js",
+      "sha256": "980711f99b3aceffb301b46e553e27edf1a5c8d12614d9f05e7493239c1c51ea"
+    },
+    "repo/src/tweens/typedefs/TweenCallbacks.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenCallbacks.js",
+      "sha256": "c489c5fbae6f4cd6fbc6ac8bf4aecf72c291e532fd2162bd4a025de3902b0b5f"
+    },
+    "repo/src/tweens/typedefs/TweenCallbackTypes.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenCallbackTypes.js",
+      "sha256": "4a4622e80edcaaa47f506b9cbccbdef7d0809b4e554f800a5109b45e84f9e7f7"
+    },
+    "repo/src/tweens/typedefs/TweenChainBuilderConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenChainBuilderConfig.js",
+      "sha256": "897ef60af3d9135a130bdfb7dca1aeb5a5f731ec5320c3aa11df64c2a40dddc0"
+    },
+    "repo/src/tweens/typedefs/TweenDataConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenDataConfig.js",
+      "sha256": "d2ef030b42679e9f6f117c0bf49596f2d841adf91bc5cbbd0a3b4fa598327c84"
+    },
+    "repo/src/tweens/typedefs/TweenDataGenConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenDataGenConfig.js",
+      "sha256": "4d8406e6c1e09b2c2a606ef6b6bd2f83c41d02f87038964155cc8e6e844a6b88"
+    },
+    "repo/src/tweens/typedefs/TweenFrameDataConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenFrameDataConfig.js",
+      "sha256": "d670eb08d8ebc73f1b5367f7333c134734b026d63a1e467dca7b60c99e6e716c"
+    },
+    "repo/src/tweens/typedefs/TweenOnActiveCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnActiveCallback.js",
+      "sha256": "51c9662f2594504262269be3f0cabbf493bfbb0bc3b3d54fa7c61bf3a1fa0bb2"
+    },
+    "repo/src/tweens/typedefs/TweenOnCompleteCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnCompleteCallback.js",
+      "sha256": "18aae90e02376956d6f297c82947dd312e6e8f9f048afe22f37b6eb58b533817"
+    },
+    "repo/src/tweens/typedefs/TweenOnLoopCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnLoopCallback.js",
+      "sha256": "e44f04b7121973772770eb75c0246e6c1ab32da8ac6b7713a965e55dd0f4aec7"
+    },
+    "repo/src/tweens/typedefs/TweenOnPauseCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnPauseCallback.js",
+      "sha256": "3e507363775dde4e89775a6ce341148c4cec764bf2ae1b0c7b8b64fd96e0b157"
+    },
+    "repo/src/tweens/typedefs/TweenOnRepeatCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnRepeatCallback.js",
+      "sha256": "f69412f93cba81075f6c4e8df84187caf0635464458ffa0e7f00e90ee56914fa"
+    },
+    "repo/src/tweens/typedefs/TweenOnResumeCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnResumeCallback.js",
+      "sha256": "75155abd74b5b3d255bcfba18df4adf989ab12fb244ea8817877c18ff74b9e58"
+    },
+    "repo/src/tweens/typedefs/TweenOnStartCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnStartCallback.js",
+      "sha256": "41bc7e40403d2850ae7ef8b259af582578199fdd59726a292a2050e5a7344378"
+    },
+    "repo/src/tweens/typedefs/TweenOnStopCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnStopCallback.js",
+      "sha256": "f2bbb4c8df6fba7ab69a040974e3019ae7a678e7426495b77a5587fea1c5a148"
+    },
+    "repo/src/tweens/typedefs/TweenOnUpdateCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnUpdateCallback.js",
+      "sha256": "c4ecf37f5cf0cc346084f330623524dc73da32e35344ec271a627de296c16b20"
+    },
+    "repo/src/tweens/typedefs/TweenOnYoyoCallback.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenOnYoyoCallback.js",
+      "sha256": "28133c5daface138aaf525a7cb780dbf33be8ecbe2cd2261285e3fb1f7c71abf"
+    },
+    "repo/src/tweens/typedefs/TweenPropConfig.js": {
+      "url": "https://github.com/phaserjs/phaser/blob/41be1e462bc600064e498cba370bfa8c5c055a22/src/tweens/typedefs/TweenPropConfig.js",
+      "sha256": "fd1a9ec88c842729ed70cee7d697fe0718a6a4b623ef1c47d81d178bf374822f"
+    }
+  }
+}
