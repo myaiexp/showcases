@@ -10,9 +10,11 @@ const u = await fetch('/api/users/1')`;
 
 // Each variant builds fresh transformers, so nothing carries over between renders.
 const variants = [
-  { label: 'className: \'hit\'', tf: () => [transformerMetaWordHighlight({ className: 'hit' })], extra: { meta: { __raw: '/fetch/' } } },
-  { label: "className: 'path', meta /\\/api\\//", tf: () => [transformerMetaWordHighlight({ className: 'path' })], extra: { meta: { __raw: '/\\/api\\//' } } },
+  { label: 'className: \'hit\'', tf: () => [transformerMetaWordHighlight({ className: 'hit' })], extra: { meta: { __raw: '/fetch/' } } as const },
+  { label: "className: 'path', meta /\\/api\\//", tf: () => [transformerMetaWordHighlight({ className: 'path' })], extra: { meta: { __raw: '/\\/api\\//' } } as const },
 ];
+
+const base = { lang: 'js', theme: 'vitesse-dark' } as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
@@ -24,7 +26,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(code, { lang: 'js', theme: 'vitesse-dark', ...v.extra, transformers: v.tf() });
+    const html = await codeToHtml(code, { ...base, ...v.extra, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

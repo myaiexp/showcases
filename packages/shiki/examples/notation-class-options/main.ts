@@ -15,6 +15,8 @@ const variants = [
   { label: 'custom class names', tf: () => [transformerNotationHighlight({ classActiveLine: 'mark', classActivePre: 'has-mark', classActiveCode: 'code-mark' })] },
 ];
 
+const base = { lang: 'js', theme: 'vitesse-dark' } as const;
+
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
   const tag = stage.pane('nco-tag');
@@ -25,7 +27,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(code, { lang: 'js', theme: 'vitesse-dark', transformers: v.tf() });
+    const html = await codeToHtml(code, { ...base, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     const cls = (e: Element | null) => [...(e?.classList ?? [])].filter((c) => c !== 'shiki' && c !== 'vitesse-dark').join(' ') || '-';

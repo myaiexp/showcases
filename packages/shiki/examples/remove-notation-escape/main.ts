@@ -5,14 +5,16 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import './style.css';
 
-const code = `console.log('real') // [!code ++]
-console.log('shown as text') // [\\!code ++]`;
+const code = `log('real') // [!code ++]
+log('text') // [\\!code ++]`;
 
 // Each variant builds fresh transformers, so nothing carries over between renders.
 const variants = [
   { label: 'diff only: the escaped notation stays as written', tf: () => [transformerNotationDiff()] },
   { label: 'diff + remove escape: the backslash is gone', tf: () => [transformerNotationDiff(), transformerRemoveNotationEscape()] },
 ];
+
+const base = { lang: 'js', theme: 'github-dark' } as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
@@ -24,7 +26,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(code, { lang: 'js', theme: 'github-dark', transformers: v.tf() });
+    const html = await codeToHtml(code, { ...base, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

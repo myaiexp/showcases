@@ -9,6 +9,7 @@ import './style.css';
 const grammar = {
   name: 'cons',
   scopeName: 'source.cons',
+  repository: {},
   patterns: [{ match: '[[:alpha:]&&[^aeiou\\s]]+', name: 'keyword.cons' }],
 };
 const theme = {

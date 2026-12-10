@@ -1,0 +1,10 @@
+/* Custom bracket colours: look of the classes the transformer adds */
+[data-example='shiki/colorized-brackets-custom-colors'] {
+  .cbcc-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .cbcc-tag {
+    font-size: 9.5px;
+  }
+}

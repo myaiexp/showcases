@@ -1,0 +1,10 @@
+/* Per-language overrides with langs: look of the classes the transformer adds */
+[data-example='shiki/colorized-brackets-langs'] {
+  .cbl-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .cbl-tag {
+    font-size: 9.5px;
+  }
+}

@@ -14,9 +14,11 @@ const y = 2
 
 // Each variant builds fresh transformers, so nothing carries over between renders.
 const variants = [
-  { label: 'transformerRemoveComments()', tf: () => [transformerRemoveComments()], extra: { includeExplanation: true } },
+  { label: 'transformerRemoveComments()', tf: () => [transformerRemoveComments()], extra: { includeExplanation: true } as const },
   { label: 'no transformer', tf: () => [] },
 ];
+
+const base = { lang: 'js', theme: 'nord' } as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
@@ -28,7 +30,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(code, { lang: 'js', theme: 'nord', ...v.extra, transformers: v.tf() });
+    const html = await codeToHtml(code, { ...base, ...v.extra, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

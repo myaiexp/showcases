@@ -26,6 +26,8 @@ log('Hello once more')
 log('bye')` },
 ];
 
+const base = { lang: 'js', theme: 'tokyo-night' } as const;
+
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
   const tag = stage.pane('nwhl-tag');
@@ -36,7 +38,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(v.code, { lang: 'js', theme: 'tokyo-night', transformers: v.tf() });
+    const html = await codeToHtml(v.code, { ...base, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

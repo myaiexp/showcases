@@ -1,0 +1,10 @@
+/* Template delimiters in Jinja: look of the classes the transformer adds */
+[data-example='shiki/colorized-brackets-jinja'] {
+  .cbj-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .cbj-tag {
+    font-size: 9.5px;
+  }
+}

@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 import './style.css';
 
 const samples = [
-  { lang: 'ocaml', code: 'let rec f n = if n < 2 then n else f (n - 1)' },
+  { lang: 'ocaml', code: 'let rec f n = f (n - 1)' },
   { lang: 'nim', code: 'proc add(a, b: int): int = a + b' },
   { lang: 'zig', code: 'pub fn main() void {}' },
   { lang: 'elixir', code: 'def hi(name), do: "hi #{name}"' },

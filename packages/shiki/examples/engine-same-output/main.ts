@@ -7,17 +7,17 @@ import { createStage } from '../../shared/stage.ts';
 import './style.css';
 
 const samples: Record<string, string> = {
-  python: `@cache\ndef fib(n: int) -> int:\n    return n if n < 2 else fib(n - 1) + fib(n - 2)`,
+  python: `@cache\ndef fib(n: int) -> int:\n    return n if n < 2 else fib(n - 1)`,
   rust: `fn main() {\n    let v: Vec<u8> = vec![1, 2];\n    println!("{:?}", v);\n}`,
   css: `a:not(.x)::after {\n  content: "\\2192";\n  color: rgb(0 0 0 / 50%);\n}`,
   html: `<div class="a" data-x=1>\n  <!-- hi -->\n  <p>Hello &amp; bye</p>\n</div>`,
-  sql: `SELECT u.name, COUNT(*)\nFROM users u\nGROUP BY u.name HAVING COUNT(*) > 1;`,
+  sql: `SELECT u.name, COUNT(*)\nFROM users u\nGROUP BY u.name;`,
 };
 const langs = Object.keys(samples);
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
-  const opts = { themes: ['github-dark'], langs } as const;
+  const opts = { themes: ['github-dark'], langs };
   const js = stage.own(await createHighlighter({ ...opts, engine: createJavaScriptRegexEngine() }));
   const onig = stage.own(await createHighlighter({ ...opts, engine: createOnigurumaEngine(import('shiki/wasm')) }));
   const verdict = stage.pane('es-verdict');

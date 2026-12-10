@@ -1,0 +1,10 @@
+/* transformerColorizedBrackets: look of the classes the transformer adds */
+[data-example='shiki/colorized-brackets-default'] {
+  .cbd-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .cbd-tag {
+    font-size: 9.5px;
+  }
+}

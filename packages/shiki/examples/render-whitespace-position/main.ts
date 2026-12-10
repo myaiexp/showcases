@@ -19,6 +19,8 @@ const variants = [
   { label: 'no transformer', tf: () => [] },
 ];
 
+const base = { lang: 'js', theme: 'vitesse-dark' } as const;
+
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
   const tag = stage.pane('rwp-tag');
@@ -29,7 +31,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(code, { lang: 'js', theme: 'vitesse-dark', transformers: v.tf() });
+    const html = await codeToHtml(code, { ...base, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

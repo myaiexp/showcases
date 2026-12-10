@@ -11,10 +11,12 @@ console.log(msg) // prints Hello World`;
 
 // Each variant builds fresh transformers, so nothing carries over between renders.
 const variants = [
-  { label: 'meta: \'/Hello/\'', tf: () => [transformerMetaWordHighlight()], extra: { meta: { __raw: '/Hello/' } } },
-  { label: 'meta: \'/msg/\'', tf: () => [transformerMetaWordHighlight()], extra: { meta: { __raw: '/msg/' } } },
-  { label: 'meta: \'/msg/ /World/\'', tf: () => [transformerMetaWordHighlight()], extra: { meta: { __raw: '/msg/ /World/' } } },
+  { label: 'meta: \'/Hello/\'', tf: () => [transformerMetaWordHighlight()], extra: { meta: { __raw: '/Hello/' } } as const },
+  { label: 'meta: \'/msg/\'', tf: () => [transformerMetaWordHighlight()], extra: { meta: { __raw: '/msg/' } } as const },
+  { label: 'meta: \'/msg/ /World/\'', tf: () => [transformerMetaWordHighlight()], extra: { meta: { __raw: '/msg/ /World/' } } as const },
 ];
+
+const base = { lang: 'js', theme: 'vitesse-dark' } as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
@@ -26,7 +28,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(code, { lang: 'js', theme: 'vitesse-dark', ...v.extra, transformers: v.tf() });
+    const html = await codeToHtml(code, { ...base, ...v.extra, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

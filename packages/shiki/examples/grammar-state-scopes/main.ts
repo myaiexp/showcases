@@ -9,7 +9,7 @@ const cases = [
   { lang: 'html', code: '<a href="' },
   { lang: 'js', code: '/* todo' },
   { lang: 'css', code: '.btn {' },
-];
+] as const;
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });

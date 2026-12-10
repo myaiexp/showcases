@@ -95,3 +95,33 @@ Read before building an example; add every new trap you hit, newest last in its 
 - Typing with auto-indent (`editor.trigger('keyboard', 'type')`) indents lines itself: leave leading spaces
   out of typed text, or lines end up double-indented.
 - Check cards with `&keep=2` and two or three slugs per page; five Monaco cards hit caxi's memory cap.
+
+## Transformers, decorations, grammar state, engines and bundles
+
+- `@shikijs/langs` and `@shikijs/themes` are not top-level packages (pnpm strict), so the docs' `@shikijs/langs/javascript`
+  does not resolve. Use shiki's own re-exports with the extension: `shiki/langs/javascript.mjs`,
+  `shiki/themes/nord.mjs` (the `./*` export maps to `dist/*`). Same modules, plain `LanguageRegistration[]` / theme object.
+- The docs' `createHighlighterCoreSync(...).highlight(code, opts)` does not exist in 4.6.1: the sync highlighter has
+  `codeToHtml`, `loadLanguageSync`, `loadThemeSync` and the rest of the core API.
+- `matchAlgorithm` defaults to `'v3'` in 4.6.1 (the docs still say `v1`). For `// [!code highlight:2]` alone on a line,
+  `v3` counts from the line below, `v1` counts the comment line itself as the first.
+- A custom grammar passed as an object needs `repository: {}` or it does not type-check as `LanguageInput`.
+- JavaScript engine errors surface at highlight time, not at `createHighlighterCore`. `\K` inside a lookbehind is
+  unsupported in strict mode (forgiving: true silently drops the pattern); a class intersection such as
+  `[[:alpha:]&&[^aeiou]]` needs `target` ES2024 (or `auto` on a modern browser). All bundled languages compile under ES2018.
+- Shiki warns in the console once 10 highlighters exist at the same time: cache highlighters per configuration
+  instead of creating one per repaint. `dispose()` twice is safe; a call after it throws "Shiki instance has been disposed".
+- `getSingletonHighlighter()` of a bundle made with `createBundledHighlighter` + `createSingletonShorthands` belongs to
+  that bundle alone, so `stage.own(await getSingletonHighlighter())` is fine there (never for the `shiki` shorthands).
+- `GrammarState.getScopes()` lists only the scopes of the rules on the stack, innermost first: inside an unfinished
+  template string the innermost entry is the enclosing `meta.var.expr.js`, not a string scope. `getLastGrammarState` takes
+  `codeToTokensBase` output (`ThemedToken[][]`) as well as a hast root.
+- Decorations in `preprocess` must be pushed to `options.decorations` (the second argument), and offsets are into the
+  untransformed source string. A decoration over a single token puts its properties on that token's span unless `alwaysWrap`.
+- `line` hook nodes have `properties.class` as an array once a class was added, a string or undefined before: normalise
+  with `[node.properties.class].flat()`. `this.lines`, `this.pre` and `this.code` exist in `root` and later hooks only.
+- `transformerRemoveComments` throws unless `includeExplanation` is `true` or `'scopeName'`. `transformerStyleToClass`
+  keeps its registry across calls: call `clearRegistry()` before reusing the instance for a fresh `getCSS()`.
+- Spreading an `extra` options object after explicit `lang`/`theme` keys is a TS2783 error: keep the defaults in one
+  `base` object and spread `base`, then the overrides, then `transformers`.
+- `// [\!code ++]` inside a template literal needs the backslash doubled in the source (`\\!code`).

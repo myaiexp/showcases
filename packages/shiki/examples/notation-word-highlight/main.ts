@@ -11,14 +11,16 @@ import './style.css';
 const variants = [
   { label: 'word:Hello', tf: () => [transformerNotationWordHighlight()], code: `// [!code word:Hello]
 const message = 'Hello World'
-console.log(message) // prints Hello World` },
+console.log(message) // Hello` },
   { label: 'word:message', tf: () => [transformerNotationWordHighlight()], code: `// [!code word:message]
 const message = 'Hello World'
-console.log(message) // prints Hello World` },
+console.log(message) // Hello` },
   { label: 'no transformer', tf: () => [], code: `// [!code word:message]
 const message = 'Hello World'
-console.log(message) // prints Hello World` },
+console.log(message) // Hello` },
 ];
+
+const base = { lang: 'js', theme: 'vitesse-dark' } as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
@@ -30,7 +32,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(v.code, { lang: 'js', theme: 'vitesse-dark', transformers: v.tf() });
+    const html = await codeToHtml(v.code, { ...base, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

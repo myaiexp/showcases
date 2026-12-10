@@ -1,0 +1,10 @@
+/* scopesAllowList and scopesDenyList: look of the classes the transformer adds */
+[data-example='shiki/colorized-brackets-scopes'] {
+  .cbs-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .cbs-tag {
+    font-size: 9.5px;
+  }
+}

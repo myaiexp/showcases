@@ -12,9 +12,11 @@ const d = 'fourth'`;
 
 // Each variant builds fresh transformers, so nothing carries over between renders.
 const variants = [
-  { label: '{0,2} zeroIndexed: true, className: \'marked\'', tf: () => [transformerMetaHighlight({ zeroIndexed: true, className: 'marked' })], extra: { meta: { __raw: '{0,2}' } } },
-  { label: '{1,3} zeroIndexed: false, className: \'marked\'', tf: () => [transformerMetaHighlight({ className: 'marked' })], extra: { meta: { __raw: '{1,3}' } } },
+  { label: '{0,2} zeroIndexed: true, className: \'marked\'', tf: () => [transformerMetaHighlight({ zeroIndexed: true, className: 'marked' })], extra: { meta: { __raw: '{0,2}' } } as const },
+  { label: '{1,3} zeroIndexed: false, className: \'marked\'', tf: () => [transformerMetaHighlight({ className: 'marked' })], extra: { meta: { __raw: '{1,3}' } } as const },
 ];
+
+const base = { lang: 'js', theme: 'vitesse-dark' } as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260 });
@@ -26,7 +28,7 @@ const mount: Mount = (el, ctx) => {
     i = (k + variants.length) % variants.length;
     const mine = ++ticket;
     const v = variants[i]!;
-    const html = await codeToHtml(code, { lang: 'js', theme: 'vitesse-dark', ...v.extra, transformers: v.tf() });
+    const html = await codeToHtml(code, { ...base, ...v.extra, transformers: v.tf() });
     if (stage.disposed || mine !== ticket) return;
     stage.show(view, html);
     tag.textContent = v.label;

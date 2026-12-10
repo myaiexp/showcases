@@ -8,6 +8,7 @@ import './style.css';
 const grammar = {
   name: 'demo',
   scopeName: 'source.demo',
+  repository: {},
   patterns: [
     { match: '(?<=price:\\s*\\K)\\d+', name: 'constant.numeric.demo' },
     { match: '\\b(price|name)\\b', name: 'keyword.demo' },
