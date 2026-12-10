@@ -24,7 +24,7 @@ export function aerial(preview: boolean): HTMLCanvasElement {
 /** Camera presets over VALLEY (map CRS metres). */
 export const VIEW: { oblique: { position: Xyz; target: Xyz }; steep: { position: Xyz; target: Xyz }; top: { position: Xyz; target: Xyz }; low: { position: Xyz; target: Xyz } } = {
   oblique: { position: [-2600, -9800, 5200], target: [0, -500, 900] },
-  steep: { position: [-1200, -6500, 9500], target: [0, -300, 700] },
+  steep: { position: [-1000, -9000, 11000], target: [0, 0, 500] },
   top: { position: [0, -1500, 16500], target: [0, 0, 0] },
   low: { position: [-5200, -7800, 2600], target: [0, 600, 800] },
 };
