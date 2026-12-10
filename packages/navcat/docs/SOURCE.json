@@ -1,0 +1,12 @@
+{
+  "license": "MIT (navcat repo LICENSE). The repo tags no releases, so the docs are pinned to the commit 0.4.1 was published from. The README is the whole docs (built from docs/README.template.md and the docs/snippets it includes); src/, blocks/ and three/ are the library source whose TSDoc is the API reference. examples/, website/, bench/ and tst/ stay out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/isaac-mason/navcat",
+      "ref": "a31b6777fb3a4bcca58665d2f063c3e21d15ccec",
+      "paths": ["LICENSE", "README.md", "CHANGELOG.md", "docs", "!docs/build.js", "!docs/snippets/package.json", "!docs/snippets/tsconfig.json", "src", "blocks", "three"]
+    }
+  ]
+}

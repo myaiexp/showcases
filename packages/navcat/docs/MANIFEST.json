@@ -1,0 +1,281 @@
+{
+  "fetched": "2026-12-09T23:56:26.382Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/isaac-mason/navcat",
+      "ref": "a31b6777fb3a4bcca58665d2f063c3e21d15ccec",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "CHANGELOG.md",
+        "docs",
+        "!docs/build.js",
+        "!docs/snippets/package.json",
+        "!docs/snippets/tsconfig.json",
+        "src",
+        "blocks",
+        "three"
+      ],
+      "commit": "a31b6777fb3a4bcca58665d2f063c3e21d15ccec"
+    }
+  ],
+  "files": {
+    "repo/blocks/agents/crowd.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/agents/crowd.ts",
+      "sha256": "cfc7b09acc07185449d76ad2e66b3297e4b9a7f87052fdb4313ebdb86282400e"
+    },
+    "repo/blocks/agents/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/agents/index.ts",
+      "sha256": "2fc713f3ed8f7a2a58978c3bacecb72886e785a819d2879ff112e40398930ed2"
+    },
+    "repo/blocks/agents/local-boundary.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/agents/local-boundary.ts",
+      "sha256": "101cb06d3e2c5955bdd48a9b25ecf3da7d8a8b6f3b4a1303383b6536df9be425"
+    },
+    "repo/blocks/agents/obstacle-avoidance.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/agents/obstacle-avoidance.ts",
+      "sha256": "e694e20529236cd02f7dfc80569302ff43223ff0a43277543252672a1dbad1c9"
+    },
+    "repo/blocks/agents/path-corridor.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/agents/path-corridor.ts",
+      "sha256": "a782e344c2e2d18b5c3eeb140d0d3bc99803ee4499efdc9a9a91cab8c1694c1e"
+    },
+    "repo/blocks/generators/generate-solo-nav-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/generators/generate-solo-nav-mesh.ts",
+      "sha256": "5c17a74a2b4cf1b92ebf5a47063214b36f9a5c701db8f33274d3dc7dbf036466"
+    },
+    "repo/blocks/generators/generate-tiled-nav-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/generators/generate-tiled-nav-mesh.ts",
+      "sha256": "b50a1dd70841ba752dfd88da65cb548f07251f32c80508f9222fa509f966c30a"
+    },
+    "repo/blocks/generators/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/generators/index.ts",
+      "sha256": "b09fd318c4c0bbdff441c0f32a9b237da1c901ae8b6899b28ccfdbb59a723e5d"
+    },
+    "repo/blocks/geometry/chunky-tri-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/geometry/chunky-tri-mesh.ts",
+      "sha256": "60414f0041a304efaa81a5b0f17fe7a7158941394a8e636df3c5e43ec78d96aa"
+    },
+    "repo/blocks/geometry/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/geometry/index.ts",
+      "sha256": "6e63e698f2e803b824a5f7f90a46db7a7988c2576907d0b76961517650dc2737"
+    },
+    "repo/blocks/geometry/merge-positions-and-indices.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/geometry/merge-positions-and-indices.ts",
+      "sha256": "6fd7d9c87dc035b5119b21cd760cd01a31ce1ae047c25e510723ba08528fb80c"
+    },
+    "repo/blocks/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/index.ts",
+      "sha256": "cf080d5b47871821771d8271572fceafceaed6833ca9cd7b44cd72ed598921aa"
+    },
+    "repo/blocks/search/flood-fill-nav-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/search/flood-fill-nav-mesh.ts",
+      "sha256": "b710507ebaa27ce29e6cda23118e8cdf26af3c8c95f3141379145bd7db35938c"
+    },
+    "repo/blocks/search/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/blocks/search/index.ts",
+      "sha256": "9c735c19bd70e1e3e6f75d616bae30fbcdfc7bc47a8b245306ca3a7f56e8b1d8"
+    },
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/CHANGELOG.md",
+      "sha256": "629fe7677035418daa32d2faf6f02a1ee16cf708705718e600b200e61bef22f4"
+    },
+    "repo/docs/1-whats-a-navmesh.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/1-whats-a-navmesh.png",
+      "sha256": "7fd2842c400e64f280f8ba197f623aac6e16d3420fcb06a8be9220b3e19b444f"
+    },
+    "repo/docs/2-1-navmesh-gen-input.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-1-navmesh-gen-input.png",
+      "sha256": "a241904238fc6b43227197dcf98abe57e6e8e6d6eefed54866cffcf10545d387"
+    },
+    "repo/docs/2-10-navmesh-gen-detail-mesh.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-10-navmesh-gen-detail-mesh.png",
+      "sha256": "fb8ba6e25a23a2a74c54d14ecdc1f0761b2e71a7c82bf95cb75f4aba74338412"
+    },
+    "repo/docs/2-2-navmesh-gen-walkable-triangles.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-2-navmesh-gen-walkable-triangles.png",
+      "sha256": "117b52ebf1da636b6725e40d9f17717e7fdbba11b3067a35be029994c529da70"
+    },
+    "repo/docs/2-3-navmesh-gen-heightfield.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-3-navmesh-gen-heightfield.png",
+      "sha256": "49f3b9b02baede669a13375b547dea6543cf6928b5b547d1713b23802c914965"
+    },
+    "repo/docs/2-4-navmesh-gen-compact-heightfield.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-4-navmesh-gen-compact-heightfield.png",
+      "sha256": "043a02e9a872dc83c8478e79d4cfc08c8b32edc8ad356fafe66166720ebc7bc3"
+    },
+    "repo/docs/2-5-navmesh-gen-compact-heightfield-distances.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-5-navmesh-gen-compact-heightfield-distances.png",
+      "sha256": "02f8dce1207f43803920fa617cddf8750fbb20d8dc653d701ef8b29240cd9e9b"
+    },
+    "repo/docs/2-6-navmesh-gen-compact-heightfield-regions.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-6-navmesh-gen-compact-heightfield-regions.png",
+      "sha256": "818d035e0a044dc45ecb8aeea8312be510040a0c6b46b9b2d612fb40e9455030"
+    },
+    "repo/docs/2-7-navmesh-gen-raw-contours.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-7-navmesh-gen-raw-contours.png",
+      "sha256": "eaf7f30f8cba96aa5d77135f879299a376388cf289db5fba399c81416d15c4aa"
+    },
+    "repo/docs/2-8-navmesh-gen-simplified-contours.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-8-navmesh-gen-simplified-contours.png",
+      "sha256": "a4a2d13764f27f17da1ce10d765db28b752d019271198d4d974e232db9f031eb"
+    },
+    "repo/docs/2-9-navmesh-gen-poly-mesh.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/2-9-navmesh-gen-poly-mesh.png",
+      "sha256": "3dacc5ecac394ee71946111ea8151bb51da01c57c4c99daf5c914a3fd1afe6a5"
+    },
+    "repo/docs/cover.png": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/cover.png",
+      "sha256": "55bee4e02be08d033a96bb6068abb629cdba7fffd7e77209055dc6f70610f27e"
+    },
+    "repo/docs/README.template.md": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/README.template.md",
+      "sha256": "bc2bb4e9db61d8a735ccb1e118ed56df74da9dc9e136fe32d9cd7e504752e158"
+    },
+    "repo/docs/snippets/blocks.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/snippets/blocks.ts",
+      "sha256": "2e7d01bf3266c41eb6f6a6d0c6fed4fdb36b6568c2b47b83b2f94da19ae4676c"
+    },
+    "repo/docs/snippets/solo-navmesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/snippets/solo-navmesh.ts",
+      "sha256": "c19e4d9436e2bb6154bb32d752847e802c737d3f7b1234be6de736ebba84b410"
+    },
+    "repo/docs/snippets/threejs.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/docs/snippets/threejs.ts",
+      "sha256": "a28c08633ea6c4c3582a7a9b6ec885560870ab73a564e9a31650a4773e92bf75"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/LICENSE",
+      "sha256": "319340bb218c8a01bf041dc8f6f2390f176d7c332920695b0774b972b4e99162"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/README.md",
+      "sha256": "da1439018078cc2d09d414878162575c2dabcfda2c45a768a858ac2d058668f7"
+    },
+    "repo/src/debug.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/debug.ts",
+      "sha256": "3532236c0f954ca53d80174cea7f79118db8cecd667a0cb6b284ac2d500fe210"
+    },
+    "repo/src/generate/build-context.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/build-context.ts",
+      "sha256": "eaa5c854f7d336b93f5ba10cb1611ca20e47e0c41f9cc29cd2547eadac9f8a17"
+    },
+    "repo/src/generate/common.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/common.ts",
+      "sha256": "a21cf9a66fe8f6e5b16105ab206bb68758d2fd5614e94d978f89a358a47995a1"
+    },
+    "repo/src/generate/compact-heightfield-regions.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/compact-heightfield-regions.ts",
+      "sha256": "503217b1cf9a64e3018d36b63d6b4062c88ce64816715ddbf29f6a79520c00c1"
+    },
+    "repo/src/generate/compact-heightfield.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/compact-heightfield.ts",
+      "sha256": "223cd91e0837f2bc82142b3b2030236062ae48f36a49589ea629a8c07f2f4e65"
+    },
+    "repo/src/generate/contour-set.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/contour-set.ts",
+      "sha256": "25b7d7fa3a36f0a3b8a4173eef2d14df970f0ba389f5cdec37e45b2d76082c9b"
+    },
+    "repo/src/generate/heightfield.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/heightfield.ts",
+      "sha256": "114f5b9b81dbcbea581f9a70904aa8e8cc8f1573d2e424ce4ca26c9f20e4de68"
+    },
+    "repo/src/generate/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/index.ts",
+      "sha256": "4084f7b79951db54955066d2bd122d1af806f212dc14ce5d765d9659ebcf16d9"
+    },
+    "repo/src/generate/input-triangle-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/input-triangle-mesh.ts",
+      "sha256": "ba3a597c684cbb5c40721f64d9f426a9c5273f32ddb1c7b69fd986dc0ff89e4d"
+    },
+    "repo/src/generate/nav-mesh-tile.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/nav-mesh-tile.ts",
+      "sha256": "a5cb9a9f840078a5dd79c0d5f5127ca9b84a2ca0ff9d7be301e52a71d0143645"
+    },
+    "repo/src/generate/poly-mesh-detail.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/poly-mesh-detail.ts",
+      "sha256": "84f1dce391ba1ced5acfecd28416a78d586ed958194511eae2816044da203596"
+    },
+    "repo/src/generate/poly-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/poly-mesh.ts",
+      "sha256": "25ced9262098e50eef0bfd467f8bbe9c1b8640f360a35fcef9f4a0fb4b3f7550"
+    },
+    "repo/src/generate/poly-neighbours.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/generate/poly-neighbours.ts",
+      "sha256": "1b6c0141ef96200f53d2142dc8e62ebec4016eb93ca049aac4cfb809817bec66"
+    },
+    "repo/src/geometry.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/geometry.ts",
+      "sha256": "cd49af204c6d201ee5116c05409129e9d1b0f6a93c3669fe01b784c636c60a11"
+    },
+    "repo/src/index-pool.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/index-pool.ts",
+      "sha256": "5b579b920600c3d3b77810f82148fce21c6dd9952f6668ccd47660cf4e98fe47"
+    },
+    "repo/src/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/index.ts",
+      "sha256": "aaac8f2d8e823ca1599bcaf76466ee41c59beee21e4683e57b9b91522b7cb9a4"
+    },
+    "repo/src/query/bv-tree.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/bv-tree.ts",
+      "sha256": "c0c6cb9025ce11e9388b6479c40aaee886e74448a3ebddb30a7dc8591b9fa539"
+    },
+    "repo/src/query/detail-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/detail-mesh.ts",
+      "sha256": "a0e615bb9a314aae7c3bc8957bf606d2a371bd0e8cb359e7a1b00549dc436f59"
+    },
+    "repo/src/query/find-path.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/find-path.ts",
+      "sha256": "52465f4538eb727eb541bf2fac024ca32bda875acedfef7d79f4f28a3f1557c7"
+    },
+    "repo/src/query/find-smooth-path.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/find-smooth-path.ts",
+      "sha256": "45e7e2b8dc48008273fe08bfd1d45fa9b18ad81ca1d9231e775929c0d1bf8e03"
+    },
+    "repo/src/query/find-straight-path.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/find-straight-path.ts",
+      "sha256": "8a16f2825cfc7c8bb83e2f4f42d6fe005cd3ed670e1c1270a9506e72466877a9"
+    },
+    "repo/src/query/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/index.ts",
+      "sha256": "ce3f5dee849db4a9e141ecd330297e37595c372e03476570f31a41a4b55efe63"
+    },
+    "repo/src/query/local-neighbourhood.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/local-neighbourhood.ts",
+      "sha256": "e75c29a14ed316b8e3cd0022a46094428d073ebb9c7a978416cfa330817b14e2"
+    },
+    "repo/src/query/nav-mesh-api.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/nav-mesh-api.ts",
+      "sha256": "5abc87f65aeea37624ecbc019c27316effad48237b9883b37ff11d10cc382fe0"
+    },
+    "repo/src/query/nav-mesh-search.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/nav-mesh-search.ts",
+      "sha256": "9b8b48bdad32d028d49fa4eba2a024524a3286f4def3c4c504d31cf120180513"
+    },
+    "repo/src/query/nav-mesh.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/nav-mesh.ts",
+      "sha256": "b45e8fbc395129c06a2008dc38876752e2ce119a983cb44e3400f892782ea4e1"
+    },
+    "repo/src/query/node.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/node.ts",
+      "sha256": "941bcf59323f9987bec4b2a0d5f49063e4af1b472a0f70106455cae9424a1219"
+    },
+    "repo/src/query/poly-ref-tile.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/src/query/poly-ref-tile.ts",
+      "sha256": "8401fa45e2bf7095ebaebac63dcb576d473654120cbefaecacd4258a74027f7b"
+    },
+    "repo/three/debug.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/three/debug.ts",
+      "sha256": "ecaaba84ab5dc7cd644f05b857e0119276d02c0b9ef39154dd66c5360009d1ec"
+    },
+    "repo/three/get-positions-and-indices.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/three/get-positions-and-indices.ts",
+      "sha256": "052fb63aae2b7cddd1cfd36590a4bce9e97493ade7ccc8714747324afb834f04"
+    },
+    "repo/three/index.ts": {
+      "url": "https://github.com/isaac-mason/navcat/blob/a31b6777fb3a4bcca58665d2f063c3e21d15ccec/three/index.ts",
+      "sha256": "3307859eff24e0d5206e9b1967e34507e6fe2702b0f494c39d0735174e785a67"
+    }
+  }
+}
