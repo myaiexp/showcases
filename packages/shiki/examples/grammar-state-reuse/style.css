@@ -1,0 +1,9 @@
+/* One state, many fragments: tight blocks */
+[data-example='shiki/grammar-state-reuse'] {
+  .gr-frag pre.shiki {
+    padding-block: 8px;
+  }
+  .sh-card .gr-frag pre.shiki {
+    padding-block: 5px;
+  }
+}

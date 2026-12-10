@@ -1,0 +1,18 @@
+/* Highlighting one line at a time: the growing block and the scope readout */
+[data-example='shiki/grammar-state-incremental'] {
+  .gi-pre {
+    min-height: 7.5em;
+    white-space: pre;
+    color: #a9b1d6;
+  }
+  .gi-scopes {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .gi-scopes {
+    font-size: 9.5px;
+  }
+  .sh-card .gi-pre {
+    min-height: 0;
+  }
+}

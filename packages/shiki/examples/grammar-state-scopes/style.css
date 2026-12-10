@@ -1,0 +1,14 @@
+/* What a grammar state remembers: the scope stack as a list */
+[data-example='shiki/grammar-state-scopes'] {
+  .gs-list {
+    color: var(--fg-2);
+    font: 12px/1.5 ui-monospace, Menlo, monospace;
+  }
+  .gs-list div:first-child {
+    color: #e0b04a;
+  }
+  .sh-card .gs-list {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+}

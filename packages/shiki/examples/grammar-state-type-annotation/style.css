@@ -1,0 +1,12 @@
+/* Highlight a type from the middle of a file: two labelled blocks */
+[data-example='shiki/grammar-state-type-annotation'] {
+  .ga-tag {
+    margin-bottom: 4px;
+    color: var(--fg-2);
+    font-size: 12px;
+  }
+  .sh-card .ga-tag {
+    font-size: 9.5px;
+    margin-bottom: 2px;
+  }
+}

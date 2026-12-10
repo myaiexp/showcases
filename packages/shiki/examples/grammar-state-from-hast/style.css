@@ -1,0 +1,15 @@
+/* Grammar state from a hast tree: three labelled blocks */
+[data-example='shiki/grammar-state-from-hast'] {
+  .gh-tag {
+    margin-bottom: 3px;
+    color: var(--fg-2);
+    font-size: 12px;
+  }
+  .sh-card .gh-tag {
+    font-size: 9px;
+    margin-bottom: 1px;
+  }
+  .sh-card .sh-scene pre.shiki {
+    padding: 3px 9px;
+  }
+}

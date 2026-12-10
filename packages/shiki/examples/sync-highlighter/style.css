@@ -1,0 +1,21 @@
+/* createHighlighterCoreSync: the editor and the loaded list */
+[data-example='shiki/sync-highlighter'] {
+  .sy-info {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .sy-info {
+    font-size: 9.5px;
+  }
+  .sy-area {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ffffff22;
+    background: #00000040;
+    color: inherit;
+    font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    resize: vertical;
+  }
+}

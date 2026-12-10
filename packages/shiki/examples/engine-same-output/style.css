@@ -1,0 +1,13 @@
+/* Do both engines agree: the verdict line */
+[data-example='shiki/engine-same-output'] {
+  .es-verdict {
+    color: #3fb950;
+    font: 13px ui-monospace, Menlo, monospace;
+  }
+  .es-verdict.es-diff {
+    color: #f0883e;
+  }
+  .sh-card .es-verdict {
+    font-size: 10.5px;
+  }
+}

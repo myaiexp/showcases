@@ -1,0 +1,25 @@
+/* dispose() and what follows: the status line and the error box */
+[data-example='shiki/dispose-highlighter'] {
+  .dh-status {
+    font: 13px ui-monospace, Menlo, monospace;
+    color: #3fb950;
+  }
+  .dh-status[data-live='false'] {
+    color: #f85149;
+  }
+  .dh-error {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #f8514966;
+    background: #f8514914;
+    color: #ff938a;
+    font: 12.5px/1.5 ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+  }
+  .sh-card .dh-status,
+  .sh-card .dh-error {
+    font-size: 10.5px;
+    padding: 7px 9px;
+  }
+}
