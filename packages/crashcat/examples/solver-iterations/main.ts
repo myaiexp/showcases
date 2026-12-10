@@ -1,4 +1,4 @@
-// Solver iterations: a tall stack holds or wobbles depending on how many iterations the solver runs
+// Solver iterations: tall stacks hold or wobble with the iteration count
 import { box, MotionType, rigidBody, updateWorld, type World } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

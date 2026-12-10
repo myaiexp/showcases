@@ -1,4 +1,5 @@
-// A ragdoll: capsule limbs joined to a box torso by swing-twist constraints with joint limits
+// A ragdoll: capsule limbs joined to a box torso by swing-twist constraints
+// with joint limits
 import {
   box,
   capsule,

@@ -1,4 +1,4 @@
-// A ring of pillars and lintels is one static body; balls bounce around inside it
+// A ring of pillars and lintels is one static compound body
 import { box, cylinder, MotionType, rigidBody, sphere, staticCompound, updateWorld } from 'crashcat';
 import { quat as q } from 'mathcat';
 import type { Mount } from '@/types.ts';

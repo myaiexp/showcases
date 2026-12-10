@@ -1,4 +1,5 @@
-// Slow motion from the wrong scale: the same scene built in metres and in "pixels", drawn the same size
+// Slow motion from the wrong scale: the same scene built in metres
+// and in "pixels", drawn the same size
 import * as THREE from 'three';
 import { box, MotionType, rigidBody, updateWorld, type World } from 'crashcat';
 import type { Mount } from '@/types.ts';

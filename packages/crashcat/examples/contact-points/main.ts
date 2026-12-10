@@ -1,4 +1,4 @@
-// Contact points on A (red) and B (cyan) and the normal, kept by the contact callbacks
+// Contact points on A (red) and B (cyan) and the normal, from the listener
 import * as THREE from 'three';
 import { box, getWorldSpaceContactPointOnA, getWorldSpaceContactPointOnB, type Listener, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat, randomQuat, vec3 } from 'mathcat';

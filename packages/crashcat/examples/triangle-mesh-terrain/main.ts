@@ -1,4 +1,5 @@
-// A generated heightfield becomes a static triangle mesh; shapes roll over its hills
+// A generated heightfield becomes a static triangle mesh
+// shapes roll over its hills
 import { box, capsule, MotionType, rigidBody, type Shape, sphere, triangleMesh, updateWorld } from 'crashcat';
 import { quat, randomQuat } from 'mathcat';
 import type { Mount } from '@/types.ts';

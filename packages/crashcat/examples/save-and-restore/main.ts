@@ -1,4 +1,5 @@
-// Save and restore a world: JSON.stringify the whole world, JSON.parse it back later
+// Save and restore a world: JSON.stringify the whole world
+// JSON.parse it back later
 import { box, capsule, MotionType, rigidBody, sphere, updateWorld, type World } from 'crashcat';
 import { quat, randomQuat } from 'mathcat';
 import type { Mount } from '@/types.ts';

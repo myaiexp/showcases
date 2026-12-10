@@ -1,4 +1,5 @@
-// Fast bullets vs a thin wall: DISCRETE ones tunnel through, LINEAR_CAST ones stop
+// Fast bullets vs a thin wall: DISCRETE ones tunnel through
+// LINEAR_CAST ones stop
 import { box, MotionQuality, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

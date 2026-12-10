@@ -1,4 +1,5 @@
-// Sleep settings: how long a body must be still, and how still, before it sleeps
+// Sleep settings: how long a body must be still, and how still
+// before it sleeps
 import { box, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat, randomQuat } from 'mathcat';
 import type { Mount } from '@/types.ts';

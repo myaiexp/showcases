@@ -1,4 +1,4 @@
-// A rope bridge: planks chained with hinge constraints, loaded with rolling balls
+// A rope bridge: planks chained with hinges, loaded with rolling balls
 import {
   box,
   ConstraintSpace,

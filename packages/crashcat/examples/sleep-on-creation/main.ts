@@ -1,4 +1,5 @@
-// Sleeping piles: a warehouse of resting crates costs little once they sleep; a rolling ball wakes a path
+// Sleeping piles: a warehouse of resting crates costs little once they sleep
+// a rolling ball wakes a path
 import { box, MotionType, rigidBody, sphere, updateWorld, type World } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage, type View } from '../../shared/stage.ts';

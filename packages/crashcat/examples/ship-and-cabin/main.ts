@@ -1,4 +1,5 @@
-// A world inside a ship: cargo in the hold lives in its own world, with gravity turned into the ship's frame
+// A world inside a ship: cargo in the hold lives in its own world
+// with gravity turned into the ship's frame
 import * as THREE from 'three';
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { quat, type Quat, type Vec3, vec3 } from 'mathcat';

@@ -1,4 +1,5 @@
-// Cast Shape, closest: sweep a sphere and stop it where it first touches something
+// Cast Shape, closest: sweep a sphere and stop it
+// where it first touches something
 import {
   box,
   castShape,

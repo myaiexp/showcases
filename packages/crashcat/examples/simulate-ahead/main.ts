@@ -1,4 +1,5 @@
-// Simulating ten seconds at once: step the world 600 times in a loop, then replay the recording
+// Simulating ten seconds at once: step the world 600 times in a loop
+// then replay the recording
 import * as THREE from 'three';
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';

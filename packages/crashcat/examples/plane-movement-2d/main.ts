@@ -1,4 +1,4 @@
-// Shapes pile up in a slot, limited to x and y translation and z rotation by dof()
+// Shapes pile up in a slot, limited by dof() to x, y and z rotation
 import { box, capsule, cylinder, dof, MotionType, rigidBody, type Shape, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

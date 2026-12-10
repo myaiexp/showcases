@@ -1,4 +1,5 @@
-// settings.isSensor lets green balls through a gate that red balls still bounce off
+// settings.isSensor lets green balls through a gate
+// that red balls still bounce off
 import { box, type Listener, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

@@ -1,4 +1,4 @@
-// Debug renderer broadphase: the dynamic bounding volume tree's leaf and non-leaf boxes
+// Debug renderer broadphase: the dynamic BVH's leaf and non-leaf boxes
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { debugRenderer } from 'crashcat/three';
 import type { Mount } from '@/types.ts';

@@ -1,4 +1,4 @@
-// Debug renderer static compound BVH: the tree over the children of a staticCompound shape
+// Debug renderer static compound BVH: the tree over a compound's children
 import { box, MotionType, rigidBody, sphere, staticCompound, updateWorld } from 'crashcat';
 import { debugRenderer } from 'crashcat/three';
 import { quat } from 'mathcat';

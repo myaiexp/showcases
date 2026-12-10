@@ -1,4 +1,5 @@
-// Impacts are counted from the closing speed in onContactAdded; hard ones flash a ring
+// Impacts are counted from the closing speed in onContactAdded
+// hard ones flash a ring
 import * as THREE from 'three';
 import { box, getWorldSpaceContactPointOnB, type Listener, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { vec3 } from 'mathcat';

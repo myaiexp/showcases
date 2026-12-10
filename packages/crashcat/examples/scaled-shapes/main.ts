@@ -1,4 +1,4 @@
-// One box and one gem hull, scaled into planks and stretched gems, rain onto a floor
+// A box and a gem hull, scaled into planks and stretched gems
 import { box, convexHull, MotionType, rigidBody, scaled, type Shape, updateWorld } from 'crashcat';
 import { quat, randomQuat } from 'mathcat';
 import type { Mount } from '@/types.ts';

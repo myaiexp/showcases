@@ -1,4 +1,5 @@
-// Broadphase intersectPoint: bounding boxes that contain a point, versus the exact collidePoint answer
+// Broadphase intersectPoint: bounding boxes that contain a point
+// versus the exact collidePoint answer
 import {
   box,
   broadphase,

@@ -1,4 +1,5 @@
-// Debug renderer contacts: contact points and contact constraints of a settling heap
+// Debug renderer contacts: contact points and contact constraints
+// of a settling heap
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { debugRenderer } from 'crashcat/three';
 import type { Mount } from '@/types.ts';

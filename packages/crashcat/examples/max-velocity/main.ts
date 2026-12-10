@@ -1,4 +1,4 @@
-// Balls shot at 40 m/s are capped by maxLinearVelocity, plates by maxAngularVelocity
+// maxLinearVelocity caps shot balls, maxAngularVelocity spinning plates
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

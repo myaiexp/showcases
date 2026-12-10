@@ -1,4 +1,5 @@
-// Creating, disabling and removing a constraint: a point-constraint pendulum goes through all three
+// Creating, disabling and removing a constraint
+// a point-constraint pendulum goes through all three
 import {
   box,
   ConstraintSpace,

@@ -1,4 +1,4 @@
-// Distance constraint with spring settings: soft limits turn the constraint into a spring
+// Distance constraint with spring settings: soft limits make a spring
 import {
   box,
   ConstraintSpace,

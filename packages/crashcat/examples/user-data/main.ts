@@ -1,4 +1,4 @@
-// Bodies carry userData; the contact listener reads it to count each ball's bounces
+// Bodies carry userData; the listener reads it to count each ball's bounces
 import { box, type Listener, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

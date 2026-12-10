@@ -1,4 +1,5 @@
-// Two worlds side by side: the same throw under Earth gravity and under Moon gravity
+// Two worlds side by side: the same throw under Earth gravity
+// and under Moon gravity
 import { box, MotionType, rigidBody, sphere, updateWorld, type World } from 'crashcat';
 import type { Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

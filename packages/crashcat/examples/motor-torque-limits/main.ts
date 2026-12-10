@@ -1,4 +1,4 @@
-// Motor torque limits: how much torque a hinge motor may apply decides whether it can lift a load
+// Motor torque limits: whether a hinge motor's torque can lift a load
 import {
   box,
   compound,

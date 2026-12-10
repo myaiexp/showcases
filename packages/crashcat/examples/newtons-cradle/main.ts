@@ -1,4 +1,4 @@
-// Newton's cradle: five steel balls on V-shaped strings pass momentum along the row
+// Newton's cradle: five balls on V-shaped strings pass momentum along
 import * as THREE from 'three';
 import {
   box,

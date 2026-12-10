@@ -1,4 +1,5 @@
-// Small three.js markers for query examples: dots, segments, arrows and translucent shape ghosts
+// Small three.js markers for query examples: dots, segments, arrows
+// and translucent shape ghosts
 import * as THREE from 'three';
 import type { Shape } from 'crashcat';
 import { createShapeHelper } from 'crashcat/three';

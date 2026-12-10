@@ -1,4 +1,4 @@
-// Minimum bounce velocity: below solver.minVelocityForRestitution a bouncy ball just stops
+// Minimum bounce velocity: slow impacts stop a bouncy ball dead
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

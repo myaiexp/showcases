@@ -1,4 +1,5 @@
-// World gravity: the gravity vector turns round a glass box and its contents slosh after it
+// World gravity: the gravity vector turns round a glass box
+// and its contents slosh after it
 import * as THREE from 'three';
 import { box, capsule, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Vec3 } from 'mathcat';

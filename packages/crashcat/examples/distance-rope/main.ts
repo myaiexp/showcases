@@ -1,4 +1,5 @@
-// Distance constraint: a rope (min and max distance) next to a rod (distance fixed at the start)
+// Distance constraint: a rope (min and max distance) next to a rod
+// (distance fixed at the start)
 import {
   box,
   ConstraintSpace,

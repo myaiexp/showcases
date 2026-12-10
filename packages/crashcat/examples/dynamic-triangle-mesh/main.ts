@@ -1,4 +1,4 @@
-// A dynamic triangle-mesh cup with overridden mass properties catches falling balls
+// A dynamic triangle-mesh cup with overridden mass properties catches balls
 import { box, MotionType, massProperties, rigidBody, sphere, triangleMesh, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

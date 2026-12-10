@@ -1,4 +1,4 @@
-// Kinematic character controller: create, set a velocity, kcc.update with collision and sliding
+// Kinematic character controller: create, set a velocity, kcc.update
 import {
   box,
   capsule,

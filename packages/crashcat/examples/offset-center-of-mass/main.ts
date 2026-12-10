@@ -1,4 +1,5 @@
-// A tall box with a lowered centre of mass rights itself; a plain one falls flat
+// A tall box with a lowered centre of mass rights itself
+// a plain one falls flat
 import * as THREE from 'three';
 import { box, MotionType, offsetCenterOfMass, rigidBody, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';

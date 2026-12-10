@@ -1,4 +1,4 @@
-// Three capsules take the same shove: free, no rotation, and rotation about y only
+// Three capsules take the same shove: free, no rotation, y rotation only
 import { box, capsule, dof, DOF_TRANSLATION_ONLY, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

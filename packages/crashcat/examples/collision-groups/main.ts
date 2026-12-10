@@ -1,4 +1,4 @@
-// Coloured balls only land on the shelf of their own colour: groups and masks filter the rest
+// Collision groups and masks: each colour lands on its own shelf
 import { bitmask, box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

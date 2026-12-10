@@ -1,4 +1,5 @@
-// Query filter, bodyFilter: a callback that decides, body by body, what a ray may hit
+// Query filter, bodyFilter: a callback that decides, body by body
+// what a ray may hit
 import {
   box,
   capsule,

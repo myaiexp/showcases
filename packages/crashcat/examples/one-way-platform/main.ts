@@ -1,4 +1,4 @@
-// A platform that balls pass upwards and stand on from above, via onContactValidate
+// A one-way platform: balls pass up through it, via onContactValidate
 import { box, ContactValidateResult, type Listener, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

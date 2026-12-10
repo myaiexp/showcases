@@ -1,4 +1,5 @@
-// Collide Point vs Shape: a grid of points tested against one rotating shape, no world needed
+// Collide Point vs Shape: a grid of points tested against one rotating shape
+// no world needed
 import {
   collidePointVsShape,
   convexHull,

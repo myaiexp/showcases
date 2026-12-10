@@ -1,4 +1,4 @@
-// GJK cast ray: a ray against a convex shape's support function, no collision world
+// GJK cast ray: a ray against a convex shape's support function
 import { convexHull, createGjkCastRayResult, createSupport, gjkCastRay, registerAll, setHullSupport, SupportFunctionMode } from 'crashcat';
 import { mat4, quat, type Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

@@ -1,4 +1,5 @@
-// The same platform path by moveKinematic and by setTransform: only one carries its load
+// The same platform path by moveKinematic and by setTransform
+// only one carries its load
 import { box, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat, vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

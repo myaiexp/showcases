@@ -1,4 +1,5 @@
-// Penetration depth, the two stages: GJK for shallow contacts and separation, EPA once shapes overlap
+// Penetration depth, the two stages: GJK for shallow contacts and separation
+// EPA once shapes overlap
 import {
   box,
   createPenetrationDepth,

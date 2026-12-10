@@ -1,4 +1,5 @@
-// Hinge constraint: a door with angle limits, friction and a position motor that closes it
+// Hinge constraint: a door with angle limits, friction and a position motor
+// that closes it
 import {
   box,
   ConstraintSpace,

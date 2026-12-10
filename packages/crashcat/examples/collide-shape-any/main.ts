@@ -1,4 +1,5 @@
-// Collide Shape, any: placement validation for a crate that glides over the floor
+// Collide Shape, any: placement validation for a crate
+// that glides over the floor
 import {
   box,
   collideShape,

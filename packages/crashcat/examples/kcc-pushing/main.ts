@@ -1,4 +1,4 @@
-// KCC pushing: maxStrength caps the force a character can put into the bodies it walks into
+// KCC pushing: maxStrength caps the force a character puts into bodies
 import { box, capsule, filter, kcc, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

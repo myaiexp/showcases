@@ -1,4 +1,5 @@
-// Orbiting swarm: in a world without gravity, a force towards a sun keeps a ring of bodies in orbit
+// Orbiting swarm: in a world without gravity
+// a force towards a sun keeps a ring of bodies in orbit
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { randomQuat, quat, type Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

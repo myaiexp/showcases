@@ -1,4 +1,5 @@
-// The quick start: register, define layers, create a world, add a ground and a stack of boxes
+// The quick start: register, define layers, create a world, add a ground
+// and a stack of boxes
 import {
   addBroadphaseLayer,
   addObjectLayer,

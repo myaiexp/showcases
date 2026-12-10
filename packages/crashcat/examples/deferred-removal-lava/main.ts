@@ -1,4 +1,4 @@
-// Balls that touch the lava are only noted by the listener, then removed after the step
+// Lava: the listener notes balls that touch it, removed after the step
 import { box, type Listener, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

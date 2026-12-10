@@ -1,4 +1,5 @@
-// The listener overrides combinedFriction by lane: ice, slick and grip strips of one ramp
+// The listener overrides combinedFriction by lane: ice, slick and grip strips
+// of one ramp
 import { box, type Listener, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat, type Vec3, vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

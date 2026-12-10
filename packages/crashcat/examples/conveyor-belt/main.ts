@@ -1,4 +1,5 @@
-// A static slab carries boxes along by setting a surface velocity on its contacts
+// A static slab carries boxes along by setting a surface velocity
+// on its contacts
 import { box, type Listener, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

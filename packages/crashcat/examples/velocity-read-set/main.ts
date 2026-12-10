@@ -1,4 +1,4 @@
-// A ball is shot with setLinearVelocity, a cylinder spun with setAngularVelocity
+// setLinearVelocity shoots a ball, setAngularVelocity spins a cylinder
 import { box, cylinder, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

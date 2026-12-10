@@ -1,4 +1,4 @@
-// Cast Shape, any: does a growing cube still fit through the gap? A yes/no sweep
+// Cast Shape, any: does a growing cube still fit through the gap?
 import {
   box,
   castShape,

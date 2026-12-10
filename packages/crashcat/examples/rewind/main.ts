@@ -1,4 +1,5 @@
-// Rewinding with snapshots: a JSON copy of the world every 0.2 s, played back in reverse
+// Rewinding with snapshots: a JSON copy of the world every 0.2 s, played back
+// in reverse
 import { box, MotionType, rigidBody, sphere, updateWorld, type World } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

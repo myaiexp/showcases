@@ -1,4 +1,5 @@
-// KCC inner rigid body: kcc.add makes the character visible to raycasts and dynamic bodies
+// KCC inner rigid body: kcc.add makes the character visible to raycasts
+// and dynamic bodies
 import {
   box,
   capsule,

@@ -1,4 +1,5 @@
-// Collide Point, all: every body that contains a point, across overlapping solids
+// Collide Point, all: every body that contains a point
+// across overlapping solids
 import {
   box,
   collidePoint,

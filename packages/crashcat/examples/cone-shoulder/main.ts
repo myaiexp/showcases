@@ -1,4 +1,4 @@
-// Cone constraint: the arm's twist axis stays inside a cone whose half angle changes
+// Cone constraint: an arm's twist axis kept inside a changing cone
 import {
   box,
   capsule,

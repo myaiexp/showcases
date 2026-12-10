@@ -1,4 +1,4 @@
-// setPosition moves a cube, setQuaternion turns one, setTransform teleports a ball
+// setPosition moves a cube, setQuaternion turns one, setTransform both
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { quat, randomQuat, vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

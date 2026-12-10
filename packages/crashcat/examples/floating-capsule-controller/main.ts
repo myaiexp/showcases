@@ -1,4 +1,5 @@
-// Dynamic character: an upright capsule (rotation locked) floating on a ray-driven spring
+// Dynamic character: an upright capsule (rotation locked) floating
+// on a ray-driven spring
 import {
   box,
   capsule,

@@ -1,4 +1,4 @@
-// Balls dropped from 1, 3, 6 and 10 m: depth and closing speed read in onContactAdded
+// Balls dropped from 1 to 10 m: depth and closing speed at first contact
 import { box, type Listener, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

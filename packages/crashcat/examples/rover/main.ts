@@ -1,4 +1,5 @@
-// Motorised rover: four hinge-motor wheels drive a chassis round a ring of logs and crates
+// Motorised rover: four hinge-motor wheels drive a chassis round a ring of logs
+// and crates
 import {
   box,
   capsule,

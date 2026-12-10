@@ -1,4 +1,5 @@
-// Shapes placed off the body origin with transformed.create; white dots mark the origins
+// Shapes placed off the body origin with transformed.create
+// white dots mark the origins
 import * as THREE from 'three';
 import { box, capsule, MotionType, rigidBody, sphere, transformed, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';

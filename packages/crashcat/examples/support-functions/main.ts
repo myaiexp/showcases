@@ -1,4 +1,5 @@
-// Support functions: the point of a convex shape furthest along a direction, per shape type
+// Support functions: the point of a convex shape furthest along a direction
+// per shape type
 import {
   box,
   capsule,

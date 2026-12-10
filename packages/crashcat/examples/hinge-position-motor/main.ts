@@ -1,4 +1,4 @@
-// Hinge position motor: arms chase a target angle with different spring frequency and damping
+// Hinge position motor: arms chase a target angle on different springs
 import {
   box,
   ConstraintSpace,

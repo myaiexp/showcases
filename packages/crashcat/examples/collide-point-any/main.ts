@@ -1,4 +1,4 @@
-// Collide Point, any: is this point inside a body? A pickup-zone style yes/no test
+// Collide Point, any: is this point inside a body? A yes/no test
 import {
   box,
   capsule,

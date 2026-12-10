@@ -1,4 +1,5 @@
-// convexHullBuilder: points in, hull faces out (the QuickHull behind convexHull.create)
+// convexHullBuilder: points in, hull faces out
+// (the QuickHull behind convexHull.create)
 import { convexHullBuilder } from 'crashcat';
 import { vec3, type Vec3 } from 'mathcat';
 import * as THREE from 'three';

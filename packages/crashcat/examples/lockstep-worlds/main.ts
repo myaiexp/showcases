@@ -1,4 +1,4 @@
-// Two worlds in lockstep: identical setup and identical steps give identical results, to the last bit
+// Two worlds in lockstep: identical setup and steps, identical results
 import { box, MotionType, rigidBody, sphere, updateWorld, type World } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

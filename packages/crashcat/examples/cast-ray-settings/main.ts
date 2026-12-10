@@ -1,4 +1,4 @@
-// Cast Ray settings: treatConvexAsSolid and collideWithBackfaces for rays that start inside a shape
+// Cast Ray settings: treatConvexAsSolid and collideWithBackfaces
 import {
   box,
   castRay,

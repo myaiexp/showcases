@@ -1,4 +1,4 @@
-// Query filter, groups and masks: 32-bit group and mask bits decide which bodies a ray can hit
+// Query filter, groups and masks: bits decide what a ray can hit
 import {
   box,
   castRay,

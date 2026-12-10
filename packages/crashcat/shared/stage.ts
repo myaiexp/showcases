@@ -1,4 +1,4 @@
-// crashcat stage: three.js scene, orbit camera, body views, debug renderer, cleanup
+// crashcat stage: three.js scene, orbit camera, body views and cleanup
 //
 // Every example: `const stage = createStage(el, ctx, { ... })`, create a world and bodies, give
 // each body a mesh with `stage.view(world, body)`, step in `stage.tick((dt) => updateWorld(...))`,

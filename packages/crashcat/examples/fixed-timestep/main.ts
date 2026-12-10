@@ -1,4 +1,5 @@
-// Fixed time step with interpolation: physics at a low fixed rate, drawn smoothly between steps
+// Fixed time step with interpolation: physics at a low fixed rate
+// drawn smoothly between steps
 import { box, type RigidBody, MotionType, rigidBody, sphere, updateWorld, type World } from 'crashcat';
 import { createShapeHelper } from 'crashcat/three';
 import * as THREE from 'three';

@@ -1,4 +1,5 @@
-// setMotionType: a box is grabbed (kinematic), dropped (dynamic) and then frozen (static)
+// setMotionType: a box is grabbed (kinematic), dropped (dynamic)
+// and then frozen (static)
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { quat, vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

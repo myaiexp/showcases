@@ -1,4 +1,4 @@
-// Forces that do nothing: the same upward force on a static, a kinematic, a heavy and a light body
+// Forces that do nothing: one upward force on four kinds of body
 import * as THREE from 'three';
 import { box, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';

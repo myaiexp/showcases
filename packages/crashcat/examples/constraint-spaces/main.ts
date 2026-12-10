@@ -1,4 +1,5 @@
-// ConstraintSpace: the same hinge described in world coordinates and in body-local coordinates
+// ConstraintSpace: the same hinge described in world coordinates
+// and in body-local coordinates
 import {
   box,
   ConstraintSpace,

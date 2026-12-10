@@ -1,4 +1,4 @@
-// KCC on moving platforms: add character.ground.velocity to the character's own velocity
+// KCC on moving platforms: adding character.ground.velocity each step
 import { box, capsule, filter, kcc, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

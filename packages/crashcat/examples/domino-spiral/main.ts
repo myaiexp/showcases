@@ -1,4 +1,4 @@
-// Domino spiral: dominoes fall asleep standing, then wake one by one as the wave winds outwards
+// Domino spiral: sleeping dominoes wake one by one as the wave winds out
 import { box, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat, type Quat, type Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

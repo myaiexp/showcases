@@ -1,4 +1,4 @@
-// KCC CharacterListener: validate contacts, adjust body velocity (conveyor) and watch contacts come and go
+// KCC CharacterListener: validate contacts, add conveyor velocity, watch
 import { box, capsule, filter, kcc, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

@@ -1,4 +1,5 @@
-// Collide Shape vs Shape: contact points, depth and separating axis for two shapes, no world
+// Collide Shape vs Shape: contact points, depth and separating axis
+// for two shapes, no world
 import {
   box,
   collideShapeVsShape,

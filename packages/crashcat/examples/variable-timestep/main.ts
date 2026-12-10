@@ -1,4 +1,5 @@
-// Variable time step: one step per frame with the frame's own delta, at a chosen frame rate
+// Variable time step: one step per frame with the frame's own delta
+// at a chosen frame rate
 import { box, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

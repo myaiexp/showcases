@@ -1,4 +1,5 @@
-// KCC setShape: a crouch capsule and a standing capsule, with standing refused under a beam
+// KCC setShape: a crouch capsule and a standing capsule, with standing refused
+// under a beam
 import { box, capsule, filter, kcc, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

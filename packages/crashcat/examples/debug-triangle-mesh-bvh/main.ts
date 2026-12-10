@@ -1,4 +1,4 @@
-// Debug renderer triangle mesh BVH: the tree crashcat builds over a terrain's triangles
+// Debug renderer triangle mesh BVH: the tree over a terrain's triangles
 import { MotionType, rigidBody, sphere, triangleMesh, updateWorld } from 'crashcat';
 import { debugRenderer } from 'crashcat/three';
 import type { Mount } from '@/types.ts';

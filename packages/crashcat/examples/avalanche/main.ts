@@ -1,4 +1,4 @@
-// Avalanche: a stream of mixed shapes tumbles down a slope, through posts, into a heap
+// Avalanche: mixed shapes tumble down a slope, through posts, into a heap
 import {
   box,
   capsule,

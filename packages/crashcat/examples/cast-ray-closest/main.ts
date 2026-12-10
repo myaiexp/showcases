@@ -1,4 +1,5 @@
-// Cast Ray, closest: a sweeping ray reports its nearest hit point and the surface normal there
+// Cast Ray, closest: a sweeping ray reports its nearest hit point
+// and the surface normal there
 import {
   box,
   capsule,

@@ -1,4 +1,5 @@
-// The same terrain rebuilt with each BVH split strategy and leaf size, with timings
+// The same terrain rebuilt with each BVH split strategy and leaf size
+// with timings
 import { MotionType, rigidBody, sphere, triangleMesh, triangleMeshBvh, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

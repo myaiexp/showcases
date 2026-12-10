@@ -1,4 +1,5 @@
-// Turning layer collisions off: a trapdoor floor that stops colliding with the balls on it
+// Turning layer collisions off: a trapdoor floor that stops colliding
+// with the balls on it
 import {
   addBroadphaseLayer,
   addObjectLayer,

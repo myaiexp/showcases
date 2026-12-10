@@ -1,4 +1,4 @@
-// Why doesn't it fall? Five bodies, four of them held up by one of the README's common causes
+// Why doesn't it fall? Four bodies held up by common mistakes, one falls
 import { box, dof, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

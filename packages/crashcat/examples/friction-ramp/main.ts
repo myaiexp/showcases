@@ -1,4 +1,5 @@
-// Five boxes on one ramp with friction 0 to 0.8: the slick ones slide, the grippy ones hold
+// Five boxes on one ramp with friction 0 to 0.8: the slick ones slide
+// the grippy ones hold
 import { box, MotionType, rigidBody, updateWorld } from 'crashcat';
 import { quat, type Vec3, vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

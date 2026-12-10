@@ -1,4 +1,4 @@
-// getShapeSupportingFace: the polygon of a shape facing a direction, as used to build contact manifolds
+// getShapeSupportingFace: the polygon of a shape facing a direction
 import { box, convexHull, createFace, getShapeSupportingFace, registerAll } from 'crashcat';
 import { mat4, quat, type Vec3, vec3 } from 'mathcat';
 import * as THREE from 'three';

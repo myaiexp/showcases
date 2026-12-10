@@ -1,4 +1,4 @@
-// Fixed constraint: a weld that breaks when the impulse it carries gets too large
+// Fixed constraint: a weld that breaks when it carries too much impulse
 import {
   box,
   fixedConstraint,

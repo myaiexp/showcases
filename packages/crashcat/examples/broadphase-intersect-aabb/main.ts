@@ -1,4 +1,5 @@
-// Broadphase intersectAABB: bodies whose bounding boxes overlap a query box, no exact shape test
+// Broadphase intersectAABB: bodies whose bounding boxes overlap a query box
+// no exact shape test
 import {
   box,
   broadphase,

@@ -1,4 +1,4 @@
-// Slider constraint: a motor-driven piston with end limits that pushes crates along
+// Slider constraint: a motor-driven piston with end limits pushes crates
 import {
   box,
   ConstraintSpace,

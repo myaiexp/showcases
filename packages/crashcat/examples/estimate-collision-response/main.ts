@@ -1,4 +1,5 @@
-// estimateCollisionResponse: predict post-impact velocities from a contact, before the solver runs
+// estimateCollisionResponse: predict post-impact velocities from a contact
+// before the solver runs
 import {
   box,
   createCollisionEstimationResult,

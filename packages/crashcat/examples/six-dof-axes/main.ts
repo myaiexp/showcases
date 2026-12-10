@@ -1,4 +1,4 @@
-// Six-DOF constraint: each of the six axes is free, locked or limited by min and max limits
+// Six-DOF constraint: each of the six axes free, locked or limited
 import {
   box,
   ConstraintSpace,

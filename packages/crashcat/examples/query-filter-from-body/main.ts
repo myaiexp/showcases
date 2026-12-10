@@ -1,4 +1,5 @@
-// Query filter, setFromBody and copy: rays that see what a body collides with, and a tweaked copy
+// Query filter, setFromBody and copy: rays that see what a body collides with
+// and a tweaked copy
 import {
   addBroadphaseLayer,
   addObjectLayer,

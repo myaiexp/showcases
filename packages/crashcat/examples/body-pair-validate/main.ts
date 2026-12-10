@@ -1,4 +1,5 @@
-// onBodyPairValidate: same-coloured balls pass through each other, different colours collide
+// onBodyPairValidate: same-coloured balls pass through each other
+// different colours collide
 import { box, type Listener, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

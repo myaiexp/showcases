@@ -1,4 +1,4 @@
-// Debug renderer constraints: pivots, axes and (optionally) limits for hinge, slider and cone constraints
+// Debug renderer constraints: pivots, axes and limits of three joints
 import {
   box,
   capsule,

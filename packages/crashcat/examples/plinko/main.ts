@@ -1,4 +1,5 @@
-// Plinko board: balls locked to a plane bounce through pegs and pile into a bell curve
+// Plinko board: balls locked to a plane bounce through pegs
+// and pile into a bell curve
 import { box, cylinder, dof, MotionType, rigidBody, sphere, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

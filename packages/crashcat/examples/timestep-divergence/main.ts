@@ -1,4 +1,5 @@
-// Varying steps diverge: the same world stepped at a fixed 1/60 s and at uneven steps of the same total
+// Varying steps diverge: the same world stepped at a fixed 1/60 s
+// and at uneven steps of the same total
 import { box, MotionType, rigidBody, sphere, updateWorld, type World } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

@@ -1,4 +1,4 @@
-// GJK closest points: the nearest pair of points on two convex shapes, from their support functions
+// GJK closest points: the nearest pair of points on two convex shapes
 import {
   capsule,
   convexHull,

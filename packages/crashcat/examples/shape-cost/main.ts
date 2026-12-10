@@ -1,4 +1,4 @@
-// What each shape costs: the same pile of 120 bodies, timed per step, for each shape type
+// What each shape costs: one pile of bodies, timed per step, per shape
 import { box, capsule, convexHull, cylinder, MotionType, rigidBody, type Shape, sphere, updateWorld, type World } from 'crashcat';
 import { quat, randomQuat } from 'mathcat';
 import type { Mount } from '@/types.ts';

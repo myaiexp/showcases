@@ -1,4 +1,4 @@
-// KCC stair walking: walkStairsStepUp in the update settings lets the character step up risers
+// KCC stair walking: walkStairsStepUp lets the character climb risers
 import { box, capsule, filter, kcc, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Vec3 } from 'mathcat';
 import type { Mount } from '@/types.ts';

@@ -1,4 +1,4 @@
-// Query filter, broadphase layers: skip the moving or the not-moving tree entirely
+// Query filter, broadphase layers: skip the moving or not-moving tree
 import {
   addBroadphaseLayer,
   addObjectLayer,

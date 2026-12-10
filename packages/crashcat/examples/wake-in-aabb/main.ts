@@ -1,4 +1,5 @@
-// The floor under sleeping boxes is removed; wakeInAABB drops only those in a box
+// The floor under sleeping boxes is removed; wakeInAABB drops only those
+// in a box
 import * as THREE from 'three';
 import { box, MotionType, rigidBody, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';

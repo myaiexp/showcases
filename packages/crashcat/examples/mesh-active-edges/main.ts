@@ -1,4 +1,4 @@
-// Spheres cross a flat mesh with the default active edges and with every edge active
+// Spheres cross a flat mesh with default and with all-active edges
 import { box, MotionType, rigidBody, sphere, triangleMesh, updateWorld } from 'crashcat';
 import { quat } from 'mathcat';
 import type { Mount } from '@/types.ts';

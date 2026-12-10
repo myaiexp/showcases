@@ -1,4 +1,5 @@
-// A custom convex shape: define it with defineShape on ShapeType.USER_1, register it, then use it in bodies
+// A custom convex shape: define it with defineShape on ShapeType.USER_1
+// register it, then use it in bodies
 import * as THREE from 'three';
 import {
   box,

@@ -1,4 +1,4 @@
-// Slider position motor: blocks chase a target position, each with a different spring
+// Slider position motor: blocks chase a target on different springs
 import {
   box,
   ConstraintSpace,

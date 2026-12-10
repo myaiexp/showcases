@@ -1,4 +1,4 @@
-// A body swaps its shape in place and updateShape recomputes its mass and bounds
+// A body swaps its shape and updateShape recomputes its mass and bounds
 import { box, capsule, cylinder, MotionType, rigidBody, type Shape, sphere, updateWorld } from 'crashcat';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';

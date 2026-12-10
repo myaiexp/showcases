@@ -1,4 +1,5 @@
-// Balls that touch the shelf are moved to a layer that ignores it and fall through
+// Balls that touch the shelf are moved to a layer that ignores it
+// and fall through
 import {
   addBroadphaseLayer,
   addObjectLayer,
