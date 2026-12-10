@@ -56,7 +56,7 @@ export default shikiMonacoExample(
     const show = (lang: Lang) => {
       monaco.editor.setModelLanguage(model, lang);
       model.setValue(samples[lang]);
-      tag.textContent = `${lang}: ${known.has(lang) ? 'built into Monaco' : 'registered by the example, coloured by Shiki'}`;
+      tag.textContent = `${lang}: ${known.has(lang) ? 'built into Monaco' : 'registered here, coloured by Shiki'}`;
     };
     show(langs[0]!);
 

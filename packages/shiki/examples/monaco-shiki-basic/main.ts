@@ -7,9 +7,13 @@ import { baseOptions, editorPane, shikiMonacoExample, typeText } from '../../sha
 const start = `import math
 
 def area(r: float) -> float:`;
-const rest = `
-    """Area of a circle."""
+const full = `    """Area of a circle."""
     return math.pi * r ** 2
+`;
+// Typed through key events, so Monaco indents each line itself: no leading spaces here.
+const typed = `
+"""Area of a circle."""
+return math.pi * r ** 2
 `;
 
 export default shikiMonacoExample(
@@ -26,7 +30,7 @@ export default shikiMonacoExample(
     const editor = stage.own(
       monaco.editor.create(editorPane(stage, 'sm-editor'), {
         ...baseOptions(stage),
-        value: stage.preview ? start : start + rest,
+        value: stage.preview ? start : `${start}\n${full}`,
         language: 'python',
         theme: 'vitesse-dark',
       }),
@@ -37,7 +41,7 @@ export default shikiMonacoExample(
     const retype = async () => {
       model.setValue(start);
       editor.setPosition(model.getFullModelRange().getEndPosition());
-      await typeText(stage, editor, rest, stage.preview ? 22 : 30);
+      await typeText(stage, editor, typed, stage.preview ? 22 : 30);
     };
     stage.button('Type it again', { onClick: () => stage.play(retype) });
     if (stage.preview) {
