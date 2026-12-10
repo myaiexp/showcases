@@ -1,0 +1,39 @@
+/* The CSS variables theme: three palettes of --shiki-* variables */
+[data-example='shiki/css-variables-theme'] {
+  .cv-ocean {
+    --shiki-foreground: #d6e4f0;
+    --shiki-background: #0d2235;
+    --shiki-token-constant: #7fdbca;
+    --shiki-token-string: #addb67;
+    --shiki-token-comment: #5f7e97;
+    --shiki-token-keyword: #c792ea;
+    --shiki-token-parameter: #f78c6c;
+    --shiki-token-function: #82aaff;
+    --shiki-token-string-expression: #ecc48d;
+    --shiki-token-punctuation: #8fa4b8;
+  }
+  .cv-sunset {
+    --shiki-foreground: #ffe6d5;
+    --shiki-background: #2b1320;
+    --shiki-token-constant: #ffb454;
+    --shiki-token-string: #ffd580;
+    --shiki-token-comment: #8a5a6e;
+    --shiki-token-keyword: #ff5e7e;
+    --shiki-token-parameter: #ff9e64;
+    --shiki-token-function: #ffcc66;
+    --shiki-token-string-expression: #ffa07a;
+    --shiki-token-punctuation: #c49aa8;
+  }
+  .cv-mono {
+    --shiki-foreground: #e8e8e8;
+    --shiki-background: #161616;
+    --shiki-token-constant: #ffffff;
+    --shiki-token-string: #bdbdbd;
+    --shiki-token-comment: #6b6b6b;
+    --shiki-token-keyword: #ffffff;
+    --shiki-token-parameter: #d0d0d0;
+    --shiki-token-function: #f5f5f5;
+    --shiki-token-string-expression: #a8a8a8;
+    --shiki-token-punctuation: #8a8a8a;
+  }
+}

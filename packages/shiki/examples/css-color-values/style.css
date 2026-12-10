@@ -1,0 +1,10 @@
+/* Theme colours from CSS: the variables the theme refers to */
+[data-example='shiki/css-color-values'] {
+  .cc-box {
+    --hue: 200;
+    --code-bg: hsl(var(--hue) 35% 12%);
+    --code-fg: hsl(var(--hue) 20% 85%);
+    --code-string: hsl(calc(var(--hue) + 120) 70% 70%);
+    --code-keyword: hsl(calc(var(--hue) + 240) 80% 72%);
+  }
+}

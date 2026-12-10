@@ -1,0 +1,7 @@
+/* The 'none' theme: a frame so the uncoloured block still reads as code */
+[data-example='shiki/theme-none'] {
+  .tn-out pre.shiki {
+    border: 1px solid #ffffff25;
+    color: var(--fg-1);
+  }
+}

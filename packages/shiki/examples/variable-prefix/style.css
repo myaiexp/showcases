@@ -1,0 +1,18 @@
+/* Custom variable prefix: the HTML source readout */
+[data-example='shiki/variable-prefix'] {
+  .vp-source {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    color: var(--fg-2);
+    font: 11.5px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .vp-source {
+    padding: 4px;
+    font-size: 7px;
+    max-height: 140px;
+    overflow: hidden;
+  }
+}

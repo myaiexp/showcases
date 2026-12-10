@@ -1,0 +1,27 @@
+/* Languages inside languages: three named files in a row */
+[data-example='shiki/embedded-languages'] {
+  .el-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .el-file[hidden] {
+    display: none;
+  }
+  .el-file::before {
+    content: attr(data-name);
+    display: block;
+    margin-bottom: 3px;
+    color: var(--fg-3);
+    font-size: 12px;
+  }
+  .el-file pre.shiki {
+    font-size: 12.5px;
+  }
+  .sh-card .el-file::before {
+    font-size: 8px;
+  }
+  .sh-card .el-file pre.shiki {
+    font-size: 9px;
+  }
+}

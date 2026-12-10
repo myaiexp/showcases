@@ -37,3 +37,10 @@ Read before building an example; add every new trap you hit, newest last in its 
   `/core` and `MagicMoveRenderer` from `/renderer`, on a `<pre class="shiki-magic-move-container">`.
 - `MagicMoveRenderer.render()` animates from whatever the container shows: call
   `renderer.replace(previous)` first, as the framework wrappers do. `stagger` is milliseconds per token.
+
+## Custom grammars and themes (types)
+
+- `LanguageRegistration` extends RawGrammar, whose `repository` is required in the types even
+  though the load-lang guide's grammars omit it: write `repository: {}` when a grammar has none.
+- `ThemeRegistrationRaw` requires `settings`; a VS Code theme file with only `tokenColors` types
+  as `ThemeRegistration` (all fields optional), which `loadTheme` takes.

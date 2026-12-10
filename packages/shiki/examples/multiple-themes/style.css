@@ -1,0 +1,13 @@
+/* More than two themes: one rule per extra theme, keyed by data-theme */
+[data-example='shiki/multiple-themes'] {
+  [data-theme='dark'] .shiki,
+  [data-theme='dark'] .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+  [data-theme='dim'] .shiki,
+  [data-theme='dim'] .shiki span {
+    color: var(--shiki-dim) !important;
+    background-color: var(--shiki-dim-bg) !important;
+  }
+}

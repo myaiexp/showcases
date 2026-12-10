@@ -1,0 +1,32 @@
+/* All bundled languages: the language rows */
+[data-example='shiki/language-list'] {
+  .ll-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 4px 14px;
+    max-height: 440px;
+    overflow: auto;
+    font-size: 13px;
+  }
+  .ll-row[hidden] {
+    display: none;
+  }
+  .ll-row b {
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .ll-row code {
+    color: var(--fg-3);
+    font-size: 12px;
+  }
+  .sh-card .ll-list {
+    grid-template-columns: 1fr 1fr;
+    max-height: 190px;
+    padding: 4px;
+    overflow: hidden;
+    font-size: 9px;
+  }
+  .sh-card .ll-row code {
+    font-size: 8px;
+  }
+}

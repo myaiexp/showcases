@@ -1,0 +1,18 @@
+/* ANSI colours from the theme: terminal blocks labelled by theme */
+[data-example='shiki/ansi-palette'] {
+  .ap-term::before {
+    content: attr(data-theme);
+    display: block;
+    color: var(--fg-3);
+    font-size: 12px;
+  }
+  .ap-term pre.shiki {
+    font-size: 13px;
+  }
+  .sh-card .ap-term::before {
+    font-size: 9px;
+  }
+  .sh-card .ap-term pre.shiki {
+    font-size: 7px;
+  }
+}
