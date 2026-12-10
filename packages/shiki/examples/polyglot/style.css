@@ -1,0 +1,27 @@
+/* Hello in 24 languages: a grid of labelled tiles */
+[data-example='shiki/polyglot'] {
+  .pg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .pg-tile {
+    display: flex;
+    flex-direction: column;
+  }
+  .pg-tile::before {
+    content: attr(data-lang);
+    margin-bottom: 4px;
+    color: var(--fg-3);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pg-tile pre.shiki {
+    flex: 1;
+    font-size: 12.5px;
+  }
+  .sh-card .pg-tile::before {
+    font-size: 10px;
+  }
+}

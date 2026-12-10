@@ -1,0 +1,38 @@
+/* Minimap from tokens: the code pane and the canvas side by side */
+[data-example='shiki/token-minimap'] {
+  .tm-row {
+    display: flex;
+    gap: 8px;
+    height: 400px;
+    padding: 8px 0 8px 12px;
+    border-radius: 8px;
+  }
+  .tm-code {
+    flex: 1;
+    overflow: auto;
+  }
+  .tm-code pre {
+    margin: 0;
+    font: 13px/1.55 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  }
+  .tm-code pre div {
+    white-space: pre;
+  }
+  .tm-map {
+    align-self: flex-start;
+    flex-shrink: 0;
+    max-height: 100%;
+    cursor: pointer;
+  }
+  .sh-card .tm-row {
+    height: 100%;
+    padding: 4px 0 4px 8px;
+  }
+  .sh-card .tm-code {
+    overflow: hidden;
+  }
+  .sh-card .tm-code pre {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+}

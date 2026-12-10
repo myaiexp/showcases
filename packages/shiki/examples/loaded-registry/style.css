@@ -1,0 +1,31 @@
+/* What a highlighter has loaded: language and theme pills */
+[data-example='shiki/loaded-registry'] {
+  .lr-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .lr-lang,
+  .lr-theme {
+    padding: 3px 9px;
+    border-radius: 99px;
+    font: 13px ui-monospace, Menlo, Consolas, monospace;
+  }
+  .lr-lang {
+    background: #3a86ff30;
+    color: #9cc3ff;
+  }
+  .lr-theme {
+    background: #ff006e30;
+    color: #ff9ec5;
+  }
+  .sh-card .lr-list {
+    gap: 3px;
+    padding: 4px;
+  }
+  .sh-card .lr-lang,
+  .sh-card .lr-theme {
+    padding: 1px 5px;
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,28 @@
+/* Tokens with several themes: one row per theme */
+[data-example='shiki/tokens-with-themes'] {
+  .tw-table {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .tw-row {
+    padding: 10px 12px;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .tw-row b {
+    display: inline-block;
+    width: 6ch;
+    font-weight: 400;
+    opacity: 0.5;
+  }
+  .tw-light { background: #ffffff; color: #24292e; }
+  .tw-dark { background: #24292e; color: #e1e4e8; }
+  .tw-nord { background: #2e3440; color: #d8dee9; }
+  .sh-card .tw-row {
+    padding: 8px 6px;
+    font-size: 8.5px;
+  }
+}

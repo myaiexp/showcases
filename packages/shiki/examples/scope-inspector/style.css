@@ -1,0 +1,65 @@
+/* Scope inspector: the code beside a panel listing the hovered token's scopes */
+[data-example='shiki/scope-inspector'] {
+  .si-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .si-code {
+    flex: 1 1 380px;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font: 14px/1.6 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    overflow: auto;
+  }
+  .si-code span {
+    border-radius: 3px;
+  }
+  .si-on {
+    outline: 1px solid #ffffffb0;
+    background: #ffffff1a;
+  }
+  .si-panel {
+    flex: 1 1 300px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .si-head {
+    margin-bottom: 6px;
+    padding-left: 8px;
+    border-left: 4px solid;
+    color: var(--fg-1);
+    white-space: pre;
+  }
+  .si-scope {
+    color: var(--fg-2);
+    overflow-wrap: anywhere;
+  }
+  .si-scope:last-child {
+    color: var(--fg-1);
+  }
+  .si-rule {
+    margin-left: 6px;
+    color: var(--accent);
+  }
+  .sh-card .si-row {
+    flex-wrap: nowrap;
+    gap: 4px;
+    height: 100%;
+  }
+  .sh-card .si-code {
+    flex: 0 0 55%;
+    padding: 6px;
+    font-size: 8px;
+    overflow: hidden;
+  }
+  .sh-card .si-panel {
+    flex: 1;
+    padding: 5px;
+    font-size: 7.5px;
+    overflow: hidden;
+  }
+}

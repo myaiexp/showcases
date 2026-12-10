@@ -1,0 +1,22 @@
+/* The hast tree: the outline of nodes */
+[data-example='shiki/code-to-hast'] {
+  .ch-tree {
+    max-height: 300px;
+    overflow: auto;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    color: var(--fg-2);
+    white-space: pre;
+  }
+  .ch-text {
+    color: var(--green);
+  }
+  .sh-card .ch-tree {
+    max-height: 120px;
+    padding: 4px 6px;
+    font-size: 8.5px;
+    overflow: hidden;
+  }
+}

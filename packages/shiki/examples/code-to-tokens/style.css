@@ -1,0 +1,39 @@
+/* Tokens as data: chips, one per token */
+[data-example='shiki/code-to-tokens'] {
+  .ct-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .ct-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 8px;
+    border: 1px solid #ffffff22;
+    border-radius: 6px;
+  }
+  .ct-chip code {
+    font: 15px ui-monospace, Menlo, Consolas, monospace;
+    white-space: pre;
+  }
+  .ct-chip small {
+    color: #ffffff70;
+    font: 10px ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sh-card .ct-chips {
+    gap: 3px;
+    padding: 6px;
+  }
+  .sh-card .ct-chip {
+    padding: 2px 4px;
+  }
+  .sh-card .ct-chip code {
+    font-size: 10px;
+  }
+  .sh-card .ct-chip small {
+    font-size: 7px;
+  }
+}

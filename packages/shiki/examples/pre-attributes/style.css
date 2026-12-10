@@ -1,0 +1,16 @@
+/* Attributes on the pre: the attribute readout */
+[data-example='shiki/pre-attributes'] {
+  .pa-attrs {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    color: var(--fg-2);
+    font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .pa-attrs {
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+}
