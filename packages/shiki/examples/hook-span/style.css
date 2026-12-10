@@ -1,0 +1,13 @@
+/* span hook marks every token: zebra stripes and a sweeping highlight */
+[data-example='shiki/hook-span'] {
+  .hs-even {
+    background: #ffffff0d;
+  }
+  .hs-odd {
+    background: #ffffff22;
+  }
+  .hs-hot {
+    outline: 1px solid #e0b04a;
+    background: #e0b04a44;
+  }
+}

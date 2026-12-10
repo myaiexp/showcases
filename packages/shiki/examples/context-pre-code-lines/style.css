@@ -1,0 +1,28 @@
+/* this.pre, this.code, this.lines: arrows on the ends and the line count badge */
+[data-example='shiki/context-pre-code-lines'] {
+  pre.shiki {
+    position: relative;
+  }
+  code[data-count]::after {
+    content: attr(data-count);
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #ffffff22;
+    font-size: 11px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .cp-first {
+    background: #50fa7b22;
+    box-shadow: inset 3px 0 #50fa7b;
+  }
+  .cp-last {
+    background: #ff79c622;
+    box-shadow: inset 3px 0 #ff79c6;
+  }
+}

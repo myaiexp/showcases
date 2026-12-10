@@ -1,0 +1,13 @@
+/* root hook wraps in a figure: caption under the block */
+[data-example='shiki/hook-root'] {
+  .hr-figure {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: 6px;
+    color: var(--fg-2);
+    font-size: 12px;
+    text-align: center;
+    font-style: italic;
+  }
+}

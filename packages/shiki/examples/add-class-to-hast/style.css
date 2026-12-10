@@ -1,0 +1,22 @@
+/* this.addClassToHast: classes drawn as tints, plus the class list printed after each line */
+[data-example='shiki/add-class-to-hast'] {
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .line::after {
+    content: attr(data-classes);
+    float: right;
+    opacity: 0.55;
+    font-size: 0.8em;
+  }
+  .todo {
+    background: #f0c04a33;
+  }
+  .danger {
+    background: #ef535033;
+  }
+  .net {
+    background: #4aa8f033;
+  }
+}

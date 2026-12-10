@@ -1,0 +1,25 @@
+/* Every hook, in order: the chip row under the code */
+[data-example='shiki/hook-order'] {
+  .ho-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ho-chip {
+    padding: 2px 8px;
+    border: 1px solid var(--line, #ffffff30);
+    border-radius: 999px;
+    font: 12px ui-monospace, Menlo, Consolas, monospace;
+    color: var(--fg-2);
+    transition: background 0.2s, color 0.2s;
+  }
+  .ho-chip.ho-on {
+    background: #e0b04a;
+    border-color: #e0b04a;
+    color: #1a1608;
+  }
+  .sh-card .ho-chip {
+    padding: 1px 6px;
+    font-size: 9.5px;
+  }
+}

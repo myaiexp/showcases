@@ -1,0 +1,25 @@
+/* line hook adds data-line and classes: line numbers from the attribute, stripes, a hot band */
+[data-example='shiki/hook-line'] {
+  pre.shiki code {
+    counter-reset: none;
+  }
+  .line::before {
+    content: attr(data-line);
+    display: inline-block;
+    width: 2ch;
+    margin-right: 1.5ch;
+    text-align: right;
+    opacity: 0.4;
+  }
+  .hl-odd {
+    background: #ffffff08;
+  }
+  .hl-hot {
+    background: #e0b04a33;
+    box-shadow: inset 3px 0 #e0b04a;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+}

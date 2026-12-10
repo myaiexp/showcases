@@ -1,0 +1,36 @@
+/* Meta string from the code fence: title bar, highlighted lines, line numbers from the meta */
+[data-example='shiki/meta-string'] {
+  .mt-meta {
+    font: 12px ui-monospace, Menlo, monospace;
+    color: var(--fg-2);
+    min-height: 1.4em;
+  }
+  pre[data-title]::before {
+    content: attr(data-title);
+    display: block;
+    margin: -12px -14px 8px;
+    padding: 4px 14px;
+    background: #ffffff18;
+    font-size: 0.85em;
+  }
+  .sh-card pre[data-title]::before {
+    margin: -7px -9px 5px;
+    padding: 2px 9px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .mt-hot {
+    background: #e0b04a33;
+    box-shadow: inset 3px 0 #e0b04a;
+  }
+  .mt-numbers .line::before {
+    content: attr(data-n);
+    display: inline-block;
+    width: 2ch;
+    margin-right: 1.5ch;
+    text-align: right;
+    opacity: 0.45;
+  }
+}

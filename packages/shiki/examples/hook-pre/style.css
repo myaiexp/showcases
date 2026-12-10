@@ -1,0 +1,11 @@
+/* pre hook restyles the block: all the look comes from the style the hook wrote */
+[data-example='shiki/hook-pre'] {
+  .hpr-view {
+    min-height: 100px;
+  }
+  .sh-caption {
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+  }
+}
