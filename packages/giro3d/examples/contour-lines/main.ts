@@ -15,7 +15,7 @@ const mount: Mount = (el, ctx) => {
   const map = new Map({
     extent: VALLEY,
     lighting: { enabled: true, hillshadeZenith: 45, hillshadeIntensity: 0.6 },
-    contourLines: { enabled: true, interval: 200, secondaryInterval: 50 },
+    contourLines: { enabled: true, interval: 200, secondaryInterval: 50, color: '#ffe9b0', thickness: 1.6, opacity: 0.9 },
   });
   instance.add(map);
   map.addLayer(new ElevationLayer({ source: new HeightFunctionSource(), resolutionFactor: 1 / 4 }));

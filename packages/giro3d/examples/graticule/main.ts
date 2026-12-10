@@ -15,7 +15,7 @@ const mount: Mount = (el, ctx) => {
   const map = new Map({
     extent: VALLEY,
     lighting: { enabled: true, hillshadeZenith: 45 },
-    graticule: { enabled: true, xStep: 1000, yStep: 1000, thickness: 20, color: '#ffffff', opacity: 0.8 },
+    graticule: { enabled: true, xStep: 1000, yStep: 1000, thickness: 45, color: '#ffffff', opacity: 0.85 },
   });
   instance.add(map);
   map.addLayer(new ElevationLayer({ source: new HeightFunctionSource(), resolutionFactor: 1 / 4 }));
