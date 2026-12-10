@@ -1,0 +1,12 @@
+{
+  "license": "MIT (crashcat repo LICENSE). The repo tags no releases, so the docs are pinned to the commit 0.0.5 was published from (its npm gitHead). The README is the whole docs (built from docs/README.template.md and the docs/*.ts snippets it includes); src/ and three/ are the library source whose TSDoc is the API reference. examples/, website/, bench/ and tst/ stay out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/isaac-mason/crashcat",
+      "ref": "ab1d50931cf41f58983b248014cb73ab1f66a91c",
+      "paths": ["LICENSE", "README.md", "CHANGELOG.md", "docs", "!docs/build.js", "!docs/package.json", "!docs/tsconfig.json", "src", "three"]
+    }
+  ]
+}

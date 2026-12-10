@@ -1,0 +1,492 @@
+{
+  "fetched": "2026-12-10T07:20:19.767Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/isaac-mason/crashcat",
+      "ref": "ab1d50931cf41f58983b248014cb73ab1f66a91c",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "CHANGELOG.md",
+        "docs",
+        "!docs/build.js",
+        "!docs/package.json",
+        "!docs/tsconfig.json",
+        "src",
+        "three"
+      ],
+      "commit": "ab1d50931cf41f58983b248014cb73ab1f66a91c"
+    }
+  ],
+  "files": {
+    "repo/CHANGELOG.md": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/CHANGELOG.md",
+      "sha256": "1ad543a5aa32529de08a5f45be3cbfe8b50936cd601d6d6a28cf7c6338545d12"
+    },
+    "repo/docs/constraints.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/constraints.ts",
+      "sha256": "c0602c1ecaac5e7911dcc9c312a491988c2f8b958f38e673c206ee333f663882"
+    },
+    "repo/docs/cover.png": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/cover.png",
+      "sha256": "03757ea7fbcf4fe0a5b694362841e0b652915dd5ddf3e2b27ff554bf8aa7ae61"
+    },
+    "repo/docs/debug-renderer.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/debug-renderer.ts",
+      "sha256": "c56eb241d18611168770bb58f67b81532303063ee24ef34f9bbb3915e0f977d6"
+    },
+    "repo/docs/listeners.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/listeners.ts",
+      "sha256": "1bf7f7f962bde3079a6569fd5edc58e690a9b9a37c2dbc54e795fd2b99d39091"
+    },
+    "repo/docs/queries.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/queries.ts",
+      "sha256": "6b732f9120cb2515619c57cdaed873493864a6c2c8135ce70f033838c6b213e5"
+    },
+    "repo/docs/quick-start.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/quick-start.ts",
+      "sha256": "273afe920a68c276fdd46860a143d423bd7f3769a2c8a92793af5e5d8ebdb34d"
+    },
+    "repo/docs/README.template.md": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/README.template.md",
+      "sha256": "ed616c499ca818b3148b53c57625455087ae5f37fc8b848737c977f26e945753"
+    },
+    "repo/docs/rigid-bodies.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/rigid-bodies.ts",
+      "sha256": "a5a448afd93646a63237fd011a0099a5fb790ca93baf4dc8bdad010a61562b62"
+    },
+    "repo/docs/shapes.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/shapes.ts",
+      "sha256": "2652c349fbf019bfaa5a890c5f98a18679874bc12d5d54f4661ed0aa42e51040"
+    },
+    "repo/docs/stepping.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/stepping.ts",
+      "sha256": "34ef4fa6a200bd5c23cca9297fae6e00f1a82a606671c1e3e24e1414966a1c07"
+    },
+    "repo/docs/tree-shaking.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/tree-shaking.ts",
+      "sha256": "6ed327b079c0073afc4745d1dfe2e22f9e6acd9a8295cdbdf5b53926828322d7"
+    },
+    "repo/docs/world-settings.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/docs/world-settings.ts",
+      "sha256": "256754cc71c732a297fd0d02fc9f7ceaf7905330bf5c76bdc34ca626d3ec1b3a"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/LICENSE",
+      "sha256": "f8ed15d0893b846b869dc0290a5aee14c82319a09d3522091ad300a0e5f73291"
+    },
+    "repo/README.md": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/README.md",
+      "sha256": "bbfcf0f5ce77d1d85510a7960ceda5d829bedecd2eb322c62fa2c8168eb9ef28"
+    },
+    "repo/src/bitmask.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/bitmask.ts",
+      "sha256": "a6d49f46ecd01dac63dc6b7a6d3065d570d5e3e8f3883af3b73b3691e58303c6"
+    },
+    "repo/src/body/bodies.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/bodies.ts",
+      "sha256": "864dbafbc8663b15807c7deb6f19355467e12b17322b511f51509d51fff4f73f"
+    },
+    "repo/src/body/body-id.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/body-id.ts",
+      "sha256": "744191eca2cfae4758f42340c174329701de32e0fd272daa0a871d4a4def9293"
+    },
+    "repo/src/body/dof.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/dof.ts",
+      "sha256": "867e288224b15a9b37ff4f7ffa102fb8c75fd52b9d79676b06efa92741aa457f"
+    },
+    "repo/src/body/mass-properties.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/mass-properties.ts",
+      "sha256": "de7a01c1ed0966612732c8745fac43ad411c2b0c4c874876d6293849ca561f93"
+    },
+    "repo/src/body/motion-properties.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/motion-properties.ts",
+      "sha256": "6a392708fb6d2673cdd2e2f99af9c2a447e081107c20b2b016b96fc19fed0864"
+    },
+    "repo/src/body/motion-type.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/motion-type.ts",
+      "sha256": "894b9c5c692d61d570761a478ff3370ef9778ebecb3c2745b09215a8ab7f3e73"
+    },
+    "repo/src/body/rigid-body-step.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/rigid-body-step.ts",
+      "sha256": "b16d120f8bcd9f10c04768c2bef9c17b0e3be1a6cb620e7322484d0e050f2e41"
+    },
+    "repo/src/body/rigid-body.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/rigid-body.ts",
+      "sha256": "66db9f79fdafa9ae7606fa07bc8d73b88bcdb2d71d82cbbbd72593cc6ecc2136"
+    },
+    "repo/src/body/sleep.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/sleep.ts",
+      "sha256": "5a85b5bf7ee1b0daeb03237931375a0c923d4f716fa121acc735dd85d28cd313"
+    },
+    "repo/src/body/sub-shape.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/body/sub-shape.ts",
+      "sha256": "3e57c868fd56d9975d21233d79f00b80d7df3840c5f4dc1f5e6677d8962a9ca1"
+    },
+    "repo/src/broadphase/body-visitor.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/broadphase/body-visitor.ts",
+      "sha256": "64c9e79e400e6d2de8bc3c2c4939ea1fd3704b5b14f90dac514a5d4d2db33245"
+    },
+    "repo/src/broadphase/broadphase.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/broadphase/broadphase.ts",
+      "sha256": "6e7bd0cc09aa6abab3e9453ba435fe4ec64d5eb05bbe9755ff68e7a3a3f6ff45"
+    },
+    "repo/src/broadphase/dbvt.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/broadphase/dbvt.ts",
+      "sha256": "4f3ca044c37810f38586c6f2c20b08b192942c40a6d7f181fbde2ff003e88f1e"
+    },
+    "repo/src/ccd.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/ccd.ts",
+      "sha256": "dc7baffd740a1d3b885308ee5ea961d9c0dd25099ed9d72249aa02c40b68eb0d"
+    },
+    "repo/src/character/kcc.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/character/kcc.ts",
+      "sha256": "eb1f492136fc42a38d0c3a661a7b6bb2f0b48499c3abedee01510ad969cadbd0"
+    },
+    "repo/src/collision/active-edges.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/active-edges.ts",
+      "sha256": "42dd9a2568de8fd272f0d68b90e532deafc722203c7474831ba42cb157fb961a"
+    },
+    "repo/src/collision/cast-ray-vs-shape.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/cast-ray-vs-shape.ts",
+      "sha256": "230c91bc78978ae6124c4a8f629d90676f1cabf688f50d8208482acd8ca310cb"
+    },
+    "repo/src/collision/cast-shape-vs-shape.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/cast-shape-vs-shape.ts",
+      "sha256": "31c0b4087d28895449635d62cb20966d8b46721c5691ec706cd9230b5737bd96"
+    },
+    "repo/src/collision/cast-utils.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/cast-utils.ts",
+      "sha256": "b65a75700a9194c215a54d3764fe13855c79b3cc0fa9c8562ca86f9a3c743b05"
+    },
+    "repo/src/collision/closest-points.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/closest-points.ts",
+      "sha256": "a2fa57df61e2ea101100a9a65530292b6833b658eb9528c896585de6caeddb77"
+    },
+    "repo/src/collision/collide-point-vs-shape.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/collide-point-vs-shape.ts",
+      "sha256": "d88829e4522d162f6eb8f32605518927d7553e7dddf0ce8b79628a622ec8cc0e"
+    },
+    "repo/src/collision/collide-shape-vs-shape.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/collide-shape-vs-shape.ts",
+      "sha256": "45226c53c139e1c9f55bbba79f04c57353f46c60119bfcfacbe29614314e6a9c"
+    },
+    "repo/src/collision/epa-convex-hull-builder.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/epa-convex-hull-builder.ts",
+      "sha256": "33c1402dbb84f69871d3b687c188253cd8191eadd652b33435080201b22c1853"
+    },
+    "repo/src/collision/estimate-collision-response.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/estimate-collision-response.ts",
+      "sha256": "527f606a5f2158142b4949272eb38efa24d4d8949abb8e53a577e660d536724d"
+    },
+    "repo/src/collision/gjk.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/gjk.ts",
+      "sha256": "168122d27f9e3ca50941bef2e22e5086493654011368a6f2658365b1af4a2aed"
+    },
+    "repo/src/collision/internal-edge-removing-collector.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/internal-edge-removing-collector.ts",
+      "sha256": "229fbfa3d4ae9e2631e0f4963d7b11e85b4af87a357fd499dc416f99635d0f39"
+    },
+    "repo/src/collision/narrowphase.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/narrowphase.ts",
+      "sha256": "887dcdf3fb4f35b8954d132c4bb0beea4ce630ad51c3bd9bb7ce65883dee1ffc"
+    },
+    "repo/src/collision/penetration.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/penetration.ts",
+      "sha256": "d5efb9cbca678a4b1bf02ad88e39e0dce7b45847958be6b5b1088772b9d8ef35"
+    },
+    "repo/src/collision/simplex.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/simplex.ts",
+      "sha256": "0e27f101ecd6479be6a3583e489ee53c4d55c3ede220649064bc693ea2989f29"
+    },
+    "repo/src/collision/sphere-triangle.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/sphere-triangle.ts",
+      "sha256": "e149576f862506b2b48f7f56e6a31ced58bdb44491352dd09bfa919cd0c917bf"
+    },
+    "repo/src/collision/support.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/support.ts",
+      "sha256": "1189c492d58f24b6d2d583354803d5811e56a053f380aa7a9e054375faa3e12e"
+    },
+    "repo/src/collision/triangle.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/collision/triangle.ts",
+      "sha256": "e26bd0152ac358a1bbd3c0aa4277f7a4f4f2ad2943819e1cf267ca1f1a1dc94c"
+    },
+    "repo/src/constraints/combine-material.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/combine-material.ts",
+      "sha256": "d3efdc7199344f89bbba6bfb2102099807d3bcfee1dbefa71914557fc3c77f83"
+    },
+    "repo/src/constraints/cone-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/cone-constraint.ts",
+      "sha256": "de76929b9a79ce123aff7cf5e5244c3dac9ec9d1b5dcff46d37e5139142e1e6e"
+    },
+    "repo/src/constraints/constraint-id.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-id.ts",
+      "sha256": "4439631c5c1c71e4453e3d8b6b2446b434dd65c9816d7a1e42530203b6263bf2"
+    },
+    "repo/src/constraints/constraint-part/angle-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/angle-constraint-part.ts",
+      "sha256": "755e44d8b0324968ab84588f6369201c9a22b551040e4cd5071a96ae16fe5899"
+    },
+    "repo/src/constraints/constraint-part/angular-friction-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/angular-friction-constraint-part.ts",
+      "sha256": "a52843f8a0d627c93c1535bbba3be1f7031da887725d4edf4513f03ad22c101c"
+    },
+    "repo/src/constraints/constraint-part/axis-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/axis-constraint-part.ts",
+      "sha256": "2b5528f2efd7b18861bdcbaf4aa687d9e91e19e2b7c6b5df7c5e8b19b092cd4e"
+    },
+    "repo/src/constraints/constraint-part/contact-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/contact-constraint-part.ts",
+      "sha256": "ec184c0668695e6383ea568cd1720cbab4417ac802938cebec254cf1749c45c7"
+    },
+    "repo/src/constraints/constraint-part/dual-axis-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/dual-axis-constraint-part.ts",
+      "sha256": "3fa3d9afcc95ee8a378369e1c17b228e6ea6f1c509058d4f627e79fb4aa2d495"
+    },
+    "repo/src/constraints/constraint-part/hinge-rotation-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/hinge-rotation-constraint-part.ts",
+      "sha256": "7e514ed32cd6fb1b29774bd6d08c43a45ce3911f150b3729a86b2dd27e3408ea"
+    },
+    "repo/src/constraints/constraint-part/motor-settings.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/motor-settings.ts",
+      "sha256": "0d78624198661dfe8789ad1baa218efabbf86e56b1fb6c28da3f8a242a3f7f28"
+    },
+    "repo/src/constraints/constraint-part/point-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/point-constraint-part.ts",
+      "sha256": "aba7e0c82e8122a01a06fc4e01deaae47b2838ed88a89fa8f454b0636b42224d"
+    },
+    "repo/src/constraints/constraint-part/rotation-euler-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/rotation-euler-constraint-part.ts",
+      "sha256": "38fc6803222c20ab75eb1eb7f8a81ff68abb1782e6acfc21f6877047309fd53f"
+    },
+    "repo/src/constraints/constraint-part/spring-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/spring-part.ts",
+      "sha256": "3585e92d6549b2b9048bb66d2a364f7d8d8c3e42374f79a54d71debc509dcf99"
+    },
+    "repo/src/constraints/constraint-part/spring-settings.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/spring-settings.ts",
+      "sha256": "612fe85a6594b423d93ad410f923dec42439dde0c16cf91ab8e4d6d193e33d04"
+    },
+    "repo/src/constraints/constraint-part/swing-twist-constraint-part.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraint-part/swing-twist-constraint-part.ts",
+      "sha256": "cc0d113aa2f138d5be5d99405cd1c3a48284164610e33436a74c74c46eb3f167"
+    },
+    "repo/src/constraints/constraints.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/constraints.ts",
+      "sha256": "d2d36867d28203c2b7d8b26352ee6321826e9cfb851c55da5ea0a3c1d63b882a"
+    },
+    "repo/src/constraints/contact-constraints.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/contact-constraints.ts",
+      "sha256": "630d2ecb0feb3be7b464a6802fa0a708a4a0af4e125a318630ea98ff58477fc2"
+    },
+    "repo/src/constraints/distance-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/distance-constraint.ts",
+      "sha256": "1b7ba685d9fd969be2bf0abc09996e3c1d7744f77c92d8abfa94597579c25d59"
+    },
+    "repo/src/constraints/fixed-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/fixed-constraint.ts",
+      "sha256": "860bd25bc7d4e5b5ce59d817fe2db944804afdd75fd9976cf9e27a3ee25b758e"
+    },
+    "repo/src/constraints/hinge-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/hinge-constraint.ts",
+      "sha256": "cf72d49b77d7e956a20647a9f13db58dd4e6a165f2d503334132e5e22487ddbe"
+    },
+    "repo/src/constraints/point-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/point-constraint.ts",
+      "sha256": "d7767af8ce63e13c414d6e746ed8f4e6c9076b05bbc50718b30bf2fb2a66744e"
+    },
+    "repo/src/constraints/six-dof-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/six-dof-constraint.ts",
+      "sha256": "32d04b4e727964b01de23cb4bc301cbb59baa8b3339c0ba699ca77ddc07fc43d"
+    },
+    "repo/src/constraints/slider-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/slider-constraint.ts",
+      "sha256": "05241f858ce08e9b973e8ea85b6eb20926c8cb93c8b0b29ac246e09bdc2e1a31"
+    },
+    "repo/src/constraints/swing-twist-constraint.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/constraints/swing-twist-constraint.ts",
+      "sha256": "2dfa4edb57b49842d0d92d0138b00e4c186c94c8c576916ac53755c447b67334"
+    },
+    "repo/src/contacts.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/contacts.ts",
+      "sha256": "77ed4aace05b9b579beceb3df85769fef26a9f2050deae37eff096b71008083c"
+    },
+    "repo/src/debug.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/debug.ts",
+      "sha256": "3c911395ccddf5e5d38221f7076a515ec00c734b26b5e0b64441504a9f7f7319"
+    },
+    "repo/src/filter.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/filter.ts",
+      "sha256": "dbc8f7d4ed1ddfbabf04cead2c186a444071eb3f0c8bce4f54943c31ee007606"
+    },
+    "repo/src/index.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/index.ts",
+      "sha256": "d3a2c4f061692455d58b7ac7ed9d042d6d3c59bc17e1a05958a2d82b664e7fbc"
+    },
+    "repo/src/islands.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/islands.ts",
+      "sha256": "31ec4ee03c1a4289f4737dc76483cba72c18ae56ad48a3fe840b31f5c7a4febf"
+    },
+    "repo/src/layers.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/layers.ts",
+      "sha256": "6e64a8c2242153270ed833e645a567fd073a6cad2dc238bfff3f623896bd89a9"
+    },
+    "repo/src/listener.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/listener.ts",
+      "sha256": "653e6dbf5f80add5456c4513f8295cf986e97138acf6f3c4fc9cf7277a84f6d7"
+    },
+    "repo/src/manifold/clip.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/manifold/clip.ts",
+      "sha256": "7eed0c8d6d7a152147de045c19e4412f2255f49ec8c729400d8c69af747c3258"
+    },
+    "repo/src/manifold/index.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/manifold/index.ts",
+      "sha256": "c8951b22eee9e562de6d25f9c7c9fd13cfb901c4ee0f2299e06b54fb69323a68"
+    },
+    "repo/src/manifold/manifold.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/manifold/manifold.ts",
+      "sha256": "f0a13e92f8a61ba4531c1c504c4a6517cb0631956e5f4c1a36250b7981777b31"
+    },
+    "repo/src/pairs.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/pairs.ts",
+      "sha256": "7149f5e854c94cd260c783cefcd521b028ae063862ff3ec6b7a530f7e2323fb4"
+    },
+    "repo/src/query.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/query.ts",
+      "sha256": "528c508456a531155373ad7143a8aa393cb9df835cf076c22a4bb6c737382736"
+    },
+    "repo/src/register-all.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/register-all.ts",
+      "sha256": "f2134f18b8c23c76af8cfc7d66fe15846e2f3b41442eb63e5f0b0fcc7fe35983"
+    },
+    "repo/src/register.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/register.ts",
+      "sha256": "950cf4fb43036afb4ed3d956ae23a514c9edfa504c706312c6280715f4657dd3"
+    },
+    "repo/src/shapes/box.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/box.ts",
+      "sha256": "a73e5b0e495a9e0bf3f0e6fe46b27b16c7b1e4fea4e808d46017e6dc24d758a3"
+    },
+    "repo/src/shapes/capsule.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/capsule.ts",
+      "sha256": "3e8d376a93799087ef32675a5c56bd04f6faf38ac60d5f0523650bc5c09b8e8e"
+    },
+    "repo/src/shapes/compound.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/compound.ts",
+      "sha256": "3129dca2c4430a8eaae5688b9cf2036810bfa7c7710f2c780bfd8ea373ea7e22"
+    },
+    "repo/src/shapes/convex-hull.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/convex-hull.ts",
+      "sha256": "289ca2d195095bbc3304ec610a9dbe1b46773c71f309efd0ebfa0a4c7d9e10ec"
+    },
+    "repo/src/shapes/convex.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/convex.ts",
+      "sha256": "6507461a6378f1f05f19f7700a9fb206b4857f7fdbc998bb2f62e7f0c9c0a881"
+    },
+    "repo/src/shapes/cylinder.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/cylinder.ts",
+      "sha256": "89c33cd7589fa0590316f65123db0980c73a865db33d6107cfd0c69696fae173"
+    },
+    "repo/src/shapes/empty-shape.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/empty-shape.ts",
+      "sha256": "8049607fef213d6446e1a36335c3c3f098339c6501efe5d30529b8c02d41eac1"
+    },
+    "repo/src/shapes/offset-center-of-mass.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/offset-center-of-mass.ts",
+      "sha256": "50895463a16d097cf856ec051ff2d88162b94353f626ef1583e355a1e2145d4b"
+    },
+    "repo/src/shapes/plane.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/plane.ts",
+      "sha256": "b53eb4cb6dd7e676cee145911fe83040ff720ab14359fb0005cbad838dac1530"
+    },
+    "repo/src/shapes/scaled.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/scaled.ts",
+      "sha256": "4779bb5b655ae9719c9f9ad4e6711505bfc6d5b837b1cc2fe4cd009e1c9cc217"
+    },
+    "repo/src/shapes/shapes.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/shapes.ts",
+      "sha256": "c3c16db9a2469f385a575f81e2b8e454aaac80aba097b80d6cd8783eb291bb78"
+    },
+    "repo/src/shapes/sphere.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/sphere.ts",
+      "sha256": "eee9dff7f9f165cac9faed88f5d6f6217493efcec9d64f0d9aca457314db3518"
+    },
+    "repo/src/shapes/static-compound.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/static-compound.ts",
+      "sha256": "68deeb53ae00097ed2999be87f30285e2d3e72c7cb07408e611991cb3f50c73c"
+    },
+    "repo/src/shapes/transformed.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/transformed.ts",
+      "sha256": "9756f2e40908509c957eccc3c1ff43519b1762db68e387ba05c078ba6c846f4a"
+    },
+    "repo/src/shapes/triangle-mesh.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/triangle-mesh.ts",
+      "sha256": "20f26627150b4c4cc85b26f686fd56996efc2d99cc073836f7658f2ded0bac42"
+    },
+    "repo/src/shapes/utils/bvh.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/utils/bvh.ts",
+      "sha256": "bb4b9d39704688e074650d7b1a638d600eacb76e6f74d3d70c2b68aa00d53ab3"
+    },
+    "repo/src/shapes/utils/convex-hull-builder-2d.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/utils/convex-hull-builder-2d.ts",
+      "sha256": "b8f1ff1315fae297b545c8b60a33893fdd089902a645604652f2a620d9df48a6"
+    },
+    "repo/src/shapes/utils/convex-hull-builder.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/utils/convex-hull-builder.ts",
+      "sha256": "2603fc38390fff92bea2b9afa4386ebe4c1edd1f3e3318e0e876dadd8802f6ac"
+    },
+    "repo/src/shapes/utils/static-compound-bvh.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/utils/static-compound-bvh.ts",
+      "sha256": "86eaafdfae0e59d1e7c675e553b9e8d12b09e7b133a646fd7cf2724fd6806393"
+    },
+    "repo/src/shapes/utils/triangle-mesh-builder.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/utils/triangle-mesh-builder.ts",
+      "sha256": "20f55702cca6c9db5f9b1f2d626d4d1ef78f5d958a54f627d9dd920f8e9dff6f"
+    },
+    "repo/src/shapes/utils/triangle-mesh-bvh.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/utils/triangle-mesh-bvh.ts",
+      "sha256": "54936b067333aeeebc98f49051fb5dd8437324b1289888a73320c40de86f0788"
+    },
+    "repo/src/shapes/utils/triangle-mesh-data.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/shapes/utils/triangle-mesh-data.ts",
+      "sha256": "2ab97524ed17dfc8091f795928308b41d39360470180c9efcbc4d8c6110a0045"
+    },
+    "repo/src/update.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/update.ts",
+      "sha256": "1234ef55a392a1817738ed46f167f3c8791ea593faff995c0363f6cff9145a46"
+    },
+    "repo/src/utils/assert.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/utils/assert.ts",
+      "sha256": "dd839cce6dd050b6d00beb7321b32861f6887418289b42c4f7dc05c381a91c92"
+    },
+    "repo/src/utils/face.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/utils/face.ts",
+      "sha256": "fd1de0d65b4cb371f9554f3a621b6b7718377d6dbe229c079f908b75de43e363"
+    },
+    "repo/src/utils/pool.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/utils/pool.ts",
+      "sha256": "4568b237b8289874a225682d32572d3af1586b4a1ab70c84b6c58ff99825d010"
+    },
+    "repo/src/world-settings.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/world-settings.ts",
+      "sha256": "048ab05b36d9f2ed148a19cd2d91f4dc82634c553ca910c7cd261b7d9ce30d98"
+    },
+    "repo/src/world.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/src/world.ts",
+      "sha256": "458d7a7fe723aace89845a51cc1f99eab3533ac925e6d868aaf8aaf4ad996654"
+    },
+    "repo/three/debug-renderer.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/three/debug-renderer.ts",
+      "sha256": "76c2e8d82e1cb980340217491038c023526e1fc80e3c514542d8e5b48f3ce411"
+    },
+    "repo/three/index.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/three/index.ts",
+      "sha256": "f901b63b284ea41b502cf786204c6291a05f4c252b644bb9da2c0773cab7bda1"
+    },
+    "repo/three/shape-helpers.ts": {
+      "url": "https://github.com/isaac-mason/crashcat/blob/ab1d50931cf41f58983b248014cb73ab1f66a91c/three/shape-helpers.ts",
+      "sha256": "d0503f26241fa28deb4abe458592e47b33b0bf5ff7c3697146493f964c58ef78"
+    }
+  }
+}

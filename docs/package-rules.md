@@ -454,3 +454,13 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   (`shared/monaco-example.ts`), each in its own iframe, because `shikiToMonaco` patches `monaco.editor` for the whole
   window. `test/shiki-offline.test.ts` fails requests and URLs, bare timers/rAF, listeners without a signal,
   innerHTML, highlighters outside `stage.own`, writes to the shorthand singleton and unframed Monaco use.
+- crashcat (`crashcat` 0.0.5 with `crashcat/three` and `mathcat` 0.0.13, three.js WebGL): build on
+  `packages/crashcat/shared/stage.ts` (`createStage`; traps in `shared/traps.md`), which owns the one `WebGLRenderer` and
+  loses its context on dispose. `shared/world.ts` runs `registerAll()` once (the shape and constraint registries are
+  page-wide and only grow) and `quickWorld()` builds the README's two-layer world; examples about layers or settings write
+  the world out. Give bodies meshes with `stage.view(world, body)`, which follows the body by id (bodies are pooled) and
+  drops the mesh once it is removed; `stage.debug(debugRenderer.init(...))` owns a debug renderer. A custom shape takes
+  its own `ShapeType.USER_n`. `test/crashcat-offline.test.ts` fails requests, URLs, three.js loaders, workers, a renderer
+  or WebGL context outside the stage, `debugRenderer.init` outside `stage.debug`, `createShapeHelper` outside `stage.own`,
+  bare timers/rAF, listeners without a signal, `innerHTML`, registry writes and two examples on one `USER_n`.
+  caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell).
