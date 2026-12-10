@@ -17,7 +17,19 @@ export default definePackage({
   repo: 'https://github.com/phaserjs/phaser',
   added: '2026-12-10',
   // The Showcase opens on what Phaser does best, strongest first.
-  lead: [],
+  lead: [
+    'searchlights',
+    'cliff-runner',
+    'demolition',
+    'neon-bloom',
+    'firefly-meadow',
+    'star-defense',
+    'procedural-sea',
+    'split-screen',
+    'fireworks',
+    'light-painting',
+    'tile-wave',
+  ],
   // Showcase first, then the skills/ guides grouped as the README introduces Phaser: setup and
   // scenes, what goes on screen, what moves it, v4 rendering, cameras and input, physics and
   // worlds, the utilities, then loading, scaling and sound.

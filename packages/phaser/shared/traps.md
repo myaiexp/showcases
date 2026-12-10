@@ -26,3 +26,9 @@ docs claims that differ from the installed version. One entry each; add yours.
 
 - **Nothing fetches.** Draw textures with `graphics.generateTexture(key, w, h)`,
   `this.textures.createCanvas`, or load `data:` URLs in `preload`.
+
+## Docs that differ from 4.2.1
+
+- **Noise factories are lowercase:** `this.add.noise`, `noisecell2d`, `noisecell3d`, `noisecell4d`,
+  `noisesimplex2d`, `noisesimplex3d`. The v4-new-features guide writes `this.add.noiseCell2D()`,
+  which does not exist (the classes keep their capitals: `Phaser.GameObjects.NoiseCell2D`).
