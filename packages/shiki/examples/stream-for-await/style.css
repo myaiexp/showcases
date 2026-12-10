@@ -1,0 +1,27 @@
+/* Stream consumed with for await: the chip feed under the code */
+[data-example='shiki/stream-for-await'] {
+  .sf-feed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 2.2em;
+  }
+  .sf-chip {
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--bg-surface);
+    font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sf-chip i {
+    color: var(--fg-3);
+    font-style: normal;
+    font-size: 10px;
+  }
+  .sh-card .sf-chip {
+    padding: 1px 5px;
+    font-size: 10px;
+  }
+}

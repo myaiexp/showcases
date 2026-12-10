@@ -1,0 +1,18 @@
+/* ShikiStreamTokenizer: dimmed unstable tokens and the readout lines */
+[data-example='shiki/stream-tokenizer-direct'] {
+  .st-unstable {
+    opacity: 0.55;
+  }
+  .st-tag,
+  .st-log {
+    color: var(--fg-3);
+    font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .st-tag {
+    font-size: 10px;
+  }
+  .sh-card .st-log {
+    display: none;
+  }
+}

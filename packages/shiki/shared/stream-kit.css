@@ -1,0 +1,41 @@
+/* Token streams drawn as plain spans in a themed box */
+.sh-scene .sk-pre {
+  margin: 0;
+  padding: 12px 14px;
+  min-height: 9.5em;
+  border-radius: 8px;
+  overflow: auto;
+  font: 13.5px/1.55 ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  white-space: pre;
+  tab-size: 2;
+}
+.sh-scene .sk-pre code {
+  font: inherit;
+}
+.sh-card .sh-scene .sk-pre {
+  padding: 7px 9px;
+  min-height: 0;
+  border-radius: 6px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+.sh-scene .sk-tag {
+  color: var(--fg-3);
+  font: 12px/1.3 ui-monospace, Menlo, Consolas, monospace;
+}
+.sh-card .sh-scene .sk-tag {
+  font-size: 10px;
+}
+.sh-scene .sk-row {
+  display: flex;
+  gap: 10px;
+}
+.sh-scene .sk-row > * {
+  flex: 1;
+  min-width: 0;
+}
+.sh-card .sh-scene .sk-row {
+  flex-direction: column;
+  gap: 4px;
+}
