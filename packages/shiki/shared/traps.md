@@ -126,3 +126,5 @@ Read before building an example; add every new trap you hit, newest last in its 
   though the load-lang guide's grammars omit it: write `repository: {}` when a grammar has none.
 - `ThemeRegistrationRaw` requires `settings`; a VS Code theme file with only `tokenColors` types
   as `ThemeRegistration` (all fields optional), which `loadTheme` takes.
+- A custom grammar's `embeddedLangs` are not loaded for it: `createHighlighter({ langs: [myGrammar] })` with
+  `embeddedLangs: ['javascript']` throws "Missing languages `javascript`". List them in `langs` too (langs.ts says so).

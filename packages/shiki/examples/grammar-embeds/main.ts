@@ -33,7 +33,7 @@ console.log(taxed) // [11.78, 14.88, 37.2]
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 240 });
-  const highlighter = stage.own(await createHighlighter({ langs: [notebook], themes: ['laserwave', 'vitesse-light'] }));
+  const highlighter = stage.own(await createHighlighter({ langs: ['javascript', notebook], themes: ['laserwave', 'vitesse-light'] }));
   const out = stage.pane();
   const show = (theme: string) => stage.show(out, highlighter.codeToHtml(code, { lang: 'notebook', theme }));
   show('laserwave');
