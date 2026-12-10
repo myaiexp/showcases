@@ -1,0 +1,27 @@
+# Giro3D traps (@giro3d/giro3d 3.0.0, three 0.187)
+
+Read before building an example. Add to it when you hit a new one, newest last.
+
+- **Giro3D 3.0.0 asks for three `^0.180.0`; the repo has 0.187.** pnpm warns and links the root
+  three. Maps, layers, hillshade, light-based shading and shadows on flat maps, Globe and Atmosphere
+  were checked working on 0.187. Note anything else that breaks here rather than working round it.
+- **Light-based shading on a Globe ignores DirectionalLights** on 0.187: only the AmbientLight
+  reaches it, with or without an elevation layer, so the globe stays dark. Flat Maps shade fine.
+  Globes here run unlit (the default `lighting` off) and show the sun through
+  `Atmosphere.setSunPosition`.
+- **`Instance.dispose()` never frees the WebGL context** (it calls `renderer.dispose()`). The stage
+  does `forceContextLoss()` after it, so always `stage.own(new Instance(...))`.
+- **Giro3D renders only when notified.** Anything you change outside Giro3D's own setters (a three.js
+  object's position, a light, a uniform) needs `instance.notifyChange()`; an animation goes in
+  `stage.tick(instance, fn)`, which notifies every frame.
+- **`Instance` wants an empty `<div>`** (`stage.root`). Put overlays in `stage.box` or as siblings,
+  never inside `stage.root` before the instance exists.
+- **Cards make no requests**: no WMS/WMTS/TMS/vector-tile URLs, no `fetch`. Terrain is
+  `HeightFunctionSource` (`shared/terrain.ts`, a custom `ImageSource`), imagery a canvas through
+  `StaticImageSource` (`shared/imagery.ts`, `shared/world.ts`). In-memory GeoJSON goes through
+  `StaticFeatureSource` or OpenLayers features in a `VectorSource`.
+- **caxi's Chrome has no WebGL unless started with SwiftShader**:
+  `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` (with a
+  `CHROME_DEVTOOLS_AXI_SESSION` name) before `caxi open`. `laxi screenshot '<url>' out.png --script 'wait 8000'`
+  has WebGL as it is and suits full views (`/#/giro3d/<slug>`); the first call after an edit can time
+  out while Vite reloads, so run it twice.
