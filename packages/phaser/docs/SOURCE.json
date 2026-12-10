@@ -1,0 +1,20 @@
+{
+  "license": "MIT (phaser repo LICENSE.md). Pinned to the v4.2.1 tag, the installed version. The docs are the 28 official skills/ guides (Phaser's own topic-by-topic reference, with references/), the docs/ rendering guides (markdown only, the screenshots stay out), the README, the CHANGELOG and the v4 changelogs with the migration guide, plus src/**/typedefs, the JSDoc config types the guides point at. The rest of src/ and types/phaser.d.ts are read from node_modules. tests/ and the phaser.io examples site stay out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/phaserjs/phaser",
+      "ref": "v4.2.1",
+      "paths": [
+        "LICENSE.md",
+        "README.md",
+        "CHANGELOG.md",
+        "changelog/v4/**/*.md",
+        "docs/**/*.md",
+        "skills",
+        "src/**/typedefs/*.js"
+      ]
+    }
+  ]
+}

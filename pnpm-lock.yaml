@@ -864,6 +864,9 @@ importers:
       party-js:
         specifier: 3.0.0
         version: 3.0.0
+      phaser:
+        specifier: 4.2.1
+        version: 4.2.1
       pixi.js:
         specifier: ^8.23.0
         version: 8.23.0
@@ -8117,6 +8120,9 @@ packages:
 
   performance-now@2.1.0:
     resolution: {integrity: sha512-7EAHlyLHI56VEIdK57uwHdHKIaAGbnXPiw0yWbarQZOKaKpvUIgW0jWRVLiatnM+XXlSwsanIBH/hzGMJulMow==}
+
+  phaser@4.2.1:
+    resolution: {integrity: sha512-WUNwCPJpdjvZiuT6SgCfYVW8Qw/3j0jJ4ws7P2QkhFLFu74sbGuyHJcbFueGkY/AYO4Pi47bNQXn1OCJeLX//w==}
 
   phin@3.7.1:
     resolution: {integrity: sha512-GEazpTWwTZaEQ9RhL7Nyz0WwqilbqgLahDM3D0hxWwmVDI52nXEybHqiN6/elwpkJBhcuj+WbBu+QfT0uhPGfQ==}
@@ -18122,6 +18128,10 @@ snapshots:
       xmldoc: 2.0.3
 
   performance-now@2.1.0: {}
+
+  phaser@4.2.1:
+    dependencies:
+      eventemitter3: 5.0.4
 
   phin@3.7.1(debug@4.4.3):
     dependencies:
