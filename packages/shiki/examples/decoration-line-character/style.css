@@ -1,0 +1,16 @@
+/* Decoration by line and character: the marked range and the printed position */
+[data-example='shiki/decoration-line-character'] {
+  .dl-mark {
+    background: #e0b04a44;
+    outline: 1px solid #e0b04a;
+    border-radius: 3px;
+  }
+  .dc-json {
+    color: var(--fg-2);
+    font: 11.5px ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+  }
+  .sh-card .dc-json {
+    font-size: 9.5px;
+  }
+}

@@ -1,0 +1,6 @@
+/* A decoration across several lines: the tinted block */
+[data-example='shiki/decoration-multi-line-range'] {
+  .dm-mark {
+    background: #bb9af744;
+  }
+}

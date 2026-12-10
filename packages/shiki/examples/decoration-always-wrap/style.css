@@ -1,0 +1,16 @@
+/* Decoration alwaysWrap: the marked word and the markup printed under it */
+[data-example='shiki/decoration-always-wrap'] {
+  .aw-mark {
+    outline: 1px solid #e0b04a;
+    background: #e0b04a33;
+  }
+  .aw-out {
+    color: var(--fg-2);
+    font: 11.5px ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .aw-out {
+    font-size: 9px;
+  }
+}
