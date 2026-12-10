@@ -33,3 +33,5 @@ Read before building an example. Add to it when you hit a new one, newest last.
 - **An elevation layer's `ColorMap` sits under the colour layers**: an opaque `ColorLayer` hides it, and `ColorMap` opacities then fade out to the map background. Give the colour layer an `opacity` or leave it out.
 - **`ImageSource.update()` on a timer starves SwiftShader**: each call repaints the layer's tiles, so below about 2 s (at `resolutionFactor` 1/4) the page never finishes a frame in headless Chrome. A real GPU copes.
 - **`StaticImageSource` over a `CanvasTexture` reads the canvas the right way up with `flipY: false`**, the opposite of its default for a canvas element.
+- **Viewshed colours given as a CSS string come out black**: `visibleColor`/`occludedColor` as a `ColorRepresentation` are read in 0..1 but the shader expects 0..255, so pass a `Vector4(r, g, b, alpha)` in 0..255 like the defaults `Vector4(51, 255, 51, 0.5)`.
+- **Cards with lights log a stray `Cannot read properties of undefined (reading 'direction' / 'shadowIntensity')` after they unmount**: one more frame renders after the Instance is disposed. The card still reports OK and the next card is unaffected.

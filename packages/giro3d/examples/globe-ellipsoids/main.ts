@@ -35,11 +35,11 @@ const mount: Mount = (el, ctx) => {
   show('WGS84');
 
   const camera = instance.view.camera;
-  placeCamera(camera, 30, 25, 14_000_000);
+  placeCamera(camera, 30, 25, 17_000_000);
   if (!ctx.preview) {
     instance.view.setControls(stage.own(new GlobeControls({ scene: instance.scene, camera, domElement: instance.domElement, enableDamping: true })));
   } else {
-    stage.tick(instance, (_dt, t) => placeCamera(camera, 30 + t * 10, 25, 14_000_000));
+    stage.tick(instance, (_dt, t) => placeCamera(camera, 30 + t * 10, 25, 17_000_000));
   }
   const names = Object.keys(EARTHS) as Name[];
   stage.select('Ellipsoid', { options: names.map((n) => ({ value: n, label: n })), onChange: show });

@@ -20,7 +20,7 @@ const mount: Mount = (el, ctx) => {
   const heights = new ColorMap({
     colors: ramp(['#14213d', '#1d6f7a', '#4aa86b', '#d9e35a', '#fff6c2']),
     min: cloud.floor - 8,
-    max: cloud.floor + 70,
+    max: cloud.floor + 40,
   });
   points.elevationColorMap = heights;
   void instance.add(points).then(() => {
@@ -39,7 +39,7 @@ const mount: Mount = (el, ctx) => {
     },
   });
   stage.slider('Colour range (m)', {
-    min: 15, max: 160, step: 5, value: 78,
+    min: 15, max: 200, step: 5, value: 48,
     onInput: (v) => {
       heights.max = cloud.floor - 8 + v;
       instance.notifyChange(points);

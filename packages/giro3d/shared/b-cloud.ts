@@ -9,7 +9,7 @@ import { fbm, heightAt, noise } from './terrain.ts';
 import { groundColor } from './imagery.ts';
 
 /** Where the survey lies: a 1 km square on the valley floor, west of the river. */
-export const SURVEY = { cx: -1500, cy: -1700, size: 1000 };
+export const SURVEY = { cx: -1000, cy: -1750, size: 1000 };
 
 export const ATTRIBUTES: PointCloudAttribute[] = [
   { name: 'Color', dimension: 3, interpretation: 'color', type: 'unsigned', size: 1 },
