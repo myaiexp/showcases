@@ -42,7 +42,7 @@ const mount: Mount = (el, ctx) => {
       const left = this.cameras.main.setViewport(0, 0, 398, 600).setZoom(0.9);
       const right = this.cameras.add(402, 0, 398, 600).setZoom(0.9);
       for (const [cam, car] of [[left, this.cars[0]!], [right, this.cars[1]!]] as const) {
-        cam.setBounds(0, 0, W, H).startFollow(car.sprite, false, 0.08, 0.08);
+        cam.setBounds(0, 0, W, H).startFollow(car.sprite, false, 0.2, 0.2);
       }
 
       // The minimap: a small viewport zoomed out to show the whole world.

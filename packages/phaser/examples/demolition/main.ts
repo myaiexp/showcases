@@ -19,7 +19,7 @@ const mount: Mount = (el, ctx) => {
       g.fillStyle(0xffffff).fillRect(0, 0, 40, 40).lineStyle(3, 0x000000, 0.35).strokeRect(2, 2, 36, 36);
       g.lineBetween(4, 4, 36, 36);
       g.generateTexture('crate', 40, 40);
-      g.clear().fillStyle(0x3a3f4b).fillCircle(34, 34, 34).fillStyle(0x6b7280).fillCircle(24, 22, 10);
+      g.clear().fillStyle(0x8b93a7).fillCircle(34, 34, 34).fillStyle(0xd6dbe6).fillCircle(24, 22, 10);
       g.generateTexture('ball', 68, 68);
       g.destroy();
 

@@ -16,7 +16,7 @@ const mount: Mount = (el, ctx) => {
           noiseCells: [4, 3],
           noiseIterations: 5,
           noiseWarpAmount: 0.6,
-          noiseColorStart: 0xffffff,
+          noiseColorStart: 0x9db4dc,
           noiseColorEnd: 0x000000,
           noiseSeed: [3, 7],
         },

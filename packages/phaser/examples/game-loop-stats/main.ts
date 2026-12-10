@@ -26,7 +26,7 @@ const mount: Mount = (el, ctx) => {
       this.text.setText(
         [
           `actualFps  ${loop.actualFps.toFixed(1)}`,
-          `delta      ${loop.delta.toFixed(2)} ms (smoothed)`,
+          `delta      ${loop.delta.toFixed(2)} ms smooth`,
           `rawDelta   ${loop.rawDelta.toFixed(2)} ms`,
           `frame      ${this.game.getFrame()}`,
           `time       ${(this.game.getTime() / 1000).toFixed(1)} s`,

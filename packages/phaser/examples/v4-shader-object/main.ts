@@ -30,7 +30,7 @@ const mount: Mount = (el, ctx) => {
           name: 'plasma',
           fragmentSource: PLASMA,
           // Runs every time the shader is drawn.
-          setupUniforms: (setUniform) => setUniform('time', this.seconds),
+          setupUniforms: (setUniform: (name: string, value: unknown) => void) => setUniform('time', this.seconds),
         },
         400,
         300,

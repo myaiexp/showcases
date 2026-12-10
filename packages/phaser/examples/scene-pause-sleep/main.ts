@@ -28,7 +28,7 @@ const mount: Mount = (el, ctx) => {
       super('Control');
     }
     create() {
-      this.flags = this.add.text(400, 540, '', { fontFamily: 'ui-monospace, monospace', fontSize: '28px', color: '#e6e9ef', align: 'center' }).setOrigin(0.5);
+      this.flags = this.add.text(400, 500, '', { fontFamily: 'ui-monospace, monospace', fontSize: '28px', color: '#e6e9ef', align: 'center' }).setOrigin(0.5);
       this.scene.launch('Worker');
       const steps: [string, () => void][] = [
         ['pause("Worker"): frozen but still drawn', () => this.scene.pause('Worker')],
@@ -54,7 +54,7 @@ const mount: Mount = (el, ctx) => {
     }
   }
 
-  stage.own(new Phaser.Game({ ...stage.config, scene: Control }));
+  stage.own(new Phaser.Game({ ...stage.config, scene: [Control, Worker] }));
   stage.say('a controller scene steps another through pause, resume, sleep and wake');
   return stage.dispose;
 };

@@ -53,7 +53,7 @@ const mount: Mount = (el, ctx) => {
     }
   }
 
-  stage.own(new Phaser.Game({ ...stage.config, scene: World }));
+  stage.own(new Phaser.Game({ ...stage.config, scene: [World, Hud] }));
   stage.say('scene.launch("Hud"); the HUD listens to World.events "score"');
   return stage.dispose;
 };

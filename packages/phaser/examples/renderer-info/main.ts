@@ -16,12 +16,12 @@ const mount: Mount = (el, ctx) => {
         ['renderer.type', `${r.type} (${names[r.type]})`],
         ['renderer size', `${r.width} x ${r.height}`],
         ['drawing buffer', `${gl.drawingBufferWidth} x ${gl.drawingBufferHeight}`],
-        ['GL version', String(gl.getParameter(gl.VERSION)).slice(0, 26)],
+        ['GL version', String(gl.getParameter(gl.VERSION)).slice(0, 22)],
         ['canvas', `${this.game.canvas.width} x ${this.game.canvas.height}`],
       ];
       rows.forEach(([k = "", v = ""], i) => {
         this.add.text(40, 60 + i * 80, k, { fontFamily: 'ui-monospace, monospace', fontSize: '30px', color: '#8892a6' });
-        this.add.text(300, 60 + i * 80, v, { fontFamily: 'ui-monospace, monospace', fontSize: '34px', color: '#7dffb0' });
+        this.add.text(370, 60 + i * 80, v, { fontFamily: 'ui-monospace, monospace', fontSize: '34px', color: '#7dffb0' });
       });
       const dot = this.add.circle(740, 60, 14, 0x7dd3fc);
       this.tweens.add({ targets: dot, y: 520, duration: 1600, yoyo: true, repeat: -1, ease: 'sine.inOut' });

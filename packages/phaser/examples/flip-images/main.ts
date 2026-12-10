@@ -25,7 +25,7 @@ const mount: Mount = (el, ctx) => {
         ['toggleFlipX()', () => glyph.toggleFlipX()],
         ['resetFlip()', () => glyph.resetFlip()],
       ];
-      const label = this.add.text(400, 530, '', { fontFamily: 'ui-monospace, monospace', fontSize: '34px', color: '#9be7ff' }).setOrigin(0.5);
+      const label = this.add.text(400, 505, '', { fontFamily: 'ui-monospace, monospace', fontSize: '34px', color: '#9be7ff' }).setOrigin(0.5);
       let i = 0;
       this.time.addEvent({
         delay: 1200,

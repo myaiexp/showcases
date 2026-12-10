@@ -30,13 +30,14 @@ const mount: Mount = (el, ctx) => {
       stage.button('clear', { onClick: () => this.canvas.clear().render() });
     }
 
-    override update(time: number) {
+    override update(time: number, delta: number) {
       const t = time / 1000;
+      const dt = Math.min(delta, 100) / 1000;
       this.canvas.fill(0x000000, this.fade);
       for (const pen of PENS) {
-        // Several stamps per frame along the curve, so fast pens leave a continuous line.
-        for (let k = 0; k < 4; k++) {
-          const s = (t - k * 0.004) * pen.speed;
+        // Stamps spread over the time since the last frame, so the line stays continuous at any frame rate.
+        for (let k = 0; k < 8; k++) {
+          const s = (t - (k / 8) * dt) * pen.speed;
           const x = 400 + Math.sin(pen.a * s) * pen.r * Math.cos(s * 0.31);
           const y = 300 + Math.sin(pen.b * s + 0.6) * pen.r * 0.95;
           this.canvas.stamp('brush', undefined, x, y, { tint: pen.color, scale: 0.9, blendMode: Phaser.BlendModes.ADD });
