@@ -73,8 +73,10 @@ describe('shiki examples free what they start', () => {
       expect(before, `${m[0]} inside stage.own(…) so it is disposed`).toMatch(/stage\.own\(\s*(await\s+)?$/);
     }
     if (name.endsWith('/main.ts')) {
-      expect(code, 'main.ts builds on the shared stage').toMatch(/\bcreateStage\(/);
-      expect(code, 'main.ts returns stage.dispose').toMatch(/return\s+stage\.dispose\b/);
+      // Examples that touch Monaco go through shikiMonacoExample, which frames them and builds the stage.
+      const framed = /\bshikiMonacoExample\(/.test(code);
+      expect(code, 'main.ts builds on the shared stage').toMatch(/\bcreateStage\(|\bshikiMonacoExample\(/);
+      if (!framed) expect(code, 'main.ts returns stage.dispose').toMatch(/return\s+stage\.dispose\b/);
     }
   });
 });
@@ -87,5 +89,15 @@ describe('shiki examples leave the shorthand singleton alone', () => {
     expect(code, 'custom themes and grammars go on an own highlighter').not.toMatch(
       /getSingletonHighlighter\([^)]*\)[\s\S]{0,60}\.load(Theme|Language)(Sync)?\(/,
     );
+  });
+});
+
+describe('shiki examples keep Monaco and shikiToMonaco in an iframe', () => {
+  // shikiToMonaco patches monaco.editor.setTheme and create and defines themes: one set per window.
+  it.each(examples.filter(([name]) => name.endsWith('/main.ts')))('%s', (_name, src) => {
+    const code = noStrings(strip(src));
+    const touches = /from\s*'(?:@shikijs\/monaco|monaco-editor[^']*)'|\bshikiToMonaco\s*\(/.test(strip(src));
+    if (touches) expect(code, 'a Monaco example is wrapped in shikiMonacoExample (its own iframe)').toMatch(/export\s+default\s+shikiMonacoExample\(/);
+    else expect(code).not.toMatch(/\bshikiMonacoExample\(/);
   });
 });
