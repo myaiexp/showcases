@@ -1,0 +1,26 @@
+/* Inside a resolved theme: header strip and rule list in the theme's own colours */
+[data-example='shiki/theme-anatomy'] {
+  .ta-head {
+    padding: 10px 12px;
+    border-radius: 8px 8px 0 0;
+    font: 13px ui-monospace, Menlo, Consolas, monospace;
+  }
+  .ta-rules {
+    max-height: 360px;
+    overflow: auto;
+    padding: 8px 12px;
+    border-radius: 0 0 8px 8px;
+    font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    white-space: nowrap;
+  }
+  .sh-card .ta-head {
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+  .sh-card .ta-rules {
+    max-height: 150px;
+    padding: 4px 6px;
+    font-size: 8px;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,18 @@
+/* Meta highlight: className and zeroIndexed: look of the classes the transformer adds */
+[data-example='shiki/meta-highlight-options'] {
+  .mho-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .mho-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .marked {
+    background: #3fb9502e;
+    box-shadow: inset 3px 0 #3fb950;
+  }
+}

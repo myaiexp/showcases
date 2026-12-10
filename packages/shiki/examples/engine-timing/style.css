@@ -1,0 +1,29 @@
+/* JavaScript engine against Oniguruma: two timing bars */
+[data-example='shiki/engine-timing'] {
+  .et-row {
+    display: grid;
+    gap: 4px;
+  }
+  .et-name {
+    font: 13px ui-monospace, Menlo, monospace;
+    color: var(--fg-1);
+  }
+  .et-bar {
+    height: 14px;
+    border-radius: 7px;
+    background: #ffffff14;
+    overflow: hidden;
+  }
+  .et-bar i {
+    display: block;
+    height: 100%;
+    background: #e0b04a;
+    transition: width 0.3s;
+  }
+  .et-row:nth-of-type(2) .et-bar i {
+    background: #58a6ff;
+  }
+  .sh-card .et-name {
+    font-size: 11px;
+  }
+}

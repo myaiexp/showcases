@@ -1,0 +1,23 @@
+/* JavaScript engine: target: the option label and the error box */
+[data-example='shiki/js-engine-target'] {
+  .jt-label {
+    font: 12px ui-monospace, Menlo, monospace;
+    color: var(--fg-2);
+  }
+  .jt-error {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #f8514966;
+    background: #f8514914;
+    color: #ff938a;
+    font: 12px/1.5 ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .jt-label,
+  .sh-card .jt-error {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+}

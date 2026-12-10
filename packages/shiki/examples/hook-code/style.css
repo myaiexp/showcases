@@ -1,0 +1,17 @@
+/* code hook labels the block: the corner badge reads data-lang */
+[data-example='shiki/hook-code'] {
+  pre.shiki {
+    position: relative;
+  }
+  code[data-lang]::before {
+    content: attr(data-lang);
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #ffffff22;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+}

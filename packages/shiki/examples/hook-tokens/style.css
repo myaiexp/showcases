@@ -1,0 +1,6 @@
+/* tokens hook recolours tokens: nothing to style beyond the shared stage */
+[data-example='shiki/hook-tokens'] {
+  .ht-view {
+    min-height: 120px;
+  }
+}

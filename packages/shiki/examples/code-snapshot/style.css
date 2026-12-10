@@ -1,0 +1,15 @@
+/* Code snapshot image: the canvas scaled to fit */
+[data-example='shiki/code-snapshot'] {
+  .cs-frame {
+    display: flex;
+    justify-content: center;
+  }
+  .cs-canvas {
+    max-width: 100%;
+    max-height: 520px;
+    border-radius: 6px;
+  }
+  .sh-card .cs-canvas {
+    max-height: 196px;
+  }
+}

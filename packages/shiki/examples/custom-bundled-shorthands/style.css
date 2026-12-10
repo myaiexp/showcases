@@ -1,0 +1,13 @@
+/* Your own shorthands from a bundle: the call and the loaded list */
+[data-example='shiki/custom-bundled-shorthands'] {
+  .cb-info {
+    color: var(--fg-2);
+    font: 11.5px/1.5 ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .cb-info {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+}

@@ -1,0 +1,7 @@
+/* grammarContextCode: the context label above the block */
+[data-example='shiki/grammar-context-code'] {
+  .gc-label {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+}

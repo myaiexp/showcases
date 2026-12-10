@@ -1,0 +1,12 @@
+/* Stream handling a RecallToken: the event feed under the code */
+[data-example='shiki/stream-handle-recall'] {
+  .sh-feed {
+    color: var(--fg-3);
+    font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+    min-height: 6em;
+  }
+  .sh-card .sh-feed {
+    font-size: 10px;
+    min-height: 0;
+  }
+}

@@ -1,0 +1,14 @@
+/* Decoration by offset: the marked characters and the printed offsets */
+[data-example='shiki/decoration-offsets'] {
+  .do-mark {
+    background: #58a6ff55;
+    border-bottom: 2px solid #58a6ff;
+  }
+  .do-json {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .do-json {
+    font-size: 9.5px;
+  }
+}

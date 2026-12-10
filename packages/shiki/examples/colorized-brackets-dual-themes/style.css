@@ -1,0 +1,17 @@
+/* Colorized brackets with dual themes: pick the --shiki-light or --shiki-dark variable */
+[data-example='shiki/colorized-brackets-dual-themes'] {
+  .cd-dark pre.shiki,
+  .cd-dark pre.shiki span {
+    color: var(--shiki-dark);
+  }
+  .cd-light pre.shiki,
+  .cd-light pre.shiki span {
+    color: var(--shiki-light);
+  }
+  .cd-dark pre.shiki {
+    background-color: var(--shiki-dark-bg);
+  }
+  .cd-light pre.shiki {
+    background-color: var(--shiki-light-bg);
+  }
+}

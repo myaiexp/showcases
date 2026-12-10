@@ -1,0 +1,23 @@
+/* JavaScript engine: forgiving: the option label and the error box */
+[data-example='shiki/js-engine-forgiving'] {
+  .jf-label {
+    font: 12px ui-monospace, Menlo, monospace;
+    color: var(--fg-2);
+  }
+  .jf-error {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #f8514966;
+    background: #f8514914;
+    color: #ff938a;
+    font: 12px/1.5 ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .jf-label,
+  .sh-card .jf-error {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+}

@@ -1,0 +1,10 @@
+/* preprocess rewrites the source: nothing to style beyond the shared stage */
+[data-example='shiki/hook-preprocess'] {
+  .hp-tag {
+    color: var(--fg-2);
+    font: 11px ui-monospace, Menlo, monospace;
+  }
+  .hp-view {
+    min-height: 120px;
+  }
+}

@@ -1,0 +1,25 @@
+/* Merging same-style tokens: two outlined renders side by side */
+[data-example='shiki/merge-same-style'] {
+  .sh-pane pre.shiki span:not(.line) {
+    outline: 1px dashed #ffffff40;
+    outline-offset: -1px;
+  }
+  .mw-label {
+    color: var(--fg-3);
+    font: 12px ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sh-card .mw-label {
+    font-size: 9px;
+  }
+  .ms-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sh-card .ms-row {
+    gap: 4px;
+  }
+  .sh-card .ms-row pre.shiki {
+    font-size: 8px;
+  }
+}

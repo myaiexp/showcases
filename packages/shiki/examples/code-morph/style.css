@@ -1,0 +1,13 @@
+/* Code that morphs: the magic-move block's box and type */
+[data-example='shiki/code-morph'] {
+  .cm-frame .shiki-magic-move-container {
+    padding: 16px 18px;
+    border-radius: 10px;
+    font: 15px/1.6 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  }
+  .sh-card .cm-frame .shiki-magic-move-container {
+    padding: 8px 10px;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+}

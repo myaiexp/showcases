@@ -1,0 +1,8 @@
+/* markdown-it meta highlight: the class transformerMetaHighlight puts on chosen lines */
+[data-example='shiki/markdown-it-meta-highlight'] {
+  .shiki .line.highlighted {
+    display: inline-block;
+    width: 100%;
+    background: #7e57c244;
+  }
+}

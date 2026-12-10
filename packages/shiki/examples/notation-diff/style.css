@@ -1,0 +1,38 @@
+/* transformerNotationDiff: look of the classes the transformer adds */
+[data-example='shiki/notation-diff'] {
+  .nd-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .nd-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .has-diff .line {
+    padding-left: 2.4ch;
+    position: relative;
+  }
+  .diff::before {
+    position: absolute;
+    left: 0.6ch;
+    font-weight: 700;
+  }
+  .diff.add {
+    background: #2ea04326;
+  }
+  .diff.add::before {
+    content: '+';
+    color: #3fb950;
+  }
+  .diff.remove {
+    background: #f8514926;
+    opacity: 0.8;
+  }
+  .diff.remove::before {
+    content: '-';
+    color: #f85149;
+  }
+}

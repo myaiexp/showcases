@@ -1,0 +1,26 @@
+/* transformerNotationMap with your own notations: look of the classes the transformer adds */
+[data-example='shiki/notation-map-custom'] {
+  .nmc-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .nmc-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .todo {
+    background: #d299222e;
+    box-shadow: inset 3px 0 #d29922;
+  }
+  .done {
+    background: #3fb9502e;
+    box-shadow: inset 3px 0 #3fb950;
+  }
+  .struck {
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+}

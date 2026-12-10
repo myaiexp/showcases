@@ -1,0 +1,33 @@
+/* Magic Move split-tokens: the code box, the label and the side-by-side row */
+[data-example='shiki/magic-move-split-tokens'] {
+  .mm-row {
+    display: flex;
+    gap: 10px;
+  }
+  .mm-row > .sh-pane {
+    flex: 1;
+  }
+  .sh-card .mm-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mm-frame .shiki-magic-move-container {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font: 14px/1.6 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  }
+  .sh-card .mm-frame .shiki-magic-move-container {
+    padding: 7px 9px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .mm-tag {
+    color: var(--fg-3);
+    font: 12px/1.3 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sh-card .mm-tag {
+    font-size: 10px;
+  }
+}

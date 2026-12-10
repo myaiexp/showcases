@@ -1,0 +1,17 @@
+/* transformerRemoveLineBreak: look of the classes the transformer adds */
+[data-example='shiki/remove-line-break'] {
+  .rlb-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rlb-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: block;
+    padding: 0 6px;
+    border-left: 3px solid #58a6ff;
+    background: #58a6ff14;
+    margin-bottom: 2px;
+  }
+}

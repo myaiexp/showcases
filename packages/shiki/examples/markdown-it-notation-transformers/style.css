@@ -1,0 +1,18 @@
+/* markdown-it notation transformers: the classes the diff and highlight transformers add to lines */
+[data-example='shiki/markdown-it-notation-transformers'] {
+  .shiki .line.diff,
+  .shiki .line.highlighted {
+    display: inline-block;
+    width: 100%;
+  }
+  .shiki .line.diff.add {
+    background: #2ea04340;
+  }
+  .shiki .line.diff.remove {
+    background: #f8514940;
+    opacity: 0.8;
+  }
+  .shiki .line.highlighted {
+    background: #388bfd33;
+  }
+}

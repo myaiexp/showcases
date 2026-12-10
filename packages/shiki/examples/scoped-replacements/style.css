@@ -1,0 +1,29 @@
+/* Replacements per theme: before and after, with the dual-theme switch */
+[data-example='shiki/scoped-replacements'] {
+  .sr-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sr-row > div::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--fg-3);
+    font-size: 12px;
+  }
+  .sr-dark .shiki,
+  .sr-dark .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+  .sh-card .sr-row {
+    gap: 4px;
+  }
+  .sh-card .sr-row > div::before {
+    font-size: 8px;
+  }
+  .sh-card .sr-row pre.shiki {
+    font-size: 8.5px;
+    padding: 5px;
+  }
+}

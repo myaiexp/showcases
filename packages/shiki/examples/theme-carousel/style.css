@@ -1,0 +1,17 @@
+/* Every theme, one snippet: stacked slides that crossfade, and the theme name under them */
+[data-example='shiki/theme-carousel'] {
+  .tc-frame {
+    display: grid;
+  }
+  .tc-slide {
+    grid-area: 1 / 1;
+  }
+  .tc-label {
+    color: var(--fg-2);
+    font-size: 13px;
+    text-align: center;
+  }
+  .sh-card .tc-label {
+    font-size: 10px;
+  }
+}

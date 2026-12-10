@@ -1,0 +1,22 @@
+/* this.source and this.tokens: the footer line and the editor */
+[data-example='shiki/context-source-tokens'] {
+  .cs-footer {
+    display: block;
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1px dashed #ffffff33;
+    color: #e0b04a;
+    font-size: 0.85em;
+  }
+  .cs-area {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ffffff22;
+    background: #00000040;
+    color: inherit;
+    font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    resize: vertical;
+  }
+}

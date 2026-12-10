@@ -1,0 +1,36 @@
+/* codeToTokensBase: rows of token cells */
+[data-example='shiki/tokens-base'] {
+  .tb-grid {
+    padding: 12px;
+    border-radius: 8px;
+    background: #2d353b;
+    font: 14px/2 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .tb-row {
+    white-space: pre;
+  }
+  .tb-row::before {
+    content: attr(data-n);
+    display: inline-block;
+    width: 3ch;
+    margin-right: 8px;
+    color: #ffffff50;
+    font-size: 11px;
+  }
+  .tb-row span {
+    border: 1px solid;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .tb-row span.tb-on {
+    background: #ffffff30;
+  }
+  .sh-card .tb-grid {
+    padding: 6px;
+    font-size: 9px;
+  }
+  .sh-card .tb-row::before {
+    font-size: 7px;
+    margin-right: 4px;
+  }
+}

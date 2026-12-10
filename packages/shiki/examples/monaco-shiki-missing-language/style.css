@@ -1,0 +1,14 @@
+/* Shiki + Monaco missing-language: the editor box and the label under it */
+[data-example='shiki/monaco-shiki-missing-language'] {
+  .sm-editor {
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .sm-tag {
+    color: var(--fg-3);
+    font: 12px/1.3 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sh-card .sm-tag {
+    font-size: 10px;
+  }
+}

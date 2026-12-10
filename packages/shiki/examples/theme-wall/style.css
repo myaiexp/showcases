@@ -1,0 +1,33 @@
+/* All 65 themes: a grid of named tiles */
+[data-example='shiki/theme-wall'] {
+  .tw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .tw-tile[hidden] {
+    display: none;
+  }
+  .tw-tile::before {
+    content: attr(data-name);
+    display: block;
+    margin-bottom: 3px;
+    color: var(--fg-3);
+    font-size: 12px;
+  }
+  .tw-tile pre.shiki {
+    font-size: 11.5px;
+  }
+  .sh-card .tw-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .sh-card .tw-tile::before {
+    font-size: 8px;
+    margin: 0;
+  }
+  .sh-card .tw-tile pre.shiki {
+    padding: 4px;
+    font-size: 6.5px;
+  }
+}

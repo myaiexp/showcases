@@ -1,0 +1,10 @@
+/* Crossfade between two themes: the blend, entirely in CSS */
+[data-example='shiki/theme-crossfade'] {
+  .tx-box .shiki,
+  .tx-box .shiki span {
+    color: color-mix(in oklab, var(--shiki-dark) var(--mix, 0%), var(--shiki-light));
+  }
+  .tx-box .shiki {
+    background-color: color-mix(in oklab, var(--shiki-dark-bg) var(--mix, 0%), var(--shiki-light-bg));
+  }
+}

@@ -1,0 +1,27 @@
+/* Decorations added in preprocess: TODO and FIXME badges, and the editor */
+[data-example='shiki/decoration-from-preprocess'] {
+  .dp-todo,
+  .dp-fixme {
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 700;
+    color: #1b1b1b;
+  }
+  .dp-todo {
+    background: #f5d54a;
+  }
+  .dp-fixme {
+    background: #f07070;
+  }
+  .dp-area {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ffffff22;
+    background: #00000040;
+    color: inherit;
+    font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    resize: vertical;
+  }
+}

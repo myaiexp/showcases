@@ -1,0 +1,10 @@
+/* transformerRemoveComments: look of the classes the transformer adds */
+[data-example='shiki/remove-comments'] {
+  .rc-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rc-tag {
+    font-size: 9.5px;
+  }
+}

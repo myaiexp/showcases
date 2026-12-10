@@ -1,0 +1,19 @@
+/* Several decorations at once: editor-style squiggles and boxes */
+[data-example='shiki/decoration-diagnostics'] {
+  .dd-error {
+    text-decoration: underline wavy #f14c4c;
+    text-underline-offset: 3px;
+  }
+  .dd-warn {
+    text-decoration: underline wavy #cca700;
+    text-underline-offset: 3px;
+  }
+  .dd-info {
+    text-decoration: underline dotted #3794ff;
+    text-underline-offset: 3px;
+  }
+  .dd-inner {
+    background: #f14c4c33;
+    border-radius: 3px;
+  }
+}

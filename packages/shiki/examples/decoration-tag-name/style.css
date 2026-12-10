@@ -1,0 +1,15 @@
+/* Decoration tagName and properties: look of the tags a decoration can create */
+[data-example='shiki/decoration-tag-name'] {
+  mark {
+    background: #f5d54a;
+    color: #222;
+    border-radius: 2px;
+  }
+  del {
+    text-decoration-color: #f06060;
+    text-decoration-thickness: 2px;
+  }
+  a {
+    color: #58a6ff;
+  }
+}

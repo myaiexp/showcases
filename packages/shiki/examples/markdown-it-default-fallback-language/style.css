@@ -1,0 +1,6 @@
+/* markdown-it defaultLanguage and fallbackLanguage: styles, all nested under this example's own selector */
+[data-example='shiki/markdown-it-default-fallback-language'] {
+  .box {
+    color: var(--fg-1);
+  }
+}

@@ -1,0 +1,12 @@
+/* Decoration transform callback: a tint per element type */
+[data-example='shiki/decoration-transform'] {
+  [data-type='token'] {
+    background: #f0883e44;
+  }
+  [data-type='line'] {
+    background: #3fb95033;
+  }
+  [data-type='wrapper'] {
+    background: #58a6ff44;
+  }
+}

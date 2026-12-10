@@ -1,0 +1,55 @@
+/* Live editor: a transparent textarea exactly over the highlighted <pre> */
+[data-example='shiki/live-editor'] {
+  .le-editor {
+    display: grid;
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 300px;
+  }
+  .le-view,
+  .le-input {
+    grid-area: 1 / 1;
+    margin: 0;
+    border: 0;
+    font: 14px/1.55 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    tab-size: 2;
+    white-space: pre;
+  }
+  .le-view {
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .le-view pre.shiki {
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border-radius: 0;
+    font: inherit;
+    overflow: visible;
+  }
+  .le-input {
+    padding: 14px 16px;
+    resize: none;
+    color: transparent;
+    background: transparent;
+    caret-color: #e6e6e6;
+    outline: none;
+    overflow: auto;
+  }
+  .le-input::selection {
+    background: #ffffff30;
+  }
+  .sh-card .le-editor {
+    min-height: 0;
+    height: 100%;
+  }
+  .sh-card .le-view,
+  .sh-card .le-input {
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .sh-card .le-view pre.shiki,
+  .sh-card .le-input {
+    padding: 7px 9px;
+  }
+}

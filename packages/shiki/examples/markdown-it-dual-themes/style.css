@@ -1,0 +1,19 @@
+/* markdown-it dual themes: the page background and the switch to the --shiki-dark variables */
+[data-example='shiki/markdown-it-dual-themes'] {
+  .mk-out {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+    transition: background 0.4s, color 0.4s;
+  }
+  .mk-out.mk-dark {
+    background: #121212;
+    color: #ddd;
+  }
+  .mk-out.mk-dark .shiki,
+  .mk-out.mk-dark .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}

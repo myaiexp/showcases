@@ -1,0 +1,12 @@
+/* Shorthands load on demand: the timing and loaded list */
+[data-example='shiki/shorthand-on-demand'] {
+  .sd-list {
+    color: var(--fg-2);
+    font: 12px/1.5 ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+  }
+  .sh-card .sd-list {
+    font-size: 9.5px;
+    line-height: 1.3;
+  }
+}

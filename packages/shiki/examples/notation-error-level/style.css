@@ -1,0 +1,26 @@
+/* transformerNotationErrorLevel: look of the classes the transformer adds */
+[data-example='shiki/notation-error-level'] {
+  .nel-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .nel-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .highlighted.error {
+    background: #f851492e;
+    box-shadow: inset 3px 0 #f85149;
+  }
+  .highlighted.warning {
+    background: #d299222e;
+    box-shadow: inset 3px 0 #d29922;
+  }
+  .highlighted.info {
+    background: #388bfd2e;
+    box-shadow: inset 3px 0 #388bfd;
+  }
+}

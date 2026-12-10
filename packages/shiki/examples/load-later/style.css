@@ -1,0 +1,14 @@
+/* Load themes and languages later: the error box */
+[data-example='shiki/load-later'] {
+  .ll-error {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f8514920;
+    color: #ff9b94;
+    font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sh-card .ll-error {
+    padding: 6px;
+    font-size: 9px;
+  }
+}

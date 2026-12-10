@@ -1,0 +1,18 @@
+/* Naming the classes from transformerStyleToClass: the tag and the rules list */
+[data-example='shiki/style-to-class-names'] {
+  .sn-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sn-rules {
+    color: var(--fg-2);
+    font: 11.5px/1.5 ui-monospace, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sh-card .sn-tag,
+  .sh-card .sn-rules {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+}

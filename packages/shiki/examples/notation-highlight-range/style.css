@@ -1,0 +1,18 @@
+/* Highlight a range of lines with a count: look of the classes the transformer adds */
+[data-example='shiki/notation-highlight-range'] {
+  .nhr-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .nhr-tag {
+    font-size: 9.5px;
+  }
+  .line {
+    display: inline-block;
+    width: 100%;
+  }
+  .highlighted {
+    background: #58a6ff2e;
+    box-shadow: inset 3px 0 #58a6ff;
+  }
+}

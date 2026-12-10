@@ -1,0 +1,14 @@
+/* Negative character counts from line end: the marked prefix of each line */
+[data-example='shiki/decoration-negative-character'] {
+  .dn-mark {
+    background: #a3be8c44;
+    box-shadow: 0 1px #a3be8c;
+  }
+  .dn-json {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .dn-json {
+    font-size: 9.5px;
+  }
+}

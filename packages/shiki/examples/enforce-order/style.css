@@ -1,0 +1,17 @@
+/* enforce: pre, post and normal: config line and the resulting run order */
+[data-example='shiki/enforce-order'] {
+  .eo-config {
+    color: var(--fg-2);
+    font: 11.5px ui-monospace, Menlo, monospace;
+  }
+  .eo-order {
+    color: #e0b04a;
+    font: 13px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .eo-config {
+    font-size: 9.5px;
+  }
+  .sh-card .eo-order {
+    font-size: 11px;
+  }
+}

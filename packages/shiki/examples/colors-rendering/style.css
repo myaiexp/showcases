@@ -1,0 +1,23 @@
+/* Colors rendering off: two labelled renders */
+[data-example='shiki/colors-rendering'] {
+  .cr-row {
+    display: grid;
+    gap: 10px;
+  }
+  .cr-row > div::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--fg-3);
+    font: 12px ui-monospace, Menlo, Consolas, monospace;
+  }
+  .sh-card .cr-row {
+    gap: 3px;
+  }
+  .sh-card .cr-row > div::before {
+    font-size: 8px;
+  }
+  .sh-card .cr-row pre.shiki {
+    font-size: 8px;
+    padding: 4px 6px;
+  }
+}

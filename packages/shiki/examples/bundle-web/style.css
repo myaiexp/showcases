@@ -1,0 +1,13 @@
+/* The web bundle: the hit or miss line */
+[data-example='shiki/bundle-web'] {
+  .bw-head {
+    font: 12.5px ui-monospace, Menlo, monospace;
+    color: #3fb950;
+  }
+  .bw-head[data-state='miss'] {
+    color: #f0883e;
+  }
+  .sh-card .bw-head {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,15 @@
+/* Word highlight limited to a number of lines: look of the classes the transformer adds */
+[data-example='shiki/notation-word-highlight-lines'] {
+  .nwhl-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .nwhl-tag {
+    font-size: 9.5px;
+  }
+  .highlighted-word {
+    background: #bb9af74d;
+    outline: 1px solid #bb9af7;
+    border-radius: 3px;
+  }
+}

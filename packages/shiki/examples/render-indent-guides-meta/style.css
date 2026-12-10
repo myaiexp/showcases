@@ -1,0 +1,22 @@
+/* Indent guides sized by the meta string: look of the classes the transformer adds */
+[data-example='shiki/render-indent-guides-meta'] {
+  .rigm-tag {
+    color: var(--fg-2);
+    font: 12px ui-monospace, Menlo, monospace;
+  }
+  .sh-card .rigm-tag {
+    font-size: 9.5px;
+  }
+  .indent {
+    display: inline-block;
+    position: relative;
+  }
+  .indent::before {
+    content: '';
+    position: absolute;
+    opacity: 0.35;
+    width: 1px;
+    height: 100%;
+    background-color: #58a6ff;
+  }
+}

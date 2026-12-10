@@ -446,3 +446,11 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   Viewshed, SunExposure and `Inspector.attach` outside `stage.own`, bare timers/rAF, listeners without a signal,
   `innerHTML`, and writes to page-wide state (CRS registry clears, `HttpConfiguration`/`Fetcher`, `ShaderChunk`).
   caxi needs `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` for WebGL.
+- Shiki (`shiki` 4.6.1 and its `@shikijs/*` companions): build on `packages/shiki/shared/stage.ts` (`createStage`;
+  traps in `shared/traps.md`) and put Shiki's HTML on the page with `stage.show(target, html)` (DOMPurify, never
+  innerHTML). The `codeToHtml`/`codeToTokens` shorthands share one page-wide highlighter: use them with bundled names
+  only, never dispose it or load custom themes and grammars into it; a highlighter an example creates is
+  `stage.own(await createHighlighter(…))`. Monaco examples are `export default shikiMonacoExample(import.meta.url, …)`
+  (`shared/monaco-example.ts`), each in its own iframe, because `shikiToMonaco` patches `monaco.editor` for the whole
+  window. `test/shiki-offline.test.ts` fails requests and URLs, bare timers/rAF, listeners without a signal,
+  innerHTML, highlighters outside `stage.own`, writes to the shorthand singleton and unframed Monaco use.

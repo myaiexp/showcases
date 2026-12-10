@@ -1,0 +1,12 @@
+/* Terminal build log: a fixed-height terminal that keeps the newest line in view */
+[data-example='shiki/terminal-log'] {
+  .tl-term pre.shiki {
+    height: 420px;
+    font-size: 13px;
+    border: 1px solid #ffffff1a;
+  }
+  .sh-card .tl-term pre.shiki {
+    height: 186px;
+    font-size: 9.5px;
+  }
+}

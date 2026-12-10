@@ -1,0 +1,35 @@
+/* postprocess edits the HTML string: the window chrome it wraps around the block */
+[data-example='shiki/hook-postprocess'] {
+  .hpp-window {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #ffffff22;
+  }
+  .hpp-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #ffffff14;
+    font-size: 11px;
+    color: var(--fg-2);
+  }
+  .hpp-bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .hpp-bar i:nth-child(2) {
+    background: #febc2e;
+  }
+  .hpp-bar i:nth-child(3) {
+    background: #28c840;
+  }
+  .hpp-bar span {
+    margin-left: 8px;
+  }
+  .hpp-window pre.shiki {
+    border-radius: 0;
+  }
+}
