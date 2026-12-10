@@ -5,6 +5,10 @@
 import Feature from 'ol/Feature';
 import { LineString, Point, Polygon } from 'ol/geom';
 import Extent from '@giro3d/giro3d/core/geographic/Extent.js';
+import type Instance from '@giro3d/giro3d/core/Instance.js';
+import ColorLayer from '@giro3d/giro3d/core/layer/ColorLayer.js';
+import Map from '@giro3d/giro3d/entities/Map.js';
+import StaticImageSource from '@giro3d/giro3d/sources/StaticImageSource.js';
 import { CRS } from './terrain.ts';
 
 /** The town: 1 km square around the origin of the CRS (metres). */
@@ -37,13 +41,13 @@ export function makeBuildings(seed = 5): Feature<Polygon>[] {
         out.push(footprint(x0, y0, size, size, 0, 'park', `Park ${i + 3}${j + 3}`));
         continue;
       }
-      const splits = rnd() < 0.5 ? 1 : 2;
+      const splits = rnd() < 0.5 ? 2 : 3;
       const w = size / splits;
       for (let a = 0; a < splits; a++) {
         for (let b = 0; b < splits; b++) {
           const kind: Kind = centre > 0.55 && rnd() < 0.45 ? 'tower' : centre > 0.3 ? 'office' : 'house';
-          const height = kind === 'tower' ? 70 + rnd() * 90 : kind === 'office' ? 24 + rnd() * 30 : 7 + rnd() * 8;
-          const inset = 5 + rnd() * 4;
+          const height = kind === 'tower' ? 55 + rnd() * 70 : kind === 'office' ? 18 + rnd() * 26 : 7 + rnd() * 8;
+          const inset = 4 + rnd() * 3;
           out.push(
             footprint(x0 + a * w + inset, y0 + b * w + inset, w - inset * 2, w - inset * 2, height, kind, `B${out.length + 1}`),
           );
@@ -136,3 +140,17 @@ export function paintTown(size = 1024): HTMLCanvasElement {
   g.stroke();
   return canvas;
 }
+
+/** Adds a flat Map of the town's painted ground to `instance` (sample data for the vector examples). */
+export function addTownGround(instance: Instance, size = 1024): Map {
+  const map = new Map({ extent: TOWN, backgroundColor: '#8aa270' });
+  void instance.add(map);
+  map.addLayer(new ColorLayer({ source: new StaticImageSource({ source: paintTown(size), extent: TOWN }) }));
+  return map;
+}
+
+/** A camera start for `stage.orbit`, looking at the town from the south. */
+export const TOWN_VIEW: { position: [number, number, number]; target: [number, number, number] } = {
+  position: [-380, -980, 640],
+  target: [0, 0, 20],
+};
