@@ -1,4 +1,4 @@
-// Hikers in the hills: a crowd crosses rolling terrain, leaving trails round the steep ridges
+// Hikers in the hills: a crowd crosses terrain, trails bending round ridges
 import * as THREE from 'three';
 import { DEFAULT_QUERY_FILTER, findRandomPoint } from 'navcat';
 import { crowd, generateSoloNavMesh } from 'navcat/blocks';

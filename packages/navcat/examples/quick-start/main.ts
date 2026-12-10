@@ -1,4 +1,4 @@
-// The README's quick start: raw positions and indices in, a navmesh and a path out
+// The README's quick start: raw positions and indices in, navmesh and path out
 import * as THREE from 'three';
 import { DEFAULT_QUERY_FILTER, findPath, type Vec3 } from 'navcat';
 import { generateSoloNavMesh, type SoloNavMeshInput, type SoloNavMeshOptions } from 'navcat/blocks';

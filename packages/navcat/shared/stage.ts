@@ -74,6 +74,27 @@ function free(obj: THREE.Object3D): void {
   });
 }
 
+/**
+ * navcat/three draws Boxes and Points primitives as InstancedMeshes with `vertexColors` on a
+ * geometry that has no colour attribute, which multiplies every instance colour by black; and its
+ * boxes are unlit, so a heightfield's columns read as one flat sheet. Instanced boxes get a lit
+ * material (instance colours kept, faces shaded by height); other instanced meshes lose
+ * vertexColors. The swapped material is freed with the helper (`drop` and cleanup free it).
+ */
+function legible(obj: THREE.Object3D): void {
+  obj.traverse((o) => {
+    if (!(o instanceof THREE.InstancedMesh) || o.geometry.getAttribute('color')) return;
+    const old = o.material as THREE.MeshBasicMaterial;
+    if (o.geometry instanceof THREE.BoxGeometry) {
+      o.material = new THREE.MeshLambertMaterial({ transparent: old.transparent, opacity: old.opacity });
+      old.dispose();
+    } else if (old.vertexColors) {
+      old.vertexColors = false;
+      old.needsUpdate = true;
+    }
+  });
+}
+
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
   const life = createLifecycle({ label: 'navcat', parent: ctx.signal });
@@ -197,6 +218,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return obj;
     },
     show(helper) {
+      legible(helper.object);
       scene.add(helper.object);
       owned.push(helper);
       return helper;
@@ -212,6 +234,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       const i = owned.indexOf(thing);
       if (i >= 0) owned.splice(i, 1);
       thing.dispose();
+      free(thing.object); // what legible() swapped in
     },
     own(thing) {
       if (life.disposed) thing.dispose();

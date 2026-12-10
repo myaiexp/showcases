@@ -1,4 +1,4 @@
-// Climbing the tower: a crowd tours three floors by ramps; one route drawn in 3D
+// Climbing the tower: a crowd tours three floors by ramps, one route drawn
 import type * as THREE from 'three';
 import { createFindNearestPolyResult, DEFAULT_QUERY_FILTER, findNearestPoly, findPath, type Vec3 } from 'navcat';
 import { crowd, generateSoloNavMesh } from 'navcat/blocks';

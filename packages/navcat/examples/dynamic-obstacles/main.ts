@@ -99,7 +99,7 @@ const mount: Mount = (el, ctx) => {
     if (goal.success) crowd.requestMoveTarget(people, id, goal.nodeRef, goal.position);
   };
   const bodies = new Map<string, THREE.Object3D>();
-  for (let i = 0; i < (stage.preview ? 12 : 20); i++) {
+  for (let i = 0; i < (stage.preview ? 8 : 20); i++) {
     const start = findRandomPoint(navMesh, DEFAULT_QUERY_FILTER, rand);
     const id = crowd.addAgent(people, navMesh, [...start.position], {
       radius: 0.3,
@@ -116,7 +116,7 @@ const mount: Mount = (el, ctx) => {
   }
 
   let rebuilt = 0;
-  stage.every(250, () => {
+  stage.every(stage.preview ? 500 : 250, () => {
     const dirty = new Set<string>();
     for (const c of crates) touched(c, dirty); // where the crates were
     placeCrates();

@@ -1,4 +1,4 @@
-// Winding order decides what is floor: clockwise triangles face down and never walk
+// Winding order decides what is floor: clockwise triangles face down
 import * as THREE from 'three';
 import { markWalkableTriangles } from 'navcat';
 import { generateSoloNavMesh } from 'navcat/blocks';

@@ -1,4 +1,4 @@
-// Sentries sweep fans of navmesh raycasts; walls cut their sight, and an intruder hides
+// Sentries sweep fans of navmesh raycasts; walls cut sight, an intruder hides
 import * as THREE from 'three';
 import {
   createFindNearestPolyResult,

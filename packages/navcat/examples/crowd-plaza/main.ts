@@ -38,7 +38,7 @@ const mount: Mount = (el, ctx) => {
 
   const people = crowd.create(0.4);
   const bodies = new Map<string, { body: ReturnType<typeof agentBody>; side: number }>();
-  const count = stage.preview ? 26 : 56;
+  const count = stage.preview ? 16 : 56;
   for (let i = 0; i < count; i++) {
     const side = i % 4;
     const id = crowd.addAgent(people, navMesh, sideTarget(side ^ 1), {

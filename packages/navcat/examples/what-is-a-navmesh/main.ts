@@ -1,4 +1,4 @@
-// What a navmesh is: level geometry, the walkable polygons over it, and their graph
+// What a navmesh is: level geometry, walkable polygons over it, their graph
 import { generateSoloNavMesh } from 'navcat/blocks';
 import {
   createNavMeshHelper,

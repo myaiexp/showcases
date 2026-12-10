@@ -418,7 +418,8 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   three.js meshes from `shared/levels*.ts` in light clay with `polygonOffset`, so the navmesh helper (which paints area 0 black)
   reads as dark walkable ground; examples pass `level.meshes` to `getPositionsAndIndices` themselves. Query, crowd and filter
   examples generate with `navOptions({...})` (`shared/options.ts`, the README's quick-start values); generation examples write
-  every option out. Show navcat/three helpers with `stage.show(create…Helper(...))` and swap them with `stage.drop`. Make query
+  every option out. Show navcat/three helpers with `stage.show(create…Helper(...))` (it also undoes navcat/three's black
+  Boxes and Points) and swap them with `stage.drop`. Make query
   filters with `createDefaultQueryFilter()`: `DEFAULT_QUERY_FILTER` is shared by every card. `test/navcat-offline.test.ts` fails
   requests, URLs, three.js loaders, a renderer or WebGL context outside the stage, helpers outside `stage.show`/`stage.own`,
   writes to the shared filters, bare timers/rAF, listeners without a signal, `innerHTML` and downloads outside a full-view button.

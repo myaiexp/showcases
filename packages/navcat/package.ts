@@ -16,7 +16,17 @@ export default definePackage({
   docsUrl: 'https://github.com/isaac-mason/navcat#readme',
   repo: 'https://github.com/isaac-mason/navcat',
   added: '2026-12-10',
-  lead: [],
+  // The Showcase opens on what navcat does best, strongest first.
+  lead: [
+    'crowd-plaza',
+    'dynamic-obstacles',
+    'maze-runner',
+    'mud-and-roads',
+    'sentry-sight',
+    'tower-climb',
+    'pipeline-tour',
+    'terrain-hikers',
+  ],
   // Showcase first, then the README's order: quick start and its options table, querying, crowds,
   // custom pathfinding, generation (presets, the deep dive, post-processing, areas and filters,
   // off-mesh connections), the advanced APIs, external and saved navmeshes, debug utilities, navcat/three.

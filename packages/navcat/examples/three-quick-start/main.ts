@@ -1,4 +1,4 @@
-// The README's navcat/three snippet: meshes in, navmesh helper, path spheres, search nodes
+// The README's navcat/three snippet: meshes in, helper, path spheres, search
 import * as THREE from 'three';
 import { DEFAULT_QUERY_FILTER, findPath, type Vec3 } from 'navcat';
 import { generateSoloNavMesh, type SoloNavMeshInput, type SoloNavMeshOptions } from 'navcat/blocks';
