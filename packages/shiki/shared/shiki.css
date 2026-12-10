@@ -1,0 +1,70 @@
+/* Shared Shiki chrome: scene, panes, caption, and the base look of Shiki's <pre class="shiki"> */
+.sh-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.sh-card {
+  height: 100%;
+  gap: 0;
+  overflow: hidden;
+}
+.sh-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.sh-hint {
+  color: var(--fg-3);
+  font-size: 13px;
+}
+.sh-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.sh-card .sh-scene {
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  gap: 4px;
+  overflow: hidden;
+}
+.sh-caption {
+  color: var(--fg-2);
+  font-size: 13px;
+  min-height: 1.4em;
+}
+.sh-card .sh-caption {
+  display: none;
+}
+.sh-pane {
+  position: relative;
+  min-width: 0;
+}
+
+/* Shiki writes colours inline; this only sets the box and the type. */
+.sh-scene pre.shiki {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow: auto;
+  font: 13.5px/1.55 ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  tab-size: 2;
+}
+.sh-scene pre.shiki code {
+  font: inherit;
+}
+.sh-card .sh-scene pre.shiki {
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  overflow: hidden;
+}

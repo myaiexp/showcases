@@ -1,0 +1,442 @@
+{
+  "fetched": "2026-12-10T06:01:06.850Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/shikijs/shiki",
+      "ref": "v4.6.1",
+      "paths": [
+        "LICENSE",
+        "docs/**/*.md",
+        "!docs/play.md",
+        "!docs/public",
+        "packages/types/src",
+        "packages/transformers/src",
+        "packages/colorized-brackets/src",
+        "packages/stream/src",
+        "packages/magic-move/src",
+        "packages/monaco/src",
+        "packages/markdown-it/src",
+        "!packages/*/src/react/**",
+        "!packages/*/src/react.ts",
+        "!packages/*/src/vue/**",
+        "!packages/*/src/vue.ts",
+        "!packages/*/src/solid/**",
+        "!packages/*/src/solid.ts",
+        "!packages/*/src/svelte/**",
+        "!packages/*/src/svelte.ts"
+      ],
+      "commit": "9559fb4e7ede636cb6cf0918ad4958f321fa9e36"
+    }
+  ],
+  "files": {
+    "repo/docs/api.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/api.md",
+      "sha256": "c9da2d45f61dfebd6fa54eaa9130f623f1fe82c00ca18547ae56eda97b4a1268"
+    },
+    "repo/docs/blog/v2.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/blog/v2.md",
+      "sha256": "ac6129da54ecb5518861a29601aa5271c23cccef9ce0988340005ff7a26419cf"
+    },
+    "repo/docs/blog/v3.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/blog/v3.md",
+      "sha256": "ea29dd48870517830e2964d7bd5ae14cca9e216507d06c87ca9ffafc8bb800e4"
+    },
+    "repo/docs/blog/v4.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/blog/v4.md",
+      "sha256": "4cb0f0c6b4d6a9619dcb8552679bcd516d8671d954eb1dba1f6454c3d28e01b5"
+    },
+    "repo/docs/guide/best-performance.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/best-performance.md",
+      "sha256": "90fc2e99ec3fac9478a0af9ef3a30b071989ce334d4eea06266f493e89415809"
+    },
+    "repo/docs/guide/bundles.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/bundles.md",
+      "sha256": "871bbba16c93c39358d555ed488577585f6822055fff9e49ac173b3bf527e4e9"
+    },
+    "repo/docs/guide/compat.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/compat.md",
+      "sha256": "e4aeb8f644f4d7c5a2ddf1996bbc1834f5b572b9212524d7b5f19396cc775354"
+    },
+    "repo/docs/guide/decorations.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/decorations.md",
+      "sha256": "b1146747d8cebfaab7dba3dba641d8c29ddb5007f3c2dda760db5609a488a7af"
+    },
+    "repo/docs/guide/dual-themes.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/dual-themes.md",
+      "sha256": "46274eb50f7b1ef0ed044bf225ea1de529a0944f9c76e64fdbdab24e1f144e72"
+    },
+    "repo/docs/guide/grammar-state.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/grammar-state.md",
+      "sha256": "5ad41b5c826d7c32ff019c70fa20a3b741fe1a3a5095ae5e40df6ad83e5945b2"
+    },
+    "repo/docs/guide/index.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/index.md",
+      "sha256": "0b41ff16572dc86f6b24cb6daf5d7283428e970ef9b41d17e3381c6fd56cb152"
+    },
+    "repo/docs/guide/install.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/install.md",
+      "sha256": "9a8d236f693eee0c690e9b6909bf30faad5fa84045d730faa955f3cc73478db9"
+    },
+    "repo/docs/guide/load-lang.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/load-lang.md",
+      "sha256": "755454eab92808a2f270e4ed18d66c30e752d851ea4570082606b019cdb9b4ed"
+    },
+    "repo/docs/guide/load-theme.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/load-theme.md",
+      "sha256": "05dc1f1be5e72e44cb4914c6eaf998c39a20fc936d168b1cc2e742c631b6cbed"
+    },
+    "repo/docs/guide/migrate.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/migrate.md",
+      "sha256": "89a7ae280c725d60fc47de20d4b32dda5736c65c5dbbcc481e05ee99774c711b"
+    },
+    "repo/docs/guide/regex-engines.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/regex-engines.md",
+      "sha256": "f8295d163aaf88c71ba2b7da1e1dda1fa7167a04fccd339c4fc22d6203fb680e"
+    },
+    "repo/docs/guide/shorthands.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/shorthands.md",
+      "sha256": "baf474a0c40c138f11b69a2fdd133e7dc2953aaeb83a03408c77b62df74e433d"
+    },
+    "repo/docs/guide/sync-usage.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/sync-usage.md",
+      "sha256": "58a3e39574eaaed77d50f951d2da352de474acea3c23a8f51b3789d2e1f3328e"
+    },
+    "repo/docs/guide/theme-colors.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/theme-colors.md",
+      "sha256": "eb99e35bba850264d61720ef469c762cee35357d8fe91426c93db0ab7d45c7a4"
+    },
+    "repo/docs/guide/transformers.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/guide/transformers.md",
+      "sha256": "d8fe112817cd51cc23bbd74b0b5e7a32e794f4ad68529a0a9fcab3b8e9ecfe93"
+    },
+    "repo/docs/index.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/index.md",
+      "sha256": "460892f69f4ca228920a5f6106bea4baa2f70d37e35b5f1ff8345a900e703379"
+    },
+    "repo/docs/languages.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/languages.md",
+      "sha256": "63587c06d77a366d62b112dc7296348794f3b51f44bbb2dc260cd64c3d4261d9"
+    },
+    "repo/docs/packages/astro.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/astro.md",
+      "sha256": "922bfc6a99b299945ac30f385672ff884299872ebe4016e75d393b3c9b94cd56"
+    },
+    "repo/docs/packages/cli.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/cli.md",
+      "sha256": "83a7e377a431b45fff1da18b0416036d361431daacc159e21358d2756e44f02b"
+    },
+    "repo/docs/packages/codegen.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/codegen.md",
+      "sha256": "9e52a223bebb57ed424e238153152791ca75d489582c277ece8f3414aeac1e02"
+    },
+    "repo/docs/packages/colorized-brackets.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/colorized-brackets.md",
+      "sha256": "a9a43987880484797b1b491c081c5038f9f056862aac1befff87c40c3d60c5f8"
+    },
+    "repo/docs/packages/magic-move.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/magic-move.md",
+      "sha256": "511616cff7a4114188971fa4ccb67d05cdef69dd7ff9ef38ec9ea9227795b61b"
+    },
+    "repo/docs/packages/markdown-exit.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/markdown-exit.md",
+      "sha256": "505b5853ae4a0d3a1a5309023e37cbd121e6665a599c1f3cd69b6d01aaf999e6"
+    },
+    "repo/docs/packages/markdown-it.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/markdown-it.md",
+      "sha256": "7cefa55a087a320e58b397672ca80255423e25696b515c557344e46e8a7d209d"
+    },
+    "repo/docs/packages/monaco.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/monaco.md",
+      "sha256": "c7b699ea6b3be3dcc0af8566005eb3a29e6d76b4439894b230635019ea12f1db"
+    },
+    "repo/docs/packages/next.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/next.md",
+      "sha256": "ad17d4976f1f2f8fe7d89168c5be80c28434d7435b0af8697f9b5966eb182523"
+    },
+    "repo/docs/packages/nuxt.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/nuxt.md",
+      "sha256": "1332539af60a56cd02d34cdf86ab4ba4dc70b68cd39424154f874fa061bf21c2"
+    },
+    "repo/docs/packages/rehype.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/rehype.md",
+      "sha256": "4b1b5b91e520b60f335ebbbc939564ce0790dafc5a0b40425def50e9ecc4f80e"
+    },
+    "repo/docs/packages/stream.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/stream.md",
+      "sha256": "dc715aa6ee55e555bb2a4e2a77f1965faf129fe6246cf2a7255219797d381d5e"
+    },
+    "repo/docs/packages/transformers.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/transformers.md",
+      "sha256": "b253a9639fa7ac70ffecbdf35bbf97df1292c1a08ffed1461ec232bb0af50363"
+    },
+    "repo/docs/packages/twoslash.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/twoslash.md",
+      "sha256": "db54e6273bf78538dc4d4a49d885aadfa7caf035a71f2609c21610a138372abb"
+    },
+    "repo/docs/packages/vitepress.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/packages/vitepress.md",
+      "sha256": "6b248bbd6ffbc31e33bf47fd29e7c92e31728d21ee89f7f97e70e135cb835851"
+    },
+    "repo/docs/references/engine-js-compat.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/references/engine-js-compat.md",
+      "sha256": "df7e033b76843d130bf64f40765139c776abd4a42bb6d56eb28420fd5b975304"
+    },
+    "repo/docs/themes.md": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/docs/themes.md",
+      "sha256": "56ef96e9bcd3ff5bbfc956c3f1643ccc1a21f47fddfb6b2e8e70eb81c939c054"
+    },
+    "repo/LICENSE": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/LICENSE",
+      "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+    },
+    "repo/packages/colorized-brackets/src/colorizeBracketTokens.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/colorized-brackets/src/colorizeBracketTokens.ts",
+      "sha256": "c00b3d80302186348d0b25db1815f3ded274a4d09b03f14b965c86bfb72a3494"
+    },
+    "repo/packages/colorized-brackets/src/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/colorized-brackets/src/index.ts",
+      "sha256": "b4b29e153d753deef04a522d81912411bca25c67bd66fe447e0ed9fbb88417e1"
+    },
+    "repo/packages/colorized-brackets/src/splitBracketTokens.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/colorized-brackets/src/splitBracketTokens.ts",
+      "sha256": "87fd78dbe0fbe08f17801b7faa8abebc6206f1bbf92956b44e1b88575b95d98f"
+    },
+    "repo/packages/colorized-brackets/src/types.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/colorized-brackets/src/types.ts",
+      "sha256": "9a3275da25805dbda6282acec734f60745de1bf7c59522c9114efb1a8cf71d5d"
+    },
+    "repo/packages/colorized-brackets/src/utils.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/colorized-brackets/src/utils.ts",
+      "sha256": "e1b60e86a47db9b9a9d5d0cdb5d72506f9204b97f2b469771e26c55639e751e8"
+    },
+    "repo/packages/magic-move/src/core.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/core.ts",
+      "sha256": "6c38da389d3dec718bcff9b62436407051d3b45be134ff33877f00ef5b4e48e3"
+    },
+    "repo/packages/magic-move/src/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/index.ts",
+      "sha256": "1d355cf3fdb26c714bb9338776c98e65c352cd3c57b7200ee5a1f83b05df37dc"
+    },
+    "repo/packages/magic-move/src/renderer.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/renderer.ts",
+      "sha256": "057af025f4114054b5eb3a9a06126229ece9bafcfd8964c317815c3b281427dd"
+    },
+    "repo/packages/magic-move/src/style.css": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/style.css",
+      "sha256": "4d5ff876582d2bf5e74d10dae0c25f03aa3aaf31d45874faf75af3961945ac1a"
+    },
+    "repo/packages/magic-move/src/types.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/types.ts",
+      "sha256": "5ca4d33abaa24b8a90402a1fc06b67f78f3f9b4d4c021d776d6e96b0fd2c3ba8"
+    },
+    "repo/packages/magic-move/src/web-component.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/web-component.ts",
+      "sha256": "f309e4f63ce6e63ee6d52eaf3ce734cf927d41caeb9367242f5340b064269d93"
+    },
+    "repo/packages/magic-move/src/web-component/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/web-component/index.ts",
+      "sha256": "8a18b70c5bc14b4304fb600d1a8a08682fcb36c3cc6e80e869794a62d97705c1"
+    },
+    "repo/packages/magic-move/src/web-component/ShikiMagicMove.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/web-component/ShikiMagicMove.ts",
+      "sha256": "f568d44209df2bdfc1aa3fabebc76037380cc5dac387b3653fa4fc4331d70105"
+    },
+    "repo/packages/magic-move/src/web-component/ShikiMagicMovePrecompiled.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/web-component/ShikiMagicMovePrecompiled.ts",
+      "sha256": "85589ce44b47b5f0ce0de74a0e0700440bef73f561e6d39f8a49bd4257132ff5"
+    },
+    "repo/packages/magic-move/src/web-component/ShikiMagicMoveRenderer.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/web-component/ShikiMagicMoveRenderer.ts",
+      "sha256": "234de50c52157c17de3682f92a1d7a49af43cf27e8c53ff7aa4cf01d263c451b"
+    },
+    "repo/packages/magic-move/src/web-component/type-augment.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/magic-move/src/web-component/type-augment.ts",
+      "sha256": "2d069ad1f76c9d581ca3bcd53755aea96281c37ab9f23a10a90a082165b2129e"
+    },
+    "repo/packages/markdown-it/src/async.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/markdown-it/src/async.ts",
+      "sha256": "66c1f0c963e0d4ece115828b6ec2ecdface974649aea983437e9df7aafe781f9"
+    },
+    "repo/packages/markdown-it/src/common.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/markdown-it/src/common.ts",
+      "sha256": "6bfda7414470ca0cb2035974a45f6a180ac6701acb9dc0e3effdb47fc5cad548"
+    },
+    "repo/packages/markdown-it/src/core.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/markdown-it/src/core.ts",
+      "sha256": "70634c58bd04837f49a68bc04db5518e11571d252770166303ec415e7c1dd4a5"
+    },
+    "repo/packages/markdown-it/src/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/markdown-it/src/index.ts",
+      "sha256": "3b660aac61c01e9bed92cc793e3f3708a9de7a610c93f26c9a19508ccc3d510d"
+    },
+    "repo/packages/monaco/src/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/monaco/src/index.ts",
+      "sha256": "49cb5ffcb38cae287bd2ec2df038146098cbf1fc7c5095ead8381e4ee105acde"
+    },
+    "repo/packages/monaco/src/tokenizer.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/monaco/src/tokenizer.ts",
+      "sha256": "4629e97abe38892dc869e4f6aedc49248f1351d5792c46eed079b6671659d313"
+    },
+    "repo/packages/monaco/src/types.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/monaco/src/types.ts",
+      "sha256": "1924cc06b93afa05f2f29bebf5974dad88f20120ae1ab1f13684c8ad5dc2e0c6"
+    },
+    "repo/packages/monaco/src/utils.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/monaco/src/utils.ts",
+      "sha256": "c92f19e3da8e18491d2819c1b6702b80e9fd488d9c8e53e855cacd2f8ef21622"
+    },
+    "repo/packages/stream/src/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/stream/src/index.ts",
+      "sha256": "c52a6859f784e6434ce583badc520303ed14669aad369b82f16a35a9e19e1fa2"
+    },
+    "repo/packages/stream/src/stream.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/stream/src/stream.ts",
+      "sha256": "ec4045157cecb84f2f3f39cbd7929a9a7aab8db8bb8018c5e327f1cea6fe3d2e"
+    },
+    "repo/packages/stream/src/tokenizer.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/stream/src/tokenizer.ts",
+      "sha256": "450edc9ac8d5c7419fa20cb4303dacdcd8f62876da3960f6e1b6ff105aa097be"
+    },
+    "repo/packages/stream/src/types.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/stream/src/types.ts",
+      "sha256": "211fa321cf983101a4b7a77f047147fb9a23a078c590309b8d17bdd4d208fee4"
+    },
+    "repo/packages/transformers/src/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/index.ts",
+      "sha256": "602f1400bce1a032c1596f8114c7945cc0cc7e0e45fb8ce696bc6180c9b8f4a2"
+    },
+    "repo/packages/transformers/src/shared/highlight-word.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/shared/highlight-word.ts",
+      "sha256": "cae30d1ac43528908a5009a0dff7f0f40a128f64222d47ecd1240fb502e8262f"
+    },
+    "repo/packages/transformers/src/shared/notation-transformer.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/shared/notation-transformer.ts",
+      "sha256": "36f94793b8beba3c3e19e6c6a648bd959b0e249de35b9d672d1bc7d867990182"
+    },
+    "repo/packages/transformers/src/shared/parse-comments.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/shared/parse-comments.ts",
+      "sha256": "5f2270d56b2647637551a02a4a78f7e2bef4f597b79cca81be7ad558cb23ed19"
+    },
+    "repo/packages/transformers/src/shared/utils.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/shared/utils.ts",
+      "sha256": "6f267190e1c05e52a53aff62871c57a1758be75355872f2a4a63d8b22aef6b15"
+    },
+    "repo/packages/transformers/src/transformers/compact-line-options.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/compact-line-options.ts",
+      "sha256": "e3313afbbb9eaba8545003f696c8a9d0f2d6535f990f15e85ab49edd41f90228"
+    },
+    "repo/packages/transformers/src/transformers/meta-highlight-word.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/meta-highlight-word.ts",
+      "sha256": "0df712e5bcd30499fc60c8591361a25b06dd0be676fb5b6a2a782d6292ec31ea"
+    },
+    "repo/packages/transformers/src/transformers/meta-highlight.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/meta-highlight.ts",
+      "sha256": "6ffc249280a135d33483741da73159e911e7aa5e15769106a46dd87e7a97f0c7"
+    },
+    "repo/packages/transformers/src/transformers/notation-diff.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/notation-diff.ts",
+      "sha256": "9e47009c9a52e091f02c73eb25a48556960699b9e9025cfb8a02733a8cf6b632"
+    },
+    "repo/packages/transformers/src/transformers/notation-error-level.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/notation-error-level.ts",
+      "sha256": "6eb4be6f51df7c24cdab5ef1296b7b5fc2530e1adc54753c1860f5153c67e7d8"
+    },
+    "repo/packages/transformers/src/transformers/notation-focus.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/notation-focus.ts",
+      "sha256": "7ef216d6ec964c7f4faee4f79967c0cce6148f97cf52853bfa08fcadcf3bc8fa"
+    },
+    "repo/packages/transformers/src/transformers/notation-highlight-word.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/notation-highlight-word.ts",
+      "sha256": "ae89d5526367a714ef11b8bae1a0328a2553803a18112581b02cd1236296aafc"
+    },
+    "repo/packages/transformers/src/transformers/notation-highlight.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/notation-highlight.ts",
+      "sha256": "80427478133d9578bd16e1021bfb9a677a989d7dc3e4a9fc5b67e8a04f39a48a"
+    },
+    "repo/packages/transformers/src/transformers/notation-map.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/notation-map.ts",
+      "sha256": "56d2631d40b1a334a5a0e480b0a941195241bc6a5654d264ba932d9e6d982c9f"
+    },
+    "repo/packages/transformers/src/transformers/remove-comments.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/remove-comments.ts",
+      "sha256": "d8c64d7718c6d3162c089a9e910a95146b83ed1b77579288b200c5462fa45e61"
+    },
+    "repo/packages/transformers/src/transformers/remove-line-breaks.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/remove-line-breaks.ts",
+      "sha256": "d961e77af0670cb3f2736b4b930db00be9e85daae785e39b93cdebdb550c3536"
+    },
+    "repo/packages/transformers/src/transformers/remove-notation-escape.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/remove-notation-escape.ts",
+      "sha256": "3e56a3f059c95466bb56e3cf94e5f678447768b799b26db91c6ce28208c33d3d"
+    },
+    "repo/packages/transformers/src/transformers/render-indent-guides.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/render-indent-guides.ts",
+      "sha256": "a1e20de26243b322e8bc6a1d1feeae4a5715dfb9d69a02dc383fcea3aa2e3e51"
+    },
+    "repo/packages/transformers/src/transformers/render-line-number.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/render-line-number.ts",
+      "sha256": "27e710a2e6c863574bed9bdda9f3d06309f6ae905b4b2eb6c7a5c3925a3c99aa"
+    },
+    "repo/packages/transformers/src/transformers/render-whitespace.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/render-whitespace.ts",
+      "sha256": "b7a52dfc021dcdb5e6e9d310289ca1e28fabf3b6fde397d834bfab32af46622e"
+    },
+    "repo/packages/transformers/src/transformers/style-to-class.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/transformers/src/transformers/style-to-class.ts",
+      "sha256": "cd5478e0ef99cd58c98fd2109eca5c92b019bf84f01d3e078996daa486ea1873"
+    },
+    "repo/packages/types/src/bundle-factory.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/bundle-factory.ts",
+      "sha256": "b7109c592d82d1a58e03ecfa267bbd833fdde117ee7fd7158415eb0ade86203f"
+    },
+    "repo/packages/types/src/decorations.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/decorations.ts",
+      "sha256": "18eb347789e77a78ca029431ddc98808388e6814d17fac39cb3fca06d881c6d3"
+    },
+    "repo/packages/types/src/engines.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/engines.ts",
+      "sha256": "485992fba39bf35133f788dd90365ff64986b12a2df7cf36eb222ec7e07628c4"
+    },
+    "repo/packages/types/src/error.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/error.ts",
+      "sha256": "495e18ddf252f53be076fc9fbbef5ebc8c64d24fd2a3692e749de3a35ed039e3"
+    },
+    "repo/packages/types/src/highlighter.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/highlighter.ts",
+      "sha256": "acc4821b868f05fc45e2b39bd7d2fd09c733c84495567005a35591b18ecfefe8"
+    },
+    "repo/packages/types/src/index.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/index.ts",
+      "sha256": "f552e5fbff2b97ee3b7241bcc8e7bcd2365060589e80229aca244b2637bee0f4"
+    },
+    "repo/packages/types/src/langs.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/langs.ts",
+      "sha256": "3c4d18fe2105f4140bfc3cb249a00334ff976b6d3e11363730d274ce76474e1c"
+    },
+    "repo/packages/types/src/options.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/options.ts",
+      "sha256": "308c775ed78418ad20fdd0aba91723cf30da2c21985f3f46e264de99b0920f61"
+    },
+    "repo/packages/types/src/textmate.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/textmate.ts",
+      "sha256": "8aecaebc034e16a4fa2f0c18d74fca1e538758a5340b8b9c771ccfc2bbe121d1"
+    },
+    "repo/packages/types/src/themes.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/themes.ts",
+      "sha256": "8583ee043e5d95fcd7a60d211d0a222bcc863355abb841384f665784ea661fa8"
+    },
+    "repo/packages/types/src/tokens.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/tokens.ts",
+      "sha256": "231decb1e0812ac9ca4395bbb9209ad4c539f335b6bfe71f63c006ca2c4f4cbd"
+    },
+    "repo/packages/types/src/transformers.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/transformers.ts",
+      "sha256": "6630efa1aefd85dee466fac48a8f3c2c4cb08468b7858dad1bc04e002f3dcf7f"
+    },
+    "repo/packages/types/src/utils.ts": {
+      "url": "https://github.com/shikijs/shiki/blob/9559fb4e7ede636cb6cf0918ad4958f321fa9e36/packages/types/src/utils.ts",
+      "sha256": "6821f56d4dd3b174e07cc33c77d9ce2da38f5f9ad2261bd792f497e17b4b2c72"
+    }
+  }
+}

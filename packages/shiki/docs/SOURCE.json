@@ -1,0 +1,32 @@
+{
+  "license": "MIT (shiki repo LICENSE). The docs are the shiki.style source (docs/**/*.md: guide, API, package pages, references, the v2-v4 release posts) and the src/ of the companion packages whose TSDoc the package pages lean on (transformers, colorized-brackets, stream, magic-move, monaco, markdown-it) plus packages/types (the option interfaces), at tag v4.6.1. The playground page, docs/public and the framework renderers inside magic-move and stream (React, Vue, Solid, Svelte) stay out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://github.com/shikijs/shiki",
+      "ref": "v4.6.1",
+      "paths": [
+        "LICENSE",
+        "docs/**/*.md",
+        "!docs/play.md",
+        "!docs/public",
+        "packages/types/src",
+        "packages/transformers/src",
+        "packages/colorized-brackets/src",
+        "packages/stream/src",
+        "packages/magic-move/src",
+        "packages/monaco/src",
+        "packages/markdown-it/src",
+        "!packages/*/src/react/**",
+        "!packages/*/src/react.ts",
+        "!packages/*/src/vue/**",
+        "!packages/*/src/vue.ts",
+        "!packages/*/src/solid/**",
+        "!packages/*/src/solid.ts",
+        "!packages/*/src/svelte/**",
+        "!packages/*/src/svelte.ts"
+      ]
+    }
+  ]
+}
