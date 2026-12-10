@@ -1,0 +1,6 @@
+/* markdown-it fences with one Shiki theme: styles, all nested under this example's own selector */
+[data-example='shiki/markdown-it-single-theme'] {
+  .box {
+    color: var(--fg-1);
+  }
+}

@@ -1,0 +1,17 @@
+/* markdown-it parseMetaString: the title bar drawn from the data-title attribute */
+[data-example='shiki/markdown-it-parse-meta-string'] {
+  .shiki[data-title]::before {
+    content: attr(data-title);
+    display: block;
+    margin: -12px -14px 8px;
+    padding: 4px 14px;
+    background: #ffffff14;
+    color: #aaa;
+    font-size: 12px;
+  }
+  .sh-card .shiki[data-title]::before {
+    margin: -7px -9px 5px;
+    padding: 2px 9px;
+    font-size: 9px;
+  }
+}

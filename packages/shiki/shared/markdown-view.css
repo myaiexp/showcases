@@ -1,0 +1,40 @@
+/* Markdown source beside the page markdown-it rendered from it */
+.sh-scene .mk-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.sh-scene .mk-src {
+  flex: 0 0 38%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--fg-2);
+  font: 12px/1.5 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sh-scene .mk-out {
+  flex: 1;
+  min-width: 0;
+}
+.sh-scene .mk-out h2,
+.sh-scene .mk-out p {
+  margin: 0 0 8px;
+}
+.sh-scene .mk-out a {
+  color: var(--accent, inherit);
+  text-decoration: underline;
+}
+.sh-card .sh-scene .mk-out {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.sh-card .sh-scene .mk-out h2 {
+  margin: 0 0 3px;
+  font-size: 12px;
+}
+.sh-card .sh-scene .mk-out p {
+  margin: 0 0 4px;
+}
