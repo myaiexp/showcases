@@ -1,4 +1,4 @@
-// Rush hour plaza: commuters stream between the four sides, steering round pillars and each other
+// Rush hour plaza: commuters cross sides, avoiding pillars and each other
 import { createFindNearestPolyResult, DEFAULT_QUERY_FILTER, findNearestPoly, type Vec3 } from 'navcat';
 import { crowd, generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
