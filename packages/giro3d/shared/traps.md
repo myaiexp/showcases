@@ -27,3 +27,4 @@ Read before building an example. Add to it when you hit a new one, newest last.
   out while Vite reloads, so run it twice.
 - **Integer point attributes need `gpuType = IntType`.** A scalar or classification attribute built as a plain `Uint8/Uint16BufferAttribute` makes the point shader fail (`Vertex shader input type does not match`, nothing drawn); set `attribute.gpuType = IntType` as Giro3D's own point sources do.
 - **Classification and colour-layer point modes render nothing under caxi's SwiftShader** (the point shader fails to link with an empty log; scalar and colour modes work). The calls follow the API docs; check these on a real GPU.
+- **`VideoSource` fed by a `canvas.captureStream()` `<video>` froze the page under SwiftShader**: every video frame calls `source.update()`, which repaints the layer, and the page never became responsive (blank full view). Not shipped, unverified on a real GPU.
