@@ -16,7 +16,8 @@ const mount: Mount = (el, ctx) => {
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#9fb8cc' }));
   const map = new Map({ extent: VALLEY, lighting: { enabled: true, hillshadeZenith: 45 } });
   instance.add(map);
-  map.addLayer(new ColorLayer({ source: new StaticImageSource({ source: aerial(ctx.preview), extent: VALLEY }) }));
+  // Colour layers are drawn over the elevation colour map, so this one is made see-through.
+  map.addLayer(new ColorLayer({ opacity: 0.55, source: new StaticImageSource({ source: aerial(ctx.preview), extent: VALLEY }) }));
 
   const colorMap = new ColorMap({ colors: ramp(RAMPS.heat), min: LAKE_LEVEL, max: PEAK, mode: ColorMapMode.Elevation });
   stage.own(colorMap);

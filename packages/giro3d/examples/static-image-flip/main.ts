@@ -26,7 +26,7 @@ function letters(): HTMLCanvasElement {
 }
 
 const mount: Mount = (el, ctx) => {
-  const stage = createStage(el, ctx, { hint: 'TOP should be at the north edge; flipY false puts it at the south edge' });
+  const stage = createStage(el, ctx, { hint: 'With flipY false a canvas texture reads the right way up; true turns it upside down' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#9fb8cc' }));
   const map = new Map({ extent: VALLEY, lighting: false, terrain: false });
   instance.add(map);
@@ -40,11 +40,11 @@ const mount: Mount = (el, ctx) => {
     map.addLayer(layer);
     stage.say(`StaticImageSource({ source: texture, flipY: ${flipY} })`);
   };
-  apply(true);
-  stage.toggle('flipY', { checked: true, onChange: apply });
-  if (ctx.preview) stage.every(2200, (i) => apply(i % 2 === 1));
+  apply(false);
+  stage.toggle('flipY', { checked: false, onChange: apply });
+  if (ctx.preview) stage.every(2200, (i) => apply(i % 2 === 0));
 
-  stage.orbit(instance, { ...VIEW.top, spin: 0 });
+  stage.orbit(instance, { ...VIEW.top, position: [0, -2000, 22000], spin: 0 });
   return stage.dispose;
 };
 

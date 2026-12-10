@@ -12,7 +12,7 @@ import { VALLEY } from '../../shared/a-valley.ts';
 import { Vector3 } from 'three';
 
 const mount: Mount = (el, ctx) => {
-  const stage = createStage(el, ctx, { hint: 'Drag and zoom yourself, or let Autopilot dive in and out; the counts below are read from Map.traverseTiles' });
+  const stage = createStage(el, ctx, { hint: 'Drag and zoom yourself, or leave Autopilot on to dive in and out; the counts below are read from Map.traverseTiles' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#0b1622' }));
   const map = new Map({
     extent: VALLEY,
@@ -36,8 +36,8 @@ const mount: Mount = (el, ctx) => {
 
   const ctl = stage.orbit(instance, { position: [-1500, -7000, 6500], target: [0, 0, 500], spin: 0 });
   const target = new Vector3(0, 0, 500);
-  let auto = ctx.preview;
-  stage.toggle('Autopilot', { checked: false, onChange: (on) => { auto = on; } });
+  let auto = true;
+  stage.toggle('Autopilot', { checked: true, onChange: (on) => { auto = on; } });
   stage.slider('subdivisionThreshold', { min: 0.5, max: 5, step: 0.1, value: 1.5, onInput: (v) => { map.subdivisionThreshold = v; instance.notifyChange(map); } });
   stage.toggle('Wireframe', { checked: false, onChange: (on) => { map.wireframe = on; instance.notifyChange(map); } });
 

@@ -12,7 +12,7 @@ import { CRS, HeightFunctionSource } from '../../shared/terrain.ts';
 import { VALLEY, VIEW, aerial } from '../../shared/a-valley.ts';
 
 const mount: Mount = (el, ctx) => {
-  const stage = createStage(el, ctx, { hint: 'A radar sweep is painted on a 256 pixel canvas ten times a second' });
+  const stage = createStage(el, ctx, { hint: 'A radar sweep is painted on a 256 pixel canvas every two seconds' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#9fb8cc' }));
   const map = new Map({ extent: VALLEY, lighting: { enabled: true, hillshadeZenith: 45 } });
   instance.add(map);
@@ -22,18 +22,24 @@ const mount: Mount = (el, ctx) => {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 256;
   const g = canvas.getContext('2d')!;
+  // A dark translucent screen, so the picture is not fully transparent, with a ring on it.
+  g.fillStyle = 'rgba(4, 22, 16, 0.45)';
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#7dffb2';
+  g.lineWidth = 6;
+  g.beginPath();
+  g.arc(128, 128, 100, 0, Math.PI * 2);
+  g.stroke();
   const texture = stage.own(new CanvasTexture(canvas));
   const source = new StaticImageSource({ source: texture, extent: VALLEY });
-  map.addLayer(new ColorLayer({ name: 'radar', source }));
+  map.addLayer(new ColorLayer({ name: 'radar', source, resolutionFactor: 1 / 4 }));
 
   let angle = 0;
-  stage.every(100, () => {
-    angle += 0.18;
-    // Fade the previous frame, then draw the sweep line.
-    g.globalCompositeOperation = 'destination-out';
-    g.fillStyle = 'rgba(0,0,0,0.12)';
+  stage.every(2000, () => {
+    angle += 0.9;
+    // Darken the previous frame so old sweeps fade, then draw the sweep line.
+    g.fillStyle = 'rgba(4, 22, 16, 0.25)';
     g.fillRect(0, 0, 256, 256);
-    g.globalCompositeOperation = 'source-over';
     g.strokeStyle = '#7dffb2';
     g.lineWidth = 5;
     g.beginPath();
