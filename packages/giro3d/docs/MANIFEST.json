@@ -1,0 +1,1304 @@
+{
+  "fetched": "2026-12-10T02:50:44.119Z",
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://gitlab.com/giro3d/giro3d",
+      "ref": "v3.0.0",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "CHANGELOG.md",
+        "ARCHITECTURE.md",
+        "apidoc/README.md",
+        "site/faq.ejs",
+        "src"
+      ],
+      "commit": "58795b40281e1c98791ad1a5997b4b2e46815731"
+    },
+    {
+      "kind": "pages",
+      "urls": [
+        "https://giro3d.org/tutorials/getting-started.html"
+      ]
+    }
+  ],
+  "files": {
+    "pages/giro3d-org/tutorials/getting-started.md": {
+      "url": "https://giro3d.org/tutorials/getting-started.html",
+      "sha256": "44c5aa883fc3abd87a2a84206d1888122f1f8120f89b0ae6cd4960f8ce619523"
+    },
+    "repo/apidoc/README.md": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/apidoc/README.md",
+      "sha256": "9d007ff52ee22b7a9796f8c4227c4289531330d6b18cbcb9ebb505cbedc310c5"
+    },
+    "repo/ARCHITECTURE.md": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/ARCHITECTURE.md",
+      "sha256": "7db7497e7349c57fc9e326786bde986bc99e3fb763176962d429ea4d0c80bca5"
+    },
+    "repo/CHANGELOG.md": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/CHANGELOG.md",
+      "sha256": "77e4ba983d9cc7f501d759b0838f9a22a977de6bdbe04d90cf0564e1c4412349"
+    },
+    "repo/LICENSE": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/LICENSE",
+      "sha256": "5bed78fc216e9ee7542ad587a273636dd421e4997b1b2cd970652de1d9355c78"
+    },
+    "repo/README.md": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/README.md",
+      "sha256": "80ad2b7b9032e1b1950dee0d645ad0a770b941786597f0a5066517a04230375c"
+    },
+    "repo/site/faq.ejs": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/site/faq.ejs",
+      "sha256": "afe9dc46589b70c00ce7943177e375334e5c41db733f579f7ddc4c3194c34d27"
+    },
+    "repo/src/controls/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/controls/api.json",
+      "sha256": "1802b89bad6e32be7be5bdafa73c5bf8053b137d0b741b02c984ef7dfa0a3e79"
+    },
+    "repo/src/controls/FirstPersonControls.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/controls/FirstPersonControls.ts",
+      "sha256": "3f2bf33617cd0cf55817f7d57b6f7783391862e607906a4c3a634d657f47b7a8"
+    },
+    "repo/src/controls/GlobeControls.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/controls/GlobeControls.ts",
+      "sha256": "f89e8551d4eddbfe90e29ae02fff959649f17e7f3d3da471cc2f9d0eed700c31"
+    },
+    "repo/src/core/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/api.json",
+      "sha256": "64f8422a827b985471da97f66654052eb81e56af4508ed01e63e4057cb11da4d"
+    },
+    "repo/src/core/Cache.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Cache.ts",
+      "sha256": "2d763ededf768810f4b65d52f46d071dbf512728f9793616b5f8b7086c1cff15"
+    },
+    "repo/src/core/ColorimetryOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ColorimetryOptions.ts",
+      "sha256": "08296e4cd096b162348ca7a9a7e7568c0021da210e7efb70bbc111a9baa72cac"
+    },
+    "repo/src/core/ColorMap.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ColorMap.ts",
+      "sha256": "971b840670613c579c292cb05107f1eabd86b433d079e31245607179b610be33"
+    },
+    "repo/src/core/ColorMapMode.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ColorMapMode.ts",
+      "sha256": "7a87cdbc5827af3bcf231825d8e18cbb3cd2162b614a5744d5a1c358820bd993"
+    },
+    "repo/src/core/Context.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Context.ts",
+      "sha256": "3e69a501e310e0ae23c2490bae0059037a2c34aa57ec88ed2e9a57fd147717c0"
+    },
+    "repo/src/core/ContourLineOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ContourLineOptions.ts",
+      "sha256": "1b559e5ebdbbeed9773c81547aeeb0ef1be71f22b24d3e8bad6119bb2b3cf3e5"
+    },
+    "repo/src/core/Disposable.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Disposable.ts",
+      "sha256": "2bdad6dc35ee4bff68324a0ab38101a43fc30b730178cf3c8ac6379fb6868bd9"
+    },
+    "repo/src/core/ElevationProvider.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ElevationProvider.ts",
+      "sha256": "75d14533d6c9bbb7ca773dc0d79113307f5769036423a226f2d6c8fc30f7362b"
+    },
+    "repo/src/core/ElevationRange.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ElevationRange.ts",
+      "sha256": "3dc4e13c15a6ddc6f622cdc3f1b278e4cac21a02137733f6d7adc5a542f8e60d"
+    },
+    "repo/src/core/ElevationSample.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ElevationSample.ts",
+      "sha256": "5f633b9f69a58669ab84ecd7c5d70667c4ea7bdc068472a78c44efcb9395c4d6"
+    },
+    "repo/src/core/FeatureTypes.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/FeatureTypes.ts",
+      "sha256": "92f2413dad202769e191d015b653ff7b8a3ed7fa4131de754d5209855721f565"
+    },
+    "repo/src/core/geographic/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/api.json",
+      "sha256": "cdbb06605e0eb70439eb3e69f07e301281f18b312323467f8f3d6b39928cdc9a"
+    },
+    "repo/src/core/geographic/Coordinates.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/Coordinates.ts",
+      "sha256": "2f364196b1372590b22b74ea73cdbb8b6c45ce3027498dc208d2343330895d4d"
+    },
+    "repo/src/core/geographic/CoordinateSystem.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/CoordinateSystem.ts",
+      "sha256": "c9f422a41b5ee827c22fcb32006431586e077175c19d7b27e11eabbf27ab2f20"
+    },
+    "repo/src/core/geographic/Ellipsoid.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/Ellipsoid.ts",
+      "sha256": "78222bd9ed98c24e74a4da40baf8248d0f0742be0412aa04719b8cc0293e50a2"
+    },
+    "repo/src/core/geographic/Extent.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/Extent.ts",
+      "sha256": "58f94f408c125a55344f530fdd862e052cc790e0c93cd8e0b9170c19cfab5657"
+    },
+    "repo/src/core/geographic/ProjectionCache.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/ProjectionCache.ts",
+      "sha256": "9d2815edf87317b6e0e846e1ef65629396ebbd5d1ecbbae346ee67ceeeaace18"
+    },
+    "repo/src/core/geographic/SRID.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/SRID.ts",
+      "sha256": "9b17711cdac08a836312342ba4672c970ece55009dcef39ab7a9055b3008a42d"
+    },
+    "repo/src/core/geographic/Sun.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/Sun.ts",
+      "sha256": "cf30bf17da2e24f997d1c8c92c2a26cfd7cfa0d7275e49cc071508070a8451bb"
+    },
+    "repo/src/core/geographic/Unit.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/geographic/Unit.ts",
+      "sha256": "fdcb0762e5d9d03cd5342ea8f534fb74df175ddf19fa8cb16345c0f1d4da12f1"
+    },
+    "repo/src/core/GetElevationOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/GetElevationOptions.ts",
+      "sha256": "ac9318ee87b4254dd302ebff8d70b046665bf236b99a4c79683f13b68e2cc29a"
+    },
+    "repo/src/core/GetElevationResult.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/GetElevationResult.ts",
+      "sha256": "586534c8b7ca6aad200eebc76f371c835355f39fea3772ee5f9683f48b0aa8e6"
+    },
+    "repo/src/core/GraticuleOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/GraticuleOptions.ts",
+      "sha256": "00fc4e007af3b27970bbd012c5b40533fcd95de325ac6baff5eb0bf02b870609"
+    },
+    "repo/src/core/HasDefaultPointOfView.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/HasDefaultPointOfView.ts",
+      "sha256": "bb78ce0cab97b56e8aa42d2585c735284d7792330498f7d1a2dfdc5d4046d779"
+    },
+    "repo/src/core/HeadingPitchRoll.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/HeadingPitchRoll.ts",
+      "sha256": "cfa8ce2041ff96dd9bf49ed3ffe1cf748acd2ea6450a3a4a84ee90a612814b91"
+    },
+    "repo/src/core/HeightMap.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/HeightMap.ts",
+      "sha256": "f08224383708ce476af7ed570bea51008ac70c87aab168549eb6e459d40b81b5"
+    },
+    "repo/src/core/Instance.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Instance.ts",
+      "sha256": "3fc73178a8bf61a7f1c5b0b39b9e6fa57a9af8412d40f8d4ff4b9cd56dc9ef14"
+    },
+    "repo/src/core/InstanceBase.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/InstanceBase.ts",
+      "sha256": "5e1eafe75058ccc56d2cd7357315daba38098d5b3b27c89c356661c2166967c4"
+    },
+    "repo/src/core/layer/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/api.json",
+      "sha256": "5a68d87fcbaf22e58ab5e99032324818d7847ba7e9627bb710ef2497b90bc9f7"
+    },
+    "repo/src/core/layer/BlendingMode.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/BlendingMode.ts",
+      "sha256": "f53a62c6607d8db115cac3d0a3c8c3241b32f30bb0d1bd721070a2bbc400334f"
+    },
+    "repo/src/core/layer/ColorLayer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/ColorLayer.ts",
+      "sha256": "d9760aaf81d24cfa5598350e3de3b0c2cd45ec324c7b9d7b56038c66304b028d"
+    },
+    "repo/src/core/layer/ElevationLayer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/ElevationLayer.ts",
+      "sha256": "887ac19dd5dc77e3db54eec5abac02ca01bc03d01155fd50faa09bcca83e1a7c"
+    },
+    "repo/src/core/layer/HasLayers.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/HasLayers.ts",
+      "sha256": "61866e5d13c77de28a93190ad80d46a66b44740ba9eea11d0e24f9239541020e"
+    },
+    "repo/src/core/layer/Interpretation.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/Interpretation.ts",
+      "sha256": "4afb847c372148a2fa4d00b9711fc4a3786d81c54632b93f14e9708aeee1d6d5"
+    },
+    "repo/src/core/layer/Layer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/Layer.ts",
+      "sha256": "f35c22b431f029f5ef76a0d8a644f7e0189d2d30ee0c83fa63ae787a04d6f8be"
+    },
+    "repo/src/core/layer/LayerComposer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/LayerComposer.ts",
+      "sha256": "0d07194edf93800c48e8b250cb2daab9d1c61d7257a631c7aff96458167eb20d"
+    },
+    "repo/src/core/layer/LayerUpdateState.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/LayerUpdateState.ts",
+      "sha256": "ff81032d313c4c8ebb96ca734d5c2a1b739ba8749d0ceeeac8f955bb845ab12f"
+    },
+    "repo/src/core/layer/MaskLayer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/MaskLayer.ts",
+      "sha256": "faa96c89388a7d8a3154a61b77c0842a03227b20caf46ad5f15a2cb8805b69ac"
+    },
+    "repo/src/core/layer/NoDataOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/layer/NoDataOptions.ts",
+      "sha256": "ea5ede66d316e537d9d3ea0ad1e7947a4aecaec2fb4912a7e37bac161a11c77a"
+    },
+    "repo/src/core/MainLoop.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/MainLoop.ts",
+      "sha256": "9b5a6e2b1669a144d22ed4db51901f8c185bccd82b1b4062ae4f4ade9d1e6618"
+    },
+    "repo/src/core/MemoryUsage.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/MemoryUsage.ts",
+      "sha256": "0e142af818136cf4dcbbd806f49439d47b0c5df069741f4d822d1593d93d180f"
+    },
+    "repo/src/core/Octree.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Octree.ts",
+      "sha256": "bb26610498cf397d3dcd075a277df0407cf35265e3679fc46dc69043eafa4a07"
+    },
+    "repo/src/core/OffscreenInstance.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/OffscreenInstance.ts",
+      "sha256": "f56d3f5ce6ab6f9be42b928fb64a7433dc0476c3ce38cb6d8185c49e6d0fab80"
+    },
+    "repo/src/core/OffsetScale.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/OffsetScale.ts",
+      "sha256": "7103c4eafa38a24186e48bd9a64c18524d867fec72323e86983bfff109d4d51d"
+    },
+    "repo/src/core/OperationCounter.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/OperationCounter.ts",
+      "sha256": "ed89588b36756d36dbf6911936c805bb51f5df95740d1de9f4d6f59d3cd4ee99"
+    },
+    "repo/src/core/picking/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/api.json",
+      "sha256": "195f87c97cb6c8d017707ce509b93d881f9758ef419660310b82aadc94f02acc"
+    },
+    "repo/src/core/picking/Pickable.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/Pickable.ts",
+      "sha256": "c960bfdb559ca8b55b4c51d971422eb89c67f3dad617f2752fca088756b88441"
+    },
+    "repo/src/core/picking/PickableFeatures.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/PickableFeatures.ts",
+      "sha256": "99b2ce912f98e92def1a44a9426925bb99b0ecbe2d281763f1614ccd1aa78b9f"
+    },
+    "repo/src/core/picking/PickingCircle.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/PickingCircle.ts",
+      "sha256": "86b190a28bb3170ee933a5c9898d30693114c2b716f999714b43755733312780"
+    },
+    "repo/src/core/picking/PickObjectsAt.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/PickObjectsAt.ts",
+      "sha256": "116bd2aabf6bc01420ef91c5f96e02c2fe97585ef6852db3e1df8ee67686735f"
+    },
+    "repo/src/core/picking/PickOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/PickOptions.ts",
+      "sha256": "4063be7968d53b67ef0912bb8b480e46e3e74b09d23668ec0c5ac4c6ca45d1d2"
+    },
+    "repo/src/core/picking/PickPointsAt.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/PickPointsAt.ts",
+      "sha256": "e0a3d4550072a809726b31c56d63adbd8feb789300e36f91b74a2c14ef183af5"
+    },
+    "repo/src/core/picking/PickResult.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/PickResult.ts",
+      "sha256": "b18eecb60a11ce5301d1cf780e7e02fdb612d253c4dad2cd547fc8eaacec22bb"
+    },
+    "repo/src/core/picking/PickTilesAt.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/picking/PickTilesAt.ts",
+      "sha256": "02132d5158df8c9dfd401139285a1d8d96b2f2565b2728b31e6325c28290bef0"
+    },
+    "repo/src/core/PointOfView.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/PointOfView.ts",
+      "sha256": "258e7ab9965965644924caab51c945456ae36fc0aac62c694dae4857af263c11"
+    },
+    "repo/src/core/Progress.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Progress.ts",
+      "sha256": "c7f293a009f1a3daa501d84cd136c97ccc308b5a364b06a92ce53acffbf3a924"
+    },
+    "repo/src/core/Rect.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Rect.ts",
+      "sha256": "43d39a298a3ef5387e23b8fc677f2ab9a795e7c0f872d96a0914a4e9c72df7b9"
+    },
+    "repo/src/core/RequestQueue.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/RequestQueue.ts",
+      "sha256": "9d794f9b5a65c89cafc5bbf2405bf9b224c31135621af67e7cadec88cfc11f4a"
+    },
+    "repo/src/core/ScreenSpaceError.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/ScreenSpaceError.ts",
+      "sha256": "e7e7be53341576a0299235bda93f93722e5c30e1a174fe0a82c8eddc7c78e56e"
+    },
+    "repo/src/core/Shared.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/Shared.ts",
+      "sha256": "14cd9566f4b0caf5b5d42fcb6dffe3d0f8f387e365b1c6d74df11d8fe431232e"
+    },
+    "repo/src/core/TerrainOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/TerrainOptions.ts",
+      "sha256": "5c096a0939ea84a0d188fc0afc42d5a784b35595b4649595147bf47abb06f50f"
+    },
+    "repo/src/core/TypedArrayVector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/TypedArrayVector.ts",
+      "sha256": "f2dd10dfc97c8494c3cf16b4c88947f91416f7304ffbff9e60628032bf544401"
+    },
+    "repo/src/core/UniqueOwner.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/UniqueOwner.ts",
+      "sha256": "5b88a8d602e5bcd39cfbaeb087bbd82349dd360cf0c56892ce5687e02b1282e3"
+    },
+    "repo/src/core/VectorArray.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/core/VectorArray.ts",
+      "sha256": "c3228d0c7ccd7d49c978b6eab96cd5fcd10fb59b5b0bcee4a503247b109dcd08"
+    },
+    "repo/src/entities/3dtiles/FetchPlugin.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/3dtiles/FetchPlugin.ts",
+      "sha256": "ea294ce86825a318aed8183763e7a74272fa88097bcb57584afc3b14f4047bbd"
+    },
+    "repo/src/entities/3dtiles/PointCloudParameters.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/3dtiles/PointCloudParameters.ts",
+      "sha256": "3ca8b7054bf6236968c7d67994f8e2030215fa5f49e23aa7519dcd978c129804"
+    },
+    "repo/src/entities/3dtiles/PointCloudPlugin.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/3dtiles/PointCloudPlugin.ts",
+      "sha256": "addc7875af8b54fe1e1e16a7779e504a3ea34a6a06d870e8a19006b6030fb019"
+    },
+    "repo/src/entities/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/api.json",
+      "sha256": "0db14be5251efa35a2f5e7ce8c77a0e31ecffd2a48bbe5519b5e4594a2839a49"
+    },
+    "repo/src/entities/Atmosphere.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Atmosphere.ts",
+      "sha256": "aab71a5e1094302761c2c684fd44dc4da611be33e839d1694e9fee8095564824"
+    },
+    "repo/src/entities/AxisGrid.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/AxisGrid.ts",
+      "sha256": "73ee0aa7692ac02e2c6d1104d878cb02e24bafff38fbb098a34d8e39a5e94012"
+    },
+    "repo/src/entities/DrapedFeatureCollection.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/DrapedFeatureCollection.ts",
+      "sha256": "3d1650d38b2475af851dce0919c1b1036a34f2ba3f6c96b1b6363024ea8d1fc1"
+    },
+    "repo/src/entities/Entity.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Entity.ts",
+      "sha256": "c462da6d25f1cc0af4013e1ccca3c19669fd426a33447795fd68ae2be5a95ec0"
+    },
+    "repo/src/entities/Entity3D.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Entity3D.ts",
+      "sha256": "0267fd98a80be949b9e60a6053d1d81bae776f947b58f273a6e1ec121e45a425"
+    },
+    "repo/src/entities/FeatureCollection.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/FeatureCollection.ts",
+      "sha256": "f8491915cb0a58496864303dbb19a95bc448605534bf579954b4ce894e36eff0"
+    },
+    "repo/src/entities/Globe.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Globe.ts",
+      "sha256": "71d437ccb4f7d18f71dc957599a325260ca3129f76f4a72f21bab666283395b6"
+    },
+    "repo/src/entities/Glow.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Glow.ts",
+      "sha256": "255140e3614c747a1d5280832cf85f3a72fdd4ca08d055bef5779ce804ea976c"
+    },
+    "repo/src/entities/ImageCollectionBase.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/ImageCollectionBase.ts",
+      "sha256": "dfdf4c2cd3fb4c7a4eecbb0cb0093466f8b2420370f428faae24595c71ef8de6"
+    },
+    "repo/src/entities/Map.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Map.ts",
+      "sha256": "e7884d9771b904ddc92e50cd990a1bcd71f91d77f2e1fba4f2ad526ede7b3531"
+    },
+    "repo/src/entities/MapLightingOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/MapLightingOptions.ts",
+      "sha256": "4fecd3d8cdf522b1674c2f6160f5269ff433c5397afba0be3b9c023e3760fc2a"
+    },
+    "repo/src/entities/OrientedImageCollection.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/OrientedImageCollection.ts",
+      "sha256": "86d949085da6da2f8a660f86bc2dc638d3fb844cfbe8ae3e7730ae7b81992398"
+    },
+    "repo/src/entities/OrientedPanoramaCollection.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/OrientedPanoramaCollection.ts",
+      "sha256": "74260124505666d43b3b9ac010eb3af9ced71942ca15bb155d8ddd6d56df2119"
+    },
+    "repo/src/entities/PointCloud.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/PointCloud.ts",
+      "sha256": "579473bd4dcdcb1047fe4f7316e433183d53a44f1ceca0d333d699bbb538e99f"
+    },
+    "repo/src/entities/pointcloud/PointCloudMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/pointcloud/PointCloudMesh.ts",
+      "sha256": "4a2e646a5c855be3843e07d2ebede9d1c7f67609647c3e9efcb5f95c3ce86b18"
+    },
+    "repo/src/entities/Shape.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Shape.ts",
+      "sha256": "2dc80b18281d2196a942e10b13b16625c930486fcbafff659f72641612daabcd"
+    },
+    "repo/src/entities/SkyDome.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/SkyDome.ts",
+      "sha256": "83f3a2c1d5aead8f23c1beeab2767d1e69895eff37aed255d70bf229720521ac"
+    },
+    "repo/src/entities/SphericalPanorama.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/SphericalPanorama.ts",
+      "sha256": "5d9b62502fff8c8af8c8929a26611f1fa63998a51a1dd2b091ebcf7b8429f13f"
+    },
+    "repo/src/entities/tiles/EllipsoidTileGeometry.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/EllipsoidTileGeometry.ts",
+      "sha256": "1658fa8a0fa9e9680797d5ac2ac01f39cbda5c9369a8a81f7d18afad71fae779"
+    },
+    "repo/src/entities/tiles/EllipsoidTileGeometryBuilder.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/EllipsoidTileGeometryBuilder.ts",
+      "sha256": "8d9d4b989c33583e1f2e4864c7e2353636a784fe74f650a66e027130c413b02f"
+    },
+    "repo/src/entities/tiles/EllipsoidTileVolume.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/EllipsoidTileVolume.ts",
+      "sha256": "9cfc6ff7a0d78c901d07f047c44fe3a519ec66204d33e9c6495e9341fa023b5c"
+    },
+    "repo/src/entities/tiles/GridBuilder.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/GridBuilder.ts",
+      "sha256": "da6b0d563a1df7d316a467161c34497b464a2eb5701d1ab416556aff8f75de02"
+    },
+    "repo/src/entities/tiles/PanoramaTileGeometry.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/PanoramaTileGeometry.ts",
+      "sha256": "f4b2897927c121a98ecdc5e6154323718541b98b7e466941068ef2ee0c8eeeab"
+    },
+    "repo/src/entities/tiles/PanoramaTileGeometryBuilder.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/PanoramaTileGeometryBuilder.ts",
+      "sha256": "03360b58feff7094a733f4313c56e5688bb23608a6ddf5f7168b3dc3c9f6a41a"
+    },
+    "repo/src/entities/tiles/PanoramaTileVolume.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/PanoramaTileVolume.ts",
+      "sha256": "a099b01a383fc897a3bd9f26a7ae2d8d22b8473e2785e57270842383a7be5ab6"
+    },
+    "repo/src/entities/tiles/PlanarTileGeometry.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/PlanarTileGeometry.ts",
+      "sha256": "fcfd9e0fdb6250805ff0a954ce03a7223f0a3520a1fa8a2a196da3d8fdc5bae3"
+    },
+    "repo/src/entities/tiles/PlanarTileGeometryBuilder.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/PlanarTileGeometryBuilder.ts",
+      "sha256": "aa758852c41918e31c8b88eebe41dd609c3b4a00ab3bdc62fa51435d25783ef8"
+    },
+    "repo/src/entities/tiles/PlanarTileVolume.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/PlanarTileVolume.ts",
+      "sha256": "46e898228c9476128265427c6d1235c1cd99c6e14c721c9e4fc558a48bb3515f"
+    },
+    "repo/src/entities/tiles/TileCoordinate.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/TileCoordinate.ts",
+      "sha256": "601ce993192297dfcea79a04ab10d3453185fcdea6decda6ef203bcd3441a4e5"
+    },
+    "repo/src/entities/tiles/TileGeometry.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/TileGeometry.ts",
+      "sha256": "1ba010a1a5aea5d47bb833481895ba9864ec762f582233dc33f0e27151427db1"
+    },
+    "repo/src/entities/tiles/TileIndex.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/TileIndex.ts",
+      "sha256": "5a8309f2293f2de339139f8d35f9917cac4e1f60cccf77818962e601112af6cb"
+    },
+    "repo/src/entities/tiles/TileMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/TileMesh.ts",
+      "sha256": "a062100769ee418e6344d9b63e3c285a55615773743fe15e715508eaf3a4cb32"
+    },
+    "repo/src/entities/tiles/TileVolume.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/tiles/TileVolume.ts",
+      "sha256": "d9b552f777ca79da5642373ad64652644060cd51be67105c629059d6a1d0d299"
+    },
+    "repo/src/entities/Tiles3D.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/entities/Tiles3D.ts",
+      "sha256": "99b1077e57daf54c20a22d3439ad470a235cf2d17626dd932b522738dd5762c2"
+    },
+    "repo/src/formats/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/formats/api.json",
+      "sha256": "129fe6f7180953dbed7eeb98193069505a1ac319c84c4353023ab9c936fa71c1"
+    },
+    "repo/src/formats/BilFormat.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/formats/BilFormat.ts",
+      "sha256": "c449696cbb8bdcbcc96df46d600d9a3c114dafd5b208c60e115917620a074ed9"
+    },
+    "repo/src/formats/bilWorker.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/formats/bilWorker.ts",
+      "sha256": "a816bf648c655003ea4cda450cd31e8d76ac2b65a9ea114be4b3658868250336"
+    },
+    "repo/src/formats/GeoTIFFFormat.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/formats/GeoTIFFFormat.ts",
+      "sha256": "2f0889681d00ba39de4d881f95c940a8dce3583d83bcf75e790b51886c38f40a"
+    },
+    "repo/src/formats/ImageFormat.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/formats/ImageFormat.ts",
+      "sha256": "b11b3863c94b6fec44e933ffaa52bd73e1355e5e3e8d76c8f7d74f191aab224e"
+    },
+    "repo/src/formats/MapboxTerrainFormat.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/formats/MapboxTerrainFormat.ts",
+      "sha256": "b7508e09ed00a0b7c6c340e5ce9dd1ef0faea04dff1d4a8a53066671bec3a217"
+    },
+    "repo/src/formats/mapboxWorker.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/formats/mapboxWorker.ts",
+      "sha256": "313cc7b62beb76546d996deb8d75dd6c807e9153028d1742834207d4d989f390"
+    },
+    "repo/src/gui/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/api.json",
+      "sha256": "b03a869dcdda9b0c640526cc628bdbd943aabd89641741092590b34d830d897a"
+    },
+    "repo/src/gui/AtmosphereInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/AtmosphereInspector.ts",
+      "sha256": "cb53f6a740fa3f5e12d3922ee4f353eeaca6d25acb1a4b4dad092e24f11db75c"
+    },
+    "repo/src/gui/AxisGridInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/AxisGridInspector.ts",
+      "sha256": "45bfe47d269d9b740d0115e2b7071e7aad44ed6af97d7f83ef40478b59e04cb6"
+    },
+    "repo/src/gui/CachePanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/CachePanel.ts",
+      "sha256": "6a6fc8428ce728a663faabb35b24b355338f5e978f56a51064d569a48a620af8"
+    },
+    "repo/src/gui/charts/ChartPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/charts/ChartPanel.ts",
+      "sha256": "e7f6bf12e3b061c4ed2ec9489a6b10853538fdc274e39fa215314181d0fe569d"
+    },
+    "repo/src/gui/charts/FrameDuration.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/charts/FrameDuration.ts",
+      "sha256": "7178eea44a37904a2c6f10fa43e3ec687cc3450e8f7d6858325360c5ed6b6e9c"
+    },
+    "repo/src/gui/charts/MemoryUsage.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/charts/MemoryUsage.ts",
+      "sha256": "65beac11b77d81dbca978f80a8df9f392fd54dd116ceb427b2aa96b556708820"
+    },
+    "repo/src/gui/charts/PickingDuration.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/charts/PickingDuration.ts",
+      "sha256": "1293a360837fb7f47078707828f2630d4446d307fd534131813afc82c20abd71"
+    },
+    "repo/src/gui/charts/RequestQueueChart.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/charts/RequestQueueChart.ts",
+      "sha256": "2eb86c749f64d1eecde778b9fbfdb1d35619052a954fd5e1fb7758eab4d98531"
+    },
+    "repo/src/gui/ColorimetryPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ColorimetryPanel.ts",
+      "sha256": "9bbfc4c859cf7249c7633b4d0e5bd839d5e770379c33a3bf870727ff2abe0bbd"
+    },
+    "repo/src/gui/ColorMapInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ColorMapInspector.ts",
+      "sha256": "96dca85c2fe839b7f5b8ec3fb14945692f25b2abe3e42ab4d0ebaf8c29538d30"
+    },
+    "repo/src/gui/ContourLinePanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ContourLinePanel.ts",
+      "sha256": "6455c9f62088ea7950ae0da91bdbc4e1c1342c5aa66390f7ec8ae235b4231855"
+    },
+    "repo/src/gui/DrapedFeatureCollectionInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/DrapedFeatureCollectionInspector.ts",
+      "sha256": "b594e018fa4968781392bd184790b219bc144880ae9b0e0768f2dd477d425424"
+    },
+    "repo/src/gui/DrawToolPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/DrawToolPanel.ts",
+      "sha256": "b594a033d6ee45719cf44113460cae51c1a6e932307bf5ee3a3fa3f5590abb5c"
+    },
+    "repo/src/gui/EntityInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/EntityInspector.ts",
+      "sha256": "21458c2e34065814a4e94a207aff81728304ca7e6fb261e86ae7947993cc0ba8"
+    },
+    "repo/src/gui/EntityPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/EntityPanel.ts",
+      "sha256": "519ab104470d6b910697a4acdfea5734758daf8f783419c33ffd0b793bc6d71d"
+    },
+    "repo/src/gui/FeatureCollectionInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/FeatureCollectionInspector.ts",
+      "sha256": "085171051a6dc499e539981e7d0d7299197a6d053c7710bc0f756993e7c8cfab"
+    },
+    "repo/src/gui/FetcherPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/FetcherPanel.ts",
+      "sha256": "08ceaa9896f4e6cd50eee320a8ce5ba0e1bcde263a74bb490e091523a510359a"
+    },
+    "repo/src/gui/GlobeControlsInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/GlobeControlsInspector.ts",
+      "sha256": "8d071add6e2d7ce183fc65e4e0b5cb5547d5a59afd1cf32a557079f284f4c613"
+    },
+    "repo/src/gui/GlowInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/GlowInspector.ts",
+      "sha256": "c83de8aa881a88ce8cc5e9d65f788b5d7e6a09051afc316cf25517c1a836f99f"
+    },
+    "repo/src/gui/GraticulePanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/GraticulePanel.ts",
+      "sha256": "dda435bcbff4d917688293b8c6a262539859b56fa59c9ddc9a786dbc3c4d9e3d"
+    },
+    "repo/src/gui/ImageCollectionInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ImageCollectionInspector.ts",
+      "sha256": "8217270ba498b9d2841c4d0d9d765ceb542bcd8b1eb06fa84789309a1458217f"
+    },
+    "repo/src/gui/Inspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/Inspector.ts",
+      "sha256": "ccb48be427bb3fab1fdf6c7defc78131efc7e1cc0504a56545ed2710dff12f5f"
+    },
+    "repo/src/gui/InstanceInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/InstanceInspector.ts",
+      "sha256": "a1002ca9edd565295152cd89a3fd1cb392b1abb1a487049b2acbfca3646a3a31"
+    },
+    "repo/src/gui/LayerInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/LayerInspector.ts",
+      "sha256": "1ee77e810badb057e7d9106380a498135866acebfa163e79b06121e6508bc5e2"
+    },
+    "repo/src/gui/MapInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/MapInspector.ts",
+      "sha256": "bc45bd8b071a211e729c608008a6217c9bceb0359ccea1abc86b7a347b64c50e"
+    },
+    "repo/src/gui/MapLightingPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/MapLightingPanel.ts",
+      "sha256": "4b0cd6f50dcb17de469ee17af4d884527b9252ea1daaf156ba9c2301f6b65c87"
+    },
+    "repo/src/gui/MapTerrainPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/MapTerrainPanel.ts",
+      "sha256": "f97e7aae6b87f3b001daea545af739898f3fc4ac09bf5bf6fd9b0aab5e2348c3"
+    },
+    "repo/src/gui/outliner/Outliner.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/outliner/Outliner.ts",
+      "sha256": "dd20c6b7c5f46c1f2901c755bad87c9ac3b32448c980502c9f9253a081950edc"
+    },
+    "repo/src/gui/outliner/OutlinerPropertyView.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/outliner/OutlinerPropertyView.ts",
+      "sha256": "4ba71fba2f32b279679fa4aed22aa4278be90cf20687b6251a338ba2f8f64413"
+    },
+    "repo/src/gui/PackageInfoInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/PackageInfoInspector.ts",
+      "sha256": "5dd05194aab6885bd0409e784617d2b3836bfc34a49145ffc8aba1361b6e6bcb"
+    },
+    "repo/src/gui/Panel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/Panel.ts",
+      "sha256": "36a9cf588bdd90eb34dc03458186185d19663f08f6bec5829e2aaec96a0d8676"
+    },
+    "repo/src/gui/PointCloudInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/PointCloudInspector.ts",
+      "sha256": "95229a81cf56766d7f40993ee1bb92d31b0a40348624be4c3ae55161b5bc8a01"
+    },
+    "repo/src/gui/PointCloudSourceInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/PointCloudSourceInspector.ts",
+      "sha256": "fded1182086b690b802502aa356d2fdbe03906e33d2389d9a3fcc8226ee1ed14"
+    },
+    "repo/src/gui/ProcessingInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ProcessingInspector.ts",
+      "sha256": "4ca8fdf422a76381449728b9a3cf2123435049c64d864bec84e84c0d44574f8b"
+    },
+    "repo/src/gui/RenderingInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/RenderingInspector.ts",
+      "sha256": "e9ee88640ce50a843287a89442102fdd2369c2ea99a15e8782bc4ed135f223ae"
+    },
+    "repo/src/gui/ShapeInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ShapeInspector.ts",
+      "sha256": "0eced0c82c94b8dc3a028a4930766e7cc43318c72369170eebd52b16c34368a4"
+    },
+    "repo/src/gui/SkyDomeInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/SkyDomeInspector.ts",
+      "sha256": "0e2fd27efcb1db1fa28ade61ba01038e78bb6abe2ea7886e1e237e657a2bdaca"
+    },
+    "repo/src/gui/SourceInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/SourceInspector.ts",
+      "sha256": "1535cbb7fe336fbfb9c6761b6704b7a36a8d833947d01324df48bd3b13b1c8b0"
+    },
+    "repo/src/gui/SunExposurePanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/SunExposurePanel.ts",
+      "sha256": "6af958b20e5229c61bd79f915003d07de1773764a26e2c413b2f438289d341df"
+    },
+    "repo/src/gui/TileInfoPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/TileInfoPanel.ts",
+      "sha256": "88f27ff1cf59cb73ea29abe94161349676624cf7b916d9b3ba4746d02a91929a"
+    },
+    "repo/src/gui/Tiles3DInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/Tiles3DInspector.ts",
+      "sha256": "65425db7acae8c2d3bbd0111739aba9e6702bf50166b196df74964ad9973e905"
+    },
+    "repo/src/gui/ToolInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ToolInspector.ts",
+      "sha256": "6ce257c1566b45aeba85618a4f47ec57cdcf8c99e9ea56634c4dd7afb39d50c2"
+    },
+    "repo/src/gui/ViewInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ViewInspector.ts",
+      "sha256": "ccd246217fbbec6f37359f4de4ea8409241bf22b1cc24ade8c6ea0d3376c4562"
+    },
+    "repo/src/gui/ViewshedPanel.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/ViewshedPanel.ts",
+      "sha256": "aeac461d50b273b699e4ca5e1f0d2da2f9ddd45f0982554b245febe0915e25de"
+    },
+    "repo/src/gui/WebGLRendererInspector.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/gui/WebGLRendererInspector.ts",
+      "sha256": "088620eb160145ca3a610f0d46d831ae8d7cce1089d2c392a7f988100b06843d"
+    },
+    "repo/src/helpers/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/helpers/api.json",
+      "sha256": "4a5486d4ac1ef85cdc53b6764e8e85aba84901604ff05463eaf49177f5f0ad2d"
+    },
+    "repo/src/helpers/EllipsoidHelper.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/helpers/EllipsoidHelper.ts",
+      "sha256": "cb6f4640f1d82b96f74627ecc3859bdef4460d197573c1dfade4907c6a38fc21"
+    },
+    "repo/src/helpers/Helpers.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/helpers/Helpers.ts",
+      "sha256": "629d72beaac18dbf46aa62d92ec5f987993e1ebea69be362ca03410506da4a7c"
+    },
+    "repo/src/helpers/OBBHelper.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/helpers/OBBHelper.ts",
+      "sha256": "6707073f87dbc51467169dcfe6237f05713cfb6014cc7d54bc18f6c11e324213"
+    },
+    "repo/src/helpers/VertexIndexHelper.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/helpers/VertexIndexHelper.ts",
+      "sha256": "0c943a82a2ada9f2fe40c17b02c9061502aee6d3cbe27a00a76c6f914090d334"
+    },
+    "repo/src/interactions/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/interactions/api.json",
+      "sha256": "442fd28263133b2c0cb7393d15fc9a3c1c2ee31ba5bba0c140116305c361763c"
+    },
+    "repo/src/interactions/DrawTool.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/interactions/DrawTool.ts",
+      "sha256": "840f37d40fbf1214b13d506ef0d7f6acbda759409760cc41e16d66d514907353"
+    },
+    "repo/src/interactions/SunExposure.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/interactions/SunExposure.ts",
+      "sha256": "09e63ff481f4b1c562fdfa24f6e14685b9226d8bc1686a4139818ee694ed748b"
+    },
+    "repo/src/interactions/Viewshed.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/interactions/Viewshed.ts",
+      "sha256": "03fe1443fba212e1c2eaf595d40bb4263257b8eaa36113cad6567917ba561aea"
+    },
+    "repo/src/renderer/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/api.json",
+      "sha256": "b46851ce472429c3e604e3ef20137e8e48069d57ebc7eb98b068b057ce060187"
+    },
+    "repo/src/renderer/AtlasBuilder.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/AtlasBuilder.ts",
+      "sha256": "3d0bec211f0a93e2b7d7b6846e5752c781313ae7eac3420a17888e8fbfa49d9b"
+    },
+    "repo/src/renderer/c3DEngine.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/c3DEngine.ts",
+      "sha256": "f9ce75b119f0983ec68fcb12c6675f012c0de6cab75938d5db5825dc4dc38b14"
+    },
+    "repo/src/renderer/ColorMapAtlas.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/ColorMapAtlas.ts",
+      "sha256": "61f32cd44533bc301348f992c5d21029b5d9236a4c19ef3f53ee62f9f0be0ab9"
+    },
+    "repo/src/renderer/composition/ComposerTileFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/composition/ComposerTileFS.glsl",
+      "sha256": "8732c440df90e46faa5c65949c97dc0b39b93c2b5dbc7e92b4a71eb8a523e5ee"
+    },
+    "repo/src/renderer/composition/ComposerTileMaterial.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/composition/ComposerTileMaterial.ts",
+      "sha256": "bc05df6398a395a5e591ab68cb2543d6adc94a10f3e453dc385b05e05ac20b5b"
+    },
+    "repo/src/renderer/composition/ComposerTileVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/composition/ComposerTileVS.glsl",
+      "sha256": "fe4dc7d595458ec4195f2e7e816e035496ae6bf176b9904184154944c70c850f"
+    },
+    "repo/src/renderer/composition/WebGLComposer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/composition/WebGLComposer.ts",
+      "sha256": "0b8712daf4d5756e043dd6ab5e1e9ddf8b5cf8c63261e27946d3135bfbb4d59c"
+    },
+    "repo/src/renderer/ConstantSizeSphere.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/ConstantSizeSphere.ts",
+      "sha256": "9f238d73d2ce053c1950e646d1cc8ef334161877be81db9dfaf381516b6d1d69"
+    },
+    "repo/src/renderer/EmptyTexture.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/EmptyTexture.ts",
+      "sha256": "a839cb06535755b0eccfd83ffc1aa1468a1ecfe0abab186fe8362bd86d3e757a"
+    },
+    "repo/src/renderer/geometries/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/api.json",
+      "sha256": "aedfcd677f835d0eb5a8aa998084e6e9548e161325392aa27092766f5b93d3d5"
+    },
+    "repo/src/renderer/geometries/GeometryConverter.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/GeometryConverter.ts",
+      "sha256": "f415834e1c48d529c7598ebea181ce1b9413ee494bfa5ec0658aff549e57d99f"
+    },
+    "repo/src/renderer/geometries/LineStringMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/LineStringMesh.ts",
+      "sha256": "04b9b070e70417166af5cdbe9eaad7d5b0fcea62d4bfbb85204b408ee8521252"
+    },
+    "repo/src/renderer/geometries/MultiLineStringMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/MultiLineStringMesh.ts",
+      "sha256": "8ea271693d3ca37905b25f1690e7d5d3a75c87d6dc303ebfb433d4923108a165"
+    },
+    "repo/src/renderer/geometries/MultiPointMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/MultiPointMesh.ts",
+      "sha256": "217355c6f3a9feb63a5893b5bba01bf4d2d11b2b1e885b560f61d05d67818ea0"
+    },
+    "repo/src/renderer/geometries/MultiPolygonMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/MultiPolygonMesh.ts",
+      "sha256": "8c18e34c4b6f80a1fbf845537a3245e8a4b1dcf40006104d09cf1e0e7b3dba28"
+    },
+    "repo/src/renderer/geometries/PointMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/PointMesh.ts",
+      "sha256": "27e3acb5c3a3889dbcb00c011c537b9e441a511e1d1e0bc88580d0c86bc09da8"
+    },
+    "repo/src/renderer/geometries/PolygonMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/PolygonMesh.ts",
+      "sha256": "6ab82adab40782ff9fa2d96a5759e7d65472a1497c1b7b34c42c24f7a1cb613a"
+    },
+    "repo/src/renderer/geometries/SimpleGeometryMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/SimpleGeometryMesh.ts",
+      "sha256": "081d35e8e1041370737b50085ccaad17d13ae4a69472c269631a839a9e1921a4"
+    },
+    "repo/src/renderer/geometries/SurfaceMesh.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/geometries/SurfaceMesh.ts",
+      "sha256": "a32f880c5c8f9c1e942bc0c1bedf21af20673b325a3d1365017320e1108ff52d"
+    },
+    "repo/src/renderer/IntersectingVolume.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/IntersectingVolume.ts",
+      "sha256": "9865ef3268e9aa8bc18a538d7a37e365adbdbf03ef2327ee9848cc80571405b0"
+    },
+    "repo/src/renderer/LayeredMaterial.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/LayeredMaterial.ts",
+      "sha256": "de7f7ac9db17fc70429aab88d033613b6bf27bf5de73c80c78934cc5221ced7c"
+    },
+    "repo/src/renderer/MaterialUtils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/MaterialUtils.ts",
+      "sha256": "0fa1eb9380c003655a79091994f952463f9e6e6a6622958e3fc7fe27d8a161bf"
+    },
+    "repo/src/renderer/MemoryTracker.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/MemoryTracker.ts",
+      "sha256": "b510cd423bab7049bbce0ea33b091b1f9b89b7d27b91abed1ecb24b6eeb0c6a8"
+    },
+    "repo/src/renderer/Packer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/Packer.ts",
+      "sha256": "3ded6eeede558954fcee260ab3787c0d9ab5d5db519e02f525f33054b9a440d3"
+    },
+    "repo/src/renderer/PointCloudMaterial.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/PointCloudMaterial.ts",
+      "sha256": "3b30b3ad0ae97f80fa3c22d86d5b9d2b6f97e706f3bf3fa3bb43fb5f2060fe67"
+    },
+    "repo/src/renderer/pointcloudmaterial/Classification.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/pointcloudmaterial/Classification.ts",
+      "sha256": "f10771c6369644af769c55bbc0d04b853c1a3bdd3a314bbaa3b7dbcc936cd78d"
+    },
+    "repo/src/renderer/pointcloudmaterial/ColorMapUniform.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/pointcloudmaterial/ColorMapUniform.ts",
+      "sha256": "67dac0da66de9bbb59b6e2d8599dd61d957c8895323c160dd5354fbab0a23bf5"
+    },
+    "repo/src/renderer/pointcloudmaterial/slots/AttributeSlot.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/pointcloudmaterial/slots/AttributeSlot.ts",
+      "sha256": "60c97bf77e0655594906452aa66c5eb427cff842e21268680866c4429de8f56f"
+    },
+    "repo/src/renderer/pointcloudmaterial/slots/ClassificationSlot.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/pointcloudmaterial/slots/ClassificationSlot.ts",
+      "sha256": "ce09b9dd4bf6136bc7f8f47129ef90752ef2113f8c0bd9e77a2a9669859fdb8a"
+    },
+    "repo/src/renderer/pointcloudmaterial/slots/ColorSlot.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/pointcloudmaterial/slots/ColorSlot.ts",
+      "sha256": "faff2744a4726052b8c47f46278c16b1fc925f205de91bd3d1ace514819e884e"
+    },
+    "repo/src/renderer/pointcloudmaterial/slots/ScalarSlot.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/pointcloudmaterial/slots/ScalarSlot.ts",
+      "sha256": "d34cdfa0efc646687ac6452502c14e7543e7c5da55ca8058a67fe83ef172794e"
+    },
+    "repo/src/renderer/PointCloudRenderer.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/PointCloudRenderer.ts",
+      "sha256": "cdf6e53ee6c4c780dfb4e7f6f04d0670fc6c76979a8adc3f3e0e2ed8ca8c5163"
+    },
+    "repo/src/renderer/RenderingContextHandler.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/RenderingContextHandler.ts",
+      "sha256": "ceff6b397f06092ca1ec59ae9dc6a27589cb4dbbb98f46f3812769002d10d5e1"
+    },
+    "repo/src/renderer/RenderingOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/RenderingOptions.ts",
+      "sha256": "2b3510eb55153be0dd7995c07a1e992d18aded11cb366cfe8bd60413cf30a225"
+    },
+    "repo/src/renderer/RenderingState.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/RenderingState.ts",
+      "sha256": "1cd42247b23e4a27c6fdc1733d1f92439950f571d6500d9a18e6ac441e7df36b"
+    },
+    "repo/src/renderer/RenderPipeline.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/RenderPipeline.ts",
+      "sha256": "7bfc9a096fb53983e6018e3845ac408faec4e2e6c641dc2b461367b67328f032"
+    },
+    "repo/src/renderer/RenderTargetPool.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/RenderTargetPool.ts",
+      "sha256": "fb710a1edf7632ddf52a56cf8d33e544bc0ff5a658227b95b368b793514f3e5b"
+    },
+    "repo/src/renderer/shader/BasicVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/BasicVS.glsl",
+      "sha256": "cd2b6f79181f940f5a9442a6e25099910064e271ff874347fec597ff22241020"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_colormap_pars_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_colormap_pars_fragment.glsl",
+      "sha256": "ebb84d5f055df6340ea56c4ef93c75abcfc86f8f9b791e59bb295d756db45994"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_common.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_common.glsl",
+      "sha256": "0befe32111ee75ff7ca23fd762e5e6982b1e8a0dc6c2970b1754966b478f2ac3"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_compose_layers_pars_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_compose_layers_pars_fragment.glsl",
+      "sha256": "601d9ce5871857c64cb42bf0bff811c7d8ffae1bbc519e36d34755389efbdb6f"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_contour_line_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_contour_line_fragment.glsl",
+      "sha256": "20e8a4aa861f601ed3228640b3c93cf395f29adb897e966eb0e21fc3b277afc4"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_contour_line_pars_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_contour_line_pars_fragment.glsl",
+      "sha256": "6adad93aee8e01b5b00ee056b8002c3b759a31c98411ca3c6aae5eb229249d26"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_fragment_shader_header.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_fragment_shader_header.glsl",
+      "sha256": "9048720d387ba88c9c5ce8f9e247fecfe9d151d20a35032f6da224ab6731f554"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_graticule_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_graticule_fragment.glsl",
+      "sha256": "acdb265ce6940d1012c6795e7de07cf6275e0d2d020bca94472c92c5ca80ec82"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_graticule_pars_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_graticule_pars_fragment.glsl",
+      "sha256": "104335a596042075276be7d9eaaac14c082103383cf39610e633ba16ed5d738e"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_hillshading_pars_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_hillshading_pars_fragment.glsl",
+      "sha256": "27943688439f5a9d6eb539d7707b0fa42417d20501bec33c0c3422ba6d1192e0"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_intersecting_volume_pars.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_intersecting_volume_pars.glsl",
+      "sha256": "2ae0cb71fe2e4a4c87dfb10fa49fb26b8dcc118365dc0c227a8d3b5d8cf9102b"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_outline_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_outline_fragment.glsl",
+      "sha256": "4464a4863cdef48488fc8110cfccba0d9ce21614f0c828670015d99994deefa4"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_outline_pars_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_outline_pars_fragment.glsl",
+      "sha256": "92bcf193f7a162768ab288ab6c850122335c992359b39c9736b5b2a34dad7087"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_precision_qualifiers.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_precision_qualifiers.glsl",
+      "sha256": "6743b9ce6e6ebc614d38bcff751817c2fd263ed30fd280d38a554f2d1c7052fd"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_terrain_pars_vertex.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_terrain_pars_vertex.glsl",
+      "sha256": "2993d59e7b9a2aa74d5df6faf6de2b8170ba3c20d1db077dce6c0d17e7e51111"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_terrain_vertex.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_terrain_vertex.glsl",
+      "sha256": "b79a334e0867c8010c83c226017c5eb6587bd3ff73fe1a37f7f0f3af02496572"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_viewshed_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_viewshed_fragment.glsl",
+      "sha256": "6f6b988c52aa2cc2bf44fb0dde01f8ef95576cc61bec0569b1d52cfa49abac56"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_viewshed_pars_fragment.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_viewshed_pars_fragment.glsl",
+      "sha256": "c737de0e65a450568be7dba19775734122eeb07c06d260d5451f07f0371c18ab"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_viewshed_pars_vertex.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_viewshed_pars_vertex.glsl",
+      "sha256": "925845fd906879df119e1c32777df872c15bc7997c45f88f939c362168c31ddc"
+    },
+    "repo/src/renderer/shader/chunk/giro3d_viewshed_vertex.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/giro3d_viewshed_vertex.glsl",
+      "sha256": "de1b099b41156491d451457dc3f718714dd3d7bfc64f9ceabc8412ff0f62af82"
+    },
+    "repo/src/renderer/shader/chunk/registerChunks.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/chunk/registerChunks.ts",
+      "sha256": "aa8ecfeba2ee4556e41073dbc36e9ce89074dc163b6dfa0333b6c3a5e37a7ca3"
+    },
+    "repo/src/renderer/shader/DepthBufferFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/DepthBufferFS.glsl",
+      "sha256": "e52ab1fa4df2bd6bce2e68428317ab87e05ccb733fc65cd69e3aa9cef481c2ee"
+    },
+    "repo/src/renderer/shader/GlowFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/GlowFS.glsl",
+      "sha256": "43c0a49195f08ea3b8b39c6720f92c8cc1ee7ec7c51e663b4863b896460388b8"
+    },
+    "repo/src/renderer/shader/GlowVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/GlowVS.glsl",
+      "sha256": "5419c3084db7a20093682bf87f68b2ca0bb676843894b65bf74538409141ea7f"
+    },
+    "repo/src/renderer/shader/glsl.d.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/glsl.d.ts",
+      "sha256": "e1faf5479e6f7fd62e89865e0860fd6930a95670ffaadcd3645d36c8198f54ef"
+    },
+    "repo/src/renderer/shader/GroundFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/GroundFS.glsl",
+      "sha256": "105accb865c27a55451547b95eeb8491e95ec922a1234802de33c4aa4d4cf89e"
+    },
+    "repo/src/renderer/shader/GroundVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/GroundVS.glsl",
+      "sha256": "782c18ab6eadf9f47b9c0d53f9de5afb4c1f2fae44961ca1eac765325b3629e0"
+    },
+    "repo/src/renderer/shader/PBRRPassThreeFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/PBRRPassThreeFS.glsl",
+      "sha256": "8684dff7c46b84db7611735d1c81365d130e2869e38203a8a0a8c785a72eb196"
+    },
+    "repo/src/renderer/shader/pointcloud/EDLPassOneFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/pointcloud/EDLPassOneFS.glsl",
+      "sha256": "267df42a0567fa6519eaf9e45138a6f0fc98710504439d3c69f5928ecc2b729d"
+    },
+    "repo/src/renderer/shader/pointcloud/EDLPassTwoFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/pointcloud/EDLPassTwoFS.glsl",
+      "sha256": "7924577032f3e0fb53194e2cb06f0da99c7bddcd41f1947116b1561d6cccd030"
+    },
+    "repo/src/renderer/shader/pointcloud/EDLPassZeroFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/pointcloud/EDLPassZeroFS.glsl",
+      "sha256": "9ef97e6fe23dd2f0926c25db088f899891a2893e99c562bed1ff5b43220efa08"
+    },
+    "repo/src/renderer/shader/pointcloud/InpaintingFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/pointcloud/InpaintingFS.glsl",
+      "sha256": "2029f92bd3aaaa34d3d8c285085f387d3874a86795dc2eed0eabfaf80b0ec8e9"
+    },
+    "repo/src/renderer/shader/pointcloud/OcclusionFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/pointcloud/OcclusionFS.glsl",
+      "sha256": "f9a7dd683327e62b45137cd5f19547e7862cd1485806c77995fd3c57b9573ccb"
+    },
+    "repo/src/renderer/shader/PointsFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/PointsFS.glsl",
+      "sha256": "47f85968a84f5739f12cbc7b15aa9c18a6bd43b08997397f814050a3ece08c29"
+    },
+    "repo/src/renderer/shader/PointsVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/PointsVS.glsl",
+      "sha256": "eaba7c2a5df596cface122cac1ffa2eef1f597b4068f88561394e5645d6e3f07"
+    },
+    "repo/src/renderer/shader/ShaderUtils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/ShaderUtils.ts",
+      "sha256": "fd750c0f2f79573501bb8a129f15e15666e952a747d16d014ee9397690451820"
+    },
+    "repo/src/renderer/shader/SkyDomeFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/SkyDomeFS.glsl",
+      "sha256": "42487796f575be0fe63816ae24b0459a5efc6774f63c69b0b1e99f5637f84782"
+    },
+    "repo/src/renderer/shader/SkyDomeVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/SkyDomeVS.glsl",
+      "sha256": "b78913a0ebe3491ddea3f84a04a1251938270b83c25cf93138947a8eabfa27f0"
+    },
+    "repo/src/renderer/shader/SkyFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/SkyFS.glsl",
+      "sha256": "cc0701a5ac88c852081c2de116f311b3c0758b58f6a42533eda69cd1ccffb548"
+    },
+    "repo/src/renderer/shader/SkyVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/SkyVS.glsl",
+      "sha256": "1c2662600c75671fb2a08729dd77f40532464a5242a0544fbb3207f2671c3f67"
+    },
+    "repo/src/renderer/shader/TileFS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/TileFS.glsl",
+      "sha256": "ab3dd33c5a90278c55a0013fc32ca1abef648096883dad42e355a8ead9cf84b8"
+    },
+    "repo/src/renderer/shader/TileVS.glsl": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/shader/TileVS.glsl",
+      "sha256": "fc4b0fb9a6a038b97299ec09c4006c0017be631237cdc40cb8d8f36f1c427d9c"
+    },
+    "repo/src/renderer/ShadowLayeredMaterial.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/ShadowLayeredMaterial.ts",
+      "sha256": "42e80bd09419d8142e7245913e65d471969e82aff881be585aed537f5c5510fb"
+    },
+    "repo/src/renderer/SkyDome.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/SkyDome.ts",
+      "sha256": "b3d9677204b1f77b89ce189e8c1172d3363eec58ac04446bdcab0b2bc5b06cc4"
+    },
+    "repo/src/renderer/View.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/renderer/View.ts",
+      "sha256": "0a28c459896f00c44b19ed21e78afbcb57dcc9b5e0dd0d44c148b468211b3aeb"
+    },
+    "repo/src/sources/AggregateFeatureSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/AggregateFeatureSource.ts",
+      "sha256": "655d6530f5f25b40531715b1b21dde4cbeb269076386325c78867bb062886869"
+    },
+    "repo/src/sources/AggregateImageSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/AggregateImageSource.ts",
+      "sha256": "cd82ca5de2845b31c545e50d871637bbbc28bf470fe29876da210fb6bad10849"
+    },
+    "repo/src/sources/AggregatePointCloudSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/AggregatePointCloudSource.ts",
+      "sha256": "6749525197ae6a380a1a825ee6d1cbeebe703c6b83343f6f722de8ff2e27ff4c"
+    },
+    "repo/src/sources/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/api.json",
+      "sha256": "ededce2ce8ec8a4932fe32b3a678e149f94cdf24f05ce19555440cc53f7e962d"
+    },
+    "repo/src/sources/ConcurrentDownloader.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/ConcurrentDownloader.ts",
+      "sha256": "750d976f65859ead741531b6ff69693a871abe967d2ed4dc285d8887898d4bfc"
+    },
+    "repo/src/sources/COPCSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/COPCSource.ts",
+      "sha256": "e6060e68e75c2cc9c34262900daae0616ce8d465903ca0c6d20adbf6e8b05aa5"
+    },
+    "repo/src/sources/DebugSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/DebugSource.ts",
+      "sha256": "f566ef0e8c6bce632dbe26da1acdefbb9fc8e6572f66e35843a44397ba1e9879"
+    },
+    "repo/src/sources/features/processor.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/features/processor.ts",
+      "sha256": "2184afa2dca51e81f4d27570b218c3de94bfcc42bf06855d29188cfbe400bbdd"
+    },
+    "repo/src/sources/FeatureSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/FeatureSource.ts",
+      "sha256": "d77a436dc7a4fc9bec892acbd2c6868dc28482f804395a2f291d952dffb78025"
+    },
+    "repo/src/sources/FileFeatureSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/FileFeatureSource.ts",
+      "sha256": "aa47f3965f07a7d637308fb556cdeef179b90dcd69eb683c3b324678ae9dc55b"
+    },
+    "repo/src/sources/GeoTIFFSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/GeoTIFFSource.ts",
+      "sha256": "179d619588d63a12346b5fba46394975691258972c007212016c3deb5f35e69b"
+    },
+    "repo/src/sources/ImageSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/ImageSource.ts",
+      "sha256": "a9e21fa28b5c30f656e940f2ebe968f0df22fc47ee0cd80fa2046837c90e0b8d"
+    },
+    "repo/src/sources/las/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/api.json",
+      "sha256": "fc12202b90e716cd61999b944fbe9ebfad6e4297f7ff4d8b6c87f5c50fccfe53"
+    },
+    "repo/src/sources/las/CommonOptions.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/CommonOptions.ts",
+      "sha256": "725f1a91835b5c39460cd473ff8357a7cb3909b907f7dc5a6a0d0e214db8b885"
+    },
+    "repo/src/sources/las/config.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/config.ts",
+      "sha256": "b434c9571ecdc6f10c15cf994cac901a635405e30cabfbb0693f06583959f2ea"
+    },
+    "repo/src/sources/las/createWorker.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/createWorker.ts",
+      "sha256": "608b21395d9317c2c06a4ff778d4c8cf5977d9d3e13933bd2c74b52d113d88ed"
+    },
+    "repo/src/sources/las/dimension.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/dimension.ts",
+      "sha256": "b00fc8600aa363e478f7b401d6a7595ef1b43c9d08bf702e894490bb098bb7a1"
+    },
+    "repo/src/sources/las/filter.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/filter.ts",
+      "sha256": "def3301cfb12e7753c5f22f01756437d932e204530141d73b2c0f7c6089f5bb9"
+    },
+    "repo/src/sources/las/LASWorkerPool.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/LASWorkerPool.ts",
+      "sha256": "4f62687c8bfb9874429292f71fdc6995930247fffb98d1956005490906441277"
+    },
+    "repo/src/sources/las/readers.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/readers.ts",
+      "sha256": "9959f8313c18de3650d3565eea8567fda1b565279cd684ddb0f3f36d059e6f92"
+    },
+    "repo/src/sources/las/worker.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/las/worker.ts",
+      "sha256": "98f0c64d3ddbef7654e706713664d6015827ee6f5735b69bb1d7ba05c276d5ee"
+    },
+    "repo/src/sources/LASSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/LASSource.ts",
+      "sha256": "276801e603aa309579d68211c9409d5e5ad7b71c33191d92c503a1f2ad179891"
+    },
+    "repo/src/sources/NullSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/NullSource.ts",
+      "sha256": "a19af0b283c6ba5a6a401e3c8cebd4ed4a71d97b7234ec557fdaa1e2541a2488"
+    },
+    "repo/src/sources/PointCloudSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/PointCloudSource.ts",
+      "sha256": "ca9e3d027fef0f7dca2ae30b43580b70f57af7914db024883eebb6f062427fac"
+    },
+    "repo/src/sources/potree/attributes.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/potree/attributes.ts",
+      "sha256": "ef8ec321beaff04d269de622493c6b1b8da3ff6d5807e9d1f5a1357860ad3cad"
+    },
+    "repo/src/sources/potree/bin.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/potree/bin.ts",
+      "sha256": "7c66dcd6cea186ef79170f98807ce6e5f997d15f029110a312044fea6af62cf2"
+    },
+    "repo/src/sources/potree/BoundingBox.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/potree/BoundingBox.ts",
+      "sha256": "32656b335d3c3144619ff5d480f55212865ef35a6df70eae1e8929836e26bb38"
+    },
+    "repo/src/sources/potree/Metadata.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/potree/Metadata.ts",
+      "sha256": "329efacf56e3606a4538562fb8f839a18cd7f4893561976b4a39cfb54c400dfc"
+    },
+    "repo/src/sources/potree/PotreeWorkerPool.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/potree/PotreeWorkerPool.ts",
+      "sha256": "6d2f7ad1e61e3d79cd1609a816a4cadd7ddca1e16e91ef50d2e86b1f82931617"
+    },
+    "repo/src/sources/potree/worker.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/potree/worker.ts",
+      "sha256": "e55897f6df9808151a3a4972737e471d953e0dc42b0432aedb7017c354d2dbdb"
+    },
+    "repo/src/sources/PotreeSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/PotreeSource.ts",
+      "sha256": "ef14f308e150bc67b05cccc1571e7addd9a9a1bf0c0078fa4663cb12ac9eebdb"
+    },
+    "repo/src/sources/StaticFeatureSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/StaticFeatureSource.ts",
+      "sha256": "962c1c73425198da1f2f8a0322a52f03de594edb231b5810d6f690de91202a36"
+    },
+    "repo/src/sources/StaticImageSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/StaticImageSource.ts",
+      "sha256": "8357a2be00bc947b6189ff2235d8b1f6f0e08f501407a0cd15a228b987a59930"
+    },
+    "repo/src/sources/StaticPointCloudSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/StaticPointCloudSource.ts",
+      "sha256": "6da411145cfcf63546f8786dec660b1e2642f1896156d8d3c1cc1fef07d9c839"
+    },
+    "repo/src/sources/StreamableFeatureSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/StreamableFeatureSource.ts",
+      "sha256": "04e3d5e7334ecb3fdb4620b055b414c67585199f20a1096e59579163ecc5a0a2"
+    },
+    "repo/src/sources/TiledImageSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/TiledImageSource.ts",
+      "sha256": "d8c9a08b98330a524f62b8bb5adce8e30eda1c779d148763be69b452f3a01c60"
+    },
+    "repo/src/sources/UrlImageSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/UrlImageSource.ts",
+      "sha256": "335fd79afbd2b044f83988d3bd45516f8fb91b4a08a77ad196ad46bc2ce890f8"
+    },
+    "repo/src/sources/VectorSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/VectorSource.ts",
+      "sha256": "179920181b80e2ce433c44a9a0a4ab01d369e68c63aa8d4fd88b459e2931022b"
+    },
+    "repo/src/sources/VectorTileSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/VectorTileSource.ts",
+      "sha256": "d3c780acb5819be0565bf0cc4ad9c9cae1a81197199590d58131aeb7032ee7f5"
+    },
+    "repo/src/sources/VideoSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/VideoSource.ts",
+      "sha256": "8594d66d694c6a6b25adfd05f3f380732d5406c6532925a912d7e78ea4c174bc"
+    },
+    "repo/src/sources/WmsSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/WmsSource.ts",
+      "sha256": "364d6f17f80ddb7629c8fafda5446c26359004de36348fb626b003cc00fb90b8"
+    },
+    "repo/src/sources/WmtsSource.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/sources/WmtsSource.ts",
+      "sha256": "7eecdb0aac8eb674aabfdf4aed4de968a77f422e0dc85930f5db4eed459798e9"
+    },
+    "repo/src/utils/api.json": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/api.json",
+      "sha256": "007bca8709839e6ea4778e998b4cb662f570ff1d76d61c122bfc82e849120f73"
+    },
+    "repo/src/utils/Capabilities.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/Capabilities.ts",
+      "sha256": "dbbbd863ba9695f4198b1e643facf450559bdcbcb10a46de429ed625e3430d24"
+    },
+    "repo/src/utils/ColorUtils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/ColorUtils.ts",
+      "sha256": "a03df709eacf27456f5bed68f619505f1605d014590f40e0a4203e102c731b1c"
+    },
+    "repo/src/utils/Fetcher.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/Fetcher.ts",
+      "sha256": "f0d8cdd658a4260fae132bd1d7c4e5d849412c8d4d3178c4bb826a1e3fb09180"
+    },
+    "repo/src/utils/GeoJSONUtils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/GeoJSONUtils.ts",
+      "sha256": "1dd9eea46c17658621a94ddc7781aa63fbfef898ccc67193ecd57911968f4f60"
+    },
+    "repo/src/utils/HttpConfiguration.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/HttpConfiguration.ts",
+      "sha256": "853d8ba4473e4833977c4308fa073ebedddeae575634dbe83bee0ef654da0a2b"
+    },
+    "repo/src/utils/imageDecoderWorker.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/imageDecoderWorker.ts",
+      "sha256": "5ad9ec24b2a74dcfd00d26e6fea791cecdc78e6eeb4c0f72692c96b11465af1b"
+    },
+    "repo/src/utils/NestedMap.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/NestedMap.ts",
+      "sha256": "926228e7a39e8e5a785b79eb4a5af6d9c0fe0fdfc2843161307a4db8bb90b681"
+    },
+    "repo/src/utils/OpenLayersUtils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/OpenLayersUtils.ts",
+      "sha256": "37503ee0c175ddb042a5e1409077c78a881564f0cc9b051d619dec0a12593a94"
+    },
+    "repo/src/utils/predicates.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/predicates.ts",
+      "sha256": "391bac7ce3d1998e32cb7a01cd89c87b4cf595f6cad47ebebc8e2047174f1d7d"
+    },
+    "repo/src/utils/ProjUtils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/ProjUtils.ts",
+      "sha256": "2be162d9b91b3eca9020fccf1a33da65cd66f99cbe98c6351e460023be54b5d3"
+    },
+    "repo/src/utils/PromiseUtils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/PromiseUtils.ts",
+      "sha256": "edac95209d9bc7af5e70899247f2bb6d489a8626e26aeea8a6df7f7f6d9996fb"
+    },
+    "repo/src/utils/StateMachine.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/StateMachine.ts",
+      "sha256": "57280d0350a43b7b17827dc97c949fe06d047b628dae088d5f137124c59ce3c4"
+    },
+    "repo/src/utils/tessellator.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/tessellator.ts",
+      "sha256": "8124ad36f7ef4f155819477b834e0cc64e5c232e8791544417c88a8189e0c31c"
+    },
+    "repo/src/utils/TextureGenerator.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/TextureGenerator.ts",
+      "sha256": "8e8b70186f66e909da8e527ff197721a526980a7362b3c58ee9f0eb7653e0087"
+    },
+    "repo/src/utils/threeutils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/threeutils.ts",
+      "sha256": "6259a6ca49d982dbf64b7a2f621726140d7e2560800b51baec9432592865036f"
+    },
+    "repo/src/utils/tsutils.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/tsutils.ts",
+      "sha256": "47bbb9160ad723e3dee7154aa48353d1843c637043e28dd2da8789ce25de0e62"
+    },
+    "repo/src/utils/WorkerPool.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/utils/WorkerPool.ts",
+      "sha256": "8b506e64159fcc8743b2005744d1316083a41a8a3e3a307309ad2d6ee5acab58"
+    },
+    "repo/src/version.ts": {
+      "url": "https://gitlab.com/giro3d/giro3d/blob/58795b40281e1c98791ad1a5997b4b2e46815731/src/version.ts",
+      "sha256": "faca93121a85b7be21bae53bb5b9a60f269fcb96c95fb9bceda1b38052797428"
+    }
+  }
+}

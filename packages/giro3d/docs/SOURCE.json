@@ -1,0 +1,13 @@
+{
+  "license": "MIT (giro3d repo LICENSE). The docs are the README, CHANGELOG, ARCHITECTURE notes, the API reference's front page (apidoc/README.md), the FAQ page source, and src/, whose TSDoc is the API reference giro3d.org/apidoc is generated from, at tag v3.0.0. The getting-started tutorial page is fetched from giro3d.org. examples/ (the gallery), graphics/ (CC BY-SA artwork) and test/ stay out",
+  "redistribute": true,
+  "sources": [
+    {
+      "kind": "git",
+      "repo": "https://gitlab.com/giro3d/giro3d",
+      "ref": "v3.0.0",
+      "paths": ["LICENSE", "README.md", "CHANGELOG.md", "ARCHITECTURE.md", "apidoc/README.md", "site/faq.ejs", "src"]
+    },
+    { "kind": "pages", "urls": ["https://giro3d.org/tutorials/getting-started.html"] }
+  ]
+}
