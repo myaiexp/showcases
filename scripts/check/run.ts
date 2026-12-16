@@ -16,9 +16,9 @@ export interface StepOptions {
 }
 
 /** Seconds a heavy step waits for another worktree's before giving up. */
-const LOCK_WAIT_SECONDS = 3600;
+export const LOCK_WAIT_SECONDS = 3600;
 /** flock's exit status when the wait ran out (-E), distinct from the command's own. */
-const LOCK_TIMEOUT_STATUS = 75;
+export const LOCK_TIMEOUT_STATUS = 75;
 
 /** True when an executable `name` is on PATH. */
 export function onPath(name: string): boolean {

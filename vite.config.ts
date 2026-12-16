@@ -1,11 +1,15 @@
 // Vite build and vitest config for the gallery SPA
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import { readExtraDeps } from './scripts/dev/extra-deps.ts';
 import { globInvalidate } from './scripts/dev/glob-invalidate.ts';
+import { bundleGuard } from './scripts/dev/bundle-guard.ts';
 import { packageWatcher } from './scripts/dev/package-watcher.ts';
 import { blocklyMedia } from './scripts/vite/blockly-media.ts';
 import { cesiumAssets } from './scripts/vite/cesium-assets.ts';
 import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
+
+const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
 /** `/packages/<pkg>/examples/<ex>/meta.ts` → `<pkg>`. */
 const META = /\/packages\/([^/]+)\/examples\/[^/]+\/meta\.ts$/;
@@ -30,8 +34,17 @@ export default defineConfig({
   // because chokidar's per-file watches ran the VPS out of inotify watches. globInvalidate:
   // a file added mid-transform of src/registry.ts no longer leaves it cached stale.
   // cesiumAssets, blocklyMedia: CesiumJS's workers and imagery and Blockly's sprites, cursors and
-  // sounds are loaded at run time, not imported.
-  plugins: [threeAddonsOnWebgpu, pizzicatoEntry, cesiumAssets(), blocklyMedia(), packageWatcher(), globInvalidate],
+  // sounds are loaded at run time, not imported. bundleGuard: under pnpm dev, the server exits
+  // rather than bundle dependencies inside itself (scripts/dev/serve.ts).
+  plugins: [
+    threeAddonsOnWebgpu,
+    pizzicatoEntry,
+    cesiumAssets(),
+    blocklyMedia(),
+    packageWatcher(),
+    globInvalidate,
+    bundleGuard({ enabled: process.env['SHOWCASES_DEV_LAUNCHER'] === '1', root: ROOT }),
+  ],
   resolve: {
     alias: [
       { find: '@/', replacement: fileURLToPath(new URL('./src/', import.meta.url)) },
@@ -53,6 +66,15 @@ export default defineConfig({
   // Examples start workers with { type: 'module' }; the default 'iife' rejects a worker's
   // top-level await and dynamic import().
   worker: { format: 'es' },
+  optimizeDeps: {
+    // Vite's default scan entries are every **/*.html, which includes the HTML in vendored
+    // docs. Some of it imports code that does not resolve here, and one failed import makes
+    // Vite skip the whole startup scan. Every dependency is then found one page at a time,
+    // and each find re-bundles all of them and reloads every open page.
+    entries: ['**/*.html', '!packages/*/docs/**'],
+    // Imports the running server met that the bundle lacked (scripts/dev/extra-deps.ts).
+    include: readExtraDeps(ROOT),
+  },
   build: {
     target: 'es2022',
     rolldownOptions: {

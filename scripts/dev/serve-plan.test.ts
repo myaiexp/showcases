@@ -1,0 +1,40 @@
+// What pnpm dev runs before the dev server, and which Vite arguments it accepts
+import { expect, it } from 'vitest';
+import { parseArgs, prebundleArgv, type PrebundleState } from './serve-plan.ts';
+
+const tools = { systemdRun: false, choom: false };
+const node = ['node', 'scripts/dev/prebundle.ts'];
+const state: PrebundleState = { prepared: false, lock: '/repo/.git/showcases-check.lock', tools };
+
+it('runs nothing when this worktree is already prepared for its key', () => {
+  expect(prebundleArgv({ ...state, prepared: true }, node)).toBeNull();
+});
+
+it('bundles under the lock every heavy step takes', () => {
+  expect(prebundleArgv(state, node)).toEqual(['flock', '-w', '3600', '-E', '75', '/repo/.git/showcases-check.lock', ...node]);
+});
+
+it('bundles unlocked where there is no lock', () => {
+  expect(prebundleArgv({ ...state, lock: null }, node)).toEqual(node);
+});
+
+it('caps the bundling process, inside the lock wait', () => {
+  const argv = prebundleArgv({ ...state, tools: { systemdRun: true, choom: true } }, node, 7);
+  expect(argv?.slice(0, 6)).toEqual(['flock', '-w', '3600', '-E', '75', '/repo/.git/showcases-check.lock']);
+  expect(argv?.slice(6, 12)).toEqual(['systemd-run', '--user', '--scope', '--quiet', '--collect', '--unit=showcases-dev-prebundle-7']);
+  expect(argv?.slice(-2)).toEqual(node);
+});
+
+it('passes server options through to Vite', () => {
+  expect(parseArgs(['--port', '5180', '--host'])).toEqual({ viteArgs: ['--port', '5180', '--host'], force: false });
+});
+
+it('turns --force into a fresh bundle outside the server, not one inside it', () => {
+  expect(parseArgs(['--force', '--port', '5180'])).toEqual({ viteArgs: ['--port', '5180'], force: true });
+});
+
+it('refuses options that would give the server a different bundle hash than the prebundle', () => {
+  for (const args of [['--mode', 'production'], ['--mode=x'], ['-m', 'x'], ['-c', 'other.ts'], ['--config', 'x.ts'], ['--config=x.ts']]) {
+    expect(parseArgs(args), args.join(' ')).toHaveProperty('refused');
+  }
+});

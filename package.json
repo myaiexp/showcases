@@ -10,7 +10,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev/serve.ts",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",

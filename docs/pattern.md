@@ -218,6 +218,33 @@ What only the whole-repo check sees: one package's global declarations reaching 
 package. That is a hidden dependency, so fix it in the package that relies on it, the way
 `packages/playcanvas/shared/xr.ts` stopped leaning on another package's `@types/webxr`.
 
+## Dev server
+
+`pnpm dev` is `scripts/dev/serve.ts`, not bare Vite (`pnpm exec vite` is still there).
+Measured with 92 galleries: serving every module of every gallery peaks near 3 GB, but
+bundling the dependencies (622 of them, one Rolldown run) peaks near 8 GB, and the
+bundler's memory is not handed back. So the dev server never bundles:
+
+- **Before it starts**, `scripts/dev/prebundle.ts` brings `node_modules/.vite/deps` up to
+  date in a process that then exits, waiting for `showcases-check.lock` like the heavy
+  checks. A worktree bundles once, then again only when its key changes: the lockfile, the
+  Vite config, its plugins and the run-time finds below (`scripts/dev/deps-key.ts`).
+  Worktrees cannot share a bundle: Vite's hash includes the absolute root, and the bundle
+  imports Monaco's CSS by absolute path. `pnpm dev --force` bundles afresh.
+- **While it runs**, a changed key stops it, re-bundles outside, and starts it again.
+  `scripts/dev/bundle-guard.ts` makes the server exit where Vite would bundle inside it:
+  on its own restart for a config change, and on an import the bundle lacks (a new
+  example's subpath, a worker's import the scan cannot follow), whose id it records in
+  `node_modules/.vite/showcases-extra-deps.json` for `optimizeDeps.include`. Open pages
+  reconnect and reload about a minute later. `--mode` and `--config` are refused: they
+  would give the server a different hash than its bundle.
+- **Both run in their own systemd scopes**, capped at 6G (server) and 10G (bundle), with
+  `oom_score_adj` 500: whatever outgrows its cap dies alone, and when the box runs out the
+  kernel kills them before a deploy or a session.
+
+The startup scan only works because `optimizeDeps.entries` leaves vendored docs out: their
+HTML imports code that does not resolve, and one failure makes Vite skip the whole scan.
+
 ## Purity
 
 The rule is in CLAUDE.md. Why it is shaped this way:

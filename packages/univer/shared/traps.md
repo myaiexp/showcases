@@ -39,10 +39,9 @@ newest last, with the version it applies to.
 - **Memory in `pnpm dev`.** Unbundled, one Univer card costs caxi's Chrome 600–900 MB, and
   caxi kills it at 1.2 GB. Check cards with `pnpm cards:snapshot … --keep 1` or
   `/dev/cards.html?pkg=univer&slugs=…&keep=1`, a few slugs at a time.
-- **First import of a new preset re-bundles (dev).** Vite's optimizer bundles the
-  `@univerjs/*` graph again (about 100 s) the first time a running dev server meets a
-  preset it had not seen, then reloads the page. Restart `pnpm dev` after adding examples
-  that import a new preset, or wait for "dependencies optimized" in its log.
+- **First import of a new preset restarts the dev server.** `pnpm dev` stops, bundles the
+  dependencies again with the new preset (about a minute) and starts again; open pages
+  reload when it is back. Screenshot after "ready" shows in its log.
 - **Dark mode inverts cell colours (1.6.3).** With `darkMode: true` the canvas draws cell
   backgrounds and font colours with their lightness flipped: `setBackground('#1f2937')`
   shows as a pale grey, `'#dbeafe'` as a deep blue. Hue survives. Pick the colour the

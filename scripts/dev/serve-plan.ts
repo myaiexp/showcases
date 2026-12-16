@@ -1,0 +1,53 @@
+// pnpm dev's memory caps, its arguments, and the command that prepares its deps
+import { LOCK_TIMEOUT_STATUS, LOCK_WAIT_SECONDS } from '../check/run.ts';
+import { cappedCommand, type Cap, type Tools } from './capped.ts';
+
+/**
+ * Measured 2026-12-16 on the VPS with 92 galleries. Serving every module of every gallery
+ * (86k requests) peaked the dev server's cgroup at 3.2 GB, with the JS heap flat at 1.6 GB
+ * across repeated reloads. Bundling all 622 dependencies peaked at 8.2 GB of anonymous
+ * memory. A dev server that bundled in process would outgrow its cap, which is why
+ * scripts/dev/bundle-guard.ts stops it from doing so.
+ */
+export const DEV_CAP: Cap = { unit: 'showcases-dev-vite', memoryMax: '6G', swapMax: '1G' };
+export const PREBUNDLE_CAP: Cap = { unit: 'showcases-dev-prebundle', memoryMax: '10G', swapMax: '2G' };
+
+export interface PrebundleState {
+  /** This worktree's bundle was made for the current key (deps-key.ts isPrepared). */
+  prepared: boolean;
+  /** The heavy-step lock shared by every worktree, or null where there is none. */
+  lock: string | null;
+  tools: Tools;
+}
+
+/**
+ * The command that brings this worktree's bundle up to date, or null when it is. It waits
+ * for the heavy-step lock, so it never runs beside another worktree's bundle, full test
+ * run or vite build.
+ */
+export function prebundleArgv(state: PrebundleState, node: readonly string[], pid = process.pid): string[] | null {
+  if (state.prepared) return null;
+  const capped = cappedCommand(node, PREBUNDLE_CAP, state.tools, pid);
+  if (!state.lock) return capped;
+  return ['flock', '-w', String(LOCK_WAIT_SECONDS), '-E', String(LOCK_TIMEOUT_STATUS), state.lock, ...capped];
+}
+
+export type ParsedArgs = { viteArgs: string[]; force: boolean } | { refused: string };
+
+/**
+ * Vite options that change the config hash (mode, config file) would make the server's
+ * hash differ from the bundle's, and the server would bundle inside itself. Vite's
+ * --force would bundle inside it too; here it means a fresh bundle outside.
+ */
+export function parseArgs(args: readonly string[]): ParsedArgs {
+  const viteArgs: string[] = [];
+  let force = false;
+  for (const arg of args) {
+    const name = arg.split('=')[0];
+    if (name === '--force') force = true;
+    else if (name === '--mode' || name === '-m' || name === '--config' || name === '-c') {
+      return { refused: `${name} gives the server a different bundle than pnpm dev prepares; use pnpm exec vite` };
+    } else viteArgs.push(arg);
+  }
+  return { viteArgs, force };
+}

@@ -15,8 +15,8 @@ Read before building an example. Add to it when you hit a new one, newest last.
   `stage.view` draws an offset-centre-of-mass shape by its inner shape (its collision geometry
   stays at the body origin) and an empty shape as nothing.
 - **`mathcat` has no `quat.random`**: use `randomQuat(quat.create())` from `mathcat`.
-- **The first `pnpm dev` load after adding crashcat optimizes its dependencies** and reloads the
-  page; a screenshot taken during that shows nothing. Take it again.
+- **Adding a dependency restarts `pnpm dev`** around a fresh bundle (about a minute), and open
+  pages reload when it is back; a screenshot taken during that shows nothing. Take it again.
 - **caxi's Chrome has no WebGL** on the VPS. Check cards with
   `laxi screenshot '<url>' out.png --script 'wait 12000'` (chrome-headless-shell with SwiftShader):
   `/dev/cards.html?pkg=crashcat&slugs=a,b` for cards, `/#/crashcat/<slug>` for a full view.
