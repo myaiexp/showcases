@@ -10,8 +10,9 @@ Found while building this gallery. Add to it when you hit a new one.
   full views and 280×200 cards draw the same scene in scene units; it also removes the scope's
   views (frame loop, DOM listeners) and projects on cleanup. `test/paper-js-offline.test.ts`
   fails a `setup()` without `stage.own()`, and any `paper.setup()` / `paper.install()`.
-- Lay out with `stage.scene`, never `view.size` / `view.bounds`: after the fit those are the
-  canvas in project units, which differs between cards and full views.
+- Reference examples lay out with `stage.scene`, never `view.size` / `view.bounds`: after the
+  fit those are the canvas in project units, which differs between cards and full views.
+  Showcases follow the other rule in § Showcases.
 - `new Path()` and every other item constructor inserts into the project of the **active**
   scope, a page-wide variable. `setup()` and `own()` activate the scope, and Paper activates it
   again before a view's `onFrame` and a tool's handlers. Timers, promises and DOM listeners do
@@ -22,6 +23,19 @@ Found while building this gallery. Add to it when you hit a new one.
   The classes are shared: `const { Path, Point } = paper` is fine.
 - `view.onFrame` runs only while the canvas is in the viewport and the page is visible.
   Paper redraws by itself after changes (`autoUpdate`); no `view.draw()` needed.
+
+## Showcases (fill mode)
+
+- `createStage(el, ctx, { fill: true, scene? })`: the canvas fills the mount element, a
+  560 × 320 card or the full view, and follows it as it resizes. There is no hint and no bar
+  (`stage.bar` is null, so `shared/controls.ts` returns null): controls are the piece's own
+  HTML, appended to `stage.frame` over the canvas, with handlers wrapped in `stage.run`.
+- The canvas's shape changes (340 × 320 on a phone, up to 1200 × 720), so lay out in
+  `stage.onResize(fn)`, registered after `own()`: it runs once at once, then after every
+  resize, with the scope active. With `scene`, the whole scene rectangle stays in view and the
+  extra width or height shows around it: paint backdrops over `scope.view.bounds`, not the
+  scene. Without `scene`, zoom stays 1 and `view.bounds` is the canvas: lay out from it.
+- `scope.setup()` and `stage.own()` stay in `main.ts`: the offline test looks for them there.
 
 ## PaperScript vs JavaScript
 
