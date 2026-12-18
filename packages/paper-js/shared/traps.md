@@ -36,6 +36,11 @@ Found while building this gallery. Add to it when you hit a new one.
   extra width or height shows around it: paint backdrops over `scope.view.bounds`, not the
   scene. Without `scene`, zoom stays 1 and `view.bounds` is the canvas: lay out from it.
 - `scope.setup()` and `stage.own()` stay in `main.ts`: the offline test looks for them there.
+- Centre an absolute overlay bar with `left: 0; right: 0; width: fit-content; margin-inline: auto`,
+  never `left: 50%; transform: translateX(-50%)`: a box with `left: 50%` shrink-fits into half the
+  frame, so a wrapping bar breaks into one button per row on a phone.
+- Reserve an overlay bar's measured `offsetHeight` in the layout (re-measured on resize and when its
+  text changes), not a constant: bars wrap at 340px and text-bearing bars change height.
 
 ## PaperScript vs JavaScript
 
@@ -129,3 +134,17 @@ Found while building this gallery. Add to it when you hit a new one.
 - Never `remove()` an item from inside its own tween's `then()` (or any frame handler of its own):
   the view's frame-item count goes out of balance and every other tween stops, leaving flakes
   half unfolded. Hide it and remove it later (next gesture, or `stage.after`).
+- Even on a 40-point polygon an `offset()` costs ~30-100 ms (bevel the slowest), so ten bands in one go stall a card for
+  half a second. Compute them one per `stage.after` step into pre-made slot groups (z-order fixed up front); the chart
+  then draws in outward, as island-atlas does.
+- `arcTowards(to)` takes its start direction from the last curve's end tangent, so rounding a corner as
+  "`lineTo` the point a radius before, then `arcTowards` the point a radius after" needs radii of at most half a leg, and the
+  `lineTo` must be skipped when it would repeat the current point (a zero-length curve has no tangent).
+- A `strokeProfile` costs its outline: ~150-400 ms (VPS, software) for one trochoid of 20-50 segments, however few stops it
+  has, and ~20 ms even for a 4-segment circle. The outline is cached per path until its geometry changes and is cloned on each
+  draw. So profile a handful of hero lines (guilloche-note: four), one per `stage.after` step after the plain lines are drawn,
+  never dozens in one rebuild, and rebuild geometry without profiles while a slider moves.
+- A buffered group that has a matrix of its own (a position or rotation with `applyMatrix: false`) and a child with a stroke
+  profile (or any effect) draws almost nothing: Paper's `Item#getPreviewBounds(viewMatrix)` applies the group's matrix a second
+  time when a descendant has effects, so the buffer canvas is placed off the content (only a fragment shows). Keep the
+  buffered group at identity and put the transformed group inside it (guilloche-note's rosettes).
