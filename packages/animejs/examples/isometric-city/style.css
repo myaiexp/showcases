@@ -1,0 +1,270 @@
+/* Isometric City: styles, all nested under this example's own selector */
+[data-example='animejs/isometric-city'] {
+  .stage {
+    /* Defaults are the "day" state; the timeline overwrites these inline. */
+    --sky-a: #4a97dd; --sky-b: #cfe8f4; --lt: 1; --ll: 0.82; --lr: 0.7; --ink: #22305c;
+    --stars: 0; --night: 0; --ox: 0.5; --oy: 0.12; --orb: #fff3b8;
+    --t: 56px; --b: 44px; --f: 15px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--sky-a), var(--sky-b));
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0 0 35% 0;
+    opacity: var(--stars);
+    background-image:
+      radial-gradient(1.3px 1.3px at 8% 18%, #fff, transparent), radial-gradient(1px 1px at 19% 52%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 31% 12%, #fff, transparent), radial-gradient(1px 1px at 44% 38%, #fff, transparent),
+      radial-gradient(1.3px 1.3px at 58% 20%, #fff, transparent), radial-gradient(1px 1px at 69% 58%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 81% 14%, #fff, transparent), radial-gradient(1px 1px at 92% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 51% 66%, #fff, transparent), radial-gradient(1.2px 1.2px at 25% 80%, #fff, transparent);
+  }
+
+  .orb {
+    position: absolute;
+    left: calc(var(--ox) * 100%);
+    top: calc(var(--oy) * 70%);
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border-radius: 50%;
+    background: var(--orb);
+    box-shadow: 0 0 26px 8px color-mix(in srgb, var(--orb) 55%, transparent);
+  }
+
+  .cam {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+    transform-style: preserve-3d;
+  }
+
+  .plane {
+    position: absolute;
+    transform-style: preserve-3d;
+    box-shadow: 0 0 0 14px color-mix(in oklab, #7a86a8 calc(var(--lt) * 100%), var(--ink)), 0 40px 70px rgba(0, 0, 20, 0.4);
+    border-radius: 2px;
+  }
+
+  .lanes {
+    position: absolute;
+    width: 0;
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Ground */
+  .tile {
+    --c: #8e93a6;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--t);
+    height: var(--t);
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background-color: var(--c);
+    background-color: color-mix(in oklab, var(--c) calc(var(--lt) * 100%), var(--ink));
+  }
+  .tile.road { --c: #4b5068; }
+  .tile.park { --c: #5fae6b; }
+  .tile.lot { --c: #bcb28c; }
+  .tile.water { --c: #3d86c6; background-image: linear-gradient(rgba(255, 255, 255, calc(var(--glint, 0) * 0.2)), rgba(255, 255, 255, calc(var(--glint, 0) * 0.2))); }
+  .tile.road-x { background-image: repeating-linear-gradient(90deg, rgba(255, 232, 160, 0.75) 0 7px, transparent 7px 14px); background-size: 100% 2px; background-position: center; background-repeat: no-repeat; }
+  .tile.road-y { background-image: repeating-linear-gradient(0deg, rgba(255, 232, 160, 0.75) 0 7px, transparent 7px 14px); background-size: 2px 100%; background-position: center; background-repeat: no-repeat; }
+  .tile.lot::after {
+    content: '+';
+    position: absolute;
+    inset: 9px;
+    display: grid;
+    place-items: center;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.75);
+    font: 700 20px/1 system-ui, sans-serif;
+  }
+
+  /* Trees stand upright on screen: the rotation cancels the camera. */
+  .tree {
+    --leaf: color-mix(in oklab, #3da35e calc(var(--lt) * 100%), var(--ink));
+    --leaf-hi: color-mix(in oklab, #7ad88a calc(var(--lt) * 100%), var(--ink));
+    --trunk: color-mix(in oklab, #7a5a3c calc(var(--lt) * 100%), var(--ink));
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 28px;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    transform: rotateZ(45deg) rotateX(-60deg) scale(var(--s, 0));
+    background:
+      radial-gradient(circle at 38% 32%, var(--leaf-hi) 0 16%, var(--leaf) 17% 62%, transparent 64%) 0 0 / 100% 20px no-repeat,
+      linear-gradient(var(--trunk), var(--trunk)) 50% 100% / 3px 11px no-repeat;
+  }
+
+  /* Buildings: --h (px) is the one number anime.js animates; three faces follow it. */
+  .bld {
+    --c: #e8d9c4;
+    --pane: rgba(8, 12, 34, 0.34);
+    --glow: #ffd57e;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--b);
+    height: var(--b);
+    transform-style: preserve-3d;
+  }
+  .bld.t0 { --c: #e8d9c4; }
+  .bld.t1 { --c: #c3d3ea; }
+  .bld.t2 { --c: #e8b5a4; }
+  .bld.t3 { --c: #b8c9ae; }
+  .bld.t4 { --c: #d8c0e8; }
+  .bld.t5 { --c: #f0e0a0; }
+
+  .face {
+    position: absolute;
+    width: var(--b);
+    height: calc(var(--h) * 1px);
+    transform-origin: 0 0;
+    background-image: repeating-linear-gradient(0deg, rgba(0, 0, 30, 0.16) 0 1px, transparent 1px var(--f));
+  }
+  .face.l {
+    left: 0;
+    top: 0;
+    transform: rotateZ(90deg) rotateX(90deg);
+    background-color: color-mix(in oklab, var(--c) calc(var(--ll) * 100%), var(--ink));
+  }
+  .face.r {
+    left: 0;
+    top: var(--b);
+    transform: rotateX(90deg);
+    background-color: color-mix(in oklab, var(--c) calc(var(--lr) * 100%), var(--ink));
+  }
+  /* Windows: the dim panes are the face's ::before, the lit ones are .win, switched on at dusk. */
+  .face::before,
+  .win {
+    content: '';
+    position: absolute;
+    inset: 0;
+    mask-image:
+      linear-gradient(90deg, transparent 0 22%, #000 22% 78%, transparent 78%),
+      linear-gradient(0deg, transparent 0 32%, #000 32% 68%, transparent 68%);
+    mask-size: 33.34% var(--f);
+    mask-repeat: repeat;
+    mask-position: left bottom;
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+  .face::before { background: var(--pane); }
+  .win { background: var(--glow); opacity: 0; }
+
+  .top {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--b);
+    height: var(--b);
+    box-sizing: border-box;
+    transform: translateZ(calc(var(--h) * 1px));
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    background-color: color-mix(in oklab, var(--c) calc(var(--lt) * 100%), var(--ink));
+  }
+  .top::after {
+    content: '';
+    position: absolute;
+    left: 24%;
+    top: 24%;
+    width: 34%;
+    height: 34%;
+    background: rgba(20, 24, 50, 0.22);
+  }
+
+  /* Traffic */
+  .car {
+    position: absolute;
+    left: -8px;
+    top: -4px;
+    width: 16px;
+    height: 8px;
+    border-radius: 2.5px;
+    translate: 0 0 1.5px;
+    pointer-events: none;
+    background: var(--car, #ff5d73);
+    box-shadow: 0 0 calc(var(--night) * 10px) calc(var(--night) * 2px) rgba(255, 228, 150, 0.8);
+  }
+  .car-a { --car: #ff5d73; }
+  .car-b { --car: #ffd166; }
+  .car-c { --car: #f4f4f8; left: -13px; width: 26px; }
+  .car-d { --car: #5ec8ff; }
+  .car-e { --car: #7be0a0; }
+
+  /* Controls */
+  .hint {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    right: 14px;
+    margin: 0;
+    color: #fff;
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 6px rgba(10, 20, 60, 0.6);
+    pointer-events: none;
+  }
+  .bar {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: rgba(10, 14, 36, 0.66);
+    color: #eef1ff;
+    font-size: 13px;
+  }
+  .group { display: flex; align-items: center; gap: 10px; }
+  .group.time { flex: 1 1 260px; min-width: 0; }
+  .btn {
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: 600 13px/1 system-ui, sans-serif;
+    cursor: pointer;
+    min-height: 34px;
+  }
+  .btn.primary { background: #ffd166; border-color: #ffd166; color: #1a1a33; }
+  .btn.auto[aria-pressed='true'] { background: rgba(255, 255, 255, 0.2); }
+  .field { display: flex; align-items: center; gap: 8px; color: rgba(238, 241, 255, 0.7); }
+  .field input {
+    width: 6.4ch;
+    padding: 7px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: 600 13px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    min-height: 34px;
+    box-sizing: content-box;
+  }
+  .phase { width: 4.2ch; color: rgba(238, 241, 255, 0.75); }
+  .scrub { flex: 1; min-width: 0; accent-color: #ffd166; height: 28px; }
+}

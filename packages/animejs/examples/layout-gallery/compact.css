@@ -1,0 +1,107 @@
+/* Layout Gallery: narrow-stage and preview-card overrides, nested under this example's own selector */
+[data-example='animejs/layout-gallery'] {
+  .is-narrow .head {
+    grid-template-columns: 1fr;
+    padding: 12px 14px 10px;
+    gap: 10px;
+  }
+  .is-narrow .chips {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .is-narrow .tools {
+    grid-row: 3;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .is-narrow .seg-btn {
+    padding: 7px 9px;
+  }
+  .is-narrow .body {
+    padding: 12px 14px 16px;
+  }
+  .is-narrow .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .is-narrow .grid.is-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .is-narrow .art {
+    height: 84px;
+  }
+  .is-narrow .is-list .art {
+    height: 34px;
+  }
+  .is-narrow .is-list .tile-stats span:nth-child(2) {
+    display: none;
+  }
+
+  .is-preview .head {
+    grid-template-columns: 1fr auto;
+    padding: 10px 14px 8px;
+    gap: 8px;
+  }
+  .is-preview .chips {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .is-preview .chip {
+    padding: 4px 11px;
+    font-size: 12px;
+  }
+  .is-preview .seg-btn {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .is-preview .title-main {
+    font-size: 18px;
+  }
+  .is-preview .body {
+    padding: 10px 14px;
+    overflow: hidden;
+  }
+  .is-preview .grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .is-preview .grid.is-list {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .is-preview .tile {
+    padding: 5px;
+    border-radius: 9px;
+  }
+  .is-preview .art {
+    height: 52px;
+    margin-bottom: 3px;
+  }
+  .is-preview .tile-name {
+    font-size: 13px;
+  }
+  .is-preview .tile-cat {
+    display: none;
+  }
+  .is-preview .tile-stats {
+    display: none;
+  }
+  .is-preview .is-list .tile {
+    padding: 3px 10px 3px 4px;
+  }
+  .is-preview .is-list .tile-cat {
+    display: block;
+  }
+  .is-preview .is-list .tile-stats {
+    display: flex;
+  }
+  .is-preview .is-list .art {
+    height: 26px;
+  }
+  .is-preview .is-list .tile {
+    grid-template-columns: 26px 1fr auto;
+  }
+}

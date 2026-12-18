@@ -1,0 +1,292 @@
+/* Scroll Story: night-sky navy, eclipse cream, one ember accent; serif headlines, system sans body */
+[data-example='animejs/scroll-story'] {
+  .ss {
+    --night: #090c1a;
+    --cream: #f4e9cf;
+    --ember: #ff9340;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--cream);
+    font-family: ui-sans-serif, 'Helvetica Neue', Arial, system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ss-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(244, 233, 207, 0.3) transparent;
+    outline: none;
+  }
+  .ss-scroll:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ember);
+  }
+  .ss-preview .ss-scroll {
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Two columns: the sticky sky, then the steps. */
+  .ss-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .ss-panel {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: var(--ss-h, 480px);
+    overflow: hidden;
+    background: #5b9bd1;
+  }
+  .ss-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 14px 16px 10px;
+    padding: 4px 6px 4px 14px;
+    border-radius: 999px;
+    background: rgba(9, 12, 26, 0.62);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ss-label {
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ss-dots {
+    display: flex;
+  }
+  .ss-dot {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ss-dot::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: rgba(244, 233, 207, 0.4);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .ss-dot[aria-current='step']::after {
+    background: var(--ember);
+    transform: scale(1.5);
+  }
+  .ss-dot:focus-visible {
+    outline: 2px solid var(--ember);
+    border-radius: 50%;
+  }
+  .ss-bar {
+    height: 3px;
+    margin: 0 16px;
+    border-radius: 2px;
+    background: rgba(9, 12, 26, 0.35);
+  }
+  .ss-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--ember);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .ss-art {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+
+  /* SVG parts */
+  .sun {
+    fill: #fff3cf;
+  }
+  .bloom,
+  .glow,
+  .tw {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .corona-ray {
+    fill: none;
+    stroke: #e9edff;
+    stroke-linecap: round;
+    opacity: 0;
+  }
+  .star {
+    fill: #fff;
+    opacity: 0;
+  }
+  .moon-ring {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1;
+    stroke-dasharray: 2 5;
+  }
+  .glint path {
+    fill: #fffbe8;
+  }
+  .glint circle {
+    fill: #fff;
+  }
+  .guide {
+    fill: none;
+    stroke: rgba(244, 233, 207, 0.3);
+    stroke-dasharray: 3 5;
+  }
+  .ray {
+    fill: none;
+    stroke: #ffd68a;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .d-sun {
+    fill: #ffd37a;
+  }
+  .d-moon {
+    fill: #0b0d1a;
+    stroke: rgba(244, 233, 207, 0.7);
+  }
+  .d-earth {
+    fill: #4a8bd6;
+  }
+  .diagram text {
+    fill: var(--cream);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: rgba(9, 12, 26, 0.5);
+    stroke-width: 3px;
+  }
+  .diagram .note {
+    font-size: 8px;
+    fill-opacity: 0.7;
+  }
+
+  /* Steps */
+  .ss-step {
+    display: flex;
+    align-items: center;
+    min-height: var(--ss-h, 480px);
+    padding: 0 clamp(20px, 4.5vw, 64px) 0 clamp(16px, 3vw, 44px);
+  }
+  .ss-copy {
+    max-width: 30rem;
+    opacity: 0.32;
+    transition: opacity 0.5s;
+  }
+  .is-active .ss-copy {
+    opacity: 1;
+  }
+  .ss-kicker {
+    margin: 0;
+    color: var(--ember);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0;
+  }
+  .ss-kicker span {
+    margin-left: 0.5em;
+    color: rgba(244, 233, 207, 0.7);
+    font-weight: 500;
+  }
+  .ss-title {
+    margin: 14px 0 16px;
+    font: 400 clamp(30px, 3.7vw, 50px) / 1.12 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.01em;
+  }
+  .ss-title > span {
+    display: block;
+    overflow-clip-margin: 0.22em;
+  }
+  .ss-rule {
+    width: 56px;
+    height: 2px;
+    margin-bottom: 18px;
+    background: var(--ember);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .ss-body {
+    margin: 0;
+    color: rgba(244, 233, 207, 0.84);
+    font-size: clamp(15px, 1.35vw, 18px);
+    line-height: 1.62;
+    opacity: 0;
+  }
+
+  /* Stacked: the sky sits above the text and stays put. */
+  .is-stacked .ss-track {
+    display: block;
+  }
+  .is-stacked .ss-panel {
+    height: var(--ss-ph);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .is-stacked .ss-step {
+    min-height: calc(var(--ss-h) - var(--ss-ph));
+    padding: 0 22px;
+  }
+  .is-stacked .ss-top {
+    margin: 10px 12px 8px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .is-stacked .ss-title {
+    font-size: 30px;
+  }
+
+  /* Card preview: tighter type, same two columns */
+  .ss-preview .ss-top {
+    margin: 10px 12px 6px;
+    font-size: 9px;
+  }
+  .ss-preview .ss-dot {
+    width: 18px;
+    height: 18px;
+  }
+  .ss-preview .ss-dot::after {
+    inset: 6px;
+  }
+  .ss-preview .ss-bar {
+    margin: 0 12px;
+  }
+  .ss-preview .ss-step {
+    padding: 0 18px 0 8px;
+  }
+  .ss-preview .ss-title {
+    margin: 8px 0 10px;
+    font-size: 24px;
+  }
+  .ss-preview .ss-kicker {
+    font-size: 10px;
+  }
+  .ss-preview .ss-rule {
+    margin-bottom: 10px;
+  }
+  .ss-preview .ss-body {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,68 @@
+/* Pointer Rope: the deep-water stage, light shafts, snow and the creature's layers */
+[data-example='animejs/pointer-rope'] {
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: #cfeff4;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background:
+      radial-gradient(90% 70% at 50% 0%, #0d3a4e 0%, rgba(13, 58, 78, 0) 70%),
+      linear-gradient(180deg, #06202f 0%, #031019 55%, #02080d 100%);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .ray {
+    position: absolute;
+    top: -20%;
+    width: 16%;
+    height: 140%;
+    transform-origin: 50% 0;
+    background: linear-gradient(180deg, rgba(120, 220, 235, 0.16), rgba(120, 220, 235, 0) 75%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  .sea {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .snow circle {
+    fill: #bfeaf2;
+  }
+
+  .ring {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .halo {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .spine {
+    fill: none;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  .lure {
+    fill: none;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .head-glow {
+    pointer-events: none;
+  }
+}

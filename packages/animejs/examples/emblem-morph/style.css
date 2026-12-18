@@ -1,0 +1,189 @@
+/* Emblem Morph: engraved seal on a tinted field; every colour comes from five tweened variables */
+[data-example='animejs/emblem-morph'] {
+  .em {
+    --em-bg: #0b1630;
+    --em-bg2: #1b2c58;
+    --em-ink: #e8c670;
+    --em-fill: #d9a441;
+    --em-glow: #fff1c2;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    outline: none;
+    color: var(--em-ink);
+    background: radial-gradient(ellipse at 50% 40%, var(--em-bg2) 0%, var(--em-bg) 72%);
+    font-family: Georgia, 'Times New Roman', serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .em:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--em-ink);
+  }
+
+  .em-stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    perspective: 700px;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .em-stage.is-grabbed {
+    cursor: grabbing;
+  }
+  .em-preview .em-stage {
+    cursor: default;
+  }
+  .em-tilt {
+    position: absolute;
+    inset: 8px 0 0;
+    will-change: transform;
+  }
+  .em-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--em-glow) 22%, transparent));
+  }
+
+  .em-turn,
+  .em-spin {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+  .em-line {
+    fill: none;
+    stroke: var(--em-ink);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .em-hair {
+    stroke-width: 0.45;
+    opacity: 0.7;
+  }
+  .em-ringa {
+    stroke-width: 1.3;
+  }
+  .em-ringb {
+    stroke-width: 0.8;
+  }
+  .em-ray {
+    stroke-width: 1.4;
+  }
+  .em-glyph {
+    fill: var(--em-fill);
+    fill-opacity: 0.92;
+    stroke-width: 1.5;
+  }
+  .em-ticks {
+    fill: none;
+    stroke: var(--em-ink);
+    stroke-width: 3;
+    opacity: 0.55;
+  }
+  .em-dot,
+  .em-core {
+    fill: var(--em-glow);
+  }
+  .em-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Engraved plate: light catches the lower lip, shadow sits in the upper */
+  .em-plate {
+    padding: 4px 12px 14px;
+    text-align: center;
+  }
+  .em-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(14px, 3.9cqw, 26px);
+    letter-spacing: 0.17em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--em-ink) 80%, var(--em-bg));
+    text-shadow:
+      0 1px 0 color-mix(in srgb, var(--em-glow) 38%, transparent),
+      0 -1px 0 rgba(0, 0, 0, 0.55);
+  }
+  .em-motto {
+    margin: 6px 0 0;
+    font-size: clamp(8px, 2.3cqw, 12px);
+    letter-spacing: 0.32em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--em-ink) 62%, var(--em-bg));
+    text-shadow: 0 1px 0 color-mix(in srgb, var(--em-glow) 22%, transparent);
+  }
+  .em-preview .em-plate {
+    padding-bottom: 12px;
+  }
+  .em-preview .em-title {
+    font-size: clamp(11px, 3.3cqw, 20px);
+  }
+
+  .em-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'chips chips chips' 'prev redraw next';
+    align-items: center;
+    gap: 8px 10px;
+    padding: 0 12px 14px;
+  }
+  .em-bar > :nth-child(1) { grid-area: prev; }
+  .em-bar > :nth-child(2) { grid-area: chips; }
+  .em-bar > :nth-child(3) { grid-area: next; }
+  .em-bar > :nth-child(4) { grid-area: redraw; }
+  .em-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .em-bar button {
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: var(--em-ink);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--em-ink) 38%, transparent);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .em-bar button:hover {
+    background: color-mix(in srgb, var(--em-ink) 14%, transparent);
+  }
+  .em-bar button:focus-visible {
+    outline: 2px solid var(--em-glow);
+    outline-offset: 2px;
+  }
+  .em-bar .em-chip[aria-pressed='true'] {
+    color: var(--em-bg);
+    background: var(--em-ink);
+    border-color: var(--em-ink);
+  }
+  .em-bar .em-arrow {
+    width: 40px;
+    padding: 0;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .em-bar .em-redraw {
+    justify-self: center;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+  }
+  @container (min-width: 760px) {
+    .em-bar {
+      grid-template-columns: auto 1fr auto auto;
+      grid-template-areas: 'prev chips next redraw';
+    }
+  }
+}

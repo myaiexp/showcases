@@ -1,0 +1,184 @@
+/* Kinetic Title Sequence: ink, one ember accent, heavy system sans */
+[data-example='animejs/kinetic-title-sequence'] {
+  .kts {
+    --ink: #0e0b0a;
+    --paper: #f1e7d5;
+    --ember: #ff5b1f;
+    --bg: var(--ink);
+    --fg: var(--paper);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: var(--ink);
+    outline: none;
+    font-family: ui-sans-serif, 'Helvetica Neue', Arial, system-ui, sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .kts:focus-visible .stage {
+    box-shadow: inset 0 0 0 2px var(--ember);
+  }
+
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sun {
+    position: absolute;
+    left: calc(50% - var(--sun, 300px) / 2);
+    top: calc(50% - var(--sun, 300px) / 2);
+    width: var(--sun, 300px);
+    height: var(--sun, 300px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #ff5b1f 0%, rgba(255, 91, 31, 0.55) 38%, rgba(255, 91, 31, 0) 70%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--pad, 24px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  p, h1 {
+    margin: 0;
+  }
+
+  /* 1: title */
+  .c1 {
+    align-items: center;
+    text-align: center;
+  }
+  .kicker,
+  .index,
+  .attrib,
+  .credit.small {
+    font-size: var(--small, 12px);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .kicker {
+    color: var(--ember);
+    margin-bottom: calc(var(--small, 12px) * 1.2);
+  }
+  .word {
+    font-size: var(--s1, 120px);
+    line-height: 0.92;
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    margin-right: -0.045em;
+    white-space: nowrap;
+  }
+  .rule {
+    width: min(38%, 220px);
+    height: max(3px, calc(var(--small, 12px) * 0.28));
+    margin-top: calc(var(--small, 12px) * 1.6);
+    background: var(--ember);
+    transform-origin: 0 50%;
+  }
+
+  /* 2: prologue */
+  .index {
+    color: var(--ember);
+    margin-bottom: calc(var(--s2, 40px) * 0.5);
+  }
+  .tagline {
+    max-width: 17em;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: var(--s2, 40px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .attrib {
+    margin-top: calc(var(--s2, 40px) * 0.6);
+    opacity: 0.8;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    letter-spacing: 0.12em;
+  }
+
+  /* 3: light (each row owns the perspective its words rotate in) */
+  .c3 {
+    align-items: center;
+  }
+  .row {
+    perspective: 650px;
+    font-size: var(--s3, 80px);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .r-b {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(var(--s3, 80px) * 0.62);
+    letter-spacing: 0;
+    line-height: 1.1;
+    color: var(--ember);
+  }
+  .r-c {
+    position: relative;
+  }
+  .scribble {
+    width: min(86%, calc(var(--s3, 80px) * 6.2));
+    height: calc(var(--s3, 80px) * 0.32);
+    margin-top: calc(var(--s3, 80px) * 0.06);
+    overflow: visible;
+  }
+  .stroke {
+    fill: none;
+    stroke: var(--ember);
+    stroke-linecap: round;
+  }
+  .stroke.thick {
+    stroke-width: 7;
+  }
+  .stroke.thin {
+    stroke-width: 2.5;
+    stroke: var(--fg);
+  }
+
+  /* 4: credits (the stage turns paper, so text takes --fg) */
+  .c4 {
+    justify-content: center;
+    gap: calc(var(--s4, 24px) * 0.2);
+  }
+  .credit {
+    width: fit-content;
+    max-width: 100%;
+    clip-path: inset(0 100% 0 0);
+  }
+  .credit.name {
+    font-size: calc(var(--s4, 24px) * 1.7);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin-bottom: calc(var(--s4, 24px) * 0.7);
+  }
+  .credit.small {
+    color: var(--ember);
+  }
+  .credit.finale {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
