@@ -9,6 +9,8 @@ export interface StageRenderer {
   setSize(width: number, height: number, updateStyle?: boolean): void;
   render(scene: THREE.Scene, camera: THREE.Camera): void;
   dispose(): void;
+  /** WebGLRenderer has it: releases the GL context, which dispose() alone keeps. */
+  forceContextLoss?(): void;
 }
 
 export interface StageOptions {
@@ -92,6 +94,9 @@ export function createStage(el: HTMLElement, opts: StageOptions): Stage {
       });
       owned.forEach((item) => item.dispose());
       renderer.dispose();
+      // Cards mount and unmount as the reader scrolls; without this each one keeps its GL
+      // context until the browser's cap drops the oldest.
+      renderer.forceContextLoss?.();
       wrap.remove();
     },
   };

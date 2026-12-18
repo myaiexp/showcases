@@ -1,0 +1,91 @@
+/* Three Choreography: the HUD laid over the canvas, in the piece's own palette and type */
+[data-example='animejs/three-choreography'] {
+  --accent: #19d3c5;
+  --accent-2: #3d6bff;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #04121c;
+  color: #eaf6f8;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  outline: none;
+
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  user-select: none;
+  -webkit-user-select: none;
+
+
+  .hud {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(14px, 3vw, 28px);
+    pointer-events: none;
+  }
+
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .name {
+    margin: 4px 0 2px;
+    font-size: clamp(30px, 6vw, 56px);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .caption {
+    margin: 0;
+    max-width: 30ch;
+    font-size: 14px;
+    line-height: 1.4;
+    color: rgba(234, 246, 248, 0.72);
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .pick {
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(4, 12, 20, 0.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .pick:hover { border-color: var(--accent); }
+
+  .pick[aria-pressed='true'] {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    color: #04121c;
+    font-weight: 600;
+  }
+
+  .hud.preview {
+    padding: 12px 14px;
+
+    .kicker, .caption { display: none; }
+    .name { font-size: 20px; margin: 0; }
+  }
+}

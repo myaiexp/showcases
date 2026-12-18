@@ -1,0 +1,183 @@
+/* Micro-interactions: the input, buttons, copy chip and toast stack, under this example's own selector */
+[data-example='animejs/micro-interactions'] {
+  .mi-form {
+    display: grid;
+    gap: 8px;
+  }
+  .mi-field {
+    display: grid;
+    gap: 6px;
+  }
+  .mi-label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mi-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1.5px solid #d8d0c2;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .mi-input input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    outline: none;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: var(--mi-ink);
+  }
+  .mi-input svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--mi-green);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mi-msg {
+    margin: 0;
+    min-height: 1.4em;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mi-btn {
+    min-height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--mi-ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .mi-btn-quiet {
+    border: 1.5px solid var(--mi-line);
+    background: transparent;
+    color: var(--mi-ink);
+  }
+
+  /* copy chip */
+  .mi-chip {
+    perspective: 500px;
+    padding: 0;
+    border: 1.5px dashed #bdb3a1;
+    border-radius: 14px;
+    background: #f7f2e8;
+  }
+  .mi-chip-face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 18px 0 14px;
+    font-family: var(--mi-mono);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .mi-chip-face svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--mi-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mi-chip-face .mi-ic-ok {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    margin-top: -10px;
+    stroke: var(--mi-green);
+    stroke-width: 2.6;
+  }
+  .mi-chip[data-copied='true'] .mi-chip-text {
+    color: var(--mi-green);
+  }
+
+  /* toasts */
+  .mi-toasts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 196px;
+  }
+  .mi-toast {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px 12px 14px;
+    border-radius: 14px;
+    background: var(--mi-ink);
+    color: #fff;
+    overflow: hidden;
+  }
+  .mi-toast-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--mi-coral);
+  }
+  .mi-toast-text {
+    display: grid;
+    min-width: 0;
+  }
+  .mi-toast-text b {
+    font-size: 14px;
+  }
+  .mi-toast-text span {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mi-toast-x {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .mi-toast-x svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .mi-toast-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--mi-coral);
+    transform-origin: 0 50%;
+  }
+  .mi-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .mi-actions .mi-btn {
+    flex: 1;
+  }
+}

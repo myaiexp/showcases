@@ -1,0 +1,213 @@
+/* Line Landscape: ink on paper; every colour comes from six variables that the time of day tweens */
+[data-example='animejs/line-landscape'] {
+  .ll {
+    --ll-paper: #f5e6d0;
+    --ll-ink: #3d2f3f;
+    --ll-far: #c08f8c;
+    --ll-sun: #d4553a;
+    --ll-water: #5b78a0;
+    --ll-stars: 0;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    outline: none;
+    color: var(--ll-ink);
+    background: var(--ll-paper);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ll:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ll-ink);
+  }
+
+  .ll-stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .ll-stage.is-grabbed {
+    cursor: grabbing;
+  }
+  .ll-preview .ll-stage {
+    cursor: default;
+  }
+  .ll-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ll-svg g {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+  .ll-twins {
+    display: none;
+  }
+
+  /* Pen: round-capped hairlines; weight and colour step from far (pale, thin) to near (inked, heavy) */
+  .ll-line {
+    --w: 1.1;
+    --m: 100%;
+    fill: none;
+    stroke: color-mix(in srgb, var(--ll-ink) var(--m), var(--ll-far));
+    stroke-width: var(--w);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ll-r0 { --w: 0.7; --m: 10%; }
+  .ll-r1 { --w: 0.9; --m: 32%; }
+  .ll-r2 { --w: 1.15; --m: 55%; }
+  .ll-r3 { --w: 1.45; --m: 78%; }
+  .ll-r4 { --w: 1.8; --m: 100%; }
+  .ll-r0 .ll-fill { fill: color-mix(in srgb, var(--ll-paper) 88%, var(--ll-far)); }
+  .ll-r1 .ll-fill { fill: color-mix(in srgb, var(--ll-paper) 92%, var(--ll-far)); }
+  .ll-r2 .ll-fill { fill: color-mix(in srgb, var(--ll-paper) 96%, var(--ll-far)); }
+  .ll-r3 .ll-fill,
+  .ll-r4 .ll-fill { fill: var(--ll-paper); }
+  .ll-contour {
+    stroke-width: calc(var(--w) * 0.62);
+    opacity: 0.55;
+  }
+  .ll-hatch {
+    stroke-width: calc(var(--w) * 0.4);
+    opacity: 0.7;
+  }
+
+  .ll-disc {
+    fill: var(--ll-paper);
+  }
+  .ll-sunring {
+    --m: 0%;
+    stroke: var(--ll-sun);
+    stroke-width: 1.6;
+  }
+  .ll-cloud {
+    --w: 1;
+    --m: 30%;
+    opacity: 0.8;
+  }
+  .ll-stars {
+    fill: none;
+    stroke: var(--ll-ink);
+    stroke-width: 1;
+    stroke-linecap: round;
+    opacity: var(--ll-stars);
+  }
+  .ll-lake {
+    fill: color-mix(in srgb, var(--ll-paper) 90%, var(--ll-water));
+  }
+  .ll-ripple {
+    --w: 1.3;
+    stroke: var(--ll-water);
+    opacity: 0.85;
+  }
+  .ll-shore {
+    --w: 1.8;
+  }
+  .ll-wing {
+    --w: 1.5;
+    --m: 100%;
+  }
+
+  /* The plate: seed and time of day, as a plotter's margin note */
+  .ll-plate {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ll-ink);
+    pointer-events: none;
+  }
+  .ll-seed {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .ll-tod {
+    opacity: 0.7;
+  }
+  .ll-preview .ll-plate {
+    left: 12px;
+    bottom: 8px;
+    font-size: 10px;
+  }
+
+  .ll-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+    padding: 10px 12px 12px;
+    border-top: 1px solid color-mix(in srgb, var(--ll-ink) 35%, transparent);
+  }
+  .ll-times {
+    display: flex;
+    gap: 6px;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .ll-bar button {
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    min-height: 40px;
+    padding: 0 14px;
+    color: var(--ll-ink);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--ll-ink) 50%, transparent);
+    border-radius: 2px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ll-bar button:hover {
+    background: color-mix(in srgb, var(--ll-ink) 10%, transparent);
+  }
+  .ll-bar button:focus-visible {
+    outline: 2px solid var(--ll-sun);
+    outline-offset: 2px;
+  }
+  .ll-bar .ll-chip {
+    flex: 1;
+    max-width: 96px;
+    padding: 0 6px;
+  }
+  .ll-bar .ll-chip[aria-pressed='true'],
+  .ll-bar .ll-new {
+    color: var(--ll-paper);
+    background: var(--ll-ink);
+    border-color: var(--ll-ink);
+  }
+  .ll-bar .ll-new:hover {
+    background: color-mix(in srgb, var(--ll-ink) 82%, var(--ll-sun));
+  }
+  @container (min-width: 640px) {
+    .ll-bar {
+      flex-wrap: nowrap;
+    }
+    .ll-times {
+      order: 0;
+      width: auto;
+    }
+    .ll-bar .ll-chip {
+      flex: none;
+      width: 84px;
+    }
+  }
+}
