@@ -1,6 +1,11 @@
 // Undo and redo as capped snapshots of the artwork group's JSON
 import paper from 'paper';
 
+interface State {
+  json: string;
+  tag: boolean;
+}
+
 export interface History {
   /** Records the artwork as it is now, dropping any redo states. */
   commit(): void;
@@ -13,24 +18,26 @@ export interface History {
 }
 
 /**
+ * Each state remembers the page orientation (`tag`) it was drawn on; `restored` gets that tag back.
  * `quiet` runs a function with the selection drawing switched off (exportJSON writes `selected`);
  * `restored` is told after a snapshot was imported, when the old item objects are gone.
  */
 export function createHistory(
   art: paper.Group,
   quiet: <T>(fn: () => T) => T,
-  restored: () => void,
+  tag: () => boolean,
+  restored: (tag: boolean) => void,
   cap = 40,
 ): History {
-  const snap = (): string => quiet(() => art.exportJSON());
-  let states: string[] = [snap()];
+  const snap = (): State => ({ json: quiet(() => art.exportJSON()), tag: tag() });
+  let states: State[] = [snap()];
   let at = 0;
   const go = (to: number): boolean => {
     if (to < 0 || to >= states.length) return false;
     at = to;
     // Importing a Group's JSON into the group replaces its children.
-    art.importJSON(states[at]!);
-    restored();
+    art.importJSON(states[at]!.json);
+    restored(states[at]!.tag);
     return true;
   };
   return {

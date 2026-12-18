@@ -136,10 +136,8 @@ export function buildToolbar(stage: Stage, doc: Doc, exportName: string): Toolba
       if (narrow !== wasNarrow) {
         wasNarrow = narrow;
         root.classList.toggle('narrow', narrow);
-        // On a narrow canvas the action buttons join the tool rail's row at the bottom.
-        (narrow ? rail : top).append(acts);
       }
-      if (narrow) return { x: 0, y: 40, w: width, h: height - 40 - 112 };
+      if (narrow) return { x: 0, y: 48, w: width, h: height - 48 - 112 };
       return { x: 70, y: 52, w: width - 70, h: height - 52 - 70 };
     },
   };

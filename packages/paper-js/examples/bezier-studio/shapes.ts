@@ -1,6 +1,6 @@
 // Shape stamps (star, circle, rounded rectangle, hexagon) and the starting composition
 import paper from 'paper';
-import { ART_H, ART_W, INK, PALETTE, type Doc } from './doc.ts';
+import { INK, PALETTE, type Doc } from './doc.ts';
 
 export type Stamp = 'star' | 'circle' | 'round' | 'hex';
 
@@ -35,7 +35,7 @@ export function stamp(doc: Doc, kind: Stamp, at?: paper.Point, size = 52): paper
   doc.settle();
   // Successive stamps step across the page so they don't sit exactly on top of one another.
   const n = doc.art.children.length % 5;
-  const spot = at ?? new paper.Point(ART_W / 2 + (n - 2) * 34, ART_H / 2 + ((n * 2) % 5 - 2) * 26);
+  const spot = at ?? new paper.Point(doc.page.w / 2 + (n - 2) * 34, doc.page.h / 2 + (((n * 2) % 5) - 2) * 26);
   const path = build(kind, spot, size);
   inked(path, doc.color);
   doc.art.addChild(path);
