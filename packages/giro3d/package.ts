@@ -21,7 +21,7 @@ export default definePackage({
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   },
-  // The Showcase opens on what Giro3D does best, strongest first.
+  // The Highlights open on what Giro3D does best, strongest first.
   lead: [
     'alpine-valley',
     'forest-lidar',
@@ -33,11 +33,11 @@ export default definePackage({
     'sun-and-shadows',
     'tile-lab',
   ],
-  // Showcase first, then the API docs' order: the Instance and the getting-started tutorial,
+  // Highlights first, then the API docs' order: the Instance and the getting-started tutorial,
   // Maps and their layers, terrain and shading, map overlays, image sources, vector features,
   // point clouds, shapes, analysis, globes, other entities, camera controls, the inspector.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting Started',
     'Color Layers',
     'Elevation and Terrain',

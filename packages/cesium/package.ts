@@ -24,10 +24,10 @@ export default definePackage({
     'clouds-at-sunset',
     'night-and-day',
   ],
-  // Showcase first. The API reference is one flat class list, so the sections follow the
+  // Highlights first. The API reference is one flat class list, so the sections follow the
   // engine's own source areas (Widget, Scene, DataSources, Core) in the order a reader meets them.
   sections: [
-    'Showcase',
+    'Highlights',
     'Viewer and widgets',
     'Camera',
     'Imagery',

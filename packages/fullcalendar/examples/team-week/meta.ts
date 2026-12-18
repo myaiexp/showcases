@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Team Week',
   summary:
     'A working week of colour-coded meetings in the Forma theme: a daily stand-up that repeats by weekday, office hours shaded, a now line, and meetings you can drag and resize only inside office hours.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'timeGridWeek',
     'businessHours',

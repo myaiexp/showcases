@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Lobes in 3D',
   summary:
     'A label atlas over the MNI152 brain: setColormapLabel names and colours each lobe, a clip plane opens the render, and locationChange reports the region under the crosshair.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['setColormapLabel', 'labels', 'setClipPlane', 'locationChange'],
   docs: [
     'repo/packages/docs/docs/atlas.mdx',

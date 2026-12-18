@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Five thousand years of civilizations',
   summary:
     'Every civilization from the world-history dataset as a bar from its start year to its end year, coloured by region and sorted by start. y and y1 give the span; a transpose puts the years across.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['interval', 'y1', 'transpose', 'sortX', 'text', 'growInX'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

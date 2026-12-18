@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A constellation that answers the pointer',
   summary:
     'The look tsParticles is known for: drifting stars linked by fading lines and faint triangles, gold grab lines reaching for the pointer, and a click that pushes in new stars up to a cap.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['links', 'links.triangles', 'number.limit', 'onHover', 'grab', 'onClick', 'push'],
   docs: [
     'repo/markdown/Options/Particles/Links.md',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Galaxy swirl',
   summary:
     'A hand-written position sampler places stars on two spiral arms with ctx.rng and ctx.index, an init-only behavior colours each star by its distance with color(), and an orbit behavior sets the velocity from the position every step so inner stars lap outer ones. An initial burst plus an endless rate keep the disc full.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['SamplerFn', 'SamplerContext', 'Behavior', 'BehaviorObject init', 'color()', 'oklch', 'schedule.bursts', 'rate', 'loops: Infinity'],
   docs: [
     'repo/docs/src/content/docs/concepts/samplers.mdx',

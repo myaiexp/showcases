@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Countries raised by size',
   summary:
     'World-atlas TopoJSON loaded straight into GeoJsonDataSource, then every country polygon extruded and coloured by its approximate area while the globe turns.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['GeoJsonDataSource.load', 'TopoJSON', 'PolygonGraphics.extrudedHeight', 'Rectangle.fromCartesianArray', 'Color.fromHsl'],
   docs: [
     'repo/packages/engine/Source/DataSources/GeoJsonDataSource.js',

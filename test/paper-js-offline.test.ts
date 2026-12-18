@@ -7,7 +7,7 @@ import { exampleSources } from './example-sources.ts';
  * `{ source: '…' }`, and `importSVG('…')` with a string that isn't markup (it fetches it).
  * The tutorials load mona.jpg and friends from paperjs.org; here pictures come from
  * shared/images.ts as canvases and data: URLs, and SVG is written as markup strings. XML
- * namespace URIs are allowed. meta.ts files are skipped: they hold no running code.
+ * namespace URIs are allowed. Metadata files are skipped: they hold no running code.
  */
 describe('paper-js examples make no network requests', () => {
   const files = exampleSources('paper-js');

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'An emitter feeding a black hole',
   summary:
     'Two emitters fire streams past the centre, and an absorber in the middle bends them into curves, swallowing the ones that come too close and growing as it feeds. Drag it to steer the streams.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'emitters',
     'emitters.direction',

@@ -1,7 +1,9 @@
 // Reads the packages/ tree from disk for the integrity tests
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ComparisonDef, DocsManifest, DocsSourceFile, ExampleMeta, PackageDef } from '../src/types.ts';
+import { type ExampleEntry, toEntry } from '../src/example-entry.ts';
+import type { ComparisonDef, DocsManifest, DocsSourceFile, ExampleKind, ExampleMeta, PackageDef, ShowcaseMeta } from '../src/types.ts';
+import { metaFileOf } from './meta-file.ts';
 
 export const ROOT = join(import.meta.dirname, '..');
 export const PACKAGES = join(ROOT, 'packages');
@@ -20,7 +22,11 @@ const files = (path: string, ext: string): string[] =>
 export interface ExampleOnDisk {
   slug: string;
   dir: string;
-  meta: ExampleMeta;
+  kind: ExampleKind;
+  /** Normalised like the app's registry: a showcase reads as section SHOWCASES, provenance 'pure'. */
+  meta: ExampleEntry;
+  /** The metadata file's default export as written, before normalising. */
+  raw: ExampleMeta | ShowcaseMeta;
   cssFiles: string[];
 }
 
@@ -59,10 +65,14 @@ export async function loadPackage(slug: string): Promise<PackageOnDisk> {
   const examples: ExampleOnDisk[] = [];
   for (const ex of dirs(join(dir, 'examples'))) {
     const exDir = join(dir, 'examples', ex);
+    const { path, kind } = metaFileOf(exDir);
+    const raw = await importDefault<ExampleMeta | ShowcaseMeta>(path);
     examples.push({
       slug: ex,
       dir: exDir,
-      meta: await importDefault<ExampleMeta>(join(exDir, 'meta.ts')),
+      kind,
+      meta: toEntry(slug, ex, raw, kind),
+      raw,
       cssFiles: files(exDir, '.css'),
     });
   }

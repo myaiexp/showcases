@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://number-flow.barvian.me/vanilla',
   repo: 'https://github.com/barvian/number-flow',
   added: '2026-12-08',
-  // The Showcase opens on what the element can do in a real interface.
+  // The Highlights open on what the element can do in a real interface.
   lead: [
     'market-board',
     'slot-machine',
@@ -24,11 +24,11 @@ export default definePackage({
     'scoreboard',
     'speedometer',
   ],
-  // Showcase first, then the docs page's own order: basic usage, the properties (format and
+  // Highlights first, then the docs page's own order: basic usage, the properties (format and
   // locales, prefix and suffix, timings, trend, animated and motion preference, digits,
   // plugins), attributes, events, styling, grouping, utilities and limitations.
   sections: [
-    'Showcase',
+    'Highlights',
     'Basic usage',
     'Format and locales',
     'Prefix and suffix',

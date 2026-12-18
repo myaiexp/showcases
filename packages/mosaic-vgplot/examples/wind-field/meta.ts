@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Wind field',
   summary:
     'Wind over a grid of 4,800 points as arrows: DuckDB turns each u/v pair into an angle and a speed, and a slider Param scales every arrow by re-running the query.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['vector', 'rotate', 'length', 'sql', 'Param.value', 'slider', 'lengthScale', 'colorScale', 'colorLegend'],
   docs: [
     'repo/docs/api/vgplot/marks.md',

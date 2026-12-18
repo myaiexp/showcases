@@ -1,7 +1,8 @@
 # The package / example pattern
 
 How a package and its examples are laid out, the contracts they're written against, and
-the steps to add one. The design and its alternatives are recorded in
+the steps to add one. Showcases, each package's primary content, follow the same contracts
+plus their own: [showcases.md](showcases.md). The design and its alternatives are recorded in
 `plans/2026-11-13-example-galleries-design.md`.
 
 ## Layout
@@ -15,6 +16,7 @@ packages/<pkg>/
     pages/ repo/          the vendored docs (gitignored when the licence forbids republishing)
   examples/<slug>/
     meta.ts               defineMeta({...}): metadata only, imports nothing heavy
+                          (a showcase has showcase.ts, defineShowcase, in its place)
     main.ts               export default mount: the running code
     style.css, *.ts       optional scoped styles and helpers
   shared/*.ts             optional setup and sample data every example of the package imports

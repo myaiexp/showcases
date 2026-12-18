@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Glass Brain',
   summary:
     'Two translucent cortical hemispheres and a tractogram rendered together with loadMeshes; streamlines become tubes with fiberRadius and take their colour from local direction with fiberColor.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['loadMeshes', 'opacity', 'setMeshProperty', 'fiberRadius', 'fiberColor'],
   docs: [
     'repo/packages/docs/docs/mesh.mdx',

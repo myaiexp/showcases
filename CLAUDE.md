@@ -1,7 +1,9 @@
 # Showcases
 
-Per-package galleries of interactive JavaScript examples. Each package gets its own
-gallery of many examples (hundreds for rich libraries), and every new example is built
+Per-package showcases of JavaScript libraries. Each package page leads with its
+**showcases**: original pieces that compose the library's features to show what it can
+really do ([docs/showcases.md](docs/showcases.md)). Beneath them sits the **reference**: many
+examples (hundreds for rich libraries) that each port one docs feature. Both are built
 **only from that package's official documentation**, vendored into the repo. Live at
 https://myaiexp.github.io/showcases/.
 
@@ -22,7 +24,7 @@ enforces this. You do:
   else. Any examples or demos shipped inside the package stay off limits.
 - **The comparison phase is the only exception.** It may search the web for community
   examples, and it writes only `packages/<pkg>/comparisons/`. It never edits an example.
-- Every pure example lists the docs files it was built from in `meta.ts` `docs`.
+- Every pure example and every showcase lists the docs files it was built from in `docs`.
 
 Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
 
@@ -30,13 +32,15 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
 
 - `packages/<pkg>/`: one package. `package.ts` (metadata), `docs/` (vendored docs, see
   [docs/vendoring.md](docs/vendoring.md)), `examples/<slug>/` (one folder per example),
-  `comparisons/` (see [docs/comparisons.md](docs/comparisons.md)).
+  `comparisons/` (see [docs/comparisons.md](docs/comparisons.md)). A folder with
+  `showcase.ts` instead of `meta.ts` is a showcase.
 - `src/`: the app shell (router, registry, views, preview host). Packages and examples
   are discovered by glob, so there's no list to update.
 - The pattern for adding a package or an example, and the contracts, are in
   [docs/pattern.md](docs/pattern.md).
 - Ranked list of packages to build next: [docs/package-showcase-list.md](docs/package-showcase-list.md).
-  When a package's pure gallery ships, mark its entry `✅ built`.
+  When a package's pure gallery ships, mark its entry `✅ built`. Its showcases follow; the
+  list's Showcases section ranks the built packages for that.
 - Design record: `docs/plans/2026-11-13-example-galleries-design.md`.
 
 ## Commands
@@ -53,7 +57,8 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   lock shared by every worktree. Run it only after changing shared config. CI and
   deploy's type-check gate run the whole-repo check on every land. Details:
   [docs/pattern.md](docs/pattern.md) § Checking.
-- `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`.
+- `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`
+  for a reference example or `pnpm new-showcase <pkg> <slug> "<Title>"` for a showcase.
 - `pnpm vendor-docs <pkg>`: (re)fetch a package's docs from its `docs/SOURCE.json`.
 - `pnpm raylib-build [--host desktop] [<slug>...]`: compile raylib examples' C to WebAssembly (stale ones
   when no slugs). The VPS has no emsdk, so pass `--host desktop`. Commit each example's `build/`.

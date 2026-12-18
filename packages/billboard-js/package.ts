@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://naver.github.io/billboard.js/release/latest/doc/',
   repo: 'https://github.com/naver/billboard.js',
   added: '2026-12-08',
-  // The Showcase opens on what billboard.js can do in a real dashboard.
+  // The Highlights open on what billboard.js can do in a real dashboard.
   lead: [
     'live-stream',
     'sales-dashboard',
@@ -26,12 +26,12 @@ export default definePackage({
     'market-treemap',
     'conversion-funnel',
   ],
-  // Showcase first, then the docs' order: getting started (README, module imports), the chart
+  // Highlights first, then the docs' order: getting started (README, module imports), the chart
   // types in the README's order, the Options reference (data, axis, grid, legend, tooltip,
   // point, the chart-wide options, interaction), the Chart API, then themes, the v4 canvas
   // renderer, boost, and the plugins.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting Started',
     'Line & Spline',
     'Area',

@@ -7,7 +7,7 @@ import { exampleSources } from './example-sources.ts';
  * loadFromJSON with image `src`s), so a URL in an example becomes a request from a card. The
  * guides load pug.jpg and friends from fabricjs.com; here pictures come from shared/images.ts as
  * canvases and data: URLs, and SVG is written as strings. XML namespace URIs are allowed.
- * meta.ts files are skipped: they hold no running code.
+ * Metadata files are skipped: they hold no running code.
  */
 describe('fabric examples make no network requests', () => {
   const files = exampleSources('fabric');

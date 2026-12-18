@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compDict, constrDict, objDict } from '@penrose/core';
 import { describe, expect, it } from 'vitest';
+import { isMetaFile, metaFileOf } from './meta-file.ts';
 
 /**
  * The Function Library page renders constrDict, objDict and compDict from the core sources,
@@ -29,7 +30,7 @@ const docText = (ref: string): string => {
 /** Function names called inside the template literals of an example's .ts files. */
 function calledFunctions(dir: string): Set<string> {
   const found = new Set<string>();
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'meta.ts')) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts') && !isMetaFile(f))) {
     const source = readFileSync(join(dir, file), 'utf8');
     for (const [, literal] of source.matchAll(/`((?:\\.|[^`\\])*)`/gs)) {
       for (const [, name] of literal!.matchAll(CALL)) found.add(name!);
@@ -46,7 +47,7 @@ const slugs = readdirSync(EXAMPLES, { withFileTypes: true })
 describe.each(slugs)('penrose/%s', (slug) => {
   it('cites a docs file for every Style function it calls', async () => {
     const dir = join(EXAMPLES, slug);
-    const { default: meta } = (await import(join(dir, 'meta.ts'))) as { default: { docs: readonly string[] } };
+    const { default: meta } = (await import(metaFileOf(dir).path)) as { default: { docs: readonly string[] } };
     const cited = meta.docs.map(docText);
     const unbacked = [...calledFunctions(dir)].filter(
       (name) => !cited.some((text) => new RegExp(`\\b${name}\\b`).test(text)),

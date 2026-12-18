@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Flight over a made-up range',
   summary:
     'Terrain computed tile by tile from a height callback, an airliner flown along sampled positions and turned by its velocity, a glowing trail, and turbines clamped to the ground with their rotors animated.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'CustomHeightmapTerrainProvider',
     'createElevationBandMaterial',

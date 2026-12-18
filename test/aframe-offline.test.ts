@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { isMetaFile } from './meta-file.ts';
 
 const ROOT = join(import.meta.dirname, '../packages/aframe/examples');
 
@@ -24,11 +25,11 @@ function sources(): [string, string][] {
  * A-Frame loads whatever a src, gltf-model, obj-model, sound or font names, so a URL in an
  * example would become a request from a card. The iframe's guard (shared/net.ts) throws at
  * runtime; this catches it before then. Images come from shared/images.ts (data: URLs),
- * models from shared/models.ts (blob: URLs). meta.ts files are skipped: they hold no
+ * models from shared/models.ts (blob: URLs). Metadata files are skipped: they hold no
  * running code.
  */
 describe('A-Frame examples make no network requests', () => {
-  const files = sources().filter(([name]) => !name.endsWith('/meta.ts'));
+  const files = sources().filter(([name]) => !isMetaFile(name));
 
   it('finds the examples', () => {
     expect(files.length).toBeGreaterThan(0);

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Level-up badge',
   summary:
     'A badge slides in with the Web Animations API while a stream of twinkling stars follows it: the effect’s origin and its emitFrom area are both live values that call measureTarget() every frame. Confetti bursts when it lands, and end() lets the glitter die out.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['origin (live)', 'Live', 'measureTarget', 'emitFrom (live)', 'twinkle', 'end', 'confetti'],
   docs: [
     'repo/docs/src/content/docs/guides/custom-effects.mdx',

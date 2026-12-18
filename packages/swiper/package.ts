@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://swiperjs.com/swiper-api',
   repo: 'https://github.com/nolimits4web/Swiper',
   added: '2026-12-08',
-  // The Showcase opens on what Swiper can do in a real interface.
+  // The Highlights open on what Swiper can do in a real interface.
   lead: [
     'coverflow-gallery',
     'card-stack',
@@ -25,11 +25,11 @@ export default definePackage({
     'logo-marquee',
     'app-onboarding',
   ],
-  // Showcase first, then the swiperjs.com order: Get Started, then the Swiper API page
+  // Highlights first, then the swiperjs.com order: Get Started, then the Swiper API page
   // (parameters, methods, events, each module in its own order, custom build), then the
   // Swiper Element page.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting Started',
     'Parameters',
     'Methods & Properties',

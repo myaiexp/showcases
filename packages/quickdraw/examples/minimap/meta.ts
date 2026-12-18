@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Minimap',
   summary:
     'An inset read-only board renders the same Store as an overview, with the main board’s viewport drawn on it as a frame. Pan the main board and the frame follows; click the minimap and the main camera glides there.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Store', 'readonly', 'viewportPageBounds', 'pageToScreen', 'screenToPage', "on('camera')", 'hand tool'],
   docs: [
     'repo/apps/docs/content/core.mdx',

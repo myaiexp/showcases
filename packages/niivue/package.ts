@@ -17,7 +17,7 @@ export default definePackage({
   docsUrl: 'https://niivue.com/docs/',
   repo: 'https://github.com/niivue/niivue',
   added: '2026-12-09',
-  // The Showcase opens on what NiiVue does best: renders, overlays, meshes, tracts and networks.
+  // The Highlights open on what NiiVue does best: renders, overlays, meshes, tracts and networks.
   lead: [
     'brain-render',
     'glass-brain',
@@ -28,10 +28,10 @@ export default definePackage({
     'fibre-directions',
     'lobes-in-3d',
   ],
-  // Showcase first, then the docs' sidebar order (getting started through manual
+  // Highlights first, then the docs' sidebar order (getting started through manual
   // registration), then chapters of the API reference the guides do not cover.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting Started',
     'Loading',
     'Colormaps',

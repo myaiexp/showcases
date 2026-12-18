@@ -5,7 +5,7 @@ export default defineMeta({
   title: "Story Player",
   summary:
     "Stories in the style of a social app: the fade effect swaps full-bleed pictures, autoplay advances them, and the autoplayTimeLeft event fills a row of segmented progress bars.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["autoplay", "autoplayTimeLeft", "effect", "fadeEffect", "rewind", "allowTouchMove", "autoplay.pause", "autoplay.resume"],
   docs: [
     "repo/src/modules/autoplay/autoplay.ts",

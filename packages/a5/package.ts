@@ -28,10 +28,10 @@ export default definePackage({
     'space-filling-curve',
     'bit-anatomy',
   ],
-  // Showcase first, then the docs' table of contents (docs/table-of-contents.json): Quickstart,
+  // Highlights first, then the docs' table of contents (docs/table-of-contents.json): Quickstart,
   // the API Reference chapters in order, Technical Details, and the Recipes.
   sections: [
-    'Showcase',
+    'Highlights',
     'Quickstart',
     'Indexing',
     'Hierarchy',

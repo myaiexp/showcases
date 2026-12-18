@@ -13,11 +13,11 @@ export default definePackage({
   docsUrl: 'https://melonjs.github.io/melonJS/docs/',
   repo: 'https://github.com/melonjs/melonJS',
   added: '2026-12-08',
-  // The Showcase opens the gallery, strongest first.
+  // The Highlights open the gallery, strongest first.
   lead: ['platformer', 'neon-city-3d', 'fireworks', 'lit-dungeon-wall', 'asteroids', 'arcade-attract-mode', 'galton-board'],
-  // The skill router's order in skills/melonjs/SKILL.md, after a Showcase section.
+  // The skill router's order in skills/melonjs/SKILL.md, after a Highlights section.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting started',
     'Scenes and state',
     'Renderables',

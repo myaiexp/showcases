@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Satellites in orbit',
   summary:
     'Five circular orbits computed in the Earth-fixed frame and sampled a minute apart, interpolated with Lagrange polynomials, each satellite trailing one orbit of path while the clock runs ten minutes a second.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['SampledPositionProperty', 'LagrangePolynomialApproximation', 'setInterpolationOptions', 'PathGraphics', 'PointGraphics', 'LabelGraphics', 'ClockRange.LOOP_STOP'],
   docs: [
     'repo/packages/engine/Source/DataSources/SampledPositionProperty.js',

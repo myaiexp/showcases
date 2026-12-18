@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Book a Slot',
   summary:
     'An appointment picker in Monarch’s green palette: drag across free time to book it. Selection is held to opening hours (selectConstraint) and cannot cover a taken slot (selectOverlap: false); select() turns the pick into an event.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'selectable',
     'selectMirror',

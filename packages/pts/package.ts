@@ -26,10 +26,10 @@ export default definePackage({
     'svg-mirror',
     'incircle-sketch',
   ],
-  // Showcase first, then the guide chapters in their own order (guide/md, _0100 to _0900),
+  // Highlights first, then the guide chapters in their own order (guide/md, _0100 to _0900),
   // then the API reference modules the guides do not cover, in docs.md's module order.
   sections: [
-    'Showcase',
+    'Highlights',
     'Get started',
     'Pt',
     'Group',

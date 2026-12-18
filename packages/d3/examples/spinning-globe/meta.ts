@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A globe you can spin',
   summary:
     'The world on an orthographic projection, drawn to canvas every frame by a d3.timer that turns it. Drag to rotate it by hand; hover to name a country, found by inverting the projection and testing each shape with geoContains.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['geoOrthographic', 'geoPath', 'geoGraticule10', 'projection.rotate', 'projection.invert', 'geoContains', 'geoDistance', 'drag', 'timer'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

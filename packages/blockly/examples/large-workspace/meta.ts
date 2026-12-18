@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Large Workspace',
   summary:
     'A game script of sixteen functions spread over a big workspace, with three navigation plugins: a positioned minimap whose focus region tracks the view, a zoom-to-fit control, and workspace search that highlights matches and greys the rest.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['PositionedMinimap', 'ZoomToFitControl', 'WorkspaceSearch', 'searchAndHighlight', 'zoomToFit', 'scroll', 'getMetricsManager', 'move', 'zoom', 'PROCEDURE'],
   docs: [
     'repo/packages/plugins/workspace-minimap/README.md',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A century of natural disasters',
   summary:
     'Deaths from eleven kinds of natural disaster, 1900 to 2017, as bubbles on one row per kind. A sqrt size scale keeps bubble area proportional to the death toll.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['point', 'size', 'scale.size', 'sqrt', 'zoomIn'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

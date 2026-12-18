@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A torch that casts particle shadows',
   summary:
     'The light interaction turns the pointer into a lamp: a warm gradient lights the dark canvas around it and every spinning polygon throws a long black shadow away from the light.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['onHover', 'light', 'modes.light.area', 'modes.light.shadow', 'shape.type', 'rotate'],
   docs: [
     'repo/interactions/light/README.md',

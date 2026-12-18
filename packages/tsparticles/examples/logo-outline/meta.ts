@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Particles tracing a heart outline',
   summary:
     'The polygon mask spaces particles evenly along an inline SVG heart path; each one jitters within a few pixels of its spot, and links between neighbours turn the outline into a glowing chain.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'polygon',
     'polygon.data',

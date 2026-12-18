@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'US unemployment by county',
   summary:
     'A county choropleth of US unemployment: topojson counties joined to a rate table by id, coloured on a sequential ylGnBu scale, with state borders drawn by a second geoPath in the same geoView.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['geoView', 'geoPath', 'albersUsa', 'join', 'sequential'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

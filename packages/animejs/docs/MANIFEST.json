@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-11-13T13:19:21.460Z",
+  "fetched": "2026-12-18T21:04:21.809Z",
   "sources": [
     {
       "kind": "crawl",
@@ -11,7 +11,7 @@
   "files": {
     "pages/animejs-com/documentation.md": {
       "url": "https://animejs.com/documentation/",
-      "sha256": "3ff75058087ad387d8450bc422f3f93e04ceb4c3ff32e34711176568ae93593f"
+      "sha256": "b2444ec50e62394f7eda32cfb65999d4e5b88015568cd96817f33eee043fca7e"
     },
     "pages/animejs-com/documentation/adapters.md": {
       "url": "https://animejs.com/documentation/adapters",
@@ -31,7 +31,7 @@
     },
     "pages/animejs-com/documentation/adapters/threejs-adapter/threejs-instanced-and-batched-meshes.md": {
       "url": "https://animejs.com/documentation/adapters/threejs-adapter/threejs-instanced-and-batched-meshes",
-      "sha256": "1698ce9a7f9952d0a0603e7559f9acc62b5fdb5b97f5a425d80ca084e65731a5"
+      "sha256": "d8a14ec3e43be14094fbbb5b220a0175f1dcc76d1e3530e643ecddd1af49eee8"
     },
     "pages/animejs-com/documentation/adapters/threejs-adapter/threejs-object-property-adapter.md": {
       "url": "https://animejs.com/documentation/adapters/threejs-adapter/threejs-object-property-adapter",
@@ -39,7 +39,7 @@
     },
     "pages/animejs-com/documentation/adapters/threejs-adapter/threejs-transforms-adapter.md": {
       "url": "https://animejs.com/documentation/adapters/threejs-adapter/threejs-transforms-adapter",
-      "sha256": "9b2afc377f9575b1e81174dc9c92a9f42d864cd0c370e052e024f85cc08267b3"
+      "sha256": "707006714692ba94c0b23979c3ccc42d6360d715d524c985c237e29c0391438d"
     },
     "pages/animejs-com/documentation/animatable.md": {
       "url": "https://animejs.com/documentation/animatable",
@@ -237,6 +237,10 @@
       "url": "https://animejs.com/documentation/animation/animation-playback-settings/loop",
       "sha256": "2b6ae564cc8d941ca5351cdf2857df9e1df63ebbce3203cbc6cbb46eeb736435"
     },
+    "pages/animejs-com/documentation/animation/animation-playback-settings/muted.md": {
+      "url": "https://animejs.com/documentation/animation/animation-playback-settings/muted",
+      "sha256": "e152509a5a8b1cc17fee0f6a14c3b0c8374322fc0118a3d29b1d719058343300"
+    },
     "pages/animejs-com/documentation/animation/animation-playback-settings/persist.md": {
       "url": "https://animejs.com/documentation/animation/animation-playback-settings/persist",
       "sha256": "6c46ed12175b6e79ec3a00fd8d7ec779f963fba51129c02dc0117acb4474f311"
@@ -259,7 +263,7 @@
     },
     "pages/animejs-com/documentation/animation/animation-properties.md": {
       "url": "https://animejs.com/documentation/animation/animation-properties",
-      "sha256": "2da06c5776e867313e5168f33383cea4caff0de54ddceabb9d94d4c4d4586c81"
+      "sha256": "453ba6396515b02e8a6930a2cb28ae7e2de8e3ef123701fb0967c819b504ee07"
     },
     "pages/animejs-com/documentation/animation/keyframes.md": {
       "url": "https://animejs.com/documentation/animation/keyframes",
@@ -303,7 +307,7 @@
     },
     "pages/animejs-com/documentation/animation/tween-parameters.md": {
       "url": "https://animejs.com/documentation/animation/tween-parameters",
-      "sha256": "f20aab91134c1d9981dfd95cffc3b940d21e50ce42410f372c64548d22fb481b"
+      "sha256": "c8ad3ec9114c3dbb0ea31ddf3662446003816a93a51aabb5ea6badff11837872"
     },
     "pages/animejs-com/documentation/animation/tween-parameters/composition.md": {
       "url": "https://animejs.com/documentation/animation/tween-parameters/composition",
@@ -571,11 +575,191 @@
     },
     "pages/animejs-com/documentation/easings/spring.md": {
       "url": "https://animejs.com/documentation/easings/spring",
-      "sha256": "156c796c5885fb5ba99982bed50c28557e57820f32fbe1fd9b05cd8c03cc7236"
+      "sha256": "9ef9248664934a373fafa5ceb7d71b173213f9519233ae029b67d90e067e1530"
     },
     "pages/animejs-com/documentation/easings/steps-easing.md": {
       "url": "https://animejs.com/documentation/easings/steps-easing",
       "sha256": "8ff2deecdc05691acb59b277e78637c2b45ed6ed99e22fe590aabaef1d865e26"
+    },
+    "pages/animejs-com/documentation/editor.md": {
+      "url": "https://animejs.com/documentation/editor",
+      "sha256": "9d4a55a9265b5ce1397bdacaa85a9d327294fe68837972c483ed8c34750b0b1a"
+    },
+    "pages/animejs-com/documentation/editor/coding-agents.md": {
+      "url": "https://animejs.com/documentation/editor/coding-agents",
+      "sha256": "62a594f65ad2a89f9726f0ee7e67495bb67e7221a4e94b72c6c102746dcb487f"
+    },
+    "pages/animejs-com/documentation/editor/coding-agents/agents-md.md": {
+      "url": "https://animejs.com/documentation/editor/coding-agents/agents-md",
+      "sha256": "e6ae3443b6717597bec8f3e88c3178e6791cd062d996d8a022f737247d7c1ed5"
+    },
+    "pages/animejs-com/documentation/editor/coding-agents/prompting-tips.md": {
+      "url": "https://animejs.com/documentation/editor/coding-agents/prompting-tips",
+      "sha256": "c9ff5fb2ea84ff445def349fc9841650008117f3825647b5466f3cc4620be896"
+    },
+    "pages/animejs-com/documentation/editor/coding-agents/working-with-an-agent.md": {
+      "url": "https://animejs.com/documentation/editor/coding-agents/working-with-an-agent",
+      "sha256": "0130af92800310407c6805efcc94dca72414edf6adb831233e083b93a17e500a"
+    },
+    "pages/animejs-com/documentation/editor/editing-values.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values",
+      "sha256": "eca4791226a720492798a9c7a6db676bd6670889dbc9c20ba066bf8f858992b4"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/colors.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/colors",
+      "sha256": "91744faa5475bae27757bfa7d9b8963c3ede086c03605126671efc1d2f50c4e2"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/default-values.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/default-values",
+      "sha256": "30439119ad3c80699f989f762847166f235d304344f1e92e0dc148d17990b0e9"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/easings.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/easings",
+      "sha256": "9c829419c56a533503d4b0df4122cc113dff75ccc941ca09b627d5c435e4cb04"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/function-values.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/function-values",
+      "sha256": "fb6a8f697c605add1b4e2ed7aec6eb724a0458222453b2b19b36cb2b4fddaff4"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/inherited-values.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/inherited-values",
+      "sha256": "70d44974aceec72a5247245f51b40a9c9a863228036cdbc600310bc550d3b438"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/numbers-and-units.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/numbers-and-units",
+      "sha256": "d2d832e925ca13b81e71356be3744a1cf4d242a2fdc0a3992ca89b8c68f48d97"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/onscroll.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/onscroll",
+      "sha256": "fc2f3cdc83e3969959dad3ca151ee4c2d3657fce8e042612bc55805912af1074"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/properties.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/properties",
+      "sha256": "541259d345c16073aee2b37c30671175cb4300b496469a775394b49762297484"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/random.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/random",
+      "sha256": "bcf88c0076816fc7ae0444fe4caff68f2eaca481918dcbd27115ee0a1d60d302"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/spring.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/spring",
+      "sha256": "8489306d885a6fcecec4a738c45f328063de8b93a6f4d39c39816ea2019f534f"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/stagger.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/stagger",
+      "sha256": "ca374f0c83d5933bd6a0f2f92f37c371365326e15a1d342040a275e20cecabf0"
+    },
+    "pages/animejs-com/documentation/editor/editing-values/strings.md": {
+      "url": "https://animejs.com/documentation/editor/editing-values/strings",
+      "sha256": "b1f428a9a4ef0c1a5ca2600aeca714de81bfd84baf549ecbf456944c5e9048ec"
+    },
+    "pages/animejs-com/documentation/editor/getting-started.md": {
+      "url": "https://animejs.com/documentation/editor/getting-started",
+      "sha256": "e32fc8cebf5a61dd78d373438aeb8ac0298d09bb6a464fba71ad104c74984e37"
+    },
+    "pages/animejs-com/documentation/editor/getting-started/going-to-production.md": {
+      "url": "https://animejs.com/documentation/editor/getting-started/going-to-production",
+      "sha256": "ac94e3fc0e0fdb88ca159ead5af51cedd816580a3ed0ec7ec45cc591a2052f61"
+    },
+    "pages/animejs-com/documentation/editor/getting-started/installation.md": {
+      "url": "https://animejs.com/documentation/editor/getting-started/installation",
+      "sha256": "276562f28ea9d4563b89207b8a23a3fdd2245bfa5e0599e0a997b215bee1690f"
+    },
+    "pages/animejs-com/documentation/editor/getting-started/threejs-scenes.md": {
+      "url": "https://animejs.com/documentation/editor/getting-started/threejs-scenes",
+      "sha256": "97ba1d5422c0d947a1f8a7bdb3f35379229f68f890a7594bc3d77d8f16b00cae"
+    },
+    "pages/animejs-com/documentation/editor/getting-started/what-you-can-edit.md": {
+      "url": "https://animejs.com/documentation/editor/getting-started/what-you-can-edit",
+      "sha256": "e3067f56d9de629e166ec33afc4b99e2d5bbc56e72e0d81ab881421280ac5336"
+    },
+    "pages/animejs-com/documentation/editor/getting-started/workflow.md": {
+      "url": "https://animejs.com/documentation/editor/getting-started/workflow",
+      "sha256": "1f78aacf5d33d374b517f77c7675355299b1c2a63a0621e1c349dbb133926121"
+    },
+    "pages/animejs-com/documentation/editor/getting-started/your-first-edit.md": {
+      "url": "https://animejs.com/documentation/editor/getting-started/your-first-edit",
+      "sha256": "7c474b2b4410f6f7202382ac257db825530de3bb6edb80497cefa52636920552"
+    },
+    "pages/animejs-com/documentation/editor/interface.md": {
+      "url": "https://animejs.com/documentation/editor/interface",
+      "sha256": "f50d3637ca369aed3f86594285ce3e5bcc11d76f80ae9ff0af72c8e5f6d8a6c5"
+    },
+    "pages/animejs-com/documentation/editor/interface/docked-mode.md": {
+      "url": "https://animejs.com/documentation/editor/interface/docked-mode",
+      "sha256": "7ea89d3bf969c1b71ae22509dbfb68df7ad1c6f1b8bea8e2a54ef02c2a445d13"
+    },
+    "pages/animejs-com/documentation/editor/interface/editor-window.md": {
+      "url": "https://animejs.com/documentation/editor/interface/editor-window",
+      "sha256": "070fcbb4aea95248100a2d73d9fa9c2344f5d9bac8f858cccafdd38d002b6998"
+    },
+    "pages/animejs-com/documentation/editor/interface/keyboard-shortcuts.md": {
+      "url": "https://animejs.com/documentation/editor/interface/keyboard-shortcuts",
+      "sha256": "0a266388b577214e6b2e29d4d17e6cc7667de68099b13f195844e5a0b2a0d3d0"
+    },
+    "pages/animejs-com/documentation/editor/interface/menu-strip.md": {
+      "url": "https://animejs.com/documentation/editor/interface/menu-strip",
+      "sha256": "747c528e41c0b084eb4da9e3a798694aa44732a20b4ce2792f5596f3348a21d8"
+    },
+    "pages/animejs-com/documentation/editor/interface/timeline.md": {
+      "url": "https://animejs.com/documentation/editor/interface/timeline",
+      "sha256": "66515ee1c3bd4dc3cc3dbfa3693bd71658a6ecd415ca946ef695297feca1fabc"
+    },
+    "pages/animejs-com/documentation/editor/interface/transform-gizmo.md": {
+      "url": "https://animejs.com/documentation/editor/interface/transform-gizmo",
+      "sha256": "1302da996cacf471f3fd07069a7ce59807e509460cfc84939bd89c9270bcefb1"
+    },
+    "pages/animejs-com/documentation/editor/saving.md": {
+      "url": "https://animejs.com/documentation/editor/saving",
+      "sha256": "be4580428123a2a1f750467ceff5d681b232cf1a8e664ba7a5f84445f1a15ca7"
+    },
+    "pages/animejs-com/documentation/editor/saving/save-and-the-save-server.md": {
+      "url": "https://animejs.com/documentation/editor/saving/save-and-the-save-server",
+      "sha256": "fb8f2b918671c097c4ebc54af653e8e5c5ecbd8c98eb7e16e4ddf4a5b4700f9e"
+    },
+    "pages/animejs-com/documentation/editor/saving/save-errors.md": {
+      "url": "https://animejs.com/documentation/editor/saving/save-errors",
+      "sha256": "9c774f3a061449d5ab6a6f5e8dae55a132ac4f084d762ab6524db43912f3ba37"
+    },
+    "pages/animejs-com/documentation/editor/saving/server-configuration.md": {
+      "url": "https://animejs.com/documentation/editor/saving/server-configuration",
+      "sha256": "71cb333cfeab560944c4606f24cf7b972cdc6f13245aa2bf3897c350682b9b68"
+    },
+    "pages/animejs-com/documentation/editor/saving/versions-and-undo.md": {
+      "url": "https://animejs.com/documentation/editor/saving/versions-and-undo",
+      "sha256": "eb07622ae7347bbb386da87e47f52083fac59e60ff97d84e9d6927f0f25c54d3"
+    },
+    "pages/animejs-com/documentation/editor/settings.md": {
+      "url": "https://animejs.com/documentation/editor/settings",
+      "sha256": "3255b6d54a9b98245259c417238fb644061d0244533f29c3ab4acff4d564b25d"
+    },
+    "pages/animejs-com/documentation/editor/timeline-editing.md": {
+      "url": "https://animejs.com/documentation/editor/timeline-editing",
+      "sha256": "c851fc6fd746443db0d69697247413a403cae4491ed9875fa2013fb939e319d1"
+    },
+    "pages/animejs-com/documentation/editor/timeline-editing/keyframes.md": {
+      "url": "https://animejs.com/documentation/editor/timeline-editing/keyframes",
+      "sha256": "a2e71506afbd882647cded57f6f9fe8af767f9cfe9bb48e23ef3cc3b6e038a0a"
+    },
+    "pages/animejs-com/documentation/editor/timeline-editing/moving-and-resizing.md": {
+      "url": "https://animejs.com/documentation/editor/timeline-editing/moving-and-resizing",
+      "sha256": "bf27724e4b49c3be4f19b85951e8dd9eb6344f4040d4dbe8c6622384a8a43484"
+    },
+    "pages/animejs-com/documentation/editor/timeline-editing/playback.md": {
+      "url": "https://animejs.com/documentation/editor/timeline-editing/playback",
+      "sha256": "1aa144a328cce945ab4fb3900386b5a7e6ae3c5357e95589d73654f1b86b46a5"
+    },
+    "pages/animejs-com/documentation/editor/timeline-editing/time-positions.md": {
+      "url": "https://animejs.com/documentation/editor/timeline-editing/time-positions",
+      "sha256": "0fd0cc5d85d10fff95b28059c21e314b1e46d4f678cc6701efb443cb4d1209ad"
+    },
+    "pages/animejs-com/documentation/editor/timeline-editing/timeline-children.md": {
+      "url": "https://animejs.com/documentation/editor/timeline-editing/timeline-children",
+      "sha256": "361e0c7086b85586ee0aa27f3638f4cdf9a25c5f711e3fbe367d65a2f351f468"
+    },
+    "pages/animejs-com/documentation/editor/troubleshooting.md": {
+      "url": "https://animejs.com/documentation/editor/troubleshooting",
+      "sha256": "dce96347490414566c84eb682253d837ee4ff993f15d0900cb2a5cc783626473"
     },
     "pages/animejs-com/documentation/engine.md": {
       "url": "https://animejs.com/documentation/engine",
@@ -763,11 +947,11 @@
     },
     "pages/animejs-com/documentation/getting-started.md": {
       "url": "https://animejs.com/documentation/getting-started",
-      "sha256": "4de81582c5841287cf413aec6eaa4d516b3f10a0848851fdadd94c8e3d1bb353"
+      "sha256": "baaa2329a99a15aa59e21c4c1794dec8cc1508dc3e0e0295501f7e28f75c5e07"
     },
     "pages/animejs-com/documentation/getting-started/installation.md": {
       "url": "https://animejs.com/documentation/getting-started/installation",
-      "sha256": "5b8daa201e0989952b1cff527f0bd4e9f9ac5ae426e0d387f20e479c5bd19145"
+      "sha256": "89dbbf1287bfca529c711652cf2bdcb627034b7f70e0498c01f0f429ad540055"
     },
     "pages/animejs-com/documentation/getting-started/module-imports.md": {
       "url": "https://animejs.com/documentation/getting-started/module-imports",
@@ -775,11 +959,11 @@
     },
     "pages/animejs-com/documentation/getting-started/using-with-react.md": {
       "url": "https://animejs.com/documentation/getting-started/using-with-react",
-      "sha256": "c7256be25587b3aef3d3a8b169f6841583f7aa8e088e902d9c8f7063348c4643"
+      "sha256": "0bf86ebcb42ac9d05c407e67ec95bb99a49f1f8b19c990edf727fa96440ba7cf"
     },
     "pages/animejs-com/documentation/getting-started/using-with-vanilla-js.md": {
       "url": "https://animejs.com/documentation/getting-started/using-with-vanilla-js",
-      "sha256": "35cafbc19a3ab621f693beb3549fffea2a09ce7d8fe0a4895c7c798ea189dff6"
+      "sha256": "940852406354b87dc845188df8bd724f1c114dce4e3e8d0ba1c11053fbe93d3c"
     },
     "pages/animejs-com/documentation/layout.md": {
       "url": "https://animejs.com/documentation/layout",
@@ -863,7 +1047,7 @@
     },
     "pages/animejs-com/documentation/layout/usage.md": {
       "url": "https://animejs.com/documentation/layout/usage",
-      "sha256": "7fa13b48e704966d45b14549cb93f0ea7d9b44f16f546a331644867ec1e6bd18"
+      "sha256": "51ce22e547e839179d374103cb78a2abf2aa6eb62cd4bec59bc9c259ed4614b1"
     },
     "pages/animejs-com/documentation/layout/usage/animate-modal-dialog.md": {
       "url": "https://animejs.com/documentation/layout/usage/animate-modal-dialog",
@@ -1297,6 +1481,10 @@
       "url": "https://animejs.com/documentation/timeline/timeline-playback-settings/loop",
       "sha256": "90853b976f1f9b81c214f9e8e30760e650fbba3cf6590df4329f57cd65c08114"
     },
+    "pages/animejs-com/documentation/timeline/timeline-playback-settings/muted.md": {
+      "url": "https://animejs.com/documentation/timeline/timeline-playback-settings/muted",
+      "sha256": "292969457587d8e2cd38575a0593f0964abfacdb698c82238ff673c13290050d"
+    },
     "pages/animejs-com/documentation/timeline/timeline-playback-settings/playback-loopdelay.md": {
       "url": "https://animejs.com/documentation/timeline/timeline-playback-settings/playback-loopdelay",
       "sha256": "67537990068a41f366c143af12b6c9bb70ce7d22f969fd9cf2feffa9445d8c21"
@@ -1429,6 +1617,10 @@
       "url": "https://animejs.com/documentation/timer/timer-playback-settings/loop",
       "sha256": "61d3a5091a8d8009065639ceda00acf35cb420e318503476c0cfbea52f619a04"
     },
+    "pages/animejs-com/documentation/timer/timer-playback-settings/muted.md": {
+      "url": "https://animejs.com/documentation/timer/timer-playback-settings/muted",
+      "sha256": "d57ca2fa6fc3f7233fdc5088a8626a9879286c96db7322f8cb21c071fe54419a"
+    },
     "pages/animejs-com/documentation/timer/timer-playback-settings/playback-loopdelay.md": {
       "url": "https://animejs.com/documentation/timer/timer-playback-settings/playback-loopdelay",
       "sha256": "48fb9fb6b2d23e47d7fd9538f5fd307198f57528528a7d3c1bef38e9d5279c40"
@@ -1500,6 +1692,10 @@
     "pages/animejs-com/documentation/utilities/pad-start.md": {
       "url": "https://animejs.com/documentation/utilities/pad-start",
       "sha256": "b54db1af1e00ddbffac7958088fb2aeeb04e4331b6e0a3d3d0a8035f0ed667d1"
+    },
+    "pages/animejs-com/documentation/utilities/parsecolor.md": {
+      "url": "https://animejs.com/documentation/utilities/parsecolor",
+      "sha256": "f45ca2acbc3d99966da7b4b45a84661f1291d19cd91cc8dcc1e9317f7b9ff4eb"
     },
     "pages/animejs-com/documentation/utilities/rad-to-deg.md": {
       "url": "https://animejs.com/documentation/utilities/rad-to-deg",

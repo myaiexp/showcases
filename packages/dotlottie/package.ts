@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x',
   repo: 'https://github.com/LottieFiles/dotlottie-web',
   added: '2026-11-29',
-  // The Showcase opens on the interactive and runtime-built side of the player.
+  // The Highlights open on the interactive and runtime-built side of the player.
   lead: [
     'star-rating',
     'dotlottie-built-in-code',
@@ -24,10 +24,10 @@ export default definePackage({
     'animation-wall',
     'live-slots',
   ],
-  // Showcase first, then the JS player docs' order (getting started, core concepts, state
+  // Highlights first, then the JS player docs' order (getting started, core concepts, state
   // machines, advanced), then the format chapters (dotLottie files, Lottie JSON).
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting started',
     'Loading animations',
     'Playback',

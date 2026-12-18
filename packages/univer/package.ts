@@ -23,12 +23,12 @@ export default definePackage({
     'invoice',
     'typed-report',
   ],
-  // Showcase first, then the docs' own order: getting started, the data model, the Sheets
+  // Highlights first, then the docs' own order: getting started, the data model, the Sheets
   // core features (general API, workbooks and sheets, permissions, formulas, number formats,
   // rows and columns, ranges and selection, freeze, styles, rich text, defined names), the
   // Sheets feature plugins, the Sheets UI, then Univer Docs and the shared theme pages.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting started',
     'Data model',
     'Commands and events',

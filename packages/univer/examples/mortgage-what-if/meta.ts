@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Mortgage what-if',
   summary:
     'Loan, rate and term in three cells drive PMT and a 360-month amortization schedule of chained formulas; sliders rewrite the inputs, and a data bar and colour scale show the balance and interest falling.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['setValues', 'PMT', 'setNumberFormat', 'setDataBar', 'setColorScale', 'setFrozenRows', 'getDisplayValue'],
   docs: [
     'pages/docs-univer-ai/guides/sheets/features/core/formula-md.md',

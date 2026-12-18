@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { isMetaFile, metaFileOf } from './meta-file.ts';
 
 /**
  * `meta.docs` is the purity declaration (CLAUDE.md): the vendored files an example was built
@@ -24,10 +25,10 @@ function importedNames(src: string): string[] {
 
 const examples = readdirSync(join(root, 'examples')).map((slug) => {
   const dir = join(root, 'examples', slug);
-  const meta = readFileSync(join(dir, 'meta.ts'), 'utf8');
+  const meta = readFileSync(metaFileOf(dir).path, 'utf8');
   const docs = [...meta.matchAll(/['"](repo\/[^'"]+)['"]/g)].map((m) => m[1]!);
   const code = readdirSync(dir)
-    .filter((f) => f.endsWith('.ts') && f !== 'meta.ts')
+    .filter((f) => f.endsWith('.ts') && !isMetaFile(f))
     .map((f) => readFileSync(join(dir, f), 'utf8'))
     .join('\n');
   return { slug, docs, names: [...new Set(importedNames(code))] };

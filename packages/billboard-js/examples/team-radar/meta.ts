@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Team Radar',
   summary:
     'Three players rated on six skills, drawn as overlapping polygons on a radar with four levels; chart.focus() picks one player at a time and dims the others.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['radar', 'radar.axis.max', 'radar.level.depth', 'radar.direction.clockwise', 'data.x', 'focus', 'revert'],
   docs: [
     'repo/src/config/Options/shape/radar.ts',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Bubble bath',
   summary:
     'Bubbles are a custom shape (rim, film and highlight drawn with the canvas API) rising on negative gravity with normal()-distributed sizes. A pop behavior ends any bubble under a click by setting its lifetime to its age, and every pop spawns a small burst of droplets where the bubble was.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['custom shape', 'Behavior', 'Particle.lifetime', 'normal', 'gravity (negative)', 'measureTarget', 'particle space'],
   docs: [
     'repo/docs/src/content/docs/concepts/shapes.mdx',

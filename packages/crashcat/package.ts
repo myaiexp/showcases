@@ -16,7 +16,7 @@ export default definePackage({
   docsUrl: 'https://github.com/isaac-mason/crashcat#readme',
   repo: 'https://github.com/isaac-mason/crashcat',
   added: '2026-12-10',
-  // The Showcase opens on what crashcat does best, strongest first.
+  // The Highlights open on what crashcat does best, strongest first.
   lead: [
     'ragdoll-stairs',
     'wrecking-ball',
@@ -28,12 +28,12 @@ export default definePackage({
     'tower-and-cannon',
     'orbit-swarm',
   ],
-  // Showcase first, then the README's order: quick start, the world, bodies, shapes, listener,
+  // Highlights first, then the README's order: quick start, the world, bodies, shapes, listener,
   // queries, constraints, character controllers, multiple worlds and serialization, common
   // mistakes, optimization, determinism, custom shapes and the three.js debug renderer. The
   // narrowphase functions (GJK, supports, hull building) come from the src/ TSDoc.
   sections: [
-    'Showcase',
+    'Highlights',
     'Quick Start',
     'Physics World',
     'Rigid Bodies',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Chrome logo',
   summary:
     'The liquid metal shader on a brand mark. A logo with a transparent background goes through toProcessedLiquidMetal(), whose PNG becomes u_image; the shader then runs stripes of reflected light and red/blue dispersion inside its shape. The mark is a small element of its own next to a plain-text wordmark.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['liquidMetalFragmentShader', 'toProcessedLiquidMetal', 'u_image', 'u_isImage', 'mipmaps', 'u_shiftRed', 'u_shiftBlue'],
   docs: [
     'repo/packages/shaders/src/shaders/liquid-metal.ts',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Pointer creature',
   summary:
     'A Tool reports the mouse in onMouseMove; every frame the head eases toward it and each spine point is pulled to a fixed distance behind the one before. Legs hang off getPointAt and getNormalAt along the smoothed spine, which tapers through a stroke profile.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Tool', 'onMouseMove', 'onFrame', 'getPointAt', 'getNormalAt', 'normalize', 'strokeProfile'],
   docs: [
     'repo/content/07-Tutorials/04-Interaction/03-Working with Mouse Vectors/tutorial.txt',

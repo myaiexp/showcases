@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Glowing prompt box',
   summary:
     'An AI-style prompt box: the textarea is a child of the shader element and the pulsing border draws a rounded, smoky frame round it. Margins inset the frame, aspectRatio auto follows the wide box, and focus raises bloom and smoke with setUniforms() and speeds the spots up with setSpeed().',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['pulsingBorderFragmentShader', 'PulsingBorderAspectRatios', 'u_marginLeft', 'u_bloom', 'u_smoke', 'setUniforms', 'setSpeed'],
   docs: [
     'repo/packages/shaders/src/shaders/pulsing-border.ts',

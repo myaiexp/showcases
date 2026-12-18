@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Asteroids: pooled bullets, polygon bodies, bursts and screen shake',
   summary:
     'Jagged rocks are dynamic Polygon bodies with no gravity whose collision masks let them pass through each other; bullets are sensor bodies from a createPool pool that go back to the pool on removal. A hit is recorded in onCollisionStart and acted on in update: the rock splits, a ParticleEmitter bursts and the camera shakes. A hand-fed Trail is the exhaust.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['createPool', 'Polygon', 'bodyDef', 'gravityScale', 'collisionMask', 'isSensor', 'onActivateEvent', 'adapter.setVelocity', 'onCollisionStart', 'viewport.shake', 'ParticleEmitter', 'Trail.addPoint'],
   docs: [
     'repo/packages/melonjs/skills/melonjs-performance/SKILL.md',

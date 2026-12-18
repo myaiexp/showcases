@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Arabic, joined',
   summary:
     'Arabic phrases in Scheherazade, shaped right to left with every letter in its joined form; a highlight walks the glyphs in reading order and names the initial, medial or final form stringToGlyphs chose.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Font.stringToGlyphs', 'Font.getPaths', 'arab', 'init', 'medi', 'fina', 'rlig'],
   docs: ['repo/README.md', 'repo/src/font.mjs', 'repo/src/bidi.mjs', 'repo/src/features/arab/arabicPresentationForms.mjs'],
   provenance: 'pure',

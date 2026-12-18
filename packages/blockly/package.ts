@@ -13,12 +13,12 @@ export default definePackage({
   docsUrl: 'https://docs.blockly.com',
   repo: 'https://github.com/RaspberryPiFoundation/blockly',
   added: '2026-12-09',
-  // The Showcase opens on what Blockly does in real products.
+  // The Highlights open on what Blockly does in real products.
   lead: ['code-studio', 'turtle-spirals', 'robot-maze', 'smart-home', 'sprite-studio', 'theme-tour', 'renderer-tour', 'large-workspace'],
-  // Showcase first, then the docs' order (packages/docs/docs/guides): Get started, Configure,
+  // Highlights first, then the docs' order (packages/docs/docs/guides): Get started, Configure,
   // Create custom blocks, App integration, then the @blockly plugins.
   sections: [
-    'Showcase',
+    'Highlights',
     'Get Started',
     'Workspace',
     'Toolbox',

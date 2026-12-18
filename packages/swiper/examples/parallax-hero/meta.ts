@@ -5,7 +5,7 @@ export default defineMeta({
   title: "Parallax Hero",
   summary:
     "A hero banner in layers: a wide background tied to the whole slider's progress drifts at -23%, while each slide's kicker, title, subtitle and text move by their own data-swiper-parallax offsets.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["parallax", "data-swiper-parallax", "data-swiper-parallax-opacity", "data-swiper-parallax-duration", "navigation", "pagination"],
   docs: [
     "repo/src/pages/swiper-api.mdx",

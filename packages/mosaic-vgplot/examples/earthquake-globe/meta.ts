@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Earthquake globe',
   summary:
     'Strong earthquakes as dots sized by exp(magnitude) on an orthographic globe with a graticule and land outlines. Two sliders write Params that turn the projection.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['geo', 'sphere', 'graticule', 'projectionType', 'projectionRotate', 'Param.value', 'slider', 'sql'],
   docs: [
     'repo/docs/api/vgplot/marks.md',

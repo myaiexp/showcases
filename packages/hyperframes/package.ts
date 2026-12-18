@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://hyperframes.heygen.com/introduction',
   repo: 'https://github.com/heygen-com/hyperframes',
   added: '2026-11-29',
-  // The Showcase opens on finished films rather than the composition basics.
+  // The Highlights open on finished films rather than the composition basics.
   lead: [
     'launch-teaser',
     'product-turntable',
@@ -25,11 +25,11 @@ export default definePackage({
     'logo-draw',
     'vertical-story',
   ],
-  // Showcase first, then the developer docs' order: composition, design and animation; the
+  // Highlights first, then the developer docs' order: composition, design and animation; the
   // composition reference; images, sound and footage; the packages (shader transitions, player,
   // slideshow); the SDK.
   sections: [
-    'Showcase',
+    'Highlights',
     'Compositions',
     'Variables',
     'GSAP animation',

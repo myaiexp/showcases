@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A thousand random walks',
   summary:
     'Half a million rows generated in DuckDB with a window sum over random steps, drawn by denseLine as a raster of line density. Arc-length normalization and smoothing bandwidth are Params.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['denseLine', 'normalize', 'bandwidth', 'z', 'Param.value', 'menu', 'slider', 'colorScale'],
   docs: [
     'repo/docs/vgplot/index.md',

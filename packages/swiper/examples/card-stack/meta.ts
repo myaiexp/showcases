@@ -5,7 +5,7 @@ export default defineMeta({
   title: "Card Stack",
   summary:
     "A deck of picture cards: the cards effect stacks each later slide a little further back and turned, and throwing the top card left or right brings the next one forward.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["effect", "cardsEffect", "perSlideOffset", "perSlideRotate", "grabCursor", "slideNext", "slidePrev"],
   docs: [
     "repo/src/pages/swiper-api.mdx",

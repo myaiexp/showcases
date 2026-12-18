@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Text around a moon',
   summary:
     'Two justified columns of AreaText reflow every frame around a drifting moon: a circle above the text in its layer with Item#textWrap set to { offset, invert }, so the lines break around it, or only inside it.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['AreaText', 'textWrap', 'columns', 'gutter', 'justification', 'lineHeight'],
   docs: [
     'repo/content/08-Reference/AreaText/class.txt',

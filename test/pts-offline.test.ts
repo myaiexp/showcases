@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { metaFileOf } from './meta-file.ts';
 import { exampleSources } from './example-sources.ts';
 
 const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -33,7 +34,7 @@ const examples = exampleSources('pts');
 const metas = new Map(
   readdirSync(join(import.meta.dirname, '../packages/pts/examples')).map((slug) => [
     slug,
-    readFileSync(join(import.meta.dirname, '../packages/pts/examples', slug, 'meta.ts'), 'utf8'),
+    readFileSync(metaFileOf(join(import.meta.dirname, '../packages/pts/examples', slug)).path, 'utf8'),
   ]),
 );
 

@@ -24,12 +24,12 @@ export default definePackage({
     'big-file-overview',
     'json-config-schema',
   ],
-  // Showcase first, then the README's concepts, the API reference in monaco.d.ts order (the
+  // Highlights first, then the README's concepts, the API reference in monaco.d.ts order (the
   // editor namespace: options, models, decorations, widgets, actions, events, the diff
   // editor, themes and colorize; then the languages namespace: providers and markers), the
   // language services, and the Monarch page.
   sections: [
-    'Showcase',
+    'Highlights',
     'Concepts',
     'Editor options',
     'Models & editing',

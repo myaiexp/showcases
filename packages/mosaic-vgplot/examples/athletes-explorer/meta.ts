@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Olympic athletes explorer',
   summary:
     'Eleven thousand Olympians. Menus and a name search populated from the database filter a height-weight scatter with per-sex regression lines and a scrollable, sortable table; hovering a row rings that athlete in the plot.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['menu', 'search', 'table', 'regressionY', 'intervalXY', 'Selection.intersect', 'include', 'empty', 'Fixed'],
   docs: [
     'repo/docs/inputs/index.md',

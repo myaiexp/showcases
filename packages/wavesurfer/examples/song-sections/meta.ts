@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Song Sections',
   summary:
     'A 48-second song with one region per section (intro, verse, chorus…), a timeline under it, a minimap above it and a hover line that reads the time. Clicking a section plays only that part; region-in names the section under the cursor.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['RegionsPlugin', 'addRegion', 'region.play', 'region-in', 'TimelinePlugin', 'MinimapPlugin', 'HoverPlugin', 'zoom', 'autoCenter'],
   docs: [
     'repo/README.md',

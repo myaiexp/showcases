@@ -6,7 +6,7 @@ import { exampleSources } from './example-sources.ts';
  * globe.gl's image props (globeImageUrl, bumpImageUrl, backgroundImageUrl, the tile engine)
  * load whatever URL they get, so a URL anywhere in an example could become a request from a
  * card. Images come from shared/textures.ts and shared/tiles.ts as blob: and data: URLs
- * instead. XML namespace URIs are allowed. meta.ts files are skipped: they hold no running code.
+ * instead. XML namespace URIs are allowed. Metadata files are skipped: they hold no running code.
  */
 describe('globe.gl examples make no network requests', () => {
   const files = exampleSources('globe-gl');

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Pentagon Globe',
   summary:
     'All 960 resolution-3 cells, children of the world cell, on a turning globe. A bright head runs through them in ID order, tracing the space-filling curve from face to face.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['cellToChildren', 'cellToBoundary', 'cellToLonLat', 'getNumCells', 'world cell'],
   docs: [
     'repo/docs/quickstart/javascript.md',

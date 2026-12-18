@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Crates that move the navmesh',
   summary:
     'A tiled navmesh under sliding crates: four times a second every tile a crate touches is rebuilt with the crate rasterized as a solid box (rasterizeBox) and swapped in with addTile, while a crowd re-plans through the changing floor.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['createNavMesh', 'buildTile', 'addTile', 'removeTile', 'rasterizeBox', 'createNavMeshTileHelper', 'crowd.update'],
   docs: [
     'repo/README.md',

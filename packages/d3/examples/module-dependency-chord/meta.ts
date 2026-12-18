@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Which D3 modules build on which',
   summary:
     'D3’s own modules as a directed chord diagram: an arrow ribbon runs from each module to every d3 module it depends on, read from the published package.json files. Hover a module to keep only its ribbons; cards step round the circle.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['chordDirected', 'chord.padAngle', 'chord.sortSubgroups', 'ribbonArrow', 'ribbon.radius', 'ribbon.padAngle', 'ribbonArrow.headRadius', 'arc', 'interpolateTurbo', 'quantize'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

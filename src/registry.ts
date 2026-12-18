@@ -1,15 +1,16 @@
 // Discovers packages and examples from the packages/ tree (no hand-kept list)
+import { type ExampleEntry, toEntry } from './example-entry.ts';
 import { sortExamples } from './example-order.ts';
-import type { ComparisonDef, DocsManifest, ExampleMeta, Mount, PackageDef } from './types.ts';
+import type { ComparisonDef, DocsManifest, ExampleKind, ExampleMeta, Mount, PackageDef, ShowcaseMeta } from './types.ts';
+
+export type { ExampleEntry } from './example-entry.ts';
 
 export interface PackageEntry extends PackageDef {
   slug: string;
+  /** Reference examples (meta.ts). */
   exampleCount: number;
-}
-
-export interface ExampleEntry extends ExampleMeta {
-  pkg: string;
-  slug: string;
+  /** Showcases (showcase.ts), the package's primary content. */
+  showcaseCount: number;
 }
 
 export interface SourceFile {
@@ -23,10 +24,18 @@ const packageModules = import.meta.glob<PackageDef>('/packages/*/package.ts', {
   import: 'default',
 });
 // Lazy: home only needs the keys (counts); vite.config groups each package's metas
-// into one chunk so opening a package is one request.
+// into one chunk so opening a package is one request. The kind is the file name, so a
+// showcase is found from the keys alone, without loading any meta.
 const metaLoaders = import.meta.glob<ExampleMeta>('/packages/*/examples/*/meta.ts', {
   import: 'default',
 });
+const showcaseLoaders = import.meta.glob<ShowcaseMeta>('/packages/*/examples/*/showcase.ts', {
+  import: 'default',
+});
+const loadersByKind: readonly [ExampleKind, Record<string, () => Promise<ExampleMeta | ShowcaseMeta>>][] = [
+  ['showcase', showcaseLoaders],
+  ['reference', metaLoaders],
+];
 const mountLoaders = import.meta.glob<Mount>('/packages/*/examples/*/main.ts', {
   import: 'default',
 });
@@ -52,21 +61,22 @@ export function slugsOf(path: string): { pkg: string; example: string | undefine
   return { pkg, example: parts[3] === 'examples' ? parts[4] : undefined };
 }
 
-function countExamples(): Map<string, number> {
+function countByPackage(loaders: Record<string, unknown>): Map<string, number> {
   const counts = new Map<string, number>();
-  for (const path of Object.keys(metaLoaders)) {
+  for (const path of Object.keys(loaders)) {
     const { pkg } = slugsOf(path);
     counts.set(pkg, (counts.get(pkg) ?? 0) + 1);
   }
   return counts;
 }
 
-const counts = countExamples();
+const counts = countByPackage(metaLoaders);
+const showcaseCounts = countByPackage(showcaseLoaders);
 
 export const packages: readonly PackageEntry[] = Object.entries(packageModules).map(
   ([path, def]) => {
     const slug = slugsOf(path).pkg;
-    return { ...def, slug, exampleCount: counts.get(slug) ?? 0 };
+    return { ...def, slug, exampleCount: counts.get(slug) ?? 0, showcaseCount: showcaseCounts.get(slug) ?? 0 };
   },
 );
 
@@ -74,16 +84,15 @@ export function findPackage(slug: string): PackageEntry | undefined {
   return packages.find((p) => p.slug === slug);
 }
 
-/** Loads every example's metadata for one package, in gallery order (`sortExamples`). */
+/** Loads every showcase's and reference example's metadata for one package, in gallery order (`sortExamples`). */
 export async function loadExamples(pkg: PackageEntry): Promise<ExampleEntry[]> {
   const prefix = `/packages/${pkg.slug}/examples/`;
   const entries = await Promise.all(
-    Object.entries(metaLoaders)
-      .filter(([path]) => path.startsWith(prefix))
-      .map(async ([path, load]) => {
-        const meta = await load();
-        return { ...meta, pkg: pkg.slug, slug: slugsOf(path).example ?? '' };
-      }),
+    loadersByKind.flatMap(([kind, loaders]) =>
+      Object.entries(loaders)
+        .filter(([path]) => path.startsWith(prefix))
+        .map(async ([path, load]) => toEntry(pkg.slug, slugsOf(path).example ?? '', await load(), kind)),
+    ),
   );
   return sortExamples(pkg, entries);
 }
@@ -118,7 +127,7 @@ export async function loadComparisons(pkg: string): Promise<ComparisonDef[]> {
 }
 
 /**
- * Every source file of one example, meta.ts last. First comes what the example is about: main.c
+ * Every source file of one example, its metadata (meta.ts or showcase.ts) last. First comes what the example is about: main.c
  * (the compiled program) or composition.html (the played composition), then main.ts.
  */
 export async function loadSources(pkg: string, example: string): Promise<SourceFile[]> {
@@ -129,6 +138,6 @@ export async function loadSources(pkg: string, example: string): Promise<SourceF
       .map(async ([path, load]) => ({ name: path.slice(prefix.length), code: await load() })),
   );
   const rank = (name: string): number =>
-    name === 'main.c' || name === 'composition.html' ? 0 : name === 'main.ts' ? 1 : name === 'meta.ts' ? 3 : 2;
+    name === 'main.c' || name === 'composition.html' ? 0 : name === 'main.ts' ? 1 : name === 'meta.ts' || name === 'showcase.ts' ? 3 : 2;
   return files.sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
 }

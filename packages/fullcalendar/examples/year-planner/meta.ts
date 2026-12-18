@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Year Planner',
   summary:
     'A whole year at a glance in the Breezy theme: the multiMonthYear grid of twelve months with two-week sprints, holidays and trips as multi-day bars, and a custom four-month view of the same grid.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'multiMonthYear',
     'multiMonth',

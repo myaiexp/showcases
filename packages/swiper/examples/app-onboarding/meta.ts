@@ -5,7 +5,7 @@ export default defineMeta({
   title: "App Onboarding",
   summary:
     "Welcome screens for an app: clickable bullets and a Next button, and a slideChange handler that reads isEnd to turn the button into Get started on the last screen.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["pagination", "clickable", "slideChange", "isEnd", "isBeginning", "slideNext", "slideTo"],
   docs: [
     "repo/src/core/core.ts",

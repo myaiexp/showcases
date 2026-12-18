@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Calligraphy ribbon',
   summary:
     'A smooth curve through drifting points, stroked with a flat elliptical nib that swells, thins and turns along the path: Path#strokeProfile stops with width, aspect and angle, rebuilt from path.length every frame.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['strokeProfile', 'StrokeProfileStop', 'smooth', 'length', 'onFrame'],
   docs: [
     'repo/content/08-Reference/Path/class.txt',

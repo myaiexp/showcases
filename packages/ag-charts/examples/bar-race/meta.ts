@@ -7,7 +7,7 @@ export default defineMeta({
   title: 'City Population Race',
   summary:
     "A horizontal bar series of made-up cities, re-sorted every tick and redrawn with update(), so the category axis takes the new order. An itemStyler colours each bar by its city rather than its position, and outside-end labels print the value.",
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['bar', "direction: 'horizontal'", 'itemStyler', 'update', 'label.placement', 'category axis'],
   docs: [
     `${D}/bar-series/index.mdoc`,

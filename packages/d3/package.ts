@@ -13,10 +13,10 @@ export default definePackage({
   docsUrl: 'https://d3js.org/what-is-d3',
   repo: 'https://github.com/d3/d3',
   added: '2026-11-28',
-  // Showcase first, then the docs' sidebar order (docs/.vitepress/config.ts): Introduction,
+  // Highlights first, then the docs' sidebar order (docs/.vitepress/config.ts): Introduction,
   // then the Visualization, Animation, Interaction and Data groups, one section per module.
   sections: [
-    'Showcase',
+    'Highlights',
     'Introduction',
     'd3-axis',
     'd3-chord',

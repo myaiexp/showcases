@@ -5,7 +5,7 @@ export default defineMeta({
   title: "Two Tabs, One Board",
   summary:
     "Two boards with separate stores linked by a BroadcastChannel: user diffs go out as JSON, arrive with applyDiff as remote, and a newcomer asks for a snapshot. Open the page in a second tab to join.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["store.listen", "applyDiff", "loadSnapshot", "BroadcastChannel", "source"],
   docs: [
     "repo/apps/docs/content/sync.mdx",

@@ -81,15 +81,21 @@ export class PreviewHost {
   }
 
   /**
-   * Stops and forgets every card, for a page that replaces its whole grid (a new filter).
-   * The frame governor keeps what it learnt about this device.
+   * Stops and forgets every card, or only those inside `within`, for a page that replaces a
+   * grid (a new filter) while its other cards play on. The frame governor keeps what it
+   * learnt about this device.
    */
-  clear(): void {
-    clearTimeout(this.#wake);
-    this.#wake = undefined;
-    this.#observer.disconnect();
-    for (const [stage, slot] of this.#slots) this.#unmount(stage, slot);
-    this.#slots.clear();
+  clear(within?: Node): void {
+    for (const [stage, slot] of this.#slots) {
+      if (within && !within.contains(stage)) continue;
+      this.#observer.unobserve(stage);
+      this.#unmount(stage, slot);
+      this.#slots.delete(stage);
+    }
+    if (this.#slots.size === 0) {
+      clearTimeout(this.#wake);
+      this.#wake = undefined;
+    }
   }
 
   dispose(): void {

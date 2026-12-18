@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Silk smoke on a curl-noise field',
   summary:
     'Hundreds of particles ride a curl-noise flow field while the trail plugin fades each frame instead of clearing it, so their paths draw themselves as streaks of silk.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['move.path', 'curlNoise', 'trail', 'trail.length', 'trail.fill', 'color.animation'],
   docs: [
     'repo/paths/curlNoise/README.md',

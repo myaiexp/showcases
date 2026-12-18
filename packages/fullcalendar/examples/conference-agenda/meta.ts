@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Conference Agenda',
   summary:
     'Three conference days as a list in the Pulse theme. eventContent builds each row from DOM nodes (talk title, speaker, a room chip coloured by track), and listDayFormat and listDayAltFormat name each day.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'listDay',
     'list view',

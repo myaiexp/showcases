@@ -15,7 +15,7 @@ export default definePackage({
   // The docs site lists the shaders in one flat order (shader-defs.ts), which runs gradients,
   // patterns, noise, shapes and light, then image filters; these sections keep that order.
   sections: [
-    'Showcase',
+    'Highlights',
     'Gradients',
     'Patterns',
     'Noise',

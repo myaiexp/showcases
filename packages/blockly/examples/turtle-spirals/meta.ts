@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Turtle Spirals',
   summary:
     'Five custom turtle blocks defined in JSON, one with the colour-field plugin, each generating a call to a drawing API. A loop of them runs in JS-Interpreter a few blocks per frame, lighting each block as it draws a rainbow spiral; change the turn angle and draw again.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'defineBlocksWithJsonArray',
     'forBlock',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Slot Machine',
   summary:
     'Three one-digit reels with trend 1 and longer spinTiming on each, plus a small plugin whose getDelta adds whole turns, so even 7 → 7 spins; the last reel’s animationsfinish event reads every flow’s value to call the result.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['plugins', 'getDelta', 'Plugin', 'spinTiming', 'trend', 'animationsfinish', 'computedAnimated', 'value', '--number-flow-mask-height'],
   docs: [
     'repo/site/src/pages/[...framework]/index.mdx',

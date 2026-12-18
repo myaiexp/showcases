@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Game of Life in formulas',
   summary:
     'Conway’s Life where the formula engine does the work: a hidden sheet holds one IF/SUM formula per cell over its 3×3 block on the board, and each tick waits for onCalculationResultApplied, copies that sheet onto the board, and a highlight rule paints the live cells.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['setValues', 'getValues', 'hideSheet', 'onCalculationResultApplied', 'whenNumberEqualTo', 'setNumberFormat'],
   docs: [
     'pages/docs-univer-ai/guides/sheets/features/core/formula-md.md',

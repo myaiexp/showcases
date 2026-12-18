@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A pool of particle fluid',
   summary:
     'Collisions in fluid mode replace pairwise bounces with a density solver, so particles under gravity pour, splash and settle into a pool. An emitter keeps the stream running and clicks drop in more.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['collisions.mode', 'collisions.fluid', 'move.gravity', 'number.limit', 'emitters', 'push'],
   docs: [
     'repo/markdown/Options/Particles/Collisions.md',

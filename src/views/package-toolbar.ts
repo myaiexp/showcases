@@ -45,7 +45,7 @@ export function packageToolbar(
     el: h('div', { class: 'sc-example-tools' }, h('div', { class: 'sc-toolbar' }, search, select), count),
     setCount: (shown) => {
       count.textContent =
-        shown === examples.length ? `${shown} examples` : `${shown} of ${examples.length} examples`;
+        shown === examples.length ? `${shown} reference examples` : `${shown} of ${examples.length} reference examples`;
     },
   };
 }

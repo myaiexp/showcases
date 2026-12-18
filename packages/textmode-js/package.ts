@@ -33,11 +33,11 @@ export default definePackage({
     'glyph-rain',
     'terminal-dashboard',
   ],
-  // Showcase first, then the docs' guide order: Start here, Core drawing, Nearby topics
+  // Highlights first, then the docs' guide order: Start here, Core drawing, Nearby topics
   // (fundamentals.md), then Rendering techniques, 3D, Runtime extension and Media (advanced.md),
   // and the two add-on pages.
   sections: [
-    'Showcase',
+    'Highlights',
     'Sketch Lifecycle',
     'Grid and Coordinates',
     'Drawing Shapes',

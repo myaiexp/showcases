@@ -7,7 +7,7 @@ export default defineMeta({
   title: 'Temperature Anomaly',
   summary:
     'One area series of yearly anomalies, coloured by a style segment: segmentation on the y axis with a segment that stops at 0 fills cool years blue, and the series fill and stroke colour the warm ones red. A smooth line series draws the ten-year mean over it.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['area', 'segmentation', 'segments', 'interpolation', 'smooth', 'crossLines'],
   docs: [
     `${D}/style-segments/index.mdoc`,

@@ -35,7 +35,7 @@ export function renderExample(
         notFound(root, 'No such example.');
         return;
       }
-      const stage = h('div', { class: 'sc-stage sc-stage-full' });
+      const stage = h('div', { class: ex.kind === 'showcase' ? 'sc-stage sc-stage-full sc-stage-showcase' : 'sc-stage sc-stage-full' });
       const sources = h('div', { class: 'sources' });
       root.replaceChildren(
         h('a', { class: 'sc-back', href: formatRoute({ view: 'package', pkg: pkg.slug }) }, `← ${pkg.name}`),
@@ -70,7 +70,7 @@ function header(ex: ExampleEntry): HTMLElement {
     h(
       'p',
       { class: 'sc-tags' },
-      h('span', { class: 'tag sc-tag' }, ex.section),
+      h('span', { class: 'tag sc-tag' }, ex.kind === 'showcase' ? 'Showcase' : `Reference · ${ex.section}`),
       ...ex.tags.map((t) => h('span', { class: 'tag sc-tag sc-tag-quiet' }, t)),
       ex.provenance === 'legacy'
         ? h(

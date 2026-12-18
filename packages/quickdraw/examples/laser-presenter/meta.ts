@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Laser Presenter',
   summary:
     'A scripted presenter talks through a planning board with the laser tool, underlining and circling each step. The glowing trails fade on their own and never enter the store or its undo history.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ["setTool('laser')", 'getScribbles', 'fitContent', 'store.size'],
   docs: [
     'repo/README.md',

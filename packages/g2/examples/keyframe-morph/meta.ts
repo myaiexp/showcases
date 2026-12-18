@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Bars that become a scatter plot',
   summary:
     'A timingKeyframe that morphs a bar chart of mean weight by gender into a scatter of every person, and back. key on the bars and groupKey on the points tell G2 which bar splits into which points.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['timingKeyframe', 'key', 'groupKey', 'groupX', 'direction', 'iterationCount'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

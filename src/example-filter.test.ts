@@ -6,6 +6,7 @@ import type { ExampleEntry } from './registry.ts';
 const ex = (slug: string, section: string, title: string, tags: string[], summary = ''): ExampleEntry => ({
   pkg: 'p',
   slug,
+  kind: 'reference',
   section,
   title,
   summary,

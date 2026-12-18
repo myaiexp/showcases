@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Procedural Sea',
   summary:
     'A seascape with no textures at all: a two-band Gradient sky, layered NoiseSimplex2D clouds added on top, and soft-edged NoiseCell2D water whose offsets drift with the wind.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['add.gradient', 'bands', 'add.noisesimplex2d', 'noiseFlow', 'noiseWarpAmount', 'add.noisecell2d', 'noiseMode', 'noiseOffset'],
   docs: [
     'repo/skills/v4-new-features/SKILL.md',

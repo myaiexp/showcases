@@ -11,8 +11,8 @@ import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
-/** `/packages/<pkg>/examples/<ex>/meta.ts` → `<pkg>`. */
-const META = /\/packages\/([^/]+)\/examples\/[^/]+\/meta\.ts$/;
+/** `/packages/<pkg>/examples/<ex>/meta.ts` (or `showcase.ts`) → `<pkg>`. */
+const META = /\/packages\/([^/]+)\/examples\/[^/]+\/(?:meta|showcase)\.ts$/;
 
 /**
  * Pizzicato replaces AudioNode.prototype.connect page-wide when it loads, dropping

@@ -7,7 +7,7 @@ export default defineMeta({
   title: 'Live Server Telemetry',
   summary:
     'A rolling window of server samples on a time axis: every 50 ms, applyTransaction removes the oldest record by reference and adds a new one, so only the change is processed. A y-axis style segment turns the CPU line red above 80%.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['applyTransaction', 'remove', 'add', 'segmentation', 'time axis', 'area', 'line'],
   docs: [
     `${D}/high-frequency-data/index.mdoc`,

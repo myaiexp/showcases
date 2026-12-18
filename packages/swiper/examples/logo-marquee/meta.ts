@@ -5,7 +5,7 @@ export default defineMeta({
   title: "Logo Marquee",
   summary:
     "A never-ending strip of client names: loop recycles the slides, autoplay with delay 0 starts each transition as the last ends, and a long speed with a linear timing function keeps the pace steady.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["loop", "autoplay", "delay", "reverseDirection", "pauseOnMouseEnter", "freeMode", "slidesPerView", "speed"],
   docs: [
     "repo/src/types/options.ts",
