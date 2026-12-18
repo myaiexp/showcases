@@ -1,0 +1,187 @@
+/* Card Deck: styles, all nested under this example's own selector */
+[data-example='animejs/card-deck'] {
+  .stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: #efe6d2;
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    background:
+      radial-gradient(60% 70% at 50% 42%, #1b2246 0%, rgba(27, 34, 70, 0) 70%),
+      radial-gradient(1px 1px at 12% 22%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 82% 14%, #fff8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 68% 78%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 24% 84%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 58%, #fff6 50%, transparent 51%),
+      #090c1c;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .bar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 400;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    font: 600 10px/1 system-ui, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #a7a2c2;
+    pointer-events: none;
+  }
+
+  .deck {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding-top: 18px;
+  }
+
+  .slot {
+    position: absolute;
+    left: calc(50% - var(--cw) / 2);
+    top: calc(50% - var(--ch) / 2 + 6px);
+    width: var(--cw);
+    height: var(--ch);
+    font-size: var(--fs);
+    will-change: transform;
+  }
+
+  .lift,
+  .card {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.1em 1.1em 1em;
+    border-radius: 1.3em;
+    border: 1px solid hsl(var(--h) 55% 72% / 0.4);
+    background:
+      radial-gradient(130% 70% at 50% 0%, hsl(var(--h) 50% 26%), transparent 70%),
+      linear-gradient(170deg, hsl(var(--h) 45% 15%), hsl(calc(var(--h) + 36) 55% 7%));
+    box-shadow:
+      0 1.6em 3em -1em #000c,
+      inset 0 0 0 0.35em hsl(var(--h) 40% 8% / 0.55),
+      inset 0 0 0 calc(0.35em + 1px) hsl(var(--h) 60% 75% / 0.16);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    font: 600 0.62em/1 system-ui, sans-serif;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: hsl(var(--h) 60% 80% / 0.85);
+  }
+
+  .art {
+    flex: 1;
+    min-height: 0;
+    margin: 0.8em 0 0.8em;
+    overflow: hidden;
+    border-radius: 0.7em;
+    background: hsl(var(--h) 60% 5%);
+    box-shadow: inset 0 0 0 1px hsl(var(--h) 60% 75% / 0.22);
+  }
+
+  .art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .grid {
+    fill: none;
+    stroke: hsl(var(--h) 50% 80%);
+    stroke-opacity: 0.12;
+    stroke-width: 0.5;
+  }
+
+  .grid .ecl {
+    stroke-dasharray: 2 3;
+    stroke-opacity: 0.3;
+  }
+
+  .ln {
+    fill: none;
+    stroke: hsl(var(--h) 90% 82%);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    stroke-opacity: 0.85;
+  }
+
+  .core {
+    fill: #fffdf4;
+  }
+
+  .greek {
+    fill: hsl(var(--h) 70% 85%);
+    font: italic 8px Georgia, serif;
+    opacity: 0.8;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 1.55em;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-align: center;
+    color: #fbf3df;
+  }
+
+  .latin {
+    margin: 0.35em 0 0.8em;
+    font-size: 0.78em;
+    font-style: italic;
+    text-align: center;
+    color: hsl(var(--h) 55% 78% / 0.8);
+  }
+
+  .facts {
+    display: flex;
+    margin: 0;
+    padding-top: 0.7em;
+    border-top: 1px solid hsl(var(--h) 60% 75% / 0.2);
+    font-family: system-ui, sans-serif;
+  }
+
+  .facts div {
+    flex: 1;
+    text-align: center;
+  }
+
+  .facts dt {
+    font-size: 0.5em;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: hsl(var(--h) 30% 70% / 0.7);
+  }
+
+  .facts dd {
+    margin: 0.3em 0 0;
+    font-size: 0.7em;
+    color: #efe6d2;
+  }
+
+  .compact .facts,
+  .compact .latin {
+    display: none;
+  }
+
+  .compact .name {
+    margin-top: 0.1em;
+    font-size: 1.35em;
+  }
+}

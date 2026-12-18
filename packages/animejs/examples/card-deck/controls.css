@@ -1,0 +1,170 @@
+/* Card Deck: stamps, empty state and the button row */
+[data-example='animejs/card-deck'] {
+  .stamp {
+    position: absolute;
+    top: 3.2em;
+    padding: 0.15em 0.55em;
+    border: 0.18em solid currentColor;
+    border-radius: 0.4em;
+    font: 800 1.6em/1.1 system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: #0a0d1fb0;
+    pointer-events: none;
+  }
+
+  .stamp.keep {
+    left: 0.7em;
+    color: #f3cd6b;
+  }
+
+  .stamp.pass {
+    right: 0.7em;
+    color: #ff7d86;
+  }
+
+  .empty {
+    position: absolute;
+    inset: 0 0 auto;
+    top: 38%;
+    z-index: 300;
+    opacity: 0;
+    text-align: center;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  .empty h4 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: #fbf3df;
+  }
+
+  .empty p {
+    margin: 0.4rem 0 1.2rem;
+    font: 0.8rem system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    color: #a7a2c2;
+  }
+
+  .is-preview .empty h4 {
+    font-size: 1.2rem;
+  }
+
+  .is-empty .empty .shuffle {
+    pointer-events: auto;
+  }
+
+  .shuffle {
+    padding: 0.8rem 1.6rem;
+    border: 1px solid #f3cd6b;
+    border-radius: 999px;
+    font: 700 0.75rem system-ui, sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f3cd6b;
+    background: #f3cd6b14;
+    cursor: pointer;
+  }
+
+  .shuffle:hover {
+    background: #f3cd6b33;
+  }
+
+  .controls {
+    position: relative;
+    z-index: 400;
+    display: flex;
+    flex: none;
+    gap: 1.4rem;
+    align-items: center;
+    justify-content: center;
+    height: 92px;
+    padding-bottom: 8px;
+  }
+
+  .btn {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+    border: 1.5px solid var(--c);
+    border-radius: 50%;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 10%, #0b0f24);
+    cursor: pointer;
+    transition:
+      transform 0.15s,
+      background 0.2s,
+      opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .btn svg {
+    width: 46%;
+    height: 46%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .btn.keep svg {
+    fill: currentColor;
+    fill-opacity: 0.2;
+    stroke-width: 1.6;
+  }
+
+  .btn.pass {
+    --c: #ff7d86;
+  }
+
+  .btn.keep {
+    --c: #f3cd6b;
+  }
+
+  .btn.undo {
+    --c: #a7a2c2;
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: scale(1.1);
+    background: color-mix(in srgb, var(--c) 24%, #0b0f24);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .btn:focus-visible,
+  .shuffle:focus-visible {
+    outline: 2px solid #fbf3df;
+    outline-offset: 3px;
+  }
+
+  .is-preview .card {
+    pointer-events: none;
+  }
+
+  .is-preview .bar {
+    padding: 9px 12px;
+  }
+}

@@ -34,6 +34,18 @@ network request and plays no sound, the CSS is one block under `[data-example]`,
 no `@keyframes`, and each file is ≤300 lines with a header line. A showcase may span several
 files (scene, data, input) with `main.ts` the readable entry. All of them are shown as source.
 
+A showcase runs for minutes and reacts to input, so its bookkeeping must not grow:
+
+- **Don't let a long-lived scope collect per-input animations.** A scope keeps everything
+  created inside it until `revert()`. Run transient animations outside it and track them.
+- **A tracked set must drop cancelled animations as well as completed ones.** In anime.js
+  (and many engines) an animation that a later one fully overrides is cancelled. Its
+  `onComplete` never fires and its `then` never resolves, so pruning only on completion
+  leaks one entry per overlap. Prune on `a.completed || a.cancelled` each time you track,
+  or keep one handle per channel and cancel it before starting the next.
+- **Keys belong to the piece.** Listen on a focusable root (`tabindex="0"`, focused on
+  click), never on `document`.
+
 Purity holds too (CLAUDE.md § Purity rule): the builder reads `packages/<pkg>/docs/` and
 `node_modules/<npm>/` only, never community examples or the official demo gallery. Original
 means original.

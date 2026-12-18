@@ -12,6 +12,8 @@ export default definePackage({
   docsUrl: 'https://animejs.com/documentation/',
   repo: 'https://github.com/juliangarnier/anime',
   added: '2026-11-13',
+  // The showcases open the page, strongest first.
+  lead: ['isometric-city', 'card-deck', 'tower-stacker', 'kinetic-title-sequence'],
   // The official docs' chapter order (animejs.com/documentation sidebar).
   sections: [
     'Getting started',
