@@ -4,6 +4,12 @@ import { expect, it } from 'vitest';
 import { DEFAULT_STATE, createPlate } from '../packages/paper-js/examples/guilloche-note/plate.ts';
 import { engrave, pendingHeroes } from '../packages/paper-js/examples/guilloche-note/rosette.ts';
 
+/** Item's internal bounds getters that take a matrix, as View#draw uses them for buffered groups. */
+interface Bounded {
+  getPreviewBounds(matrix: paper.Matrix): paper.Rectangle;
+  getStrokeBounds(matrix: paper.Matrix): paper.Rectangle;
+}
+
 function time<T>(fn: () => T): [T, number] {
   const t = performance.now();
   const out = fn();
@@ -70,8 +76,11 @@ it('keeps its rosettes drawn after engraving: lines intact, buffer bounds on the
       // The view draws a buffered group into a canvas placed by getPreviewBounds(viewMatrix): it must match the stroke bounds.
       for (const hero of pendingHeroes(spin)) engrave(hero, 0.7);
       const m = frame.globalMatrix;
-      const preview = frame.getPreviewBounds(m);
-      const stroke = frame.getStrokeBounds(m);
+      // The matrix-taking forms are Paper internals (untyped); the public previewBounds would not apply the
+      // view matrix the way the buffered draw does, and that double application is what this test guards.
+      const bounded = frame as unknown as Bounded;
+      const preview = bounded.getPreviewBounds(m);
+      const stroke = bounded.getStrokeBounds(m);
       expect(spin.children.length).toBe(lines);
       expect(spin.children.reduce((n, c) => n + (c as paper.Path).length, 0)).toBeGreaterThan(length * 0.9);
       expect(preview.center.getDistance(stroke.center)).toBeLessThan(stroke.width * 0.05);
