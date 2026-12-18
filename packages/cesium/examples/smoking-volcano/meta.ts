@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A smoking volcano',
   summary:
     'A cone with a crater computed as terrain, a smoke plume from a cone emitter drifting on a wind applied in updateCallback, and ember bursts falling back to the slopes, all in the summit’s east-north-up frame.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['ParticleSystem', 'ConeEmitter', 'SphereEmitter', 'ParticleBurst', 'updateCallback', 'Transforms.eastNorthUpToFixedFrame', 'Camera.lookAt', 'CustomHeightmapTerrainProvider', 'createElevationBandMaterial'],
   docs: [
     'repo/packages/engine/Source/Scene/ParticleSystem.js',

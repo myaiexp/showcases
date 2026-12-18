@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://charmingjs.org/get-started',
   repo: 'https://github.com/charming-art/charming',
   added: '2026-11-29',
-  // The Showcase opens on what the three renderers can do at full stretch.
+  // The Highlights open on what the three renderers can do at full stretch.
   lead: [
     'ten-thousand-gpu-circles',
     'ascii-fire',
@@ -29,10 +29,10 @@ export default definePackage({
     'rainbow-figlet-banner',
     'particle-fountain',
   ],
-  // Showcase first, then the API index's order: Charming Core (flow, shape, process, transform,
+  // Highlights first, then the API index's order: Charming Core (flow, shape, process, transform,
   // scale, WebGL), Terminal, DOM, Canvas, Path, Pretext, Vector, Noise.
   sections: [
-    'Showcase',
+    'Highlights',
     'Flow',
     'Shape',
     'Process',

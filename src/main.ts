@@ -1,6 +1,7 @@
 // App entry: routes the hash to the home, package or example view
 
 import './styles/app.css';
+import './styles/tiers.css';
 import { findPackage } from './registry.ts';
 import { onRouteChange } from './router.ts';
 import { renderExample } from './views/example.ts';

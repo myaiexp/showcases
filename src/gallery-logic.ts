@@ -5,7 +5,8 @@ import type { PackageEntry } from './registry.ts';
 export const SORTS = {
   newest: 'Newest',
   name: 'Name',
-  examples: 'Most examples',
+  showcases: 'Most showcases',
+  examples: 'Most reference examples',
 } as const;
 export type SortKey = keyof typeof SORTS;
 
@@ -32,6 +33,8 @@ export function sortPackages(list: readonly PackageEntry[], key: SortKey): Packa
       return out.sort((a, b) => b.added.localeCompare(a.added) || byName(a, b));
     case 'name':
       return out.sort(byName);
+    case 'showcases':
+      return out.sort((a, b) => b.showcaseCount - a.showcaseCount || b.exampleCount - a.exampleCount || byName(a, b));
     case 'examples':
       return out.sort((a, b) => b.exampleCount - a.exampleCount || byName(a, b));
   }

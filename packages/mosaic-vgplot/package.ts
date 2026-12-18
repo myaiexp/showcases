@@ -29,7 +29,7 @@ export default definePackage({
   // The guide's order (docs/.vitepress/config.js): Core, SQL, Inputs, vgplot (plots and
   // attributes, marks, interactors, legends, layout), then the declarative spec.
   sections: [
-    'Showcase',
+    'Highlights',
     'Core: Params',
     'Core: Selections',
     'Core: Coordinator & clients',

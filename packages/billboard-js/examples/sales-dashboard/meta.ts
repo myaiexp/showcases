@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Sales Dashboard',
   summary:
     'One chart, three kinds of series: online and retail revenue stack into bars, the margin is a line on a second y axis, with a target grid line and a shaded Q4 region. Switching the year animates the bars and line to the new numbers.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['data.types', 'data.groups', 'data.axes', 'axis.y2', 'grid.y.lines', 'regions', 'data.labels.format', 'load'],
   docs: [
     'repo/src/config/Options/data/data.ts',

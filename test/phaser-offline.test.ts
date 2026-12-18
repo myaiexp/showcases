@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { metaFileOf } from './meta-file.ts';
 import { exampleSources } from './example-sources.ts';
 
 const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -31,7 +32,7 @@ const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'))
 const examples = exampleSources('phaser');
 const mains = examples.filter(([n]) => n.endsWith('/main.ts'));
 const metaOf = (name: string): string =>
-  readFileSync(join(pkgDir, 'examples', name.split('/')[0]!, 'meta.ts'), 'utf8');
+  readFileSync(metaFileOf(join(pkgDir, 'examples', name.split('/')[0]!)).path, 'utf8');
 
 /** A quoted asset path such as 'hero.png' or "map.json" that is not a data: URL. */
 const ASSET_FILE =

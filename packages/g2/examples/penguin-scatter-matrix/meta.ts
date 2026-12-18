@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Penguin measurements as a scatter matrix',
   summary:
     'Four penguin measurements plotted against each other with repeatMatrix: one encode list makes a grid of scatter plots, one for every pair of fields, coloured by species.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['repeatMatrix', 'position', 'point', 'species'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

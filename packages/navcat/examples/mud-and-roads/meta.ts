@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Roads, mud and water',
   summary:
     'Areas painted with markBoxArea and markConvexPolyArea before regions are built, then two QueryFilters price them: the orange walker keeps to the cheap road and its bridge, the cyan wader goes straight through mud and river.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['markBoxArea', 'markConvexPolyArea', 'QueryFilter', 'getCost', 'passFilter', 'getNodeByRef', 'findPath'],
   docs: [
     'repo/README.md',

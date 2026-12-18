@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Shape Zoo',
   summary:
     'Every geo kind in every fill: rectangle to cloud, none, semi, solid and pattern. The whole zoo cycles through the four dash styles with setStyle on a selection, and the hand-drawn style re-seeds its wobble from fresh ids.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['GEO_IDS', 'FILL_IDS', 'DASH_IDS', 'selectAll', 'setStyle', 'geo'],
   docs: [
     'repo/apps/docs/content/headless.mdx',

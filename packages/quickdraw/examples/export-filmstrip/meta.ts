@@ -5,7 +5,7 @@ export default defineMeta({
   title: "Export Filmstrip",
   summary:
     "A scripted hand draws a small scene stroke by stroke, and every second stroke exportImage captures the board into a growing filmstrip of PNG frames.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["exportImage", "scale", "margin", "setTool"],
   docs: [
     "repo/apps/docs/content/export-images.mdx",

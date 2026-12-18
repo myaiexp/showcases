@@ -5,7 +5,7 @@ export default defineMeta({
   title: "Photo Viewer",
   summary:
     "A gallery with a filmstrip: a free-mode thumbnail slider is passed to the main slider's thumbs option, so clicking a thumbnail or swiping the picture keeps both in step.",
-  section: "Showcase",
+  section: "Highlights",
   tags: ["thumbs", "thumbs.swiper", "autoScrollOffset", "slideThumbActiveClass", "freeMode", "watchSlidesProgress", "navigation"],
   docs: [
     "repo/src/modules/thumbs/thumbs.ts",

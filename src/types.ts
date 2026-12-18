@@ -75,6 +75,30 @@ export type Provenance =
   /** Migrated from the original single-page showcases, which predate the docs-only rule. */
   | 'legacy';
 
+/**
+ * What an example is. A showcase (`showcase.ts`) is an original piece composing the library's
+ * features and is a package's primary content. A reference example (`meta.ts`) is a port of
+ * one docs feature, shown beneath the showcases.
+ */
+export type ExampleKind = 'showcase' | 'reference';
+
+/** The section every showcase is listed under; no package may use it as a docs section. */
+export const SHOWCASES = 'Showcases';
+
+/** `showcase.ts`: a showcase's metadata. Always pure, and spans docs sections, so it has neither. */
+export interface ShowcaseMeta {
+  title: string;
+  /** One or two sentences: what the piece is. */
+  summary: string;
+  /** The library APIs it composes; the package page's search matches them. */
+  tags: readonly string[];
+  /** Vendored docs files whose APIs it uses, as paths in docs/MANIFEST.json. Never empty. */
+  docs: readonly string[];
+  added: IsoDate;
+  /** Makes sound and has no silent preview: cards never mount it, only the example view does. */
+  audio?: boolean;
+}
+
 export interface ExampleMeta {
   title: string;
   /** One or two sentences: what the example shows. */
@@ -146,4 +170,5 @@ export interface DocsSourceFile {
 // definition site, with no `satisfies` boilerplate in hundreds of files.
 export const definePackage = (def: PackageDef): PackageDef => def;
 export const defineMeta = (meta: ExampleMeta): ExampleMeta => meta;
+export const defineShowcase = (meta: ShowcaseMeta): ShowcaseMeta => meta;
 export const defineComparison = (def: ComparisonDef): ComparisonDef => def;

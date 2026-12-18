@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// PreviewHost: settle delay, one mount at a time, mount timeout, delayed unmount, benching
+// PreviewHost: settle delay, one mount at a time, mount timeout, delayed unmount, benching, scoped clear
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Cleanup, Mount } from '../types.ts';
@@ -218,5 +218,24 @@ describe('PreviewHost', () => {
     host.dispose();
     await frames(3);
     expect(rafs.size).toBe(0);
+  });
+
+  it('clear(within) forgets only the cards inside it; the others keep playing', async () => {
+    const grid = document.createElement('div');
+    const showcase = card();
+    const reference = card();
+    grid.append(reference.stage);
+    host.observe(showcase.stage, 'p/showcase', showcase.load);
+    host.observe(reference.stage, 'p/reference', reference.load);
+    view(showcase.stage, true);
+    view(reference.stage, true);
+    await wait(200);
+    await frames(3);
+    expect([showcase.mounts, reference.mounts]).toEqual([1, 1]);
+
+    host.clear(grid);
+    expect([showcase.cleanups, reference.cleanups]).toEqual([0, 1]);
+    expect([...FakeObserver.current!.observed]).toEqual([showcase.stage]);
+    expect(live(showcase.stage)).toBe(1);
   });
 });

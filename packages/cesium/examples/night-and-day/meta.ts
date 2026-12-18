@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Day, night and the sun',
   summary:
     'An hour of simulated time per second: the clock moves the sun, the globe is lit from it, and the night side’s imagery fades with nightAlpha.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Globe.enableLighting', 'dynamicAtmosphereLightingFromSun', 'Clock.multiplier', 'ImageryLayer.nightAlpha'],
   docs: [
     'repo/packages/engine/Source/Scene/Globe.js',

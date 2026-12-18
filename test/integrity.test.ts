@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES } from '../src/types.ts';
+import { CATEGORIES, SHOWCASES } from '../src/types.ts';
 import { isScopedCss, loadPackage, packageSlugs, sourceUrls } from './tree.ts';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
@@ -20,6 +20,10 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     expect(def.added).toMatch(DATE);
     expect(def.sections.length).toBeGreaterThan(0);
     expect(new Set(def.sections).size).toBe(def.sections.length);
+  });
+
+  it('keeps "Showcase" out of its docs sections: showcases are their own kind (showcase.ts)', () => {
+    for (const s of def.sections) expect(s.toLowerCase(), `section "${s}"`).not.toMatch(/^showcases?$/);
   });
 
   it('names its npm package, or the install line of a package not on npm (one of the two)', () => {
@@ -51,7 +55,13 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     expect(meta.title.trim()).not.toBe('');
     expect(meta.summary.trim()).not.toBe('');
     expect(meta.added).toMatch(DATE);
-    expect(def.sections, `section "${meta.section}"`).toContain(meta.section);
+    if (ex.kind === 'showcase') {
+      expect(meta.section).toBe(SHOWCASES);
+      expect(Object.keys(ex.raw), 'showcase.ts has no section or provenance').not.toContain('section');
+      expect(Object.keys(ex.raw)).not.toContain('provenance');
+    } else {
+      expect(def.sections, `section "${meta.section}"`).toContain(meta.section);
+    }
     if (meta.provenance === 'pure') expect(meta.docs.length).toBeGreaterThan(0);
     for (const ref of meta.docs) {
       expect(Object.keys(pkg.manifest.files), `docs ref ${ref}`).toContain(ref);

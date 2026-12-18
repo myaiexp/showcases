@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Release Month',
   summary:
     'A crowded release calendar: four teams as event sources with their own colours, dayMaxEvents keeping each day to what fits with a “+N more” popover for the rest, and eventOrder putting high-priority items on top. Checkboxes add and remove whole sources.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'eventSources',
     'dayMaxEvents',

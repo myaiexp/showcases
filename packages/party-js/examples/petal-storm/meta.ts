@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Petal storm',
   summary:
     'Bézier petals stream in from a strip along the left edge, tumbling in 3D. drag() with a low edge ratio turns their fall into side-to-side gliding, a custom gust behavior pushes them across on a slow wave, and soft lighting shades each turn. The slider sets the edge ratio.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['drag edgeRatio', 'path shape', 'Path2D', 'Behavior', 'gradient', 'createLighting', 'emitFrom rect', 'end'],
   docs: [
     'repo/docs/src/content/docs/concepts/behaviors.mdx',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Words on a wave',
   summary:
     'Three lines of PathText ride smoothed sine waves that move every frame; startOffset slides the words along each path, alignment picks which part of the letters sits on it, and every letter takes its own colour through its TextRange style.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['PathText', 'startOffset', 'alignment', 'letters', 'TextRange', 'smooth'],
   docs: [
     'repo/content/08-Reference/PathText/class.txt',

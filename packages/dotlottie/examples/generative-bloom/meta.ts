@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Generative bloom written in code',
   summary:
     'No file at all: a seed picks petal count, palette and proportions, and the code writes the Lottie JSON (a repeater of gradient petals, a ring with animated trim paths, a pulsing core). load() swaps each new flower in, and colour slots recolour it while it plays.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['data', 'load', 'setColorSlot', 'getSlotIds', 'repeater', 'trim paths', 'gradient fill', 'sid'],
   docs: [
     'pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/loading-animations-md.md',

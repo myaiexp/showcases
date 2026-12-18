@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Code Studio',
   summary:
     'A FizzBuzz program in Scratch-style zelos blocks with a category toolbox. Its code is regenerated on every edit in JavaScript, Python, Lua, Dart or PHP, and Run steps through it in a sandboxed interpreter, lighting each block as it executes.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'Blockly.inject',
     'categoryToolbox',

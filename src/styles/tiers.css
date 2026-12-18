@@ -1,0 +1,37 @@
+/* Package page tiers: showcases as the main content, reference beneath; the showcase stage */
+
+.sc-tier-head {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg-1);
+  margin: 0 0 var(--space-4);
+}
+.sc-showcases {
+  margin-bottom: var(--space-6);
+}
+.sc-reference {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-6);
+}
+.sc-reference > .sc-tier-head {
+  margin-bottom: var(--space-2);
+}
+/* A showcase card is wide and tall: the piece is the page's main content. */
+.sc-showcase-grid {
+  --card-min: 520px;
+  --stage-h: 320px;
+}
+.sc-showcase-card .sc-card-title {
+  font-size: var(--text-lg);
+}
+
+/* A showcase owns its area: no padding, and a definite height it can size itself from. */
+.sc-stage-showcase {
+  padding: 0;
+}
+.sc-stage-showcase > .sc-mount {
+  display: flex;
+  height: min(78vh, 720px);
+  min-height: 420px;
+  overflow: hidden;
+}

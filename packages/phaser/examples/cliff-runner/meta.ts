@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Cliff Runner',
   summary:
     'A runner crosses a 140-column level made from a plain array: Arcade Physics collides it with the tilemap layer, an overlap collects coins, and the camera follows inside the level bounds.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'make.tilemap',
     'addTilesetImage',

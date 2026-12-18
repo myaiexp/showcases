@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'An infection spreading through a crowd',
   summary:
     'The infection plugin as a tiny epidemic: two sick particles turn red, infect whoever drifts within reach, turn green while recovering and come back blue and catchable again.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['infection', 'infection.stages', 'infection.cure', 'infection.infections', 'Container.refresh'],
   docs: [
     'repo/markdown/Options/Plugins/Infection.md',

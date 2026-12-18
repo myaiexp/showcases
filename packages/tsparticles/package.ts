@@ -16,7 +16,7 @@ export default definePackage({
   docsUrl: 'https://particles.js.org/docs/',
   repo: 'https://github.com/tsparticles/tsparticles',
   added: '2026-12-09',
-  // The Showcase opens on what tsParticles does best, strongest first.
+  // The Highlights open on what tsParticles does best, strongest first.
   lead: [
     'silk-smoke',
     'text-mask',
@@ -30,12 +30,12 @@ export default definePackage({
     'contagion',
     'confetti-cannon',
   ],
-  // Showcase first, then the docs' own order: getting started (README, engine, Container),
+  // Highlights first, then the docs' own order: getting started (README, engine, Container),
   // the root options (Options.md), the particle options (Options/Particles), interactivity,
   // then the plugin families the repo is organised by (shapes, paths, effects, plugins),
   // the one-call bundles, presets and palettes, and Plugins.md's customisation guide last.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting Started',
     'Root Options',
     'Particles',

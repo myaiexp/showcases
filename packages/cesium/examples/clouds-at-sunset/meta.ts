@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Clouds over the ridges at sunset',
   summary:
     'A CloudCollection of cumulus clouds, each with its own scale, maximum size and slice, drifting east over computed ridges while a low evening sun lights the terrain.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['CloudCollection', 'CumulusCloud', 'CumulusCloud.slice', 'CumulusCloud.maximumSize', 'Globe.enableLighting', 'Camera.lookAt'],
   docs: [
     'repo/packages/engine/Source/Scene/CloudCollection.js',

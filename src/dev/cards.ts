@@ -3,6 +3,7 @@
 // The gallery's PreviewHost lowers its live cap when frames are slow, which on a headless
 // VPS browser (SwiftShader) leaves cards blank that mount fine. This page has no governor:
 // it mounts every chosen example with `preview: true`, one at a time, into a 280x200 box
+// (560x320 for a showcase, its gallery size)
 // and keeps them all live for a screenshot, or at most `&keep=N` of them (older cards are
 // cleaned up first, so a heavy gallery fits the browser). Results are on the page and on
 // `window.__cards` (`await __cards.done`, then `await __cards.unmount()` for cleanups), with
@@ -10,6 +11,7 @@
 // reads them from there.
 
 import '../styles/app.css';
+import '../styles/tiers.css';
 import { findPackage, loadExamples, loadMount } from '../registry.ts';
 import { h } from '../ui/dom.ts';
 import { CardErrors } from './card-errors.ts';
@@ -128,7 +130,8 @@ async function run(): Promise<CardResult[]> {
     release(live.makeRoom());
     const stage = h('div', { class: 'sc-stage' });
     const label = h('div', { class: 'sc-dev-label' }, `${slug} …`);
-    grid.append(h('div', { class: 'sc-example-card sc-dev-card', 'data-slug': slug }, stage, label));
+    const wide = bySlug.get(slug)?.kind === 'showcase' ? ' sc-dev-card-showcase' : '';
+    grid.append(h('div', { class: `sc-example-card sc-dev-card${wide}`, 'data-slug': slug }, stage, label));
     const el = h('div', { class: 'sc-mount' });
     el.dataset['example'] = `${pkg.slug}/${slug}`;
     stage.append(el);

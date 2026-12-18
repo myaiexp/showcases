@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Flight delay density',
   summary:
     'All 231,083 flights as a smoothed heatmap of arrival delay against departure hour, and a distance histogram. A 2D brush on the heatmap and a 1D brush on the histogram cross-filter each other.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['heatmap', 'density', 'bandwidth', 'intervalXY', 'intervalX', 'Selection.crossfilter', 'colorScale', 'bin'],
   docs: [
     'repo/docs/vgplot/index.md',

@@ -20,6 +20,7 @@
     "vendor-docs": "node scripts/vendor-docs.ts",
     "new-package": "node scripts/new-package.ts",
     "new-example": "node scripts/new-example.ts",
+    "new-showcase": "node scripts/new-example.ts --showcase",
     "raylib-build": "node scripts/raylib/build.ts",
     "cards:snapshot": "node scripts/dev/cards-snapshot.ts",
     "cards:compare": "node scripts/dev/cards-compare.ts"

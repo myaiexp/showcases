@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { metaFileOf } from './meta-file.ts';
 import { exampleSources } from './example-sources.ts';
 
 const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -31,7 +32,7 @@ const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'))
   .map((f) => [`shared/${f}`, readFileSync(join(pkgDir, 'shared', f), 'utf8')]);
 const examples = exampleSources('melonjs');
 const slugs = readdirSync(join(pkgDir, 'examples')).filter((s) => !s.startsWith('.'));
-const meta = (slug: string): string => readFileSync(join(pkgDir, 'examples', slug, 'meta.ts'), 'utf8');
+const meta = (slug: string): string => readFileSync(metaFileOf(join(pkgDir, 'examples', slug)).path, 'utf8');
 /** Every .ts file of one example, joined, comments removed. */
 const exampleCode = (slug: string): string =>
   examples

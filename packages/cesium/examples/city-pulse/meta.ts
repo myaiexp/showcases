@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A city pulsing with light',
   summary:
     'Hundreds of box towers batched into one Primitive, each an instance with its own id; a wave rewrites their per-instance colour every frame and the built-in bloom stage turns the bright ones into glow.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Primitive', 'GeometryInstance', 'BoxGeometry.fromDimensions', 'getGeometryInstanceAttributes', 'ColorGeometryInstanceAttribute', 'PerInstanceColorAppearance', 'PostProcessStageCollection.bloom'],
   docs: [
     'repo/packages/engine/Source/Scene/Primitive.js',

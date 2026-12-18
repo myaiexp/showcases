@@ -28,10 +28,10 @@ export default definePackage({
     'export-filmstrip',
     'minimap',
   ],
-  // Showcase first, then the docs' sidebar order (apps/docs/content/_meta.js) without the
+  // Highlights first, then the docs' sidebar order (apps/docs/content/_meta.js) without the
   // React and React Native pages, then the engine exports the type declarations document.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting started',
     'Plain JavaScript',
     'Persistence',

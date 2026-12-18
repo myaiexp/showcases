@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Marker timeline',
   summary:
     'An animation authored with three named markers (bird, explosion, feather). markers() lays them out as a strip, setMarker() makes one the playback segment, and the frame event moves the playhead. Left alone, it plays each marker in turn on every loop.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['markers', 'setMarker', 'marker', 'segment', 'resetSegment', 'frame event', 'loop event'],
   docs: [
     'pages/docs-lottiefiles-com/en/runtimes/distributions/js/v0-x/core-concepts/playback-control-md.md',

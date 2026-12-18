@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Stock Explorer',
   summary:
     'Four months of candlesticks with a subchart drawn as bars, which for candlestick data shows the volume; dragging its brush picks the window the main chart shows.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['candlestick', 'candlestick.color.down', 'subchart', 'subchart.type', 'subchart.init.range', 'subchart.onbrush', 'timeseries'],
   docs: [
     'repo/src/config/Options/shape/candlestick.ts',

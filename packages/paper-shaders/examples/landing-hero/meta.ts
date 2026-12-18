@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Landing page hero',
   summary:
     'What the README pitches: a shader as a website background. A headline, lede and button are ordinary children of the element ShaderMount fills, so they sit on top of a slow mesh gradient with a little grain, fitted with cover to the wide box.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['ShaderMount', 'meshGradientFragmentShader', 'fit', 'u_grainOverlay', 'u_grainMixer', 'background'],
   docs: [
     'repo/README.md',

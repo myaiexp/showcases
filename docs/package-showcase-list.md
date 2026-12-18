@@ -30,6 +30,41 @@ plain TypeScript are ranked; React-, Vue- and Svelte-only packages are listed at
 When a package's pure gallery ships, mark it `✅ built`. Packages with a `legacy` port in
 the gallery today are marked *(legacy in gallery)*.
 
+## Showcases
+
+Showcases are each package's primary content ([showcases.md](showcases.md)), so every
+built package gets a set after its reference gallery. Built packages ranked for that work,
+2026-12-18: first the ones whose reference gallery undersells them most, animation or not.
+Mark an entry `✅ showcases` when its first set ships (about twelve pieces for a rich
+library, fewer for a narrow one).
+
+| # | Package | Why it has showcase headroom |
+|---|---|---|
+| 1 | anime.js | Timeline, stagger, draggable, layout, scroll, text and SVG modules compose into whole pieces, and the reference shows them one call at a time |
+| 2 | GSAP | Timelines, ScrollTrigger, Flip, SplitText and MorphSVG together make sequences no single docs page shows |
+| 3 | Three.js | Scenes, materials, post and interaction add up to worlds; reference cards show one class each |
+| 4 | Pretext | Text that reflows around moving shapes, editorial layouts, generative typography |
+| 5 | Tone.js | Playable instruments and generative music with live visuals (a silent preview card) |
+| 6 | Paper.js | Generative vector art, path boolean play, interactive drawing tools |
+| 7 | d3 | Explorable explanations: interactive data stories rather than one chart type each |
+| 8 | Motion | Gesture-driven UI, springs and layout animation as whole product interfaces |
+| 9 | Phaser | Small complete games |
+| 10 | Pts | Generative and interactive geometry pieces |
+| 11 | css-doodle | Generative pattern posters and animated wallpapers |
+| 12 | textmode.js | ASCII scenes, games and type-driven demos |
+| 13 | deck.gl | Data cities and flows: layered map stories |
+| 14 | postprocessing | Filmic looks on whole scenes: a pipeline, not one effect each |
+| 15 | TSL Textures | Procedural material worlds |
+| 16 | Babylon.js | Interactive 3D scenes with physics and GUI |
+| 17 | opentype.js | Type tools: glyph inspectors, variable-font play, path-art lettering |
+| 18 | crashcat | Physics toys and contraptions |
+| 19 | Vizzu | Animated data stories that morph between chart types |
+| 20 | Zdog | Pseudo-3D illustrated characters and scenes |
+| 21 | CesiumJS | Flights and globe-scale stories |
+| 22 | raylib | Small complete games in C |
+| 23 | Leafer UI | Design-tool style editors |
+| 24 | cosmos.gl / sigma | Large live graphs you can explore |
+
 ## Pinned
 
 | # | Package | Vis | Line since | Docs | ~Ex | Note |

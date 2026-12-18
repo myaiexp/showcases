@@ -1,28 +1,32 @@
-// Scaffolds packages/<pkg>/examples/<slug>/ with meta, mount and scoped CSS
-// Usage: pnpm new-example <pkg> <slug> "<Title>" "<Section>"
+// Scaffolds packages/<pkg>/examples/<slug>/ with metadata, mount and scoped CSS
+// Usage: pnpm new-example <pkg> <slug> "<Title>" "<Section>"   (a reference example, meta.ts)
+//        pnpm new-showcase <pkg> <slug> "<Title>"               (a showcase, showcase.ts)
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-function main(): void {
-  const [pkg, slug, title, section] = process.argv.slice(2);
-  if (!pkg || !slug || !title || !section) {
-    throw new Error('usage: pnpm new-example <pkg> <slug> "<Title>" "<Section>"');
-  }
-  for (const s of [pkg, slug]) {
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(s)) throw new Error(`slugs must be kebab-case: ${s}`);
-  }
-  if (/[\n\r]|\*\//.test(title)) throw new Error('title must be one line without */');
-  const quoted = JSON.stringify(title);
-  const pkgDir = join(import.meta.dirname, '..', 'packages', pkg);
-  if (!existsSync(join(pkgDir, 'package.ts'))) throw new Error(`no package ${pkg}: run pnpm new-package first`);
-  const dir = join(pkgDir, 'examples', slug);
-  if (existsSync(dir)) throw new Error(`${dir} already exists`);
-  mkdirSync(dir, { recursive: true });
-  rmSync(join(pkgDir, 'examples', '.gitkeep'), { force: true });
-  const today = new Date().toISOString().slice(0, 10);
+const USAGE = 'usage: pnpm new-example <pkg> <slug> "<Title>" "<Section>" | pnpm new-showcase <pkg> <slug> "<Title>"';
 
-  writeFileSync(
-    join(dir, 'meta.ts'),
+function metaFile(pkg: string, title: string, section: string | undefined, today: string): [string, string] {
+  if (section === undefined) {
+    return [
+      'showcase.ts',
+      `// ${pkg} showcase: ${title}
+import { defineShowcase } from '@/types.ts';
+
+export default defineShowcase({
+  title: ${JSON.stringify(title)},
+  summary: '',
+  // The library APIs this piece composes.
+  tags: [],
+  // The vendored docs files whose APIs it uses (keys of docs/MANIFEST.json).
+  docs: [],
+  added: '${today}',
+});
+`,
+    ];
+  }
+  return [
+    'meta.ts',
     `// ${pkg} example: ${title}
 import { defineMeta } from '@/types.ts';
 
@@ -37,7 +41,29 @@ export default defineMeta({
   added: '${today}',
 });
 `,
-  );
+  ];
+}
+
+function main(): void {
+  const args = process.argv.slice(2);
+  const showcase = args[0] === '--showcase';
+  const [pkg, slug, title, section] = showcase ? args.slice(1) : args;
+  if (!pkg || !slug || !title || showcase === Boolean(section)) throw new Error(USAGE);
+  for (const s of [pkg, slug]) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(s)) throw new Error(`slugs must be kebab-case: ${s}`);
+  }
+  if (/[\n\r]|\*\//.test(title)) throw new Error('title must be one line without */');
+  const quoted = JSON.stringify(title);
+  const pkgDir = join(import.meta.dirname, '..', 'packages', pkg);
+  if (!existsSync(join(pkgDir, 'package.ts'))) throw new Error(`no package ${pkg}: run pnpm new-package first`);
+  const dir = join(pkgDir, 'examples', slug);
+  if (existsSync(dir)) throw new Error(`${dir} already exists`);
+  mkdirSync(dir, { recursive: true });
+  rmSync(join(pkgDir, 'examples', '.gitkeep'), { force: true });
+  const today = new Date().toISOString().slice(0, 10);
+
+  const [metaName, metaText] = metaFile(pkg, title, showcase ? undefined : section, today);
+  writeFileSync(join(dir, metaName), metaText);
   writeFileSync(
     join(dir, 'main.ts'),
     `// ${title}
@@ -68,8 +94,8 @@ export default mount;
 }
 `,
   );
-  console.log(`Created packages/${pkg}/examples/${slug}/ (meta.ts, main.ts, style.css).
-Fill summary, tags and docs in meta.ts; the integrity test fails until docs names a vendored file.`);
+  console.log(`Created packages/${pkg}/examples/${slug}/ (${metaName}, main.ts, style.css).
+Fill summary, tags and docs in ${metaName}; the integrity test fails until docs names a vendored file.`);
 }
 
 try {

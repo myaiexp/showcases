@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Zooming through 40,000 points',
   summary:
     'Forty thousand seeded points in nine clusters, drawn to canvas under SVG axes. Wheel and drag zoom through them: the zoom transform rescales the x and y scales and the canvas redraws from them, while a quadtree finds the point nearest the pointer. Cards fly between clusters with zoom.transform.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['zoom', 'zoom.scaleExtent', 'zoom.translateExtent', 'zoom.extent', 'zoom.transform', 'zoomIdentity', 'transform.rescaleX', 'transform.rescaleY', 'quadtree', 'quadtree.find', 'randomNormal', 'randomLcg', 'axisBottom'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

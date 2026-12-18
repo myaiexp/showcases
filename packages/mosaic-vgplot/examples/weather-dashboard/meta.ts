@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Seattle weather dashboard',
   summary:
     'Four years of Seattle weather. Brushing the scatter plot filters the bar chart below it; clicking a bar or a legend entry filters the scatter plot, through two selections.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['dot', 'barX', 'intervalX', 'toggleY', 'highlight', 'colorLegend', 'Selection.single', 'dateMonthDay', 'Fixed'],
   docs: [
     'repo/docs/what-is-mosaic/index.md',

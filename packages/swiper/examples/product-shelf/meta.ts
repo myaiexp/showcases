@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Product Shelf',
   summary:
     "A shop row of product cards with slidesPerView 'auto': free mode keeps it gliding with momentum after a flick, the scrollbar is draggable and the mouse wheel scrolls it.",
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['freeMode', 'slidesPerView', 'spaceBetween', 'slidesOffsetBefore', 'scrollbar', 'mousewheel', 'progress'],
   docs: [
     'repo/src/pages/swiper-api.mdx',

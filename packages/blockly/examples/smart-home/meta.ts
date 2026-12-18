@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Smart Home Rules',
   summary:
     'An event-driven rules editor: trigger blocks get hats from a theme with startHats, and a custom code generator (scrub_ joins each stack) turns every rule into JSON. A simulated house runs the rules through a day, lighting each rule block as it fires.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['CodeGenerator', 'forBlock', 'scrub_', 'statementToCode', 'blockToCode', 'startHats', 'Theme.defineTheme', 'getTopBlocks', 'addChangeListener', 'highlightBlock', 'field_number', 'field_dropdown'],
   docs: [
     'repo/packages/docs/docs/codelabs/custom-generator/the-basics.mdx',

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Torchlit wall: Light2d, normal maps and specular glints',
   summary:
     'A Stage with an ambient darkness, three coloured Light2d torches wandering over a brick wall painted in code. The wall sprite has a normal map built from raw pixels with a gloss mask in its alpha, so the bricks show relief and only the brass studs glint.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Light2d', 'softness', 'lightHeight', 'Stage.ambientLight', 'ambientLightingColor', 'normalMap', 'shininess', 'createImageBitmap', 'state.change'],
   docs: [
     'repo/packages/melonjs/skills/melonjs-lighting/SKILL.md',

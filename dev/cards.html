@@ -7,9 +7,12 @@
   <title>Cards</title>
   <link rel="stylesheet" href="https://mase.fi/base.css">
   <style>
-    .sc-dev-cards { display: grid; grid-template-columns: repeat(auto-fill, 280px); gap: 12px; }
+    .sc-dev-cards { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
     .sc-dev-card { width: 280px; padding: 0; }
     .sc-dev-card .sc-stage { height: 200px; }
+    /* A showcase card is wide in the gallery (src/styles/tiers.css), so it is checked wide here. */
+    .sc-dev-card-showcase { width: 560px; }
+    .sc-dev-card-showcase .sc-stage { height: 320px; }
     .sc-dev-label { font-size: 12px; padding: 4px 6px; overflow-wrap: anywhere; }
     .sc-dev-card[data-status='EMPTY'] .sc-dev-label, .sc-dev-card[data-status='THROW'] .sc-dev-label { color: var(--danger, #f66); }
   </style>

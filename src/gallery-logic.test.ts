@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { ALL, filterPackages, sortPackages, usedCategories } from './gallery-logic.ts';
 import type { PackageEntry } from './registry.ts';
 
-const pkg = (slug: string, category: PackageEntry['category'], added: string, exampleCount: number): PackageEntry => ({
+const pkg = (
+  slug: string,
+  category: PackageEntry['category'],
+  added: string,
+  exampleCount: number,
+  showcaseCount = 0,
+): PackageEntry => ({
   slug,
   name: slug.toUpperCase(),
   npm: slug,
@@ -15,6 +21,7 @@ const pkg = (slug: string, category: PackageEntry['category'], added: string, ex
   added: added as PackageEntry['added'],
   sections: ['Basics'],
   exampleCount,
+  showcaseCount,
 });
 
 const list = [pkg('b', 'Graphics', '2026-01-02', 5), pkg('a', 'Audio', '2026-03-01', 1), pkg('c', 'Graphics', '2026-02-01', 9)];
@@ -29,6 +36,16 @@ describe('gallery logic', () => {
     expect(sortPackages(list, 'newest').map((p) => p.slug)).toEqual(['a', 'c', 'b']);
     expect(sortPackages(list, 'name').map((p) => p.slug)).toEqual(['a', 'b', 'c']);
     expect(sortPackages(list, 'examples').map((p) => p.slug)).toEqual(['c', 'b', 'a']);
+  });
+
+  it('sorts by showcase count, then reference count', () => {
+    const withShowcases = [
+      pkg('b', 'Graphics', '2026-01-02', 5, 4),
+      pkg('a', 'Audio', '2026-03-01', 1, 4),
+      pkg('c', 'Graphics', '2026-02-01', 9),
+      pkg('d', 'Text', '2026-02-01', 2, 12),
+    ];
+    expect(sortPackages(withShowcases, 'showcases').map((p) => p.slug)).toEqual(['d', 'b', 'a', 'c']);
   });
 
   it('lists only used categories, canonical order, All first', () => {

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Theme Tour',
   summary:
     'A class-average program in six block styles, recoloured live with setTheme: Classic, the Modern, Dark, High-contrast and two colour-blind plugin themes, and a custom neon theme made with defineTheme (block, category and component styles, a font and start hats).',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Theme.defineTheme', 'setTheme', 'blockStyles', 'categoryStyles', 'componentStyles', 'fontStyle', 'startHats', 'categorystyle', 'Themes.Classic'],
   docs: [
     'repo/packages/docs/docs/guides/configure/appearance/themes.mdx',

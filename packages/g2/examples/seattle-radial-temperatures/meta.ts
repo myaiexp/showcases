@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'A year of Seattle temperatures in a circle',
   summary:
     'Each day of a Seattle year as a bar from its low to its high temperature, wrapped round a circle by the polar coordinate and coloured by the high. The full view picks the year.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['interval', 'polar', 'innerRadius', 'y1', 'rdYlBu', 'scaleInY'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

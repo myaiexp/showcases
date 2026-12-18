@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://party.js.org/introduction/',
   repo: 'https://github.com/yiliansource/party-js',
   added: '2026-11-29',
-  // The Showcase opens on what the engine can build beyond a single burst.
+  // The Highlights open on what the engine can build beyond a single burst.
   lead: [
     'fireworks',
     'snowfall',
@@ -22,10 +22,10 @@ export default definePackage({
     'coin-shower',
     'campfire-embers',
   ],
-  // Showcase first, then the docs' sidebar order: getting started, effects, concepts, guides,
+  // Highlights first, then the docs' sidebar order: getting started, effects, concepts, guides,
   // migrating from v2.
   sections: [
-    'Showcase',
+    'Highlights',
     'Quickstart',
     'Confetti',
     'Sparkles',

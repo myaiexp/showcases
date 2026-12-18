@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Type cut through a gradient',
   summary:
     'The README says the shaders are meant to be "masked with shapes and text". Here a black layer with white letters is multiplied over an animated wave grain gradient, so the colour moves only inside the glyphs. In the full view the letters are editable.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['grainGradientFragmentShader', 'GrainGradientShapes', 'getShaderNoiseTexture', 'u_noiseTexture', 'mask', 'mix-blend-mode'],
   docs: [
     'repo/README.md',

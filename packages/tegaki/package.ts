@@ -26,12 +26,12 @@ export default definePackage({
     'chalkboard-lesson',
     'annotated-note',
   ],
-  // Showcase first, then the docs' own order: getting started, the vanilla and web-component
+  // Highlights first, then the docs' own order: getting started, the vanilla and web-component
   // guides, the rendering guide (styling, time modes, pressure), shaping and streaming, the
   // renderer API (fonts, timing, the style plugins, writing plugins, strokes and frames, SVG
   // export, the helper functions).
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting started',
     'Vanilla engine',
     'Web component',

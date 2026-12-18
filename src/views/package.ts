@@ -1,18 +1,13 @@
-// Package view: the package's examples grouped by docs section, as live previews
+// Package view: the package's showcases first, then its reference examples by docs section
 
 import { ALL_SECTIONS, type ExampleFilter, filterExamples } from '../example-filter.ts';
 import { PreviewHost } from '../preview/host.ts';
-import {
-  type ExampleEntry,
-  type PackageEntry,
-  loadComparisons,
-  loadExamples,
-  loadMount,
-} from '../registry.ts';
+import { type ExampleEntry, type PackageEntry, loadComparisons, loadExamples } from '../registry.ts';
 import { formatRoute } from '../router.ts';
 import type { ComparisonDef } from '../types.ts';
 import { creditLine } from '../ui/credit.ts';
 import { h } from '../ui/dom.ts';
+import { exampleCard } from './example-card.ts';
 import { notFound } from './not-found.ts';
 import { packageToolbar } from './package-toolbar.ts';
 
@@ -25,8 +20,9 @@ const filters = new Map<string, ExampleFilter>();
 export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined): () => void {
   if (!pkg) return notFound(root, 'No such package.');
   const host = new PreviewHost();
+  const showcases = h('section', { class: 'sc-showcases' }, h('p', { class: 'dim' }, 'Loading showcases…'));
   const tools = h('div', {});
-  const body = h('div', { class: 'sc-sections' }, h('p', { class: 'dim' }, 'Loading examples…'));
+  const body = h('div', { class: 'sc-sections' });
   root.replaceChildren(
     h('a', { class: 'sc-back', href: formatRoute({ view: 'home' }) }, '← All packages'),
     h(
@@ -44,17 +40,26 @@ export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined):
       ),
       pkg.credit ? creditLine(pkg.credit) : null,
     ),
-    tools,
-    body,
+    showcases,
+    h(
+      'section',
+      { class: 'sc-reference' },
+      h('h2', { class: 'sc-tier-head' }, 'Reference'),
+      h('p', { class: 'dim' }, 'One docs feature per card, ported from the official documentation.'),
+      tools,
+      body,
+    ),
   );
 
   let stopped = false;
   let sentinelObserver: IntersectionObserver | undefined;
   loadExamples(pkg)
-    .then((examples) => {
+    .then((all) => {
       if (stopped) return;
+      showcases.replaceChildren(...showcaseGrid(all.filter((e) => e.kind === 'showcase'), host));
+      const examples = all.filter((e) => e.kind === 'reference');
       if (examples.length === 0) {
-        body.replaceChildren(h('p', { class: 'dim' }, 'No examples yet.'));
+        body.replaceChildren(h('p', { class: 'dim' }, 'No reference examples yet.'));
         return;
       }
       const filter = filters.get(pkg.slug) ?? { query: '', section: ALL_SECTIONS };
@@ -64,7 +69,7 @@ export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined):
       if (toolbar) tools.replaceChildren(toolbar.el);
       const draw = (): void => {
         sentinelObserver?.disconnect();
-        host.clear();
+        host.clear(body);
         body.replaceChildren();
         const shown = toolbar ? filterExamples(examples, filter) : examples;
         toolbar?.setCount(shown.length);
@@ -85,6 +90,7 @@ export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined):
     })
     .catch((err: unknown) => {
       console.error(err);
+      showcases.replaceChildren();
       body.replaceChildren(h('p', { class: 'sc-example-error' }, 'Could not load examples.'));
     });
 
@@ -93,6 +99,13 @@ export function renderPackage(root: HTMLElement, pkg: PackageEntry | undefined):
     sentinelObserver?.disconnect();
     host.dispose();
   };
+}
+
+/** The package's primary content: every showcase as a wide card, all at once (there are few). */
+function showcaseGrid(list: ExampleEntry[], host: PreviewHost): HTMLElement[] {
+  const head = h('h2', { class: 'sc-tier-head' }, 'Showcases');
+  if (list.length === 0) return [head, h('p', { class: 'dim' }, 'No showcases yet.')];
+  return [head, h('div', { class: 'card-grid sc-showcase-grid' }, ...list.map((ex) => exampleCard(ex, host)))];
 }
 
 function renderInBatches(
@@ -156,22 +169,4 @@ function community(list: ComparisonDef[]): HTMLElement {
       ),
     ),
   );
-}
-
-function exampleCard(ex: ExampleEntry, host: PreviewHost): HTMLElement {
-  const stage = h('div', { class: 'sc-stage' });
-  const card = h(
-    'a',
-    { class: 'sc-card sc-example-card', href: formatRoute({ view: 'example', pkg: ex.pkg, example: ex.slug }) },
-    stage,
-    h('div', { class: 'sc-card-title' }, ex.title),
-    h('p', { class: 'dim' }, ex.summary),
-    ex.provenance === 'legacy' ? h('span', { class: 'tag sc-tag sc-tag-legacy' }, 'legacy') : null,
-  );
-  if (ex.audio) {
-    stage.append(h('div', { class: 'sc-stage-static' }, '♪ Sound example: open to play'));
-  } else {
-    host.observe(stage, `${ex.pkg}/${ex.slug}`, () => loadMount(ex.pkg, ex.slug));
-  }
-  return card;
 }

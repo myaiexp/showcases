@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { metaFileOf } from './meta-file.ts';
 import { exampleSources } from './example-sources.ts';
 
 const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -31,7 +32,7 @@ const shared: [string, string][] = readdirSync(join(root, 'shared'))
   .map((f) => [`shared/${f}`, readFileSync(join(root, 'shared', f), 'utf8')]);
 const examples = exampleSources('wavesurfer');
 const metas = new Map(
-  readdirSync(join(root, 'examples')).map((slug) => [slug, readFileSync(join(root, 'examples', slug, 'meta.ts'), 'utf8')]),
+  readdirSync(join(root, 'examples')).map((slug) => [slug, readFileSync(metaFileOf(join(root, 'examples', slug)).path, 'utf8')]),
 );
 
 /**

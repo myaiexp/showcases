@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Live portfolio',
   summary:
     'A ticking stock portfolio: only the Price column is written, and formulas, currency and percent formats, green/red highlight rules, a three-arrow icon set and data bars follow every tick.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['setValues', 'setNumberFormat', 'whenNumberGreaterThan', 'setIconSet', 'setDataBar', 'setFrozenRows', 'hideColumns', 'setBorder'],
   docs: [
     'pages/docs-univer-ai/guides/sheets/features/core/formula-md.md',

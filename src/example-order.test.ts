@@ -1,4 +1,4 @@
-// Gallery order: docs section first, then the package's lead examples, then title
+// Gallery order: showcases, then docs section, then the package's lead examples, then title
 import { describe, expect, it } from 'vitest';
 import { sortExamples } from './example-order.ts';
 
@@ -6,17 +6,17 @@ const ex = (slug: string, title: string, section: string) => ({ slug, title, sec
 
 describe('sortExamples', () => {
   const entries = [
-    ex('chrome-logo', 'Chrome logo', 'Showcase'),
+    ex('chrome-logo', 'Chrome logo', 'Highlights'),
     ex('mesh', 'Mesh gradient', 'Gradients'),
-    ex('landing-hero', 'Landing page hero', 'Showcase'),
+    ex('landing-hero', 'Landing page hero', 'Highlights'),
     ex('aurora', 'Aurora', 'Gradients'),
-    ex('sunrise', 'Sunrise title', 'Showcase'),
+    ex('sunrise', 'Sunrise title', 'Highlights'),
   ];
   const slugs = (pkg: { sections: readonly string[]; lead?: readonly string[] }) =>
     sortExamples(pkg, entries).map((e) => e.slug);
 
   it('orders by section, then title, when the package names no lead', () => {
-    expect(slugs({ sections: ['Showcase', 'Gradients'] })).toEqual([
+    expect(slugs({ sections: ['Highlights', 'Gradients'] })).toEqual([
       'chrome-logo',
       'landing-hero',
       'sunrise',
@@ -26,7 +26,7 @@ describe('sortExamples', () => {
   });
 
   it('opens each section on its lead examples, in lead order', () => {
-    expect(slugs({ sections: ['Showcase', 'Gradients'], lead: ['mesh', 'sunrise', 'landing-hero'] })).toEqual([
+    expect(slugs({ sections: ['Highlights', 'Gradients'], lead: ['mesh', 'sunrise', 'landing-hero'] })).toEqual([
       'sunrise',
       'landing-hero',
       'chrome-logo',
@@ -36,7 +36,19 @@ describe('sortExamples', () => {
   });
 
   it('never lets a lead example jump out of its section', () => {
-    expect(slugs({ sections: ['Showcase', 'Gradients'], lead: ['aurora'] })[0]).toBe('chrome-logo');
+    expect(slugs({ sections: ['Highlights', 'Gradients'], lead: ['aurora'] })[0]).toBe('chrome-logo');
+  });
+
+  it('puts showcases ahead of every docs section, lead order applying within them', () => {
+    const withShowcases = [
+      ...entries,
+      ex('stacker', 'Stacker', 'Showcases'),
+      ex('city', 'City', 'Showcases'),
+    ];
+    const order = (lead?: readonly string[]) =>
+      sortExamples({ sections: ['Gradients', 'Highlights'], lead }, withShowcases).map((e) => e.slug);
+    expect(order().slice(0, 3)).toEqual(['city', 'stacker', 'aurora']);
+    expect(order(['stacker']).slice(0, 2)).toEqual(['stacker', 'city']);
   });
 
   it('puts a section missing from the list last', () => {

@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'One Meeting, Four Time Zones',
   summary:
     'A distributed team’s day in a named time zone. The events are stored in UTC (ISO strings ending in Z); switching timeZone between Helsinki, New York, Tokyo and UTC slides every event to its local time without touching the data.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'timeZone',
     'named time zones',

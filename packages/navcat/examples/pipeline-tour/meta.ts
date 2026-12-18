@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'From triangles to navmesh',
   summary:
     'One generateSoloNavMesh call on a two-storey tower, replayed stage by stage from its intermediates: walkable triangles, voxel heightfield, compact heightfield, distance field, regions, contours, polygons, detail mesh and the finished navmesh.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: [
     'generateSoloNavMesh',
     'intermediates',

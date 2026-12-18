@@ -7,7 +7,7 @@ export default defineMeta({
   title: 'Revenue Dashboard',
   summary:
     'Three stacked bar series make one column per month, a line series on a second y axis tracks the margin, and a dashed cross line marks the target. Axis label formatters add the units, and the tooltip lists the hovered month.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['bar', 'stacked', 'line', 'yKeyAxis', 'crossLines', 'label.formatter', 'cornerRadius'],
   docs: [
     `${D}/bar-series/index.mdoc`,

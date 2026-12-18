@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Canvas: 40,000 Points',
   summary:
     'The v4 canvas renderer draws three clouds of 40,000 scatter points into a single canvas instead of 40,000 SVG circles, and wheel zoom with rescale still works on it.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['render.mode', 'canvas', 'scatter', 'data.xs', 'zoom', 'zoom.rescale', 'point.opacity'],
   docs: [
     'repo/CHANGELOG-v4.md',

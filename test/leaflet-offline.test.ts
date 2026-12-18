@@ -6,7 +6,7 @@ import { exampleSources } from './example-sources.ts';
  * The plain classes would request their URLs from the network, even an unresolvable one;
  * LocalTileLayer and LocalWMSTileLayer answer them in the page. A URL in a string is fine only
  * on a .example host (the pretend servers); any other could become a request or a link out of
- * a card. XML namespace URIs are allowed. meta.ts files are skipped: they hold no running code.
+ * a card. XML namespace URIs are allowed. Metadata files are skipped: they hold no running code.
  */
 describe('leaflet examples make no network requests', () => {
   const files = exampleSources('leaflet');

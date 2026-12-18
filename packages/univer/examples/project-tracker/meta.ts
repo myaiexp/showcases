@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Project tracker',
   summary:
     'A task list built from two plugins: data validation makes Status a dropdown, Done a checkbox and Progress a checked fraction, and conditional formatting adds progress bars, bold green Done labels and a formula rule that reddens open work past its due date.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['setNumfmtLocal', 'newDataValidation', 'requireValueInList', 'requireCheckbox', 'requireNumberBetween', 'setDataBar', 'whenFormulaSatisfied', 'whenTextEqualTo'],
   docs: [
     'pages/docs-univer-ai/guides/sheets/features/data-validation-md.md',

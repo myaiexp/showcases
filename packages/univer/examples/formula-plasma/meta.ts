@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Formula plasma',
   summary:
     'Hundreds of SIN formulas over ROW() and COLUMN() read one clock cell on another sheet; each tick writes that cell, the formula engine recalculates the grid and a three-colour scale paints it.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['setValues', 'insertSheet', 'setColorScale', 'setNumberFormat', 'setRowHeightsForced', 'setHiddenGridlines'],
   docs: [
     'pages/docs-univer-ai/guides/sheets/features/core/formula-md.md',

@@ -13,10 +13,10 @@ export default definePackage({
   repo: 'https://github.com/VisActor/VStory',
   added: '2026-11-28',
   // The guide's menu order (docs/assets/guide/menu.json): Getting Started and Basic, then the
-  // concepts (DSL, character, action, story-player) and Extend. Showcase comes first; the
+  // concepts (DSL, character, action, story-player) and Extend. Highlights come first; the
   // character and action chapters are split by character family.
   sections: [
-    'Showcase',
+    'Highlights',
     'Basics',
     'Story & Player',
     'Chart characters',

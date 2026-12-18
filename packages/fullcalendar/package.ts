@@ -13,7 +13,7 @@ export default definePackage({
   docsUrl: 'https://fullcalendar.io/docs',
   repo: 'https://github.com/fullcalendar/fullcalendar',
   added: '2026-12-08',
-  // The Showcase opens on what FullCalendar does in real products.
+  // The Highlights open on what FullCalendar does in real products.
   lead: [
     'team-week',
     'drag-in-tasks',
@@ -25,10 +25,10 @@ export default definePackage({
     'conference-agenda',
     'habit-heatmap',
   ],
-  // Showcase first, then the docs' order (fullcalendar.io/docs/llms.txt): Getting Started,
+  // Highlights first, then the docs' order (fullcalendar.io/docs/llms.txt): Getting Started,
   // Tools & Plugins, Overall Display, Views, Date & Time, Events, Accessibility.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting Started',
     'Plugins',
     'Theme',

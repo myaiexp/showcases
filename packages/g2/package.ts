@@ -13,11 +13,11 @@ export default definePackage({
   docsUrl: 'https://g2.antv.antgroup.com/en/manual/introduction/what-is-g2',
   repo: 'https://github.com/antvis/G2',
   added: '2026-11-28',
-  // Showcase first, then the Chart Gallery nav, then the manual's sidebar order
+  // Highlights first, then the Chart Gallery nav, then the manual's sidebar order
   // (site/.dumirc.ts), with its loose Core Concepts pages gathered in one section. The 3D
   // chapter is left out: under the VPS's software WebGL its marks rendered wrongly, unverifiable.
   sections: [
-    'Showcase',
+    'Highlights',
     'Chart Gallery',
     'Core Concepts',
     'Mark',

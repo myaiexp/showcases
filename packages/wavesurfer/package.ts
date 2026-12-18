@@ -23,11 +23,11 @@ export default definePackage({
     'phrase-finder',
     'gradient-mirror-bars',
   ],
-  // Showcase first, then the README's own order: getting started, the API reference (methods,
+  // Highlights first, then the README's own order: getting started, the API reference (methods,
   // options, events), the plugins as it lists them (Zoom, missing from the list, after Hover),
   // the advanced / reactive API with definePlugin, and CSS styling.
   sections: [
-    'Showcase',
+    'Highlights',
     'Getting started',
     'Methods',
     'Options',

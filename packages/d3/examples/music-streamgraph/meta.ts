@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Fifty years of recorded music',
   summary:
     'US music revenue by format from 1973 to 2018 (the docs’ RIAA table), stacked with d3.stack over a d3.index of year and format, and morphing by transition between the wiggle streamgraph, silhouette, zero baseline and expand offsets. Each format family shares a hue.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['stack', 'stack.keys', 'stack.value', 'stackOrderInsideOut', 'stackOffsetWiggle', 'stackOffsetSilhouette', 'stackOffsetExpand', 'area', 'curveBasis', 'index', 'union', 'transition'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

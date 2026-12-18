@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Two shaders layered',
   summary:
     'Shaders compose like any other elements. A static dot grid whose colorBack is fully transparent sits in a child element of a moving mesh gradient, so the dots, with random size and opacity ranges, float over the colour. Each ShaderMount owns its own canvas and WebGL context.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['ShaderMount', 'dotGridFragmentShader', 'meshGradientFragmentShader', 'u_colorBack', 'u_sizeRange', 'u_opacityRange', 'transparency'],
   docs: [
     'repo/packages/shaders/src/shaders/dot-grid.ts',

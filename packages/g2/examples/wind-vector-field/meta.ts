@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Wind over Europe as a vector field',
   summary:
     'A grid of wind measurements over Europe drawn with the vector mark: each arrow is turned by rotate and sized and coloured by wind speed, computed from the u and v components.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['vector', 'rotate', 'size', 'sequential', 'palette'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

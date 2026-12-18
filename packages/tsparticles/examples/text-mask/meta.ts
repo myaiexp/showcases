@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Particles that spell a word',
   summary:
     'The canvas mask plugin draws a word on a hidden canvas and puts one particle on each solid pixel; the pointer swells and whitens the dots it passes.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['canvasMask', 'canvasMask.text', 'canvasMask.pixels.filter', 'canvasMask.scale', 'onHover', 'bubble'],
   docs: [
     'repo/markdown/Options/Plugins/CanvasMask.md',

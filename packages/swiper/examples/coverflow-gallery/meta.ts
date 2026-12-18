@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Coverflow Gallery',
   summary:
     "A looping 3D carousel: the coverflow effect rotates the side pictures back around the centred one, autoplay advances it, and dynamic bullets track the real slide index.",
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['effect', 'coverflowEffect', 'centeredSlides', 'slidesPerView', 'loop', 'autoplay', 'pagination', 'slideToClickedSlide'],
   docs: [
     'repo/src/pages/swiper-api.mdx',

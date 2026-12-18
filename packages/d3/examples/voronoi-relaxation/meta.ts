@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Voronoi cells that settle',
   summary:
     'Random seeds relax into an even honeycomb by Lloyd’s algorithm: each frame moves every point toward its cell’s polygonCentroid, writes it into delaunay.points and calls update. One white seed follows the pointer (or a figure eight in the card) and the cells part around it.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['Delaunay.from', 'delaunay.points', 'delaunay.update', 'delaunay.voronoi', 'voronoi.cellPolygon', 'voronoi.update', 'voronoi.renderCell', 'voronoi.render', 'delaunay.renderPoints', 'polygonCentroid', 'randomLcg', 'interpolateSinebow'],
   // The vendored docs files this example was built from (keys of docs/MANIFEST.json).
   docs: [

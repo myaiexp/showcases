@@ -5,7 +5,7 @@ export default defineMeta({
   title: 'Brain in 3D',
   summary:
     'The MNI152 template as a lit volume render with a statistical overlay inside it: SLICE_TYPE.RENDER, setVolumeRenderIllumination and setRenderAzimuthElevation.',
-  section: 'Showcase',
+  section: 'Highlights',
   tags: ['SLICE_TYPE.RENDER', 'setVolumeRenderIllumination', 'setRenderAzimuthElevation', 'colormap'],
   docs: [
     'repo/packages/docs/docs/layouts.mdx',

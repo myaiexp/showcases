@@ -16,7 +16,7 @@ export default definePackage({
   docsUrl: 'https://shiki.style/guide/',
   repo: 'https://github.com/shikijs/shiki',
   added: '2026-12-10',
-  // The Showcase opens on what Shiki does best, strongest first.
+  // The Highlights open on what Shiki does best, strongest first.
   lead: [
     'code-morph',
     'live-editor',
@@ -29,11 +29,11 @@ export default definePackage({
     'code-snapshot',
     'polyglot',
   ],
-  // Showcase first, then the shiki.style guide's order (usage, themes and languages, dual themes,
+  // Highlights first, then the shiki.style guide's order (usage, themes and languages, dual themes,
   // theme colours, transformers, decorations, grammar state, engines and bundles), then the
   // package pages for the companion packages.
   sections: [
-    'Showcase',
+    'Highlights',
     'Usage',
     'Themes',
     'Languages',

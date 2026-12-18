@@ -25,6 +25,7 @@ export function renderHome(root: HTMLElement): () => void {
   sort.value = state.sort;
 
   const total = packages.reduce((n, p) => n + p.exampleCount, 0);
+  const showcases = packages.reduce((n, p) => n + p.showcaseCount, 0);
   root.replaceChildren(
     h(
       'header',
@@ -33,7 +34,8 @@ export function renderHome(root: HTMLElement): () => void {
       h(
         'p',
         { class: 'dim' },
-        `${packages.length} packages, ${total} examples. New examples are built only from each package's own docs.`,
+        `${packages.length} packages: ${plural(showcases, 'showcase')} and ${plural(total, 'reference example')}. ` +
+          "Showcases are original pieces built to show what a library can do; reference examples port one docs feature each. Both are built only from the package's own docs.",
       ),
     ),
     h('div', { class: 'sc-toolbar' }, search, sort),
@@ -71,8 +73,11 @@ export function renderHome(root: HTMLElement): () => void {
   return () => {};
 }
 
+const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 function packageCard(p: PackageEntry): HTMLElement {
-  const count = `${p.exampleCount} example${p.exampleCount === 1 ? '' : 's'}`;
+  const reference = plural(p.exampleCount, 'reference example');
+  const count = p.showcaseCount > 0 ? `${plural(p.showcaseCount, 'showcase')} · ${reference}` : reference;
   return h(
     'a',
     { class: 'sc-card sc-package-card', href: formatRoute({ view: 'package', pkg: p.slug }) },
