@@ -43,6 +43,10 @@ A showcase runs for minutes and reacts to input, so its bookkeeping must not gro
   `onComplete` never fires and its `then` never resolves, so pruning only on completion
   leaks one entry per overlap. Prune on `a.completed || a.cancelled` each time you track,
   or keep one handle per channel and cancel it before starting the next.
+- **Split text after fonts load.** base.css loads a webfont, so on a first visit
+  `splitText` can run while `document.fonts.status === 'loading'`: its `lines` come back
+  empty and it re-splits on its own later, even after a revert. Build line reveals after
+  `document.fonts.ready` (guarded against unmount) or inside `split.addEffect(...)`.
 - **Keys belong to the piece.** Listen on a focusable root (`tabindex="0"`, focused on
   click), never on `document`.
 

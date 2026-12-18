@@ -1,0 +1,234 @@
+/* Layout Gallery: stage, header controls and the tile grid, all nested under this example's own selector */
+[data-example='animejs/layout-gallery'] {
+  .lg {
+    --ink: #efe6d3;
+    --muted: #a39a86;
+    --brass: #d9ad5f;
+    --panel: #221d15;
+    --line: #3b3427;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: var(--ink);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background:
+      radial-gradient(70% 90% at 15% 0%, #2a2216 0%, rgba(42, 34, 22, 0) 70%),
+      #14110c;
+    outline: none;
+  }
+  .lg:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--brass);
+  }
+  .lg button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px 22px;
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .title-main {
+    margin: 0;
+    font: 400 22px/1.1 Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    letter-spacing: 0.01em;
+  }
+  .title-count {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chip,
+  .seg-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    white-space: nowrap;
+    transition: none;
+  }
+  .chip {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .chip[aria-pressed='true'] {
+    color: #1b1508;
+    border-color: var(--brass);
+    background: var(--brass);
+    font-weight: 600;
+  }
+  .tools {
+    display: flex;
+    gap: 10px;
+  }
+  .seg {
+    display: flex;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .seg-btn {
+    padding: 7px 12px;
+    border: 0;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: capitalize;
+    color: var(--muted);
+  }
+  .seg-btn + .seg-btn {
+    border-left: 1px solid var(--line);
+  }
+  .seg-btn[aria-pressed='true'] {
+    color: var(--brass);
+    background: #2e2617;
+  }
+  .chip:focus-visible,
+  .seg-btn:focus-visible,
+  .tile:focus-visible,
+  .close:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+  }
+
+  .body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 12px;
+  }
+  .grid.is-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .tile {
+    display: grid;
+    grid-template-areas: 'art' 'cat' 'name' 'stats';
+    justify-items: start;
+    gap: 2px;
+    padding: 8px 8px 10px;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  .tile.is-filtered {
+    display: none;
+  }
+  .tile.is-open {
+    visibility: hidden;
+  }
+  .art,
+  .hero-art {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 38%, hsl(var(--h) calc(var(--s) * 0.5) 26%), hsl(var(--h) calc(var(--s) * 0.35) 11%));
+  }
+  .art {
+    grid-area: art;
+    height: 96px;
+    margin-bottom: 6px;
+  }
+  .art svg,
+  .hero-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .tile-cat,
+  .detail-cat {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    white-space: nowrap;
+  }
+  .tile-cat {
+    grid-area: cat;
+  }
+  .tile-name {
+    grid-area: name;
+    font: 400 17px/1.2 Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    white-space: nowrap;
+  }
+  .tile-stats {
+    grid-area: stats;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: hsl(var(--h) var(--s) 52%);
+  }
+
+  .is-list .tile {
+    grid-template-columns: 34px 1fr auto;
+    grid-template-areas: 'art cat stats' 'art name stats';
+    align-items: center;
+    column-gap: 14px;
+    padding: 5px 12px 5px 6px;
+    border-radius: 10px;
+  }
+  .is-list .art {
+    height: 34px;
+    margin: 0;
+    border-radius: 6px;
+  }
+  .is-list .tile-name {
+    font-size: 16px;
+  }
+  .is-list .tile-stats {
+    margin: 0;
+    gap: 14px;
+    justify-self: end;
+  }
+  .is-list .tile-stats span {
+    min-width: 54px;
+    text-align: right;
+  }
+  .is-list .tile-cat {
+    align-self: end;
+  }
+  .is-list .tile-name {
+    align-self: start;
+  }
+}
