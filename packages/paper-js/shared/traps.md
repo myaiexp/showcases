@@ -52,6 +52,10 @@ Found while building this gallery. Add to it when you hit a new one.
   `stage.ghost(scope.view)`: `hover`, `drag`, `click` through `View#dispatchMouseEvent`, one
   gesture at a time page-wide, and `key` through `View#dispatchKeyEvent`. Never send DOM events.
 - Key events come from the document to the focused view: real typing only in full views.
+- Paper's key listener is on the document and delivers to the first visible view, so a tool's `onKeyDown`
+  hears typing anywhere on the page, cards included. Install key handlers only in full views (`!stage.preview`),
+  ignore events while an input, textarea, select or contenteditable has focus, and return `false` (which
+  prevents the default) only for keys actually acted on, so Enter still reaches a focused button.
 
 ## Text
 
@@ -111,3 +115,17 @@ Found while building this gallery. Add to it when you hit a new one.
   `await ghost.drag()` shows an empty frame while it waits. Clear in `tool.onMouseDown` instead.
 - The tutorial's PaperScript interop shares `window.globals` between scripts, which would leak
   between cards: not built. `paper.install()`/`paper.setup()` are banned (default scope).
+- `item.tween(from, to, { start: false })` never runs if started later with `tween.start()`: the
+  item's frame listener removes itself on the first frame while the tween isn't running. To delay
+  a tween, call `stage.after(ms, () => item.tween(...))` instead.
+- `definition.item = x` (and `new SymbolDefinition(x)`) centres the item on the origin; pass
+  `dontCenter` (`new SymbolDefinition(item, true)`) to keep its own coordinates, e.g. a wedge
+  whose apex must stay the rotation centre. `symbolItem.definition = newDef` swaps the shape.
+- `PathItem` is typed without `area` (Path and CompoundPath have it): cast to `paper.Path`.
+- `exportJSON()` writes `selected: true`, and `exportSVG` writes hidden items as `visibility="hidden"` plus a
+  `<filter>` for any shadow: take the selection off (`project.deselectAll()`) and `remove()` helper items
+  (shadow sheet, grid, overlay layer) around the call, then put them back. Undo by snapshot works as
+  `group.importJSON(groupJson)`: a Group importing its own JSON replaces its children.
+- Never `remove()` an item from inside its own tween's `then()` (or any frame handler of its own):
+  the view's frame-item count goes out of balance and every other tween stops, leaving flakes
+  half unfolded. Hide it and remove it later (next gesture, or `stage.after`).

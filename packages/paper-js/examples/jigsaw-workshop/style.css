@@ -1,0 +1,84 @@
+/* Jigsaw workshop: overlay controls styled as a piece of the puzzle, all under this example's selector */
+[data-example='paper-js/jigsaw-workshop'] {
+  .jw-bar {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    max-width: calc(100% - 20px);
+    padding: 6px 10px;
+    border-radius: 14px;
+    background: rgba(26, 20, 54, 0.8);
+    backdrop-filter: blur(8px);
+    color: #f8e8d6;
+    font: 600 13px/1 Inter, system-ui, sans-serif;
+    box-shadow: 0 6px 20px rgba(8, 5, 24, 0.45);
+  }
+  /* The knob that makes the bar a jigsaw piece. */
+  .jw-bar::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 22px;
+    height: 12px;
+    margin-left: -11px;
+    border-radius: 0 0 12px 12px;
+    background: rgba(26, 20, 54, 0.8);
+    pointer-events: none;
+  }
+  .jw-sizes {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .jw-size,
+  .jw-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .jw-size[aria-pressed='true'] {
+    background: #ffb56b;
+    color: #2a1740;
+  }
+  .jw-btn {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .jw-size:hover:not([aria-pressed='true']),
+  .jw-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .jw-size:focus-visible,
+  .jw-btn:focus-visible {
+    outline: 2px solid #ffd9a8;
+    outline-offset: 1px;
+  }
+  .jw-read {
+    min-width: 62px;
+    padding: 0 6px;
+    text-align: center;
+    font: italic 700 19px/1 Lora, Georgia, serif;
+    font-variant-numeric: tabular-nums;
+    color: #ffd9a8;
+  }
+  .jw-done .jw-read {
+    color: #fff3d0;
+    text-shadow: 0 0 12px rgba(255, 196, 120, 0.8);
+  }
+}
