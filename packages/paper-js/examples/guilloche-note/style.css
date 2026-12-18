@@ -1,0 +1,173 @@
+/* Guilloché note: the plate panel, styled as an engraver's brass-edged tool tray, all under this example's selector */
+[data-example='paper-js/guilloche-note'] {
+  .gn-panel {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 12px 14px 14px;
+    border: 1px solid #b79a5a;
+    border-radius: 6px;
+    background: rgba(24, 21, 18, 0.88);
+    backdrop-filter: blur(6px);
+    color: #eadfc6;
+    font: 500 12px/1.2 Inter, system-ui, sans-serif;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(24, 21, 18, 0.88), inset 0 0 0 4px rgba(183, 154, 90, 0.35);
+  }
+  .gn-side {
+    top: 14px;
+    right: 14px;
+    width: 206px;
+    max-height: calc(100% - 28px);
+    overflow-y: auto;
+  }
+  .gn-bottom {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-height: calc(100% - 16px);
+    overflow-y: auto;
+    padding: 8px 12px 8px;
+    gap: 6px;
+  }
+  .gn-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gn-bottom .gn-body {
+    display: none;
+    gap: 6px;
+  }
+  .gn-bottom.gn-open .gn-body {
+    display: flex;
+  }
+  .gn-toggle {
+    display: none;
+    min-height: 40px;
+    border: 1px solid rgba(183, 154, 90, 0.55);
+    border-radius: 4px;
+    background: transparent;
+    color: #d8bd7e;
+    font: 700 13px/1 Lora, Georgia, serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .gn-toggle[aria-expanded='true'] {
+    background: rgba(201, 168, 92, 0.18);
+  }
+  .gn-bottom .gn-toggle {
+    display: block;
+  }
+  .gn-bottom .gn-title {
+    display: none;
+  }
+  .gn-title {
+    margin: 0;
+    font: 700 15px/1 Lora, Georgia, serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d8bd7e;
+  }
+  .gn-rows {
+    display: grid;
+    gap: 6px;
+  }
+  .gn-bottom .gn-rows {
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+  }
+  .gn-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 0;
+  }
+  .gn-name {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #cdbf9d;
+  }
+  .gn-out {
+    font-variant-numeric: tabular-nums;
+    color: #f4ead2;
+  }
+  .gn-range {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: #c9a85c;
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+  .gn-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .gn-chip {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid rgba(183, 154, 90, 0.55);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: inherit;
+    font: 600 13px/1 Inter, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .gn-chip[aria-pressed='true'] {
+    border-color: #f0d58e;
+    box-shadow: 0 0 0 2px rgba(240, 213, 142, 0.45);
+  }
+  .gn-denoms .gn-chip[aria-pressed='true'] {
+    background: #c9a85c;
+    color: #231d12;
+  }
+  .gn-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    min-height: 40px;
+    border: 1px solid #c9a85c;
+    border-radius: 4px;
+    background: #c9a85c;
+    color: #231d12;
+    font: 700 13px/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .gn-save[hidden] {
+    display: none;
+  }
+  .gn-save:disabled {
+    background: transparent;
+    color: #d8bd7e;
+    cursor: progress;
+  }
+  .gn-hint {
+    margin: 0;
+    font: italic 400 12px/1.3 Lora, Georgia, serif;
+    color: #a99c7e;
+  }
+  .gn-bottom .gn-hint {
+    display: none;
+  }
+  .gn-chip:focus-visible,
+  .gn-toggle:focus-visible,
+  .gn-save:focus-visible,
+  .gn-range:focus-visible {
+    outline: 2px solid #f0d58e;
+    outline-offset: 2px;
+  }
+}

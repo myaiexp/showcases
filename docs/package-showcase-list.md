@@ -45,7 +45,7 @@ library, fewer for a narrow one).
 | 3 | Three.js | Scenes, materials, post and interaction add up to worlds; reference cards show one class each |
 | 4 | Pretext | Text that reflows around moving shapes, editorial layouts, generative typography |
 | 5 | Tone.js | Playable instruments and generative music with live visuals (a silent preview card) |
-| 6 | Paper.js | Generative vector art, path boolean play, interactive drawing tools |
+| 6 | Paper.js ✅ showcases | Generative vector art, path boolean play, interactive drawing tools. Eight pieces: jigsaw, stained glass, papercut snowflake, Bézier studio, guilloché note, island atlas, neon workshop, transit map |
 | 7 | d3 | Explorable explanations: interactive data stories rather than one chart type each |
 | 8 | Motion | Gesture-driven UI, springs and layout animation as whole product interfaces |
 | 9 | Phaser | Small complete games |

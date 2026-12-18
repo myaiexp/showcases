@@ -1,0 +1,126 @@
+/* Neon workshop: a switch panel bolted under the sign, all under this example's selector */
+[data-example='paper-js/neon-workshop'] {
+  .nw-bar {
+    position: absolute;
+    /* Centred by margins: left: 50% would give the wrapping bar only half the frame (traps.md). */
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin-inline: auto;
+    bottom: 10px;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 6px;
+    width: max-content;
+    max-width: calc(100% - 16px);
+    padding: 6px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(14, 12, 16, 0.82);
+    backdrop-filter: blur(6px);
+    color: #e9e2da;
+    font: 600 13px/1 Inter, system-ui, sans-serif;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+  }
+  .nw-power,
+  .nw-btn,
+  .nw-swatch {
+    min-width: 40px;
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .nw-power {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .nw-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3a3438;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .nw-on .nw-led {
+    background: #ff4fae;
+    box-shadow: 0 0 8px 2px rgba(255, 60, 160, 0.8);
+  }
+  .nw-btn {
+    padding: 0 12px;
+  }
+  .nw-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .nw-swatches {
+    display: flex;
+    gap: 2px;
+  }
+  .nw-swatch {
+    position: relative;
+    background: transparent;
+  }
+  .nw-dot {
+    position: absolute;
+    inset: 11px;
+    border-radius: 50%;
+    background: var(--tube);
+    box-shadow: 0 0 10px 1px var(--tube);
+    opacity: 0.8;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .nw-swatch[aria-checked='true'] {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .nw-swatch[aria-checked='true'] .nw-dot {
+    opacity: 1;
+    transform: scale(1.18);
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+  }
+  .nw-power:hover,
+  .nw-btn:hover:not(:disabled),
+  .nw-swatch:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .nw-power:focus-visible,
+  .nw-btn:focus-visible,
+  .nw-swatch:focus-visible {
+    outline: 2px solid #8fe9ff;
+    outline-offset: 1px;
+  }
+  .nw-count {
+    min-width: 38px;
+    text-align: center;
+    color: #9d948c;
+    font-variant-numeric: tabular-nums;
+  }
+  .nw-hint {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin-inline: auto;
+    z-index: 2;
+    max-width: calc(100% - 24px);
+    color: rgba(235, 225, 215, 0.62);
+    font: 500 13px/1.2 Inter, system-ui, sans-serif;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.6s;
+  }
+  .nw-hidden {
+    opacity: 0;
+  }
+}

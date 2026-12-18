@@ -3,8 +3,12 @@
   .jw-bar {
     position: absolute;
     top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
+    /* Centred by margins, not left: 50% + translate: an absolute box with left: 50% only gets half the
+       frame to shrink-fit into, so the bar wrapped to three rows on a phone. */
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin-inline: auto;
     z-index: 3;
     display: flex;
     flex-wrap: wrap;

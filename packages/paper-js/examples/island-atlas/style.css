@@ -1,0 +1,57 @@
+/* Island atlas: overlay controls styled as a chart-maker's brass-and-parchment strip */
+[data-example='paper-js/island-atlas'] {
+  .ia-bar {
+    position: absolute;
+    top: 10px;
+    /* Centred by margins, not left: 50% + translate: an absolute box with left: 50% only gets half the
+       frame to shrink-fit into, so the bar wrapped to three rows on a phone. */
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin-inline: auto;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    max-width: calc(100% - 20px);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(43, 36, 24, 0.55);
+    background: rgba(236, 220, 176, 0.92);
+    color: #2b2418;
+    font: 600 13px/1 Inter, system-ui, sans-serif;
+    box-shadow: 0 4px 14px rgba(20, 30, 40, 0.4);
+  }
+  .ia-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #2b2418;
+    border-radius: 4px;
+    background: #f4e8c6;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ia-btn:hover {
+    background: #fff6dc;
+  }
+  .ia-btn:focus-visible {
+    outline: 2px solid #a8281f;
+    outline-offset: 1px;
+  }
+  .ia-hint {
+    padding: 0 6px;
+    font: italic 400 14px/1.2 Lora, Georgia, serif;
+    color: #5a4a2c;
+  }
+  /* On a phone the three buttons fill the strip; the hint would wrap it to a third row over the chart. */
+  @media (max-width: 600px) {
+    .ia-hint {
+      display: none;
+    }
+  }
+}
