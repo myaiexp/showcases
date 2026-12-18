@@ -1,0 +1,58 @@
+/* Stained glass: overlay controls cast as lead and glass, all under this example's selector */
+[data-example='paper-js/stained-glass'] {
+  .sg-bar {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100% - 20px);
+    padding: 5px;
+    border-radius: 12px;
+    background: rgba(20, 16, 14, 0.82);
+    border: 1px solid rgba(255, 220, 160, 0.18);
+    backdrop-filter: blur(8px);
+    color: #f6e6c8;
+    font: 600 13px/1.2 Inter, system-ui, sans-serif;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  }
+  .sg-btn {
+    min-width: 56px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 220, 160, 0.14);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sg-btn:hover:not(:disabled) {
+    background: rgba(255, 220, 160, 0.26);
+  }
+  .sg-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .sg-btn:focus-visible {
+    outline: 2px solid #ffd58a;
+    outline-offset: 1px;
+  }
+  .sg-hint {
+    padding: 0 8px;
+    color: #cdb98f;
+    font-weight: 500;
+  }
+  .sg-warn {
+    color: #ffb27a;
+  }
+  @media (max-width: 640px) {
+    .sg-hint {
+      display: none;
+    }
+  }
+}

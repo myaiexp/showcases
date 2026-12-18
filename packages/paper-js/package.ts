@@ -12,8 +12,13 @@ export default definePackage({
   docsUrl: 'http://paperjs.org/reference/',
   repo: 'https://github.com/paperjs/paper.js',
   added: '2026-11-28',
-  // The Highlights open on what is new and striking in 0.17: text flow, stroke profiles, offsets.
+  // Showcases open the page, the jigsaw first; then the Highlights open on what is new in 0.17:
+  // text flow, stroke profiles, offsets.
   lead: [
+    'jigsaw-workshop',
+    'stained-glass',
+    'papercut-snowflake',
+    'bezier-studio',
     'text-around-a-moon',
     'calligraphy-ribbon',
     'boolean-mandala',

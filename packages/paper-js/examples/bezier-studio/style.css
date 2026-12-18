@@ -1,0 +1,213 @@
+/* Bézier studio: styles, all nested under this example's own selector */
+[data-example='paper-js/bezier-studio'] {
+  .studio {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: #e9e6df;
+    font: 500 13px/1.3 'Inter Variable', system-ui, sans-serif;
+    --panel: rgba(30, 33, 40, 0.88);
+    --edge: rgba(255, 255, 255, 0.1);
+    --accent: #2f6bff;
+  }
+  .top {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 40px;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    padding-left: 62px;
+  }
+  .say {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #b9bdc7;
+    letter-spacing: 0.01em;
+  }
+  .rail,
+  .acts,
+  .ops {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+    pointer-events: auto;
+  }
+  .rail {
+    position: absolute;
+    left: 8px;
+    top: 52px;
+    flex-direction: column;
+  }
+  .group {
+    display: flex;
+    gap: 2px;
+  }
+  .rail .group {
+    flex-direction: column;
+  }
+  .sep {
+    flex: none;
+    width: 1px;
+    height: 24px;
+    margin: 0 4px;
+    background: var(--edge);
+  }
+  .rail .sep {
+    width: 24px;
+    height: 1px;
+    margin: 4px 0;
+  }
+  .ops {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    max-width: calc(100% - 16px);
+    transform: translateX(-50%);
+  }
+  .btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .btn[aria-pressed='true'] {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn.accent {
+    color: #8fb0ff;
+  }
+  .swatch .chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+  .swatch[aria-pressed='true'] {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .swatch[aria-pressed='true'] .chip {
+    box-shadow:
+      0 0 0 2px #1e2127,
+      0 0 0 4px #fff;
+  }
+  .pill {
+    flex: none;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: #fff;
+    pointer-events: auto;
+    font-weight: 600;
+  }
+  .pill.quiet {
+    background: rgba(255, 255, 255, 0.1);
+    color: #d6d9e0;
+  }
+  .pill:hover:not(:disabled) {
+    background: #4a80ff;
+  }
+  .pill.quiet:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .pill[hidden] {
+    display: none;
+  }
+  .pill svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Narrow canvases: the status line on top, two scrolling rows of tools at the bottom. */
+  .narrow .top {
+    min-height: 32px;
+  }
+  .narrow .status {
+    padding-left: 0;
+  }
+  .narrow .say {
+    font-size: 12px;
+  }
+  .narrow .rail,
+  .narrow .ops {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    max-width: none;
+    transform: none;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-radius: 12px;
+  }
+  .narrow .rail {
+    top: auto;
+    bottom: 58px;
+  }
+  .narrow .ops {
+    bottom: 8px;
+  }
+  .narrow .rail .group {
+    flex-direction: row;
+  }
+  .narrow .rail .sep {
+    width: 1px;
+    height: 24px;
+    margin: 0 4px;
+  }
+  .narrow .acts {
+    padding: 0;
+    gap: 2px;
+    border: 0;
+    border-left: 1px solid var(--edge);
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    backdrop-filter: none;
+    margin-left: 4px;
+    padding-left: 4px;
+  }
+}

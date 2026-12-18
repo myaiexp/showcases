@@ -10,8 +10,9 @@ Found while building this gallery. Add to it when you hit a new one.
   full views and 280×200 cards draw the same scene in scene units; it also removes the scope's
   views (frame loop, DOM listeners) and projects on cleanup. `test/paper-js-offline.test.ts`
   fails a `setup()` without `stage.own()`, and any `paper.setup()` / `paper.install()`.
-- Lay out with `stage.scene`, never `view.size` / `view.bounds`: after the fit those are the
-  canvas in project units, which differs between cards and full views.
+- Reference examples lay out with `stage.scene`, never `view.size` / `view.bounds`: after the
+  fit those are the canvas in project units, which differs between cards and full views.
+  Showcases follow the other rule in § Showcases.
 - `new Path()` and every other item constructor inserts into the project of the **active**
   scope, a page-wide variable. `setup()` and `own()` activate the scope, and Paper activates it
   again before a view's `onFrame` and a tool's handlers. Timers, promises and DOM listeners do
@@ -22,6 +23,19 @@ Found while building this gallery. Add to it when you hit a new one.
   The classes are shared: `const { Path, Point } = paper` is fine.
 - `view.onFrame` runs only while the canvas is in the viewport and the page is visible.
   Paper redraws by itself after changes (`autoUpdate`); no `view.draw()` needed.
+
+## Showcases (fill mode)
+
+- `createStage(el, ctx, { fill: true, scene? })`: the canvas fills the mount element, a
+  560 × 320 card or the full view, and follows it as it resizes. There is no hint and no bar
+  (`stage.bar` is null, so `shared/controls.ts` returns null): controls are the piece's own
+  HTML, appended to `stage.frame` over the canvas, with handlers wrapped in `stage.run`.
+- The canvas's shape changes (340 × 320 on a phone, up to 1200 × 720), so lay out in
+  `stage.onResize(fn)`, registered after `own()`: it runs once at once, then after every
+  resize, with the scope active. With `scene`, the whole scene rectangle stays in view and the
+  extra width or height shows around it: paint backdrops over `scope.view.bounds`, not the
+  scene. Without `scene`, zoom stays 1 and `view.bounds` is the canvas: lay out from it.
+- `scope.setup()` and `stage.own()` stay in `main.ts`: the offline test looks for them there.
 
 ## PaperScript vs JavaScript
 
@@ -38,6 +52,10 @@ Found while building this gallery. Add to it when you hit a new one.
   `stage.ghost(scope.view)`: `hover`, `drag`, `click` through `View#dispatchMouseEvent`, one
   gesture at a time page-wide, and `key` through `View#dispatchKeyEvent`. Never send DOM events.
 - Key events come from the document to the focused view: real typing only in full views.
+- Paper's key listener is on the document and delivers to the first visible view, so a tool's `onKeyDown`
+  hears typing anywhere on the page, cards included. Install key handlers only in full views (`!stage.preview`),
+  ignore events while an input, textarea, select or contenteditable has focus, and return `false` (which
+  prevents the default) only for keys actually acted on, so Enter still reaches a focused button.
 
 ## Text
 
@@ -97,3 +115,17 @@ Found while building this gallery. Add to it when you hit a new one.
   `await ghost.drag()` shows an empty frame while it waits. Clear in `tool.onMouseDown` instead.
 - The tutorial's PaperScript interop shares `window.globals` between scripts, which would leak
   between cards: not built. `paper.install()`/`paper.setup()` are banned (default scope).
+- `item.tween(from, to, { start: false })` never runs if started later with `tween.start()`: the
+  item's frame listener removes itself on the first frame while the tween isn't running. To delay
+  a tween, call `stage.after(ms, () => item.tween(...))` instead.
+- `definition.item = x` (and `new SymbolDefinition(x)`) centres the item on the origin; pass
+  `dontCenter` (`new SymbolDefinition(item, true)`) to keep its own coordinates, e.g. a wedge
+  whose apex must stay the rotation centre. `symbolItem.definition = newDef` swaps the shape.
+- `PathItem` is typed without `area` (Path and CompoundPath have it): cast to `paper.Path`.
+- `exportJSON()` writes `selected: true`, and `exportSVG` writes hidden items as `visibility="hidden"` plus a
+  `<filter>` for any shadow: take the selection off (`project.deselectAll()`) and `remove()` helper items
+  (shadow sheet, grid, overlay layer) around the call, then put them back. Undo by snapshot works as
+  `group.importJSON(groupJson)`: a Group importing its own JSON replaces its children.
+- Never `remove()` an item from inside its own tween's `then()` (or any frame handler of its own):
+  the view's frame-item count goes out of balance and every other tween stops, leaving flakes
+  half unfolded. Hide it and remove it later (next gesture, or `stage.after`).

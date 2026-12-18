@@ -218,7 +218,8 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   `const scope = new paper.PaperScope(); scope.setup(stage.canvas); stage.own(scope);`, which fits the scene and removes the
   scope's views and projects on cleanup. New items join the *active* scope, a page-wide variable: create them in timers,
   promises and DOM callbacks only through `stage.run/every/after/repeat` or `shared/controls.ts`. Mouse state is page-wide too,
-  so cards drive input with `stage.ghost(scope.view)` (`View#dispatchMouseEvent`, one gesture at a time). Docs are pinned to
+  so cards drive input with `stage.ghost(scope.view)` (`View#dispatchMouseEvent`, one gesture at a time). Showcases pass
+  `fill: true` (canvas fills the mount element, `onResize` for layout; traps § Showcases). Docs are pinned to
   the site's 0.17.0 commit (main describes 1.0). `test/paper-js-offline.test.ts` fails URLs and a `setup()` without `own()`.
 - Mosaic vgplot (`packages/mosaic-vgplot`): build on `shared/stage.ts` (`createStage`; traps in `shared/traps.md`):
   `const { vg } = stage`, a `createAPIContext` on a coordinator and DuckDB connection of the mount's own; call it as
