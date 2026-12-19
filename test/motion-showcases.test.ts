@@ -180,6 +180,31 @@ describe('createLive', () => {
   });
 });
 
+describe('createLive layout slots', () => {
+  it('does not stop a superseded layout animation: Motion hands its elements over', async () => {
+    const made: (Controls & { stopped: boolean })[] = [];
+    const M = {
+      animate: () => fakeControls(),
+      animateLayout: () => {
+        const c = fakeControls();
+        made.push(c);
+        return { then: (r: (c: Controls) => void) => void Promise.resolve().then(() => r(c)), shared: () => undefined };
+      },
+      scopeMotion: scopeMotion,
+      flushLayoutSnapshots: () => undefined,
+    } as unknown as Parameters<typeof createLive>[0];
+    const live = createLive(M);
+    const root = document.createElement('div');
+    live.slot('l').layout(root, () => undefined);
+    await sleep(0);
+    live.slot('l').layout(root, () => undefined);
+    await sleep(0);
+    expect(made[0]!.stopped).toBe(false);
+    live.kill();
+    expect(made[1]!.stopped).toBe(true);
+  });
+});
+
 describe('createLive layout release', () => {
   it('removes layout-animated elements under each root in one last instant update', () => {
     const calls: { root: unknown; update: () => void; opts: unknown }[] = [];
@@ -193,7 +218,7 @@ describe('createLive layout release', () => {
     } as unknown as Parameters<typeof createLive>[0];
     const live = createLive(M);
     const root = document.createElement('div');
-    root.innerHTML = '<p data-layout></p><b data-layout-id="x"></b><i></i><div class="inner"><u data-layout></u></div>';
+    root.innerHTML = '<p data-layout></p><b data-layout-id="x"></b><i></i><div class="inner"><u data-layout></u><s data-layout-lifted></s></div>';
     const inner = root.querySelector<HTMLElement>('.inner')!;
     live.slot('a').layout(root, () => undefined);
     live.slot('b').layout(inner, () => undefined);
@@ -204,8 +229,10 @@ describe('createLive layout release', () => {
     expect(calls[0]!.root).toBe(root);
     expect(calls[0]!.opts).toEqual({ duration: 0 });
     expect(flushed).toBe(1);
+    // The lifted element gets data-layout back before the update, so Motion tracks it.
+    expect(root.querySelector('s')!.hasAttribute('data-layout')).toBe(true);
     calls[0]!.update();
-    expect(root.querySelectorAll('[data-layout], [data-layout-id]')).toHaveLength(0);
+    expect(root.querySelectorAll('[data-layout], [data-layout-id], [data-layout-lifted]')).toHaveLength(0);
     expect(root.querySelector('i')).not.toBeNull();
   });
 });

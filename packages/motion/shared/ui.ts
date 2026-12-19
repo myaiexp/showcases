@@ -51,6 +51,8 @@
 //   (`onHold`, `onComplete`, `onRepeat`) are both valid returns.
 // - A drag `constraints` element is measured at drag() and at resize, not live. Options are fixed at drag()
 //   time: to change one from a control, stop the drag and call drag() again inside scope.run().
+// - Timeline playTo() keeps its stop point until the playhead crosses it, and play() does not clear it: after a
+//   playTo is interrupted (pause, scrub), a later play() still stops there. Only another playTo() replaces it.
 // - Not verified that `motion/mini` animations join a scope: keep their controls and stop() them yourself.
 
 import * as core from '@/ui/controls.ts';
