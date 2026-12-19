@@ -117,8 +117,9 @@ const mount: Mount = (el, { preview }) => {
         wraps.get(i)!.remove();
         f.bubbles[i]!.append(innerOf(i));
       }, SPRING).shared(`app-${i}`, SPRING);
+      // The face keeps its data-layout-id: Motion holds a node for it either way, and live.kill() can only
+      // release the nodes of elements it can still find by their layout attributes.
       live.after(0.7, () => {
-        innerOf(i).removeAttribute('data-layout-id');
         openIdx = -1;
         busy = false;
       });

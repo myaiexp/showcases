@@ -53,7 +53,10 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   Motion showcases: a scope keeps interrupted or stopped animations (and every fired `delay()`)
   until it ends, so the scope holds only gestures and observers, and every animation runs on a
   named slot of `shared/live.ts` (`live.slot(key).animate(…)`, `.layout(…)`), which stores one per
-  key outside any scope; timers are `live.after` / `live.every`. Cards build no gestures and drive
+  key outside any scope; timers are `live.after` / `live.every`. `animateLayout` keeps a node (and
+  its element) on a page-wide root until a layout update removes the element: pass the piece's root to
+  every `layout(root, …)` call, remove layout-animated elements only inside an update, and `live.kill()`
+  releases the rest. Cards build no gestures and drive
   the piece's own actions. `test/motion-showcases.test.ts` fails `animate`/`animateLayout`/`delay`
   imports, `scroll()` without `container`, window-level `resize()` and unpaired frame loops.
 - G6: build on `packages/g6/shared/graph.ts` (`mountGraph`, trap list); every example writes its

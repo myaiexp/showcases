@@ -180,6 +180,36 @@ describe('createLive', () => {
   });
 });
 
+describe('createLive layout release', () => {
+  it('removes layout-animated elements under each root in one last instant update', () => {
+    const calls: { root: unknown; update: () => void; opts: unknown }[] = [];
+    let flushed = 0;
+    const builder = { then: (r: (c: Controls) => void) => void r(fakeControls()), shared: () => builder };
+    const M = {
+      animate: () => fakeControls(),
+      animateLayout: (root: unknown, update: () => void, opts: unknown) => (calls.push({ root, update, opts }), builder),
+      scopeMotion: scopeMotion,
+      flushLayoutSnapshots: () => void flushed++,
+    } as unknown as Parameters<typeof createLive>[0];
+    const live = createLive(M);
+    const root = document.createElement('div');
+    root.innerHTML = '<p data-layout></p><b data-layout-id="x"></b><i></i><div class="inner"><u data-layout></u></div>';
+    const inner = root.querySelector<HTMLElement>('.inner')!;
+    live.slot('a').layout(root, () => undefined);
+    live.slot('b').layout(inner, () => undefined);
+    calls.length = 0;
+    live.kill();
+    // One update, on the outer root only (the inner root is inside it), removing all three adopted elements.
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.root).toBe(root);
+    expect(calls[0]!.opts).toEqual({ duration: 0 });
+    expect(flushed).toBe(1);
+    calls[0]!.update();
+    expect(root.querySelectorAll('[data-layout], [data-layout-id]')).toHaveLength(0);
+    expect(root.querySelector('i')).not.toBeNull();
+  });
+});
+
 const root = join(import.meta.dirname, '../packages/motion/examples');
 const showcaseFiles = exampleSources('motion').filter(([name]) =>
   existsSync(join(root, name.split('/')[0]!, 'showcase.ts')),
