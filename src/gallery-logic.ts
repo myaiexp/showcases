@@ -3,6 +3,7 @@
 import type { PackageEntry } from './registry.ts';
 
 export const SORTS = {
+  featured: 'Showcases first',
   newest: 'Newest',
   name: 'Name',
   showcases: 'Most showcases',
@@ -28,9 +29,13 @@ export function filterPackages(
 export function sortPackages(list: readonly PackageEntry[], key: SortKey): PackageEntry[] {
   const byName = (a: PackageEntry, b: PackageEntry): number => a.name.localeCompare(b.name);
   const out = [...list];
+  const newest = (a: PackageEntry, b: PackageEntry): number => b.added.localeCompare(a.added) || byName(a, b);
   switch (key) {
+    case 'featured':
+      // Packages with showcases lead (they are the site's main content), each group newest first.
+      return out.sort((a, b) => Number(b.showcaseCount > 0) - Number(a.showcaseCount > 0) || newest(a, b));
     case 'newest':
-      return out.sort((a, b) => b.added.localeCompare(a.added) || byName(a, b));
+      return out.sort(newest);
     case 'name':
       return out.sort(byName);
     case 'showcases':

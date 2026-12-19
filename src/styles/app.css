@@ -128,12 +128,6 @@ body {
   font-weight: 600;
   color: var(--fg-1);
 }
-.sc-card-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-}
 
 .sc-tag {
   background: var(--accent-glow);

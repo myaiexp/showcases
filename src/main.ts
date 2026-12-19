@@ -2,6 +2,7 @@
 
 import './styles/app.css';
 import './styles/tiers.css';
+import './styles/package-card.css';
 import { findPackage } from './registry.ts';
 import { onRouteChange } from './router.ts';
 import { renderExample } from './views/example.ts';

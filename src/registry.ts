@@ -97,6 +97,20 @@ export async function loadExamples(pkg: PackageEntry): Promise<ExampleEntry[]> {
   return sortExamples(pkg, entries);
 }
 
+/**
+ * One package's showcase titles in gallery order. Loads only its showcase metadata (the
+ * `showcases-<pkg>` chunk), never the reference metas, so the home page can list them cheaply.
+ */
+export async function loadShowcaseTitles(pkg: PackageEntry): Promise<string[]> {
+  const prefix = `/packages/${pkg.slug}/examples/`;
+  const entries = await Promise.all(
+    Object.entries(showcaseLoaders)
+      .filter(([path]) => path.startsWith(prefix))
+      .map(async ([path, load]) => toEntry(pkg.slug, slugsOf(path).example ?? '', await load(), 'showcase')),
+  );
+  return sortExamples(pkg, entries).map((e) => e.title);
+}
+
 export function loadMount(pkg: string, example: string): Promise<Mount> {
   const load = mountLoaders[`/packages/${pkg}/examples/${example}/main.ts`];
   if (!load) return Promise.reject(new Error(`No example ${pkg}/${example}`));

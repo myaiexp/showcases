@@ -1,12 +1,12 @@
 // Home view: every package as a card, with category filter, search and sort
 
 import { ALL, SORTS, type SortKey, filterPackages, sortPackages, usedCategories } from '../gallery-logic.ts';
-import { type PackageEntry, packages } from '../registry.ts';
-import { formatRoute } from '../router.ts';
+import { packages } from '../registry.ts';
 import { CATEGORIES } from '../types.ts';
 import { h } from '../ui/dom.ts';
+import { packageCard } from './package-card.ts';
 
-const state = { category: ALL, query: '', sort: 'newest' as SortKey };
+const state = { category: ALL, query: '', sort: 'featured' as SortKey };
 
 export function renderHome(root: HTMLElement): () => void {
   const grid = h('div', { class: 'card-grid sc-package-grid' });
@@ -74,15 +74,3 @@ export function renderHome(root: HTMLElement): () => void {
 }
 
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-function packageCard(p: PackageEntry): HTMLElement {
-  const reference = plural(p.exampleCount, 'reference example');
-  const count = p.showcaseCount > 0 ? `${plural(p.showcaseCount, 'showcase')} · ${reference}` : reference;
-  return h(
-    'a',
-    { class: 'sc-card sc-package-card', href: formatRoute({ view: 'package', pkg: p.slug }) },
-    h('div', { class: 'sc-card-title' }, p.name),
-    h('p', { class: 'dim' }, p.tagline),
-    h('div', { class: 'sc-card-foot' }, h('span', { class: 'tag sc-tag' }, p.category), h('span', { class: 'dim' }, count)),
-  );
-}

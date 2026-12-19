@@ -11,8 +11,8 @@ import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 
-/** `/packages/<pkg>/examples/<ex>/meta.ts` (or `showcase.ts`) → `<pkg>`. */
-const META = /\/packages\/([^/]+)\/examples\/[^/]+\/(?:meta|showcase)\.ts$/;
+/** `/packages/<pkg>/examples/<ex>/meta.ts` (or `showcase.ts`) → `<pkg>` and the file's kind. */
+const META = /\/packages\/([^/]+)\/examples\/[^/]+\/(meta|showcase)\.ts$/;
 
 /**
  * Pizzicato replaces AudioNode.prototype.connect page-wide when it loads, dropping
@@ -82,11 +82,14 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
-              // One chunk per package for all its example metadata, so opening a package
-              // with hundreds of examples is one request, not hundreds.
+              // One chunk per package for its reference metadata and one for its showcase
+              // metadata, so opening a package with hundreds of examples is two requests, not
+              // hundreds. Showcases get their own chunk because the home page loads only them
+              // (each card lists its showcase titles) and should not pull hundreds of metas.
               name: (id: string) => {
-                const pkg = META.exec(id)?.[1];
-                return pkg ? `meta-${pkg}` : null;
+                const m = META.exec(id);
+                if (!m) return null;
+                return m[2] === 'showcase' ? `showcases-${m[1]}` : `meta-${m[1]}`;
               },
             },
           ],

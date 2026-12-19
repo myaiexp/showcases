@@ -1,0 +1,65 @@
+/* Home-page package cards: title row with category, stats footer, the featured showcase card */
+
+.sc-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+/* The tag is 16px tall against the title's 18px line: 1px down centres it on the first line. */
+.sc-card-head .sc-tag {
+  flex: none;
+  margin-top: 1px;
+}
+
+.sc-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+/* Each stat stays on one line; when the card is too narrow for both, the second moves down whole. */
+.sc-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.sc-stat {
+  white-space: nowrap;
+}
+.sc-stat b {
+  font-weight: 600;
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.sc-stat-showcases,
+.sc-stat-showcases b {
+  color: var(--accent-text);
+}
+
+/* A package with showcases: accent edge and wash, and its showcase titles above the stats. */
+.sc-package-card-featured {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  background-image: linear-gradient(180deg, var(--accent-glow), transparent 60%);
+}
+.sc-package-card-featured:hover {
+  border-color: var(--accent);
+}
+.sc-package-card-featured .sc-card-foot {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+/* Two lines at most, and two lines' height while loading, so cards in a row keep one footer line. */
+.sc-card-showcases {
+  font-size: var(--text-sm);
+  line-height: var(--leading);
+  color: var(--fg-1);
+  min-height: calc(2em * var(--leading));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}

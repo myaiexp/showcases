@@ -48,6 +48,21 @@ describe('gallery logic', () => {
     expect(sortPackages(withShowcases, 'showcases').map((p) => p.slug)).toEqual(['d', 'b', 'a', 'c']);
   });
 
+  it('puts packages with showcases first by default, each group newest first', () => {
+    const mixed = [
+      pkg('old-showcase', 'Graphics', '2026-01-01', 5, 2),
+      pkg('new-plain', 'Audio', '2026-04-01', 50),
+      pkg('new-showcase', 'Text', '2026-03-01', 1, 12),
+      pkg('old-plain', 'Graphics', '2026-02-01', 9),
+    ];
+    expect(sortPackages(mixed, 'featured').map((p) => p.slug)).toEqual([
+      'new-showcase',
+      'old-showcase',
+      'new-plain',
+      'old-plain',
+    ]);
+  });
+
   it('lists only used categories, canonical order, All first', () => {
     expect(usedCategories(list, ['Animation', 'Graphics', 'Audio'])).toEqual([ALL, 'Graphics', 'Audio']);
   });
