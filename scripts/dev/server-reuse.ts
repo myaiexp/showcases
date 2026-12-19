@@ -30,7 +30,11 @@ export async function claimOrReuse(opts: ReuseOptions): Promise<Start> {
   if (first.claimed) return first;
   if (opts.replace) {
     const stopped = await stop(first.record, log, stopMs, pollMs);
-    if (!stopped) return { failed: `this worktree's dev server (pid ${first.record.holder.pid}) did not stop within ${stopMs / 1000}s` };
+    if (!stopped) {
+      // A launcher still bundling dependencies handles SIGTERM only when the bundle is done.
+      const why = first.record.url ? '' : ' (it may still be bundling dependencies, and stops once that ends; try again then)';
+      return { failed: `this worktree's dev server (pid ${first.record.holder.pid}) did not stop within ${stopMs / 1000}s${why}` };
+    }
     first = claim(root, me);
     if (first.claimed) return first;
     return { failed: `another dev server claimed this worktree (pid ${first.record.holder.pid}) while the old one stopped` };

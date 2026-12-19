@@ -69,6 +69,6 @@ it('exits a second raw Vite where a live process holds the claim', async () => {
   claim(root, { pid: process.ppid, start: null });
   const exits: number[] = [];
   await serve(null, (code) => exits.push(code));
-  expect(exits).toEqual([0]);
+  expect(exits).toEqual([1]);
   expect(readRecord(root)?.holder.pid).toBe(process.ppid);
 });

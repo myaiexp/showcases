@@ -7,7 +7,8 @@ import { claim, release, self, update, type Proc } from './server-record.ts';
  * Under pnpm dev the launcher has claimed the worktree already (scripts/dev/server-reuse.ts)
  * and passes its pid; this adds the server's pid and URL once it listens, which is what a
  * second pnpm dev hands back. Run as raw Vite (pnpm exec vite), the server claims the
- * worktree itself, and exits with the running server's URL when another holds it.
+ * worktree itself, and where another holds it, prints that one's URL and exits 1: it did
+ * not start what it was asked to.
  * vitest's servers (and any without a watcher or an HTTP server) are left out.
  */
 
@@ -37,12 +38,18 @@ export function serverRecord({ enabled, root, launcherPid, exit = (code) => proc
           server.config.logger.error(
             `\nA dev server already serves this worktree ${where}, pid ${record.holder.pid}. Use it, or stop it before starting another.\n`,
           );
-          exit(0);
+          if (record.url) console.log(record.url);
+          exit(1);
           return;
         }
         holder = me;
-        http.once('close', () => release(root, me));
-        process.once('exit', () => release(root, me));
+        const onExit = () => release(root, me);
+        process.once('exit', onExit);
+        http.once('close', () => {
+          // Dropped with the server, so in-process restarts do not pile up exit listeners.
+          process.off('exit', onExit);
+          release(root, me);
+        });
       }
       http.once('listening', () => {
         const url = urlOf(server, http.address());

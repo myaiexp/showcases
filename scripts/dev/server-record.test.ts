@@ -1,8 +1,9 @@
 // The worktree's dev-server claim: one live holder, and dead or recycled pids never block
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { claim, isAlive, processStart, readRecord, recordFile, release, self, update } from './server-record.ts';
 
@@ -66,3 +67,25 @@ it('lets only the holder update or release the claim', () => {
   expect(readRecord(root)).toBeNull();
 });
 
+
+it("takes a dead holder's claim over only after re-reading it under the lock", async () => {
+  // The race it closes: two starts both read a dead holder's record; the first replaces it,
+  // and the second must not then delete that fresh claim. Holding the lock here pauses a
+  // takeover between its first read and its delete.
+  const mod = fileURLToPath(new URL('./server-record.ts', import.meta.url));
+  claim(root, { pid: deadPid(), start: null });
+  const lock = `${recordFile(root)}.lock`;
+  writeFileSync(lock, 'test', { flag: 'wx' });
+  const code = `import { claim, self } from ${JSON.stringify(mod)}; console.log(claim(${JSON.stringify(root)}, self()).claimed);`;
+  const child = spawn(process.execPath, ['--input-type=module', '-e', code], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const out = new Promise<string>((r) => child.stdout.once('data', (d) => r(String(d).trim())));
+  let early = false;
+  void out.then(() => (early = true));
+  await new Promise((r) => setTimeout(r, 500));
+  expect(early, 'the takeover waits for the lock').toBe(false);
+  // Meanwhile a live process (this one) has claimed the worktree.
+  writeFileSync(recordFile(root), JSON.stringify({ holder: self() }));
+  rmSync(lock);
+  expect(await out).toBe('false');
+  expect(readRecord(root)?.holder.pid).toBe(process.pid);
+});
