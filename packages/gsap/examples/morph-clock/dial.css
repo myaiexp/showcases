@@ -1,0 +1,76 @@
+/* Morph Clock: the timer dial, nested under this example's own selector */
+[data-example='gsap/morph-clock'] {
+  /* The dial */
+  .dial {
+    position: relative;
+    display: none;
+    width: min(100cqw, 100cqh);
+    aspect-ratio: 1;
+  }
+  .is-timer .dial {
+    display: block;
+  }
+  .dial-face,
+  .knob,
+  .knob svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .dial-disc {
+    fill: rgba(255, 240, 215, 0.04);
+    stroke: var(--mc-line);
+  }
+  .dial-ticks {
+    stroke: var(--mc-dim);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .dial-track {
+    fill: none;
+    stroke: var(--mc-line);
+    stroke-width: 5;
+  }
+  .dial-arc {
+    fill: none;
+    stroke: var(--mc-amber);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .dial-nums text {
+    fill: var(--mc-dim);
+    font: 10px ui-monospace, Menlo, monospace;
+    text-anchor: middle;
+  }
+  .dial-min {
+    fill: var(--mc-cream);
+    font: 600 38px ui-monospace, Menlo, monospace;
+  }
+  .dial-unit {
+    fill: var(--mc-dim);
+    font: 11px ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .knob {
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none;
+    &:active {
+      cursor: grabbing;
+    }
+  }
+  .grip {
+    fill: var(--mc-cream);
+  }
+  .grip-halo {
+    fill: rgba(255, 154, 60, 0.35);
+  }
+  .dial.is-locked .knob {
+    cursor: default;
+  }
+  .dial.is-locked .grip {
+    fill: var(--mc-amber);
+  }
+}

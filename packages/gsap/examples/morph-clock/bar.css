@@ -1,0 +1,65 @@
+/* Morph Clock: the control bar, nested under this example's own selector */
+[data-example='gsap/morph-clock'] {
+  /* The bar */
+  .bar {
+    display: none;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+  }
+  .is-stopwatch .bar,
+  .is-timer .bar {
+    display: flex;
+  }
+  .btn {
+    min-width: 76px;
+    padding: 9px 18px;
+    border: 1px solid var(--mc-line);
+    border-radius: 999px;
+    background: var(--mc-panel);
+    color: var(--mc-cream);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 240, 215, 0.12);
+    }
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--mc-cream);
+      outline-offset: 2px;
+    }
+  }
+  .btn.go {
+    min-width: 96px;
+    border-color: transparent;
+    background: var(--mc-amber);
+    color: var(--mc-ink);
+    font-weight: 600;
+    &:hover:not(:disabled) {
+      background: #ffb061;
+    }
+  }
+  .btn.step {
+    min-width: 40px;
+    padding: 9px 0;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .b-lap,
+  .step {
+    display: none;
+  }
+  .is-stopwatch .b-lap,
+  .is-timer .step {
+    display: inline-block;
+  }
+}

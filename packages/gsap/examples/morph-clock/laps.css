@@ -1,0 +1,69 @@
+/* Morph Clock: the lap list, nested under this example's own selector */
+[data-example='gsap/morph-clock'] {
+  /* The laps */
+  .laps {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: var(--mc-panel);
+  }
+  .is-stopwatch .laps {
+    display: flex;
+  }
+  .laps-head {
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    color: var(--mc-amber);
+    font-size: 13px;
+    font-variant-caps: all-small-caps;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+  .laps-count {
+    color: var(--mc-dim);
+  }
+  .laps-list {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    overflow: hidden;
+    list-style: none;
+  }
+  .laps-list li {
+    display: grid;
+    grid-template-columns: 2.2em 1fr auto;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--mc-line);
+    font: 13px ui-monospace, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .laps-list li b {
+    color: var(--mc-dim);
+    font-weight: 500;
+  }
+  .laps-list li .total {
+    color: var(--mc-dim);
+  }
+  .laps-list li.is-gone {
+    display: none;
+  }
+  .laps-empty {
+    margin: 0;
+    color: var(--mc-dim);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .laps.has-rows .laps-empty {
+    display: none;
+  }
+}

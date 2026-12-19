@@ -1,0 +1,237 @@
+/* Morph Clock: a deep-ink face with warm numerals, all nested under this example's own selector */
+[data-example='gsap/morph-clock'] {
+  --mc-ink: #15110e;
+  --mc-cream: #f6ead6;
+  --mc-dim: #8d7d68;
+  --mc-amber: #ff9a3c;
+  --mc-line: rgba(255, 240, 215, 0.1);
+  --mc-panel: rgba(255, 240, 215, 0.045);
+
+  .mc {
+    --mc-colon: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    overflow: hidden;
+    color: var(--mc-cream);
+    font-family: ui-sans-serif, system-ui, 'Helvetica Neue', sans-serif;
+    background:
+      radial-gradient(90% 80% at 50% -10%, #33231a 0%, rgba(51, 35, 26, 0) 70%),
+      var(--mc-ink);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 30px;
+  }
+
+  .mc-label {
+    color: var(--mc-amber);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.24em;
+  }
+
+  .seg {
+    position: relative;
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--mc-panel);
+    box-shadow: inset 0 0 0 1px var(--mc-line);
+  }
+
+  .seg-pill {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    width: 0;
+    border-radius: 999px;
+    background: var(--mc-amber);
+  }
+
+  .seg-btn {
+    position: relative;
+    z-index: 1;
+    padding: 5px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--mc-dim);
+    font: inherit;
+    font-size: 13px;
+    font-variant-caps: all-small-caps;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: color 0.25s;
+
+    &.on {
+      color: var(--mc-ink);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--mc-cream);
+      outline-offset: 1px;
+    }
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .stage {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 26px 34px 12px;
+    box-sizing: border-box;
+    border-radius: 24px;
+    background: var(--mc-panel);
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .ring-track {
+    stroke: var(--mc-line);
+    stroke-width: 3;
+  }
+  .ring-bar {
+    stroke: var(--mc-amber);
+    stroke-width: 3;
+  }
+  .ring-flash {
+    stroke: #ffd9a0;
+    stroke-width: 3;
+    opacity: 0;
+  }
+
+  .num {
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    overflow: visible;
+  }
+  .glyph {
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .colon {
+    fill: var(--mc-amber);
+    stroke: none;
+    opacity: var(--mc-colon);
+  }
+
+  .sub {
+    flex: none;
+    margin-top: 8px;
+    min-height: 20px;
+    color: var(--mc-dim);
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+  }
+  .is-stopwatch .sub {
+    color: var(--mc-amber);
+  }
+
+  .side {
+    display: none;
+    flex: 0 0 36%;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    container-type: size;
+  }
+  .is-stopwatch .side,
+  .is-timer .side {
+    display: flex;
+  }
+
+  /* The preview is the numerals alone */
+  .is-preview .body {
+    flex: 1;
+  }
+  .is-preview .stage {
+    padding: 22px 30px 8px;
+  }
+
+  /* Narrow: the side panel moves under the numerals and the chrome tightens */
+  .is-narrow {
+    gap: 8px;
+    padding: 10px 12px;
+
+    .head {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .seg-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .body {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stage {
+      padding: 18px 22px 8px;
+      border-radius: 18px;
+    }
+    .side {
+      flex: 0 0 96px;
+    }
+    .sub {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    .laps {
+      padding: 6px 10px;
+      gap: 4px;
+    }
+    .laps-list li {
+      padding: 2px 0;
+      font-size: 12px;
+    }
+    .laps-empty {
+      font-size: 12px;
+    }
+    .btn {
+      min-width: 0;
+      padding: 7px 14px;
+    }
+    .btn.go {
+      min-width: 84px;
+    }
+    .bar {
+      min-height: 34px;
+    }
+  }
+}

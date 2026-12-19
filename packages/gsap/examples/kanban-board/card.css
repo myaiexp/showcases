@@ -1,0 +1,204 @@
+/* Kanban Board: the cards, their buttons and the drop marker, nested under this example's own selector */
+[data-example='gsap/kanban-board'] {
+  .kb-card {
+    position: relative;
+    display: flex;
+    flex: none;
+    background: var(--kb-card);
+    border: 1px solid var(--kb-line);
+    border-radius: 10px;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    cursor: grab;
+  }
+
+  .kb-card:focus-visible {
+    box-shadow: 0 0 0 2px var(--kb-accent);
+  }
+
+  .kb-card.is-drag {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5);
+    cursor: grabbing;
+  }
+
+  .kb-grip {
+    flex: none;
+    touch-action: none;
+    width: 15px;
+    background: radial-gradient(circle, rgba(160, 175, 220, 0.38) 1.1px, transparent 1.5px) 50% 50% / 7px 7px;
+    border-radius: 10px 0 0 10px;
+  }
+
+  .kb-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px 8px 8px 1px;
+  }
+
+  .kb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 20px;
+  }
+
+  .kb-tag {
+    padding: 2px 8px;
+    color: hsl(var(--h) 90% 78%);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    background: hsl(var(--h) 60% 40% / 0.28);
+    border-radius: 99px;
+  }
+
+  .kb-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  .kb-card.is-done .kb-title {
+    color: #b3bddc;
+  }
+
+  .kb-foot {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .kb-who {
+    display: grid;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: hsl(var(--h) 90% 92%);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: hsl(var(--h) 55% 38%);
+    border-radius: 50%;
+    place-items: center;
+  }
+
+  .kb-due {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--kb-mute);
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kb-cal {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-width: 1.2;
+  }
+
+  .kb-check {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    opacity: 0;
+  }
+
+  .kb-card.is-done .kb-check {
+    opacity: 1;
+  }
+
+  .kb-check circle {
+    fill: #22c55e;
+  }
+
+  .kb-check path {
+    fill: none;
+    stroke: #fff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .kb-acts {
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .kb-card:hover .kb-acts,
+  .kb-card:focus-within .kb-acts {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .kb-acts {
+      opacity: 1;
+    }
+  }
+
+  .kb-act {
+    display: grid;
+    width: 20px;
+    min-height: 0;
+    height: 20px;
+    padding: 0;
+    color: var(--kb-mute);
+    font: 600 14px/1 ui-sans-serif, system-ui, sans-serif;
+    background: rgba(255, 255, 255, 0.07);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    place-items: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kb-act:hover,
+  .kb-act:focus-visible {
+    color: var(--kb-ink);
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .kb-del:hover {
+    color: #fff;
+    background: #d9484a;
+  }
+
+  .kb-slot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--kb-accent);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 122, 89, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    z-index: 5;
+  }
+
+  .kb-slot.on {
+    opacity: 1;
+  }
+
+  @media (pointer: coarse) {
+    .kb-act {
+      width: 28px;
+      height: 28px;
+      font-size: 17px;
+    }
+  }
+}
