@@ -50,6 +50,26 @@ docs claims that differ from the installed version. One entry each; add yours.
 - **Vignette paints solid colour past its radius:** `addVignette(x, y, radius, strength, colour)` fills
   every pixel farther than `radius` (0..1 of the screen) with `colour`, so a radius under ~0.75 blacks
   out the corners and edges of a game. Use radius 1 and a low strength for a gentle edge.
+- **TileSprite edges wrap:** bilinear sampling at a TileSprite's top or bottom edge blends in the
+  texture's opposite edge row, which draws a faint line across the whole width. Inset the edge rows
+  or give the texture a clear 1–2 px border.
+- **A camera fade stays black:** after `fadeOut()` completes the camera stays faded until
+  `resetFX()` or a `fadeIn()`, so an over panel shown after a fade sits on black.
+- **The HUD scene hears a tap first:** scenes on top get pointer events first, so the tap that calls
+  `flow.play()` in the HUD then reaches the world's POINTER_DOWN as a game input. Ignore pointers
+  that were down when play started until they are released.
+- **`Zone.setCircleDropZone(r)` is off by a radius:** it builds `Circle(0, 0, r)`, centred on the zone's
+  top-left, and the hit test adds `displayOrigin`, so the drop circle sits a radius up and left of the
+  zone. Use `zone.setDropZone(new Phaser.Geom.Circle(r, r, r), Phaser.Geom.Circle.Contains)`.
+- **Time scale differs per system:** `physics.world.timeScale` (Arcade) is inverse (1/f speeds it
+  up); the scene clock (`time.timeScale`) and `tweens.timeScale` are separate and direct.
+- **SpriteGPULayer member animations:** with `loop: false` a Linear animation is
+  `base + amplitude × ((layerTime − creationTime)/duration − delay)`, unbounded both ways (the shader's
+  `repeats` is `floor(amplitude)`, not of the time). `creationTime` is shared by every animated
+  property of a member, so a show-at-spawn alpha is done with a Stepped alpha on a long period and
+  `creationTime` shifted half a period early (bases compensated). The layer's `timeElapsed` resets
+  every hour (`timeElapsedResetPeriod`); `resetTimer(0)` on each round avoids it. Under SwiftShader a
+  layer of ~25k members renders at a few fps, so headless checks of it are slow; a real GPU is not.
 - **Headless touch checks set `pageX/pageY` with the scroll added:** Phaser maps touches through
   `pageX/pageY`, so a synthetic `Touch` whose page coordinates omit `scrollY` lands off target.
 - **Bests (`best.ts`) are for human runs:** `createFlow` never writes in a card or for the
