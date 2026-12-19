@@ -1,0 +1,36 @@
+// Chapter one of the story: the last ferry to Skerrow
+import type { ChapterData } from "./types.ts";
+
+export default {
+  numeral: "ONE",
+  title: "The Last Ferry",
+  paras: [
+    "T|HE LAST FERRY| of the year left the mainland at ten past four. The timetable pinned inside the cabin said four o’clock, but nobody aboard looked at it, and the woman in the red hat who sat opposite Nora only smiled when Nora did.",
+    "“You’re for the Aldous house,” the woman said. It was not a question. “You have her chin.”",
+    "Nora had not known she owned a chin worth inheriting. She touched it, absently, and looked out through the salt-streaked window at the water, which was the colour of an old spoon. Somewhere behind them the mainland was folding itself into the dusk.",
+    "“I’m only here to close the house,” she said. “A week. Perhaps ten days. There is a solicitor, and a man who wants to buy the shop.”",
+    "“Ten days,” said the woman, and looked pleased, as if Nora had handed her something. “That is long enough to be late for a thing. Mind you are.”",
+    "Nora did not ask what she meant. Eleven hours of trains had left room in her for one question only, and it was whether there would be a bed.",
+    "The island came up out of the dark like the back of a slow animal. First a smell, kelp and woodsmoke and cold stone, then a few lamps strung along a curve of shore, then the tower.",
+    "It stood at the end of the harbour wall, square and plain, with a clock set high on its face. Nora found herself checking her phone against it out of habit. The tower said twenty-three minutes past five. The phone said sixteen minutes past.",
+    "*Seven minutes slow,* she thought, *and nobody has fixed it.* Then the ferry bumped the quay, and the ramp came down with a clang, and a man in a yellow coat was holding out his hand.",
+    "“Tomas Reeve,” he said. “I take the bags. You’ll want the road on the left, past the net sheds. Mrs Aldous left a key with me, and a list.”",
+    "“A list of what?”",
+    "“I never read it. It’s in an envelope. She was particular about envelopes.” He swung her case onto his shoulder as though it held nothing at all. “You were meant to come in the summer, you know. She kept saying so. *When Nora comes in the summer.”*",
+    "Nora said that she had been busy. It sounded, even to her, like a very small word to set down in front of seven summers.",
+    "They walked. The road was a pale stripe between walls of black stone, and the wind off the sea came across it in long, unhurried pushes, like someone testing a door.",
+    "Houses showed their windows one by one. In each a light was on, and in each, she noticed, a clock could be seen: on a sill, over a stove, in a cheap plastic frame beside a calendar.",
+    "“Everyone has one,” Tomas said, seeing her look. “Your grandmother mended most of them. The ones she couldn’t, she sold us new, at a price that made you feel you had been given a gift.”",
+    "“And they’re all slow?”",
+    "He stopped. “Seven minutes.” He said it plainly, the way one gives the depth of a harbour. “Everything on Skerrow runs seven minutes behind the mainland. We call it the island hour. Does it trouble you?”",
+    "“It’s only that it seems a lot of trouble to take. To keep seven minutes.”",
+    "Tomas shifted the case to his other shoulder. “That’s what I said, once. She told me to go and ask the tide.”",
+    "“And did you?”",
+    "“I’m a ferryman,” he said. “I ask the tide about everything. It never answers a straight question.”",
+    "The house was the last one before the road gave up. It had a blue door, faded nearly to grey, and a brass plate beside it that read A. ALDOUS, CLOCKS AND WATCHES, MENDED AND MADE. Tomas set the case on the step and produced a key as long as a spoon.",
+    "“Supper’s on at the Anchor if you want it,” he said. “They’ll tell you it’s ready at seven. It will be ready at seven minutes past.”",
+    "He left her there with the key, the envelope and the dark. She stood a long minute with her hand on the cold brass of the plate. Then she opened the door, and the house breathed out at her: oil, dust, warm metal, and under it all a sound she had forgotten.",
+    "She had heard it in this very hallway when she was nine. It was ticking. Dozens of clocks, perhaps a hundred, each at its own small pace, all of them together making a soft, uneven rain.",
+    "Nora stood in the doorway with her bag in her hand and listened to every one of them being seven minutes late.",
+  ],
+} satisfies ChapterData;
