@@ -1,3 +1,4 @@
+/* Widget className theming: the neon widget theme */
 [data-example='deck-gl/widget-class-name'] {
   .neon {
     --button-size: 40px;

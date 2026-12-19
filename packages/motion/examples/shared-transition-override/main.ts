@@ -3,6 +3,7 @@ import { animateLayout, delay, scopeMotion } from 'motion';
 import type { AnimationOptions } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint, panel } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const SHOES = [['Runner', 120, 4.6], ['Trail', 95, 4.1], ['Court', 80, 4.8], ['Slide', 40, 3.9]] as const;
@@ -63,12 +64,16 @@ const mount: Mount = (el, { preview }) => {
     opts.forEach((o) => o.addEventListener('click', () => scope.run(() => choose(o.dataset.s as Sort))));
   });
 
-  if (preview) return () => scope.cancel();
+  if (preview) return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
   const p = panel(el);
   p.select('Pill transition', Object.keys(PILL), pill, (v) => { pill = v; });
   hint(el, 'Click the sort options. The list always uses the quick default; change the pill transition to see how .shared() makes the pill differ.');
   return () => {
     scope.cancel();
+    releaseLayout(el);
     p.dispose();
   };
 };

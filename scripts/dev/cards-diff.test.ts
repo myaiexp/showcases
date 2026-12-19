@@ -60,6 +60,29 @@ describe('compareSnapshots', () => {
     expect(partial.incomplete).toEqual(['after']);
   });
 
+  it('lists new warnings without failing the comparison, and ranks WARN between OK and EMPTY', () => {
+    const before = snap({ p: { done: true, results: [card('a', 'OK', { warnings: ['old'] }), card('b', 'WARN')], pageErrors: [] } });
+    const after = snap({
+      p: {
+        done: true,
+        results: [card('a', 'OK', { warnings: ['old', 'deprecated'] }), card('b', 'EMPTY')],
+        pageErrors: [],
+        pageWarnings: ['page warn'],
+      },
+    });
+    const diff = compareSnapshots(before, after);
+    expect(diff.newWarnings).toEqual([
+      { key: 'p (page)', lines: ['page warn'] },
+      { key: 'p/a', lines: ['deprecated'] },
+    ]);
+    expect(diff.regressions).toEqual([{ key: 'p/b', before: 'WARN', after: 'EMPTY' }]);
+    const quiet = snap({ p: { done: true, results: [card('a', 'OK')], pageErrors: [] } });
+    const warned = snap({ p: { done: true, results: [card('a', 'OK', { warnings: ['w'] })], pageErrors: [] } });
+    expect(compareSnapshots(quiet, warned).ok).toBe(true);
+    expect(compareSnapshots(quiet, snap({ p: { done: true, results: [card('a', 'WARN')], pageErrors: [] } })).ok).toBe(false);
+    expect(formatComparison(compareSnapshots(quiet, warned))).toContain('1 card with new warnings');
+  });
+
   it('formats a readable report', () => {
     const before = snap({ p: { done: true, results: [card('a', 'OK')], pageErrors: [] } });
     const after = snap({ p: { done: true, results: [card('a', 'THROW', { error: 'boom' })], pageErrors: [] } });

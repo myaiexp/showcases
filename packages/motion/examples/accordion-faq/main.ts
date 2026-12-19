@@ -2,6 +2,7 @@
 import { animate, animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const FAQ = [
@@ -45,7 +46,10 @@ const mount: Mount = (el, { preview }) => {
     }
     qas.forEach((qa, i) => qa.querySelector('.q')!.addEventListener('click', () => scope.run(() => toggle(i))));
   });
-  return () => scope.cancel();
+  return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
 };
 
 export default mount;

@@ -2,6 +2,7 @@
 import { animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint, panel } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const COLOURS = ['#7c5cff', '#2fc4b2', '#ff7a59', '#f2b84b'];
@@ -29,7 +30,10 @@ const mount: Mount = (el, { preview }) => {
     };
     delay(tick, 0.6);
   });
-  if (preview) return () => scope.cancel();
+  if (preview) return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
 
   const p = panel(el);
   const showTime = p.readout('time', '0.00s');
@@ -52,6 +56,7 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     scope.cancel();
+    releaseLayout(el);
     p.dispose();
   };
 };

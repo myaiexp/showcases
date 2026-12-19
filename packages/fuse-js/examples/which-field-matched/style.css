@@ -1,3 +1,4 @@
+/* Say why it matched: result lines and the matched key label */
 [data-example='fuse-js/which-field-matched'] {
   .wf-line {
     display: block;

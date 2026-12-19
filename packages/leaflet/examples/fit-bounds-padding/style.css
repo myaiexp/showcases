@@ -1,3 +1,4 @@
+/* fitBounds with padding: the panel the padding keeps the bounds clear of */
 [data-example='leaflet/fit-bounds-padding'] {
   .panel {
     position: absolute;

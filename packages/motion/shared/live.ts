@@ -1,5 +1,6 @@
 // Named animation slots kept outside Motion scopes, so cleanup can stop them
 import * as Motion from 'motion';
+import { releaseLayout } from './release-layout.ts';
 
 // Why not just a scopeMotion: a scope keeps an animation until its `finished` resolves, and an
 // animation interrupted by a later one on the same value (or stop()ped) never resolves it, so a
@@ -53,12 +54,7 @@ export interface Live {
   readonly size: number;
 }
 
-/**
- * Set this attribute on an element while it is taken out of layout animations by removing its `data-layout`
- * (a row held by a drag), and remove it when the attribute goes back: kill() can then still find and release it.
- */
-export const LIFTED = 'data-layout-lifted';
-const HELD = `[data-layout], [data-layout-id], [${LIFTED}]`;
+export { LIFTED } from './release-layout.ts';
 
 export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => void = console.error): Live {
   // A private scope whose only use is ignore(): it runs a function with no active scope, so a
@@ -114,27 +110,12 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
   // nodeType, not instanceof: an iframe piece's elements come from another realm.
   const isElement = (x: unknown): x is Element => (x as Node | null)?.nodeType === 1;
 
-  // animateLayout() mounts a projection node for every [data-layout] / [data-layout-id] element it sees, on
-  // a page-wide root, and only a later layout update that removes the element unmounts it. A piece that
-  // unmounts would leave every such element reachable from that root (measured: 66 per photo-library card).
-  // So kill() runs one last, instant update per layout root that removes them, and Motion drops their nodes.
-  const releaseLayout = (): void => {
-    const roots = [...layoutRoots].filter((r) => ![...layoutRoots].some((o) => o !== r && o.contains(r)));
+  // kill() frees the projection nodes animateLayout kept for every root passed to a layout slot
+  // (release-layout.ts says why they would otherwise stay).
+  const release = (): void => {
+    const roots = [...layoutRoots];
     layoutRoots.clear();
-    for (const root of roots) {
-      const adopted = [...root.querySelectorAll(HELD)];
-      if (root.matches(HELD)) adopted.push(root);
-      // A lifted element (out of layout during a drag) gets its attribute back, so the update tracks and drops it.
-      for (const e of adopted) if (e.hasAttribute(LIFTED)) e.setAttribute('data-layout', '');
-      if (!adopted.length) continue;
-      const builder = outside.ignore(() =>
-        (M.animateLayout as (...a: unknown[]) => Thenable<Controls>)(root, () => adopted.forEach((e) => e.remove()), { duration: 0 }),
-      );
-      builder.then(() => undefined, onError);
-    }
-    // Builders normally run on a microtask, when the piece's own cleanup has already emptied its DOM and the
-    // builder would find nothing to release. Flushing runs them now, while the elements are still in place.
-    if (roots.length) M.flushLayoutSnapshots();
+    releaseLayout(roots, { M, run: (fn) => outside.ignore(fn), onError });
   };
 
   const isThenable = (x: unknown): x is Thenable<Controls | undefined> =>
@@ -195,7 +176,7 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
       current.clear();
       pending.clear();
       // Before the dispose callbacks, which may clear the piece's DOM.
-      releaseLayout();
+      release();
       for (let i = disposers.length - 1; i >= 0; i--) {
         try {
           disposers[i]!();

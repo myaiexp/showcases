@@ -1,3 +1,4 @@
+/* Numbers are searchable too: the value-type tag on each result */
 [data-example='fuse-js/non-string-values'] {
   .nv-type {
     margin-right: 6px;

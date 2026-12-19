@@ -2,6 +2,7 @@
 import { animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint, panel } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const TABS = [['Account', 'Name, email and password.'], ['Billing', 'Plan, invoices and cards.'], ['Team', 'Invite people and set roles.'], ['Alerts', 'Choose what we email you.']] as const;
@@ -49,11 +50,15 @@ const mount: Mount = (el, { preview }) => {
     buttons.forEach((b, i) => b.addEventListener('click', () => scope.run(() => select(i))));
   });
 
-  if (preview) return () => scope.cancel();
+  if (preview) return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
   const p = panel(el);
   p.toggle('Spring', true, (v) => { spring = v; });
   return () => {
     scope.cancel();
+    releaseLayout(el);
     p.dispose();
   };
 };

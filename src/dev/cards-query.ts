@@ -15,6 +15,8 @@ export interface CardsQuery {
    * DuckDB card costs ~330 MB, so 16 Mosaic cards pass caxi's 1.2 GB cap.
    */
   keep: number | null;
+  /** `&warn=fail`: a card that logged console.warn turns WARN instead of OK, for galleries whose library warns on misuse. */
+  warnFails: boolean;
 }
 
 function int(params: URLSearchParams, key: string, fallback: number, min: number): number {
@@ -23,6 +25,12 @@ function int(params: URLSearchParams, key: string, fallback: number, min: number
   const n = Number(raw);
   if (!Number.isInteger(n) || n < min) throw new Error(`${key} must be an integer ≥ ${min}, got "${raw}"`);
   return n;
+}
+
+function warnMode(raw: string | null): boolean {
+  if (raw === null || raw === '') return false;
+  if (raw === 'fail') return true;
+  throw new Error(`warn must be "fail" (or left out), got "${raw}"`);
 }
 
 export function parseCardsQuery(search: string): CardsQuery {
@@ -39,6 +47,7 @@ export function parseCardsQuery(search: string): CardsQuery {
     limit: int(params, 'limit', 16, 1),
     settleMs: int(params, 'settle', 600, 0),
     keep: params.get('keep') ? int(params, 'keep', 0, 1) : null,
+    warnFails: warnMode(params.get('warn')),
   };
 }
 

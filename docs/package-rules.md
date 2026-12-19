@@ -48,7 +48,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   load data with `shared/data.ts`, which bundles the docs' own `test/data` files as lazy text
   chunks, so cards never fetch. Each example writes its whole `Plot.plot` spec in its main.ts.
 - Motion: read the trap list in `packages/motion/shared/ui.ts`. Clean up through `scopeMotion(el, …)`
-  (effects and `frame` loops excepted). Card gestures go through `shared/pointer.ts`, one page-wide
+  (effects and `frame` loops excepted); a reference example that runs `animateLayout` also calls
+  `releaseLayout(el)` (`shared/release-layout.ts`) after `scope.cancel()`, which
+  `test/motion-layout-release.test.ts` checks by counting nodes. Card gestures go through `shared/pointer.ts`, one page-wide
   queue, because drag/press/pinch listen on window; `animateView` runs in `shared/view.ts`'s iframe.
   Motion showcases: a scope keeps interrupted or stopped animations (and every fired `delay()`)
   until it ends, so the scope holds only gestures and observers, and every animation runs on a

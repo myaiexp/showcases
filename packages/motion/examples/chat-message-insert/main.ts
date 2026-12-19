@@ -2,6 +2,7 @@
 import { animate, animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const SCRIPT: Array<[boolean, string]> = [
@@ -49,7 +50,10 @@ const mount: Mount = (el, { preview }) => {
     };
     delay(tick, 1);
   });
-  if (preview) return () => scope.cancel();
+  if (preview) return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
 
   const form = el.querySelector('form') as HTMLFormElement;
   const input = form.querySelector('input') as HTMLInputElement;
@@ -67,6 +71,7 @@ const mount: Mount = (el, { preview }) => {
   hint(el, 'Type a message and send it. The new bubble arrives at the bottom and the older ones slide up; a reply follows a moment later.');
   return () => {
     scope.cancel();
+    releaseLayout(el);
     form.removeEventListener('submit', onSubmit);
   };
 };

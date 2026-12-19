@@ -1,3 +1,4 @@
+/* Space to screen position: the marker ring and label that follow a point */
 [data-example='cosmos-gl/space-to-screen'] {
   .s2s-marker {
     position: absolute;

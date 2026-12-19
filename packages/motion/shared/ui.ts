@@ -5,6 +5,9 @@
 //   stops every animate/scroll/inView/hover/press/drag/delay/animateLayout it collected.
 //   It does NOT stop styleEffect/attrEffect/svgEffect/propEffect, nor setTimeout/setInterval,
 //   nor work started after an `await`. Cancel effects yourself; use delay() or scope.bind().
+// - animateLayout keeps a projection node (and its element) on a page-wide root until a later layout
+//   update removes the element, and scope.cancel() does not release it: call releaseLayout(el) from
+//   shared/release-layout.ts in cleanup, after scope.cancel().
 // - delay() inside a scope is collected, so a card loop `const tick = () => { ...; delay(tick, 2) }`
 //   started in setup stops with the scope.
 // - Gestures have no pointer in a card: script them with shared/pointer.ts (`loopGesture`), which
@@ -16,7 +19,9 @@
 //   resolves to playback controls. Under interrupt: 'immediate' the interrupted promises never settle.
 // - scopeMotion matchMedia and window-level resize()/scroll() read the window: use the iframe too.
 // - CSS is global; no @keyframes (the build fails). Animate with Motion.
-// - A card is 260x200 and must not fetch or play sound.
+// - A card must not fetch or play sound. A reference card is about 260x200; a showcase card is
+//   about 560x320 (full width x 320 on a phone). stageHost/viewStage size for reference cards;
+//   a showcase sizes its own hosts from `el` (docs/showcases.md, "Card").
 // - The full view's mount element is display:block (`.sc-stage-full > .sc-mount`, specificity 0,2,0).
 //   To centre content there, write `&&& { display: flex; flex-direction: column; align-items: center; }`
 //   as the first rule inside the example's scoped block.

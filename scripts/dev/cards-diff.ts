@@ -7,6 +7,8 @@ export interface CardRecord {
   mountMs: number;
   error?: string;
   errors?: string[];
+  /** console.warn calls; snapshots from before warnings were recorded have none. */
+  warnings?: string[];
 }
 
 export interface PackageRecord {
@@ -14,6 +16,7 @@ export interface PackageRecord {
   done: boolean;
   results: CardRecord[];
   pageErrors: string[];
+  pageWarnings?: string[];
   /** Why the package has no results (page never loaded, no such package). */
   failure?: string;
 }
@@ -38,6 +41,8 @@ export interface Comparison {
   regressions: StatusChange[];
   fixed: StatusChange[];
   newErrors: { key: string; lines: string[] }[];
+  /** New console.warn lines: reported, but they do not make the comparison fail. */
+  newWarnings: { key: string; lines: string[] }[];
   /** Cards in before that after does not have. */
   missing: string[];
   added: { key: string; status: string }[];
@@ -46,9 +51,9 @@ export interface Comparison {
   ok: boolean;
 }
 
-/** Higher is worse. Unknown statuses rank with THROW. */
-const RANK: Record<string, number> = { OK: 0, EMPTY: 1, 'CLEANUP-THROW': 2, THROW: 3 };
-const rank = (status: string): number => RANK[status] ?? 3;
+/** Higher is worse. Unknown statuses rank with THROW. WARN only appears in a `&warn=fail` sweep. */
+const RANK: Record<string, number> = { OK: 0, WARN: 1, EMPTY: 2, 'CLEANUP-THROW': 3, THROW: 4 };
+const rank = (status: string): number => RANK[status] ?? 4;
 
 function cards(s: Snapshot): Map<string, CardRecord> {
   const map = new Map<string, CardRecord>();
@@ -77,6 +82,7 @@ export function compareSnapshots(before: Snapshot, after: Snapshot): Comparison 
   const regressions: StatusChange[] = [];
   const fixed: StatusChange[] = [];
   const newErrors: Comparison['newErrors'] = [];
+  const newWarnings: Comparison['newWarnings'] = [];
   const added: Comparison['added'] = [];
 
   for (const [key, r] of now) {
@@ -92,12 +98,16 @@ export function compareSnapshots(before: Snapshot, after: Snapshot): Comparison 
     }
     const lines = newLines(old.errors ?? [], r.errors ?? []);
     if (lines.length > 0) newErrors.push({ key, lines });
+    const warned = newLines(old.warnings ?? [], r.warnings ?? []);
+    if (warned.length > 0) newWarnings.push({ key, lines: warned });
   }
   for (const [pkg, rec] of Object.entries(after.packages)) {
     const old = before.packages[pkg];
     if (!old) continue;
     const lines = newLines(old.pageErrors, rec.pageErrors);
     if (lines.length > 0) newErrors.push({ key: `${pkg} (page)`, lines });
+    const warned = newLines(old.pageWarnings ?? [], rec.pageWarnings ?? []);
+    if (warned.length > 0) newWarnings.push({ key: `${pkg} (page)`, lines: warned });
   }
 
   const missing = [...was.keys()].filter((k) => !now.has(k)).sort();
@@ -106,6 +116,7 @@ export function compareSnapshots(before: Snapshot, after: Snapshot): Comparison 
     regressions: regressions.sort(byKey),
     fixed: fixed.sort(byKey),
     newErrors: newErrors.sort(byKey),
+    newWarnings: newWarnings.sort(byKey),
     missing,
     added: added.sort(byKey),
     incomplete,
@@ -129,12 +140,16 @@ export function formatComparison(c: Comparison): string {
     'New error lines',
     c.newErrors.flatMap((e) => [`${e.key}:`, ...e.lines.map((l) => `  ${l}`)]),
   );
+  section(
+    'New warning lines',
+    c.newWarnings.flatMap((e) => [`${e.key}:`, ...e.lines.map((l) => `  ${l}`)]),
+  );
   section('Missing from after', c.missing);
   section('Fixed', c.fixed.map((r) => `${r.key}: ${r.before} -> ${r.after}`));
   section('New in after', c.added.map((a) => `${a.key}: ${a.status}`));
   out.push(
     `${plural(c.regressions.length, 'regression')}, ${plural(c.newErrors.length, 'card')} with new errors, ` +
-      `${c.missing.length} missing, ${c.fixed.length} fixed${c.ok ? ': OK' : ''}`,
+      `${plural(c.newWarnings.length, 'card')} with new warnings, ${c.missing.length} missing, ${c.fixed.length} fixed${c.ok ? ': OK' : ''}`,
   );
   return out.join('\n');
 }

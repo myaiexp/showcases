@@ -37,7 +37,10 @@ export interface StageOptions {
   beforeRender?: () => void;
 }
 
-/** Appends the sized div a stage renders into: the card's 200px strip, or a 520px-wide panel in the full view. */
+/**
+ * Appends the sized div a stage renders into: a reference card's 200px strip, or a 520px-wide
+ * panel in the full view. Showcase cards are 320px tall; a showcase sizes its own host from `el`.
+ */
 export function stageHost(parent: HTMLElement, preview: boolean, fullHeight = 340): HTMLDivElement {
   const host = document.createElement('div');
   host.className = 'stage';
