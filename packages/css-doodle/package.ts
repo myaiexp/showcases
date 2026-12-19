@@ -44,5 +44,6 @@ export default definePackage({
   lead: [
     'pottery-wheel', 'tile-showroom', 'fair-isle', 'northern-lights',
     'swell', 'crest-forge', 'halftone-press', 'four-seasons',
+    'terrazzo', 'night-diner', 'endpapers', 'type-wall',
   ],
 });

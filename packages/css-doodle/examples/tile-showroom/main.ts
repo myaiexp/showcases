@@ -79,7 +79,8 @@ const mount: Mount = (el, ctx) => {
     const f = placeFloor();
     const glaze = glazeOf(state.glaze);
     const layout = layoutOf(state.layout);
-    const code = buildCode(state, f, size.w, cap);
+    // The seed is set in the code: setting the seed attribute would re-render once on its own first.
+    const code = `@seed: ${state.seed};\n${buildCode(state, f, size.w, cap)}`;
     root.style.setProperty('--lamp', glaze.lamp);
     root.style.setProperty('--grout', glaze.grout);
     if (doodle) {
@@ -95,10 +96,9 @@ const mount: Mount = (el, ctx) => {
       cancelRestore = stage.after(250, () => {
         for (const cell of cells) cell.style.transition = '';
       });
-      doodle.setAttribute('seed', String(state.seed));
       stage.setCode(doodle, code);
     } else {
-      doodle = stage.doodle(code, { parent: floor, className: 'sr-tiles', attrs: { seed: String(state.seed) } });
+      doodle = stage.doodle(code, { parent: floor, className: 'sr-tiles' });
       doodle.addEventListener('click:cell', (e) => glazeTile(e as CustomEvent<{ element: HTMLElement }>), {
         signal: stage.signal,
       });

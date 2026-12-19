@@ -14,6 +14,16 @@
 // - A card is a link, so clicks stop at the root in cards (the doodles' own handlers run first).
 // - In the full view the root is focusable and takes touch drags (`touch-action: none`), so a
 //   drag on the piece never scrolls the page. Key listeners go on `stage.root`, never document.
+// - css-doodle sets `contain: content` on its host, which clips cells that a transform, scale
+//   or rotation pushes past the host box. A layer whose cells overflow on purpose sets
+//   `contain: none` (and `overflow: visible`) on the element.
+// - css-doodle reads the pointer (`u_mouse`, `@ux`, `@udx`) from pointermove on the doodle
+//   element itself: layers stacked above the input layer need `pointer-events: none`.
+// - Typed text never goes into doodle code raw: quotes, `;`, braces, parens, `@` and `$` are
+//   syntax there (an apostrophe once swallowed a whole crest). Put it in the DOM with
+//   textContent, or reduce it to safe characters first (crest-forge's cleanName).
+// - caxi's Chrome needs SwiftShader for @scene/@pattern/@shaders and the GPU addons:
+//   CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'.
 import 'css-doodle';
 import { createFillFrame } from '@/stage/fill.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';

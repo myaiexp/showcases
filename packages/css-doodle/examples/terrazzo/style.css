@@ -1,0 +1,187 @@
+/* Terrazzo: the slab's binder, the pour's slurry and squeegee, the plaque and the dock, nested under this example's selector */
+[data-example='css-doodle/terrazzo'] {
+  .cd-show {
+    --tz-binder: #e8e0cf;
+    --tz-ink: #1b1a17;
+    --tz-brass: #d9b45a;
+    background: var(--tz-binder);
+    color: var(--tz-ink);
+    cursor: crosshair;
+  }
+  .tz-slurry {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    clip-path: polygon(0 0, 0 0, 0 0);
+    background:
+      radial-gradient(ellipse at 30% 20%, #ffffff30, #0000 60%),
+      linear-gradient(100deg, #0000 40%, #ffffff22 50%, #0000 60%),
+      color-mix(in srgb, var(--tz-binder) 70%, #8b877d);
+  }
+  .tz-blade {
+    position: absolute;
+    left: -9px;
+    top: -4px;
+    bottom: -4px;
+    width: 18px;
+    z-index: 7;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #2a2723 0 30%, #bdb8ad 30% 52%, #6b665d 52% 70%, #2a2723 70%);
+    box-shadow: 0 0 14px #0007;
+  }
+  .tz-plaque {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    z-index: 8;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 3px;
+    color: #2b1f08;
+    background: linear-gradient(120deg, #a98234, #f0d98c 40%, #c19a45 70%, #8a6724);
+    box-shadow: 0 2px 6px #0006;
+    pointer-events: none;
+    font: 600 0.68rem / 1.2 var(--font);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .tz-name {
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+  }
+  .tz-dock {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #14130ff0;
+    box-shadow: 0 6px 24px #0008;
+    cursor: default;
+  }
+  .tz-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tz-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #ffffff30;
+    border-radius: 999px;
+    background: transparent;
+    color: #f1ece0;
+    font: 600 0.78rem var(--font);
+    cursor: pointer;
+  }
+  .tz-chip[aria-pressed='true'] {
+    background: #f1ece0;
+    color: #14130f;
+    border-color: #f1ece0;
+  }
+  .tz-dots {
+    display: flex;
+  }
+  .tz-dot {
+    width: 14px;
+    height: 14px;
+    margin-left: -4px;
+    border-radius: 50%;
+    border: 1px solid #0006;
+  }
+  .tz-dot:first-child {
+    margin-left: 0;
+  }
+  .tz-swatch {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid #ffffff40;
+    border-radius: 6px;
+    background: var(--c);
+    cursor: pointer;
+  }
+  .tz-swatch[aria-pressed='true'] {
+    border-color: #f1ece0;
+    box-shadow: 0 0 0 2px #14130f, 0 0 0 4px var(--tz-brass);
+  }
+  .tz-pour {
+    min-height: 44px;
+    min-width: 92px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    color: #2b1f08;
+    background: linear-gradient(120deg, #c19a45, #f6e3a0 50%, #c19a45);
+    font: 800 0.8rem var(--font);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tz-chip:focus-visible,
+  .tz-swatch:focus-visible,
+  .tz-pour:focus-visible {
+    outline: 3px solid var(--tz-brass);
+    outline-offset: 2px;
+  }
+  .tz-narrow {
+    justify-content: flex-start;
+  }
+  .tz-tiny {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 8px;
+    gap: 8px;
+  }
+  .tz-tiny {
+    gap: 6px;
+  }
+  .tz-tiny .tz-group:first-child {
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tz-tiny .tz-chip {
+    flex: none;
+    padding: 0 12px;
+    font-size: 0.7rem;
+  }
+  .tz-tiny .tz-binders {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .tz-tiny .tz-pour {
+    margin-left: auto;
+  }
+  .tz-tiny .tz-dots {
+    display: none;
+  }
+  .tz-tiny .tz-swatch {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+  .tz-tiny .tz-pour {
+    min-width: 80px;
+    padding: 0 14px;
+  }
+}
