@@ -67,6 +67,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
 - Tone.js: build on `packages/tone-js/shared/stage.ts` (`toneStage`, trap list). One spec runs live
   in the full view and through a queued `Tone.Offline` render in cards, which stay silent and
   animate the rendered waveform; `shared/samples.ts` renders stand-in recordings, so nothing fetches.
+  Showcases draw their own scene instead: cards through `shared/replay.ts` (`renderPreview`: the
+  scripted performance rendered offline, its cues and ears replayed), the full view through
+  `shared/live.ts` (`openLive`) and `shared/ears.ts` (`liveEars`, `bands`).
 - Pizzicato: build on `packages/pizzicato/shared/stage.ts` (`pzStage`, trap list). Cards render
   silently by pointing the page-wide `Pizzicato.context` at an OfflineAudioContext (`render.ts`);
   timed steps go through `at()`, never timers. `vite.config.ts` resolves `pizzicato` to

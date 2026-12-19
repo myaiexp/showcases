@@ -1,0 +1,92 @@
+/* Music Box: styles, all nested under this example's own selector */
+[data-example='tone-js/music-box'] {
+  .mb-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    outline: none;
+    background: #2b180c;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  }
+
+  .mb-root:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(255, 227, 161, 0.55);
+  }
+
+  .mb-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .mb-stage canvas {
+    touch-action: none;
+  }
+
+  .mb-bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    padding: 8px 12px 10px;
+    background: linear-gradient(#3a2212, #24130a);
+    border-top: 1px solid rgba(255, 214, 160, 0.16);
+  }
+
+  .mb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    min-height: 40px;
+    padding: 0 16px;
+    font: 600 14px/1 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    letter-spacing: 0.04em;
+    color: #2e1b06;
+    text-shadow: 0 1px 0 rgba(255, 240, 190, 0.55);
+    background: linear-gradient(#f0cf7e, #c8963f 55%, #9a6a24);
+    border: 1px solid #573710;
+    border-radius: 20px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 210, 0.7),
+      0 2px 4px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .mb-btn[hidden] {
+    display: none;
+  }
+
+  .mb-btn:hover {
+    background: linear-gradient(#f7dc92, #d6a54a 55%, #a87430);
+  }
+
+  .mb-btn:active,
+  .mb-btn[aria-pressed='true'] {
+    background: linear-gradient(#9a6a24, #c8963f);
+    box-shadow:
+      inset 0 2px 4px rgba(40, 20, 0, 0.55),
+      0 1px 0 rgba(255, 214, 160, 0.2);
+  }
+
+  .mb-btn:focus-visible {
+    outline: 2px solid #ffe3a1;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .mb-btn {
+      flex: 1 1 40%;
+      padding: 0 10px;
+    }
+  }
+}

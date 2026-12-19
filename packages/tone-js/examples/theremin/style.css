@@ -1,0 +1,136 @@
+/* Aurora Theremin: styles, all nested under this example's own selector */
+[data-example='tone-js/theremin'] {
+  .th-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #04061a;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: ui-sans-serif, 'Segoe UI', system-ui, sans-serif;
+    color: #d8e6ff;
+    container-type: inline-size;
+  }
+
+  .th-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .th-hint {
+    position: absolute;
+    inset: 0 0 var(--th-bar, 56px) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 24px;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.9s ease;
+  }
+
+  .th-hint.th-gone {
+    opacity: 0;
+  }
+
+  .th-hint-title {
+    margin: 0;
+    font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(26px, 6cqw, 48px);
+    letter-spacing: 0.02em;
+    color: #e9fff6;
+    text-shadow: 0 0 24px rgba(120, 255, 200, 0.55);
+  }
+
+  .th-hint-sub {
+    margin: 0;
+    max-width: 30em;
+    font-size: clamp(12px, 2cqw, 14px);
+    letter-spacing: 0.04em;
+    color: rgba(205, 225, 255, 0.7);
+  }
+
+  .th-bar {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: var(--th-bar, 56px);
+    background: rgba(3, 8, 17, 0.96);
+    border-top: 1px solid rgba(140, 190, 255, 0.16);
+  }
+
+  .th-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 6px;
+    border: 0;
+    border-right: 1px solid rgba(140, 190, 255, 0.1);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s ease;
+  }
+
+  .th-opt:last-child {
+    border-right: 0;
+  }
+
+  .th-opt:hover,
+  .th-opt:focus-visible {
+    background: rgba(120, 255, 200, 0.07);
+    outline: none;
+  }
+
+  .th-opt:active {
+    background: rgba(120, 255, 200, 0.14);
+  }
+
+  .th-k {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(170, 195, 235, 0.65);
+  }
+
+  .th-v {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+    color: #a6ffd9;
+  }
+
+  @container (min-width: 700px) {
+    .th-root {
+      --th-bar: 64px;
+    }
+    .th-k {
+      font-size: 11px;
+    }
+    .th-v {
+      font-size: 17px;
+    }
+  }
+}
