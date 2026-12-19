@@ -18,6 +18,7 @@ const mount: Mount = (el, { preview, signal }) => {
   const rig = { cx: 0, cy: 0, cz: 0, tx: 0, ty: 0, tz: 0, fit: 1 };
   const spin = { speed: 0, angle: 0 };
   const orbit = { yaw: 0, pitch: 0 };
+  const fog = { near: first.fog[0], far: first.fog[1] }; // tweened; scaled with the camera distance each frame
   const setRig = (l: typeof first): void => {
     [rig.cx, rig.cy, rig.cz] = l.camera;
     [rig.tx, rig.ty, rig.tz] = l.target;
@@ -36,7 +37,11 @@ const mount: Mount = (el, { preview, signal }) => {
     const dx = rig.cx - rig.tx;
     const dy = rig.cy - rig.ty;
     const dz = rig.cz - rig.tz;
-    const dist = Math.hypot(dx, dy, dz) * (1 + (Math.max(1, 1.25 / camera.aspect) - 1) * rig.fit) * (preview ? 1.22 : 1);
+    // On a narrow screen the camera backs off, and the fog backs off with it so the tiles stay as bright
+    const back = 1 + (Math.max(1, 1.25 / camera.aspect) - 1) * rig.fit;
+    s.fog.near = fog.near * back;
+    s.fog.far = fog.far * back;
+    const dist = Math.hypot(dx, dy, dz) * back * (preview ? 1.22 : 1);
     const th = Math.atan2(dx, dz) + orbit.yaw + Math.sin(now / 4300) * 0.07;
     const ph = Math.asin(dy / Math.hypot(dx, dy, dz)) + orbit.pitch + Math.sin(now / 5700) * 0.02;
     camera.position.set(
@@ -165,7 +170,8 @@ const mount: Mount = (el, { preview, signal }) => {
       }, 0)
       // The world: background, fog, material glow, rim light, both lights, the CSS accent
       .add(s.stage.scene, { background: look.bg }, 0)
-      .add(s.fog, { color: look.bg, near: look.fog[0], far: look.fog[1], duration: 2400, ease: 'inOutQuad' }, 0)
+      .add(s.fog, { color: look.bg, duration: 2400, ease: 'inOutQuad' }, 0)
+      .add(fog, { near: look.fog[0], far: look.fog[1], duration: 2400, ease: 'inOutQuad' }, 0)
       .add(s.material, { emissive: look.glow, uRimColor: look.rim, duration: 2000, ease: 'inOutQuad' } as never, 0)
       .add(s.sky, { color: look.sky, groundColor: look.bg, duration: 2000, ease: 'inOutQuad' }, 0)
       .add(s.key, { color: look.key, duration: 2000, ease: 'inOutQuad' }, 0)
