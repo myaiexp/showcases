@@ -20,7 +20,11 @@ export default definePackage({
   // open on what Phaser does best, strongest first.
   lead: [
     'neon-arena',
+    'after-hours',
+    'moth-pinball',
     'harbour-crane',
+    'thermals',
+    'rooftop-golf',
     'reef-match',
     'greenhouse',
     'searchlights',
