@@ -123,3 +123,9 @@ Found while building this gallery. Add to it when you hit a new one.
   come from a layout computed later (or on resize), set the accessor again afterwards, or every node keeps
   the stale target.
 - The repo has `noUncheckedIndexedAccess` on: indexed reads are `T | undefined`.
+- Lora's tabular figures widen its space glyph: a Lora headline inside a root with
+  `font-variant-numeric: tabular-nums` renders with gaping word spaces. Reset it to `normal` wherever
+  `font-family` sets Lora (the `font:` shorthand resets it already).
+- An async setup can resume after unmount (the card scrolled away during `await world()`). `stage.own` stops
+  and `stage.onCleanup` runs at once what is registered after disposal, and `every`/`after` are no-ops then;
+  still return early on `!stage.alive` after an await, before building anything expensive.
