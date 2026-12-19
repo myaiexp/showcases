@@ -24,7 +24,10 @@ export type LiveMotion = Pick<typeof Motion, 'animate' | 'animateLayout' | 'scop
 export interface Slot {
   /** `animate(...)` run outside any scope; the result replaces (and stops) this slot's animation. */
   animate: LiveMotion['animate'];
-  /** `animateLayout(...)` run outside any scope. Chain `.shared(...)` on it synchronously. */
+  /**
+   * `animateLayout(...)` run outside any scope. Chain `.shared(...)` on it synchronously. Unlike `animate`, a
+   * newer layout on the slot does not stop this one: Motion hands each element over to the newer animation.
+   */
   layout: LiveMotion['animateLayout'];
   /** Stores controls made elsewhere, or the controls a thenable resolves to (animateView). */
   track(controls: Controls | Thenable<Controls | undefined>): void;
@@ -50,6 +53,13 @@ export interface Live {
   readonly size: number;
 }
 
+/**
+ * Set this attribute on an element while it is taken out of layout animations by removing its `data-layout`
+ * (a row held by a drag), and remove it when the attribute goes back: kill() can then still find and release it.
+ */
+export const LIFTED = 'data-layout-lifted';
+const HELD = `[data-layout], [data-layout-id], [${LIFTED}]`;
+
 export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => void = console.error): Live {
   // A private scope whose only use is ignore(): it runs a function with no active scope, so a
   // gesture callback's scope does not collect what the function starts.
@@ -61,10 +71,15 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
   const layoutRoots = new Set<Element>();
   let dead = false;
 
-  const store = (key: string, c: Controls): void => {
+  // `interrupt` is false for layout animations: Motion already hands an interrupted layout animation over to the
+  // next one node by node, and stopping the superseded group afterwards freezes whatever node it still owns
+  // part-way (seen: a filmstrip thumbnail left at translate3d(0, 65px) after a drag crossed two slots quickly).
+  const store = (key: string, c: Controls, interrupt = true): void => {
     if (dead) return c.stop();
     const prev = current.get(key);
-    if (prev && prev !== c) prev.stop();
+    // Re-tracking what the slot already holds (a replayed timeline) must not add another finished handler.
+    if (prev === c) return;
+    if (prev && interrupt) prev.stop();
     pending.delete(key);
     current.set(key, c);
     const drop = (): void => {
@@ -73,7 +88,7 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
     c.finished.then(drop, drop);
   };
 
-  const later = (key: string, p: Thenable<Controls | undefined>): void => {
+  const later = (key: string, p: Thenable<Controls | undefined>, interrupt = true): void => {
     const token = Symbol(key);
     pending.set(key, token);
     const settle = (): boolean => {
@@ -86,8 +101,8 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
         const mine = settle();
         if (!c) return;
         // Killed, or a newer animation took the slot while this one was on its way.
-        if (dead || !mine) c.stop();
-        else store(key, c);
+        if (dead || (!mine && interrupt)) c.stop();
+        else if (mine) store(key, c, interrupt);
       },
       (err) => {
         settle();
@@ -107,8 +122,10 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
     const roots = [...layoutRoots].filter((r) => ![...layoutRoots].some((o) => o !== r && o.contains(r)));
     layoutRoots.clear();
     for (const root of roots) {
-      const adopted = [...root.querySelectorAll('[data-layout], [data-layout-id]')];
-      if (root.matches('[data-layout], [data-layout-id]')) adopted.push(root);
+      const adopted = [...root.querySelectorAll(HELD)];
+      if (root.matches(HELD)) adopted.push(root);
+      // A lifted element (out of layout during a drag) gets its attribute back, so the update tracks and drops it.
+      for (const e of adopted) if (e.hasAttribute(LIFTED)) e.setAttribute('data-layout', '');
       if (!adopted.length) continue;
       const builder = outside.ignore(() =>
         (M.animateLayout as (...a: unknown[]) => Thenable<Controls>)(root, () => adopted.forEach((e) => e.remove()), { duration: 0 }),
@@ -132,7 +149,7 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
     layout: ((...args: unknown[]) => {
       if (isElement(args[0])) layoutRoots.add(args[0]);
       const builder = outside.ignore(() => (M.animateLayout as (...a: unknown[]) => Thenable<Controls>)(...args));
-      later(key, builder);
+      later(key, builder, false);
       return builder;
     }) as LiveMotion['animateLayout'],
     track(c) {

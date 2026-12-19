@@ -1,6 +1,6 @@
 // One queue row: its markup and, in the full view, swipe-to-remove and drag-the-handle-to-reorder
 import { drag, mapValue, motionValue, styleEffect, transformValue, type scopeMotion } from 'motion';
-import type { Live } from '../../shared/live.ts';
+import { LIFTED, type Live } from '../../shared/live.ts';
 import { paintArt } from './covers.ts';
 import { albumOf, type Track } from './data.ts';
 import { ICONS } from './icons.ts';
@@ -103,6 +103,7 @@ export function createRow({ track, live, scope, preview, host }: Deps): Row {
         origin = hy.get() + base.get();
         // The dragged row steps out of layout animations: it follows the pointer, the rest make room.
         el.removeAttribute('data-layout');
+        el.setAttribute(LIFTED, '');
         el.dataset.drag = '';
         live.slot(`row-${id}:lift`).animate(lift, 1.04, LIFT);
       },
@@ -115,6 +116,7 @@ export function createRow({ track, live, scope, preview, host }: Deps): Row {
       },
       onEnd: () => {
         el.setAttribute('data-layout', '');
+        el.removeAttribute(LIFTED);
         delete el.dataset.drag;
         live.slot(`row-${id}:hy`).animate(hy, 0, SETTLE);
         live.slot(`row-${id}:base`).animate(base, 0, SETTLE);
@@ -130,6 +132,7 @@ export function createRow({ track, live, scope, preview, host }: Deps): Row {
       for (const v of [sx, hy, base]) v.jump(0);
       lift.jump(1);
       el.setAttribute('data-layout', '');
+      el.removeAttribute(LIFTED);
       delete el.dataset.drag;
     },
     destroy() {

@@ -91,7 +91,8 @@ splits its work by documented behaviour only:
   last instant `animateLayout` per root it has seen that removes them, flushed synchronously
   (`flushLayoutSnapshots`) before the piece's own dispose callbacks. A piece passes its root as the
   first argument of every `layout` call, removes a layout-animated element only inside a layout
-  update, and never strips the layout attributes from one.
+  update, and never strips the layout attributes from one (a row lifted out of layout during a drag
+  carries `LIFTED` from `live.ts` meanwhile, so the release still finds it).
 - **No `animate`, `animateLayout` or `delay` imported from `'motion'` in a showcase**, so
   nothing bypasses `live`. Long loops (`repeat: Infinity`) and the mount-time intro go through
   `live` too.
