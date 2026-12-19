@@ -44,7 +44,7 @@ library, fewer for a narrow one).
 | 2 | GSAP ✅ showcases (12) | Timelines, ScrollTrigger, Flip, SplitText and MorphSVG together make sequences no single docs page shows. Twelve pieces: departures board, record crate, race replay, Lumen lamp, paper toss, koi pond, morph clock, deep-sea descent, kanban board, particle type, robot puppet, museum wing |
 | 3 | Three.js | Scenes, materials, post and interaction add up to worlds; reference cards show one class each |
 | 4 | Pretext ✅ showcases (8) | Text that reflows around moving shapes, editorial layouts, generative typography. Eight pieces: broadsheet, messenger, calligram, spring type, pocket reader, groove, word breakout, locale lab |
-| 5 | Tone.js | Playable instruments and generative music with live visuals (a silent preview card) |
+| 5 | Tone.js ✅ showcases (12) | Playable instruments and generative music with live visuals, silent cards rendered offline. Twelve pieces: music box, groovebox, theremin, tide pool, bounce garden, vowel choir, storm jar, grain field, patch bay, Euclid orbits, life score, firefly field |
 | 6 | Paper.js ✅ showcases | Generative vector art, path boolean play, interactive drawing tools. Eight pieces: jigsaw, stained glass, papercut snowflake, Bézier studio, guilloché note, island atlas, neon workshop, transit map |
 | 7 | d3 | Explorable explanations: interactive data stories rather than one chart type each |
 | 8 | Motion | Gesture-driven UI, springs and layout animation as whole product interfaces |

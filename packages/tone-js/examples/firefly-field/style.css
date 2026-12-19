@@ -1,0 +1,165 @@
+/* Firefly Field: styles, all nested under this example's own selector */
+[data-example='tone-js/firefly-field'] {
+  .ff-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #060b1d;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: ui-sans-serif, 'Segoe UI', system-ui, sans-serif;
+    color: #d6e6dc;
+    container-type: inline-size;
+  }
+
+  .ff-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .ff-stage:active {
+    cursor: grabbing;
+  }
+
+  .ff-note {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    max-width: calc(100% - 120px);
+    padding: 6px 11px 6px 9px;
+    border: 1px solid rgba(190, 225, 215, 0.2);
+    border-radius: 999px;
+    background: rgba(5, 12, 20, 0.62);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    color: rgba(222, 238, 226, 0.88);
+    pointer-events: none;
+  }
+
+  .ff-icon {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    color: #f2d98a;
+  }
+
+  .ff-note-long {
+    display: none;
+  }
+
+  .ff-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 64px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 22px;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.9s ease;
+  }
+
+  .ff-hint.ff-gone {
+    opacity: 0;
+  }
+
+  .ff-hint-title {
+    margin: 0;
+    font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(24px, 5cqw, 40px);
+    letter-spacing: 0.02em;
+    color: #f4efd2;
+    text-shadow: 0 0 22px rgba(242, 217, 138, 0.5), 0 1px 8px #030710;
+  }
+
+  .ff-hint-sub {
+    margin: 0;
+    max-width: 30em;
+    font-size: clamp(12px, 2cqw, 14px);
+    letter-spacing: 0.03em;
+    color: rgba(214, 230, 220, 0.85);
+    text-shadow: 0 1px 8px #030710;
+  }
+
+  .ff-bar {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    height: 54px;
+    background: rgba(3, 8, 15, 0.96);
+    border-top: 1px solid rgba(190, 225, 215, 0.16);
+  }
+
+  .ff-btn {
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-right: 1px solid rgba(190, 225, 215, 0.1);
+    background: transparent;
+    color: #cfe3d6;
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s ease;
+  }
+
+  .ff-btn:last-child {
+    border-right: 0;
+  }
+
+  .ff-all {
+    color: #f2d98a;
+    font-size: 15px;
+  }
+
+  .ff-btn:hover,
+  .ff-btn:focus-visible {
+    background: rgba(242, 217, 138, 0.08);
+    outline: none;
+  }
+
+  .ff-btn:active {
+    background: rgba(242, 217, 138, 0.18);
+  }
+
+  @container (min-width: 600px) {
+    .ff-note-short {
+      display: none;
+    }
+    .ff-note-long {
+      display: inline;
+    }
+    .ff-note {
+      max-width: calc(100% - 150px);
+    }
+    .ff-bar {
+      height: 60px;
+    }
+    .ff-hint {
+      bottom: 72px;
+    }
+  }
+}

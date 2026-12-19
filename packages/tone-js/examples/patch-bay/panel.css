@@ -1,0 +1,258 @@
+/* Patch Bay: the patch panel, key strip, wider layouts and the card, nested under this example's own selector */
+[data-example='tone-js/patch-bay'] {
+  /* The patch panel */
+  .pb-patch {
+    gap: 6px;
+  }
+
+  .pb-presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .pb-preset {
+    justify-content: center;
+    padding: 0 4px;
+    font-size: 10.5px;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .pb-preset.pb-on {
+    border-color: var(--c);
+    background: #1d2029;
+    box-shadow: inset 0 0 0 1px var(--c);
+  }
+
+  .pb-clear {
+    justify-content: center;
+    color: #bdb7a6;
+  }
+
+  .pb-octs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pb-oct {
+    flex: none;
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .pb-octave {
+    flex: 1;
+    text-align: center;
+    font: 10.5px ui-monospace, Menlo, monospace;
+    color: #8f96a6;
+  }
+
+  .pb-count,
+  .pb-hint {
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: #8f96a6;
+  }
+
+  .pb-count {
+    color: var(--c);
+    font-family: ui-monospace, Menlo, monospace;
+  }
+
+  /* The key strip */
+  .pb-deck {
+    flex: none;
+    display: flex;
+    height: 84px;
+    padding: 6px 8px 8px;
+    border-top: 1px solid #262a35;
+    background: #0a0c10;
+  }
+
+  .pb-strip {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  .pb-key {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(180deg, #f1ecdc, #d6d0bc);
+    box-shadow: inset -1px 0 0 #8a8576, inset 0 -4px 0 rgba(0, 0, 0, 0.14);
+    transition: background 0.08s;
+  }
+
+  .pb-key.pb-black {
+    z-index: 2;
+    bottom: 40%;
+    background: linear-gradient(180deg, #25272f, #111218);
+    box-shadow: 0 2px 0 #000;
+  }
+
+  .pb-key.pb-down {
+    background: linear-gradient(180deg, #ffd27a, #f2a93b);
+  }
+
+  .pb-prompt {
+    position: absolute;
+    inset: auto 0 6px;
+    z-index: 3;
+    margin: 0;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4d4a3f;
+    pointer-events: none;
+    transition: opacity 0.8s;
+  }
+
+  .pb-prompt.pb-gone {
+    opacity: 0;
+  }
+
+  /* Phone and tablet widths: tighter type so labels and readouts fit three columns whole */
+  @container (max-width: 639px) {
+    .pb-lab,
+    .pb-jl {
+      font-size: 9px;
+      letter-spacing: 0.02em;
+    }
+
+    .pb-val {
+      font-size: 9.5px;
+    }
+
+    .pb-row {
+      column-gap: 3px;
+    }
+
+    .pb-in {
+      gap: 0;
+    }
+
+    .pb-pick {
+      gap: 3px;
+      padding: 0 5px;
+    }
+  }
+
+  /* Wider panels: more columns, the whole rack in one or two rows */
+  @container (min-width: 340px) {
+    .pb-rack {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 6px;
+    }
+  }
+
+  @container (min-width: 640px) {
+    .pb-rack {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+    }
+  }
+
+  @container (min-width: 1000px) {
+    .pb-rack {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .pb-deck {
+      height: 100px;
+      padding: 8px 14px 12px;
+    }
+  }
+
+  /* The card: three columns of small modules, no knobs, no input */
+  .pb-card {
+    pointer-events: none;
+  }
+
+  .pb-card .pb-scroll {
+    overflow: hidden;
+  }
+
+  .pb-card .pb-rack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .pb-card .pb-mod {
+    gap: 3px;
+    padding: 3px 5px 4px;
+    border-top-width: 2px;
+  }
+
+  .pb-card .pb-head {
+    min-height: 20px;
+  }
+
+  .pb-card .pb-title {
+    font-size: 9px;
+  }
+
+  .pb-card .pb-scope {
+    flex: 1 1 0;
+    min-height: 16px;
+    height: auto;
+  }
+
+  .pb-card .pb-ctls,
+  .pb-card .pb-prompt,
+  .pb-card .pb-row input,
+  .pb-card .pb-row output {
+    display: none;
+  }
+
+  .pb-card .pb-jack {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pb-card .pb-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pb-card .pb-ins {
+    flex-direction: row;
+    gap: 3px;
+  }
+
+  .pb-card .pb-in {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 20px;
+  }
+
+  .pb-card .pb-row {
+    height: auto;
+    display: block;
+    min-width: 0;
+  }
+
+  .pb-card .pb-lab,
+  .pb-card .pb-jl {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .pb-card .pb-deck {
+    height: 46px;
+    padding: 3px 5px 5px;
+  }
+}

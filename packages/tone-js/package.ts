@@ -12,6 +12,21 @@ export default definePackage({
   docsUrl: 'https://tonejs.github.io/docs/15.1.22/',
   repo: 'https://github.com/Tonejs/Tone.js',
   added: '2026-06-14',
+  // The showcases open the page, strongest first.
+  lead: [
+    'music-box',
+    'groovebox',
+    'theremin',
+    'tide-pool',
+    'bounce-garden',
+    'vowel-choir',
+    'storm-jar',
+    'grain-field',
+    'patch-bay',
+    'euclid-orbits',
+    'life-score',
+    'firefly-field',
+  ],
   sections: [
     'Getting started',
     'Instruments',
