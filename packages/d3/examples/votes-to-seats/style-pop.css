@@ -1,0 +1,113 @@
+/* Votes into Seats: district tiles and the quotient popover */
+[data-example='d3/votes-to-seats'] {
+  .vs-caption {
+    fill: var(--fg-3);
+    font: 500 11.5px var(--vs-sans);
+  }
+  .vs-frame {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  .vs-tile.is-selected .vs-frame {
+    stroke: var(--vs-ink);
+  }
+  .vs-tap {
+    fill: transparent;
+    cursor: pointer;
+  }
+  .vs-tile:hover .vs-frame {
+    stroke: rgba(255, 255, 255, 0.55);
+  }
+
+  .vs-pop {
+    position: absolute;
+    z-index: 5;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 12px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg-surface) 84%, white);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    font-family: var(--vs-sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-2);
+  }
+  .vs-pop[hidden] {
+    display: none;
+  }
+  .vs-pop-top {
+    position: relative;
+    padding-right: 40px;
+    margin-bottom: 8px;
+  }
+  .vs-pop-title {
+    font: 700 17px/1.2 var(--vs-serif);
+    color: var(--fg-1);
+  }
+  .vs-pop-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .vs-pop-close {
+    position: absolute;
+    right: -8px;
+    top: -10px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg-2);
+    font: 400 22px/1 var(--vs-sans);
+    cursor: pointer;
+  }
+  .vs-pop-close:hover {
+    color: var(--fg-1);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .vs-pop-scroll {
+    overflow: auto;
+    min-height: 0;
+  }
+  .vs-pop table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .vs-pop th,
+  .vs-pop td {
+    padding: 5px 6px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .vs-pop th.vs-party {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--fg-1);
+    border-bottom: 2px solid var(--c);
+  }
+  .vs-pop td.vs-rowhead {
+    text-align: left;
+    color: var(--fg-3);
+    font-weight: 600;
+  }
+  .vs-pop td {
+    border-radius: 4px;
+  }
+  .vs-pop td.is-lit {
+    background: color-mix(in srgb, var(--c) 42%, transparent);
+    color: #fff;
+    font-weight: 700;
+  }
+  .vs-pop-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--fg-3);
+  }
+}

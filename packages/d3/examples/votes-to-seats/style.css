@@ -1,0 +1,199 @@
+/* Votes into Seats: styles, all nested under this example's own selector */
+[data-example='d3/votes-to-seats'] {
+  --vs-accent: #e9a93b;
+  --vs-ink: #f4f1ea;
+  --vs-sans: Inter, system-ui, sans-serif;
+  --vs-serif: Lora, Georgia, serif;
+
+  .vs-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    font-family: var(--vs-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .vs-ui {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    font-family: var(--vs-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .vs-ui > * {
+    position: absolute;
+    pointer-events: auto;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .vs-head {
+    font: 700 26px/1.15 var(--vs-serif);
+    letter-spacing: -0.01em;
+    color: var(--fg-1);
+  }
+  .vs-ui[data-scale='stacked'] .vs-head {
+    font-size: 21px;
+  }
+  .vs-says {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--fg-2);
+    overflow: hidden;
+  }
+  .vs-ui[data-scale='stacked'] .vs-says {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .vs-seg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .vs-seg-cap {
+    flex: none;
+    width: 58px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .vs-seg-track {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 2px;
+    height: 100%;
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .vs-seg-track button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--fg-2);
+    font: 600 12px/1 var(--vs-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .vs-seg-track button:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--fg-1);
+  }
+  .vs-seg-track button[aria-checked='true'] {
+    background: rgba(233, 169, 59, 0.17);
+    color: #f6dca4;
+    box-shadow: inset 0 0 0 1px rgba(233, 169, 59, 0.5);
+  }
+  .vs-seg-track button:focus-visible,
+  .vs-reset:focus-visible,
+  .vs-pop-close:focus-visible {
+    outline: 2px solid var(--vs-accent);
+    outline-offset: 1px;
+  }
+  .vs-reset {
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg-2);
+    font: 600 11.5px/1 var(--vs-sans);
+    cursor: pointer;
+  }
+  .vs-reset::after {
+    content: '';
+    position: absolute;
+    inset: -6px -4px;
+  }
+  .vs-reset:hover {
+    color: var(--fg-1);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .vs-section {
+    fill: var(--fg-3);
+    font: 600 10.5px var(--vs-sans);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .vs-card-title {
+    fill: var(--fg-1);
+    font: 700 16px var(--vs-serif);
+  }
+  .vs-card-status {
+    fill: var(--fg-3);
+    font: 500 11px var(--vs-sans);
+  }
+  .vs-pct {
+    fill: #14161c;
+    font: 700 12px var(--vs-sans);
+    pointer-events: none;
+  }
+  .vs-divider {
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  .vs-divider-line {
+    stroke: rgba(20, 22, 28, 0.85);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  .vs-grip {
+    fill: var(--vs-ink);
+    stroke: rgba(0, 0, 0, 0.3);
+    transition: fill 0.15s;
+  }
+  .vs-divider.is-active .vs-grip,
+  .vs-divider:hover .vs-grip {
+    fill: var(--vs-accent);
+  }
+  .vs-hit {
+    fill: transparent;
+    touch-action: none;
+  }
+
+  .vs-outline {
+    fill: rgba(255, 255, 255, 0.035);
+  }
+  .vs-gal {
+    fill: var(--vs-ink);
+    font-weight: 700;
+    font-family: var(--vs-sans);
+    letter-spacing: -0.02em;
+  }
+  .vs-gal-label {
+    fill: var(--fg-3);
+    font-family: var(--vs-sans);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .vs-name {
+    fill: var(--fg-2);
+    font-family: var(--vs-sans);
+    font-weight: 500;
+  }
+  .vs-count {
+    fill: var(--vs-ink);
+    font-family: var(--vs-sans);
+    font-weight: 700;
+  }
+  .vs-value {
+    fill: var(--fg-2);
+    font-family: var(--vs-sans);
+    font-weight: 600;
+  }
+  .vs-zero {
+    stroke: rgba(255, 255, 255, 0.25);
+  }
+}

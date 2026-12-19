@@ -1,0 +1,274 @@
+/* The True Size: styles, all nested under this example's own selector */
+[data-example='d3/true-size'] {
+  --ts-ocean: #0e2232;
+  --ts-land: #35586b;
+  --ts-land-hi: #46718a;
+  --ts-line: #0b1822;
+  --ts-amber: #ffb347;
+  --ts-teal: #4fd1c5;
+  font-family: Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  text-justify: none;
+  hyphens: none;
+  word-spacing: normal;
+
+  .ts-map {
+    position: absolute;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ts-map.full {
+    touch-action: none;
+  }
+  .ocean {
+    fill: var(--ts-ocean);
+    pointer-events: none;
+  }
+  .grat {
+    fill: none;
+    stroke: rgba(170, 210, 230, 0.13);
+    stroke-width: 0.6;
+    pointer-events: none;
+  }
+  .country {
+    fill: var(--ts-land);
+    stroke: var(--ts-line);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    cursor: grab;
+    touch-action: none;
+    outline: none;
+    transition: fill 0.15s;
+    &:hover {
+      fill: var(--ts-land-hi);
+    }
+    &.selected {
+      stroke: #d7ecf5;
+      stroke-width: 1.1;
+    }
+    &.moved {
+      fill: var(--accent, var(--ts-amber));
+      fill-opacity: 0.94;
+      stroke: var(--ts-line);
+      stroke-width: 0.9;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+      &.selected {
+        stroke: #fff;
+      }
+    }
+  }
+  .ghost {
+    fill: none;
+    stroke: #f2d9b0;
+    stroke-opacity: 0.7;
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    pointer-events: none;
+  }
+  .tissot {
+    pointer-events: none;
+    path {
+      fill: rgba(79, 209, 197, 0.3);
+      stroke: var(--ts-teal);
+      stroke-opacity: 0.85;
+      stroke-width: 0.8;
+      pointer-events: none;
+    }
+  }
+
+  .ts-caption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(8, 18, 27, 0.7);
+    color: var(--fg-1);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ts-panel {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.022);
+    color: var(--fg-2);
+    text-align: left;
+    &.wide {
+      border-left: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    &.stacked {
+      gap: 8px;
+      padding: 10px 12px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      .ts-title,
+      .ts-lede,
+      .ts-hint,
+      .ts-label {
+        display: none;
+      }
+      .ts-read {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        column-gap: 12px;
+        padding: 8px 12px;
+      }
+      .ts-name {
+        font-size: 17px;
+      }
+      .ts-area {
+        font-size: 19px;
+        text-align: right;
+      }
+      .ts-looks {
+        grid-column: 1 / -1;
+        margin-top: 2px;
+        font-size: 12.5px;
+      }
+      .ts-btn {
+        min-height: 36px;
+        padding: 0 11px;
+      }
+    }
+    &.compact {
+      .ts-lede,
+      .ts-hint {
+        display: none;
+      }
+    }
+    &.busy {
+      .ts-chip,
+      .ts-kind {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
+  }
+  .ts-title {
+    margin: 0;
+    font-family: Lora, Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--fg-1);
+  }
+  .ts-lede {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+  .ts-read {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .ts-name {
+    font-family: Lora, Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--fg-1);
+  }
+  .ts-area {
+    margin-top: 2px;
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 1.15;
+    color: var(--ts-amber);
+  }
+  .ts-looks {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--fg-2);
+  }
+  .ts-hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .ts-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ts-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .ts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    &.ts-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .ts-btn {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--fg-2);
+    font: 500 13px/1 Inter, system-ui, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+    &:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--fg-1);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ts-teal);
+      outline-offset: 2px;
+    }
+    &.on {
+      border-color: var(--ts-amber);
+      background: rgba(255, 179, 71, 0.16);
+      color: #ffd9a0;
+    }
+    &.ts-kind {
+      border-radius: 8px;
+      padding: 0 6px;
+      &.on {
+        border-color: var(--ts-teal);
+        background: rgba(79, 209, 197, 0.16);
+        color: #a8efe8;
+      }
+    }
+    &.ts-toggle.on {
+      border-color: var(--ts-teal);
+      background: rgba(79, 209, 197, 0.16);
+      color: #a8efe8;
+    }
+  }
+}

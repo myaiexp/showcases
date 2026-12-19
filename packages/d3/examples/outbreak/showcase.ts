@@ -1,0 +1,47 @@
+// d3 showcase: Outbreak Town
+import { defineShowcase } from '@/types.ts';
+
+export default defineShowcase({
+  title: 'Outbreak Town',
+  summary:
+    'A made-up town of 300 people in households, schools and workplaces, laid out as a contact network by a force simulation. Set how contagious the disease is, vaccinate a share of the town or tap people by hand, and watch an outbreak travel along the links while a stacked step chart tallies the days against the herd-immunity threshold.',
+  tags: [
+    'forceSimulation',
+    'forceLink',
+    'forceManyBody',
+    'forceCollide',
+    'forceX',
+    'simulation.find',
+    'randomLcg',
+    'shuffler',
+    'stack',
+    'area',
+    'curveStepAfter',
+    'scaleLinear',
+    'axisBottom',
+    'selection.join',
+    'transition',
+    'timer',
+    'format',
+  ],
+  docs: [
+    'repo/docs/d3-force.md',
+    'repo/docs/d3-force/simulation.md',
+    'repo/docs/d3-force/link.md',
+    'repo/docs/d3-force/many-body.md',
+    'repo/docs/d3-force/collide.md',
+    'repo/docs/d3-force/position.md',
+    'repo/docs/d3-random.md',
+    'repo/docs/d3-array/sort.md',
+    'repo/docs/d3-shape/stack.md',
+    'repo/docs/d3-shape/area.md',
+    'repo/docs/d3-shape/curve.md',
+    'repo/docs/d3-scale/linear.md',
+    'repo/docs/d3-axis.md',
+    'repo/docs/d3-selection/joining.md',
+    'repo/docs/d3-transition.md',
+    'repo/docs/d3-timer.md',
+    'repo/docs/d3-format.md',
+  ],
+  added: '2026-12-19',
+});

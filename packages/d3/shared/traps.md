@@ -115,3 +115,11 @@ Found while building this gallery. Add to it when you hit a new one.
 - d3-drag and d3-zoom handle touch themselves, but the browser still scrolls or zooms the page
   over the element unless it has `touch-action: none`. Phones have no hover: a hover readout
   also answers a tap.
+- In a d3-drag handler use `event.x`/`event.y` (with `.container(node)` for the frame you want, and a
+  `.subject(...)` at the mark's position so it doesn't jump on the first move). Never
+  `d3.pointer(event.sourceEvent, …)`: on touch the source is a TouchEvent with no clientX, so every touch drag
+  throws a non-finite SVGPoint error.
+- `forceX`/`forceY`/`forceRadial` evaluate their accessor when it is set and at initialize. When the targets
+  come from a layout computed later (or on resize), set the accessor again afterwards, or every node keeps
+  the stale target.
+- The repo has `noUncheckedIndexedAccess` on: indexed reads are `T | undefined`.
