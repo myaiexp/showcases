@@ -1,0 +1,167 @@
+/* Museum Wing: minimap, step buttons and the inspect view */
+[data-example='gsap/museum-wing'] {
+  .mw-hud {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--h) * 0.014);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .mw-map {
+    --mh: clamp(22px, calc(var(--h) * 0.075), 38px);
+    position: relative;
+    display: flex;
+    gap: 2px;
+    width: min(46%, 230px);
+    height: var(--mh);
+    padding: 2px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: rgba(10, 8, 6, 0.82);
+    border: 1px solid rgba(201, 164, 92, 0.5);
+    pointer-events: auto;
+  }
+  .mw-mroom {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 2px;
+    background: var(--wall);
+    color: #eee4cf;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 1px;
+    font: italic 10px/1.2 Georgia, serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.3s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mw-mroom.here {
+    opacity: 1;
+  }
+  .mw-mroom:focus-visible,
+  .mw-step:focus-visible {
+    outline: 2px solid var(--mw-gold);
+    outline-offset: 1px;
+  }
+  .mw-you {
+    --you: 0;
+    position: absolute;
+    bottom: 3px;
+    left: calc(2px + (100% - 4px) * var(--you));
+    width: 12px;
+    height: 4px;
+    margin: 0 0 0 -6px;
+    border-radius: 2px;
+    background: var(--mw-gold);
+    box-shadow: 0 0 0 2px rgba(10, 8, 6, 0.85), 0 0 8px rgba(255, 220, 140, 0.8);
+    pointer-events: none;
+  }
+  .mw-steps {
+    display: flex;
+    gap: 4px;
+    pointer-events: auto;
+  }
+  .mw-step {
+    width: clamp(26px, calc(var(--h) * 0.075), 38px);
+    height: clamp(22px, calc(var(--h) * 0.075), 38px);
+    margin: 0;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid rgba(201, 164, 92, 0.5);
+    background: rgba(10, 8, 6, 0.82);
+    color: #eee4cf;
+    font: 18px/1 Georgia, serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mw-slot.lift {
+    z-index: 4;
+  }
+  .mw-dim {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: radial-gradient(ellipse at center, rgba(14, 11, 9, 0.84), rgba(5, 4, 3, 0.96));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mw-lens {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--h) * 0.04);
+    padding: 12px;
+    box-sizing: border-box;
+    pointer-events: none;
+    cursor: zoom-out;
+  }
+  .mw-lens.open {
+    pointer-events: auto;
+  }
+  .mw-lens .mw-frame {
+    position: relative;
+    inset: auto;
+    flex: none;
+    height: min(calc(var(--h) * 0.62), calc((var(--w) - 40px) / var(--ar)));
+    aspect-ratio: var(--ar);
+    cursor: zoom-out;
+    box-shadow: 0 calc(var(--h) * 0.04) calc(var(--h) * 0.1) rgba(0, 0, 0, 0.7);
+  }
+  .mw-cap {
+    flex: none;
+    max-width: min(86%, 520px);
+    text-align: center;
+    color: #eee4cf;
+    opacity: 0;
+  }
+  .mw-cap p {
+    margin: 0;
+  }
+  .mw-cap-title {
+    font-size: clamp(15px, calc(var(--h) * 0.05), 26px);
+    font-style: italic;
+  }
+  .mw-cap-by {
+    margin-top: 0.2em;
+    font-size: clamp(9px, calc(var(--h) * 0.026), 12px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mw-gold);
+  }
+  .mw-cap-med {
+    margin-top: 0.4em;
+    font-size: clamp(10px, calc(var(--h) * 0.03), 14px);
+    opacity: 0.7;
+  }
+  .mw-cap-note {
+    margin-top: 0.6em;
+    font-size: clamp(11px, calc(var(--h) * 0.034), 16px);
+    line-height: 1.35;
+  }
+
+  /* Compact: the plan keeps its numerals and the step buttons stay; the caption drops its note */
+  .mw[data-narrow='true'] {
+    .mw-cap-note {
+      display: none;
+    }
+    .mw-map {
+      width: 40%;
+    }
+  }
+}

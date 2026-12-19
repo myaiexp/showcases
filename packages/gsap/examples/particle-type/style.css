@@ -1,0 +1,161 @@
+/* Particle Type: a dark stage with a bottom bar, nested under this example's own selector */
+[data-example='gsap/particle-type'] {
+  .pt-root {
+    --pt-ink: #080a12;
+    --pt-line: rgba(255, 255, 255, 0.12);
+    --pt-text: #e7e9f2;
+    --pt-mute: #8a90a6;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: var(--pt-text);
+    font-family: ui-sans-serif, system-ui, 'Helvetica Neue', sans-serif;
+    background:
+      radial-gradient(70% 90% at 50% 40%, #151a2e 0%, rgba(21, 26, 46, 0) 75%),
+      var(--pt-ink);
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .pt-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  /* No touch-action in the card preview, so a swipe there still scrolls the page */
+  .pt-live canvas {
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .pt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--pt-line);
+    background: rgba(8, 10, 18, 0.72);
+  }
+
+  .pt-form,
+  .pt-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pt-pals {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .pt-input {
+    width: 150px;
+    min-width: 0;
+    padding: 7px 10px;
+    color: var(--pt-text);
+    font: 700 13px/1.2 ui-monospace, 'SF Mono', Menlo, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--pt-line);
+    border-radius: 6px;
+    user-select: text;
+    -webkit-user-select: text;
+
+    &::placeholder {
+      color: var(--pt-mute);
+    }
+
+    &:focus {
+      border-color: #7d8cff;
+      outline: none;
+    }
+  }
+
+  .pt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    color: var(--pt-text);
+    font: 600 12px/1.2 inherit;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--pt-line);
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &.on {
+      color: #fff;
+      background: rgba(125, 140, 255, 0.28);
+      border-color: #7d8cff;
+    }
+
+    kbd {
+      padding: 0 4px;
+      color: var(--pt-mute);
+      font: 600 10px/1.5 ui-monospace, Menlo, monospace;
+      border: 1px solid var(--pt-line);
+      border-radius: 3px;
+    }
+  }
+
+  .pt-swatch {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0.7;
+
+    &.on {
+      border-color: #fff;
+      opacity: 1;
+    }
+  }
+
+  /* Narrow: the word field takes a full row and the key hints go */
+  .compact {
+    .pt-bar {
+      gap: 8px;
+      padding: 8px 10px;
+    }
+
+    .pt-form {
+      width: 100%;
+    }
+
+    .pt-input {
+      flex: 1;
+    }
+
+    .pt-style kbd {
+      display: none;
+    }
+
+    .pt-btn {
+      padding: 7px 9px;
+    }
+
+    .pt-pals {
+      margin-left: 0;
+    }
+  }
+}

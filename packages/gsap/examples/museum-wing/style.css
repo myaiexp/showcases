@@ -1,0 +1,287 @@
+/* Museum Wing: the scroller, the sticky stage and the hall (rooms, walls, plaques, lights) */
+[data-example='gsap/museum-wing'] {
+  --mw-gold: #c9a45c;
+
+  .mw {
+    --h: 320px;
+    --w: 560px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0d0b0a;
+    color: #2b241b;
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mw-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    touch-action: pan-y;
+  }
+  .mw-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .mw-track {
+    position: relative;
+  }
+  .mw-stage {
+    position: sticky;
+    top: 0;
+    height: var(--h);
+    overflow: hidden;
+  }
+  .mw > .mw-stage {
+    position: relative;
+  }
+  .mw-hall {
+    display: flex;
+    height: 100%;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .mw-room {
+    --ink: #2b241b;
+    position: relative;
+    display: flex;
+    flex: none;
+    height: 100%;
+    background: linear-gradient(90deg, var(--wall), var(--wall2) 50%, var(--wall));
+  }
+  .mw-room::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--h) * 0.08);
+    background: linear-gradient(#0d0b0a, #1d1815);
+    border-bottom: 1px solid rgba(255, 240, 210, 0.16);
+    z-index: 0;
+  }
+  .mw-room::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--h) * 0.09);
+    background: linear-gradient(var(--floor), #0d0b0a 140%);
+    border-top: calc(var(--h) * 0.006) solid rgba(255, 240, 210, 0.2);
+    z-index: 0;
+  }
+  .mw-room > * {
+    position: relative;
+    z-index: 1;
+  }
+  .mw-end,
+  .mw-arch {
+    position: relative;
+    flex: none;
+    width: calc(var(--h) * 0.3);
+    height: 100%;
+    background: linear-gradient(#0d0b0a, #1a1613);
+  }
+  .mw-arch {
+    width: calc(var(--h) * 0.42);
+  }
+  .mw-end::after,
+  .mw-arch::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--h) * 0.09);
+    background: #0a0807;
+  }
+  .mw-opening {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    top: calc(var(--h) * 0.2);
+    bottom: calc(var(--h) * 0.09);
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(var(--next), rgba(0, 0, 0, 0.55));
+    box-shadow: inset 0 0 calc(var(--h) * 0.05) rgba(0, 0, 0, 0.6), 0 0 0 calc(var(--h) * 0.008) rgba(201, 164, 92, 0.35);
+  }
+
+  .mw-roomtitle {
+    flex: none;
+    /* never wider than the stage less the margin the jumps leave, so the text wraps instead of running off */
+    width: min(calc(var(--h) * 0.78), calc(var(--w) - var(--h) * 0.14));
+    padding: calc(var(--h) * 0.17) calc(var(--h) * 0.04) 0 calc(var(--h) * 0.05);
+    box-sizing: border-box;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mw-num {
+    font-size: min(calc(var(--h) * 0.2), calc(var(--w) * 0.28));
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    opacity: 0.9;
+  }
+  .mw-rname {
+    margin-top: calc(var(--h) * 0.02);
+    font-size: min(calc(var(--h) * 0.058), calc(var(--w) * 0.085));
+    line-height: 1.12;
+    font-style: italic;
+  }
+  .mw-wing {
+    margin-top: calc(var(--h) * 0.04);
+    font-size: clamp(7px, calc(var(--h) * 0.026), 11px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .mw-slot {
+    --ph: calc(var(--h) * 0.4);
+    --pw: calc(var(--ph) * var(--ar));
+    flex: none;
+    width: calc(max(var(--pw), var(--h) * 0.58) + var(--h) * 0.18);
+    height: 100%;
+  }
+  .mw-light {
+    position: absolute;
+    top: calc(var(--h) * 0.035);
+    left: 50%;
+    width: 0;
+    height: 0;
+  }
+  .mw-bulb {
+    position: absolute;
+    left: calc(var(--h) * -0.07);
+    width: calc(var(--h) * 0.14);
+    height: calc(var(--h) * 0.016);
+    border-radius: 99px;
+    background: #4a4236;
+    transition: background 0.5s, box-shadow 0.5s;
+  }
+  .mw-glow {
+    position: absolute;
+    top: calc(var(--h) * 0.02);
+    left: calc(var(--pw) * -0.9);
+    width: calc(var(--pw) * 1.8);
+    height: calc(var(--h) * 0.6);
+    clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+    background: linear-gradient(rgba(255, 232, 178, 0.5), rgba(255, 232, 178, 0.04));
+    opacity: 0;
+    transition: opacity 0.7s;
+    pointer-events: none;
+  }
+  .mw-light.on .mw-glow {
+    opacity: 1;
+  }
+  .mw-light.on .mw-bulb {
+    background: #fff1c4;
+    box-shadow: 0 0 calc(var(--h) * 0.04) calc(var(--h) * 0.01) rgba(255, 226, 150, 0.7);
+  }
+
+  .mw-pic {
+    position: absolute;
+    top: calc(var(--h) * 0.13);
+    left: 50%;
+    width: var(--pw);
+    height: var(--ph);
+    margin-left: calc(var(--pw) / -2);
+  }
+  .mw-drift {
+    position: absolute;
+    inset: 0;
+  }
+  .mw-frame {
+    --b: calc(var(--h) * 0.012);
+    position: absolute;
+    inset: 0;
+    display: block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: calc(var(--h) * 0.014);
+    border: var(--b) solid #20190f;
+    outline: 1px solid rgba(201, 164, 92, 0.55);
+    outline-offset: calc(var(--b) * -1);
+    background: #ece4d2;
+    box-shadow: 0 calc(var(--h) * 0.025) calc(var(--h) * 0.05) rgba(0, 0, 0, 0.4);
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mw-frame:focus-visible {
+    outline: 2px solid var(--mw-gold);
+    outline-offset: 3px;
+  }
+  .mw-frame svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mw-plaque {
+    --fs: clamp(8.5px, calc(var(--h) * 0.029), 15px);
+    position: absolute;
+    top: calc(var(--h) * 0.565);
+    left: 50%;
+    width: calc(var(--h) * 0.56);
+    margin-left: calc(var(--h) * -0.28);
+    box-sizing: border-box;
+    padding: calc(var(--h) * 0.02) calc(var(--h) * 0.026);
+    background: #f1ebdc;
+    border-left: 2px solid var(--mw-gold);
+    box-shadow: 0 calc(var(--h) * 0.006) calc(var(--h) * 0.02) rgba(0, 0, 0, 0.3);
+    font-size: var(--fs);
+    line-height: 1.28;
+    color: #2b241b;
+  }
+  .mw-plaque > * {
+    display: block;
+    margin: 0;
+  }
+  .mw-artist {
+    font-size: 0.82em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7a6a4c;
+  }
+  .mw-title {
+    margin-top: 0.15em;
+    color: #2b241b;
+    font-size: 1.3em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .mw-meta {
+    margin-top: 0.3em;
+    font-size: 0.86em;
+    color: #6a5e4a;
+  }
+  .mw-note {
+    margin-top: 0.5em;
+    color: #2b241b;
+    font-size: 0.92em;
+  }
+
+  .mw-bench {
+    flex: none;
+    width: calc(var(--h) * 0.62);
+  }
+  .mw-seat,
+  .mw-legs {
+    position: absolute;
+    left: 50%;
+    width: calc(var(--h) * 0.36);
+    margin-left: calc(var(--h) * -0.18);
+  }
+  .mw-seat {
+    bottom: calc(var(--h) * 0.145);
+    height: calc(var(--h) * 0.03);
+    border-radius: calc(var(--h) * 0.01);
+    background: rgba(6, 4, 3, 0.7);
+  }
+  .mw-legs {
+    bottom: calc(var(--h) * 0.075);
+    height: calc(var(--h) * 0.07);
+    background: linear-gradient(90deg, rgba(6, 4, 3, 0.7) calc(var(--h) * 0.012), transparent 0 calc(100% - var(--h) * 0.012), rgba(6, 4, 3, 0.7) 0);
+  }
+}

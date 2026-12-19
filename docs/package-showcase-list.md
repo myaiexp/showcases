@@ -41,7 +41,7 @@ library, fewer for a narrow one).
 | # | Package | Why it has showcase headroom |
 |---|---|---|
 | 1 | anime.js ✅ showcases (12) | Timeline, stagger, draggable, layout, scroll, text and SVG modules compose into whole pieces, and the reference shows them one call at a time |
-| 2 | GSAP | Timelines, ScrollTrigger, Flip, SplitText and MorphSVG together make sequences no single docs page shows |
+| 2 | GSAP ✅ showcases (12) | Timelines, ScrollTrigger, Flip, SplitText and MorphSVG together make sequences no single docs page shows. Twelve pieces: departures board, record crate, race replay, Lumen lamp, paper toss, koi pond, morph clock, deep-sea descent, kanban board, particle type, robot puppet, museum wing |
 | 3 | Three.js | Scenes, materials, post and interaction add up to worlds; reference cards show one class each |
 | 4 | Pretext ✅ showcases (8) | Text that reflows around moving shapes, editorial layouts, generative typography. Eight pieces: broadsheet, messenger, calligram, spring type, pocket reader, groove, word breakout, locale lab |
 | 5 | Tone.js | Playable instruments and generative music with live visuals (a silent preview card) |
