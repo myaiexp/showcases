@@ -49,9 +49,9 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   and never watches vendored docs, so restart it after `pnpm vendor-docs`. It bundles dependencies
   outside the server and runs it memory-capped, restarting it (pages reload) when a new dependency
   turns up: [docs/pattern.md](docs/pattern.md) § Dev server.
-- `pnpm check:pkg [<pkg>...]`: **what builders run.** It type-checks only those packages
-  (about 0.5 GB at most) and runs their integrity checks and their `test/<pkg>-*.test.ts`
-  files. With no args, it works out the scope from the branch's changes against master;
+- `pnpm check:pkg [<pkg>...]`: **what builders run.** It type-checks only those packages and
+  their `test/<pkg>-*.test.ts` files (about 0.5 GB at most), and runs their integrity checks
+  and those tests. With no args, it works out the scope from the branch's changes against master;
   a `src/` or `tsconfig.json` change brings in the whole-repo tsc. It never builds.
 - `pnpm check`: the whole repo (tsc ~4 GB, vite build ~6 GB). Each heavy step queues on a
   lock shared by every worktree. Run it only after changing shared config. CI and
