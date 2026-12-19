@@ -5,6 +5,7 @@ import { readExtraDeps } from './scripts/dev/extra-deps.ts';
 import { globInvalidate } from './scripts/dev/glob-invalidate.ts';
 import { bundleGuard } from './scripts/dev/bundle-guard.ts';
 import { packageWatcher } from './scripts/dev/package-watcher.ts';
+import { serverRecord } from './scripts/dev/server-record-plugin.ts';
 import { blocklyMedia } from './scripts/vite/blockly-media.ts';
 import { cesiumAssets } from './scripts/vite/cesium-assets.ts';
 import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
@@ -35,7 +36,8 @@ export default defineConfig({
   // a file added mid-transform of src/registry.ts no longer leaves it cached stale.
   // cesiumAssets, blocklyMedia: CesiumJS's workers and imagery and Blockly's sprites, cursors and
   // sounds are loaded at run time, not imported. bundleGuard: under pnpm dev, the server exits
-  // rather than bundle dependencies inside itself (scripts/dev/serve.ts).
+  // rather than bundle dependencies inside itself (scripts/dev/serve.ts). serverRecord: one
+  // dev server per worktree, and a second start gets the running one's URL (idea #9011).
   plugins: [
     threeAddonsOnWebgpu,
     pizzicatoEntry,
@@ -44,6 +46,11 @@ export default defineConfig({
     packageWatcher(),
     globInvalidate,
     bundleGuard({ enabled: process.env['SHOWCASES_DEV_LAUNCHER'] === '1', root: ROOT }),
+    serverRecord({
+      enabled: !process.env['VITEST'],
+      root: ROOT,
+      launcherPid: process.env['SHOWCASES_DEV_LAUNCHER_PID'] ? Number(process.env['SHOWCASES_DEV_LAUNCHER_PID']) : null,
+    }),
   ],
   resolve: {
     alias: [

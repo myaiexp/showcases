@@ -1,5 +1,5 @@
 // pnpm dev: bundles dependencies outside the dev server, then runs it capped
-// Usage: pnpm dev [--force] [<vite args>...]     (raw Vite, none of this: pnpm exec vite)
+// Usage: pnpm dev [--force] [--replace] [<vite args>...]     (raw Vite, none of this: pnpm exec vite)
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { unwatchFile, watchFile } from 'node:fs';
 import { constants } from 'node:os';
@@ -11,6 +11,8 @@ import { cappedCommand, detectTools } from './capped.ts';
 import { clearMarker, depsKey, isPrepared, keyInputs } from './deps-key.ts';
 import { extraDepsFile } from './extra-deps.ts';
 import { DEV_CAP, parseArgs, PREBUNDLE_CAP, prebundleArgv } from './serve-plan.ts';
+import { release, self, update } from './server-record.ts';
+import { claimOrReuse } from './server-reuse.ts';
 
 /**
  * Why this exists (idea #8526): the dev server ran out of its 4 GB heap during gallery
@@ -18,6 +20,9 @@ import { DEV_CAP, parseArgs, PREBUNDLE_CAP, prebundleArgv } from './serve-plan.t
  * bundled dependencies page by page, all of them again each time, inside itself. The scan
  * is fixed in vite.config.ts; this keeps the bundling out of the server altogether
  * (prebundle.ts, bundle-guard.ts) and runs both in capped scopes (capped.ts).
+ *
+ * A worktree serves one dev server (idea #9011): where one already runs, this prints its
+ * URL on stdout and exits 0, and --replace stops it first (server-reuse.ts).
  */
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -35,6 +40,7 @@ if ('refused' in args) {
   log(args.refused);
   process.exit(2);
 }
+const me = self();
 const tools = detectTools();
 const lock = sharedLock(ROOT);
 
@@ -82,8 +88,12 @@ let phase: 'running' | 'restarting' | 'stopping' = 'running';
 function startVite(viteArgs: readonly string[]): void {
   runningKey = depsKey(ROOT);
   const [cmd, ...rest] = cappedCommand([process.execPath, VITE, ...viteArgs], DEV_CAP, tools);
-  // Turns on scripts/dev/bundle-guard.ts.
-  child = spawn(cmd!, rest, { stdio: 'inherit', env: { ...process.env, SHOWCASES_DEV_LAUNCHER: '1' } });
+  // SHOWCASES_DEV_LAUNCHER turns on scripts/dev/bundle-guard.ts; the pid lets the server
+  // record its URL under this launcher's claim (scripts/dev/server-record-plugin.ts).
+  child = spawn(cmd!, rest, {
+    stdio: 'inherit',
+    env: { ...process.env, SHOWCASES_DEV_LAUNCHER: '1', SHOWCASES_DEV_LAUNCHER_PID: String(process.pid) },
+  });
   child.on('exit', onViteExit);
 }
 
@@ -98,6 +108,7 @@ function stopVite(signal: NodeJS.Signals): void {
 
 function finish(code: number): never {
   for (const rel of WATCHED) unwatchFile(path.join(ROOT, rel));
+  release(ROOT, me);
   process.exit(code);
 }
 
@@ -109,6 +120,8 @@ function restart(): void {
 
 function onViteExit(code: number | null, signal: NodeJS.Signals | null): void {
   child = null;
+  // Its URL is gone with it; a second pnpm dev waits for the next server's.
+  update(ROOT, me, ({ holder }) => ({ holder }));
   clearTimeout(killTimer);
   if (phase === 'restarting') return restart();
   if (phase === 'running' && code === EXIT_RESTART) return restart();
@@ -159,7 +172,17 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
   });
 }
 
-const { viteArgs, force } = args;
+const { viteArgs, force, replace } = args;
+const start = await claimOrReuse({ root: ROOT, replace, me, log: (msg) => console.error(`dev: ${msg}`) });
+if ('reuse' in start) {
+  console.error(`dev: this worktree's dev server already runs; reusing it (pnpm dev --replace restarts it)`);
+  console.log(start.reuse);
+  process.exit(0);
+}
+if ('failed' in start) {
+  console.error(`dev: ${start.failed}`);
+  process.exit(1);
+}
 if (!tools.systemdRun) log('no user systemd here, so the dev server runs without a memory cap');
 if (force) clearMarker(ROOT);
 if (!prepare()) finish(1);

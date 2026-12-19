@@ -1,0 +1,22 @@
+diff --git a/dist/node/chunks/node.js b/dist/node/chunks/node.js
+index a47acb481201378367b65c6fe8705656188068b0..e40848500d7331ec2814b8eec7929c6338020c12 100644
+--- a/dist/node/chunks/node.js
++++ b/dist/node/chunks/node.js
+@@ -7336,8 +7336,16 @@ function parse$2(C, g = "@") {
+ 		});
+ 	}
+ 	function i(A) {
++		// Patched by showcases (patches/vite@8.3.8.patch, idea #8789). A is a slice of the
++		// whole module's code, and V8 keeps every eval'd source in its compilation cache, so
++		// each eval here kept that module's code alive: a dev server re-reading a module with
++		// 80k imports grew until it ran out of heap. A literal with no escapes and no line
++		// break reads as its contents, so it skips eval; the rest are evaluated from a copy
++		// that holds no slice. Vite 8.4 bundles es-module-lexer 3, which has no eval at all.
++		const q = A[0];
++		if ((q === "\"" || q === "'") && A.length > 1 && A[A.length - 1] === q && !/[\\\n\r]/.test(A)) return JSON.parse(JSON.stringify(A.slice(1, -1)));
+ 		try {
+-			return (0, eval)(A);
++			return (0, eval)(JSON.parse(JSON.stringify(A)));
+ 		} catch (A) {}
+ 	}
+ 	function s(A) {

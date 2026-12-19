@@ -248,9 +248,24 @@ bundler's memory is not handed back. So the dev server never bundles:
 - **Both run in their own systemd scopes**, capped at 6G (server) and 10G (bundle), with
   `oom_score_adj` 500: whatever outgrows its cap dies alone, and when the box runs out the
   kernel kills them before a deploy or a session.
+- **One server per worktree.** `node_modules/.showcases/dev-server.json` names the
+  process serving the worktree and its URL (`scripts/dev/server-record.ts`). Where one runs,
+  `pnpm dev` prints its URL on stdout and exits 0, waiting first if it is still starting, so
+  a subagent reuses the session's server. `pnpm dev --replace` stops it and starts afresh (a
+  bigger heap, a wedged server). Raw `pnpm exec vite` prints the running one's URL and exits 1.
+  A claim names its holder by pid and start time, so a crashed server never blocks a restart.
 
 The startup scan only works because `optimizeDeps.entries` leaves vendored docs out: their
 HTML imports code that does not resolve, and one failure makes Vite skip the whole scan.
+
+`patches/vite@8.3.8.patch` stops the server's heap from growing on each example edit or
+add (idea #8789). Vite 8.3's bundled es-module-lexer read each import specifier with
+`eval`, and V8's compilation cache kept every eval'd source. Each source was a slice of
+the whole module, so each kept a full copy of the module alive. `src/registry.ts` expands
+to about 80k imports and is read again after every edit, so with four browsers reloading
+the heap passed 2 GB within minutes. `scripts/dev/import-lexer.test.ts` fails if any eval
+comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so drop the patch when
+upgrading.
 
 ## Purity
 
