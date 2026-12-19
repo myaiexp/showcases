@@ -27,8 +27,7 @@ plain TypeScript are ranked; React-, Vue- and Svelte-only packages are listed at
   - **README**: the README is the whole docs.
 - **~Ex**: rough number of distinct examples the docs could support.
 
-When a package's pure gallery ships, mark it `✅ built`. Packages with a `legacy` port in
-the gallery today are marked *(legacy in gallery)*.
+When a package's pure gallery ships, mark it `✅ built`.
 
 ## Showcases
 
@@ -45,7 +44,7 @@ library, fewer for a narrow one).
 | 3 | Three.js | Scenes, materials, post and interaction add up to worlds; reference cards show one class each |
 | 4 | Pretext ✅ showcases (8) | Text that reflows around moving shapes, editorial layouts, generative typography. Eight pieces: broadsheet, messenger, calligram, spring type, pocket reader, groove, word breakout, locale lab |
 | 5 | Tone.js ✅ showcases (12) | Playable instruments and generative music with live visuals, silent cards rendered offline. Twelve pieces: music box, groovebox, theremin, tide pool, bounce garden, vowel choir, storm jar, grain field, patch bay, Euclid orbits, life score, firefly field |
-| 6 | Paper.js ✅ showcases | Generative vector art, path boolean play, interactive drawing tools. Eight pieces: jigsaw, stained glass, papercut snowflake, Bézier studio, guilloché note, island atlas, neon workshop, transit map |
+| 6 | Paper.js ✅ showcases (8) | Generative vector art, path boolean play, interactive drawing tools. Eight pieces: jigsaw, stained glass, papercut snowflake, Bézier studio, guilloché note, island atlas, neon workshop, transit map |
 | 7 | d3 ✅ showcases (12) | Explorable explanations: interactive data stories rather than one chart type each. Twelve pieces: true size, votes into seats, outbreak town, why we have seasons, fifty years of records, coffee catchment, crater trail, margin of error, checkout lines, small world, disk map, palette lab |
 | 8 | Motion ✅ showcases (12) | Gesture-driven UI, springs and layout animation as whole product interfaces. Twelve pieces: photo library, watch home screen, music player, map sheet, weather day, chair studio, card wallet, smart home, chat thread, story editor, checkout flow, week calendar |
 | 9 | Phaser ✅ showcases (12) | Small complete games that play themselves on their cards. Twelve pieces: neon arena, starfall, after hours, moth pinball, gravel rally, lantern caves, harbour crane, thermals, rooftop golf, reef, hedgerow, greenhouse |

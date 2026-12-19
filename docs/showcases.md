@@ -36,19 +36,20 @@ files (scene, data, input) with `main.ts` the readable entry. All of them are sh
 
 A showcase runs for minutes and reacts to input, so its bookkeeping must not grow:
 
-- **Don't let a long-lived scope collect per-input animations.** A scope keeps everything
-  created inside it until `revert()`. Run transient animations outside it and track them.
-- **A tracked set must drop cancelled animations as well as completed ones.** In anime.js
-  (and many engines) an animation that a later one fully overrides is cancelled. Its
-  `onComplete` never fires and its `then` never resolves, so pruning only on completion
-  leaks one entry per overlap. Prune on `a.completed || a.cancelled` each time you track,
-  or keep one handle per channel and cancel it before starting the next.
-- **Split text after fonts load.** base.css loads a webfont, so on a first visit
-  `splitText` can run while `document.fonts.status === 'loading'`: its `lines` come back
-  empty and it re-splits on its own later, even after a revert. Build line reveals after
-  `document.fonts.ready` (guarded against unmount) or inside `split.addEffect(...)`.
+- **Don't let a long-lived scope collect per-input animations.** A library scope or context
+  keeps everything created inside it until it is reverted. Create only long-lived things in
+  it; run transient animations outside it and track them.
+- **A tracked set must drop animations that ended any way, not only completed ones.** In
+  many engines an animation that a later one overrides is cancelled and never reports
+  completion, so pruning on completion alone leaks one entry per overlap. Or keep one handle
+  per channel and stop it before starting the next.
+- **Measure text after fonts load.** base.css loads a webfont, so on a first visit a text
+  splitter or layout can run before the font arrives and measure the fallback. Build line
+  work after `document.fonts.ready`, guarded against unmount.
 - **Keys belong to the piece.** Listen on a focusable root (`tabindex="0"`, focused on
   click), never on `document`.
+
+Each library's own form of these rules is in its [package-rules.md](package-rules.md) entry.
 
 Purity holds too (CLAUDE.md § Purity rule): the builder reads `packages/<pkg>/docs/` and
 `node_modules/<npm>/` only, never community examples or the official demo gallery. Original

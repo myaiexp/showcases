@@ -2,8 +2,8 @@
 
 How a package and its examples are laid out, the contracts they're written against, and
 the steps to add one. Showcases, each package's primary content, follow the same contracts
-plus their own: [showcases.md](showcases.md). The design and its alternatives are recorded in
-`plans/2026-11-13-example-galleries-design.md`.
+plus their own: [showcases.md](showcases.md). The dated design records in `docs/plans/` hold the
+rationale and the alternatives considered; read them for why, not for how things work now.
 
 ## Layout
 
@@ -20,8 +20,13 @@ packages/<pkg>/
     main.ts               export default mount: the running code
     style.css, *.ts       optional scoped styles and helpers
   shared/*.ts             optional setup and sample data every example of the package imports
+  shared/traps.md         the gallery's trap log (§ Trap lists)
   comparisons/<entry>.ts  defineComparison({...}), written in the comparison phase
 ```
+
+`meta.ts` and `showcase.ts` stay light because the build puts every `meta.ts` of a package in
+one `meta-<pkg>` chunk and every `showcase.ts` in a `showcases-<pkg>` chunk, which the home page
+loads (`vite.config.ts` `codeSplitting`): whatever they import ships with that chunk.
 
 The app finds all of it by glob (`src/registry.ts`). Package and example slugs are the
 directory names: kebab-case, and permanent once published.
@@ -40,8 +45,9 @@ directory names: kebab-case, and permanent once published.
   - `title`, `summary`, `section` (one of the package's sections), `tags` (the API names
     shown, which the package page's search matches), `added`.
   - `docs`: the vendored files used, as keys of `docs/MANIFEST.json`.
-  - `provenance`: `'pure'` for examples built from the docs, `'legacy'` for the 15
-    migrated pages.
+  - `provenance`: `'pure'` for examples built from the docs, `'legacy'` for pages migrated
+    from the original showcases, which predate the docs-only rule (GSAP and Motion still
+    have some).
   - `audio: true` for examples that make sound and have no silent preview; such a card
     never mounts. A sound example that can render its card silently (Tone.js renders
     offline and draws the waveform) leaves it unset.
@@ -59,7 +65,8 @@ basemap, a sample dataset) and is not shown as source, so the feature an example
 about never lives there.
 
 A package's shared stage is built on two library-agnostic modules in `src/`. A new
-package gets a starter `shared/stage.ts` on them from `pnpm new-package`.
+package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from
+`pnpm new-package`.
 
 - `src/stage/lifecycle.ts`: `createLifecycle({ label, parent: ctx.signal, onError })` owns
   the parts that have nothing to do with the library.
@@ -82,6 +89,21 @@ It uses the same two names for cleanup in every gallery: `own(thing)` destroys o
 disposes that object on cleanup and returns it, and `onDispose(fn)` runs a callback on
 cleanup. Never call a callback registration `own`: builders copy stage idioms between
 galleries.
+
+## Trap lists
+
+Every gallery keeps a list of what surprised its builders: docs claims that are wrong for the
+installed version, page-wide state, cleanup the library does not do. Read it before building
+and add to it, one entry per trap with the version it applies to. Two forms exist:
+
+- **`shared/traps.md`**, which `pnpm new-package` creates. Newer galleries use it.
+- **Comments in a shared `.ts` file**, in the older galleries: usually `shared/stage.ts`, and
+  `shared/chart.ts` (ECharts, VChart), `shared/plot.ts` (Observable Plot), `shared/graph.ts`
+  (G6), `shared/ui.ts` (Motion) or `shared/lifecycle.ts` (Sortable.js). Add to the list where
+  it already is.
+
+[package-rules.md](package-rules.md) holds each gallery's must-not-break rules and the tests
+that enforce them; the trap list holds the detail behind them.
 
 ## Preview cards
 
@@ -127,8 +149,9 @@ fails on them. Animate with the library itself or `element.animate()`.
 2. `pnpm add <npm>`.
 3. Fill `docs/SOURCE.json` ([vendoring.md](vendoring.md)), then `pnpm vendor-docs <slug>`.
 4. Set `sections` in `package.ts` to the docs' chapter order.
-5. When the gallery has a shared stage, page-wide state or an offline test, give it an entry
-   in [package-rules.md](package-rules.md).
+5. Record traps in `shared/traps.md` as you find them (§ Trap lists). When the gallery has a
+   shared stage, page-wide state or an offline test, give it an entry in
+   [package-rules.md](package-rules.md).
 
 ## A package not on npm
 
@@ -160,8 +183,12 @@ The pattern takes only these changes:
 2. `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`.
 3. Write `main.ts`. In `meta.ts` fill `summary`, `tags` and `docs`, the files you read.
 4. `pnpm check:pkg <pkg>` (§ Checking). The integrity test (`test/integrity.test.ts`)
-   checks the section, that each docs ref is in MANIFEST, that pure examples have refs,
-   CSS scoping and unique titles.
+   checks the package (slug, category, sections, no "Showcase(s)" section, exactly one of
+   `npm`/`install`, docs only from official hosts, vendored files present or gitignored,
+   `lead` slugs that exist), each example (section, `added` date, each docs ref in MANIFEST,
+   docs refs on every pure example and showcase, unique titles) and each CSS file (one block
+   under the example's `[data-example]`, no `@keyframes`, at most 300 lines, opening with a
+   `/* header */` comment), plus comparisons' `sourceUrl` and `ours` slugs.
 5. Look at the card and the full view in `pnpm dev`. To check many cards at once, open
    `/dev/cards.html?pkg=<pkg>` (`&slugs=a,b` or `&offset=16&limit=16`, `&settle=<ms>`).
    It mounts each card with `preview: true` into a 280×200 box, one at a time and without
@@ -173,6 +200,13 @@ The pattern takes only these changes:
    without failing a card; for a library that reports misuse only with console.warn (AG Charts),
    `&warn=fail` turns a card that warned WARN. WebGL cards slow each other down under SwiftShader, so poll
    `__cards.finished` rather than awaiting `done` in one eval.
+   **WebGL needs caxi with SwiftShader.** caxi's default Chrome and `laxi screenshot`
+   (chrome-headless-shell, launched with `--disable-gpu`) create no WebGL context, so a WebGL
+   example fails with "Cannot create WebGL context". Set
+   `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` before
+   the `caxi open` that starts the browser (`caxi stop` first if one runs); its Chrome then renders
+   WebGL through SwiftShader. Checked 2026-12-20 on a Phaser showcase with caxi's browser on shelly.
+   `pnpm cards:snapshot` passes the environment on to its caxi, so set it there too.
    caxi's Chrome is killed at 1.2 GB. Chrome itself is ~330 MB and the page ~90 MB, but a
    heavy card can cost far more: the first Mosaic (DuckDB) card adds ~330 MB, so 16 live
    cards crash. `&keep=<N>` keeps only the newest N mounted, running older cards'
@@ -197,8 +231,9 @@ clearly, not a kitchen sink.
 ## Checking
 
 `pnpm check` over the whole repo costs memory in proportion to the number of galleries.
-With 35 of them, tsc peaks around 4 GB and `vite build` around 6 GB. Two builders
-running it at once pushed the VPS into an out-of-memory kill. So the work is split:
+Measured on 2026-11-15 with 35 galleries, tsc peaked around 4 GB and `vite build` around
+6 GB; there are far more galleries now, so expect more. Two builders running it at once
+pushed the VPS into an out-of-memory kill. So the work is split:
 
 - **`pnpm check:pkg [<pkg>...]`** (`scripts/check.ts`) is the builder's check. Each
   package gets its own tsconfig, written to `node_modules/.cache/showcases-check/`. That

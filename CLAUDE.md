@@ -41,22 +41,22 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
 - Ranked list of packages to build next: [docs/package-showcase-list.md](docs/package-showcase-list.md).
   When a package's pure gallery ships, mark its entry `✅ built`. Its showcases follow; the
   list's Showcases section ranks the built packages for that.
-- Design record: `docs/plans/2026-11-13-example-galleries-design.md`.
+- Each gallery's trap list (`shared/traps.md`, or comments in an older gallery's shared `.ts`):
+  [docs/pattern.md](docs/pattern.md) § Trap lists.
+- `docs/plans/`: dated design records, read for rationale only.
 
 ## Commands
 
-- `pnpm dev`: dev server. It watches `packages/` one folder at a time (`scripts/dev/package-watcher.ts`)
-  and never watches vendored docs, so restart it after `pnpm vendor-docs`. It bundles dependencies
-  outside the server and runs it memory-capped, restarting it (pages reload) when a new dependency
-  turns up. Where the worktree already runs one, it prints that server's URL and exits (`--replace`
-  restarts it): [docs/pattern.md](docs/pattern.md) § Dev server.
+- `pnpm dev`: dev server, one per worktree (a second `pnpm dev` prints the running one's URL;
+  `--replace` restarts it). Restart it after `pnpm vendor-docs`: it never watches vendored docs.
+  [docs/pattern.md](docs/pattern.md) § Dev server.
 - `pnpm check:pkg [<pkg>...]`: **what builders run.** It type-checks only those packages and
   their `test/<pkg>-*.test.ts` files (about 0.5 GB at most), and runs their integrity checks
   and those tests. With no args, it works out the scope from the branch's changes against master;
   a `src/` or `tsconfig.json` change brings in the whole-repo tsc. It never builds.
-- `pnpm check`: the whole repo (tsc ~4 GB, vite build ~6 GB). Each heavy step queues on a
-  lock shared by every worktree. Run it only after changing shared config. CI and
-  deploy's type-check gate run the whole-repo check on every land. Details:
+- `pnpm check`: the whole repo, several GB per heavy step. Each heavy step queues on a lock
+  shared by every worktree. Run it only after changing shared config. CI and deploy's
+  type-check gate run the whole-repo check on every land. Measurements and details:
   [docs/pattern.md](docs/pattern.md) § Checking.
 - `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`
   for a reference example or `pnpm new-showcase <pkg> <slug> "<Title>"` for a showcase.
