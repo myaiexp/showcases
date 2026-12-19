@@ -40,7 +40,12 @@ export interface Stage extends Lifecycle {
    * Spread first into every `new Phaser.Game({ ...stage.config, … })`: WebGL, parent, FIT
    * scaling at 800×600, no audio, keyboard listened for on the scene box, no banner.
    */
-  config: Phaser.Types.Core.GameConfig & { scale: Phaser.Types.Core.ScaleConfig };
+  // Omit first: intersecting GameConfig's `input: boolean | InputConfig` would leave `true & InputConfig`,
+  // which cannot be spread.
+  config: Omit<Phaser.Types.Core.GameConfig, 'scale' | 'input'> & {
+    scale: Phaser.Types.Core.ScaleConfig;
+    input: Phaser.Types.Core.InputConfig;
+  };
   /**
    * Frees `thing` on cleanup (after every onDispose callback) and returns it. A Phaser.Game is
    * destroyed at once, canvas and all, and its WebGL context is released.

@@ -44,6 +44,14 @@ docs claims that differ from the installed version. One entry each; add yours.
   claims only `pointer.wasTouch`. Headless checks: `caxi emulate --viewport "390x844x2,mobile,touch"`
   then reload (Phaser reads touch support at boot) and dispatch `TouchEvent`s on the canvas. A
   1280-wide view at DPR 2 under SwiftShader hits caxi's memory cap: check wide views at DPR 1.
+- **Bound particles with `maxAliveParticles`, not `maxParticles`:** `atLimit()` counts alive plus
+  dead pooled particles against `maxParticles`, so once the pool has filled an emitter never emits
+  again. `maxAliveParticles` caps the live ones and reuses the dead.
+- **Vignette paints solid colour past its radius:** `addVignette(x, y, radius, strength, colour)` fills
+  every pixel farther than `radius` (0..1 of the screen) with `colour`, so a radius under ~0.75 blacks
+  out the corners and edges of a game. Use radius 1 and a low strength for a gentle edge.
+- **Headless touch checks set `pageX/pageY` with the scroll added:** Phaser maps touches through
+  `pageX/pageY`, so a synthetic `Touch` whose page coordinates omit `scrollY` lands off target.
 - **Bests (`best.ts`) are for human runs:** `createFlow` never writes in a card or for the
   autopilot.
 

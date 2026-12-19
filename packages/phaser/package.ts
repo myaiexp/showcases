@@ -16,8 +16,13 @@ export default definePackage({
   docsUrl: 'https://docs.phaser.io',
   repo: 'https://github.com/phaserjs/phaser',
   added: '2026-12-10',
-  // The Highlights open on what Phaser does best, strongest first.
+  // Showcases first (small complete games, in the design's order), then the Highlights, which
+  // open on what Phaser does best, strongest first.
   lead: [
+    'neon-arena',
+    'harbour-crane',
+    'reef-match',
+    'greenhouse',
     'searchlights',
     'cliff-runner',
     'demolition',
