@@ -16,9 +16,13 @@ export default definePackage({
   // The gallery opens on what the library does at full stretch.
   lead: [
     'shatter',
+    'kaleidoscope',
     'lamplight',
     'contour-atlas',
     'hanging-mobile',
+    'stipple-still-life',
+    'pen-plotter',
+    'beat-poster',
     'flock-murmuration',
     'voronoi-garden',
     'soft-bodies',

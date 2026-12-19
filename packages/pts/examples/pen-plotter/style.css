@@ -1,0 +1,87 @@
+/* Pen plotter: the desk-side control strip, all under this example's selector */
+[data-example='pts/pen-plotter'] {
+  .pp-bar {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 12px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: rgba(43, 40, 37, 0.92);
+    border: 1px solid rgba(243, 237, 222, 0.16);
+    color: #e9e2d0;
+    font: 600 13px/1.2 Inter, system-ui, sans-serif;
+  }
+  .pp-hint {
+    flex: 1 1 100%;
+    margin: 0;
+    text-align: center;
+    font-weight: 400;
+    font-size: 12px;
+    color: rgba(233, 226, 208, 0.7);
+  }
+  .pp-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(243, 237, 222, 0.12);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .pp-btn:hover {
+    background: rgba(243, 237, 222, 0.22);
+  }
+  .pp-save {
+    background: #d1432a;
+    color: #fff8ec;
+  }
+  .pp-save:hover {
+    background: #e0553b;
+  }
+  .pp-speed {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+  .pp-speed input {
+    width: 140px;
+    height: 44px;
+    margin: 0;
+    accent-color: #d1432a;
+    touch-action: manipulation;
+  }
+  .pp-btn:focus-visible,
+  .pp-speed input:focus-visible {
+    outline: 2px solid #f3edde;
+    outline-offset: 1px;
+  }
+  @media (max-width: 480px) {
+    .pp-bar {
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+    }
+    .pp-hint {
+      order: -1;
+    }
+    .pp-speed {
+      flex: 1 1 100%;
+      justify-content: center;
+      order: 3;
+    }
+    .pp-btn {
+      flex: 1 1 40%;
+    }
+  }
+}

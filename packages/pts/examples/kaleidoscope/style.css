@@ -1,0 +1,111 @@
+/* Kaleidoscope: brass and ink overlay for the full view, all under this example's selector */
+[data-example='pts/kaleidoscope'] {
+  background: #050409;
+  .kd-title {
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: 212px;
+    pointer-events: none;
+    font: 500 12px/1.4 Inter, system-ui, sans-serif;
+    color: rgba(240, 226, 196, 0.6);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  }
+  .kd-title b {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #f0d9a6;
+  }
+  .kd-bar {
+    position: absolute;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(12, 9, 20, 0.8);
+    border: 1px solid rgba(240, 217, 166, 0.22);
+    font: 600 13px/1.2 Inter, system-ui, sans-serif;
+    color: #f0d9a6;
+  }
+  [data-shape='tall'] .kd-bar {
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    max-width: calc(100% - 16px);
+  }
+  [data-shape='wide'] .kd-bar {
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 212px;
+    box-sizing: border-box;
+  }
+  .kd-set {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .kd-label {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(240, 226, 196, 0.5);
+  }
+  [data-shape='tall'] .kd-set {
+    flex-wrap: nowrap;
+  }
+  [data-shape='tall'] .kd-label {
+    flex-basis: auto;
+  }
+  .kd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(240, 217, 166, 0.1);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kd-btn:hover {
+    background: rgba(240, 217, 166, 0.2);
+  }
+  .kd-btn[aria-pressed='true'] {
+    background: #f0d9a6;
+    color: #120d1c;
+  }
+  .kd-btn:focus-visible {
+    outline: 2px solid #8fd3e6;
+    outline-offset: 1px;
+  }
+  .kd-wide {
+    flex-basis: 100%;
+  }
+  [data-shape='tall'] .kd-wide {
+    flex-basis: auto;
+  }
+  @media (max-width: 480px) {
+    .kd-title span,
+    .kd-label {
+      display: none;
+    }
+  }
+}
