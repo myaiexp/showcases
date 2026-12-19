@@ -1,0 +1,92 @@
+/* Contour atlas: map-sheet controls, printed in the same ink and paper as the canvas */
+[data-example='pts/contour-atlas'] {
+  .ca-bar {
+    position: absolute;
+    z-index: 40;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    touch-action: none;
+    font: 600 13px/1 Inter, system-ui, sans-serif;
+    color: #3a2a1a;
+  }
+  .ca-seg {
+    display: flex;
+    flex: none;
+    border: 1px solid #3a2a1a;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(240, 232, 210, 0.92);
+  }
+  .ca-btn {
+    min-height: 40px;
+    min-width: 56px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ca-btn:hover {
+    background: rgba(90, 58, 28, 0.12);
+  }
+  .ca-btn[aria-pressed='true'] {
+    background: #3a2a1a;
+    color: #f0e8d2;
+  }
+  .ca-btn:focus-visible,
+  .ca-sea input:focus-visible {
+    outline: 2px solid #12506f;
+    outline-offset: 1px;
+  }
+  .ca-new {
+    flex: none;
+    border: 1px solid #3a2a1a;
+    border-radius: 6px;
+    background: rgba(240, 232, 210, 0.92);
+  }
+  .ca-sea {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid #3a2a1a;
+    border-radius: 6px;
+    background: rgba(240, 232, 210, 0.92);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ca-sea input {
+    flex: 1 1 80px;
+    min-width: 60px;
+    height: 40px;
+    margin: 0;
+    accent-color: #12506f;
+    touch-action: none;
+  }
+  .ca-sea output {
+    flex: none;
+    min-width: 4.2em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  /* narrow sheets: two rows, the sea slider on its own line */
+  .ca-stack {
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  .ca-stack .ca-seg,
+  .ca-stack .ca-new {
+    flex: 1 1 0;
+  }
+  .ca-stack .ca-sea {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}

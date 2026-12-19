@@ -3,8 +3,10 @@
 // Every example: `const stage = createStage(el, ctx)`, then its own
 // `const space = stage.own(new CanvasSpace(stage.pane()).setup({...}))`, its players and form
 // calls, `space.bindMouse().bindTouch().play()`, and `return stage.dispose`.
-// Read shared/traps.md first, and add every trap you find to it.
+// Read shared/traps.md first, and add every trap you find to it. Showcases pass `fill: true`:
+// the root fills the whole mount element and follows its resizes (see src/stage/fill.ts).
 import type { MountContext } from '@/types.ts';
+import { createFillFrame } from '@/stage/fill.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
 import * as controls from '@/ui/controls.ts';
 
@@ -22,6 +24,12 @@ export interface StageOptions {
   direction?: 'row' | 'column';
   /** One line under the scene in the full view, such as "Move the pointer over the canvas". */
   hint?: string;
+  /**
+   * Showcases: the root fills the mount element (card or full view) and follows its resizes,
+   * with no caption, readout, hint or control bar; the piece draws its own controls over the
+   * panes. In the full view the root is focusable and takes touch drags (`touch-action: none`).
+   */
+  fill?: boolean;
 }
 
 export interface PaneOptions {
@@ -39,10 +47,10 @@ export type Ownable = { dispose(): unknown } | { destroy(): unknown };
 export interface Stage extends Lifecycle {
   /** The scene box. Spaces go in panes made with `pane()`; other DOM may go here directly. */
   root: HTMLDivElement;
-  /** Scene size in CSS px: about 280×200 in a card. */
-  width: number;
-  height: number;
-  /** Control bar under the scene, or null in a card (cards have no controls). */
+  /** Scene size in CSS px: about 280×200 in a card; in fill mode it follows resizes. */
+  readonly width: number;
+  readonly height: number;
+  /** Control bar under the scene, or null in a card and in fill mode. */
   bar: HTMLDivElement | null;
   preview: boolean;
   /** A new sized container in the scene box: pass it to `new CanvasSpace(...)`. */
@@ -71,6 +79,8 @@ function free(thing: Ownable): void {
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
   const life = createLifecycle({ label: 'pts', parent: ctx.signal });
+
+  if (opts.fill) return createFillStage(el, ctx, opts, life);
 
   const avail = el.clientWidth || (preview ? 280 : 760);
   const width = Math.floor(preview ? avail : Math.min(avail, opts.width ?? 760));
@@ -112,40 +122,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
   el.append(wrap);
 
-  // Registered first, so it runs last: owned things go after every other cleanup.
-  const owned: Ownable[] = [];
-  life.onDispose(() => {
-    for (const thing of owned.splice(0).reverse()) {
-      try {
-        free(thing);
-      } catch (err) {
-        console.error('pts: cleanup failed', err);
-      }
-    }
-    wrap.remove();
-  });
+  const owned = ownership(life, () => wrap.remove());
   const signal = life.signal;
-
-  function pane(o: PaneOptions = {}): HTMLDivElement | SVGSVGElement {
-    // CanvasSpace sizes its canvas to its container's box, so the pane is the sized flex
-    // child and the space's container is an absolutely filled box inside it.
-    const cell = document.createElement('div');
-    cell.style.cssText = `position:relative;flex:${o.grow ?? 1} 1 0;min-width:0;min-height:0;
-      border-radius:${preview ? 0 : 6}px;overflow:hidden`;
-    const box = o.svg ? document.createElementNS(SVG_NS, 'svg') : document.createElement('div');
-    box.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;display:block');
-    cell.append(box);
-    if (o.label) {
-      const tag = document.createElement('div');
-      tag.textContent = o.label;
-      tag.style.cssText = `position:absolute;left:6px;top:5px;z-index:30;pointer-events:none;
-        font:${preview ? 10 : 11}px/1.3 ui-monospace,monospace;padding:1px 6px;border-radius:4px;
-        color:#f4f1e8;background:rgba(0,0,0,0.55)`;
-      cell.append(tag);
-    }
-    root.insertBefore(cell, caption.parentElement === root ? caption : null);
-    return box;
-  }
+  const pane = paneMaker(root, preview, () => (caption.parentElement === root ? caption : null));
 
   return {
     ...life,
@@ -157,12 +136,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     height,
     bar,
     preview,
-    pane: pane as Stage['pane'],
-    own(thing) {
-      if (life.disposed) free(thing);
-      else owned.push(thing);
-      return thing;
-    },
+    pane,
+    own: owned,
     say(text) {
       caption.textContent = text;
     },
@@ -177,4 +152,100 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     select: (label, o) => (bar ? controls.select(bar, { ...o, label, signal }) : null),
     text: (label, o) => (bar ? controls.text(bar, { ...o, label, signal }) : null),
   };
+}
+
+/** Fill mode: the root fills `el`, with no caption, readout, hint or bar (see StageOptions.fill). */
+function createFillStage(el: HTMLElement, ctx: MountContext, opts: StageOptions, life: Lifecycle): Stage {
+  const { preview } = ctx;
+  const root = document.createElement('div');
+  root.style.cssText = `overflow:hidden;display:flex;flex-direction:${opts.direction ?? 'row'}`;
+  const fill = createFillFrame(el, root);
+  if (!preview) {
+    // Keys reach a focused root only; a drag on the piece must never scroll the page.
+    root.tabIndex = 0;
+    root.style.touchAction = 'none';
+    root.style.outline = 'none';
+    root.addEventListener('pointerdown', () => root.focus({ preventScroll: true }), { signal: life.signal });
+  }
+  el.append(root);
+
+  const own = ownership(life, () => {
+    fill.release();
+    root.remove();
+  });
+  fill.observe(() => {});
+  const none = (): null => null;
+
+  return {
+    ...life,
+    get disposed() {
+      return life.disposed;
+    },
+    root,
+    get width() {
+      return fill.width;
+    },
+    get height() {
+      return fill.height;
+    },
+    bar: null,
+    preview,
+    pane: paneMaker(root, true, () => null),
+    own,
+    say() {},
+    info() {},
+    button: none,
+    slider: none,
+    toggle: none,
+    select: none,
+    text: none,
+  };
+}
+
+/**
+ * The stage's `own`: frees each owned thing on dispose, newest first, then runs `after`.
+ * Registered before any other cleanup, so it runs last.
+ */
+function ownership(life: Lifecycle, after: () => void): Stage['own'] {
+  const owned: Ownable[] = [];
+  life.onDispose(() => {
+    for (const thing of owned.splice(0).reverse()) {
+      try {
+        free(thing);
+      } catch (err) {
+        console.error('pts: cleanup failed', err);
+      }
+    }
+    after();
+  });
+  return (thing) => {
+    if (life.disposed) free(thing);
+    else owned.push(thing);
+    return thing;
+  };
+}
+
+/** Makes `pane()`: a sized flex cell in `root`, inserted before `before()`. `flat` drops the radius. */
+function paneMaker(root: HTMLElement, flat: boolean, before: () => Node | null): Stage['pane'] {
+  function pane(o: PaneOptions = {}): HTMLDivElement | SVGSVGElement {
+    // CanvasSpace sizes its canvas to its container's box, so the pane is the sized flex
+    // child and the space's container is an absolutely filled box inside it.
+    const cell = document.createElement('div');
+    cell.style.cssText = `position:relative;flex:${o.grow ?? 1} 1 0;min-width:0;min-height:0;
+      border-radius:${flat ? 0 : 6}px;overflow:hidden`;
+    const box = o.svg ? document.createElementNS(SVG_NS, 'svg') : document.createElement('div');
+    box.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;display:block');
+    cell.append(box);
+    if (o.label) {
+      const tag = document.createElement('div');
+      tag.textContent = o.label;
+      tag.style.cssText = `position:absolute;left:6px;top:5px;z-index:30;pointer-events:none;
+        font:${flat ? 10 : 11}px/1.3 ui-monospace,monospace;padding:1px 6px;border-radius:4px;
+        color:#f4f1e8;background:rgba(0,0,0,0.55)`;
+      cell.append(tag);
+    }
+    root.insertBefore(cell, before());
+    return box;
+  }
+  return pane as Stage['pane'];
 }

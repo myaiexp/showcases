@@ -15,6 +15,10 @@ export default definePackage({
   added: '2026-12-08',
   // The gallery opens on what the library does at full stretch.
   lead: [
+    'shatter',
+    'lamplight',
+    'contour-atlas',
+    'hanging-mobile',
     'flock-murmuration',
     'voronoi-garden',
     'soft-bodies',
