@@ -1,0 +1,96 @@
+/* Disk Map: the map, its marks and the centre hub, all nested under this example's own selector */
+[data-example='d3/disk-map'] {
+  --dm-ink: #e9edf3;
+  --dm-line: rgba(255, 255, 255, 0.09);
+  --dm-chip: rgba(255, 255, 255, 0.055);
+  font-family: Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  hyphens: none;
+
+  .dm-map {
+    position: absolute;
+    overflow: hidden;
+  }
+  .dm-svg {
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  & [data-preview='true'] .dm-svg {
+    pointer-events: none;
+  }
+  .mk {
+    cursor: pointer;
+    path {
+      stroke: var(--bg-surface);
+      stroke-width: 0.8px;
+      transition: stroke 0.12s;
+    }
+    &.hot path {
+      stroke: #fff;
+      stroke-width: 1.6px;
+    }
+    &.gone {
+      pointer-events: none;
+    }
+    .lb {
+      font: 600 11px Inter, system-ui, sans-serif;
+      pointer-events: none;
+    }
+    &.dir .lb {
+      fill: rgba(240, 244, 250, 0.92);
+    }
+    &.file .lb {
+      fill: rgba(14, 17, 22, 0.84);
+      font-weight: 500;
+    }
+  }
+  .hub {
+    .hub-disc {
+      fill: var(--bg-surface);
+      stroke-width: 2;
+      transition: fill 0.15s;
+    }
+    text {
+      pointer-events: none;
+    }
+    .hub-name {
+      font: 600 12.5px Inter, system-ui, sans-serif;
+      fill: var(--dm-ink);
+    }
+    .hub-size {
+      font: 500 12px Inter, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      fill: var(--fg-2);
+    }
+    .hub-up {
+      font: 500 10px Inter, system-ui, sans-serif;
+      fill: var(--fg-3);
+    }
+    &.can-up {
+      cursor: pointer;
+      &:hover .hub-disc {
+        fill: #2a303b;
+      }
+    }
+  }
+  .dm-readout {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 6px;
+    font-size: 11.5px;
+    line-height: 16px;
+    color: var(--fg-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  & [data-preview='true'] .dm-readout {
+    display: none;
+  }
+}

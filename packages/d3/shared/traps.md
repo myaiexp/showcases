@@ -129,3 +129,6 @@ Found while building this gallery. Add to it when you hit a new one.
 - An async setup can resume after unmount (the card scrolled away during `await world()`). `stage.own` stops
   and `stage.onCleanup` runs at once what is registered after disposal, and `every`/`after` are no-ops then;
   still return early on `!stage.alive` after an await, before building anything expensive.
+- `stage.root` is a child of the `[data-example]` element the piece's CSS nests under, so state set on the
+  root (`data-mode`, `data-preview`, a class) is matched by `& [data-mode=…]` or `& .d3-stage-fill.wide`,
+  never by `&[data-mode=…]`, which tests the example element itself and silently never matches.

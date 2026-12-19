@@ -1,0 +1,208 @@
+/* Small World: styles, all nested under this example's own selector */
+[data-example='d3/small-world'] {
+  .d3-stage {
+    font-family: Inter, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-2);
+  }
+  .sw-net {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+  }
+  .sw-card .sw-net {
+    pointer-events: none;
+  }
+  .sw-panel {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px 14px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  .sw-title {
+    margin: 0;
+    font: 700 26px/1.1 Lora, Georgia, serif;
+    color: var(--fg-1);
+  }
+  .sw-text {
+    margin: 0;
+    min-height: calc(1.45em * 3);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--fg-2);
+  }
+
+  .sw-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sw-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    padding: 7px 10px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    border-top: 2px solid var(--dot);
+  }
+  .sw-stat-label {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .sw-stat-value {
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.2;
+    color: var(--fg-1);
+    white-space: nowrap;
+  }
+  .sw-stat-sub {
+    font-size: 11px;
+    color: var(--fg-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sw-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 16px;
+  }
+  .sw-slider {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .sw-slider-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .sw-slider-name {
+    color: var(--fg-2);
+    font-weight: 600;
+  }
+  .sw-slider-value {
+    font-weight: 500;
+    color: var(--fg-2);
+    text-align: right;
+  }
+  .sw-range {
+    --fill: 50%;
+    appearance: none;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .sw-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #ffb454 var(--fill), rgba(255, 255, 255, 0.14) var(--fill));
+  }
+  .sw-range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #ffb454 var(--fill), rgba(255, 255, 255, 0.14) var(--fill));
+  }
+  .sw-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 3px solid #10151f;
+    background: #ffd29a;
+    box-shadow: 0 0 0 1px #ffb454;
+  }
+  .sw-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid #10151f;
+    background: #ffd29a;
+    box-shadow: 0 0 0 1px #ffb454;
+  }
+  .sw-range:focus-visible {
+    outline: 2px solid rgba(255, 180, 84, 0.6);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .sw-seg {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .sw-seg-btn {
+    min-width: 62px;
+    height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font: 600 13px Inter, system-ui, sans-serif;
+    color: var(--fg-2);
+    cursor: pointer;
+  }
+  .sw-seg-btn[aria-pressed='true'] {
+    background: #ffb454;
+    color: #1a1204;
+  }
+  .sw-seg-btn:focus-visible {
+    outline: 2px solid rgba(255, 180, 84, 0.6);
+    outline-offset: 1px;
+  }
+
+  .sw-chartbox {
+    flex: 1 1 0;
+    min-height: 84px;
+    min-width: 0;
+    position: relative;
+  }
+  .sw-chart {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .sw-axis {
+    font: 10px Inter, system-ui, sans-serif;
+    color: var(--fg-3);
+  }
+  .sw-axis .domain {
+    stroke: rgba(255, 255, 255, 0.18);
+  }
+  .sw-axis .tick line {
+    stroke: rgba(255, 255, 255, 0.07);
+  }
+  .sw-val-short {
+    display: none;
+  }
+  .sw-curve-label {
+    font: 600 10.5px Inter, system-ui, sans-serif;
+  }
+  .sw-note {
+    font: italic 400 11px Lora, Georgia, serif;
+    font-variant-numeric: normal;
+    fill: var(--fg-3);
+  }
+}

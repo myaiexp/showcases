@@ -1,0 +1,60 @@
+/* Small World: wide, stacked and card layouts */
+[data-example='d3/small-world'] {
+  .sw-wide .sw-panel {
+    border-left: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .sw-stacked .sw-panel {
+    padding: 12px 16px 10px;
+    gap: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .sw-stacked .sw-text {
+    font-size: 13px;
+  }
+  .sw-stacked .sw-stat {
+    padding: 5px 8px 6px;
+  }
+  .sw-stacked .sw-stat-value {
+    font-size: 17px;
+  }
+  .sw-stacked .sw-slider {
+    flex-basis: 170px;
+  }
+  .sw-narrow .sw-val-long {
+    display: none;
+  }
+  .sw-narrow .sw-val-short {
+    display: inline;
+  }
+  .sw-card .sw-stat-value {
+    font-size: 17px;
+  }
+  .sw-notitle .sw-title {
+    display: none;
+  }
+  .sw-nostats .sw-stats {
+    display: none;
+  }
+  .sw-card .sw-panel {
+    padding: 14px 16px 10px;
+    gap: 8px;
+  }
+  .sw-card .sw-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 13px;
+  }
+  .sw-card.sw-stacked .sw-text {
+    font-size: 12px;
+    line-height: 1.4;
+    min-height: 0;
+  }
+  .sw-card.sw-stacked .sw-panel {
+    padding: 8px 12px 6px;
+  }
+  .sw-card .sw-chartbox {
+    min-height: 60px;
+  }
+}

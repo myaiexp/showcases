@@ -1,3 +1,4 @@
+// Outbreak model: town network, SIR day step, run state
 import * as d3 from 'd3';
 import { describe, expect, it } from 'vitest';
 import { createRun } from '../packages/d3/examples/outbreak/run.ts';

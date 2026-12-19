@@ -1,3 +1,4 @@
+// Coffee catchment model: seeded city, Voronoi shares, best response, Hotelling measure
 import { describe, expect, it } from 'vitest';
 import {
   bestCell,

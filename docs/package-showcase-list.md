@@ -46,7 +46,7 @@ library, fewer for a narrow one).
 | 4 | Pretext ✅ showcases (8) | Text that reflows around moving shapes, editorial layouts, generative typography. Eight pieces: broadsheet, messenger, calligram, spring type, pocket reader, groove, word breakout, locale lab |
 | 5 | Tone.js ✅ showcases (12) | Playable instruments and generative music with live visuals, silent cards rendered offline. Twelve pieces: music box, groovebox, theremin, tide pool, bounce garden, vowel choir, storm jar, grain field, patch bay, Euclid orbits, life score, firefly field |
 | 6 | Paper.js ✅ showcases | Generative vector art, path boolean play, interactive drawing tools. Eight pieces: jigsaw, stained glass, papercut snowflake, Bézier studio, guilloché note, island atlas, neon workshop, transit map |
-| 7 | d3 | Explorable explanations: interactive data stories rather than one chart type each |
+| 7 | d3 ✅ showcases (12) | Explorable explanations: interactive data stories rather than one chart type each. Twelve pieces: true size, votes into seats, outbreak town, why we have seasons, fifty years of records, coffee catchment, crater trail, margin of error, checkout lines, small world, disk map, palette lab |
 | 8 | Motion | Gesture-driven UI, springs and layout animation as whole product interfaces |
 | 9 | Phaser | Small complete games |
 | 10 | Pts | Generative and interactive geometry pieces |

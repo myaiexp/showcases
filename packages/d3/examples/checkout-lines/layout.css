@@ -1,0 +1,194 @@
+/* Checkout Lines: the side panel and its controls, nested under this example's own selector */
+[data-example='d3/checkout-lines'] {
+  .cl-panel {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 6px 4px 18px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  .cl-panel > * {
+    flex-shrink: 0;
+  }
+  .cl-wide .cl-panel {
+    border-left: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .cl-stacked .cl-panel {
+    gap: 8px;
+    padding: 8px 12px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .cl-title {
+    margin: 0;
+    font: 700 24px/1.12 Lora, Georgia, serif;
+    color: var(--fg-1);
+  }
+  .cl-stacked .cl-title {
+    display: none;
+  }
+  .cl-text {
+    margin: 0;
+    min-height: calc(1.5em * 7);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--fg-2);
+  }
+  .cl-stacked .cl-text {
+    order: 2;
+    min-height: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .cl-short .cl-text {
+    min-height: 0;
+  }
+
+  .cl-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cl-stacked .cl-controls {
+    order: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px 14px;
+  }
+  .cl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .cl-busy {
+    flex: 1 1 140px;
+  }
+  .cl-field-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cl-field-name {
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .cl-busy-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg-1);
+  }
+  .cl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .cl-seg {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 2px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .cl-seg-btn,
+  .cl-btn {
+    min-height: 36px;
+    font: 600 13px Inter, system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .cl-seg-btn {
+    min-width: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--fg-2);
+  }
+  .cl-seg-btn[aria-pressed='true'] {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--fg-1);
+  }
+  .cl-btn {
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--fg-1);
+  }
+  .cl-btn:hover,
+  .cl-seg-btn:hover {
+    color: var(--fg-1);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .cl-seg-btn:focus-visible,
+  .cl-btn:focus-visible,
+  .cl-range:focus-visible {
+    outline: 2px solid #a9b4ff;
+    outline-offset: 2px;
+  }
+
+  .cl-range {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 34px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .cl-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #a9b4ff var(--fill, 0%), rgba(255, 255, 255, 0.14) var(--fill, 0%));
+  }
+  .cl-range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #a9b4ff var(--fill, 0%), rgba(255, 255, 255, 0.14) var(--fill, 0%));
+  }
+  .cl-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 3px solid var(--bg-surface);
+    background: #a9b4ff;
+    box-shadow: 0 0 0 1px #a9b4ff;
+  }
+  .cl-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid var(--bg-surface);
+    background: #a9b4ff;
+    box-shadow: 0 0 0 1px #a9b4ff;
+  }
+
+  .cl-curve {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 130px;
+  }
+  .cl-wide .cl-curve {
+    max-height: 280px;
+  }
+  .cl-stacked .cl-curve {
+    order: 3;
+    flex: 0 0 140px;
+  }
+  .cl-curve .cl-chart-svg {
+    position: absolute;
+    inset: 0;
+  }
+}

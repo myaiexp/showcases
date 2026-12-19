@@ -13,6 +13,20 @@ export default definePackage({
   docsUrl: 'https://d3js.org/what-is-d3',
   repo: 'https://github.com/d3/d3',
   added: '2026-11-28',
+  lead: [
+    'true-size',
+    'votes-to-seats',
+    'outbreak',
+    'daylight',
+    'record-money',
+    'coffee-catchment',
+    'crater-trail',
+    'margin-of-error',
+    'checkout-lines',
+    'small-world',
+    'disk-map',
+    'palette-lab',
+  ],
   // Highlights first, then the docs' sidebar order (docs/.vitepress/config.ts): Introduction,
   // then the Visualization, Animation, Interaction and Data groups, one section per module.
   sections: [

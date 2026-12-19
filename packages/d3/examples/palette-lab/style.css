@@ -1,0 +1,241 @@
+/* Palette Lab: layout and panels, all nested under this example's own selector */
+[data-example='d3/palette-lab'] {
+  --pl-line: rgba(255, 255, 255, 0.09);
+  --pl-well: rgba(255, 255, 255, 0.05);
+  --pl-accent: #8fc9ff;
+  --pl-warn: #ffb454;
+  --pl-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  hyphens: none;
+  word-spacing: normal;
+
+  .pl-root {
+    box-sizing: border-box;
+    color: var(--fg-2);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .pl-root *,
+  .pl-root *::before,
+  .pl-root *::after {
+    box-sizing: border-box;
+  }
+  .pl-root h1,
+  .pl-root h2,
+  .pl-root p {
+    margin: 0;
+  }
+  .pl-sec {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pl-body {
+    position: relative;
+    min-width: 0;
+  }
+  .pl-body > canvas,
+  .pl-body > svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    max-width: none;
+  }
+  .pl-cap {
+    margin-bottom: 6px;
+    font: 600 11px/1.2 Inter, system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .pl-title {
+    font: 700 26px/1.1 Lora, Georgia, serif;
+    color: var(--fg-1);
+  }
+  .pl-lede {
+    margin-top: 6px;
+    color: var(--fg-2);
+  }
+  .pl-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .pl-hint.warn,
+  .pl-sentence.warn {
+    color: var(--pl-warn);
+  }
+  .pl-sentence {
+    margin-top: 8px;
+    min-height: 2.8em;
+    color: var(--fg-2);
+  }
+
+  /* Full view, wide: three scrolling columns. */
+  .pl-root:where(:not(.pl-card)) {
+    display: grid;
+    gap: 18px;
+    padding: 18px;
+  }
+  .pl-root:where(:not(.pl-card)) > div {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    min-height: 0;
+    scrollbar-width: thin;
+  }
+  .pl-wide {
+    grid-template-columns: clamp(250px, 26%, 310px) minmax(0, 1fr) clamp(240px, 27%, 340px);
+    grid-template-rows: minmax(0, 1fr);
+    > div {
+      overflow-y: auto;
+    }
+    .pl-edit {
+      flex: 1 1 230px;
+      min-height: 230px;
+    }
+    .pl-edit .pl-body {
+      flex: 1 1 auto;
+    }
+    .pl-chart-sec {
+      flex: 1 1 150px;
+      min-height: 150px;
+    }
+    .pl-chart-sec .pl-body {
+      flex: 1 1 auto;
+    }
+    .pl-vol {
+      flex: 1 1 90px;
+      min-height: 90px;
+    }
+    .pl-vol .pl-body {
+      flex: 1 1 auto;
+    }
+    .pl-ramp .pl-body {
+      height: 56px;
+    }
+  }
+
+  /* Medium: the editor on the left, everything else stacked on the right, the page scrolls. */
+  .pl-mid {
+    grid-template-columns: 264px minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    overflow-y: auto;
+    align-content: start;
+    .pl-a {
+      grid-row: 1 / span 2;
+    }
+    .pl-edit .pl-body {
+      height: 240px;
+    }
+    .pl-ramp .pl-body {
+      height: 52px;
+    }
+    .pl-chart-sec .pl-body {
+      height: 150px;
+    }
+    .pl-vol .pl-body {
+      height: 120px;
+    }
+  }
+
+  /* Narrow: one column in a fixed reading order, ramp and editor first. */
+  .pl-narrow {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 14px 18px;
+    overflow-y: auto;
+    > div {
+      display: contents;
+    }
+    .pl-head {
+      display: none;
+    }
+    .pl-presets {
+      order: 1;
+    }
+    .pl-ramp {
+      order: 2;
+    }
+    .pl-edit {
+      order: 3;
+    }
+    .pl-pts {
+      order: 4;
+    }
+    .pl-space {
+      order: 5;
+    }
+    .pl-gam {
+      order: 6;
+    }
+    .pl-chart-sec {
+      order: 7;
+    }
+    .pl-shape {
+      order: 8;
+    }
+    .pl-map {
+      order: 9;
+    }
+    .pl-vis {
+      order: 10;
+    }
+    .pl-con {
+      order: 11;
+    }
+    .pl-vol {
+      order: 12;
+    }
+    .pl-codes {
+      order: 13;
+    }
+    .pl-sec {
+      flex: none;
+    }
+    .pl-ramp .pl-body {
+      height: 44px;
+    }
+    .pl-ramp .pl-cap,
+    .pl-presets .pl-cap {
+      display: none;
+    }
+    .pl-edit .pl-body {
+      height: 208px;
+    }
+    .pl-edit .pl-hint {
+      display: none;
+    }
+    .pl-chart-sec .pl-body {
+      height: 104px;
+    }
+    .pl-vol .pl-body {
+      height: 110px;
+    }
+  }
+
+  .pl-ramp .pl-body,
+  .pl-vol .pl-body,
+  .pl-map .pl-body {
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .pl-map .pl-body {
+    width: 100%;
+    aspect-ratio: 2.1 / 1;
+    overflow: visible;
+  }
+  .pl-vis .pl-body {
+    height: 62px;
+  }
+  .pl-con .pl-body {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+}

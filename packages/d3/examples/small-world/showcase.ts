@@ -1,0 +1,48 @@
+// d3 showcase: Small World
+import { defineShowcase } from '@/types.ts';
+
+export default defineShowcase({
+  title: 'Small World',
+  summary:
+    'Sixty people in a ring, each knowing their four nearest neighbours. Slide the rewiring probability up a log scale and a handful of long links collapse the average separation while the clustering hardly moves; a chart of both against rewiring, averaged over many seeded networks, carries the network\'s own dot. Tap two people to light the shortest chain between them, or switch the same links from a ring of curved arcs to a force layout.',
+  tags: [
+    'path.quadraticCurveTo',
+    'forceSimulation',
+    'forceLink',
+    'forceManyBody',
+    'forceCollide',
+    'forceX',
+    'line',
+    'curveMonotoneX',
+    'scaleLog',
+    'scaleLinear',
+    'axisBottom',
+    'axisLeft',
+    'transition.tween',
+    'randomLcg',
+    'mean',
+    'sort',
+    'selection.join',
+    'format',
+  ],
+  docs: [
+    'repo/docs/d3-path.md',
+    'repo/docs/d3-force/simulation.md',
+    'repo/docs/d3-force/link.md',
+    'repo/docs/d3-force/many-body.md',
+    'repo/docs/d3-force/collide.md',
+    'repo/docs/d3-force/position.md',
+    'repo/docs/d3-shape/line.md',
+    'repo/docs/d3-shape/curve.md',
+    'repo/docs/d3-scale/log.md',
+    'repo/docs/d3-scale/linear.md',
+    'repo/docs/d3-axis.md',
+    'repo/docs/d3-transition/modifying.md',
+    'repo/docs/d3-random.md',
+    'repo/docs/d3-array/summarize.md',
+    'repo/docs/d3-array/sort.md',
+    'repo/docs/d3-selection/joining.md',
+    'repo/docs/d3-format.md',
+  ],
+  added: '2026-12-19',
+});

@@ -1,0 +1,147 @@
+/* Checkout Lines: stage, shop heads, charts and card, nested under this example's own selector */
+[data-example='d3/checkout-lines'] {
+  .d3-stage {
+    font-family: Inter, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-2);
+  }
+  .cl-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .cl-shop,
+  .cl-charts,
+  .cl-card-title,
+  .cl-caption {
+    position: absolute;
+    box-sizing: border-box;
+  }
+  .cl-shop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 6px 0 2px;
+    min-width: 0;
+  }
+  .cl-shop-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 14px Inter, system-ui, sans-serif;
+    color: var(--shop);
+  }
+  .cl-shop-name::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 2px;
+    background: var(--shop);
+  }
+  .cl-shop-read {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+    opacity: var(--cl-fade, 1);
+  }
+  .cl-shop-num {
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 1;
+    color: var(--fg-1);
+  }
+  .cl-shop-unit {
+    font-size: 11px;
+    color: var(--fg-3);
+  }
+  .cl-stacked .cl-shop-num {
+    font-size: 19px;
+  }
+  .cl-stacked .cl-shop-name {
+    font-size: 13px;
+  }
+  .cl-card.cl-stacked .cl-shop-name {
+    font-size: 12px;
+  }
+  .cl-card.cl-stacked .cl-shop-num {
+    font-size: 16px;
+  }
+  .cl-card-title {
+    display: flex;
+    align-items: center;
+    font: 700 16px/1.1 Lora, Georgia, serif;
+    color: var(--fg-1);
+  }
+  .cl-hidden {
+    display: none;
+  }
+  .cl-caption {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--fg-2);
+  }
+  .cl-card.cl-stacked .cl-caption {
+    font-size: 11px;
+  }
+
+  .cl-charts {
+    opacity: var(--cl-fade, 1);
+  }
+  .cl-chart-svg {
+    display: block;
+    overflow: visible;
+  }
+  .cl-chart-title {
+    font: 600 10px Inter, system-ui, sans-serif;
+    fill: var(--fg-3);
+    letter-spacing: 0.02em;
+  }
+  .cl-axis {
+    font: 9.5px Inter, system-ui, sans-serif;
+    color: rgba(190, 200, 220, 0.6);
+  }
+  .cl-axis .domain {
+    display: none;
+  }
+  .cl-axis .tick line {
+    stroke: rgba(255, 255, 255, 0.08);
+  }
+  .cl-line {
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .cl-area {
+    stroke: none;
+    opacity: 0.16;
+  }
+  .cl-head {
+    stroke: var(--bg-surface);
+    stroke-width: 1.5;
+  }
+  .cl-bar {
+    opacity: 0.92;
+  }
+  .cl-marker {
+    stroke: rgba(255, 255, 255, 0.5);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+  .cl-note {
+    font: 600 10.5px Inter, system-ui, sans-serif;
+    stroke: var(--bg-surface);
+    stroke-width: 3px;
+    paint-order: stroke;
+    stroke-linejoin: round;
+  }
+  .cl-mark {
+    fill: var(--fg-1);
+  }
+}
