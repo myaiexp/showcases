@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-11-14T11:44:39.789Z",
+  "fetched": "2026-12-19T03:28:45.047Z",
   "sources": [
     {
       "kind": "pages",
@@ -55,15 +55,15 @@
   "files": {
     "pages/motion-dev/docs/3d-transforms.md": {
       "url": "https://motion.dev/docs/3d-transforms",
-      "sha256": "7ed7fbbcaf506f34c8b6d09c7298e20a95d19e6887470b8c1dfd78f71e91610d"
+      "sha256": "e5f018a21e8013c4178a5fc3d2849ef5152d18b8af9f0a2ebd86b03f09cef56e"
     },
     "pages/motion-dev/docs/animate-view.md": {
       "url": "https://motion.dev/docs/animate-view",
-      "sha256": "e63b2530ade542623bf2f2101601090a1114c853b81c36323ce233a10d816f23"
+      "sha256": "5ff2a1a2264a1080ed5f09e52f5638c1f5b74420f2f201e83b20d1d1e249cd29"
     },
     "pages/motion-dev/docs/animate.md": {
       "url": "https://motion.dev/docs/animate",
-      "sha256": "f05798e49a8cb8a66286be6c153ff23dd62f4bda0cfcb515c5d8d2c4c2cb957b"
+      "sha256": "b613f98a1e5ade9d536e1f8b26b602c09b6c5c5b6f9c44d848521c7449dd933f"
     },
     "pages/motion-dev/docs/arc.md": {
       "url": "https://motion.dev/docs/arc",
@@ -79,7 +79,7 @@
     },
     "pages/motion-dev/docs/css.md": {
       "url": "https://motion.dev/docs/css",
-      "sha256": "f00312a386208be06724d6c5543e66e0b36dd3158eac219f6512884719255682"
+      "sha256": "786d83400f7d7d99a7b24aee2be9d8692cf379e52db5e0a5a8b8ca00ca161000"
     },
     "pages/motion-dev/docs/delay.md": {
       "url": "https://motion.dev/docs/delay",
@@ -95,7 +95,7 @@
     },
     "pages/motion-dev/docs/easing-functions.md": {
       "url": "https://motion.dev/docs/easing-functions",
-      "sha256": "2bac8c53feb4a28fddde96a90eb835d9b41b2bc51e08baca96713c09f94806f0"
+      "sha256": "9a608cca816e99ee39406169432255126c9194cddd3c99c44810091ae94c95ac"
     },
     "pages/motion-dev/docs/faqs.md": {
       "url": "https://motion.dev/docs/faqs",
@@ -115,11 +115,11 @@
     },
     "pages/motion-dev/docs/inview.md": {
       "url": "https://motion.dev/docs/inview",
-      "sha256": "3f2cd4370296a8724e89f8348358bb8c70e0690f612937195086179e730c0889"
+      "sha256": "a6f02f7d7bc0b0517624ebdbd2d30652a84e4ac3a64b5e6d64c5a9d312a7b6aa"
     },
     "pages/motion-dev/docs/layout-animations.md": {
       "url": "https://motion.dev/docs/layout-animations",
-      "sha256": "4f1c3d1cbf9642fb001f6d0f1f30d37e4db0e7625f8cfe924b69a10d1cb5bd39"
+      "sha256": "ea9e9eeb2c3a80f727dc947f49ba8d89d18ad740630c2669d0734ba7cf478aea"
     },
     "pages/motion-dev/docs/map-value.md": {
       "url": "https://motion.dev/docs/map-value",
@@ -127,7 +127,7 @@
     },
     "pages/motion-dev/docs/migrate-from-gsap-to-motion.md": {
       "url": "https://motion.dev/docs/migrate-from-gsap-to-motion",
-      "sha256": "8c15e522b1a8f112c4d82422418634634aeeef2da428af62fef77fed07328a1c"
+      "sha256": "5623e1004742805ad9d6abb13468d5d93e7bda4ca3aa07610caad848127b4742"
     },
     "pages/motion-dev/docs/mix.md": {
       "url": "https://motion.dev/docs/mix",
@@ -135,11 +135,11 @@
     },
     "pages/motion-dev/docs/motion-value.md": {
       "url": "https://motion.dev/docs/motion-value",
-      "sha256": "26c6a6c3d361bac8397e0464bbec43eeeb35134c8544654fd46e7e4601d15aca"
+      "sha256": "1e3818dfb6bc3aba52c8c8fabd2855630598d874069e9f8cf9703509271426c0"
     },
     "pages/motion-dev/docs/performance.md": {
       "url": "https://motion.dev/docs/performance",
-      "sha256": "391bbb69c4291a94cdd0caf9821267965c0e84716b19f490bfce1f0e88cbcb7f"
+      "sha256": "b0d335a2b87736a96eef8ad30fad07efe1064aac46b7cda46f1a4810b9986076"
     },
     "pages/motion-dev/docs/pinch.md": {
       "url": "https://motion.dev/docs/pinch",
@@ -163,7 +163,7 @@
     },
     "pages/motion-dev/docs/quick-start.md": {
       "url": "https://motion.dev/docs/quick-start",
-      "sha256": "25338c4afcd9a5cc3baa2892bdb898c0376f5608229a6af1567bd9edfdacdbbb"
+      "sha256": "f9f799788206315ea4b4958c5db88022a3fd2d8e368a8b1ad5030663be16defb"
     },
     "pages/motion-dev/docs/resize.md": {
       "url": "https://motion.dev/docs/resize",
@@ -175,23 +175,23 @@
     },
     "pages/motion-dev/docs/scope-motion.md": {
       "url": "https://motion.dev/docs/scope-motion",
-      "sha256": "68b4b1430101c1c1543d90b4e927a1942077d24ba3db55f93515abf49b1f6381"
+      "sha256": "d2611cc25fc237c7523baf7fa19b34445686237815a31ba3e785f272033e5584"
     },
     "pages/motion-dev/docs/scroll.md": {
       "url": "https://motion.dev/docs/scroll",
-      "sha256": "46ec880c7f82c5a916e8528e1c0f24fc0e96a1b480cdca80f378584a032901ca"
+      "sha256": "0c6a80ea46f50f04342977df25d23a06bbf90a4ad4b2b3fee5d1f936a8910f4a"
     },
     "pages/motion-dev/docs/spring-value.md": {
       "url": "https://motion.dev/docs/spring-value",
-      "sha256": "29a1251a3b85342a9a9ab494ef0bc98ba65a6262067a7e865d61a29915b4b6fb"
+      "sha256": "8b51039866fba16475a78d252dac1dc4cae3d5f78d669641398049ef55253148"
     },
     "pages/motion-dev/docs/spring.md": {
       "url": "https://motion.dev/docs/spring",
-      "sha256": "39739ef84bc30bc4bb952490aa41909fea10c95499d82e4ce80910803a05fc3b"
+      "sha256": "ee508e23ffa57095f2a5d6ae34893d10cbc9304c25da02533444b2aae746604a"
     },
     "pages/motion-dev/docs/stagger.md": {
       "url": "https://motion.dev/docs/stagger",
-      "sha256": "d4aecf49641c214e23ce6c53f177ca2d5a92ed56d715851635aa9f02c9e3ce43"
+      "sha256": "1078188b46eba53a53fc8afcfaf0f9d6b653a13eef4cf2dcf0990b65384433e1"
     },
     "pages/motion-dev/docs/style-effect.md": {
       "url": "https://motion.dev/docs/style-effect",
@@ -199,7 +199,7 @@
     },
     "pages/motion-dev/docs/svg-animation.md": {
       "url": "https://motion.dev/docs/svg-animation",
-      "sha256": "73240df3ab64e710cc3cbc603b64618c28b214eaf57702b565c127c0cdbdfab3"
+      "sha256": "841f1b341498fdbea937f630f6226d216846cf287d6854b72ddbb1686deddfb5"
     },
     "pages/motion-dev/docs/svg-effect.md": {
       "url": "https://motion.dev/docs/svg-effect",
@@ -207,7 +207,7 @@
     },
     "pages/motion-dev/docs/three.md": {
       "url": "https://motion.dev/docs/three",
-      "sha256": "81758410ec046972c3ce46c35ac5ce0ced8f0a6696556ba83a0bd314a0f6d6c9"
+      "sha256": "140b5a9591e720210ee47a7215e871eb59bd7ee4980d27d8cce89fb0a8656147"
     },
     "pages/motion-dev/docs/timeline-sequences.md": {
       "url": "https://motion.dev/docs/timeline-sequences",
@@ -219,7 +219,7 @@
     },
     "pages/motion-dev/docs/transform.md": {
       "url": "https://motion.dev/docs/transform",
-      "sha256": "5399fdc6332778a69f62185768d7be671e26402fcf39f8eb3cc49bad55ad8fbb"
+      "sha256": "021c655ffdca140d2e23f4229ceae0755bd442462b86751fe0404211854c04f2"
     },
     "pages/motion-dev/docs/tween.md": {
       "url": "https://motion.dev/docs/tween",
@@ -227,7 +227,7 @@
     },
     "pages/motion-dev/docs/upgrade-guide.md": {
       "url": "https://motion.dev/docs/upgrade-guide",
-      "sha256": "749662f6b74a2ac01c848ab6a33ddcd96408a056619feecaf1da393bbe793ea4"
+      "sha256": "45b0feb3531efab21023c0132082422f279b83d9328e453fafb4e1586d14ad97"
     },
     "pages/motion-dev/docs/wrap.md": {
       "url": "https://motion.dev/docs/wrap",

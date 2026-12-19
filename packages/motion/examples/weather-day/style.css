@@ -1,0 +1,104 @@
+/* Weather through a day: the sky scene with its pager, the hourly strip and the detail tiles */
+[data-example='motion/weather-day'] {
+  .wd {
+    --u: 3.2px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #f3f5fb;
+    background: #0b1020;
+    font-family: ui-rounded, ui-sans-serif, system-ui, 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  .wd button { font: inherit; color: inherit; }
+  .wd button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+  .wd-main { flex: 1 1 auto; min-height: 0; min-width: 0; }
+  .wd-view { position: relative; height: 100%; overflow: hidden; isolation: isolate; background: #121a36; }
+  .wd[data-wide='true'] { flex-direction: row; }
+  .wd[data-wide='true'] .wd-main { flex: 1.35 1 0; }
+  .wd[data-wide='true'] .wd-side { flex: 1 1 0; border-top: 0; border-left: 1px solid #ffffff14; padding: 22px; justify-content: center; gap: 16px; }
+  .wd-card .wd-side { display: none; }
+
+  /* Sky layers, bottom to top; the whole sky moves with the pull */
+  .wd-sky { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+  .wd-sky > * { position: absolute; }
+  .wd-sky-top, .wd-sky-hor, .wd-stars, .wd-haze, .wd-rain { inset: 0; }
+  .wd-sky-hor { mask-image: linear-gradient(to bottom, transparent 15%, #000 76%); }
+  .wd-stars i { position: absolute; border-radius: 50%; background: #fff; }
+  .wd-sun, .wd-moon { left: 50%; bottom: calc(var(--u) * 26); translate: -50% 50%; border-radius: 50%; }
+  .wd-sun { width: calc(var(--u) * 13); height: calc(var(--u) * 13); background: currentColor; box-shadow: 0 0 calc(var(--u) * 7) calc(var(--u) * 2.5) currentColor; }
+  /* The moon is the shadow of a shifted disc: only the part outside the box is drawn, a crescent */
+  .wd-moon { width: calc(var(--u) * 8); height: calc(var(--u) * 8); box-shadow: calc(var(--u) * -2.3) calc(var(--u) * 0.6) 0 0 #eef1ff; }
+  .wd-cloud { left: 0; width: calc(var(--u) * var(--k) * 18); height: calc(var(--u) * var(--k) * 6); border-radius: 99px; background: currentColor; opacity: 0; }
+  .wd-cloud::before, .wd-cloud::after { content: ''; position: absolute; border-radius: 50%; background: currentColor; aspect-ratio: 1; }
+  .wd-cloud::before { left: 16%; bottom: 35%; width: 42%; }
+  .wd-cloud::after { right: 14%; bottom: 25%; width: 34%; }
+  .wd-haze { opacity: 0; }
+  .wd-rain { opacity: 0; }
+  .wd-rain-far { background: radial-gradient(ellipse 0.9px 9px at 20px 14px, #cfe0ff 55%, transparent 100%), radial-gradient(ellipse 0.9px 8px at 5px 38px, #cfe0ff 55%, transparent 100%); background-size: 48px 48px; }
+  .wd-rain-near { background: radial-gradient(ellipse 1.4px 16px at 30px 24px, #e4eeff 55%, transparent 100%), radial-gradient(ellipse 1.4px 14px at 72px 66px, #e4eeff 55%, transparent 100%); background-size: 90px 90px; }
+
+  /* Skyline: a back row and a front row of buildings; the front's windows are the lights */
+  .wd-city { left: 0; right: 0; bottom: 0; height: 30%; }
+  .wd-bl { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: calc(var(--u) * 0.5); padding: 0 calc(var(--u) * 1); }
+  .wd-back { opacity: 0.8; padding: 0; gap: calc(var(--u) * 0.3); }
+  .wd-b { position: relative; min-width: 0; background: currentColor; }
+  .wd-front .wd-b { display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: calc(var(--u) * 1.1); padding: calc(var(--u) * 1.4) calc(var(--u) * 1.2); }
+  .wd-front i { display: block; aspect-ratio: 1 / 1.35; background: #00000040; transition: background 0.5s, box-shadow 0.5s; }
+  .wd-front i[data-on] { background: #ffd98a; box-shadow: 0 0 calc(var(--u) * 1.6) #ffcf6aaa; }
+
+  /* The pager row sits over the sky; its panels carry the city's text */
+  .wd-row { position: absolute; top: 0; left: 0; z-index: 2; width: 300%; height: 100%; display: flex; cursor: grab; }
+  .wd-row:active { cursor: grabbing; }
+  .wd-panel { flex: 0 0 33.3333%; box-sizing: border-box; padding: calc(var(--u) * 11) calc(var(--u) * 6) 0; text-shadow: 0 1px 14px #00000059; pointer-events: none; }
+  .wd-region { margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+  .wd-name { margin: 2px 0 0; font-size: clamp(18px, calc(var(--u) * 6), 36px); font-weight: 600; letter-spacing: -0.01em; }
+  .wd-temp { font-size: clamp(48px, calc(var(--u) * 21), 132px); font-weight: 200; line-height: 1.02; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .wd-cond { margin: 0; font-size: clamp(12px, calc(var(--u) * 2.4), 17px); opacity: 0.9; white-space: pre; }
+  .wd-top { position: absolute; z-index: 3; top: calc(var(--u) * 3.2); left: calc(var(--u) * 5); right: calc(var(--u) * 5); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .wd-clock { font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 99px; background: #0b102040; backdrop-filter: blur(6px); }
+  .wd-dots { display: flex; pointer-events: auto; }
+  .wd-card .wd-dots { pointer-events: none; }
+  .wd-dot { position: relative; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .wd-dot::before { content: ''; position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #ffffff66; }
+  .wd-ind { position: absolute; left: 5px; top: 7px; width: 12px; height: 8px; background: #fff; }
+
+  /* The pull indicator waits behind the sky */
+  .wd-pull { position: absolute; z-index: 0; top: 10px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #cfd8ff; opacity: 0; pointer-events: none; }
+  .wd-pull svg { width: 26px; height: 26px; }
+  .wd-pull circle { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-dasharray: 38 20; stroke-linecap: round; }
+
+  /* Side: bar, strip, details */
+  .wd-side { flex: 0 0 auto; min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 10px 12px 12px; background: #10162b; border-top: 1px solid #ffffff14; }
+  .wd-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #9aa4c7; }
+  .wd-bar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wd-refresh { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 11px; border-radius: 99px; border: 1px solid #2b3760; background: #1b2442; color: #dfe6ff; font-size: 12px; cursor: pointer; }
+  .wd-refresh svg { width: 15px; height: 15px; }
+  .wd-strip { position: relative; height: 88px; overflow: hidden; border-radius: 14px; background: #0d1226; }
+  .wd-track { display: flex; width: max-content; padding: 0 calc(50% - 32px); cursor: grab; }
+  .wd-track:active { cursor: grabbing; }
+  .wd-cell { flex: 0 0 64px; width: 64px; height: 88px; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 12px; color: #7d88b3; cursor: pointer; }
+  .wd-cell.is-now { color: #fff; }
+  .wd-ci svg { display: block; width: 22px; height: 22px; }
+  .wd-ct { font-size: 14px; font-weight: 600; color: #e5eaff; }
+  .wd-lens { position: absolute; z-index: 1; top: 4px; bottom: 4px; left: calc(50% - 32px); width: 64px; box-sizing: border-box; border: 1.5px solid; border-radius: 12px; background: #ffffff0d; pointer-events: none; }
+  .wd-detail { display: flex; flex-direction: column; gap: 12px; }
+  .wd-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .wd[data-wide='true'] .wd-tiles { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .wd-tile { display: flex; flex-direction: column; gap: 3px; padding: 7px 9px; border-radius: 10px; background: #151c36; }
+  .wd-tl { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: #8791b8; }
+  .wd-tv { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .wd[data-wide='true'] .wd-tile { padding: 11px 14px; }
+  .wd[data-wide='true'] .wd-tv { font-size: 20px; }
+  .wd-chart { display: none; padding: 12px 14px 14px; border-radius: 12px; background: #121933; }
+  .wd[data-wide='true'] .wd-chart { display: block; }
+  .wd-plot { position: relative; height: 84px; margin-top: 10px; }
+  .wd-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wd-plot path { fill: none; stroke: #ffd27a; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .wd-dotm { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #ffd27a66; }
+}

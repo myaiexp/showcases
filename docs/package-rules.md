@@ -50,6 +50,12 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
 - Motion: read the trap list in `packages/motion/shared/ui.ts`. Clean up through `scopeMotion(el, …)`
   (effects and `frame` loops excepted). Card gestures go through `shared/pointer.ts`, one page-wide
   queue, because drag/press/pinch listen on window; `animateView` runs in `shared/view.ts`'s iframe.
+  Motion showcases: a scope keeps interrupted or stopped animations (and every fired `delay()`)
+  until it ends, so the scope holds only gestures and observers, and every animation runs on a
+  named slot of `shared/live.ts` (`live.slot(key).animate(…)`, `.layout(…)`), which stores one per
+  key outside any scope; timers are `live.after` / `live.every`. Cards build no gestures and drive
+  the piece's own actions. `test/motion-showcases.test.ts` fails `animate`/`animateLayout`/`delay`
+  imports, `scroll()` without `container`, window-level `resize()` and unpaired frame loops.
 - G6: build on `packages/g6/shared/graph.ts` (`mountGraph`, trap list); every example writes its
   whole `new Graph({...})` spec with `theme: 'dark'`. Data comes from `shared/data.ts` (the repo's
   test datasets, the files the docs fetch from their CDN); images from `shared/images.ts`.

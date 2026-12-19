@@ -1,0 +1,104 @@
+/* Watch home screen: the round face, the bubble field, the crown and the three apps */
+[data-example='motion/watch-home'] {
+  .wm {
+    --d: 280px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #f4f1ee;
+    background: radial-gradient(120% 90% at 30% 20%, #3b2f52 0%, #241d36 55%, #17122a 100%);
+    font-family: ui-rounded, ui-sans-serif, system-ui, 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    user-select: none;
+  }
+  .wm:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 190, 120, 0.7); }
+  .wm-stage { flex: 1 1 auto; height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; }
+
+  /* The watch: strap behind a bezel, the crown overhanging the right side */
+  .wm-watch { position: relative; width: calc(var(--d) * 1.08); height: calc(var(--d) * 1.08); margin-right: calc(var(--d) * 0.16); }
+  .wm-strap { position: absolute; left: 50%; width: calc(var(--d) * 0.66); height: calc(var(--d) * 0.9); translate: -50% 0; background: linear-gradient(90deg, #6e4d3a, #a47557 50%, #6e4d3a); border-radius: calc(var(--d) * 0.1); }
+  .wm-up { bottom: 70%; }
+  .wm-down { top: 70%; }
+  .wm-case { position: absolute; inset: 0; border-radius: 50%; padding: calc(var(--d) * 0.04); background: linear-gradient(145deg, #d9d6d2, #7c7a80 55%, #c9c6c2); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); }
+  .wm-face { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #050507; box-shadow: inset 0 0 0 3px #111; isolation: isolate; }
+  .wm-bounds { position: absolute; inset: calc(var(--d) * -0.55); pointer-events: none; }
+  .wm-field { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+  .wm-field:active { cursor: grabbing; }
+
+  /* Bubbles sit on a hex grid around the field's centre; scale and opacity are written by the lens */
+  .wm-cell {
+    position: absolute;
+    left: calc(50% + var(--hx) * var(--d) * 0.205);
+    top: calc(50% + var(--hy) * var(--d) * 0.205);
+    width: calc(var(--d) * 0.185);
+    height: calc(var(--d) * 0.185);
+    margin: calc(var(--d) * -0.0925) 0 0 calc(var(--d) * -0.0925);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wm-cell:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 50%; }
+  .wm-b { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(150deg, hsl(var(--hue) 85% 62%), hsl(calc(var(--hue) + 24) 80% 40%)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); display: grid; place-items: center; }
+  .wm-b svg { width: 56%; height: 56%; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .wm-name { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: calc(var(--d) * 0.055); letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 6px #000; pointer-events: none; }
+
+  /* The crown */
+  .wm-crown { position: absolute; right: calc(var(--d) * -0.13); top: 50%; width: calc(var(--d) * 0.26); height: calc(var(--d) * 0.26); margin-top: calc(var(--d) * -0.13); padding: 0; border: 0; border-radius: 50%; background: none; cursor: ns-resize; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .wm-crown:focus-visible { outline: 2px solid #ffbe78; outline-offset: 3px; }
+  .wm-ticks { position: absolute; inset: 0; }
+  .wm-ticks svg { width: 100%; height: 100%; stroke: rgba(255, 224, 190, 0.7); stroke-width: 1.6; stroke-linecap: round; }
+  .wm-knob { position: absolute; inset: 20%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f1e7da, #8a8179 70%); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(0, 0, 0, 0.18); }
+
+  /* The open app: its colour is the bubble's, and it fills the face */
+  .wm-layer { position: absolute; inset: 0; pointer-events: none; }
+  .wm-app { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; background: linear-gradient(150deg, hsl(var(--hue) 45% 20%), hsl(calc(var(--hue) + 24) 50% 9%)); }
+  .wm-body { position: absolute; inset: 0; display: grid; place-items: center; }
+
+  /* Caption beside the watch: wide only, and never on a card */
+  .wm-cap { display: none; }
+  .wm[data-wide='true'] .wm-cap { display: block; flex: 0 0 34%; padding: 0 clamp(16px, 4vw, 56px) 0 0; }
+  .wm-kicker { margin: 0; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #c9a77f; }
+  .wm-now { margin: 0.2em 0 0.5em; font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 600; }
+  .wm-tip { margin: 0; max-width: 32ch; line-height: 1.5; color: rgba(244, 241, 238, 0.66); }
+
+  /* Activity */
+  .wa { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+  .wa-rings { position: absolute; width: 86%; height: 86%; rotate: -90deg; fill: none; stroke-width: 15; stroke-linecap: round; }
+  .wa-rings .track { opacity: 0.2; }
+  .wa-read { position: relative; margin: 0; padding: 0; list-style: none; text-align: center; font-size: calc(var(--d) * 0.062); line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .wa-read b { font-size: 1.35em; font-weight: 700; }
+
+  /* Timer */
+  .wt, .wt-dial { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+  .wt-dial { touch-action: none; cursor: pointer; }
+  .wt-dial svg { position: absolute; width: 90%; height: 90%; fill: none; stroke-width: 11; stroke-linecap: round; }
+  .wt-dial .track { stroke: rgba(255, 255, 255, 0.14); }
+  .wt-dial .arc { stroke: hsl(32 95% 58%); transform: rotate(-90deg); transform-origin: 50% 50%; transform-box: fill-box; }
+  .wt-dial .knob { fill: #fff; stroke: none; }
+  .wt-centre { position: relative; display: grid; justify-items: center; gap: calc(var(--d) * 0.03); }
+  .wt-read { font-size: calc(var(--d) * 0.2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .wt-go { padding: 0.35em 1.3em; border: 0; border-radius: 99px; font: inherit; font-size: calc(var(--d) * 0.06); font-weight: 600; color: #2a1600; background: hsl(32 95% 58%); cursor: pointer; }
+  .wt-go:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  /* Weather */
+  .ww { width: 70%; text-align: center; display: grid; justify-items: center; }
+  .ww-sun { width: calc(var(--d) * 0.15); height: calc(var(--d) * 0.15); fill: #ffd25e; stroke: #ffd25e; stroke-width: 3; stroke-linecap: round; }
+  .ww-sun circle { stroke: none; }
+  .ww-sun .rays { transform-origin: 50% 50%; transform-box: fill-box; fill: none; }
+  .ww-temp { margin: 0.1em 0 0; font-size: calc(var(--d) * 0.18); font-weight: 300; line-height: 1; }
+  .ww-sky { margin: 0.2em 0 0.7em; font-size: calc(var(--d) * 0.05); color: rgba(255, 255, 255, 0.7); }
+  .ww-hours { margin: 0; padding: 0; list-style: none; display: flex; gap: calc(var(--d) * 0.03); align-items: flex-end; height: calc(var(--d) * 0.27); }
+  .ww-hours li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; height: 100%; width: calc(var(--d) * 0.085); font-size: calc(var(--d) * 0.042); }
+  .ww-hours .bar { display: block; width: 100%; border-radius: 99px; background: linear-gradient(to top, #3e8ee8, #8fd0ff); transform-origin: 50% 100%; flex: none; height: calc(var(--d) * 0.15 * var(--s)); }
+  .ww-hours b { font-weight: 600; }
+  .ww-hours i { font-style: normal; color: rgba(255, 255, 255, 0.55); }
+
+}
