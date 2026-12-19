@@ -3,8 +3,9 @@ import type * as MotionApi from 'motion';
 import { motionFrame } from './frame.ts';
 
 // Every animateView example runs in its own iframe (see frame.ts). This does the parts they
-// all repeat: size a host box (200px in a card, taller in the full view), load the frame,
-// add an `.app` div to the iframe's body, and track timers so cleanup stops them.
+// all repeat: size a host box (200px in a reference card, taller in the full view), load the
+// frame, add an `.app` div to the iframe's body, and track timers so cleanup stops them.
+// Showcase cards are 320px tall; a showcase sizes its own host from `el` rather than using this.
 
 export interface ViewStage {
   doc: Document;
