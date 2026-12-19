@@ -252,6 +252,15 @@ bundler's memory is not handed back. So the dev server never bundles:
 The startup scan only works because `optimizeDeps.entries` leaves vendored docs out: their
 HTML imports code that does not resolve, and one failure makes Vite skip the whole scan.
 
+`patches/vite@8.3.8.patch` stops the server's heap from growing on each example edit or
+add (idea #8789). Vite 8.3's bundled es-module-lexer read each import specifier with
+`eval`, and V8's compilation cache kept every eval'd source. Each source was a slice of
+the whole module, so each kept a full copy of the module alive. `src/registry.ts` expands
+to about 80k imports and is read again after every edit, so with four browsers reloading
+the heap passed 2 GB within minutes. `scripts/dev/import-lexer.test.ts` fails if any eval
+comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so drop the patch when
+upgrading.
+
 ## Purity
 
 The rule is in CLAUDE.md. Why it is shaped this way:

@@ -385,6 +385,9 @@
     "overrides": {
       "@tanstack/charts>d3-selection": "3.0.1",
       "a5-js": "1.0.0"
+    },
+    "patchedDependencies": {
+      "vite@8.3.8": "patches/vite@8.3.8.patch"
     }
   }
 }
