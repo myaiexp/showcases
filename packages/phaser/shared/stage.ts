@@ -6,6 +6,7 @@ import { createFillFrame } from '@/stage/fill.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
 import * as controls from '@/ui/controls.ts';
 import { createGhost, type Ghost } from './ghost.ts';
+import { fixParentCheck } from './parent-check.ts';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
 
@@ -48,7 +49,8 @@ export interface Stage extends Lifecycle {
   };
   /**
    * Frees `thing` on cleanup (after every onDispose callback) and returns it. A Phaser.Game is
-   * destroyed at once, canvas and all, and its WebGL context is released.
+   * destroyed at once, canvas and all, and its WebGL context is released. A game also gets
+   * `fixParentCheck`, so scrolling the page never emits a same-size scale RESIZE.
    */
   own<T extends { destroy(...args: never[]): void }>(thing: T): T;
   /** Sets the plain-English line under the scene. */
@@ -218,7 +220,10 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       if (life.disposed) free(t);
       else {
         owned.push(t);
-        if (fill && thing instanceof Phaser.Game) adopt(thing);
+        if (thing instanceof Phaser.Game) {
+          fixParentCheck(thing.scale);
+          if (fill) adopt(thing);
+        }
       }
       return thing;
     },

@@ -21,6 +21,12 @@ docs claims that differ from the installed version. One entry each; add yours.
   `KeyboardEvent` dispatched on `stage.root` reaches cursor keys, `JustDown` and `createCombo`.
 - **No sound by default** (`audio.noAudio`). An audio example sets `audio: {}` after the spread
   and `audio: true` in meta.
+- **A scrolled page used to emit a same-size scale `resize` twice a second.** Phaser's
+  `ScaleManager.getParentBounds` compares the canvas's viewport position with `canvasBounds`, which
+  it stores in page coordinates, so on any scrolled page its 500 ms check calls `refresh()` every
+  time. Every resize handler re-ran, and a showcase's `fitCamera`/`centerOn` snapped a following
+  camera to the middle. `stage.own(game)` replaces the check on each game (`shared/parent-check.ts`):
+  only a real size change emits `resize`, and a moved canvas only re-measures its bounds.
 - **Camera follow lerp is per frame.** `startFollow(target, round, 0.05, 0.05)` lags far behind a
   fast target when the frame rate drops (SwiftShader checks, a busy gallery page): keep lerp ≥ 0.2
   where the target must stay in view.

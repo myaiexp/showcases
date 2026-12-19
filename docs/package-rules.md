@@ -450,7 +450,8 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell).
 - Phaser (`phaser` 4.2.1, WebGL): every game is `stage.own(new Phaser.Game({ ...stage.config, … }))` on
   `packages/phaser/shared/stage.ts` (`createStage`; traps in `shared/traps.md`). `stage.own` destroys the game at once
-  (`Game.destroy` only flags it for the next step) and loses its WebGL context, which Phaser never does. The config pins
+  (`Game.destroy` only flags it for the next step) and loses its WebGL context, which Phaser never does; it also replaces
+  the game's scale parent check, whose scroll bug emitted a same-size `resize` twice a second. The config pins
   WebGL, FIT scaling at 800×600 into `stage.root`, no audio and `input.keyboard.target: stage.root` (Phaser's default is
   window, where captured arrows and space stop the page scrolling); a `scale` or `input` key spreads the stage's first.
   Textures are drawn in code (`graphics.generateTexture`, canvas textures, `data:` URLs). Cards drive pointer handlers
