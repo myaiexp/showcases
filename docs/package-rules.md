@@ -282,6 +282,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   destroys it (loop, listeners, WebGL context) on cleanup. Key listeners are on `window`, so every mounted card hears
   every key; cards drive the mouse with `stage.ghost(t)`. Images, video and FIGfonts are made in code.
   `test/textmode-js-offline.test.ts` fails URLs, non-`data:` loader paths, unowned sketches and bare rAF/timers.
+  Showcases use `createStage(el, ctx, { fill: true })`, `stage.pointer` (mouse and touch as one stream: a touch
+  never reaches textmode's mouse events), `fontSize: stage.fontSize(px)` and key listeners on `stage.root`;
+  `test/textmode-js-showcases.test.ts` guards them.
 - A5 (`a5-js`): build on `packages/a5/shared/stage.ts` (`createStage`) and `shared/map.ts` (`createMap`, a
   d3-geo canvas globe; traps in `shared/traps.md`). Examples write their own A5 calls and pass rings from
   `cellToBoundary` to `map.cell`/`map.cells`, which reverse A5's counter-clockwise winding for d3. Coordinates

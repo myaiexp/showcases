@@ -76,3 +76,19 @@ newest last, with the version it applies to.
   (the full view is fine), so `errors-custom-screen` calls its renderer directly in cards instead of throwing.
 - **No `loadVideo` example**: there are no video files. `video-element-texture` feeds a `<video>` from
   `canvas.captureStream()` and reads it with `createTexture`.
+- **`pixelDensity` at creation also sizes the grid from the backing store** (0.19.0), not only the runtime
+  call: with `pixelDensity: 2`, `t.width` is twice the logical width and `fontSize: 16` draws 8-CSS-px cells
+  (145 columns where 72 were meant). Showcases pass `fontSize: stage.fontSize(cssPx)`, which multiplies by the
+  density; input coordinates stay right either way.
+
+## Showcases
+
+- **Fill mode** (`createStage(el, ctx, { fill: true })`, `shared/fill-stage.ts`). The root fills the mount
+  element and follows its resizes: owned sketches get `t.resizeCanvas(w, h)` (logical size, CSS box pinned to
+  the root), then `stage.onResize` callbacks run. No caption, hint or bar (`say` does nothing, the control
+  factories return null), so a showcase appends its own HTML controls to `stage.root` (z-index 40 and up) in
+  the full view only. In the full view the root is focusable (focused on pointerdown): key listeners go on
+  `stage.root`, never textmode's window-wide `keyPressed`/`isKeyPressed` (`test/textmode-js-showcases.test.ts`).
+- **A touch never reaches the mouse events** (0.19.0): textmode's touch handlers call `preventDefault` and mute
+  mouse events for 600 ms after a touch. `stage.pointer(t, { down, move, up })` registers both families and
+  follows the first finger. The ghost's synthetic mouse events reach its mouse side.

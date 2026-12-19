@@ -2,13 +2,19 @@
 //
 // Every example: `const stage = createStage(el, ctx)`, then
 // `const t = stage.own(textmode.create({ ...stage.size, fontSize: 16 }))`, its own setup/draw
-// code, and `return stage.dispose`. Read shared/traps.md first, and add every trap you find to it.
+// code, and `return stage.dispose`. Showcases pass `fill: true` (shared/fill-stage.ts).
+// Read shared/traps.md first, and add every trap you find to it.
 import type { Textmodifier } from 'textmode.js';
 import type { MountContext } from '@/types.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
 import * as controls from '@/ui/controls.ts';
+import { runGhost, type GhostOptions } from './ghost.ts';
+import { onPointer, type PointerHandlers } from './pointer.ts';
+import { createFillStage } from './fill-stage.ts';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
+export type { GhostOptions, GhostPath } from './ghost.ts';
+export type { PointerHandlers, PointerPoint } from './pointer.ts';
 
 type Omitted = 'label' | 'signal';
 type Opts<O> = Omit<O, Omitted>;
@@ -20,6 +26,11 @@ export interface StageOptions {
   width?: number;
   /** One line under the pane in the full view, such as "Move the mouse over the grid". */
   hint?: string;
+  /**
+   * Showcases: the root fills the mount element (card or full view) and follows its resizes, with
+   * no caption, hint or bar; owned sketches are resized with it (see shared/fill-stage.ts).
+   */
+  fill?: boolean;
 }
 
 /** What `textmode.create()` needs to fill the pane: spread it into the options. */
@@ -32,22 +43,10 @@ export interface StageSize {
   frameRate: number;
 }
 
-/** A point on the canvas as fractions of its width and height (0..1). */
-export type GhostPath = (seconds: number) => [number, number];
-
-export interface GhostOptions {
-  /** Where the scripted mouse is at each moment (default: a slow figure of eight). */
-  path?: GhostPath;
-  /** Click (mousedown, mouseup, click) every `ms` at the current spot; 0 = never (default). */
-  clickEvery?: number;
-  /** Hold the button down while moving, so mouseDragged fires (default false). */
-  drag?: boolean;
-}
-
 export interface Stage extends Lifecycle {
-  /** The pane the canvas sits in. */
+  /** The pane the canvas sits in (in fill mode, focusable in the full view: key listeners go here). */
   root: HTMLDivElement;
-  /** Control bar under the pane, or null in a card (cards have no controls). */
+  /** Control bar under the pane, or null in a card and in fill mode. */
   bar: HTMLDivElement | null;
   preview: boolean;
   size: StageSize;
@@ -58,6 +57,15 @@ export interface Stage extends Lifecycle {
    * the sketch's canvas, so mouse-driven examples stay alive with no pointer.
    */
   ghost(t: Textmodifier, opts?: GhostOptions): void;
+  /** Mouse and touch as one press/move/release stream in grid coordinates (shared/pointer.ts). */
+  pointer(t: Textmodifier, handlers: PointerHandlers, opts?: { hover?: boolean }): void;
+  /**
+   * A `fontSize` that draws glyphs `cssPx` CSS pixels tall. textmode 0.19 sizes the grid from the
+   * backing store, so at pixelDensity 2 a bare `fontSize: 16` draws 8px cells (traps.md).
+   */
+  fontSize(cssPx: number): number;
+  /** Runs after owned sketches were resized to a new stage size (fill mode only). */
+  onResize(fn: (width: number, height: number) => void): void;
   /** Sets the plain-English line under the pane (a small overlay line in cards). */
   say(text: string): void;
   button(label: string, o: Opts<controls.ButtonOptions>): HTMLButtonElement | null;
@@ -68,11 +76,10 @@ export interface Stage extends Lifecycle {
   text(label: string, o: Opts<controls.TextOptions>): controls.Control<string, HTMLInputElement> | null;
 }
 
-const figureEight: GhostPath = (s) => [0.5 + 0.36 * Math.sin(s * 0.9), 0.5 + 0.3 * Math.sin(s * 1.8)];
-
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
   const life = createLifecycle({ label: 'textmode.js', parent: ctx.signal });
+  if (opts.fill) return createFillStage(el, ctx, life);
 
   const avail = el.clientWidth || (preview ? 280 : 720);
   const width = Math.floor(preview ? avail : Math.min(avail, opts.width ?? 720));
@@ -125,44 +132,6 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   });
   const signal = life.signal;
 
-  function ghost(t: Textmodifier, o: GhostOptions = {}): void {
-    if (!preview) return;
-    const path = o.path ?? figureEight;
-    const canvas = t.canvas;
-    const dot = document.createElement('div');
-    dot.style.cssText =
-      'position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;opacity:.7;pointer-events:none;box-shadow:0 0 6px #fff';
-    root.append(dot);
-    let x = 0;
-    let y = 0;
-    // Non-bubbling, sent to the canvas only: textmode listens there for mouse input, and other
-    // cards' sketches (and the window) never see these.
-    const send = (type: string, buttons = 0): void => {
-      const r = canvas.getBoundingClientRect();
-      canvas.dispatchEvent(
-        new MouseEvent(type, { clientX: r.left + x, clientY: r.top + y, buttons, bubbles: false }),
-      );
-    };
-    const start = performance.now();
-    if (o.drag) life.after(50, () => send('mousedown', 1));
-    life.frame((now) => {
-      const [fx, fy] = path((now - start) / 1000);
-      x = fx * canvas.clientWidth;
-      y = fy * canvas.clientHeight;
-      dot.style.left = `${canvas.offsetLeft + x}px`;
-      dot.style.top = `${canvas.offsetTop + y}px`;
-      send('mousemove', o.drag ? 1 : 0);
-    });
-    if (o.clickEvery) {
-      life.every(o.clickEvery, () => {
-        send('mousedown', 1);
-        send('mouseup');
-        send('click');
-        dot.animate([{ transform: 'scale(2.6)' }, { transform: 'scale(1)' }], 260);
-      });
-    }
-  }
-
   return {
     ...life,
     get disposed() {
@@ -180,7 +149,12 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       else sketches.push(t);
       return t;
     },
-    ghost,
+    ghost(t, o) {
+      if (preview) runGhost(life, root, t, o);
+    },
+    pointer: onPointer,
+    fontSize: (px) => Math.round(px * size.pixelDensity),
+    onResize() {},
     say(text) {
       caption.textContent = text;
     },
