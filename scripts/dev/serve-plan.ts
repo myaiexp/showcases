@@ -32,22 +32,25 @@ export function prebundleArgv(state: PrebundleState, node: readonly string[], pi
   return ['flock', '-w', String(LOCK_WAIT_SECONDS), '-E', String(LOCK_TIMEOUT_STATUS), state.lock, ...capped];
 }
 
-export type ParsedArgs = { viteArgs: string[]; force: boolean } | { refused: string };
+export type ParsedArgs = { viteArgs: string[]; force: boolean; replace: boolean } | { refused: string };
 
 /**
  * Vite options that change the config hash (mode, config file) would make the server's
  * hash differ from the bundle's, and the server would bundle inside itself. Vite's
- * --force would bundle inside it too; here it means a fresh bundle outside.
+ * --force would bundle inside it too; here it means a fresh bundle outside. --replace stops
+ * the worktree's running dev server and starts this one (scripts/dev/server-reuse.ts).
  */
 export function parseArgs(args: readonly string[]): ParsedArgs {
   const viteArgs: string[] = [];
   let force = false;
+  let replace = false;
   for (const arg of args) {
     const name = arg.split('=')[0];
     if (name === '--force') force = true;
+    else if (name === '--replace') replace = true;
     else if (name === '--mode' || name === '-m' || name === '--config' || name === '-c') {
       return { refused: `${name} gives the server a different bundle than pnpm dev prepares; use pnpm exec vite` };
     } else viteArgs.push(arg);
   }
-  return { viteArgs, force };
+  return { viteArgs, force, replace };
 }

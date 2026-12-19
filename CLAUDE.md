@@ -48,7 +48,8 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
 - `pnpm dev`: dev server. It watches `packages/` one folder at a time (`scripts/dev/package-watcher.ts`)
   and never watches vendored docs, so restart it after `pnpm vendor-docs`. It bundles dependencies
   outside the server and runs it memory-capped, restarting it (pages reload) when a new dependency
-  turns up: [docs/pattern.md](docs/pattern.md) § Dev server.
+  turns up. Where the worktree already runs one, it prints that server's URL and exits (`--replace`
+  restarts it): [docs/pattern.md](docs/pattern.md) § Dev server.
 - `pnpm check:pkg [<pkg>...]`: **what builders run.** It type-checks only those packages and
   their `test/<pkg>-*.test.ts` files (about 0.5 GB at most), and runs their integrity checks
   and those tests. With no args, it works out the scope from the branch's changes against master;

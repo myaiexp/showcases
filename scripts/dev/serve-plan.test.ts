@@ -26,11 +26,15 @@ it('caps the bundling process, inside the lock wait', () => {
 });
 
 it('passes server options through to Vite', () => {
-  expect(parseArgs(['--port', '5180', '--host'])).toEqual({ viteArgs: ['--port', '5180', '--host'], force: false });
+  expect(parseArgs(['--port', '5180', '--host'])).toEqual({ viteArgs: ['--port', '5180', '--host'], force: false, replace: false });
 });
 
 it('turns --force into a fresh bundle outside the server, not one inside it', () => {
-  expect(parseArgs(['--force', '--port', '5180'])).toEqual({ viteArgs: ['--port', '5180'], force: true });
+  expect(parseArgs(['--force', '--port', '5180'])).toEqual({ viteArgs: ['--port', '5180'], force: true, replace: false });
+});
+
+it('takes --replace for itself rather than passing it to Vite', () => {
+  expect(parseArgs(['--replace', '--port', '5180'])).toEqual({ viteArgs: ['--port', '5180'], force: false, replace: true });
 });
 
 it('refuses options that would give the server a different bundle hash than the prebundle', () => {
