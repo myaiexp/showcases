@@ -144,18 +144,18 @@ async function snapshotPackage(pkg: string, run: number): Promise<PackageRecord>
     }
     // Per card, not per page: one stuck card fails the page, a long gallery does not.
     if (Date.now() - lastProgress > cardTimeoutMs) {
-      const partial = read<{ results: CardRecord[]; pageErrors: string[] }>(
+      const partial = read<Pick<PackageRecord, 'results' | 'pageErrors' | 'pageWarnings'>>(
         url,
-        'JSON.stringify({ results: window.__cards.results, pageErrors: window.__cards.pageErrors })',
+        'JSON.stringify({ results: window.__cards.results, pageErrors: window.__cards.pageErrors, pageWarnings: window.__cards.pageWarnings })',
       );
       const failure = `no card finished in ${cardTimeoutMs / 1000}s`;
       return { done: false, ...(partial ?? { results: [], pageErrors: [] }), failure };
     }
     await sleep(3000);
   }
-  const final = read<{ results: CardRecord[]; pageErrors: string[] }>(
+  const final = read<Pick<PackageRecord, 'results' | 'pageErrors' | 'pageWarnings'>>(
     url,
-    'window.__cards.unmount().then((results) => JSON.stringify({ results, pageErrors: window.__cards.pageErrors }))',
+    'window.__cards.unmount().then((results) => JSON.stringify({ results, pageErrors: window.__cards.pageErrors, pageWarnings: window.__cards.pageWarnings }))',
   );
   if (!final) return { done: false, results: [], pageErrors: [], failure: 'could not read the results after unmount' };
   return { done: true, ...final };

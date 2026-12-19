@@ -11,6 +11,7 @@ describe('card check query', () => {
       limit: 16,
       settleMs: 600,
       keep: null,
+      warnFails: false,
     });
     expect(parseCardsQuery('?pkg=g6&slugs=a,%20b,,c&offset=32&limit=8&settle=1500&keep=3')).toEqual({
       pkg: 'g6',
@@ -19,7 +20,9 @@ describe('card check query', () => {
       limit: 8,
       settleMs: 1500,
       keep: 3,
+      warnFails: false,
     });
+    expect(parseCardsQuery('?pkg=ag-charts&warn=fail').warnFails).toBe(true);
   });
 
   it('rejects a missing package and nonsense numbers', () => {
@@ -28,6 +31,7 @@ describe('card check query', () => {
     expect(() => parseCardsQuery('?pkg=zdog&offset=-1')).toThrow(/offset/);
     expect(() => parseCardsQuery('?pkg=zdog&settle=x')).toThrow(/settle/);
     expect(() => parseCardsQuery('?pkg=zdog&keep=0')).toThrow(/keep/);
+    expect(() => parseCardsQuery('?pkg=zdog&warn=yes')).toThrow(/warn/);
   });
 
   it('picks named slugs in the order given, else a page of the gallery order', () => {

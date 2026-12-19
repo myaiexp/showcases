@@ -7,8 +7,8 @@
 // and keeps them all live for a screenshot, or at most `&keep=N` of them (older cards are
 // cleaned up first, so a heavy gallery fits the browser). Results are on the page and on
 // `window.__cards` (`await __cards.done`, then `await __cards.unmount()` for cleanups), with
-// each card's console errors, error events and rejections; scripts/dev/cards-snapshot.ts
-// reads them from there.
+// each card's console errors, error events and rejections, and its console warnings kept apart
+// (`&warn=fail` turns a card that warned WARN); scripts/dev/cards-snapshot.ts reads them from there.
 
 import '../styles/app.css';
 import '../styles/tiers.css';
@@ -18,7 +18,7 @@ import { CardErrors } from './card-errors.ts';
 import { parseCardsQuery, pickExamples } from './cards-query.ts';
 import { LiveCards } from './live-cards.ts';
 
-type Status = 'OK' | 'EMPTY' | 'THROW' | 'CLEANUP-THROW';
+type Status = 'OK' | 'WARN' | 'EMPTY' | 'THROW' | 'CLEANUP-THROW';
 
 interface CardResult {
   slug: string;
@@ -27,6 +27,8 @@ interface CardResult {
   error?: string;
   /** console.error calls, error events and rejections while it mounted, settled or cleaned up. */
   errors?: string[];
+  /** console.warn calls in the same window. */
+  warnings?: string[];
 }
 
 interface CardsApi {
@@ -38,6 +40,8 @@ interface CardsApi {
   finished: boolean;
   /** Errors outside any card's mount, settle or cleanup. */
   pageErrors: string[];
+  /** console.warn calls outside any card. */
+  pageWarnings: string[];
   /** Set when the page itself failed (no such package or example); no cards ran. */
   failed: string | null;
   /** Runs every cleanup still pending; a card whose cleanup throws turns CLEANUP-THROW. */
@@ -111,7 +115,11 @@ async function run(): Promise<CardResult[]> {
   const show = (result: CardResult): void => {
     const label = labels.get(result);
     if (!label) return;
-    label.textContent = `${result.slug} ${result.status} ${result.mountMs}ms${result.error ? `: ${result.error}` : ''}`;
+    const warned = result.warnings?.length ?? 0;
+    label.textContent =
+      `${result.slug} ${result.status} ${result.mountMs}ms` +
+      (warned ? `, ${warned} warning${warned === 1 ? '' : 's'}` : '') +
+      (result.error ? `: ${result.error}` : '');
     label.parentElement?.setAttribute('data-status', result.status);
   };
   const live = new LiveCards<CardResult>(q.keep, (result, err) => {
@@ -162,20 +170,26 @@ async function run(): Promise<CardResult[]> {
     for (const r of results) {
       const list = errors.of(r.slug);
       if (list.length > 0) r.errors = [...list];
+      const warned = errors.warningsOf(r.slug);
+      if (warned.length > 0) r.warnings = [...warned];
+      if (q.warnFails && warned.length > 0 && r.status === 'OK') r.status = 'WARN';
+      show(r);
     }
   };
   collect();
   api.finished = true;
   const count = (s: Status): number => results.filter((r) => r.status === s).length;
   // With a cap, earlier cards were already cleaned up, so their CLEANUP-THROWs count here.
+  const warnedCards = (): number => results.filter((r) => r.warnings).length;
   summary.textContent =
-    `${count('OK')} OK, ${count('EMPTY')} EMPTY, ${count('THROW')} THROW` +
-    (q.keep === null ? '' : `, ${count('CLEANUP-THROW')} CLEANUP-THROW`);
+    `${count('OK')} OK, ${q.warnFails ? `${count('WARN')} WARN, ` : ''}${count('EMPTY')} EMPTY, ${count('THROW')} THROW` +
+    (q.keep === null ? '' : `, ${count('CLEANUP-THROW')} CLEANUP-THROW`) +
+    `; ${warnedCards()} with warnings`;
   api.unmount = async () => {
     live.releaseAll();
     grid.replaceChildren();
     collect();
-    summary.textContent = `Unmounted. ${count('CLEANUP-THROW')} CLEANUP-THROW`;
+    summary.textContent = `Unmounted. ${count('CLEANUP-THROW')} CLEANUP-THROW; ${warnedCards()} with warnings`;
     return results;
   };
   return results;
@@ -187,6 +201,7 @@ const api: CardsApi = {
   total: null,
   finished: false,
   pageErrors: errors.page,
+  pageWarnings: errors.pageWarnings,
   failed: null,
   unmount: async () => [],
 };
