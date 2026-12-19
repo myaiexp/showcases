@@ -84,6 +84,14 @@ splits its work by documented behaviour only:
   piece's own structure. An animation that a gesture interrupts (drag grabbing a springing
   element) stays stored until its key is reused, which is bounded the same way. It is
   bookkeeping, not a feature, so it lives in `shared/`.
+- **Layout nodes outlive their elements.** `animateLayout` mounts a projection node for every
+  `[data-layout]` / `[data-layout-id]` element in its scope on Motion's page-wide document root,
+  and only a later layout update that removes the element unmounts it (measured 2026-12-19: one
+  photo-library card left 66 detached elements reachable after unmount). So `live.kill()` runs a
+  last instant `animateLayout` per root it has seen that removes them, flushed synchronously
+  (`flushLayoutSnapshots`) before the piece's own dispose callbacks. A piece passes its root as the
+  first argument of every `layout` call, removes a layout-animated element only inside a layout
+  update, and never strips the layout attributes from one.
 - **No `animate`, `animateLayout` or `delay` imported from `'motion'` in a showcase**, so
   nothing bypasses `live`. Long loops (`repeat: Infinity`) and the mount-time intro go through
   `live` too.

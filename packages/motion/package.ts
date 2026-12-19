@@ -13,7 +13,7 @@ export default definePackage({
   repo: 'https://github.com/motiondivision/motion',
   added: '2026-03-03',
   // Showcases first, in this order (docs/plans/2026-12-19-motion-showcases-design.md).
-  lead: ['photo-library', 'watch-home', 'weather-day', 'smart-home'],
+  lead: ['photo-library', 'watch-home', 'music-player', 'map-sheet', 'weather-day', 'card-wallet', 'smart-home', 'chat-thread'],
   // The JavaScript docs sidebar at motion.dev/docs, in order. The Animations group is split
   // into its pages, which carry most of the API. Motion UI (Motion+ only) has no section.
   sections: [

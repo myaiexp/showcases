@@ -19,7 +19,7 @@ export interface Controls {
 type Thenable<T> = { then(resolve: (value: T) => void, reject?: (error: unknown) => void): unknown };
 
 /** The parts of Motion the tracker calls: the page's by default, an iframe's for frame pieces. */
-export type LiveMotion = Pick<typeof Motion, 'animate' | 'animateLayout' | 'scopeMotion'>;
+export type LiveMotion = Pick<typeof Motion, 'animate' | 'animateLayout' | 'scopeMotion' | 'flushLayoutSnapshots'>;
 
 export interface Slot {
   /** `animate(...)` run outside any scope; the result replaces (and stops) this slot's animation. */
@@ -39,7 +39,12 @@ export interface Live {
   every(seconds: number, fn: () => void): () => void;
   /** Runs `fn` on kill(), last registered first: effect cancels, cancelFrame, value.destroy(). */
   onDispose(fn: () => void): void;
-  /** Stops every animation (and any that arrive later), clears timers, runs onDispose callbacks. */
+  /**
+   * Stops every animation (and any that arrive later), clears timers, runs onDispose callbacks, then removes
+   * the layout-animated elements under every root passed to `layout(root, …)` in one instant layout update,
+   * so Motion releases their nodes. Pass the piece's root as the first argument of every `layout` call, and
+   * remove a layout-animated element only inside a layout update: one removed outside stays held by Motion.
+   */
   kill(): void;
   /** Stored animations plus ones still on their way; for tests. */
   readonly size: number;
@@ -53,6 +58,7 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
   const pending = new Map<string, symbol>();
   const timers = new Set<number>();
   const disposers: (() => void)[] = [];
+  const layoutRoots = new Set<Element>();
   let dead = false;
 
   const store = (key: string, c: Controls): void => {
@@ -90,6 +96,30 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
     );
   };
 
+  // nodeType, not instanceof: an iframe piece's elements come from another realm.
+  const isElement = (x: unknown): x is Element => (x as Node | null)?.nodeType === 1;
+
+  // animateLayout() mounts a projection node for every [data-layout] / [data-layout-id] element it sees, on
+  // a page-wide root, and only a later layout update that removes the element unmounts it. A piece that
+  // unmounts would leave every such element reachable from that root (measured: 66 per photo-library card).
+  // So kill() runs one last, instant update per layout root that removes them, and Motion drops their nodes.
+  const releaseLayout = (): void => {
+    const roots = [...layoutRoots].filter((r) => ![...layoutRoots].some((o) => o !== r && o.contains(r)));
+    layoutRoots.clear();
+    for (const root of roots) {
+      const adopted = [...root.querySelectorAll('[data-layout], [data-layout-id]')];
+      if (root.matches('[data-layout], [data-layout-id]')) adopted.push(root);
+      if (!adopted.length) continue;
+      const builder = outside.ignore(() =>
+        (M.animateLayout as (...a: unknown[]) => Thenable<Controls>)(root, () => adopted.forEach((e) => e.remove()), { duration: 0 }),
+      );
+      builder.then(() => undefined, onError);
+    }
+    // Builders normally run on a microtask, when the piece's own cleanup has already emptied its DOM and the
+    // builder would find nothing to release. Flushing runs them now, while the elements are still in place.
+    if (roots.length) M.flushLayoutSnapshots();
+  };
+
   const isThenable = (x: unknown): x is Thenable<Controls | undefined> =>
     typeof (x as { then?: unknown }).then === 'function' && typeof (x as { stop?: unknown }).stop !== 'function';
 
@@ -100,6 +130,7 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
       return c;
     }) as LiveMotion['animate'],
     layout: ((...args: unknown[]) => {
+      if (isElement(args[0])) layoutRoots.add(args[0]);
       const builder = outside.ignore(() => (M.animateLayout as (...a: unknown[]) => Thenable<Controls>)(...args));
       later(key, builder);
       return builder;
@@ -146,6 +177,8 @@ export function createLive(M: LiveMotion = Motion, onError: (err: unknown) => vo
       for (const c of current.values()) c.stop();
       current.clear();
       pending.clear();
+      // Before the dispose callbacks, which may clear the piece's DOM.
+      releaseLayout();
       for (let i = disposers.length - 1; i >= 0; i--) {
         try {
           disposers[i]!();
