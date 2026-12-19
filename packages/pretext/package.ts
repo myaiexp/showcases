@@ -12,6 +12,17 @@ export default definePackage({
   docsUrl: 'https://github.com/chenglou/pretext#api',
   repo: 'https://github.com/chenglou/pretext',
   added: '2026-11-13',
+  // The showcases open the page, strongest first.
+  lead: [
+    'broadsheet',
+    'messenger',
+    'calligram',
+    'spring-type',
+    'pocket-reader',
+    'groove',
+    'word-breakout',
+    'locale-lab',
+  ],
   // README order: the two use cases, the rich-inline helper, the other helpers, caveats.
   sections: ['Measure height', 'Manual line layout', 'Rich inline', 'Other helpers', 'Caveats'],
 });

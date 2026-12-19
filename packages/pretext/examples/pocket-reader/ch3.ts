@@ -1,0 +1,36 @@
+// Chapter three of the story: seven minutes
+import type { ChapterData } from "./types.ts";
+
+export default {
+  numeral: "THREE",
+  title: "Seven Minutes",
+  paras: [
+    "T|HE TOWER| door stuck, and then gave all at once, and Nora fell into a stairwell that smelled of rope and cold iron. Ninety-one steps, said a notice in a careful hand. She counted them anyway, and arrived at ninety-three, which she put down to the dark.",
+    "The clock room was a box of grey light. In the middle of it the movement stood as plainly as a machine on a farm: a frame of black iron as long as a bed, three great barrels wound with cable, a pendulum rod that disappeared down through the floor, and a wheel that went round with a patience that seemed almost rude.",
+    "“Well,” said Nora aloud, because it seemed the sort of room that wanted a remark. “Hello.”",
+    "*Tock,* said the clock, a good deal later.",
+    "She had meant to look at it for a minute and go back down. Instead she found herself walking all the way around it, with her hands behind her back as she had been taught in the one clock museum she had ever been inside. Everything was clean. Everything had been oiled, recently, by someone who loved it.",
+    "It was a very ordinary clock. That was the surprise. She had expected something that looked like a decision, a lever or a hand-lettered warning, and instead there was only brass, and steel, and the long, easy swing of the rod.",
+    "Then, by the foot of the dial shaft, she found the little plate. It had been fixed there with two screws, and the screws were newer than the plate. Behind it, in a space a finger wide, a single toothed wheel had been added to the train, its brass still bright where the rest had gone brown.",
+    "Nora knew enough to read it. It was a correction. Someone had cut a wheel to throw the hands back, tooth by tooth, and had cut it so exactly that the clock had lost not a second in fifty years, but only ever the same seven minutes, for ever.",
+    "“It’s not slow,” she said slowly. “It’s *set* slow.”",
+    "A boot scraped on the stairs. Tomas appeared at the top with a flask in each hand and the expression of a man who had followed a noise he had hoped was a gull.",
+    "“Ottoline said you’d gone up,” he said. “I brought tea. The key’s hers, you know. The one she had made. Nobody else is meant to be able to get in.”",
+    "“Why seven?”",
+    "“I told you. Ask the tide.” He handed her a flask and looked, a little unhappily, at the iron frame. “You’re not going to put it right, are you?”",
+    "“I haven’t decided what right is,” said Nora.",
+    "It was a better answer than she had meant to give. They drank their tea in the grey light, and the wheel went round, and neither of them said what each of them was thinking, which was that the man in the solicitor’s letter would be very glad to hear that the clock could be mended.",
+    "He came the next morning on the early ferry, which had run, by the tower, at its proper time. Piers Strand wore a coat that had never met weather. He walked through the shop as though the shelves were a line of people he intended to thank briefly and leave.",
+    "“It’s a charming place,” he said, and did not seem to see it. “My grandfather used to bring me here when I was small. I can’t tell you how glad I was when I heard. Naturally I want to preserve the character. A little modern lighting, a counter for coffee.”",
+    "“The clocks,” said Nora.",
+    "“Oh, the clocks can stay. They’ll be a talking point.” He smiled. “The tower is rather the sticking point. The council has been quite firm. A public clock that runs seven minutes behind the country is, I’m afraid, a liability. If it were put right, the sale could go through by Friday.”",
+    "He said it very kindly. That was the worst of it. Nora saw her grandmother’s shop with its bare counter and white-painted tools turned into a place for coffee, and she saw the island, with its hundred clocks, looking up at one tower that would read the wrong time for everybody.",
+    "She also saw, as she had not for years, the cold little flat in the city, and the term of unpaid bills lying like leaves on its mat. She was not a woman to pretend that a very large sum was nothing.",
+    "“I’ll look at it,” she said.",
+    "That was all. But she said it in a voice that Strand clearly took for yes, and Ottoline, who had been dusting the same carriage clock for twenty minutes by the window, put her cloth down and went out without a word.",
+    "By afternoon the news had gone around the island the way weather does, from door to door, without anyone seeming to carry it. Nobody called on her. Nobody was unkind. Mr Bell, outside the net sheds, nodded as she passed, and Dara Finn lifted a hand, and they were exactly as polite as they had been the day before.",
+    "It was the politeness that hurt. It was the courtesy of people who had decided to wait and see.",
+    "That evening she climbed the tower alone. The key turned easily. She stood a long time with a screwdriver in her hand and the little brass plate in front of her, in the grey light of a window that had begun, very slowly, to turn blue.",
+    "Then she took out the two screws, and lifted the wheel away, and set the hands to the proper time.",
+  ],
+} satisfies ChapterData;

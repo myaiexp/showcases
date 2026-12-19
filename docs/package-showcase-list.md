@@ -43,7 +43,7 @@ library, fewer for a narrow one).
 | 1 | anime.js ✅ showcases (12) | Timeline, stagger, draggable, layout, scroll, text and SVG modules compose into whole pieces, and the reference shows them one call at a time |
 | 2 | GSAP | Timelines, ScrollTrigger, Flip, SplitText and MorphSVG together make sequences no single docs page shows |
 | 3 | Three.js | Scenes, materials, post and interaction add up to worlds; reference cards show one class each |
-| 4 | Pretext | Text that reflows around moving shapes, editorial layouts, generative typography |
+| 4 | Pretext ✅ showcases (8) | Text that reflows around moving shapes, editorial layouts, generative typography. Eight pieces: broadsheet, messenger, calligram, spring type, pocket reader, groove, word breakout, locale lab |
 | 5 | Tone.js | Playable instruments and generative music with live visuals (a silent preview card) |
 | 6 | Paper.js ✅ showcases | Generative vector art, path boolean play, interactive drawing tools. Eight pieces: jigsaw, stained glass, papercut snowflake, Bézier studio, guilloché note, island atlas, neon workshop, transit map |
 | 7 | d3 | Explorable explanations: interactive data stories rather than one chart type each |

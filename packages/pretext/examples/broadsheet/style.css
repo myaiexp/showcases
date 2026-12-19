@@ -1,0 +1,236 @@
+[data-example='pretext/broadsheet'] {
+  display: flex;
+
+  .bs-root {
+    --bs-paper: #f2ebd9;
+    --bs-ink: #1d1a16;
+    --bs-faint: #7b7365;
+    --bs-accent: #9b2c1f;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgb(255 252 242 / 0.7), transparent 60%),
+      var(--bs-paper);
+    color: var(--bs-ink);
+    font-family: 'PxLora', Georgia, serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .bs-text,
+  .bs-figs {
+    position: absolute;
+    inset: 0;
+  }
+
+  .bs-figs {
+    pointer-events: none;
+  }
+
+  .bs-masthead,
+  .bs-dateline,
+  .bs-kicker,
+  .bs-rule,
+  .bs-dropcap,
+  .bs-jump,
+  .bs-colrule,
+  .bs-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+  }
+
+  .bs-masthead {
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .bs-dateline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 20px;
+    margin-top: 2px;
+    box-sizing: content-box;
+    border-top: 3px double var(--bs-ink);
+    border-bottom: 1px solid var(--bs-ink);
+    padding: 2px 0;
+    font: 600 9.5px/1 'PxInter', sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .bs-card .bs-dateline {
+    height: 14px;
+    font-size: 8.5px;
+    margin-top: 0;
+  }
+
+  .bs-narrow .bs-dl:nth-child(1),
+  .bs-narrow .bs-dl:nth-child(3),
+  .bs-narrow .bs-press {
+    display: none;
+  }
+
+  .bs-kicker {
+    font: 700 10px/1 'PxInter', sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bs-accent);
+    text-align: center;
+  }
+
+  .bs-line {
+    white-space: pre;
+    will-change: transform;
+  }
+
+  .bs-head {
+    color: var(--bs-ink);
+  }
+
+  .bs-by {
+    color: var(--bs-faint);
+  }
+
+  .bs-by.bs-name {
+    color: var(--bs-ink);
+  }
+
+  .bs-by.bs-chip {
+    box-sizing: border-box;
+    display: inline-block;
+    text-align: center;
+    padding: 2px 8px;
+    height: 16px;
+    line-height: 12px !important;
+    border: 1px solid var(--bs-accent);
+    border-radius: 9px;
+    color: var(--bs-accent);
+    letter-spacing: 0.4px;
+  }
+
+  .bs-rule {
+    height: 0;
+    border-top: 1px solid var(--bs-ink);
+  }
+
+  .bs-colrule {
+    width: 0;
+    border-left: 1px solid rgb(29 26 22 / 0.45);
+  }
+
+  .bs-dropcap {
+    color: var(--bs-accent);
+    white-space: nowrap;
+  }
+
+  .bs-body {
+    color: var(--bs-ink);
+  }
+
+  .bs-jump {
+    font: italic 600 10px/16px 'PxInter', sans-serif;
+    text-align: right;
+    color: var(--bs-accent);
+    letter-spacing: 0.04em;
+  }
+
+  .bs-folio {
+    position: absolute;
+    left: var(--bs-pad);
+    right: var(--bs-pad);
+    bottom: var(--bs-pad);
+    height: var(--bs-folio-h);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    border-top: 1px solid var(--bs-ink);
+    padding-top: 3px;
+    box-sizing: border-box;
+    font: 500 9px/1 'PxInter', sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bs-faint);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .bs-fig {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+    cursor: grab;
+    outline: none;
+    transition: filter 0.15s;
+  }
+
+  .bs-fig.bs-held {
+    cursor: grabbing;
+    filter: drop-shadow(0 6px 8px rgb(29 26 22 / 0.28));
+  }
+
+  .bs-fig:focus-visible {
+    outline: 1px dashed var(--bs-accent);
+    outline-offset: 2px;
+  }
+
+  .bs-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: var(--bs-ink);
+  }
+
+  .bs-caption {
+    height: 20px;
+    padding-top: 4px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--bs-faint);
+    line-height: 14px;
+  }
+
+  .bs-quote {
+    margin: 0;
+    background: var(--bs-paper);
+    border-top: 4px solid var(--bs-ink);
+    border-bottom: 4px solid var(--bs-ink);
+    box-sizing: border-box;
+  }
+
+  .bs-quote::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    border-top: 1px solid var(--bs-ink);
+  }
+
+  .bs-qline,
+  .bs-qwho {
+    position: absolute;
+    white-space: pre;
+    line-height: 25px;
+  }
+
+  .bs-qwho {
+    line-height: 14px;
+    letter-spacing: 1.4px;
+    color: var(--bs-accent);
+  }
+
+  [hidden] {
+    display: none;
+  }
+}

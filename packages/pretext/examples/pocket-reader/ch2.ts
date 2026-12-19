@@ -1,0 +1,35 @@
+// Chapter two of the story: the house of small springs
+import type { ChapterData } from "./types.ts";
+
+export default {
+  numeral: "TWO",
+  title: "The House of Small Springs",
+  paras: [
+    "M|ORNING CAME| in through the shop window at what the hall clock insisted was a quarter to eight. Nora lay under three quilts and tried to decide whether that was true, and then, for the first time in months, could not think why it mattered.",
+    "The envelope was on the kitchen table where she had left it. Inside, on a card the colour of weak tea, her grandmother had written in a hand as upright as a row of pins.",
+    "*One. Wind the long-case clock in the hall on Sundays, and not before. Two. Do not sell the clock in the tower. Three. Eat at the Anchor, whatever you think of the soup. Four. Read the ledger.*",
+    "There was no five. Nora turned the card over, in case the rest had slipped to the back, and found only a faint ring where a teacup had stood.",
+    "She walked through the house with the card in her hand like a visitor in a museum. The front room was the shop: a counter worn pale in two places where elbows had rested, a rack of watch faces staring up like the eyes of small fish, a dozen carriage clocks lined along a shelf.",
+    "Behind it lay the workshop. It was smaller than she remembered and a good deal cleaner. Every tool hung on its own nail, with its outline painted behind it in white, so that you could see at once what was missing.",
+    "Only one outline was empty. It was long and thin, with a hooked end, and the nail beneath it was bare.",
+    "The bench was set under the window, and on it lay a movement taken half apart, its wheels laid out in a careful row on a cloth, waiting. Nora knew it for a thing her grandmother had been called away from. She did not touch it.",
+    "“You’ll want to wind the Sunday one,” said a voice behind her, and she turned so fast she knocked the cloth.",
+    "It was the woman from the ferry, still in the red hat, standing in the doorway of the shop with a covered dish. “Ottoline Pyke,” she said. “I live four doors down and I have lived there longer than is decent. This is a pie. Don’t thank me, it’s a very ordinary pie.”",
+    "“I’m sorry, I didn’t hear the bell.”",
+    "“She took the bell down years ago. She said a bell on the door only teaches people to hurry.” Ottoline set the dish on the counter and looked about with open satisfaction. “It hasn’t changed. Hasn’t changed a hair. Have you found the ledger?”",
+    "“I haven’t begun looking.”",
+    "“Then begin,” said Ottoline. “It is the whole point of the house.”",
+    "It lay in the drawer under the counter, a fat book bound in green cloth gone soft as flannel at the corners. Nora carried it to the window light and opened it at random.",
+    "It was not accounts. Down the left of each page ran a column of names and dates, and beside each, in two small numbers, a time. *Dara Finn, 12 March. Due 6.40. Back 6.47.* *Joss Bell, 2 April. Due 5.10. Back 5.16.* *Old Mr Strand, 19 April. Due 7.00. Back 7.04.*",
+    "Page after page, year after year, in that upright hand, and later in a hand that wavered, the same two numbers, always a little apart.",
+    "“Back from what?” said Nora.",
+    "“From the water,” said Ottoline. “She wrote down every boat that went out, and when it was meant to be home, and when it was.” She lifted the cover from her pie. “Seventy years of it. Your grandfather began the book, you know. She only kept it going.”",
+    "Nora turned back to the beginning. The first entry was in a different ink, brown and flowing, and shorter than the rest.",
+    "*Aldous, A. Due 6.30. Back*",
+    "There was nothing after it. The line simply stopped at the word, with the rest of the space left white, as though the writer had been interrupted and had never come back to finish.",
+    "“He was lost the winter your mother was born,” Ottoline said quietly. “It was a bad one. I was a girl myself.” She cut the pie into four with the side of a knife and did not look up. “Your grandmother didn’t care to speak of it. She did something about it instead. Eat, now. You’ve a long day of being cold in front of you.”",
+    "The pie was ordinary and very good. Nora ate standing at the counter, with the ledger open beside the plate, and watched the dust turn over in the light.",
+    "When Ottoline had gone she went back to the workshop, and this time she looked at the empty outline for a long while. Then she went to find her coat. There was a tower on the harbour wall, and a key for it, she supposed, and a clock that had been given her for safekeeping.",
+    "She found the key on a hook by the back door, hanging beside a lamp. It was long and thin, with a hooked end, and it fitted the white outline exactly.",
+  ],
+} satisfies ChapterData;

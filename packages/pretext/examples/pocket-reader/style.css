@@ -1,0 +1,299 @@
+/* Pocket reader: a paginated story with themed pages, turn animation and a scrubber */
+[data-example="pretext/pocket-reader"] {
+  display: flex;
+
+  .pr-root {
+    --pr-page: #fbf8f0;
+    --pr-ink: #26231e;
+    --pr-faint: #8a8374;
+    --pr-rule: #d9d2c0;
+    --pr-accent: #8c3b2a;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: var(--pr-page);
+    color: var(--pr-ink);
+    font-family: "PxLora", Georgia, serif;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .pr-root[data-theme="sepia"] {
+    --pr-page: #f1e3c4;
+    --pr-ink: #3f2f1c;
+    --pr-faint: #8e7650;
+    --pr-rule: #d8c59b;
+    --pr-accent: #9a4a22;
+  }
+
+  .pr-root[data-theme="night"] {
+    --pr-page: #13161c;
+    --pr-ink: #c8cad0;
+    --pr-faint: #6b7280;
+    --pr-rule: #2a2f39;
+    --pr-accent: #d4a35a;
+  }
+
+  .pr-root:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--pr-accent);
+  }
+
+  .pr-stage {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  .pr-strip,
+  .pr-spread,
+  .pr-page,
+  .pr-text {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+
+  .pr-strip {
+    left: 0;
+    width: 100%;
+    will-change: transform;
+  }
+
+  /* A faint curve at the sheet's edges, and a gutter where two pages meet. */
+  .pr-spread::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.07),
+      transparent 16px,
+      transparent calc(100% - 16px),
+      rgb(0 0 0 / 0.07)
+    );
+  }
+
+  .pr-right::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 36px;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.09), transparent);
+    pointer-events: none;
+  }
+
+  .pr-ln,
+  .pr-cap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    white-space: pre;
+    font-kerning: normal;
+  }
+
+  .pr-cap,
+  .pr-kicker {
+    color: var(--pr-accent);
+  }
+
+  .pr-ornament {
+    color: var(--pr-faint);
+  }
+
+  .pr-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font:
+      500 11px/1 "PxInter",
+      system-ui,
+      sans-serif;
+    color: var(--pr-faint);
+    transition: opacity 0.3s;
+    z-index: 2;
+  }
+
+  .pr-off {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pr-top {
+    top: 0;
+    height: 30px;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+
+  .pr-bottom {
+    bottom: 0;
+    height: 46px;
+  }
+
+  .pr-book {
+    font:
+      italic 400 12.5px/1 "PxLora",
+      Georgia,
+      serif;
+    white-space: nowrap;
+  }
+
+  .pr-chap {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+
+  .pr-btn {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--pr-rule);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--pr-ink);
+    font-family: "PxLora", Georgia, serif;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .pr-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .pr-btn:focus-visible {
+    outline: 2px solid var(--pr-accent);
+    outline-offset: 1px;
+  }
+
+  .pr-sm {
+    font-size: 12px;
+  }
+
+  .pr-lg {
+    font-size: 18px;
+  }
+
+  .pr-theme {
+    background: linear-gradient(135deg, var(--pr-page) 50%, var(--pr-ink) 50%);
+  }
+
+  .pr-scrub {
+    position: relative;
+    flex: 1;
+    min-width: 48px;
+    height: 24px;
+  }
+
+  .pr-range {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .pr-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--pr-accent) var(--pr-fill, 0%),
+      var(--pr-rule) var(--pr-fill, 0%)
+    );
+  }
+
+  .pr-range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--pr-accent) var(--pr-fill, 0%),
+      var(--pr-rule) var(--pr-fill, 0%)
+    );
+  }
+
+  .pr-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5.5px;
+    border: 2px solid var(--pr-page);
+    border-radius: 50%;
+    background: var(--pr-accent);
+  }
+
+  .pr-range::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--pr-page);
+    border-radius: 50%;
+    background: var(--pr-accent);
+  }
+
+  .pr-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pr-ticks i {
+    position: absolute;
+    top: 50%;
+    left: calc(7px + (100% - 14px) * var(--f));
+    width: 2px;
+    height: 11px;
+    margin: -5.5px 0 0 -1px;
+    border-radius: 1px;
+    background: var(--pr-faint);
+    opacity: 0.7;
+  }
+
+  .pr-count {
+    flex: none;
+    min-width: 58px;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .pr-tiny {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7px;
+    text-align: center;
+    font:
+      600 10px/1 "PxInter",
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.08em;
+    color: var(--pr-faint);
+    font-variant-numeric: tabular-nums;
+  }
+}

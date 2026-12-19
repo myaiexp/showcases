@@ -1,0 +1,36 @@
+// Chapter four of the story: what the tide keeps
+import type { ChapterData } from "./types.ts";
+
+export default {
+  numeral: "FOUR",
+  title: "What the Tide Keeps",
+  paras: [
+    "T|HE ISLAND| noticed by breakfast. The ferry went at the proper time and, for the first time anyone could remember, left two women standing on the quay who had been told it would wait. The baker’s bread came out of the oven seven minutes before the baker’s wife was ready for it.",
+    "At the Anchor the soup was on at seven, which is to say it was on seven minutes before anybody turned up, and went tepid on the stove, and the landlady stood with her ladle and her arms folded and said to the room at large that it was a very fine thing to be made early for.",
+    "Nobody said a word to Nora. That was the island’s way. They said it instead to their clocks, in the doorways of their kitchens, by looking at the one in the room and then at the tower through the window, and going very quiet.",
+    "She told herself it was only a clock. She told herself this was how most places were: a little exactly right, and nobody the better. She walked down to the harbour and sat on a bollard in her grandmother’s coat and watched the weather build.",
+    "It came in from the west in a long bruise. By the time the lamps were lit the wind had taken hold of the rigging and begun to play it, and the little boats tugged at their lines in the basin like dogs.",
+    "“Seven o’clock horn,” Tomas said, coming up the wall with his collar turned high. “Then the boom goes up and the harbour’s shut. We don’t open it for anybody. That’s been the rule since before you were born.”",
+    "“Since my grandfather.”",
+    "“Since your grandfather.” He did not look at her. “The chain takes four minutes to run across the mouth, and once it’s across, no boat in the world will get over it in a sea like this. The horn is off the tower, so the tower is the law.”",
+    "Nora looked up at the clock, which said twenty past six. She looked at her phone. It said twenty past six. They agreed, and the agreement looked like something terrible, a thing she had caused and was now being made to hold.",
+    "“Is everyone in?”",
+    "“Everyone sensible.”",
+    "They ate at the Anchor because nobody could think what else to do. The shutters knocked. Halfway through the soup the door crashed open and Dara Finn came in with the weather on her coat and a face the colour of tallow.",
+    "“It’s Joss,” she said. “He took the pots out past the mole this afternoon. He should have been back at half past. He’s not on the quay, and I can’t get him on the radio.”",
+    "“He’ll be sheltering,” someone said, without conviction. “Under the Skerry.”",
+    "“He’ll be coming in,” said Tomas. He had already stood up. “He’ll come in late and he’ll come in fast and he’ll count on the seven.” He stopped, and Nora felt the room turn to look at her, slowly, all of it at once, the way a field of grass turns in a wind.",
+    "It was twelve minutes to seven.",
+    "“The seven,” she said. “The extra seven. Is that what it’s for?”",
+    "Nobody answered. It was Ottoline, in her red hat at the corner table, who put down her spoon and said, “Go up, girl. Take the key. You know the one.”",
+    "Nora ran. She had not run since school and had not known she still could. The wind shoved her along the wall and the rain went in at her collar. The tower door was open, which meant that someone had known, and the ninety-one steps took no time at all because she took them three at a time.",
+    "The movement was going round with its terrible patience. Under the dial the hands read two minutes to seven. Two minutes. Then the hooked key fitted, as it was always meant to, onto the square of the setting shaft, and she turned it, and the whole great face of the clock began to run backwards.",
+    "It was harder than it looked. The shaft fought her. She braced her boot on the frame and leaned with her entire weight, as one leans against a gate to keep a bull in, and counted the minutes off on the great dial as it slid.",
+    "*Seven to seven,* she said, through her teeth. *Six to. Five to.* The glass above her door rattled in the gale, and below her, down the long throat of the stairs, she could hear the town come out on the wall.",
+    "At seven minutes back she let go. The hands trembled and settled. The horn, which had been about to sound, did not.",
+    "Out in the dark, beyond the mole, a small lamp rose on a wave, and fell, and rose again.",
+    "She never remembered how long she stood there. It could not have been more than a few minutes. She heard Dara’s voice, very faint, and then a great ragged cheer, and the grinding of an engine put hard astern against the surge, and knew, without seeing any of it, that a boat had come in over the open mouth of the harbour and had touched the stone.",
+    "Then the horn sounded, enormous, over the roofs and the water, and she listened to the chain running across behind him with the sound of a long iron thought.",
+    "It was seven o’clock by the tower. By every other clock in the world it was seven minutes past.",
+  ],
+} satisfies ChapterData;

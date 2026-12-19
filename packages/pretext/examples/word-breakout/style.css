@@ -1,0 +1,55 @@
+/* Word Breakout: the dark arcade field and its slim HUD */
+[data-example='pretext/word-breakout'] {
+  .wb-root {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    outline: none;
+    background: #14110f;
+    color: #f1e8d8;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  .wb-hud {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 34px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 600 11px/1 'PxInter', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: rgba(241, 232, 216, 0.8);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .wb-balls {
+    color: #ff7a45;
+    letter-spacing: 1px;
+    margin-right: auto;
+  }
+  button {
+    pointer-events: auto;
+    font: inherit;
+    color: #f1e8d8;
+    background: none;
+    border: 1px solid rgba(241, 232, 216, 0.3);
+    border-radius: 3px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  button:hover,
+  button:focus-visible {
+    border-color: #ff7a45;
+    color: #ff7a45;
+  }
+}
