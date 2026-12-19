@@ -218,6 +218,8 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   transition under the root. Data comes from `shared/data.ts` (the docs' RIAA and volcano files, world-atlas) and
   `shared/api.ts` (the docs' API index as a tree); `test/d3-offline.test.ts` fails any URL. Cards drive drag, zoom and
   brush with their own API or `stage.ghost()`, whose drags queue page-wide; `test/d3-citations.test.ts` checks tags.
+  Showcases pass `{ fill: true }` (root fills the mount element, lay out in `stage.onResize`) and load fonts through
+  `shared/fonts.ts`; pure models live beside them with a `test/d3-<slug>.test.ts`.
 - CesiumJS: build on `packages/cesium/shared/stage.ts` (`createStage`; traps in `shared/traps.md`):
   `stage.own(new CesiumWidget(stage.container, { baseLayer: naturalEarth(), creditContainer: stage.credits, … }))`,
   which frees the WebGL context `destroy()` keeps. `scripts/vite/cesium-assets.ts` serves Cesium's Workers/Assets at

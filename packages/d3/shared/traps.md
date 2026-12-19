@@ -102,3 +102,16 @@ Found while building this gallery. Add to it when you hit a new one.
 - One shared `Transition` passed to `.transition(t)` on selections of different element types fails
   to type-check: give each selection its own `.transition().duration(…)`, or make `t` with
   `d3.transition()` as above.
+
+## Showcases (fill mode)
+
+- Showcases call `createStage(el, ctx, setup, { fill: true })`: the root fills the mount element
+  (absolute, inset 0), `stage.width`/`stage.height` follow its resizes, `bar` is null and there is
+  no card replay. Lay out from the current size in one function and register it with
+  `stage.onResize(fn)`. Canvases from `stage.canvas()` are resized (and so cleared) before the
+  `onResize` functions run: redraw in them.
+- The faces in `shared/fonts.ts` exist only once `loadFonts()` has run: call `void loadFonts()` in
+  setup before styling text with `SANS`/`SERIF`, and await it before measuring text.
+- d3-drag and d3-zoom handle touch themselves, but the browser still scrolls or zooms the page
+  over the element unless it has `touch-action: none`. Phones have no hover: a hover readout
+  also answers a tap.
