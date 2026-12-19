@@ -1,0 +1,190 @@
+/* Tile showroom: the perspective floor, the lamp layers and the overlay controls */
+[data-example='css-doodle/tile-showroom'] {
+  .cd-show {
+    background: #0d0a09;
+    color: #f3ece0;
+    --lx: 50%;
+    --ly: 70%;
+    --lamp: #fff1c9;
+  }
+  .sr-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .sr-floor {
+    position: absolute;
+    transform-origin: 50% 50%;
+    background: var(--grout);
+  }
+  .sr-tiles {
+    cursor: pointer;
+  }
+  .sr-dim,
+  .sr-glow,
+  .sr-fog,
+  .sr-caption,
+  .sr-hint {
+    position: absolute;
+    pointer-events: none;
+  }
+  .sr-dim {
+    inset: 0;
+    background: radial-gradient(
+      ellipse 36% 30% at var(--lx) var(--ly),
+      rgb(9 7 6 / 0) 0%,
+      rgb(9 7 6 / 0.3) 55%,
+      rgb(9 7 6 / 0.62) 100%
+    );
+  }
+  .sr-glow {
+    inset: 0;
+    mix-blend-mode: soft-light;
+    background:
+      radial-gradient(
+        ellipse 17% 10% at var(--lx) var(--ly),
+        color-mix(in srgb, var(--lamp) 95%, transparent),
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 34% 22% at var(--lx) var(--ly),
+        color-mix(in srgb, var(--lamp) 55%, transparent),
+        transparent 100%
+      );
+  }
+  .sr-fog {
+    inset: 0 0 auto;
+    height: calc(var(--horizon, 20%) + 34%);
+    background: linear-gradient(
+      #0d0a09 0,
+      #0d0a09 calc(var(--horizon, 20%) + 2px),
+      rgb(13 10 9 / 0.8) calc(var(--horizon, 20%) + 6%),
+      rgb(13 10 9 / 0.4) calc(var(--horizon, 20%) + 16%),
+      rgb(13 10 9 / 0) 100%
+    );
+  }
+  .sr-caption {
+    left: 16px;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--font);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+    b {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+    span {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--lamp) 80%, #8a7f6f);
+    }
+  }
+  .sr-hint {
+    right: 16px;
+    top: 16px;
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(243 236 224 / 0.6);
+  }
+  .sr-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+    > * {
+      pointer-events: auto;
+    }
+  }
+  .sr-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    padding: 10px 12px;
+    max-width: 100%;
+    border-radius: 14px;
+    background: rgb(16 12 10 / 0.86);
+    border: 1px solid rgb(243 236 224 / 0.14);
+  }
+  .sr-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .sr-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(243 236 224 / 0.55);
+    min-width: 46px;
+  }
+  .sr-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 20px;
+    border: 1px solid rgb(243 236 224 / 0.22);
+    background: rgb(243 236 224 / 0.06);
+    color: inherit;
+    font: 500 13px var(--font);
+    cursor: pointer;
+    &[aria-pressed='true'] {
+      background: #f3ece0;
+      color: #1a1410;
+      border-color: #f3ece0;
+    }
+  }
+  .sr-dots {
+    width: 22px;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--a) 0 34%, var(--b) 0 67%, var(--c) 0);
+    outline: 1px solid rgb(0 0 0 / 0.25);
+  }
+  .sr-range {
+    width: 150px;
+    height: 40px;
+    accent-color: #e0bf6c;
+  }
+  .sr-toggle {
+    display: none;
+    background: rgb(16 12 10 / 0.86);
+  }
+  .sr-narrow {
+    .sr-toggle {
+      display: inline-flex;
+    }
+    .sr-panel {
+      display: none;
+      width: 100%;
+      box-sizing: border-box;
+      max-height: 55%;
+      overflow: auto;
+    }
+    &.sr-open .sr-panel {
+      display: flex;
+    }
+    .sr-hint {
+      top: 66px;
+      left: 16px;
+      right: auto;
+    }
+    .sr-range {
+      width: 120px;
+    }
+  }
+}

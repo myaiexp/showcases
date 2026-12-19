@@ -1,0 +1,241 @@
+/* Pottery wheel: the bench, the drawing sheet, the chips and the kiln button, nested under this example */
+[data-example='css-doodle/pottery-wheel'] {
+  .cd-show {
+    --ink: #35241b;
+    --paper: #f0e6d2;
+    --clay: #c9825a;
+    --fire: #b8532f;
+    background: #231913;
+    color: var(--ink);
+  }
+  .pw-pot {
+    position: absolute;
+    inset: 0 0 0 var(--panel);
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, #8c6a4a 0%, #51392a 42%, #241a14 85%);
+    overflow: hidden;
+  }
+  .cd-show[data-layout='tall'] .pw-pot {
+    inset: 0 0 auto 0;
+    height: var(--poth);
+  }
+  .pw-ghost {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke: #ffd9a6;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+    opacity: 0;
+    transition: opacity 0.25s;
+    &.on {
+      opacity: 0.9;
+    }
+  }
+  .pw-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 52%, rgba(255, 168, 70, 0.9), rgba(255, 90, 24, 0.38) 45%, transparent 78%);
+    opacity: 0;
+    transition: opacity 1.9s ease-out;
+    &.hot {
+      opacity: 1;
+      transition: none;
+    }
+  }
+  .pw-tag {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    right: 14px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(240, 230, 210, 0.62);
+    pointer-events: none;
+  }
+  .pw-panel {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 14px 14px;
+    background:
+      linear-gradient(rgba(53, 36, 27, 0.07) 1px, transparent 1px) 0 0 / 100% 24px,
+      var(--paper);
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.45);
+    z-index: 2;
+  }
+  .cd-show[data-layout='tall'] .pw-panel {
+    inset: var(--poth) 0 0 0;
+    width: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 178px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 10px 12px 12px;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
+  }
+  .cd-show[data-mode='card'] .pw-panel {
+    padding: 6px;
+  }
+  .pw-head {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    b {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fire);
+    }
+    span {
+      font-size: 12px;
+      line-height: 1.4;
+      color: rgba(53, 36, 27, 0.75);
+    }
+  }
+  .cd-show[data-layout='tall'] .pw-head {
+    display: none;
+  }
+  .pw-sheet {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+  .pw-editor {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: ew-resize;
+    overflow: visible;
+  }
+  .pw-rail {
+    stroke: rgba(53, 36, 27, 0.2);
+    stroke-dasharray: 2 4;
+  }
+  .pw-axis {
+    stroke: rgba(53, 36, 27, 0.45);
+    stroke-dasharray: 8 4 2 4;
+  }
+  .pw-tick {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    fill: rgba(53, 36, 27, 0.55);
+  }
+  .pw-section {
+    fill: var(--clay);
+    fill-opacity: 0.85;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+  .pw-outer {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .pw-handle {
+    pointer-events: none;
+    outline: none;
+  }
+  .pw-halo {
+    fill: rgba(184, 83, 47, 0);
+    transition: fill 0.15s;
+  }
+  .pw-knob {
+    fill: var(--paper);
+    stroke: var(--fire);
+    stroke-width: 3;
+  }
+  .pw-handle.on .pw-halo,
+  .pw-handle:focus-visible .pw-halo {
+    fill: rgba(184, 83, 47, 0.28);
+  }
+  .pw-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+  .pw-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .pw-cap {
+    grid-column: 1 / -1;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(53, 36, 27, 0.6);
+  }
+  .pw-chip,
+  .pw-fire {
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font: 600 13px/1 var(--font);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .pw-chip {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid rgba(53, 36, 27, 0.3);
+    &[aria-pressed='true'] {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+  }
+  .pw-glaze::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  }
+  .pw-fire {
+    min-height: 46px;
+    border: 0;
+    background: var(--fire);
+    color: var(--paper);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    &[aria-pressed='true'] {
+      background: #7a2f17;
+    }
+  }
+  .pw-chip:focus-visible,
+  .pw-fire:focus-visible {
+    outline: 2px solid var(--fire);
+    outline-offset: 2px;
+  }
+  .cd-show[data-short='true'] .pw-forms {
+    display: none;
+  }
+  @media (max-width: 480px) {
+    .pw-chip,
+    .pw-fire {
+      font-size: 12px;
+      padding: 0 6px;
+    }
+  }
+}

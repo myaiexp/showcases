@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-08T22:53:01.331Z",
+  "fetched": "2026-12-19T13:29:43.981Z",
   "sources": [
     {
       "kind": "git",
@@ -142,7 +142,7 @@
   "files": {
     "pages/css-doodle-com.md": {
       "url": "https://css-doodle.com/",
-      "sha256": "68bbeb3cb4c8fa513f241eb459b507b0898abd7c1fe97cc6827e2fe5f792dd59"
+      "sha256": "d9f9900a24773c270ae421719e4ec338bfc25e5dc8904e77a8c57801ce0a22c3"
     },
     "pages/css-doodle-com/addons.md": {
       "url": "https://css-doodle.com/addons",
@@ -502,7 +502,7 @@
     },
     "pages/css-doodle-com/reference/property-size.md": {
       "url": "https://css-doodle.com/reference/property-size",
-      "sha256": "8dd9ad460112e2a1b97848a6bdabe87aeb37c7c8ed525436bfd4a055d82e2116"
+      "sha256": "176843cd0452d10b2519290954a20c6bf6e67f1180bb9ce07398a31aa8ba76c6"
     },
     "pages/css-doodle-com/reference/property-use.md": {
       "url": "https://css-doodle.com/reference/property-use",

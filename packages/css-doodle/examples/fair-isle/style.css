@@ -1,0 +1,192 @@
+/* Fair Isle: the swatch board, chart paper and control panel, nested under the example */
+[data-example='css-doodle/fair-isle'] {
+  .fi-root {
+    background: radial-gradient(120% 90% at 30% 20%, #2c211b, #17110e);
+    color: #efe6d0;
+  }
+  .fi-board {
+    position: absolute;
+    background: #2a1f19;
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 1px rgba(255, 240, 210, 0.08),
+      0 14px 34px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .fi-swatch {
+    display: block;
+  }
+  .fi-paper {
+    position: relative;
+    padding: 8px;
+    background: #efe6d0;
+    border-radius: 3px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    width: fit-content;
+    flex: none;
+  }
+  .fi-chart {
+    position: relative;
+    background: #d9cdb2;
+    overflow: hidden;
+  }
+  [data-mode='card'] > .fi-paper {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    padding: 5px;
+  }
+  .fi-panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: safe center;
+    overflow: auto;
+  }
+  .fi-head h2 {
+    margin: 0 0 4px;
+    font: 600 30px/1 Georgia, 'Iowan Old Style', serif;
+    letter-spacing: 0.01em;
+    color: #f4ead2;
+  }
+  .fi-head p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #bfb190;
+  }
+  [data-blurb='false'] .fi-head p {
+    display: none;
+  }
+  .fi-chart-host {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .fi-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fi-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .fi-cap {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a79a7b;
+  }
+  .fi-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fi-chip {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid rgba(239, 230, 208, 0.28);
+    border-radius: 20px;
+    background: rgba(239, 230, 208, 0.06);
+    color: #efe6d0;
+    font: 500 13px var(--font);
+    text-transform: capitalize;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .fi-chip:hover {
+    background: rgba(239, 230, 208, 0.14);
+  }
+  .fi-chip[aria-pressed='true'] {
+    background: #efe6d0;
+    color: #2a1d17;
+    border-color: #efe6d0;
+  }
+  .fi-yarn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(239, 230, 208, 0.3);
+    background: linear-gradient(135deg, var(--g) 0 50%, var(--m) 50% 100%);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .fi-yarn[aria-pressed='true'] {
+    border-color: #efe6d0;
+    box-shadow: 0 0 0 2px #17110e, 0 0 0 4px #efe6d0;
+  }
+  .fi-chip:focus-visible,
+  .fi-yarn:focus-visible {
+    outline: 2px solid #f0b55a;
+    outline-offset: 2px;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-panel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'chart head' 'chart motif' 'chart edit' 'yarn yarn';
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 12px;
+    row-gap: 6px;
+    align-content: start;
+    justify-content: stretch;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-head {
+    grid-area: head;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-head h2 {
+    font-size: 22px;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-head p,
+  :is([data-mode='tall'], [data-compact='true']) .fi-cap {
+    display: none;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-chart-host {
+    grid-area: chart;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-tools {
+    display: contents;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-motifs {
+    grid-area: motif;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-edit {
+    grid-area: edit;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-yarns {
+    grid-area: yarn;
+    align-self: start;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-group {
+    display: contents;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-line {
+    gap: 4px;
+    flex-wrap: nowrap;
+    align-self: start;
+    min-width: 0;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-chip {
+    padding: 0 2px;
+    font-size: 12px;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-yarns {
+    gap: 8px;
+  }
+  :is([data-mode='tall'], [data-compact='true']) .fi-swap {
+    flex: 1 1 0;
+    margin-left: 4px;
+  }
+  [data-compact='true'] .fi-panel {
+    align-content: center;
+  }
+}

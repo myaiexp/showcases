@@ -40,4 +40,6 @@ export default definePackage({
     'Events',
     'Addons',
   ],
+  // Showcases in the order of docs/plans/2026-12-19-css-doodle-showcases-design.md.
+  lead: ['pottery-wheel', 'tile-showroom', 'fair-isle', 'northern-lights'],
 });

@@ -1,0 +1,67 @@
+/* Northern lights: tree bands, reflection and overlay controls under this example's selector */
+[data-example='css-doodle/northern-lights'] {
+  .cd-show {
+    background: #03070f;
+    cursor: crosshair;
+  }
+  .nl-trees {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .nl-trees css-doodle {
+    pointer-events: none;
+  }
+  .nl-mirror {
+    transform: scaleY(-1);
+    opacity: 0.4;
+    filter: blur(1.2px);
+    mask-image: linear-gradient(to bottom, transparent, #000 70%);
+  }
+  .nl-hint {
+    position: absolute;
+    z-index: 3;
+    top: 14px;
+    left: 18px;
+    margin: 0;
+    max-width: calc(100% - 36px);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: rgba(200, 235, 225, 0.6);
+    pointer-events: none;
+  }
+  .nl-bar {
+    position: absolute;
+    z-index: 3;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+  }
+  .nl-chip {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid rgba(160, 230, 210, 0.3);
+    border-radius: 999px;
+    background: rgba(4, 14, 22, 0.55);
+    backdrop-filter: blur(6px);
+    color: #cfeee4;
+    font: 500 0.85rem var(--font);
+    cursor: pointer;
+  }
+  .nl-chip[aria-pressed='true'] {
+    background: rgba(90, 240, 170, 0.22);
+    border-color: rgba(120, 255, 190, 0.8);
+    color: #f2fffa;
+  }
+  .nl-plant {
+    border-style: dashed;
+  }
+}

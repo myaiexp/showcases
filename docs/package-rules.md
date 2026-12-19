@@ -123,6 +123,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
 - css-doodle: build on `packages/css-doodle/shared/stage.ts` (`createStage`, trap list): `stage.doodle(code)` frames a
   `<css-doodle>` (code says `@grid: N / 100%`, not the docs' `60vmin`) with a live editor in full views; cards stay alive
   with `reroll` or `variants`. Addons are imported from `@css-doodle/addons/<name>` so `@use` never hits a CDN.
+  Showcases use `shared/showcase-stage.ts` instead (`createShowcaseStage`: a root filling the mount element, layered
+  doodles, `stage.ghost` for cards); `test/css-doodle-showcases.test.ts` guards them. caxi needs SwiftShader for
+  `@scene`/`@pattern`/`@shaders` (`CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'`).
 - TanStack Charts: build on `packages/tanstack-charts/shared/stage.ts` (`createStage`, trap list) and mount with
   `stage.own(mountChart(stage.box, …))`; the box's currentColor and `--ts-chart-N` tokens are the dark theme. A fixed
   scale domain needs an instance (`scaleLinear().domain(…)`): factories and a `domain` key re-infer it. Cards fake input
