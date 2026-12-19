@@ -1,0 +1,160 @@
+/* Why We Have Seasons: styles, all nested under this example's own selector */
+[data-example='d3/daylight'] {
+  --dl-gold: #ffc857;
+  --dl-coral: #ff7a59;
+  --dl-line: rgba(255, 255, 255, 0.12);
+  font-family: Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  hyphens: none;
+  word-spacing: normal;
+
+  .d3-stage {
+    background: var(--bg-surface);
+    color: var(--fg-1);
+    overflow: hidden;
+    outline: none;
+  }
+  .d3-stage:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(255, 200, 87, 0.5);
+  }
+  .dl-globe {
+    position: absolute;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    cursor: grab;
+  }
+  .dl-globe:active {
+    cursor: grabbing;
+  }
+
+  .dl-plots {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+  }
+  .dl-heat {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+  }
+  .dl-plot-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    overflow: visible;
+    font-size: 9.5px;
+    color: var(--fg-3);
+    pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+    .hit {
+      fill: transparent;
+      pointer-events: all;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .frame {
+      fill: none;
+      stroke: var(--dl-line);
+    }
+    .axis .domain {
+      stroke: none;
+    }
+    .axis line {
+      stroke: var(--fg-3);
+    }
+    .axis text,
+    .tick,
+    .ttl {
+      fill: var(--fg-2);
+      font-size: 9.5px;
+    }
+    .ttl {
+      fill: var(--fg-1);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .refs line {
+      stroke: rgba(255, 255, 255, 0.28);
+      stroke-dasharray: 2 3;
+    }
+    .refs text {
+      fill: rgba(255, 255, 255, 0.78);
+      stroke: rgba(5, 10, 25, 0.75);
+      stroke-width: 3px;
+      paint-order: stroke;
+      font-size: 9px;
+    }
+    .lat {
+      stroke: var(--dl-coral);
+      stroke-width: 1.2;
+      stroke-dasharray: 4 3;
+    }
+    .date {
+      stroke: #ffffff;
+      stroke-opacity: 0.85;
+      stroke-width: 1.2;
+    }
+    .dot {
+      fill: var(--dl-coral);
+      stroke: #fff;
+      stroke-width: 1.8;
+    }
+    .curve .line {
+      fill: none;
+      stroke: var(--dl-gold);
+      stroke-width: 1.8;
+    }
+    .curve .half {
+      stroke: var(--dl-line);
+      stroke-dasharray: 3 3;
+    }
+    .curve .frame {
+      fill: rgba(255, 255, 255, 0.03);
+    }
+  }
+
+  .dl-strip {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    pointer-events: none;
+    .dl-t {
+      font-family: Lora, Georgia, serif;
+      font-variant-numeric: normal; /* Lora's tabular figures widen its space */
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--fg-1);
+      white-space: nowrap;
+    }
+    .dl-c {
+      font-size: 11px;
+      color: var(--dl-gold);
+      white-space: nowrap;
+    }
+    &.wide {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 0;
+      .dl-t {
+        font-size: 21px;
+        line-height: 1.15;
+      }
+      .dl-c {
+        font-size: 12px;
+      }
+    }
+  }
+}

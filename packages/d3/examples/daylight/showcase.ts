@@ -1,0 +1,46 @@
+// d3 showcase: Why We Have Seasons
+import { defineShowcase } from '@/types.ts';
+
+export default defineShowcase({
+  title: 'Why We Have Seasons',
+  summary:
+    'An orthographic globe lit by a sun computed from the date and the hour: night is a geoCircle around the antisolar point, with three twilight rings softening the terminator. Drag to turn the globe and tap to drop a pin; beside it a heat map of day length over latitude and date, the pin\u2019s own curve and the current date show why the sun stays up so long in June at 62\u00b0N, and why it barely changes at the equator.',
+  tags: [
+    'geoOrthographic',
+    'geoCircle',
+    'geoPath',
+    'geoGraticule10',
+    'geoDistance',
+    'projection.invert',
+    'projection.rotate',
+    'drag',
+    'scaleSequential',
+    'scaleUtc',
+    'scaleLinear',
+    'interpolateRgbBasis',
+    'axisBottom',
+    'axisLeft',
+    'line',
+    'timer',
+    'utcFormat',
+    'format',
+  ],
+  docs: [
+    'repo/docs/d3-geo/projection.md',
+    'repo/docs/d3-geo/azimuthal.md',
+    'repo/docs/d3-geo/shape.md',
+    'repo/docs/d3-geo/path.md',
+    'repo/docs/d3-geo/math.md',
+    'repo/docs/d3-drag.md',
+    'repo/docs/d3-scale/sequential.md',
+    'repo/docs/d3-scale/linear.md',
+    'repo/docs/d3-scale/time.md',
+    'repo/docs/d3-interpolate/color.md',
+    'repo/docs/d3-axis.md',
+    'repo/docs/d3-shape/line.md',
+    'repo/docs/d3-timer.md',
+    'repo/docs/d3-time-format.md',
+    'repo/docs/d3-format.md',
+  ],
+  added: '2026-12-19',
+});
