@@ -58,3 +58,23 @@ newest last, with the version it applies to.
   only. Set spaces up with `resize: true` and lay out in the player's `start` and `resize` from
   `space.width`/`space.height`/`space.innerBound`. In the full view the root is focusable (focused on
   pointerdown) and has `touch-action: none`: put key listeners on `stage.root`, never `document`.
+- **`form.ctx` is undefined until the space has made its canvas** (1.0.3). A painter that keeps `form.ctx` from
+  mount time throws on its first frame: read it in `start`/`animate`, or create the painter in `start`.
+- **`Line.intersectLineWithRay2D` ignores the ray's direction** (1.0.3); it tests only the segment's bounding box.
+  Drop hits behind the origin yourself. `Line.intersectRay2D` intersects two infinite lines.
+- **`Create.sampling` wants a real `Bound`** (1.0.3): a plain `Group` of two corners throws "PoissonDisk bound must
+  have a finite position and size"; use `Bound.fromGroup(...)`. `Delaunay.voronoi()` needs `delaunay()` first.
+- **Costs to keep out of per-item loops** (1.0.3, measured in node): `Path.intersect` of two small convex polygons
+  ~0.5 ms; Voronoi over 70 sites ~15–20 ms; a 2400-site Delaunay + Voronoi relaxation step ~40–60 ms CPU, so a big
+  stipple relaxes over several frames and stops once settled.
+- **A plain-density Lloyd relaxation under-darkens** (1.0.3, Voronoi + `Polygon.centroid` weighted by area × density):
+  dot density settles near the square root of the density. Weight by density squared for a stipple.
+- **`Group.reflect2D` takes a line and no anchor; `rotate2D` and `scale` anchor on the first point by default**
+  (1.0.3): pass the anchor explicitly. `Num.seed` takes a string (a number throws).
+- **Physics `World` forces are accelerations, cleared after each `update`** (1.0.3): wind needs `addForce` every
+  frame. Setting `Particle.lock = false` zeroes its velocity, so read `changed` first and `hit` to fling.
+- **`SVGSpace.refresh(false)` keeps the last non-empty frame** (1.0.3), so an `animate` that draws nothing costs
+  nothing once a drawing is finished. `strokeOnly(c, w, join, cap)` takes the join before the cap.
+- **The offline test reads any `.load(` call as a loader** — `document.fonts.load(...)` fails it; wait on
+  `document.fonts.ready` instead.
+
