@@ -44,7 +44,7 @@ const FACES: Face[] = [
   { family: SERIF, url: lora700Ext, weight: '700', range: LATIN_EXT },
 ];
 
-let loading: Promise<void> | null = null;
+let loaded: Promise<void> | null = null;
 
 /**
  * Adds every face to document.fonts before loading it (Safari keeps fallback widths otherwise),
@@ -52,7 +52,7 @@ let loading: Promise<void> | null = null;
  * text in these families while they were still the fallback font.
  */
 export function loadFonts(): Promise<void> {
-  loading ??= Promise.all(
+  loaded ??= Promise.all(
     FACES.map((f) => {
       const face = new FontFace(f.family, `url(${f.url})`, {
         weight: f.weight,
@@ -60,8 +60,19 @@ export function loadFonts(): Promise<void> {
         unicodeRange: f.range,
       });
       document.fonts.add(face);
-      return face.load();
+      // A face that fails to load leaves the CSS fallback in its place; the others still count.
+      return face.load().then(
+        () => true,
+        (err: unknown) => {
+          console.warn(`pretext fonts: ${f.family} ${f.weight} failed to load`, err);
+          return false;
+        },
+      );
     }),
-  ).then(() => clearCache());
-  return loading;
+  ).then((ok) => {
+    clearCache();
+    // Not cached when a face failed, so the next mount tries again.
+    if (ok.includes(false)) loaded = null;
+  });
+  return loaded;
 }
