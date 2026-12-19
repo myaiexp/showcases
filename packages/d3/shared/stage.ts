@@ -3,7 +3,7 @@ import * as d3 from 'd3';
 import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { Cleanup, MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';
-import { createFillFrame } from './fill.ts';
+import { createFillFrame } from '@/stage/fill.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 import './stage.css';
 
@@ -12,7 +12,7 @@ import './stage.css';
  * `stage.width` × `stage.height` and appends it to `stage.root`. This file only sizes the box,
  * runs timers, repeats card loops and stops what D3 started. Traps found while building the
  * gallery are in ./traps.md: read it before adding an example. Showcases pass `fill: true`: the
- * root fills the whole mount element and follows its resizes (see ./fill.ts).
+ * root fills the whole mount element and follows its resizes (see src/stage/fill.ts).
  */
 
 /** Anything D3 hands back that keeps running until stopped: timers, intervals, simulations. */

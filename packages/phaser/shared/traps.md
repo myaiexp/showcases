@@ -25,6 +25,28 @@ docs claims that differ from the installed version. One entry each; add yours.
   fast target when the frame rate drops (SwiftShader checks, a busy gallery page): keep lerp ≥ 0.2
   where the target must stay in view.
 
+## Showcases (fill mode)
+
+- **`createStage(el, ctx, { fill: true })`** fills the whole mount element and follows its resizes
+  (`src/stage/fill.ts`). The game size is the box × `stage.res` (1 in a card, up to 2 in the full
+  view) with `scale.mode: NONE` and `zoom: 1 / res`, so the canvas has device pixels and a CSS
+  size of the box; the stage calls `game.scale.resize` on every box resize and scenes hear the
+  scale `resize` event. No caption, hint or bar: a game draws its HUD in a parallel HUD scene.
+- **Work in CSS pixels through `shared/game/view.ts`:** `screenOf(scene)` gives the box and `res`;
+  `fitCamera` fits a world rectangle; `hudCamera` makes a HUD scene's camera count CSS pixels;
+  `onResize` is the way to listen (removed on scene shutdown). `pointer.x` is in game pixels:
+  `pointerCss` divides by `res`; `pointer.worldX` is already world units.
+- **Text through `label()`** (`shared/game/text.ts`): Inter at `resolution: res`, sharp under the
+  HUD camera. `main.ts` awaits `loadFonts()` first, since a Text never redraws when a face
+  arrives, then checks `stage.disposed` (a card can unmount during the await).
+- **Touch:** the full view's root has `touch-action: none`; a card's has not, so a phone can scroll
+  past it. Two thumbs need `input: { ...stage.config.input, activePointers: 3 }`; `Stick`
+  claims only `pointer.wasTouch`. Headless checks: `caxi emulate --viewport "390x844x2,mobile,touch"`
+  then reload (Phaser reads touch support at boot) and dispatch `TouchEvent`s on the canvas. A
+  1280-wide view at DPR 2 under SwiftShader hits caxi's memory cap: check wide views at DPR 1.
+- **Bests (`best.ts`) are for human runs:** `createFlow` never writes in a card or for the
+  autopilot.
+
 ## Assets
 
 - **Nothing fetches.** Draw textures with `graphics.generateTexture(key, w, h)`,
