@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { readdirSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { isTextUrl, vendorGit } from './fetchers.ts';
+import { isTextUrl, tfishFailure, vendorGit } from './fetchers.ts';
 import { pathspecMatcher } from './pathspec.ts';
 
 const FILES = [
@@ -133,5 +133,23 @@ describe('isTextUrl', () => {
     expect(isTextUrl('https://d.io/guide/README.markdown?v=2')).toBe(true);
     expect(isTextUrl('https://d.io/docs/md')).toBe(false);
     expect(isTextUrl('https://d.io/docs/page.html?file=a.md')).toBe(false);
+  });
+});
+
+describe('tfishFailure', () => {
+  it('waits out the per-minute limit', () => {
+    expect(tfishFailure('Error: 429 [RATE_LIMIT_EXCEEDED] too many requests, slow down')).toEqual({ kind: 'minute' });
+  });
+
+  it('gives up at once on the daily quota, naming when it resets', () => {
+    const stderr =
+      'Error: 429 [RATE_LIMIT_EXCEEDED] You have reached your daily free Fetch limit. It resets at 00:00 UTC.';
+    expect(tfishFailure(stderr)).toEqual({ kind: 'daily', resets: '00:00 UTC' });
+    expect(tfishFailure('429 RATE_LIMIT: daily quota used up')).toEqual({ kind: 'daily', resets: null });
+  });
+
+  it('leaves other failures alone', () => {
+    expect(tfishFailure('Error: ENOTFOUND docs.example.com')).toEqual({ kind: 'other' });
+    expect(tfishFailure('daily build notes: page not found')).toEqual({ kind: 'other' });
   });
 });

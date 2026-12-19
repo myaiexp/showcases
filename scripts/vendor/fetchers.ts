@@ -118,9 +118,23 @@ async function fetchText(url: string): Promise<FetchedPage | null> {
 
 const RATE_LIMITED = /\b429\b|RATE_LIMIT/;
 
+export type TfishFailure = { kind: 'minute' } | { kind: 'daily'; resets: string | null } | { kind: 'other' };
+
+/**
+ * What a failed tfish call's stderr says. The per-minute limit and the daily free quota
+ * both answer 429 [RATE_LIMIT_EXCEEDED]; only the first is worth waiting out.
+ */
+export function tfishFailure(stderr: string): TfishFailure {
+  if (!RATE_LIMITED.test(stderr)) return { kind: 'other' };
+  if (!/\bdaily\b/i.test(stderr)) return { kind: 'minute' };
+  const resets = /\bresets? at ([^.\n]+)/i.exec(stderr)?.[1]?.trim() ?? null;
+  return { kind: 'daily', resets };
+}
+
 /**
  * One tfish fetch call. tfish allows 150 URLs a minute per account, shared by every
- * session vendoring at once, so a 429 waits and retries instead of failing a long run.
+ * session vendoring at once, so a per-minute 429 waits and retries instead of failing a
+ * long run. The daily quota fails at once: no backoff outlasts it.
  */
 function tfishFetch(batch: readonly string[]): string {
   for (let attempt = 1; ; attempt++) {
@@ -132,7 +146,12 @@ function tfishFetch(batch: readonly string[]): string {
       });
     } catch (err) {
       const stderr = String((err as { stderr?: unknown }).stderr ?? '');
-      if (attempt >= 8 || !RATE_LIMITED.test(stderr)) {
+      const failure = tfishFailure(stderr);
+      if (failure.kind === 'daily') {
+        const when = failure.resets ? `it resets at ${failure.resets}` : 'wait for it to reset';
+        throw new Error(`tfish's daily fetch quota is used up; ${when}, then re-run pnpm vendor-docs.`);
+      }
+      if (attempt >= 8 || failure.kind === 'other') {
         process.stderr.write(stderr);
         throw err;
       }
