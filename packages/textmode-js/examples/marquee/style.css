@@ -1,0 +1,108 @@
+/* Marquee: styles, all nested under this example's own selector */
+[data-example='textmode-js/marquee'] {
+  .mq-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 12px 10px;
+    background: linear-gradient(to top, #0a0710 70%, rgba(10, 7, 16, 0));
+    font-family: Inter, system-ui, sans-serif;
+    color: #f1dcc0;
+  }
+
+  .mq-title {
+    flex: 1 1 220px;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #5a3a22;
+    border-radius: 8px;
+    background: #160d12;
+    color: #ffd9a0;
+    font: 600 15px/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    outline: none;
+    &:focus {
+      border-color: #e2b048;
+      box-shadow: 0 0 0 3px rgba(226, 176, 72, 0.25);
+    }
+    &::placeholder {
+      color: #7a5a44;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+  }
+
+  .mq-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mq-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #5a3a22;
+    border-radius: 999px;
+    background: #1c1014;
+    color: #e8cfae;
+    font: 600 13px/1 Inter, system-ui, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    &:hover:not(:disabled) {
+      border-color: #e2b048;
+    }
+    &[aria-pressed='true'] {
+      background: #e2b048;
+      border-color: #e2b048;
+      color: #21100a;
+    }
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    &:focus-visible {
+      outline: 2px solid #ffd9a0;
+      outline-offset: 2px;
+    }
+  }
+
+  .mq-swatch {
+    width: 40px;
+    padding: 0;
+    background: radial-gradient(circle at 50% 50%, var(--bulb2, var(--bulb)) 0 28%, var(--bulb) 29% 52%, #1c1014 54%);
+    &[aria-pressed='true'] {
+      background: radial-gradient(circle at 50% 50%, var(--bulb2, var(--bulb)) 0 28%, var(--bulb) 29% 52%, #1c1014 54%);
+      border-color: #fff1d8;
+      box-shadow: 0 0 0 2px #e2b048, 0 0 12px var(--bulb);
+    }
+  }
+
+  .mq-fix {
+    margin-left: auto;
+    background: #7a1d22;
+    border-color: #a8353a;
+    color: #fff1d8;
+  }
+
+  @media (max-width: 480px) {
+    .mq-bar {
+      gap: 6px 8px;
+      padding: 8px 8px 8px;
+    }
+    .mq-btn {
+      padding: 0 11px;
+    }
+    .mq-fix {
+      margin-left: 0;
+    }
+  }
+}

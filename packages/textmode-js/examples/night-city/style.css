@@ -1,0 +1,149 @@
+/* Night city: overlay controls, all nested under this example's own selector */
+[data-example='textmode-js/night-city'] {
+  .nc-title {
+    position: absolute;
+    z-index: 40;
+    top: 12px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    pointer-events: none;
+    text-shadow: 0 1px 12px rgba(4, 6, 18, 0.9);
+  }
+  .nc-name {
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffd58a;
+  }
+  .nc-block {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8fa2d8;
+  }
+  .nc-bar {
+    position: absolute;
+    z-index: 40;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    padding: 8px 10px;
+    border: 1px solid rgba(143, 162, 216, 0.22);
+    border-radius: 12px;
+    background: rgba(7, 10, 24, 0.74);
+    backdrop-filter: blur(8px);
+    color: #cdd6f6;
+    font-size: 13px;
+  }
+  .nc-cap {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8fa2d8;
+  }
+  .nc-views {
+    display: flex;
+    border: 1px solid rgba(143, 162, 216, 0.3);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .nc-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: #cdd6f6;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nc-views .nc-btn + .nc-btn {
+    border-left: 1px solid rgba(143, 162, 216, 0.3);
+  }
+  .nc-btn:hover {
+    background: rgba(143, 162, 216, 0.14);
+  }
+  .nc-btn:focus-visible,
+  .nc-range:focus-visible {
+    outline: 2px solid #5be4ff;
+    outline-offset: -2px;
+  }
+  .nc-views .nc-btn[aria-pressed='true'] {
+    background: #ffc66b;
+    color: #1a1224;
+    font-weight: 600;
+  }
+  .nc-toggle,
+  .nc-bar > .nc-btn {
+    border: 1px solid rgba(143, 162, 216, 0.3);
+    border-radius: 9px;
+  }
+  .nc-toggle[data-on='true'] {
+    background: rgba(91, 228, 255, 0.18);
+    border-color: #5be4ff;
+    color: #aef1ff;
+  }
+  .nc-late {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+  }
+  .nc-range {
+    width: 120px;
+    height: 40px;
+    margin: 0;
+    accent-color: #ff5cb0;
+    cursor: pointer;
+  }
+  .nc-hint {
+    position: absolute;
+    z-index: 39;
+    left: 0;
+    right: 0;
+    bottom: 84px;
+    text-align: center;
+    pointer-events: none;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #aebce8;
+    text-shadow: 0 1px 10px rgba(4, 6, 18, 0.95);
+    transition: opacity 0.8s;
+  }
+  .nc-hint[data-gone='true'] {
+    opacity: 0;
+  }
+  @media (max-width: 480px) {
+    .nc-bar {
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      gap: 6px 8px;
+      padding: 6px 8px;
+    }
+    .nc-bar > .nc-cap {
+      display: none;
+    }
+    .nc-views {
+      width: 100%;
+    }
+    .nc-views .nc-btn {
+      flex: 1;
+    }
+    .nc-range {
+      width: 96px;
+    }
+    .nc-hint {
+      bottom: 150px;
+      padding: 0 24px;
+    }
+  }
+}

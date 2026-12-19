@@ -51,7 +51,7 @@ library, fewer for a narrow one).
 | 9 | Phaser ✅ showcases (12) | Small complete games that play themselves on their cards. Twelve pieces: neon arena, starfall, after hours, moth pinball, gravel rally, lantern caves, harbour crane, thermals, rooftop golf, reef, hedgerow, greenhouse |
 | 10 | Pts ✅ showcases (8) | Generative and interactive geometry pieces. Eight pieces: shatter, kaleidoscope, lamplight, contour atlas, hanging mobile, stipple still life, pen plotter, beat poster |
 | 11 | css-doodle ✅ showcases (12) | Generative pattern posters and animated wallpapers. Twelve pieces: pottery wheel, tile showroom, Fair Isle, northern lights, swell, crest forge, halftone press, four seasons, terrazzo, night diner, endpapers, type wall |
-| 12 | textmode.js | ASCII scenes, games and type-driven demos |
+| 12 | textmode.js ✅ showcases (3) | ASCII scenes, games and type-driven demos. Three pieces: undercroft, night city, marquee (the set was designed for twelve and paused after the first batch) |
 | 13 | deck.gl | Data cities and flows: layered map stories |
 | 14 | postprocessing | Filmic looks on whole scenes: a pipeline, not one effect each |
 | 15 | TSL Textures | Procedural material worlds |
