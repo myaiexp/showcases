@@ -181,7 +181,11 @@ export function createList(host: HTMLElement): List {
       );
     }
     syncSpacer();
-    if (stick && typing !== was) scrollToBottom(smooth);
+    // Only showing the dots scrolls. Hiding them is followed in the same tick by the message's
+    // append, which scrolls once to the final bottom; scrolling here first would land on the
+    // shorter list's bottom, drop every row by the dots' height for a frame, then glide back.
+    // Hidden on their own, the shorter spacer leaves a bottom-pinned view at the new bottom.
+    if (stick && typing && !was) scrollToBottom(smooth);
   }
 
   function reset(next: Msg[], start: number): void {
