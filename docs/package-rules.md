@@ -456,7 +456,13 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   requests, URLs, asset file names, games outside `stage.own` or without the config spread, `game.destroy`, bare
   timers/rAF, listeners without a signal, `innerHTML`, sound without `audio: true` in meta, and
   `GameObjectFactory`/`GameObjectCreator.register` without `remove`, `PluginCache` registration or writes into `Phaser.*`.
-  caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell).
+  Showcases (small complete games) use `createStage(el, ctx, { fill: true })`: the game is the whole mount element
+  at `stage.res` device pixels per CSS pixel, resized with it, with no caption or bar, and they build on
+  `shared/game/` (CSS-pixel view and HUD cameras, Inter text, a touch `Stick`, the attract/play/over `createFlow`,
+  bests for human runs only, normal maps from height canvases); see `shared/traps.md` § Showcases. The offline
+  test holds `shared/game/` to the examples' cleanup rules.
+  caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell), or caxi with
+  `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'`.
 - Giro3D (`@giro3d/giro3d` 3.0.0 on three 0.187, which is past its `^0.180` peer range): build on
   `packages/giro3d/shared/stage.ts` (`createStage`; traps in `shared/traps.md`). Every Instance is
   `stage.own(new Instance({ target: stage.root, crs }))`: the stage disposes it last and forces its WebGL context

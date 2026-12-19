@@ -26,8 +26,10 @@ function callArgs(code: string, name: string): { args: string; index: number }[]
 }
 
 const pkgDir = join(import.meta.dirname, '../packages/phaser');
-const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'))
+// Every .ts under shared/, including the showcase games' shared/game/.
+const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'), { recursive: true, encoding: 'utf8' })
   .filter((f) => f.endsWith('.ts'))
+  .sort()
   .map((f) => [`shared/${f}`, readFileSync(join(pkgDir, 'shared', f), 'utf8')]);
 const examples = exampleSources('phaser');
 const mains = examples.filter(([n]) => n.endsWith('/main.ts'));
@@ -82,7 +84,9 @@ describe('Phaser examples build every game on the shared stage', () => {
 });
 
 describe('Phaser examples free what they start', () => {
-  it.each(examples)('%s', (_name, src) => {
+  // shared/game/ is written like game code; stage.ts itself owns cleanup (its setTimeout runs after
+  // a game's DESTROY) and is held to the network rules only.
+  it.each([...examples, ...shared.filter(([n]) => n.startsWith('shared/game/'))])('%s', (_name, src) => {
     const code = noStrings(strip(src));
     expect(code, 'animate in update() or with tweens, not requestAnimationFrame').not.toMatch(
       /\brequestAnimationFrame\s*\(/,
