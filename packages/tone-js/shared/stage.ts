@@ -49,6 +49,8 @@ import { runLive } from './stage-live.ts';
  *   with an Analyser for the scope, so connecting another one there is fine.
  * - Showcases (replay.ts, live.ts) trigger notes a finger plays at Tone.immediate(): the
  *   default now() adds the context's 0.1 s lookAhead, too late under a finger.
+ * - Noise.dispose() only disconnects its looping buffer source, which keeps running: stop a
+ *   started Noise before disposing it (disposeAll does this for any started Source).
  * - Never touch Tone.getListener(): it is page-wide, and Firefox lacks AudioListener's
  *   positionX/forwardX params. Spatial pieces move sources around a fixed listener.
  */

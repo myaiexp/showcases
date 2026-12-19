@@ -1,0 +1,143 @@
+/* Grain Field: styles, all nested under this example's own selector */
+[data-example='tone-js/grain-field'] {
+  .gf-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0a1214;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: ui-sans-serif, 'Segoe UI', system-ui, sans-serif;
+    color: #d6ebe0;
+    container-type: inline-size;
+  }
+
+  .gf-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .gf-hint {
+    position: absolute;
+    inset: 0 0 var(--gf-bar, 56px) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 12% 24px 0;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.9s ease;
+  }
+
+  .gf-hint.gf-gone {
+    opacity: 0;
+  }
+
+  .gf-hint-title {
+    margin: 0;
+    font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(24px, 5.4cqw, 44px);
+    letter-spacing: 0.02em;
+    color: #fff1d6;
+    text-shadow: 0 0 22px rgba(255, 196, 107, 0.5);
+  }
+
+  .gf-hint-sub {
+    margin: 0;
+    max-width: 30em;
+    font-size: clamp(12px, 2cqw, 14px);
+    line-height: 1.45;
+    letter-spacing: 0.03em;
+    color: rgba(214, 235, 224, 0.72);
+  }
+
+  .gf-bar {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: var(--gf-bar, 56px);
+    background: rgba(5, 10, 9, 0.97);
+    border-top: 1px solid rgba(120, 190, 165, 0.18);
+  }
+
+  .gf-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 2px;
+    border: 0;
+    border-right: 1px solid rgba(120, 190, 165, 0.1);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s ease;
+  }
+
+  .gf-opt:last-child {
+    border-right: 0;
+  }
+
+  .gf-opt:hover,
+  .gf-opt:focus-visible {
+    background: rgba(255, 196, 107, 0.07);
+    outline: none;
+  }
+
+  .gf-opt:active {
+    background: rgba(255, 196, 107, 0.15);
+  }
+
+  .gf-opt.gf-on {
+    background: rgba(255, 196, 107, 0.12);
+    box-shadow: inset 0 -2px 0 #ffc46b;
+  }
+
+  .gf-k {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(190, 220, 205, 0.62);
+  }
+
+  .gf-v {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: #ffd9a0;
+  }
+
+  @container (min-width: 700px) {
+    .gf-root {
+      --gf-bar: 64px;
+    }
+    .gf-k {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+    }
+    .gf-v {
+      font-size: 17px;
+    }
+  }
+}

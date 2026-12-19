@@ -1,0 +1,140 @@
+/* Vowel Choir: styles, all nested under this example's own selector */
+[data-example='tone-js/vowel-choir'] {
+  .vc-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0d0912;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: ui-sans-serif, 'Segoe UI', system-ui, sans-serif;
+    color: #eadfcb;
+    container-type: inline-size;
+  }
+
+  .vc-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .vc-hit {
+    position: absolute;
+    touch-action: none;
+    cursor: grab;
+    border-radius: 10px;
+  }
+
+  .vc-hit:active {
+    cursor: grabbing;
+  }
+
+  .vc-bar {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 8px 8px;
+    background: rgba(10, 6, 14, 0.96);
+    border-top: 1px solid rgba(255, 224, 170, 0.12);
+  }
+
+  .vc-pads {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .vc-pad,
+  .vc-auto {
+    position: relative;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 4px;
+    border: 1px solid rgba(255, 224, 170, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 236, 200, 0.05);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .vc-pad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+  }
+
+  .vc-pad-name {
+    font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    pointer-events: none;
+  }
+
+  .vc-pad-key {
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    font-size: 9px;
+    color: rgba(234, 223, 203, 0.4);
+    pointer-events: none;
+  }
+
+  .vc-auto {
+    flex: 1 1 100%;
+    min-height: 38px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(234, 223, 203, 0.8);
+  }
+
+  .vc-pad:hover,
+  .vc-auto:hover,
+  .vc-pad:focus-visible,
+  .vc-auto:focus-visible {
+    border-color: rgba(255, 196, 107, 0.6);
+    outline: none;
+  }
+
+  .vc-pad.vc-on,
+  .vc-auto.vc-on {
+    background: rgba(255, 196, 107, 0.22);
+    border-color: #ffc46b;
+    color: #fff1d6;
+    box-shadow: 0 0 14px rgba(255, 196, 107, 0.25);
+  }
+
+  @container (min-width: 600px) {
+    .vc-bar {
+      flex-wrap: nowrap;
+      padding: 8px 14px 12px;
+      gap: 10px;
+    }
+    .vc-pads {
+      flex: 1 1 auto;
+      gap: 10px;
+    }
+    .vc-pad,
+    .vc-auto {
+      min-height: 52px;
+    }
+    .vc-auto {
+      flex: 0 0 120px;
+    }
+    .vc-pad-name {
+      font-size: 22px;
+    }
+  }
+}
