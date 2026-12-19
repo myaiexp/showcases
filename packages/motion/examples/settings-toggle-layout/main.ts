@@ -2,6 +2,7 @@
 import { animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint, panel } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const SETTINGS = ['Dark mode', 'Notifications', 'Wi-Fi'];
@@ -41,7 +42,7 @@ const mount: Mount = (el, { preview }) => {
     for (const sw of switches) sw.addEventListener('click', () => scope.run(() => flip(sw)));
   });
 
-  const cleanups: Array<() => void> = [() => scope.cancel()];
+  const cleanups: Array<() => void> = [() => scope.cancel(), () => releaseLayout(el)];
   if (!preview) {
     const p = panel(el);
     p.select('Transition', ['spring', 'tween'] as const, 'spring', (v) => { transition = v; });

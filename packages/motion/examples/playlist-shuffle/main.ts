@@ -2,6 +2,7 @@
 import { animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint, panel } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const TRACKS = [
@@ -34,7 +35,10 @@ const mount: Mount = (el, { preview }) => {
     };
     delay(tick, 0.8);
   });
-  if (preview) return () => scope.cancel();
+  if (preview) return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
 
   const onClick = (e: Event): void => {
     const track = (e.target as Element).closest<HTMLElement>('.track');
@@ -49,6 +53,7 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     scope.cancel();
+    releaseLayout(el);
     el.removeEventListener('click', onClick);
     p.dispose();
   };

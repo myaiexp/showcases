@@ -2,6 +2,7 @@
 import { animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const APPS = [
@@ -65,6 +66,7 @@ const mount: Mount = (el, { preview }) => {
   return () => {
     removeKey?.();
     scope.cancel();
+    releaseLayout(el);
   };
 };
 

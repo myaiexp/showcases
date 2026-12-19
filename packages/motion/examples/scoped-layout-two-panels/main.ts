@@ -2,6 +2,7 @@
 import { animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint, panel } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const BARS = [['Inbox', '#7c5cff'], ['Drafts', '#2fc4b2'], ['Sent', '#ff7a59'], ['Trash', '#e5546b']] as const;
@@ -39,7 +40,10 @@ const mount: Mount = (el, { preview }) => {
     };
     delay(tick, 0.7);
   });
-  if (preview) return () => scope.cancel();
+  if (preview) return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
 
   const p = panel(el);
   p.select('Animate', ['Left panel', 'Right panel', 'Both panels'] as const, target, (v) => { target = v; });
@@ -47,6 +51,7 @@ const mount: Mount = (el, { preview }) => {
   hint(el, 'The update reverses both lists every time. Change which panel is scoped, then press the button: the scoped one glides, the other snaps.');
   return () => {
     scope.cancel();
+    releaseLayout(el);
     p.dispose();
   };
 };

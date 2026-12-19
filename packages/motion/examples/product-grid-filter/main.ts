@@ -2,6 +2,7 @@
 import { animate, animateLayout, delay, scopeMotion } from 'motion';
 import type { Mount } from '@/types.ts';
 import { hint } from '../../shared/ui.ts';
+import { releaseLayout } from '../../shared/release-layout.ts';
 import './style.css';
 
 const FILTERS = ['All', 'Shoes', 'Bags', 'Hats'] as const;
@@ -43,7 +44,10 @@ const mount: Mount = (el, { preview }) => {
     }
     for (const c of chips) c.addEventListener('click', () => scope.run(() => filter(c.dataset.f!)));
   });
-  return () => scope.cancel();
+  return () => {
+    scope.cancel();
+    releaseLayout(el);
+  };
 };
 
 export default mount;
