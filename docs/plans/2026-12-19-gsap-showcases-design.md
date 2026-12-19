@@ -53,6 +53,13 @@ Read from `node_modules/gsap/gsap-core.js` (`Context`, `Animation`):
   on every trigger on the page, including other cards' (the cards page mounts several
   scroll pieces at once), so `ScrollTrigger.refresh / getAll / killAll / update / sort /
   clearScrollMemory` are not called; a piece refreshes its own instances (`st.refresh()`).
+- **Callbacks re-enter the context.** An animation remembers the context it was created
+  in, and its callbacks (`onComplete`, `onRepeat`, `.call()`, …) run with that context
+  active (`_callback` in gsap-core.js); ScrollTrigger callbacks run through `ctx.add`. So a
+  looping preview timeline or a ScrollTrigger `onUpdate` created in the context records
+  every tween its callbacks start, once per cycle. Wrap such a callback's body in
+  `ctx.ignore(() => …)`, or create the looping animation outside the context, track it
+  with `live` and kill it in cleanup. Draggable and Observer callbacks don't re-enter.
 - **Callback-chained animations count as per-input.** A koi's next route, a flap's next
   step, a runner's re-rank Flip: anything a callback starts goes through `live.add`.
 - **Flip on a changing list:** a re-rank or drop that lands while a Flip is still running

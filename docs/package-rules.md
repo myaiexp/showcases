@@ -10,7 +10,9 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   with its own GSAP via `packages/gsap/shared/frame.ts`, so they never take over the gallery.
   GSAP showcases: a `gsap.context` never drops finished tweens, so only long-lived things are
   created in it, and per-input or callback-chained tweens go through `shared/live.ts`
-  (`createLive`). ScrollTrigger statics (`refresh`, `getAll`, `killAll`, `update`, …) act on
+  (`createLive`). Callbacks of an animation or ScrollTrigger made in a context run with that
+  context active, so tweens they start are recorded too: wrap such callbacks in
+  `ctx.ignore(…)` or create the looping animation outside the context. ScrollTrigger statics (`refresh`, `getAll`, `killAll`, `update`, …) act on
   other cards' triggers too, so use the instance; every ScrollTrigger config names its
   `scroller`. `test/gsap-showcases.test.ts` fails these.
 - Perspective examples share one Web Worker engine (`packages/perspective/shared/setup.ts`),

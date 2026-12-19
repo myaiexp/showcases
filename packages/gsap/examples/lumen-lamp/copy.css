@@ -1,0 +1,277 @@
+/* Lumen: the chapter copy, the colour-temperature readout, the shade chips and the spec sheet */
+[data-example='gsap/lumen-lamp'] {
+  .lm-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-self: center;
+  }
+  .lm-ch {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    align-self: center;
+  }
+  .lm-eyebrow {
+    margin: 0 0 14px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--lm-brass);
+  }
+  .lm-h {
+    margin: 0;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-size: clamp(28px, 3.7vw, 54px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .lm-line {
+    padding-block: 0.07em;
+  }
+  .lm-body {
+    max-width: 34ch;
+    margin: 16px 0 0;
+    font-size: clamp(14px, 1.25vw, 17px);
+    line-height: 1.55;
+    color: #cdc5b5;
+  }
+
+  .lm-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 24px;
+  }
+  .lm-hint {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--lm-mute);
+  }
+  .lm-btn {
+    padding: 13px 22px;
+    font: 600 13px ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    color: var(--lm-ink);
+    border: 0;
+    border-radius: 999px;
+    background: var(--lm-brass);
+    transition:
+      background 0.15s,
+      transform 0.15s;
+  }
+  .lm-btn:hover {
+    background: #dbb06a;
+  }
+  .lm-btn:active {
+    transform: scale(0.97);
+  }
+  .lm-btn:focus-visible {
+    outline: 2px solid var(--lm-paper);
+    outline-offset: 3px;
+  }
+
+  .lm-meter {
+    max-width: 340px;
+    margin-top: 22px;
+  }
+  .lm-readout {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-size: clamp(34px, 4vw, 56px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--lm-tint) 70%, var(--lm-paper));
+  }
+  .lm-bar {
+    position: relative;
+    height: 4px;
+    margin-top: 16px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #ff9a45, #ffe6c2, #d6e8ff);
+  }
+  .lm-marker {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: var(--lm-paper);
+    box-shadow: 0 0 0 3px var(--lm-ink);
+  }
+
+  .lm-chips {
+    display: grid;
+    gap: 8px;
+    max-width: 340px;
+    margin-top: 20px;
+  }
+  .lm-chip {
+    display: flex;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(239, 232, 218, 0.28);
+    border-radius: 10px;
+  }
+  .lm-chip:hover {
+    background: rgba(239, 232, 218, 0.08);
+  }
+  .lm-chip:focus-visible {
+    outline: 2px solid var(--lm-paper);
+    outline-offset: 2px;
+  }
+  .lm-chip b {
+    min-width: 76px;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .lm-chip span {
+    font-size: 13px;
+    color: var(--lm-mute);
+  }
+
+  .lm-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 420px;
+    margin-top: 22px;
+  }
+  .lm-spec {
+    padding: 12px 16px;
+    color: var(--lm-ink);
+    border-radius: 12px;
+    background: var(--lm-paper);
+  }
+  .lm-spec-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .lm-num {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-size: clamp(26px, 2.8vw, 38px);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .lm-spec i {
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    color: #6b6254;
+  }
+  .lm-spec > span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #6b6254;
+  }
+  .lm-specs + .lm-btn {
+    margin-top: 18px;
+  }
+
+  /* The card keeps the headline and the live pieces, and drops the paragraphs */
+  .lm > .lm-stage {
+    .lm-body,
+    .lm-hint,
+    .lm-btn,
+    .lm-chip span {
+      display: none;
+    }
+    .lm-h {
+      font-size: 26px;
+    }
+    .lm-eyebrow {
+      margin-bottom: 8px;
+    }
+    .lm-cta,
+    .lm-meter,
+    .lm-chips,
+    .lm-specs {
+      margin-top: 14px;
+    }
+    .lm-spec {
+      padding: 8px 12px;
+    }
+    .lm-num {
+      font-size: 22px;
+    }
+  }
+
+  .lm[data-narrow='true'] {
+    .lm-copy {
+      align-self: start;
+    }
+    .lm-eyebrow {
+      margin-bottom: 6px;
+      font-size: 10px;
+    }
+    .lm-h {
+      font-size: 24px;
+    }
+    .lm-body {
+      max-width: none;
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .lm-cta {
+      gap: 6px 14px;
+      margin-top: 12px;
+    }
+    .lm-btn {
+      padding: 10px 18px;
+    }
+    .lm-hint {
+      display: none;
+    }
+    .lm-meter {
+      margin-top: 10px;
+    }
+    .lm-readout {
+      font-size: 30px;
+    }
+    .lm-bar {
+      margin-top: 10px;
+    }
+    .lm-chips {
+      grid-auto-flow: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .lm-chip {
+      padding: 8px 10px;
+    }
+    .lm-chip b {
+      min-width: 0;
+      font-size: 14px;
+    }
+    .lm-chip span {
+      display: none;
+    }
+    .lm-specs {
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .lm-spec {
+      padding: 7px 10px;
+    }
+    .lm-num {
+      font-size: 22px;
+    }
+    .lm-specs + .lm-btn {
+      margin-top: 10px;
+    }
+  }
+}
