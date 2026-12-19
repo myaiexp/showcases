@@ -20,8 +20,15 @@ export function liveEars(node: Tone.ToneAudioNode): Ears & { dispose(): void } {
     spectrum: () => fft.getValue(),
     level: () => rms(wave.getValue()),
     dispose() {
-      node.disconnect(wave);
-      node.disconnect(fft);
+      // Dispose the ears before the node they tap. If the node went first its native
+      // connections are already gone and disconnect() throws, which would abort the caller's
+      // cleanup, so that case is tolerated here.
+      try {
+        node.disconnect(wave);
+        node.disconnect(fft);
+      } catch {
+        /* the tapped node was disposed first: nothing left to disconnect */
+      }
       wave.dispose();
       fft.dispose();
     },

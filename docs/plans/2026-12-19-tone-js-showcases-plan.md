@@ -52,8 +52,9 @@ The shape every piece follows (names are the piece's own):
    Listeners are added with one `AbortController`'s signal.
 4. **Cleanup** (idempotent; the host runs it even when the mount resolves after unmount): cancel
    the rAF, abort listeners, disconnect observers, stop and cancel the Transport and dispose
-   Loops/Parts/Sequences, then the engine's nodes, then `ears.dispose()`, `live.dispose()`,
-   `fit.dispose()`, and remove the root.
+   Loops/Parts/Sequences, then `ears.dispose()` (before the node it taps), the engine's nodes,
+   `live.dispose()`, `fit.dispose()`, and remove the root. Register cleanup on `signal` and wrap
+   the async part of the mount so a rejected `renderPreview`/`openLive`/`build()` still runs it.
 
 ## Task 1: Shared showcase layer [Mode A: Direct]
 
