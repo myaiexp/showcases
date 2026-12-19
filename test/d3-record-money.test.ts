@@ -17,7 +17,7 @@ describe('record-money story', () => {
     const byYear = d3.rollup(rows, (v) => d3.sum(v, (d) => d.revenue), (d) => +d.year);
     s.years.forEach((y, i) => {
       expect(s.total[i]).toBeCloseTo(byYear.get(+y)!, 6);
-      expect(d3.sum(s.groups, (g) => s.byGroup.get(g)![i])).toBeCloseTo(s.total[i], 6);
+      expect(d3.sum(s.groups, (g) => s.byGroup.get(g)![i]!)).toBeCloseTo(s.total[i]!, 6);
     });
   });
 
@@ -57,10 +57,10 @@ describe('record-money story', () => {
     const stack = layers(s, 'stack');
     const share = layers(s, 'share');
     s.total.forEach((t, i) => {
-      expect(stack.at(-1)!.points[i][1]).toBeCloseTo(t, 6);
-      expect(share.at(-1)!.points[i][1]).toBeCloseTo(1, 9);
+      expect(stack.at(-1)!.points[i]![1]).toBeCloseTo(t, 6);
+      expect(share.at(-1)!.points[i]![1]).toBeCloseTo(1, 9);
     });
-    expect(layers(s, 'total')[0].points[3]).toEqual([s.total[3], s.total[3]]);
+    expect(layers(s, 'total')[0]!.points[3]).toEqual([s.total[3], s.total[3]]);
   });
 });
 

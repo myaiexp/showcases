@@ -89,12 +89,12 @@ describe('a day of an outbreak', () => {
     const trail = runDays(10, mask, p, 25);
     let total = 0;
     for (let d = 1; d < trail.length; d++) {
-      for (const [from, to] of trail[d].events) {
+      for (const [from, to] of trail[d]!.events) {
         total++;
         expect(isLink(from, to)).toBe(true);
-        expect(trail[d - 1].status[from]).toBe(I);
-        expect(trail[d - 1].status[to]).toBe(S);
-        expect(trail[d].status[to]).toBe(I);
+        expect(trail[d - 1]!.status[from]).toBe(I);
+        expect(trail[d - 1]!.status[to]).toBe(S);
+        expect(trail[d]!.status[to]).toBe(I);
       }
     }
     expect(total).toBeGreaterThan(10);
@@ -102,9 +102,9 @@ describe('a day of an outbreak', () => {
 
   it('keeps people infectious for exactly the course, then recovers them', () => {
     const trail = runDays(11, new Uint8Array(town.n), 0, 8);
-    expect(trail[4].status.indexOf(I)).toBeGreaterThanOrEqual(0);
-    expect(trail[5].status.indexOf(I)).toBe(-1);
-    expect(counts(trail[5])[R]).toBe(1);
+    expect(trail[4]!.status.indexOf(I)).toBeGreaterThanOrEqual(0);
+    expect(trail[5]!.status.indexOf(I)).toBe(-1);
+    expect(counts(trail[5]!)[R]).toBe(1);
   });
 
   it('dies out with a tiny p, on the test seed', () => {

@@ -41,9 +41,9 @@ describe('moveTo', () => {
     const back = moveTo(moveTo(land, [30, 60]), home);
     const [x, y] = d3.geoCentroid(back);
     expect(angle([x, y], home)).toBeLessThan(0.01);
-    const a = land.geometry.type === 'MultiPolygon' ? land.geometry.coordinates[0][0][0] : land.geometry.coordinates[0][0];
-    const b = back.geometry.type === 'MultiPolygon' ? back.geometry.coordinates[0][0][0] : back.geometry.coordinates[0][0];
-    expect(angle([a[0], a[1]], [b[0], b[1]])).toBeLessThan(0.01);
+    const a = land.geometry.type === 'MultiPolygon' ? land.geometry.coordinates[0]![0]![0]! : land.geometry.coordinates[0]![0]!;
+    const b = back.geometry.type === 'MultiPolygon' ? back.geometry.coordinates[0]![0]![0]! : back.geometry.coordinates[0]![0]!;
+    expect(angle([a[0]!, a[1]!], [b[0]!, b[1]!])).toBeLessThan(0.01);
   });
 });
 
