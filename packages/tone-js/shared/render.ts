@@ -19,18 +19,19 @@ export interface Rendered {
 }
 
 /**
- * Renders `seconds` of whatever `callback` builds and schedules, silently. Resolves null
- * when `signal` aborted before the render's turn came.
+ * Renders `seconds` of whatever `callback` builds and schedules, silently, at `sampleRate`
+ * (cards use CARD_RATE). Resolves null when `signal` aborted before the render's turn came.
  */
 export function renderOffline(
   callback: () => Promise<void> | void,
   seconds: number,
   channels: number,
   signal: AbortSignal,
+  sampleRate: number = CARD_RATE,
 ): Promise<Rendered | null> {
   const job = tail.then(async () => {
     if (signal.aborted) return null;
-    const buffer = await Tone.Offline(callback, seconds, channels, CARD_RATE);
+    const buffer = await Tone.Offline(callback, seconds, channels, sampleRate);
     const out: Float32Array[] = [];
     for (let c = 0; c < channels; c++) out.push(buffer.getChannelData(Math.min(c, buffer.numberOfChannels - 1)).slice());
     buffer.dispose();

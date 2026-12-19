@@ -47,6 +47,10 @@ import { runLive } from './stage-live.ts';
  *   sampleRate / π: about 7 kHz at the 22050 Hz card rate. Keep dampening and cutoffs below.
  * - Tone.Analyser, Meter and friends work live: the stage itself taps the Destination
  *   with an Analyser for the scope, so connecting another one there is fine.
+ * - Showcases (replay.ts, live.ts) trigger notes a finger plays at Tone.immediate(): the
+ *   default now() adds the context's 0.1 s lookAhead, too late under a finger.
+ * - Never touch Tone.getListener(): it is page-wide, and Firefox lacks AudioListener's
+ *   positionX/forwardX params. Spatial pieces move sources around a fixed listener.
  */
 
 export type Show = (time: number, fn: () => void) => void;

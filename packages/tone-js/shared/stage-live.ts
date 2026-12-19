@@ -2,29 +2,10 @@
 import * as Tone from 'tone';
 import type { Cleanup } from '@/types.ts';
 import { disposeAll } from './dispose.ts';
+import { resetGlobals } from './globals.ts';
 import { idle } from './render.ts';
 import { scope } from './scope.ts';
 import type { StageParts, ToneSpec } from './stage.ts';
-
-/** Puts the page-wide Transport and Destination back the way a fresh page has them. */
-function resetGlobals(): void {
-  const t = Tone.getTransport();
-  t.stop();
-  t.cancel(0);
-  t.bpm.cancelScheduledValues(0);
-  t.bpm.value = 120;
-  t.swing = 0;
-  t.swingSubdivision = '8n';
-  t.timeSignature = 4;
-  t.loop = false;
-  t.setLoopPoints(0, '4m');
-  t.position = 0;
-  const dest = Tone.getDestination();
-  dest.volume.cancelScheduledValues(0);
-  dest.volume.value = 0;
-  dest.mute = false;
-  Tone.getDraw().cancel(0);
-}
 
 export async function runLive<G>(parts: StageParts, spec: ToneSpec<G>): Promise<Cleanup> {
   const { opts, signal, visual, scopeBox, root } = parts;
