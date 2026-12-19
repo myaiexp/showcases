@@ -1,3 +1,4 @@
+/* What the index remembers: cards listing the stored index entries */
 [data-example='fuse-js/index-peek'] {
   .fz-peek {
     display: grid;

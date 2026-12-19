@@ -1,3 +1,4 @@
+/* Context menu: the right-click menu over the graph */
 [data-example='cosmos-gl/context-menu'] {
   .cm-menu {
     position: absolute;

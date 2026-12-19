@@ -1,3 +1,4 @@
+/* The small build and the full build: the side-by-side call table */
 [data-example='fuse-js/basic-build'] {
   .fb-table {
     display: flex;

@@ -1,3 +1,4 @@
+/* Hiding a word everywhere it hides: the book table and its per-key cells */
 [data-example='fuse-js/inverse-across-keys'] {
   .ik-table {
     display: grid;

@@ -1,3 +1,4 @@
+/* Password rule checklist: the rule list and its pass/fail states */
 [data-example='zod/password-rule-checklist'] {
   .pw-rules {
     list-style: none;

@@ -71,6 +71,9 @@ describe.each(packageSlugs())('package %s', async (slug) => {
       expect(isScopedCss(text, `${slug}/${exSlug}`), `${css} must nest under [data-example]`).toBe(true);
       // CSS nesting has no @keyframes inside a style rule; the minifier fails the build on it.
       expect(text, `${css}: no @keyframes, animate with the library or element.animate()`).not.toMatch(/@keyframes/);
+      // The 300-line cap and header line hold for CSS too; the repo's edit guard only sees code files.
+      expect(text.split('\n').length, `${css}: at most 300 lines, split the file`).toBeLessThanOrEqual(300);
+      expect(text.trimStart().startsWith('/*'), `${css}: open with a /* header */ line saying what it styles`).toBe(true);
     }
   });
 

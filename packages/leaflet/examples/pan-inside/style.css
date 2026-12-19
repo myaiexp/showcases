@@ -1,3 +1,4 @@
+/* panInside keeps a point in view: the frame drawn over the map */
 [data-example='leaflet/pan-inside'] {
   .frame {
     position: absolute;
