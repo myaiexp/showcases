@@ -96,9 +96,9 @@ describe('thread and search', () => {
     const now = Date.UTC(2026, 11, 19, 12);
     const a = generateThread(5000, 7, now);
     expect(a).toHaveLength(5000);
-    expect(generateThread(5000, 7, now)[1234].text).toBe(a[1234].text);
-    for (let i = 1; i < a.length; i++) expect(a[i].ts).toBeGreaterThanOrEqual(a[i - 1].ts);
-    expect(a[4999].ts).toBeLessThanOrEqual(now);
+    expect(generateThread(5000, 7, now)[1234]!.text).toBe(a[1234]!.text);
+    for (let i = 1; i < a.length; i++) expect(a[i]!.ts).toBeGreaterThanOrEqual(a[i - 1]!.ts);
+    expect(a[4999]!.ts).toBeLessThanOrEqual(now);
     const lens = a.map((m) => m.text.length);
     expect(Math.min(...lens)).toBeLessThan(8);
     expect(Math.max(...lens)).toBeGreaterThan(150);
@@ -109,7 +109,7 @@ describe('thread and search', () => {
     const hits = findHits(msgs, 'WIND');
     expect(hits.length).toBeGreaterThan(0);
     expect([...hits].sort((x, y) => x - y)).toEqual(hits);
-    for (const i of hits) expect(msgs[i].text.toLowerCase()).toContain('wind');
+    for (const i of hits) expect(msgs[i]!.text.toLowerCase()).toContain('wind');
     expect(findHits(msgs, '  ')).toEqual([]);
   });
 });
