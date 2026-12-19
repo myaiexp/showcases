@@ -82,6 +82,15 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              // Every meta imports src/types.ts (its define* helpers), and a group takes its
+              // modules' dependencies with it, so without this group types.ts lands in whichever
+              // meta chunk claims it first: the app entry then loads that package's whole
+              // reference metadata on every page, and every showcases-<pkg> chunk does too.
+              name: 'types',
+              test: /[\\/]src[\\/]types\.ts$/,
+              priority: 1,
+            },
+            {
               // One chunk per package for its reference metadata and one for its showcase
               // metadata, so opening a package with hundreds of examples is two requests, not
               // hundreds. Showcases get their own chunk because the home page loads only them
