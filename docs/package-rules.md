@@ -465,3 +465,8 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   or WebGL context outside the stage, `debugRenderer.init` outside `stage.debug`, `createShapeHelper` outside `stage.own`,
   bare timers/rAF, listeners without a signal, `innerHTML`, registry writes and two examples on one `USER_n`.
   caxi's Chrome has no WebGL on the VPS: check cards with `laxi screenshot` (chrome-headless-shell).
+- Pretext (`@chenglou/pretext` 1.0.0): `setLocale` and `clearCache` are page-wide. A showcase that calls
+  `setLocale(x)` calls `setLocale()` on cleanup (`test/pretext-offline.test.ts` checks it, and that showcases
+  make no requests). Showcases load fonts through `packages/pretext/shared/fonts.ts` (`loadFonts()`, family
+  names `SANS` / `SERIF`, which clears Pretext's cache once after loading) before preparing text. Pure layout
+  modules are tested under `test/pretext-stub.ts`, the README's "outside a browser" `OffscreenCanvas`.
