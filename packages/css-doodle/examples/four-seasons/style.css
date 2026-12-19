@@ -1,0 +1,167 @@
+/* Four seasons: the papercut scene layers, caption and overlay controls under this example's selector */
+[data-example='css-doodle/four-seasons'] {
+  .cd-show {
+    background: var(--sky-top);
+    color: #2b2230;
+    transition: background-color 1.6s ease;
+    cursor: pointer;
+  }
+  .fs-sky,
+  .fs-haze,
+  .fs-dots,
+  .fs-drops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .fs-haze {
+    background: var(--sky-low);
+    mask-image: linear-gradient(to bottom, transparent 10%, #000 85%);
+    transition: background-color 1.6s ease;
+  }
+  .fs-sun {
+    position: absolute;
+    left: var(--sun-x);
+    top: var(--sun-y);
+    width: clamp(54px, 13vmin, 120px);
+    aspect-ratio: 1;
+    margin: -6vmin 0 0 -6vmin;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 clamp(8px, 2vmin, 18px) color-mix(in srgb, var(--sun) 35%, transparent);
+    transition: background-color 1.6s ease, left 1.8s ease, top 1.8s ease;
+    pointer-events: none;
+  }
+  .fs-hill {
+    position: absolute;
+    bottom: calc(var(--base) - 10px);
+    height: 38%;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+    transition: background-color 1.6s ease;
+  }
+  .fs-hill-a {
+    left: -25%;
+    width: 85%;
+    background: var(--hill-a);
+  }
+  .fs-hill-b {
+    right: -30%;
+    width: 95%;
+    height: 30%;
+    background: var(--hill-b);
+  }
+  .fs-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--ground);
+    border-top: 3px solid color-mix(in srgb, var(--ground) 80%, #000);
+    transition: background-color 1.6s ease;
+    pointer-events: none;
+  }
+  .fs-patch,
+  .fs-patch css-doodle {
+    pointer-events: none;
+  }
+  .fs-patch {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .fs-tree {
+    position: absolute;
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+  .fs-tree css-doodle {
+    pointer-events: none;
+    contain: none;
+    overflow: visible;
+  }
+  .fs-dots {
+    background: radial-gradient(rgba(40, 24, 30, 0.1) 0.9px, transparent 1.3px) 0 0 / 4px 4px;
+    opacity: 0.55;
+  }
+  .fs-caption {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    pointer-events: none;
+    h2 {
+      margin: 0;
+      font: 600 clamp(1.3rem, 4vmin, 2.1rem) / 1 Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.04em;
+      color: #2b2230;
+    }
+    p {
+      margin: 4px 0 0;
+      font: italic 0.85rem Georgia, serif;
+      color: rgba(43, 34, 48, 0.7);
+    }
+  }
+  .fs-bar {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100% - 20px);
+    cursor: default;
+  }
+  .fs-seasons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .fs-chip,
+  .fs-wind {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid #2b2230;
+    border-radius: 10px;
+    background: #fbf4e4;
+    color: #2b2230;
+    font: 600 0.85rem var(--font);
+    box-shadow: 0 3px 0 #2b2230;
+    cursor: pointer;
+  }
+  .fs-chip[aria-pressed='true'] {
+    background: #2b2230;
+    color: #fbf4e4;
+  }
+  .fs-new {
+    border-style: dashed;
+  }
+  .fs-wind {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+    input {
+      width: 110px;
+      accent-color: #2b2230;
+      cursor: pointer;
+    }
+  }
+  .fs-narrow {
+    .fs-chip {
+      padding: 0 12px;
+    }
+    .fs-wind input {
+      width: 90px;
+    }
+  }
+  .fs-pending {
+    visibility: hidden;
+  }
+}

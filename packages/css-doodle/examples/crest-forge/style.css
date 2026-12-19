@@ -1,0 +1,243 @@
+/* Crest forge: the forge room, the crest plate, the name panel and the card's typed plate, nested under this example */
+[data-example='css-doodle/crest-forge'] {
+  .cd-show {
+    --gold: #d9b45a;
+    --gold-dim: rgba(217, 180, 90, 0.38);
+    --paper: #f2e8cd;
+    --ink: #17121a;
+    --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 46%, #3a2c44 0%, #241a2e 48%, #130e18 100%);
+    color: var(--paper);
+  }
+  .cf-crest {
+    position: absolute;
+    inset: 0;
+    border: 14px solid transparent;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1),
+      opacity 0.5s ease-out;
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+    &.struck {
+      transform: scale(0.955);
+      opacity: 0.45;
+      transition: none;
+    }
+  }
+  .cd-show[data-layout='wide'] .cf-crest {
+    left: var(--panel);
+  }
+  .cd-show[data-layout='tall'] .cf-crest {
+    bottom: auto;
+    height: var(--crest-h);
+  }
+  .cd-show[data-layout='plate'] .cf-crest {
+    left: 236px;
+  }
+
+  /* The card's typed plate */
+  .cf-plate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 236px;
+    padding: 34px 22px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-right: 1px solid var(--gold-dim);
+    background: linear-gradient(90deg, rgba(10, 7, 14, 0.7), rgba(10, 7, 14, 0));
+    pointer-events: none;
+  }
+  .cd-show[data-layout='solo'] .cf-plate {
+    display: none;
+  }
+  .cf-plate-cap {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cf-typed {
+    font-family: var(--serif);
+    margin-block: auto;
+    font-size: 34px;
+    font-style: italic;
+    line-height: 1.15;
+    min-height: 1.15em;
+    overflow-wrap: anywhere;
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: 0.9em;
+      margin-left: 3px;
+      vertical-align: -0.1em;
+      background: var(--gold);
+    }
+  }
+  .cf-plate-seed {
+    font: 11px/1.3 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    color: rgba(242, 232, 205, 0.55);
+    overflow-wrap: anywhere;
+  }
+
+  /* The full view's panel */
+  .cf-panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+    background: linear-gradient(160deg, rgba(14, 10, 19, 0.92), rgba(30, 22, 38, 0.92));
+    border: 0 solid var(--gold-dim);
+    z-index: 2;
+  }
+  .cd-show[data-layout='wide'] .cf-panel {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--panel);
+    padding: 34px 26px 26px;
+    border-right-width: 1px;
+    overflow-y: auto;
+  }
+  .cd-show[data-layout='tall'] .cf-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: var(--crest-h);
+    padding: 14px 16px 16px;
+    gap: 10px;
+    border-top-width: 1px;
+    overflow-y: auto;
+  }
+  .cf-title {
+    display: block;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.01em;
+  }
+  .cf-lede {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(242, 232, 205, 0.72);
+  }
+  .cd-show[data-layout='tall'] .cf-lede {
+    display: none;
+  }
+  .cd-show[data-layout='tall'] .cf-title {
+    font-size: 20px;
+  }
+  .cf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cf-cap {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cf-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 14px;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--paper);
+    background: rgba(242, 232, 205, 0.07);
+    border: 1px solid var(--gold-dim);
+    border-radius: 3px;
+    outline: none;
+    &::placeholder {
+      color: rgba(242, 232, 205, 0.35);
+      font-style: italic;
+    }
+    &:focus {
+      border-color: var(--gold);
+      background: rgba(242, 232, 205, 0.11);
+    }
+  }
+  .cf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cd-show[data-layout='tall'] .cf-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: none;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .cf-chip,
+  .cf-another {
+    min-height: 40px;
+    padding: 0 14px;
+    font: 500 13px var(--font);
+    color: var(--paper);
+    background: transparent;
+    border: 1px solid var(--gold-dim);
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    &:hover {
+      border-color: var(--gold);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    &[aria-pressed='true'] {
+      color: var(--ink);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+  }
+  .cf-note {
+    margin: 0;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--gold-dim);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: rgba(242, 232, 205, 0.5);
+  }
+  .cd-show[data-short='true'][data-layout='wide'] .cf-note {
+    display: none;
+  }
+  .cd-show[data-short='true'][data-layout='wide'] .cf-panel {
+    padding: 24px 26px 22px;
+    gap: 12px;
+  }
+  .cd-show[data-short='true'][data-layout='wide'] .cf-another {
+    margin-top: auto;
+  }
+  .cd-show[data-layout='tall'] .cf-note {
+    display: none;
+  }
+  .cf-another {
+    min-height: 44px;
+    border-radius: 3px;
+    color: var(--ink);
+    background: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    &:hover {
+      background: #ecc86e;
+    }
+  }
+  .cd-show[data-layout='tall'] .cf-another {
+    margin-top: 0;
+    flex: none;
+  }
+}
