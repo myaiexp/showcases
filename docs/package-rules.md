@@ -297,7 +297,8 @@ its `shared/traps.md`) before building or changing its examples. Repo-wide rules
   and steps aside for the reader's own pointer. Generate in `space.innerBound`: `start(bound)` is in page
   coordinates. `Num.seed` is page-wide. `test/pts-offline.test.ts` fails requests, URLs, non-`data:`/`blob:`
   loads, bare timers/rAF, listeners without a signal, spaces outside `stage.own`, `quickStart`/`namespace`,
-  `UI.registerShape`, recorders, and Sound use without `audio: true` in meta.
+  `UI.registerShape`, recorders, and Sound use without `audio: true` in meta. Showcases use `createStage(el, ctx, { fill: true })`
+  (root fills the mount element, no caption or bar, the piece's own overlay controls on `stage.root`).
 - wavesurfer.js (`wavesurfer.js`): build on `packages/wavesurfer/shared/stage.ts` (`createStage`, `stage.pane()` per
   instance; traps in `shared/traps.md`). Each example writes its own `stage.own(WaveSurfer.create({ container: stage.pane(),
   url: stage.audio('<sample>'), … }))` and its plugins. Audio is synthesized in `shared/samples.ts` and handed over as

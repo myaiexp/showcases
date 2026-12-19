@@ -49,3 +49,12 @@ newest last, with the version it applies to.
 - **Circle groups are `[centre, [radius, radius]]`** (1.0.3). `group.moveTo` / `moveBy` shifts the second Pt too and changes the radius, so move a dragged circle UI with `group[0].to(...)`.
 - **`Sound.load` of a blob: URL works, and the Sound wraps an `<audio>` element** (1.0.3). Set `sound.source.loop = true` to loop; `Sound.dispose()` releases it, but revoke the object URL yourself. Create Sounds inside the click handler, never on mount, so no AudioContext exists before a gesture.
 - **`Path.*` results are `Group[]`, `Path.divide`/`crop` are `Group[][]`** (1.0.3). Draw with `form.compound(rings)`; for a face of `divide`/`crop`, `compound(face)` takes the same ring list.
+
+## Showcases
+
+- **Fill mode** (`createStage(el, ctx, { fill: true })`). The root fills the mount element and follows its
+  resizes; there is no caption, readout, hint or bar (`say`/`info` do nothing, the control factories return
+  null), so a showcase appends its own HTML controls to `stage.root` (z-index 40 and up) in the full view
+  only. Set spaces up with `resize: true` and lay out in the player's `start` and `resize` from
+  `space.width`/`space.height`/`space.innerBound`. In the full view the root is focusable (focused on
+  pointerdown) and has `touch-action: none`: put key listeners on `stage.root`, never `document`.
