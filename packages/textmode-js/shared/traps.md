@@ -76,3 +76,44 @@ newest last, with the version it applies to.
   (the full view is fine), so `errors-custom-screen` calls its renderer directly in cards instead of throwing.
 - **No `loadVideo` example**: there are no video files. `video-element-texture` feeds a `<video>` from
   `canvas.captureStream()` and reads it with `createTexture`.
+- **`pixelDensity` at creation also sizes the grid from the backing store** (0.19.0), not only the runtime
+  call: with `pixelDensity: 2`, `t.width` is twice the logical width and `fontSize: 16` draws 8-CSS-px cells
+  (145 columns where 72 were meant). Showcases pass `fontSize: stage.fontSize(cssPx)`, which multiplies by the
+  density; input coordinates stay right either way.
+
+## Showcases
+
+- **Fill mode** (`createStage(el, ctx, { fill: true })`, `shared/fill-stage.ts`). The root fills the mount
+  element and follows its resizes: owned sketches get `t.resizeCanvas(w, h)` (logical size, CSS box pinned to
+  the root), then `stage.onResize` callbacks run. No caption, hint or bar (`say` does nothing, the control
+  factories return null), so a showcase appends its own HTML controls to `stage.root` (z-index 40 and up) in
+  the full view only. In the full view the root is focusable (focused on pointerdown): key listeners go on
+  `stage.root`, never textmode's window-wide `keyPressed`/`isKeyPressed` (`test/textmode-js-showcases.test.ts`).
+- **A touch never reaches the mouse events** (0.19.0): textmode's touch handlers call `preventDefault` and mute
+  mouse events for 600 ms after a touch. `stage.pointer(t, { down, move, up })` registers both families and
+  follows the first finger. The ghost's synthetic mouse events reach its mouse side.
+- **More default-font glyphs are UrsaFont artwork** (0.19.0): `═ ║ ╔ ╬ │ ┼ ▒ ▓ Φ •` draw ropes, zigzags or a
+  heart-in-a-box (`│` reads as `\`). Frames and seams are ASCII `+ - |`, solids a space on a `cellColor`.
+- **`cellColor` with alpha 0 draws black on the base layer** (0.19.0); it is transparent only on layers above it.
+- **`inputGrid` follows the topmost layer** (0.19.0): with a HUD layer of another font size on top, pointer
+  coordinates come in the HUD's cells. Call `t.inputGrid(t.layers.base.grid)` in setup.
+- **On an even grid `(0, 0)` is not the middle cell** (0.19.0): on 72 columns it is index 35; the left edge is
+  `-((cols - 1) >> 1)`, the top `-(rows >> 1)`.
+- **`figText` colour resolvers run only for non-blank cells** (textmode.figlet.js 1.0.7), with `cell.col`/`row`
+  relative to the text's top-left; `charColor` resolves before `cellColor` for a cell. The resolver is the one
+  place that knows where each FIGlet cell landed, so hit-tests record positions there.
+- **`TextmodeFigFont`'s static parser is minified in the bundle** (1.0.7): node tests can't call it and bring
+  their own FIGfont parser.
+- **Material shaders on 3D primitives get no usable UVs or normal** (0.19.0): on a box `v_uv` is
+  `(a_position.z, 0)` and `v_normal` is always `(0, 0, 1)`. Take the face normal from
+  `cross(dFdy(v_worldPosition), dFdx(v_worldPosition))`. A material shader's output is not lit by
+  `pointLight`: it lights itself.
+- **Lights** (0.19.0): point lights set before any `translate` stay in screen space, and `z ≈ 3` pools light on
+  flat cells. `noLights()` cannot be undone within a layer's draw (lit shapes first, emissive after); light
+  colours clamp at 255. Point lights did not visibly light a ground of thin boxes in `night-city` (unisolated).
+- **`mouseScrolled` does not cancel the wheel** (0.19.0): call `d.originalEvent.preventDefault()` or the page
+  scrolls as the piece zooms.
+- **A conversion shader's palette index is the position in `texture.characters(...)`**, not in the font, and a
+  `discard` leaves the cell beneath untouched (0.19.0). A transparent source canvas converts as black.
+- **The showcase guard wants `signal` written inside each `addEventListener(...)` call**: an options variable
+  named otherwise fails it.

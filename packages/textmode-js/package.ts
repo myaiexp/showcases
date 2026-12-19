@@ -19,8 +19,12 @@ export default definePackage({
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   },
-  // The gallery opens on what the library does at full stretch.
+  // The gallery opens on what the library does at full stretch: the showcases, then the strongest
+  // reference examples.
   lead: [
+    'undercroft',
+    'night-city',
+    'marquee',
     'shader-glyph-plasma',
     'lit-ascii-torus',
     'live-canvas-as-ascii',
