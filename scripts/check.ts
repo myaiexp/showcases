@@ -53,7 +53,10 @@ function scopedCheck(scope: Scope, lock: string | null): StepResult[] {
     results.push(fullTypeCheck(lock));
   } else {
     for (const slug of scope.packages) {
-      const config = writeScopedTsconfig(ROOT, slug, packageInclude(slug));
+      // The package's own tests too: they run under vitest, which never type-checks, so only tsc
+      // catches their strict-index errors before the full check on deploy does.
+      const tests = packageTestFiles(testFiles(), [slug], all);
+      const config = writeScopedTsconfig(ROOT, slug, [...packageInclude(slug), ...tests]);
       results.push(step(`types: ${slug}`, tsc, ['--noEmit', '-p', config]));
     }
     if (scope.core) {

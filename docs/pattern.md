@@ -199,8 +199,10 @@ running it at once pushed the VPS into an out-of-memory kill. So the work is spl
 
 - **`pnpm check:pkg [<pkg>...]`** (`scripts/check.ts`) is the builder's check. Each
   package gets its own tsconfig, written to `node_modules/.cache/showcases-check/`. That
-  tsconfig extends the root one and includes only `packages/<pkg>` and `src/**/*.d.ts`,
-  so the compiler options are the same and only the file set is smaller. The integrity
+  tsconfig extends the root one and includes only `packages/<pkg>`, `src/**/*.d.ts` and the
+  package's `test/<pkg>-*.test.ts` files (vitest never type-checks, so tsc is what catches
+  their strict-index errors), so the compiler options are the same and only the file set is
+  smaller. The integrity
   test then runs for those packages only (`SHOWCASES_PACKAGES`), with any
   `test/<pkg>-*.test.ts`. With no args, the scope comes from the branch's diff against
   master plus untracked files. A `packages/<pkg>/` path adds that package. A path under
