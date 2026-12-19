@@ -1,0 +1,155 @@
+/* Record Crate: the shelf, sleeves and list rows, nested under this example's own selector */
+[data-example='gsap/record-crate'] {
+  .crate {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(240, 230, 208, 0.25) transparent;
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    gap: 14px 12px;
+    padding: 14px 14px 20px;
+  }
+
+  .grid.is-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 6px 10px 16px;
+  }
+
+  .sleeve {
+    position: relative;
+    min-width: 0;
+    cursor: pointer;
+    border-radius: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .art {
+    position: relative;
+    aspect-ratio: 1;
+    background: #000;
+    border-radius: 2px;
+    box-shadow:
+      0 8px 16px -6px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .cover {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .cover svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-areas:
+      't t'
+      'a a'
+      'g y';
+    grid-template-columns: 1fr auto;
+    gap: 2px 6px;
+    margin-top: 7px;
+    min-width: 0;
+  }
+
+  .meta > * {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .t {
+    grid-area: t;
+    font: 700 12.5px/1.2 Georgia, 'Iowan Old Style', serif;
+  }
+
+  .a {
+    grid-area: a;
+    color: var(--rc-mute);
+    font-size: 11px;
+  }
+
+  .g {
+    grid-area: g;
+    color: var(--rc-gold);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .y {
+    grid-area: y;
+    color: var(--rc-mute);
+    font: 10px ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+
+  .is-tiny .g {
+    display: none;
+  }
+
+  .sleeve:hover .t {
+    color: var(--rc-gold);
+  }
+
+  .sleeve.is-hot {
+    outline: 2px solid var(--rc-gold);
+    outline-offset: 4px;
+  }
+
+  .is-list .sleeve {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(240, 230, 208, 0.1);
+    border-radius: 0;
+  }
+
+  .is-list .sleeve:hover {
+    background: rgba(240, 230, 208, 0.05);
+  }
+
+  .is-list .sleeve.is-hot {
+    outline-offset: -2px;
+  }
+
+  .is-list .art {
+    box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.8);
+  }
+
+  .is-list .meta {
+    grid-template-areas:
+      't g y'
+      'a g y';
+    grid-template-columns: minmax(0, 1fr) 84px 44px;
+    align-items: center;
+    margin: 0;
+  }
+
+  .is-narrow .is-list .meta {
+    grid-template-areas:
+      't y'
+      'a y';
+    grid-template-columns: minmax(0, 1fr) 40px;
+  }
+
+  .is-narrow .is-list .g {
+    display: none;
+  }
+}

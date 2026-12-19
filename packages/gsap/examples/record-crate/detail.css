@@ -1,0 +1,143 @@
+/* Record Crate: the detail overlay and its info column, nested under this example's own selector */
+[data-example='gsap/record-crate'] {
+  .detail {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    gap: var(--pad, 16px);
+    padding: var(--pad, 16px);
+  }
+
+  .detail.is-open {
+    display: flex;
+  }
+
+  .detail.is-stacked {
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--pad, 12px) * 0.8);
+  }
+
+  .d-back {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(70% 90% at 25% 40%, #33261b 0%, rgba(51, 38, 27, 0) 70%),
+      #17120e;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .d-la {
+    margin: 36% 0 0;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .d-info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 12px;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    padding: 2px 4px 2px 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(240, 230, 208, 0.25) transparent;
+  }
+
+  .is-stacked .d-info {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .d-top {
+    position: relative;
+    padding-right: 38px;
+  }
+
+  .d-close {
+    position: absolute;
+    top: -2px;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0 0 2px;
+    color: var(--rc-paper);
+    font: 300 22px/1 ui-sans-serif, system-ui, sans-serif;
+    background: transparent;
+    border: 1px solid rgba(240, 230, 208, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .d-close:hover {
+    color: var(--rc-ink);
+    background: var(--rc-gold);
+    border-color: var(--rc-gold);
+  }
+
+  .d-kicker {
+    margin: 0 0 6px;
+    color: var(--rc-gold);
+    font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .d-title {
+    margin: 0;
+    font: 700 clamp(20px, 3.2vw, 30px) / 1.08 Georgia, 'Iowan Old Style', serif;
+  }
+
+  .is-stacked .d-title {
+    font-size: 21px;
+  }
+
+  .d-artist {
+    margin: 4px 0 0;
+    color: var(--rc-mute);
+    font: italic 14px/1.2 Georgia, 'Iowan Old Style', serif;
+  }
+
+  .d-tracks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .d-tracks li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px dotted rgba(240, 230, 208, 0.18);
+    font-size: 13px;
+  }
+
+  .d-tracks .n,
+  .d-tracks .tm {
+    color: var(--rc-mute);
+    font: 11px ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+
+  .d-tracks .nm {
+    display: block;
+  }
+
+  .d-hint {
+    margin: 0;
+    color: var(--rc-mute);
+    font: italic 12px/1.3 Georgia, 'Iowan Old Style', serif;
+  }
+}

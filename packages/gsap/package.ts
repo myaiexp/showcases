@@ -12,6 +12,7 @@ export default definePackage({
   docsUrl: 'https://gsap.com/docs/v3/',
   repo: 'https://github.com/greensock/GSAP',
   added: '2026-06-14',
+  lead: ['departure-board', 'record-crate', 'lumen-lamp', 'paper-toss'],
   // Core (docs/v3/GSAP) first, then the plugin groups in the docs overview's order
   // (Scroll, Text, SVG, Other), then Eases, the Helper functions chapter and the
   // gsap.com/resources guides.
