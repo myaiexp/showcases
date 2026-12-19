@@ -1,0 +1,114 @@
+/* Card wallet: the 3D stack, card faces and backs, the pay terminal and the ledger */
+[data-example='motion/card-wallet'] {
+  .cw {
+    --accent: #8ab4ff;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 14px;
+    overflow: hidden;
+    color: #e8ecf6;
+    background: radial-gradient(120% 100% at 20% 0%, #26304d 0%, #161c32 55%, #0d1122 100%);
+    font-family: ui-rounded, ui-sans-serif, system-ui, 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    user-select: none;
+  }
+  .cw:focus-visible { box-shadow: inset 0 0 0 2px rgba(138, 180, 255, 0.6); }
+  .cw[data-wide='false'] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1.25fr) minmax(0, 1fr); }
+  .cw-small { padding: 10px; gap: 6px 14px; }
+  .cw button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cw button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .cw-bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cw-title b { font-size: 1.2rem; letter-spacing: -0.01em; }
+  .cw-title small { margin-left: 8px; font-size: 0.72rem; opacity: 0.6; }
+  .cw-small .cw-title b { font-size: 1rem; }
+  .cw-ctl { display: flex; gap: 6px; }
+  .cw-btn { padding: 6px 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 99px; background: rgba(255, 255, 255, 0.06); font-size: 0.8rem; font-weight: 600; }
+  .cw[data-busy] .cw-btn { pointer-events: none; opacity: 0.45; }
+
+  /* The stage: one shared vanishing point for every card, depth sorted by their translateZ */
+  .cw-left { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 0; }
+  .cw-stage { position: relative; z-index: 2; flex: none; perspective: 900px; perspective-origin: 50% 25%; transform-style: preserve-3d; }
+  .cw[data-busy] .cw-stage { pointer-events: none; }
+  .cw-hint { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: 0.72rem; opacity: 0.7; pointer-events: none; }
+
+  .cw-card { position: absolute; left: 50%; top: 0; width: var(--cw); height: var(--ch); margin-left: calc(var(--cw) / -2); transform-origin: 50% 100%; transform-style: preserve-3d; cursor: pointer; outline: none; }
+  .cw-pay, .cw-tilt, .cw-flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .cw-card:focus-visible .cw-front { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cw-face { position: absolute; inset: 0; border-radius: calc(var(--cw) * 0.055); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.14); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+  .cw-back { transform: rotateY(180deg); }
+  .cw-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cw-glare, .cw-shade { position: absolute; inset: 0; pointer-events: none; }
+  .cw-shade { background: #080b16; opacity: 0; }
+
+  /* Front: bank, flip corner, chip, masked number, holder, bottom strip (what shows when fanned) */
+  .cw-front > span, .cw-front > i { position: absolute; }
+  .cw-bank { left: 6%; top: 8%; font-size: calc(var(--cw) * 0.052); font-weight: 700; letter-spacing: 0.03em; }
+  .cw-chip { left: 6.5%; top: 34%; width: 13%; height: 17%; border-radius: 14% / 20%; background: linear-gradient(135deg, #f4dd96, #b88a3c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); text-shadow: none; }
+  .cw-num { left: 6%; bottom: 29%; font: 600 calc(var(--cw) * 0.058) / 1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0.08em; white-space: nowrap; }
+  .cw-who { left: 6%; bottom: 17%; display: block; line-height: 1.25; font-size: calc(var(--cw) * 0.034); }
+  .cw-who b { display: block; letter-spacing: 0.06em; }
+  .cw-who small { font-size: inherit; opacity: 0.8; }
+  .cw-meta { left: 6%; right: 6%; bottom: 6%; display: flex; align-items: center; justify-content: space-between; font-size: calc(var(--cw) * 0.04); }
+  .cw-meta b { font-weight: 700; letter-spacing: 0.03em; }
+  .cw-net { position: relative; display: block; width: calc(var(--cw) * 0.11); height: calc(var(--cw) * 0.065); }
+  .cw-net u { position: absolute; top: 0; width: 60%; height: 100%; border-radius: 50%; background: rgba(255, 255, 255, 0.7); mix-blend-mode: screen; }
+  .cw-net u:first-child { left: 0; background: rgba(255, 190, 120, 0.85); }
+  .cw-net u:last-child { right: 0; background: rgba(255, 110, 150, 0.8); }
+  .cw-flipbtn { position: absolute; top: 5%; right: 4%; width: calc(var(--cw) * 0.1); height: calc(var(--cw) * 0.1); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; pointer-events: none; }
+  .cw-back .cw-flipbtn { right: auto; left: 4%; }
+  .cw-card[data-front] .cw-flipbtn { pointer-events: auto; }
+  .cw-flipbtn svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Back: magnetic stripe, signature panel with the masked security code, fine print, a hologram */
+  .cw-back > span, .cw-back > i { position: absolute; }
+  .cw-stripe { left: 0; right: 0; top: 13%; height: 17%; background: #0b0d14; }
+  .cw-sign { left: 6%; right: 6%; top: 40%; height: 17%; display: flex; align-items: center; justify-content: space-between; padding: 0 3%; border-radius: 3px; background: repeating-linear-gradient(45deg, #f1efe8 0 6px, #e4e1d6 6px 12px); color: #1a1a22; text-shadow: none; font-size: calc(var(--cw) * 0.036); }
+  .cw-sign em { font-size: 0.85em; opacity: 0.6; }
+  .cw-sign b { padding: 1px 6px; background: #fff; letter-spacing: 0.2em; }
+  .cw-fine { left: 6%; right: 26%; bottom: 8%; font-size: calc(var(--cw) * 0.03); line-height: 1.35; opacity: 0.75; }
+  .cw-holo { right: 7%; bottom: 8%; width: calc(var(--cw) * 0.15); height: calc(var(--cw) * 0.15); border-radius: 50%; background: conic-gradient(from 20deg, #7ef0d2, #8ab4ff, #f29ae0, #ffd98a, #7ef0d2); opacity: 0.85; text-shadow: none; }
+
+  /* The terminal: a ring that fills while you hold, a check that draws once the card arrives */
+  .cw-term { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; height: 64px; }
+  .cw-small .cw-term { height: 52px; }
+  .cw-paybtn { position: relative; flex: none; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.06); color: #cdd6f0; touch-action: none; }
+  .cw-small .cw-paybtn { width: 46px; height: 46px; }
+  .cw-paybtn svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .cw-pring { transform: rotate(-90deg); }
+  .cw-ring-bg, .cw-ring { fill: none; stroke-width: 3.5; }
+  .cw-ring-bg { stroke: rgba(255, 255, 255, 0.14); }
+  .cw-ring { stroke: #8ab4ff; stroke-dasharray: 0 1; }
+  .cw-pglyph { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .cw-pglyph circle { fill: currentColor; stroke: none; }
+  .cw-check { stroke: #5be3a0; stroke-width: 5; stroke-linecap: butt; stroke-dasharray: 0 1; }
+  .cw-term-text b { display: block; font-size: 0.86rem; }
+  .cw-term-text small { display: block; font-size: 0.72rem; opacity: 0.65; font-variant-numeric: tabular-nums; }
+
+  /* The ledger: the selected card's balance and a fixed pool of rows */
+  .cw-ledger { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 12px 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; background: rgba(255, 255, 255, 0.04); }
+  .cw-small .cw-ledger { padding: 8px 12px; border-radius: 12px; }
+  .cw-lhead small { display: block; font-size: 0.72rem; opacity: 0.65; }
+  .cw-bal { display: block; font-size: 1.7rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .cw-small .cw-bal { font-size: 1.3rem; }
+  .cw-rows { display: flex; flex-direction: column; gap: 7px; min-height: 0; margin: 10px 0 0; padding: 0; overflow: hidden; list-style: none; }
+  .cw-small .cw-rows { gap: 4px; margin-top: 6px; }
+  .cw-rows li { display: flex; align-items: center; gap: 10px; }
+  .cw-rows li[hidden] { display: none; }
+  .cw-rows i { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: hsl(var(--h, 220) 55% 30%); color: hsl(var(--h, 220) 90% 88%); font-size: 0.78rem; font-style: normal; font-weight: 700; }
+  .cw-small .cw-rows i { width: 22px; height: 22px; font-size: 0.68rem; }
+  .cw-rows span { flex: 1 1 auto; min-width: 0; }
+  .cw-rows span b { display: block; overflow: hidden; font-size: 0.82rem; text-overflow: ellipsis; white-space: nowrap; }
+  .cw-rows span small { display: block; font-size: 0.68rem; opacity: 0.55; }
+  .cw-small .cw-rows span small { display: none; }
+  .cw-rows em { flex: none; font-size: 0.84rem; font-style: normal; font-variant-numeric: tabular-nums; }
+  .cw-rows em[data-in='true'] { color: #7be3a6; }
+}
