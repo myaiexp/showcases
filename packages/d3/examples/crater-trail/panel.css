@@ -1,0 +1,147 @@
+/* Crater Trail: side panel, buttons, tight heights */
+[data-example='d3/crater-trail'] {
+  .ct-panel {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden auto;
+    padding: 8px 10px;
+  }
+  .ct-head,
+  .ct-copy,
+  .ct-probe,
+  .ct-tip,
+  .ct-note {
+    display: none;
+  }
+  .ct-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ct-seg,
+  .ct-acts {
+    display: flex;
+    gap: 8px;
+  }
+  .ct-btn {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--fg-1);
+    font: 600 12.5px Inter, system-ui, sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ct-gold);
+      outline-offset: 2px;
+    }
+    &.on {
+      background: rgba(255, 107, 107, 0.18);
+      border-color: var(--ct-coral);
+      color: #fff;
+    }
+    &.ghost {
+      background: transparent;
+    }
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  [data-mode='wide'] .ct-panel {
+    padding: 22px 22px 18px;
+    gap: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    .ct-head,
+    .ct-copy,
+    .ct-probe,
+    .ct-tip,
+    .ct-note {
+      display: block;
+    }
+    .ct-seg {
+      flex-direction: column;
+    }
+    .ct-btn {
+      text-align: left;
+      min-height: 42px;
+    }
+    .ct-acts .ct-btn {
+      text-align: center;
+    }
+    .ct-note {
+      margin-top: auto;
+    }
+  }
+  .ct-title {
+    margin: 0;
+    font-family: Lora, Georgia, serif;
+    font-variant-numeric: normal; /* Lora's tabular figures widen its space */
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ct-paper);
+  }
+  .ct-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .ct-copy,
+  .ct-probe,
+  .ct-tip,
+  .ct-note {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--fg-2);
+  }
+  .ct-tip {
+    font-size: 13px;
+    color: var(--fg-3);
+  }
+  .ct-probe {
+    min-height: 3em;
+    color: var(--ct-gold);
+    font-size: 13px;
+  }
+  .ct-note {
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--fg-3);
+  }
+  [data-tight='true'] {
+    .ct-panel {
+      padding-top: 16px;
+      padding-bottom: 12px;
+      gap: 10px;
+    }
+    .ct-note,
+    .ct-tip {
+      display: none;
+    }
+    .ct-title {
+      font-size: 23px;
+    }
+    .ct-copy {
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .ct-btn {
+      min-height: 32px;
+    }
+    .ct-probe {
+      min-height: 2.6em;
+    }
+  }
+}

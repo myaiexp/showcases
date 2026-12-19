@@ -165,6 +165,7 @@
   .ts-title {
     margin: 0;
     font-family: Lora, Georgia, serif;
+    font-variant-numeric: normal; /* Lora's tabular figures widen its space */
     font-size: 23px;
     font-weight: 700;
     line-height: 1.2;
@@ -184,6 +185,7 @@
   }
   .ts-name {
     font-family: Lora, Georgia, serif;
+    font-variant-numeric: normal; /* Lora's tabular figures widen its space */
     font-size: 19px;
     font-weight: 700;
     line-height: 1.25;

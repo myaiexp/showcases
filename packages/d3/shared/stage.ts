@@ -156,7 +156,9 @@ export async function createStage(
       return !life.disposed;
     },
     own(thing) {
-      owned.push(thing);
+      // An async setup can resume after unmount (an awaited data load): stop at once what it starts then.
+      if (life.disposed) thing.stop();
+      else owned.push(thing);
       return thing;
     },
     every(ms, fn) {
@@ -168,7 +170,8 @@ export async function createStage(
       return life.after(ms, () => guard(fn));
     },
     onCleanup(fn) {
-      cleanups.push(fn);
+      if (life.disposed) fn();
+      else cleanups.push(fn);
     },
     canvas() {
       const canvas = document.createElement('canvas');

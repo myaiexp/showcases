@@ -1,0 +1,47 @@
+// d3 showcase: Crater Trail
+import { defineShowcase } from '@/types.ts';
+
+export default defineShowcase({
+  title: 'Crater Trail',
+  summary:
+    'Plan a walk over Maunga Whau, an Auckland volcano, on a terraced contour map. Tap to drop waypoints and drag them about; a Catmull-Rom curve is sampled every few metres over bilinear heights to give an elevation profile, distance, ascent, descent, steepest grade and a walking time by Naismith\u2019s rule. Slide along the profile to put a walker on the map, or brush a stretch of it to light up that part of the route.',
+  tags: [
+    'contours',
+    'geoPath',
+    'geoIdentity',
+    'scaleSequential',
+    'zoom',
+    'zoom.transform',
+    'drag',
+    'brushX',
+    'brush.move',
+    'curveCatmullRom',
+    'line',
+    'area',
+    'axisBottom',
+    'bisector',
+    'extent',
+    'format',
+    'selection.join',
+    'transition',
+  ],
+  docs: [
+    'repo/docs/d3-contour/contour.md',
+    'repo/docs/d3-geo/path.md',
+    'repo/docs/d3-geo/projection.md',
+    'repo/docs/d3-scale/sequential.md',
+    'repo/docs/d3-zoom.md',
+    'repo/docs/d3-drag.md',
+    'repo/docs/d3-brush.md',
+    'repo/docs/d3-shape/curve.md',
+    'repo/docs/d3-shape/line.md',
+    'repo/docs/d3-shape/area.md',
+    'repo/docs/d3-axis.md',
+    'repo/docs/d3-array/bisect.md',
+    'repo/docs/d3-array/summarize.md',
+    'repo/docs/d3-format.md',
+    'repo/docs/d3-selection/joining.md',
+    'repo/docs/d3-transition.md',
+  ],
+  added: '2026-12-19',
+});

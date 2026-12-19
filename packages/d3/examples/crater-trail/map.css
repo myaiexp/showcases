@@ -1,0 +1,207 @@
+/* Crater Trail: stage, contour map, route, captions */
+[data-example='d3/crater-trail'] {
+  --ct-coral: #ff6b6b;
+  --ct-gold: #ffd166;
+  --ct-green: #3ddc97;
+  --ct-leaf: #9be28f;
+  --ct-paper: #f4efe2;
+  --ct-ink: #0d1a15;
+  font-family: Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  text-justify: none;
+  hyphens: none;
+  word-spacing: normal;
+
+  .d3-stage {
+    background: var(--bg-surface);
+    color: var(--fg-2);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ct-mapbox {
+    position: absolute;
+    overflow: hidden;
+    background: #14231d;
+  }
+  .ct-map {
+    position: absolute;
+    inset: 0;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  [data-mode='card'] .ct-map {
+    pointer-events: none;
+  }
+  .fill {
+    stroke: rgba(8, 18, 14, 0.22);
+    stroke-width: 0.6;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+  .idx {
+    fill: none;
+    stroke: rgba(8, 18, 14, 0.58);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+  .label,
+  .scale-text,
+  .readout {
+    font-size: 10px;
+    font-weight: 600;
+    fill: var(--ct-paper);
+    stroke: rgba(10, 20, 15, 0.85);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    pointer-events: none;
+  }
+  .route-halo,
+  .route,
+  .route-hi {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .route-halo {
+    stroke: rgba(8, 14, 12, 0.78);
+    stroke-width: 6.5;
+  }
+  .route-hi {
+    stroke: var(--ct-gold);
+    stroke-width: 11;
+    stroke-opacity: 0.6;
+  }
+  .route {
+    stroke: var(--ct-coral);
+    stroke-width: 3;
+  }
+  .wp {
+    cursor: grab;
+    touch-action: none;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .dot {
+    fill: var(--ct-coral);
+    stroke: #fff;
+    stroke-width: 2;
+  }
+  .wp.first .dot {
+    fill: var(--ct-green);
+  }
+  .num {
+    font-size: 9px;
+    font-weight: 700;
+    fill: var(--ct-ink);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .walker {
+    pointer-events: none;
+  }
+  .walker-ring {
+    fill: rgba(255, 255, 255, 0.28);
+    stroke: #fff;
+    stroke-width: 1.5;
+  }
+  .walker-dot {
+    fill: #fff;
+    stroke: var(--ct-coral);
+    stroke-width: 2.5;
+  }
+  .scale-line {
+    fill: none;
+    stroke: var(--ct-paper);
+    stroke-width: 1.6;
+    filter: drop-shadow(0 0 1.5px rgba(10, 20, 15, 0.9));
+  }
+
+  .ct-caption {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-width: calc(100% - 24px);
+    padding: 6px 11px 7px;
+    border-radius: 10px;
+    background: rgba(10, 20, 15, 0.66);
+    pointer-events: none;
+    &[hidden] {
+      display: none;
+    }
+  }
+  .ct-caption-title {
+    font-family: Lora, Georgia, serif;
+    font-variant-numeric: normal; /* Lora's tabular figures widen its space */
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ct-paper);
+  }
+  .ct-caption-note {
+    font-size: 10.5px;
+    color: var(--fg-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  [data-mode='card'] .ct-caption-note {
+    display: none;
+  }
+  .ct-hint {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 150px);
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(10, 20, 15, 0.72);
+    color: var(--ct-paper);
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    &.gone {
+      display: none;
+    }
+  }
+  [data-mode='card'] .dot {
+    stroke-width: 1;
+  }
+  .ct-zoom {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    button {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      background: rgba(10, 20, 15, 0.72);
+      color: var(--ct-paper);
+      font: 600 18px/1 Inter, system-ui, sans-serif;
+      cursor: pointer;
+      &:hover {
+        background: rgba(10, 20, 15, 0.9);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--ct-gold);
+        outline-offset: 2px;
+      }
+    }
+  }
+}

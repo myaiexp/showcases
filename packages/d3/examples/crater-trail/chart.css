@@ -1,0 +1,154 @@
+/* Crater Trail: stats row and elevation profile */
+[data-example='d3/crater-trail'] {
+  .ct-stats {
+    position: absolute;
+    display: flex;
+    box-sizing: border-box;
+    padding: 0 6px;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .ct-stat {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 8px;
+  }
+  .ct-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+    white-space: nowrap;
+  }
+  .ct-stat-value {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--fg-1);
+    white-space: nowrap;
+  }
+  [data-mode='narrow'] .ct-stat {
+    padding: 0 4px;
+  }
+  [data-mode='narrow'] .ct-stat-value {
+    font-size: 14px;
+  }
+  [data-mode='narrow'] .ct-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  .ct-stats.compact {
+    padding: 0 8px;
+    .ct-stat {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .ct-stat-value {
+      font-size: 12.5px;
+    }
+    .ct-stat-label {
+      font-size: 9px;
+    }
+    .ct-stat:nth-child(3),
+    .ct-stat:nth-child(4) {
+      display: none;
+    }
+  }
+
+  .ct-profile {
+    position: absolute;
+    display: block;
+    overflow: visible;
+  }
+  .g0 {
+    stop-color: #7fcf7a;
+    stop-opacity: 0.7;
+  }
+  .g1 {
+    stop-color: #2f5d3d;
+    stop-opacity: 0.12;
+  }
+  .line {
+    fill: none;
+    stroke: var(--ct-leaf);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .axis text {
+    font-size: 10.5px;
+    fill: var(--fg-3);
+  }
+  .axis .domain {
+    display: none;
+  }
+  .axis-y line {
+    stroke: rgba(255, 255, 255, 0.07);
+  }
+  .axis-x line {
+    stroke: rgba(255, 255, 255, 0.2);
+  }
+  .band {
+    fill: var(--ct-gold);
+    fill-opacity: 0.2;
+    pointer-events: none;
+  }
+  .cursor {
+    pointer-events: none;
+    line {
+      stroke: #fff;
+      stroke-opacity: 0.75;
+      stroke-width: 1;
+    }
+    circle {
+      fill: #fff;
+      stroke: var(--ct-coral);
+      stroke-width: 2.5;
+    }
+  }
+  .readout {
+    font-size: 11px;
+  }
+  .empty {
+    font-size: 12.5px;
+    fill: var(--fg-3);
+    pointer-events: none;
+  }
+  .scrub {
+    fill: transparent;
+    cursor: col-resize;
+    touch-action: pan-y;
+  }
+  .strip {
+    touch-action: none;
+  }
+  .strip-bg {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(255, 255, 255, 0.1);
+  }
+  .strip-area {
+    fill: rgba(155, 226, 143, 0.2);
+    pointer-events: none;
+  }
+  .strip-hint {
+    font-size: 11px;
+    fill: var(--fg-3);
+    pointer-events: none;
+  }
+  .brush .overlay {
+    cursor: crosshair;
+  }
+  .brush .selection {
+    fill: var(--ct-gold);
+    fill-opacity: 0.28;
+    stroke: var(--ct-gold);
+    stroke-opacity: 0.9;
+  }
+  .brush .handle {
+    fill: var(--ct-gold);
+    fill-opacity: 0.85;
+  }
+}
