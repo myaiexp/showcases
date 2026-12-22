@@ -326,8 +326,11 @@ checked with caxi as pattern.md § Adding an example says (**WebGL needs caxi wi
   `test/penrose-examples.test.ts` fails degenerate layouts (negative sizes, off canvas) for every card
   variation; `test/penrose-citations.test.ts` wants every Style function called to appear in a cited docs file.
 - **Perspective** (`perspective`): examples share one Web Worker engine (`shared/setup.ts`), so a table left
-  behind outlives its example. Delete views, then viewers, then tables; an example that builds derived tables
-  through the viewer gets its own worker and terminates it.
+  behind outlives its example. Clean up through `teardown(viewers, tables)` (`shared/setup.ts`: viewers, then
+  tables in the order given) or, when the example also makes views, derived or joined tables, `scope()`
+  (`shared/scope.ts`). `scope()` deletes last-created-first, so register each object as it is created: a table
+  can't be deleted while a view reads it, nor a view while a derived table reads it. An example that builds
+  derived tables through the viewer gets its own worker and terminates it.
 - **Phaser** (`phaser`, `phaser` 4.2.1, WebGL): every game is `stage.own(new Phaser.Game({ ...stage.config, … }))`
   on `shared/stage.ts` (`createStage`). `stage.own` destroys the game at once (`Game.destroy` only flags it for
   the next step) and loses its WebGL context, which Phaser never does. The config pins WebGL, FIT scaling at
@@ -388,6 +391,13 @@ checked with caxi as pattern.md § Adding an example says (**WebGL needs caxi wi
   because `shikiToMonaco` patches `monaco.editor` for the whole window. `test/shiki-offline.test.ts`: the common
   set, plus innerHTML, highlighters outside `stage.own`, writes to the shorthand singleton and unframed Monaco
   use.
+- **Sigma.js** (`sigma`, `sigma` 4 with `graphology` and the `@sigma/*` companions): no shared stage, trap list
+  or test of its own. Each example makes its own `.stage` div, sized in its `style.css` (480px, or 100% under
+  `.sc-example-card &`), because Sigma throws on a container with no width or height. It calls
+  `new Sigma(graph, container, …)` on that div, and cleanup clears its timers, kills any layout
+  (`layout.kill()`), then calls `renderer.kill()`, which frees the WebGL context and empties the container, so
+  controls go outside it. An example that rebuilds its renderer kills the old one first. Data is generated or
+  inlined in the example's folder (usually `data.ts`), never fetched.
 - **Sortable.js** (`sortablejs`): the trap list is in `shared/lifecycle.ts`. One drag per page lives in module
   state: cards script touch drags through `shared/drive.ts` (one page-wide queue) and tear down with
   `release()`, since `destroy()` ends any drag on the page. Plugins mount once per page (`mountOnce`).
@@ -434,8 +444,9 @@ checked with caxi as pattern.md § Adding an example says (**WebGL needs caxi wi
   offline, its cues and ears replayed), the full view through `shared/live.ts` (`openLive`) and
   `shared/ears.ts` (`liveEars`, `bands`).
 - **tsl-textures** (`tsl-textures`): build on `shared/stage.ts` (`createStage`) with `params()` (every parameter
-  a uniform, the docs' snapshots as presets) and `model()`/`lineup()`. `vite.config.ts` maps the library's bare
-  `three` to `three/webgpu`. `shared/tsl-textures.d.ts` types each texture from its src `defaults`, and
+  a uniform, the docs' snapshots as presets) and `model()`/`lineup()`. `scripts/vite/three-addons.ts` maps the
+  library's bare `three` to `three/webgpu`, as it does for three's addons (see Three.js).
+  `shared/tsl-textures.d.ts` types each texture from its src `defaults`, and
   `test/tsl-textures-types.test.ts` fails when a bump changes them.
 - **tsParticles** (`tsparticles`, `@tsparticles/engine` 4.6, Canvas 2D): build on `shared/stage.ts`
   (`await createStage`). The page has one engine, `tsParticles`, and it closes registration on its first load,

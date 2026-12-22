@@ -107,7 +107,8 @@ that enforce them; the trap list holds the detail behind them.
 
 ## Preview cards
 
-Gallery cards are 200px tall and have `pointer-events: none`; a click opens the full view.
+Gallery cards are 200px tall (320px for a showcase, [showcases.md](showcases.md) § Sizes) and
+have `pointer-events: none`; a click opens the full view.
 `src/preview/host.ts` mounts them one at a time, nearest to the viewport centre first,
 once a card has been in view for 150 ms, and unmounts a card 800 ms after it leaves view.
 At most 6 run at once. When the page drops under ~20 fps the cap falls (to 1 at worst)
@@ -116,12 +117,12 @@ slow is skipped for the rest of the visit (its stage gets `data-preview="benched
 heavy card therefore stays blank on slow devices. So in `ctx.preview`:
 
 - look alive with no input: autoplay or loop, or cycle sample inputs on a timer;
-- skip control panels; fit about 260×200;
+- skip control panels; fit about 260×200 (a showcase: 320px tall, from phone width up to about 700px);
 - no network requests, no sound;
 - keep it light (fewer particles, a lower resolution).
 
-`el` is a flex column that centres its children: in a card, inside a fixed 200px box
-that clips; in the full view, a block at least 360px tall. Content that should span
+`el` is a flex column that centres its children: in a card, inside a box of the card's
+fixed height that clips; in the full view, a block at least 360px tall. Content that should span
 the full width needs `width: 100%`.
 
 ## Styles
@@ -191,9 +192,9 @@ The pattern takes only these changes:
    `/* header */` comment), plus comparisons' `sourceUrl` and `ours` slugs.
 5. Look at the card and the full view in `pnpm dev`. To check many cards at once, open
    `/dev/cards.html?pkg=<pkg>` (`&slugs=a,b` or `&offset=16&limit=16`, `&settle=<ms>`).
-   It mounts each card with `preview: true` into a 280×200 box, one at a time and without
-   the gallery's frame-rate governor, so a slow headless browser (SwiftShader) shows every
-   card instead of blanking some. Each label reads OK / EMPTY / THROW and the mount time;
+   It mounts each card with `preview: true` into a 280×200 box (560×320 for a showcase), one
+   at a time and without the gallery's frame-rate governor, so a slow headless browser
+   (SwiftShader) shows every card instead of blanking some. Each label reads OK / EMPTY / THROW and the mount time;
    `window.__cards` has `results` (filled as cards land, each with the `errors` it logged and,
    apart, its console `warnings`), `finished`, `pageErrors`, `pageWarnings`, `done`, and
    `unmount()`, which runs every cleanup and reports CLEANUP-THROW. Warnings show on the label
@@ -240,9 +241,8 @@ pushed the VPS into an out-of-memory kill. So the work is split:
   tsconfig extends the root one and includes only `packages/<pkg>`, `src/**/*.d.ts` and the
   package's `test/<pkg>-*.test.ts` files (vitest never type-checks, so tsc is what catches
   their strict-index errors), so the compiler options are the same and only the file set is
-  smaller. The integrity
-  test then runs for those packages only (`SHOWCASES_PACKAGES`), with any
-  `test/<pkg>-*.test.ts`. With no args, the scope comes from the branch's diff against
+  smaller (about 0.5 GB at most). It never builds. The integrity test then runs for those
+  packages only (`SHOWCASES_PACKAGES`), with any `test/<pkg>-*.test.ts`. With no args, the scope comes from the branch's diff against
   master plus untracked files. A `packages/<pkg>/` path adds that package. A path under
   any other root tsconfig `include` entry adds the app-shell type-check and every test.
   `tsconfig.json`, or anything under a directory the tsconfig `paths` point into (`src`,
@@ -289,6 +289,8 @@ bundler's memory is not handed back. So the dev server never bundles:
   a subagent reuses the session's server. `pnpm dev --replace` stops it and starts afresh (a
   bigger heap, a wedged server). Raw `pnpm exec vite` prints the running one's URL and exits 1.
   A claim names its holder by pid and start time, so a crashed server never blocks a restart.
+- **Vendored docs are not watched** (`scripts/dev/package-watcher.ts`), so restart the server
+  with `--replace` after `pnpm vendor-docs`.
 
 The startup scan only works because `optimizeDeps.entries` leaves vendored docs out: their
 HTML imports code that does not resolve, and one failure makes Vite skip the whole scan.

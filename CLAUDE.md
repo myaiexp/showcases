@@ -47,17 +47,12 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
 
 ## Commands
 
-- `pnpm dev`: dev server, one per worktree (a second `pnpm dev` prints the running one's URL;
-  `--replace` restarts it). Restart it after `pnpm vendor-docs`: it never watches vendored docs.
-  [docs/pattern.md](docs/pattern.md) § Dev server.
-- `pnpm check:pkg [<pkg>...]`: **what builders run.** It type-checks only those packages and
-  their `test/<pkg>-*.test.ts` files (about 0.5 GB at most), and runs their integrity checks
-  and those tests. With no args, it works out the scope from the branch's changes against master;
-  a `src/` or `tsconfig.json` change brings in the whole-repo tsc. It never builds.
-- `pnpm check`: the whole repo, several GB per heavy step. Each heavy step queues on a lock
-  shared by every worktree. Run it only after changing shared config. CI and deploy's
-  type-check gate run the whole-repo check on every land. Measurements and details:
-  [docs/pattern.md](docs/pattern.md) § Checking.
+- `pnpm dev`: dev server, one per worktree; `--replace` restarts it, needed after
+  `pnpm vendor-docs` ([docs/pattern.md](docs/pattern.md) § Dev server).
+- `pnpm check:pkg [<pkg>...]`: **what builders run**: types and tests for those packages, or for
+  what the branch changed ([docs/pattern.md](docs/pattern.md) § Checking).
+- `pnpm check`: the whole repo, several GB per heavy step. Run it only after changing shared
+  config; CI checks the whole repo on every land (same section).
 - `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`
   for a reference example or `pnpm new-showcase <pkg> <slug> "<Title>"` for a showcase.
 - `pnpm vendor-docs <pkg>`: (re)fetch a package's docs from its `docs/SOURCE.json`.
@@ -79,8 +74,9 @@ GitHub Pages. No service on the VPS.
   `[data-example='<pkg>/<slug>']`. The integrity test enforces this.
 - `mount()` must return a cleanup that stops everything it started: loops, timers,
   tweens, audio, listeners. Gallery previews mount and unmount as the reader scrolls.
-- A preview card (`ctx.preview`) has no pointer input and is 200px tall. It must look
-  alive without input and must not send network requests or play sound.
+- A preview card (`ctx.preview`) has no pointer input and is 200px tall (320px for a showcase,
+  docs/showcases.md § Sizes). It must look alive without input and must not send network
+  requests or play sound.
 - Docs with `redistribute: false` are gitignored. Run `pnpm vendor-docs <pkg>` in a
   fresh worktree before building that package's examples.
 - Slugs (package and example dir names) are permanent once published: URLs and
