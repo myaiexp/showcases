@@ -1,4 +1,6 @@
 // Seeded random helpers for growing the programmatically built graph
+import { seeded } from '@/random.ts';
+
 const COLORS = ['#e22653', '#277da1', '#43aa8b', '#f9a03f', '#9b5de5'];
 const NAMES = ['Alice', 'Bob', 'Carol', 'Dave', 'Erin', 'Frank', 'Grace', 'Heidi', 'Ivan', 'Judy', 'Mallory', 'Niaj'];
 

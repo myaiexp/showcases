@@ -4,6 +4,8 @@ import type { EChartsInitOpts, EChartsType } from 'echarts';
 import darkTheme from 'echarts/lib/theme/dark.js';
 import type { MountContext } from '@/types.ts';
 
+export { button, controlBar, select, slider } from './controls.ts';
+
 export { echarts };
 
 /**
@@ -95,73 +97,6 @@ export function createChart(el: HTMLElement, { preview }: MountContext, options:
 function cancelPendingPaint(chart: EChartsType): void {
   const painter = chart.getZr().painter as unknown as { _redrawId?: unknown } | undefined;
   if (painter && '_redrawId' in painter) painter._redrawId = undefined;
-}
-
-/** A row for an example's controls, placed above the chart. Not used in previews. */
-export function controlBar(el: HTMLElement): HTMLDivElement {
-  const bar = document.createElement('div');
-  bar.style.display = 'flex';
-  bar.style.flexWrap = 'wrap';
-  bar.style.gap = '8px';
-  bar.style.alignItems = 'center';
-  bar.style.width = '100%';
-  bar.style.padding = '8px 0';
-  bar.style.fontSize = '13px';
-  el.append(bar);
-  return bar;
-}
-
-export function button(bar: HTMLElement, label: string, onClick: () => void): HTMLButtonElement {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = label;
-  b.addEventListener('click', onClick);
-  bar.append(b);
-  return b;
-}
-
-export function select(bar: HTMLElement, label: string, values: readonly string[], onChange: (v: string) => void): HTMLSelectElement {
-  const wrap = document.createElement('label');
-  wrap.style.display = 'flex';
-  wrap.style.gap = '6px';
-  wrap.style.alignItems = 'center';
-  const sel = document.createElement('select');
-  for (const v of values) sel.add(new Option(v, v));
-  sel.addEventListener('change', () => onChange(sel.value));
-  wrap.append(label, sel);
-  bar.append(wrap);
-  return sel;
-}
-
-export function slider(
-  bar: HTMLElement,
-  label: string,
-  [min, max, step]: readonly [number, number, number],
-  value: number,
-  onInput: (v: number) => void,
-): HTMLInputElement {
-  const wrap = document.createElement('label');
-  wrap.style.display = 'flex';
-  wrap.style.gap = '6px';
-  wrap.style.alignItems = 'center';
-  const text = document.createElement('span');
-  const input = document.createElement('input');
-  input.type = 'range';
-  input.min = String(min);
-  input.max = String(max);
-  input.step = String(step);
-  input.value = String(value);
-  const show = (): void => {
-    text.textContent = `${label} ${input.value}`;
-  };
-  input.addEventListener('input', () => {
-    show();
-    onInput(Number(input.value));
-  });
-  show();
-  wrap.append(text, input);
-  bar.append(wrap);
-  return input;
 }
 
 /** Runs `tick` every `ms` until the returned stop function is called. */

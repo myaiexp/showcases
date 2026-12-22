@@ -2,7 +2,7 @@
 import { fitViewportToNodes, getNodesInViewport } from '@sigma/utils';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildClusterGraph } from './data.ts';
+import { buildClusterGraph } from '../../shared/cluster-graph.ts';
 import './style.css';
 
 const CLUSTERS = 5;

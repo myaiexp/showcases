@@ -1,7 +1,8 @@
 // Timer with delay and autoplay: false, started by hand, with then() reporting completion
 import { createTimer, type Timer } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, h, readout, slider } from './dom.ts';
+import { button, slider } from '../../shared/controls.ts';
+import { h, readout } from '../../shared/dom.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -46,7 +47,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = h('div', 'controls', '', stage);
     button(controls, 'Play', play, true);
-    slider(controls, 'delay', 0, 3000, delay, 100, (v) => (delay = v));
+    slider(controls, 'delay', { min: 0, max: 3000, step: 100, value: delay }, (v) => (delay = v));
     $status.textContent = 'press Play';
   }
 

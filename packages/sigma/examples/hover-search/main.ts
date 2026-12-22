@@ -1,7 +1,7 @@
 // Highlights a hovered node's neighbourhood or a label search through custom sigma state
 import Sigma, { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
+import { buildGraph } from '../../shared/ring-graph.ts';
 import './style.css';
 
 const PREVIEW_QUERIES = ['ar', 'kal', 'mir', ''];

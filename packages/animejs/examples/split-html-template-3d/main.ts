@@ -1,7 +1,7 @@
 // Template-split characters into three-faced blocks and tumble them with a timeline
 import { createTimeline, splitText, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { slider } from './ui.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 // {value} becomes the character, {i} its index. Display styles are added by the library.

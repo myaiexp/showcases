@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildClusters } from './data.ts';
-import { addRange, addSelect, controlRow } from './ui.ts';
+import { controlRow, select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const RULES = ['all auto', 'hubs always visible', 'group 0 hidden'] as const;
@@ -49,11 +49,11 @@ const mount: Mount = (el, { preview }) => {
     }, 250);
   } else {
     const row = controlRow(el);
-    addRange(row, 'labelDensity', [0.1, 4, 0.1], 1, (v) => renderer.setSetting('labelDensity', v));
-    addRange(row, 'labelRenderedSizeThreshold', [0, 20, 1], 6, (v) =>
+    slider(row, 'labelDensity', [0.1, 4, 0.1], 1, (v) => renderer.setSetting('labelDensity', v));
+    slider(row, 'labelRenderedSizeThreshold', [0, 20, 1], 6, (v) =>
       renderer.setSetting('labelRenderedSizeThreshold', v),
     );
-    addSelect(row, 'labelVisibility', RULES, RULES[0], applyRule);
+    select(row, 'labelVisibility', RULES, RULES[0], applyRule);
   }
 
   return () => {

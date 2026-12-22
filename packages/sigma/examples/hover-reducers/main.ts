@@ -1,7 +1,7 @@
 // Neighbourhood highlighting on hover done with nodeReducer and edgeReducer instead of style rules
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
+import { buildGraph } from '../../shared/ring-graph.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

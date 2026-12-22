@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildGraph } from './data.ts';
-import { addRange, addSelect, controlRow } from './ui.ts';
+import { controlRow, select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 interface Look {
@@ -54,8 +54,8 @@ const mount: Mount = (el, { preview }) => {
     timer = window.setInterval(() => apply(LOOKS[names[i++ % names.length] ?? 'none'] ?? {}), 1300);
   } else {
     const row = controlRow(el);
-    addSelect(row, 'labelBackgroundColor', Object.keys(LOOKS), 'white 80%', (name) => apply(LOOKS[name] ?? {}));
-    addRange(row, 'labelBackgroundPadding', [0, 16, 1], 4, (labelBackgroundPadding) => apply({ labelBackgroundPadding }));
+    select(row, 'labelBackgroundColor', Object.keys(LOOKS), 'white 80%', (name) => apply(LOOKS[name] ?? {}));
+    slider(row, 'labelBackgroundPadding', [0, 16, 1], 4, (labelBackgroundPadding) => apply({ labelBackgroundPadding }));
   }
 
   return () => {

@@ -21,10 +21,9 @@ const mount: Mount = (el, { preview }) => {
     .add(d1, { x: '10rem' }, 500)
     .add(d2, { x: '10rem' }, 1000);
 
-  const dispose = preview ? undefined : buildControls(el, tl);
+  if (!preview) buildControls(el, tl);
 
   return () => {
-    dispose?.();
     tl.revert();
   };
 };

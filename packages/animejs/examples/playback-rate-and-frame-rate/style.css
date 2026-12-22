@@ -4,6 +4,7 @@
   .head { display: flex; justify-content: space-between; font-size: 0.8rem; }
   .label { color: var(--fg-2); }
   .value { color: var(--green); font-variant-numeric: tabular-nums; }
+  .ctl input { flex: 1; }
   .track { height: 2rem; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
   .circle { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); }
 }

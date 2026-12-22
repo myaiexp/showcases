@@ -3,7 +3,7 @@ import Graph from 'graphology';
 import Sigma from 'sigma';
 import { layerDashed, layerGradient, layerPlain } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
-import { hueToHex } from './hue.ts';
+import { hueToHex } from '../../shared/hue.ts';
 import './style.css';
 
 const LAYERS = ['layerPlain', 'layerGradient', 'layerDashed'] as const;

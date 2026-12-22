@@ -2,7 +2,7 @@
 import Sigma, { DEFAULT_STYLES } from 'sigma';
 import ForceSupervisor from 'graphology-layout-force/worker';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
+import { buildGraph } from '../../shared/ring-graph.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

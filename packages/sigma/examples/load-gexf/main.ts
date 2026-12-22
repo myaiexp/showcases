@@ -4,7 +4,7 @@ import { parse } from 'graphology-gexf/browser';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildGexf } from './data.ts';
-import { button, controlsRow } from './ui.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -33,19 +33,17 @@ const mount: Mount = (el, { preview }) => {
     spin();
     timer = window.setInterval(spin, 2000);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     const source = document.createElement('pre');
     source.className = 'source';
     source.hidden = true;
     source.textContent = gexf;
     const readout = document.createElement('span');
     readout.textContent = `Parsed ${graph.order} nodes and ${graph.size} edges (${graph.type} graph)`;
-    row.append(
-      readout,
-      button('Toggle GEXF source', () => {
-        source.hidden = !source.hidden;
-      }),
-    );
+    row.append(readout);
+    button(row, 'Toggle GEXF source', () => {
+      source.hidden = !source.hidden;
+    });
     el.append(source);
   }
 

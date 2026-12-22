@@ -2,9 +2,9 @@
 import Graph from 'graphology';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { seeded } from '@/random.ts';
 import { pick, randomNodeAttributes } from './data.ts';
-import { button, controlsRow } from './ui.ts';
+import { seeded } from '@/random.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -69,15 +69,13 @@ const mount: Mount = (el, { preview }) => {
       else addNode();
     }, 650);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     readout = document.createElement('span');
-    row.append(
-      button('Add node', addNode),
-      button('Add edge', addEdge),
-      button('Drop node', dropNode),
-      button('Reset', reset),
-      readout,
-    );
+    button(row, 'Add node', addNode);
+    button(row, 'Add edge', addEdge);
+    button(row, 'Drop node', dropNode);
+    button(row, 'Reset', reset);
+    row.append(readout);
     update();
   }
 

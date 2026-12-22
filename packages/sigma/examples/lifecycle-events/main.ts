@@ -1,7 +1,7 @@
 // Counts sigma's lifecycle events (process, render, clear, resize) as the graph and camera change
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildClusterGraph } from './data.ts';
+import { buildClusterGraph } from '../../shared/cluster-graph.ts';
 import './style.css';
 
 const EVENTS = ['beforeClear', 'afterClear', 'beforeProcess', 'afterProcess', 'beforeRender', 'afterRender', 'resize'] as const;

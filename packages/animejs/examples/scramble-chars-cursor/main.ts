@@ -1,7 +1,7 @@
 // scrambleText with a chosen glyph set and cursor, replayed on demand
 import { animate, scrambleText } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, controlRow, setActive } from './ui.ts';
+import { button, controlRow, setActive } from '../../shared/controls.ts';
 import './style.css';
 
 const CHARS = ['uppercase', 'numbers', 'braille', 'blocks', 'shades', 'symbols'];

@@ -1,8 +1,8 @@
 // Style predicates: whenData, whenState (string and object forms) and a `when` function
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { controlRow, readout } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -53,7 +53,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     renderer.on('enterNode', ({ node }) => setHovered(node));
     renderer.on('leaveNode', () => setHovered(null));
-    const row = controlsRow(el);
+    const row = controlRow(el);
     readout(row, 'Hover a node: it turns red, its neighbours turn orange, the rest fade. Gold nodes match whenData: important.');
   }
 

@@ -1,7 +1,7 @@
 // Drives the camera with animate(), zoomIn/zoomOut/reset and the named easing curves
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildClusterGraph } from './data.ts';
+import { buildClusterGraph } from '../../shared/cluster-graph.ts';
 import './style.css';
 
 const EASINGS = [

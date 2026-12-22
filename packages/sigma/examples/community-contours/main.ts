@@ -2,8 +2,8 @@
 import { bindWebGLLayer, createContoursProgram } from '@sigma/layer-webgl';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { clusteredGraph } from './data.ts';
-import { checkbox, controlsRow } from './ui.ts';
+import { clusteredGraph } from '../../shared/community-graph.ts';
+import { checkbox, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -57,14 +57,12 @@ const mount: Mount = (el, { preview }) => {
       step++;
     }, 900);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     communities.forEach((c) => {
-      row.append(
-        checkbox(`Community ${c.id + 1}`, true, (on) => {
-          if (on) show(c.id);
-          else hide(c.id);
-        }),
-      );
+      checkbox(row, `Community ${c.id + 1}`, true, (on) => {
+        if (on) show(c.id);
+        else hide(c.id);
+      });
     });
   }
 

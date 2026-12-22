@@ -1,8 +1,8 @@
 // HTML cluster labels positioned in graph space and re-synced on every afterRender
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { clusteredGraph } from './data.ts';
-import { button, controlsRow } from './ui.ts';
+import { clusteredGraph } from '../../shared/community-graph.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const NAMES = ['Sailors', 'Bakers', 'Pilots', 'Weavers', 'Potters', 'Smiths'];
@@ -68,9 +68,9 @@ const mount: Mount = (el, { preview }) => {
     tour();
     timer = window.setInterval(tour, 1800);
   } else {
-    const row = controlsRow(el);
-    labels.forEach((l, i) => row.append(button(l.el.textContent ?? '', () => void focus(i, 0.4))));
-    row.append(button('Reset', () => void camera.reset({ duration: 700 })));
+    const row = controlRow(el);
+    labels.forEach((l, i) => button(row, l.el.textContent ?? '', () => void focus(i, 0.4)));
+    button(row, 'Reset', () => void camera.reset({ duration: 700 }));
   }
 
   return () => {

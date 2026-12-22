@@ -2,8 +2,8 @@
 import { toBlob } from '@sigma/export-image';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { controlRow, readout, select } from '../../shared/controls.ts';
 import './style.css';
 
 type Options = Parameters<typeof toBlob>[1];
@@ -88,12 +88,10 @@ const mount: Mount = (el, { preview }) => {
     next();
     timer = window.setInterval(next, 2200);
   } else {
-    const row = controlsRow(el);
-    const select = document.createElement('select');
-    PRESETS.forEach((p, i) => select.append(new Option(p.name, String(i))));
+    const row = controlRow(el);
+    const names = PRESETS.map((p) => p.name);
+    select(row, 'overrides', names, names[0]!, (name) => void show(names.indexOf(name)).catch(() => undefined));
     readout(row, 'The image is rendered by a temporary renderer: the stage is untouched.');
-    select.addEventListener('change', () => void show(Number(select.value)).catch(() => undefined));
-    row.prepend(select);
     void show(0).catch(() => undefined);
   }
 

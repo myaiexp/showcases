@@ -1,5 +1,6 @@
 // DOM for the playback-controls example: stage, readout and the control bar
 import type { Timeline } from 'animejs';
+import { button, controlRow, slider } from '../../shared/controls.ts';
 
 export const buildStage = (el: HTMLElement): {
   dots: [HTMLElement, HTMLElement, HTMLElement];
@@ -33,44 +34,14 @@ export const buildStage = (el: HTMLElement): {
   };
 };
 
-export const buildControls = (el: HTMLElement, tl: Timeline): (() => void) => {
-  const bar = document.createElement('div');
-  bar.className = 'bar';
-  const undo: Array<() => void> = [];
-  const button = (text: string, fn: () => void): void => {
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = text;
-    b.addEventListener('click', fn);
-    bar.append(b);
-    undo.push(() => b.removeEventListener('click', fn));
-  };
-  button('Play', () => void tl.play());
-  button('Pause', () => void tl.pause());
-  button('Resume', () => void tl.resume());
-  button('Reverse', () => void tl.reverse());
-  button('Alternate', () => void tl.alternate());
-  button('Restart', () => void tl.restart());
-
-  const slider = (label: string, min: number, max: number, step: number, value: number, fn: (v: number) => void): void => {
-    const wrap = document.createElement('label');
-    wrap.className = 'slider';
-    wrap.append(label);
-    const input = document.createElement('input');
-    input.type = 'range';
-    input.min = String(min);
-    input.max = String(max);
-    input.step = String(step);
-    input.value = String(value);
-    const on = (): void => fn(+input.value);
-    input.addEventListener('input', on);
-    undo.push(() => input.removeEventListener('input', on));
-    wrap.append(input);
-    bar.append(wrap);
-  };
-  slider('speed', 0, 4, 0.1, 1, (v) => (tl.speed = v));
-  slider('seek', 0, 1500, 10, 0, (v) => void tl.seek(v));
-
-  el.append(bar);
-  return () => undo.forEach((fn) => fn());
+export const buildControls = (el: HTMLElement, tl: Timeline): void => {
+  const row = controlRow(el);
+  button(row, 'Play', () => void tl.play());
+  button(row, 'Pause', () => void tl.pause());
+  button(row, 'Resume', () => void tl.resume());
+  button(row, 'Reverse', () => void tl.reverse());
+  button(row, 'Alternate', () => void tl.alternate());
+  button(row, 'Restart', () => void tl.restart());
+  slider(row, 'speed', { min: 0, max: 4, step: 0.1, value: 1 }, (v) => (tl.speed = v));
+  slider(row, 'seek', { min: 0, max: 1500, step: 10, value: 0 }, (v) => void tl.seek(v));
 };

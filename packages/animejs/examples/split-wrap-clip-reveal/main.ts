@@ -1,7 +1,7 @@
 // Slide split characters up from below, with the wrap overflow switchable
 import { animate, splitText, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, controlRow, setActive } from './ui.ts';
+import { button, controlRow, setActive } from '../../shared/controls.ts';
 import './style.css';
 
 const WRAPS = ['visible', 'clip', 'hidden'] as const;

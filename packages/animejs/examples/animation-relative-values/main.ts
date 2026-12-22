@@ -1,7 +1,8 @@
 // Relative tween values: += adds, -= subtracts, *= multiplies the current rotation
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, h, readout } from './dom.ts';
+import { button } from '../../shared/controls.ts';
+import { h, readout } from '../../shared/dom.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

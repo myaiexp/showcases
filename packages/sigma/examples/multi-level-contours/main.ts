@@ -2,8 +2,8 @@
 import { bindWebGLLayer, createContoursProgram } from '@sigma/layer-webgl';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { clusteredGraph } from './data.ts';
-import { controlsRow, slider } from './ui.ts';
+import { clusteredGraph } from '../../shared/community-graph.ts';
+import { controlRow, slider } from '../../shared/controls.ts';
 import './style.css';
 
 // Thresholds go from the outermost level to the innermost; more levels = more rings.
@@ -53,17 +53,15 @@ const mount: Mount = (el, { preview }) => {
       draw(levelCount, radius);
     }, 1100);
   } else {
-    const row = controlsRow(el);
-    row.append(
-      slider('Levels', [1, LEVELS.length, 1, levelCount], (v) => {
-        levelCount = v;
-        draw(levelCount, radius);
-      }),
-      slider('Radius', [15, 80, 5, radius], (v) => {
-        radius = v;
-        draw(levelCount, radius);
-      }),
-    );
+    const row = controlRow(el);
+    slider(row, 'Levels', [1, LEVELS.length, 1], levelCount, (v) => {
+      levelCount = v;
+      draw(levelCount, radius);
+    });
+    slider(row, 'Radius', [15, 80, 5], radius, (v) => {
+      radius = v;
+      draw(levelCount, radius);
+    });
   }
 
   return () => {

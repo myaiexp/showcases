@@ -1,7 +1,7 @@
 // Grow and shrink a split paragraph by editing split.html and calling refresh()
 import { animate, splitText, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, controlRow } from './ui.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const POOL = ['velvet', 'lantern', 'orbit', 'quiet', 'ember', 'harbour', 'static', 'meadow'];

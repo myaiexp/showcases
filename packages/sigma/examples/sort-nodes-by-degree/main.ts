@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildBlob } from './data.ts';
-import { addSelect, controlRow } from './ui.ts';
+import { controlRow, select } from '../../shared/controls.ts';
 import './style.css';
 
 const ORDERS = ['high degree on top', 'low degree on top', 'no ordering'] as const;
@@ -43,7 +43,7 @@ const mount: Mount = (el, { preview }) => {
     let i = 0;
     timer = window.setInterval(() => setOrder(ORDERS[++i % ORDERS.length] ?? ORDERS[0]), 1800);
   } else {
-    addSelect(controlRow(el), 'zIndex', ORDERS, ORDERS[0], setOrder);
+    select(controlRow(el), 'zIndex', ORDERS, ORDERS[0], setOrder);
   }
 
   return () => {

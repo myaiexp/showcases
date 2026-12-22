@@ -6,7 +6,6 @@
   .label { color: var(--fg-3); font-size: 0.75rem; }
   .value { color: var(--fg-1); font-family: monospace; font-size: 1.25rem; }
   .controls { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; }
-  .slider { display: flex; align-items: center; gap: var(--space-2); }
   .field { position: relative; width: min(100%, 360px); height: 100px; }
   .sq { position: absolute; left: 0; top: 20px; width: 24px; height: 24px; background: var(--accent); }
 }

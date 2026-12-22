@@ -1,7 +1,8 @@
 // Tween parameters set per property: x, rotate and scale each get their own delay, duration and ease
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { h, slider } from './dom.ts';
+import { slider } from '../../shared/controls.ts';
+import { h } from '../../shared/dom.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -34,11 +35,11 @@ const mount: Mount = (el, { preview }) => {
 
   if (!preview) {
     const controls = h('div', 'controls', '', stage);
-    slider(controls, 'rotate delay', 0, 2000, cfg.rotateDelay, 50, (v) => {
+    slider(controls, 'rotate delay', { min: 0, max: 2000, step: 50, value: cfg.rotateDelay }, (v) => {
       cfg.rotateDelay = v;
       build();
     });
-    slider(controls, 'rotate duration', 200, 3000, cfg.rotateDuration, 100, (v) => {
+    slider(controls, 'rotate duration', { min: 200, max: 3000, step: 100, value: cfg.rotateDuration }, (v) => {
       cfg.rotateDuration = v;
       build();
     });

@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildPile } from './data.ts';
-import { addSelect, controlRow } from './ui.ts';
+import { controlRow, select } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -53,7 +53,7 @@ const mount: Mount = (el, { preview }) => {
     }, 1500);
   } else {
     const row = controlRow(el);
-    addSelect(row, 'labelDepth', ['own bucket', 'topNodes'], 'own bucket', setLabelDepth);
+    select(row, 'labelDepth', ['own bucket', 'topNodes'], 'own bucket', setLabelDepth);
   }
 
   return () => {

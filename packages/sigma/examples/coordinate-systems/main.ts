@@ -1,7 +1,7 @@
 // Shows one point in viewport, graph, framedGraph and clip coordinates using sigma's conversion methods
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildClusterGraph } from './data.ts';
+import { buildClusterGraph } from '../../shared/cluster-graph.ts';
 import './style.css';
 
 const fmt = (n: number, digits = 2): string => n.toFixed(digits).padStart(7);

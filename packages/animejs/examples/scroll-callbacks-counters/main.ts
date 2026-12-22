@@ -1,7 +1,7 @@
 // ScrollObserver callbacks: counters for onEnter/onLeave per direction, onUpdate and onSyncComplete
 import { animate, onScroll } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { autoScroll, buildStage } from './stage.ts';
+import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
 const NAMES = ['onEnterForward', 'onEnterBackward', 'onLeaveForward', 'onLeaveBackward', 'onUpdate', 'onSyncComplete'] as const;
@@ -31,7 +31,8 @@ const mount: Mount = (el, { preview }) => {
     values[name].textContent = String(++counts[name]);
   };
 
-  const { scroller, square } = buildStage(el, preview);
+  const { scroller, squares } = buildStage(el, preview);
+  const square = squares[0]!;
 
   // The ScrollObserver and its callbacks
   const observer = onScroll({

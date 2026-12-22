@@ -32,7 +32,8 @@ caxi with SwiftShader**).
   licence keys, `innerHTML` and `download()` outside a full-view button. Check cards with `&warn=fail`.
 - **anime.js** (`animejs`): reference examples use the shared scaffolding (`shared/timeline-scene.ts`,
   `drag-lanes.ts`, `fakedrag.ts` for scripted drags, `scroll-stage.ts` for an inner scroll container,
-  `three-stage.ts` for the Three.js adapter). Showcases have no shared stage: each keeps its long-lived setup
+  `three-stage.ts` for the Three.js adapter, `controls.ts` for the control row and its inputs, `dom.ts` for
+  elements and value cells). Showcases have no shared stage: each keeps its long-lived setup
   in a `createScope({ root })` reverted on cleanup and runs per-input animations outside it in a tracked set
   pruned on `a.completed || a.cancelled` (an overridden animation is cancelled: its `onComplete` never fires
   and its `then` never resolves). Line reveals with `splitText` run after `document.fonts.ready` (guarded
@@ -129,10 +130,11 @@ caxi with SwiftShader**).
   and re-zipped by `shared/zip.ts`) or as Lottie JSON written in code; never `src`. Cards drive state
   machines with `stage.ghost(dotLottie)`. `test/dotlottie-offline.test.ts` guards the rules;
   `test/dotlottie-assets.test.ts` plays every asset in Node.
-- **ECharts** (`echarts`): the trap list is in `shared/chart.ts`. The option reference has one gallery
-  section per series type (`Option: series.<type>`). Tags are option paths: `test/echarts-citations.test.ts`
-  fails when a tag's name is not in the cited docs, usually a partial reached through `{{ use: }}` that
-  `meta.docs` leaves out.
+- **ECharts** (`echarts`): the trap list is in `shared/chart.ts`, which re-exports the inputs in
+  `shared/controls.ts`. A `select` starts on its first value; assign the returned element's `value` for another.
+  The option reference has one gallery section per series type (`Option: series.<type>`). Tags are option paths:
+  `test/echarts-citations.test.ts` fails when a tag's name is not in the cited docs, usually a partial reached
+  through `{{ use: }}` that `meta.docs` leaves out.
 - **Embedding Atlas** (`embedding-atlas`): build on `shared/stage.ts` (`createStage`). Mosaic examples use
   `stage.mosaic()`: the page's one bundled DuckDB (`shared/db.ts`, never Mosaic's CDN loader) and tables per
   mount.
@@ -399,8 +401,9 @@ caxi with SwiftShader**).
   `.sc-example-card &`), because Sigma throws on a container with no width or height. It calls
   `new Sigma(graph, container, …)` on that div, and cleanup clears its timers, kills any layout
   (`layout.kill()`), then calls `renderer.kill()`, which frees the WebGL context and empties the container, so
-  controls go outside it. An example that rebuilds its renderer kills the old one first. Data is generated or
-  inlined in the example's folder (usually `data.ts`), never fetched.
+  controls go outside it, in `shared/controls.ts`'s `controlRow(el)`. An example that rebuilds its renderer kills
+  the old one first. Data is generated, never fetched: by a graph builder in `shared/` (`*-graph.ts`, `dataset.ts`)
+  or by the example's own `data.ts`, drawing its numbers from `seeded` (`@/random.ts`).
 - **Sortable.js** (`sortablejs`): the trap list is in `shared/lifecycle.ts`. One drag per page lives in module
   state: cards script touch drags through `shared/drive.ts` (one page-wide queue) and tear down with
   `release()`, since `destroy()` ends any drag on the page. Plugins mount once per page (`mountOnce`).
@@ -471,9 +474,9 @@ caxi with SwiftShader**).
   `test/univer-offline.test.ts`: the common set (URLs other than example.com link targets), plus Workers, Pro
   imports, Univer CSS imports, unowned instances, light or themed instances outside a frame, and presets
   without disableAutoFocus.
-- **VChart** (`vchart`): the trap list is in `shared/chart.ts`. Never call `VChart.ThemeManager.setCurrentTheme`
-  (it restyles every card); register themes, maps and functions under unique prefixed names (`showcase-…`,
-  `vchart-…`), and leave them.
+- **VChart** (`vchart`): the trap list is in `shared/chart.ts`; inputs work as in ECharts. Never call
+  `VChart.ThemeManager.setCurrentTheme` (it restyles every card); register themes, maps and functions under
+  unique prefixed names (`showcase-…`, `vchart-…`), and leave them.
 - **Vega** (`vega`): build on `shared/stage.ts` (`createStage`); every example writes its whole spec and calls
   `stage.render(spec)` (dark config, offline loader for the docs' `data/*` files) or builds
   `new vega.View(vega.parse(spec, stage.config), {...stage.options})` and `stage.adopt`s it. Cards fake input

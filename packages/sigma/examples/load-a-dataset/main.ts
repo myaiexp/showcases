@@ -2,7 +2,7 @@
 import Graph from 'graphology';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { makeDataset } from './data.ts';
+import { makeDataset } from '../../shared/dataset.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

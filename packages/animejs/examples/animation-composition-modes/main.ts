@@ -1,7 +1,7 @@
 // Composition modes none, replace and blend when a hover animation interrupts a running scale loop
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { h } from './dom.ts';
+import { h } from '../../shared/dom.ts';
 import './style.css';
 
 const MODES = ['none', 'replace', 'blend'] as const;

@@ -1,8 +1,8 @@
 // itemSizesReference: the same size values read as graph units ("positions") or as pixels ("screen")
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { button, controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { button, controlRow, readout } from '../../shared/controls.ts';
 import './style.css';
 
 type Reference = 'positions' | 'screen';
@@ -42,7 +42,7 @@ const mount: Mount = (el, { preview }) => {
   if (preview) {
     timer = window.setInterval(flip, 1800);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     button(row, 'Switch reference', flip);
     // Narrowing the stage shows the other difference: "screen" sizes do not shrink with it.
     let narrow = false;

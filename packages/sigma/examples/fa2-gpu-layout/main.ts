@@ -3,7 +3,7 @@ import { ForceAtlas2GPULayout } from '@sigma/layout-fa2-gpu';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { communityGraph, scatter } from './data.ts';
-import { button, controlsRow } from './ui.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 // Half-width of the framed area, in position units (the 150-node preview settles smaller than the full graph).
@@ -53,14 +53,12 @@ const mount: Mount = (el, { preview }) => {
     layout.on('started', () => (status.textContent = 'Running'));
     layout.on('stopped', ({ reason }) => (status.textContent = `Stopped (${reason})`));
     status.textContent = 'Running';
-    const row = controlsRow(el);
-    row.append(
-      button('Start', () => layout.start()),
-      // stop() writes the final positions back to the graph.
-      button('Stop', () => layout.stop()),
-      button('Scatter and restart', restart),
-      status,
-    );
+    const row = controlRow(el);
+    button(row, 'Start', () => layout.start());
+    // stop() writes the final positions back to the graph.
+    button(row, 'Stop', () => layout.stop());
+    button(row, 'Scatter and restart', restart);
+    row.append(status);
   }
 
   return () => {

@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildPeople } from './data.ts';
-import { addSelect, controlRow } from './ui.ts';
+import { controlRow, select } from '../../shared/controls.ts';
 import './style.css';
 
 const PLACEMENTS = ['below', 'above', 'left', 'right'];
@@ -78,7 +78,7 @@ const mount: Mount = (el, { preview }) => {
     timer = window.setInterval(show, 1400);
   } else {
     const row = controlRow(el);
-    addSelect(row, 'labelAttachmentPlacement', PLACEMENTS, 'below', (placement) => {
+    select(row, 'labelAttachmentPlacement', PLACEMENTS, 'below', (placement) => {
       graph.updateEachNodeAttributes((_node, attrs) => ({ ...attrs, placement }));
     });
     const hint = document.createElement('span');

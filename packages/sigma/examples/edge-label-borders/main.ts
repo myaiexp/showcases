@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildWeb } from './data.ts';
-import { addRange, addSelect, controlRow } from './ui.ts';
+import { controlRow, select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const BACKGROUNDS: Record<string, string> = {
@@ -71,8 +71,8 @@ const mount: Mount = (el, { preview }) => {
     timer = window.setInterval(() => change(steps[++i % steps.length] ?? look), 2200);
   } else {
     const row = controlRow(el);
-    addRange(row, 'textBorder width', [0, 6, 1], look.border, (border) => change({ border }));
-    addSelect(row, 'labelBackgroundColor', Object.keys(BACKGROUNDS), 'none', (name) =>
+    slider(row, 'textBorder width', [0, 6, 1], look.border, (border) => change({ border }));
+    select(row, 'labelBackgroundColor', Object.keys(BACKGROUNDS), 'none', (name) =>
       change({ background: BACKGROUNDS[name] ?? 'transparent' }),
     );
   }

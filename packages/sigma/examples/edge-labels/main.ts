@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildRing } from './data.ts';
-import { addButton, addSelect, controlRow } from './ui.ts';
+import { button, controlRow, select } from '../../shared/controls.ts';
 import './style.css';
 
 const POSITIONS = ['over', 'above', 'below', 'auto', '0.25'] as const;
@@ -63,9 +63,9 @@ const mount: Mount = (el, { preview }) => {
     }, 1600);
   } else {
     const row = controlRow(el);
-    addSelect(row, 'labelPosition', POSITIONS, 'over', setPosition);
-    addSelect(row, 'fontSizeMode', MODES, 'fixed', setMode);
-    addButton(row, 'Zoom in / out', zoom);
+    select(row, 'labelPosition', POSITIONS, 'over', setPosition);
+    select(row, 'fontSizeMode', MODES, 'fixed', setMode);
+    button(row, 'Zoom in / out', zoom);
   }
 
   return () => {

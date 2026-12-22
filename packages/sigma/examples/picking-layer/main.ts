@@ -2,7 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { pickingGraph } from './data.ts';
-import { checkbox, controlsRow, slider } from './ui.ts';
+import { checkbox, controlRow, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -34,13 +34,11 @@ const mount: Mount = (el, { preview }) => {
     renderer.on('leaveNode', () => (hovered.textContent = 'Hover a node or an edge'));
     renderer.on('leaveEdge', () => (hovered.textContent = 'Hover a node or an edge'));
 
-    const row = controlsRow(el);
-    row.append(
-      checkbox('DEBUG_displayPickingLayer', false, (v) => renderer.setSetting('DEBUG_displayPickingLayer', v)),
-      // The picking buffer is drawn at 1/ratio of the resolution: raise it for blockier picking.
-      slider('pickingDownSizingRatio', [1, 8, 1, 2], (v) => renderer.setSetting('pickingDownSizingRatio', v)),
-      hovered,
-    );
+    const row = controlRow(el);
+    checkbox(row, 'DEBUG_displayPickingLayer', false, (v) => renderer.setSetting('DEBUG_displayPickingLayer', v));
+    // The picking buffer is drawn at 1/ratio of the resolution: raise it for blockier picking.
+    slider(row, 'pickingDownSizingRatio', [1, 8, 1], 2, (v) => renderer.setSetting('pickingDownSizingRatio', v));
+    row.append(hovered);
   }
 
   return () => {

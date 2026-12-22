@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import type { NumericalAttributeBinding } from 'sigma/types';
 import type { Mount } from '@/types.ts';
 import { buildGraph, EASINGS, smoothStep } from './data.ts';
-import { button, controlsRow } from './ui.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -63,7 +63,7 @@ const mount: Mount = (el, { preview }) => {
   frame = requestAnimationFrame(tick);
 
   if (!preview) {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     const toggle = button(row, 'Pause the wave', () => {
       running = !running;
       toggle.textContent = running ? 'Pause the wave' : 'Resume the wave';

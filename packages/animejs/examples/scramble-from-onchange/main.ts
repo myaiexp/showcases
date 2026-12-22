@@ -1,7 +1,7 @@
 // scrambleText reveal direction (from, reversed) with an onChange readout
 import { animate, scrambleText } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, controlRow, setActive } from './ui.ts';
+import { button, controlRow, setActive } from '../../shared/controls.ts';
 import './style.css';
 
 type From = 'left' | 'center' | 'right' | 'random' | number;
