@@ -1,7 +1,7 @@
 // Several texture sections: texture0 and texture1
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @shaders(

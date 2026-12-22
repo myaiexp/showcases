@@ -1,7 +1,7 @@
 // A radial light per region
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 60x1 / 100% / #000;
       background: radial-gradient(8% 8% at @tile.xy,

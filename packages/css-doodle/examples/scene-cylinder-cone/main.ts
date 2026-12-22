@@ -1,7 +1,7 @@
 // Shapes: a cylinder and a cone make a pencil
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -11,4 +11,5 @@ export default simple({
     );
   `,
   say: "The camera turns with time here; the model stays put",
+  backdrop: false,
 });

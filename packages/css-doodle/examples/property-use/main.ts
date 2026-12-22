@@ -1,7 +1,7 @@
 // @use inserts rules stored in custom properties on the element
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @use: var(--rule-aa), var(--rule-bb);
     background-color: #e6437d;
@@ -12,4 +12,5 @@ export default simple({
     --rule-aa: ( @grid: 5 / 100%; clip-path: circle(100% at 0 0); );
     --rule-bb: ( background-image: radial-gradient(#fff 50%, #0000 0); … );
   ` },
+  backdrop: false,
 });

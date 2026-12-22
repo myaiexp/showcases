@@ -1,7 +1,7 @@
 // @flipH, @flipV and @flip around a start point
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 2 / 100% _1px;
       background: @svg(

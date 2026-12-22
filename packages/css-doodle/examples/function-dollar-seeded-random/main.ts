@@ -1,7 +1,7 @@
 // random(i) and random(i + 1) join cells into a skyline
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 24x1 / 100%;
       background: #000;

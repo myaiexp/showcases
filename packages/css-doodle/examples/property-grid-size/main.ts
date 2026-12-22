@@ -1,7 +1,7 @@
 // the first / of @grid sizes the component, with an aspect ratio for auto
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "/ 100%", code: `
       @grid: 4x4 / 100%;
@@ -26,4 +26,5 @@ export default simple({
   ],
   boxed: true,
   say: "Dashed line: the space the doodle sits in",
+  backdrop: false,
 });

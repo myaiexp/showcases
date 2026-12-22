@@ -1,7 +1,7 @@
 // A texture section that is only $name: a nested @doodle
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     --c: #14213d, #e63946, #fca311, #2a9d8f;
@@ -17,4 +17,5 @@ export default simple({
   `,
   reroll: true,
   say: "The nested doodle sees --c from the outer one",
+  backdrop: false,
 });

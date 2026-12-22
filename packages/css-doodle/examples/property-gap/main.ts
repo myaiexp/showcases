@@ -1,7 +1,7 @@
 // @gap sets the gap between cells and draws a rule inside it
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@gap: 10px 20px", code: `
       @grid: 5 / 100%;
@@ -25,4 +25,5 @@ export default simple({
       background: #222;
     ` },
   ],
+  backdrop: false,
 });

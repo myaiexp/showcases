@@ -1,7 +1,7 @@
 // Textures see the cell's custom properties
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 2 / 100% / #101820 _4px;
     --c: @pn(#e63946, #fca311, #2a9d8f, #3a86ff);

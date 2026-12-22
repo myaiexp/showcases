@@ -1,7 +1,7 @@
 // @cell tests x and y, and a pseudo after it applies to the matched cells
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "x = 2, y = 3", code: `
       @grid: 5x5 / 100% _1px;
@@ -37,4 +37,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

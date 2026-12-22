@@ -1,7 +1,7 @@
 // light: none leaves fill as the final color
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "default light", code: `
         @grid: 1 / 100%;
@@ -28,4 +28,5 @@ export default simple({
       ` },
   ],
   say: "A number after the direction is a white light's strength",
+  backdrop: false,
 });

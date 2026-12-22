@@ -1,7 +1,7 @@
 // Distance variables: dx, dy, dr, dc, dm, da, db
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: ".5 + dx / X", code: `
         @grid: 1 / 100%;
@@ -54,4 +54,5 @@ export default simple({
       ` },
   ],
   say: "The same names the @dx family gives to cells",
+  backdrop: false,
 });

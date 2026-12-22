@@ -1,7 +1,7 @@
 // The same random hue, drawn once and drawn per cell
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     doodles: [
       { label: "@r(360)", code: `
       @grid: 5 / 100% _1px;

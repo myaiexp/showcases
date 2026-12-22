@@ -1,7 +1,7 @@
 // Functions run once per copy
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       {
         label: "@pn(-.6 0, .6 0)",

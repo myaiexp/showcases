@@ -1,7 +1,7 @@
 // @svg-polygon(star; scale: .9; …) adds to a preset
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 3 / 100% _2px;
       background: @svg-polygon(

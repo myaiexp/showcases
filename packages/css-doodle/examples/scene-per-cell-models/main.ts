@@ -1,7 +1,7 @@
 // A scene in every cell: @r and @p inside the body
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 3 / 100% / #111;
     @content: @scene(

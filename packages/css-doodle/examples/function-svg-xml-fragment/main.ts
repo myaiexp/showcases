@@ -1,7 +1,7 @@
 // A lone element is wrapped in an svg with xmlns
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "no xmlns", code: `
       @grid: 1 / 100%;

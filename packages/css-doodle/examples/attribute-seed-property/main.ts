@@ -1,7 +1,7 @@
 // the seed attribute says 2025, @seed says 1234567, and the property wins
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   doodles: [
     { label: "seed=\"2025\"", code: `
       @grid: 6 / 100% _1px;
@@ -26,4 +26,5 @@ export default simple({
     ` },
   ],
   attrs: {"seed":"2025"},
+  backdrop: false,
 });

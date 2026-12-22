@@ -1,7 +1,7 @@
 // seq cycles values by point
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       {
         label: "seq(1, .5)",

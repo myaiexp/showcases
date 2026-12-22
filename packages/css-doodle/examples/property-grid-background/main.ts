@@ -1,7 +1,7 @@
 // the second / sets the component background: colour, gradient or SVG
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "colour", code: `
       @grid: 4 / 100% / #e6437d _4px;

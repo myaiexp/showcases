@@ -1,7 +1,7 @@
 // @arc(r; from; to; at) as the d of a path
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "to 180", code: `
       @grid: 1 / 100%;

@@ -1,7 +1,7 @@
 // Colour from the piece's centre
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 60x1 / 100%;
       background: color-mix(in oklch, #264653 @tile.y, #e9c46a);

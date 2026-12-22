@@ -1,7 +1,7 @@
 // @once draws a random value one time
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 6 / 100% _1px;
       background: hsl(@once(@r(360)), 70%, @r(30%, 80%));

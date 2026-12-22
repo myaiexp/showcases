@@ -1,7 +1,7 @@
 // the noclip flag lets cells overflow the component
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   doodles: [
     { label: "noclip", code: `
       @grid: 1 / 100% ß1 noclip;
@@ -30,4 +30,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

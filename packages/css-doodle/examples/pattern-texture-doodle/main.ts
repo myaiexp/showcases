@@ -1,7 +1,7 @@
 // A doodle texture: texture(texture0, uv) tiles a drawing
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "4uv", code: `
         @grid: 1 / 100% / #f4efe6;

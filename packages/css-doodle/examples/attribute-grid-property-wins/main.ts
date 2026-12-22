@@ -1,7 +1,7 @@
 // Both doodles carry grid="2"; the @grid property overrides it
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   doodles: [
     { label: "grid=\"2\"", code: `
       :doodle {
@@ -26,4 +26,5 @@ export default simple({
   ],
   attrs: {"grid":"2"},
   reroll: true,
+  backdrop: false,
 });

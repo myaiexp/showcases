@@ -1,7 +1,7 @@
 // @svg-filter(<filter>...</filter>) is used as written
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "feGaussianBlur", code: `
       @grid: 1 / 100%;

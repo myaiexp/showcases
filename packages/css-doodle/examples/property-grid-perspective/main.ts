@@ -1,7 +1,7 @@
 // the ∆ modifier of @grid sets perspective and its origin
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "∆ 200px", code: `
       @grid: 5 / 100% ß1 _1px *x 45deg ∆ 200px;
@@ -16,4 +16,5 @@ export default simple({
       background: #e6437d;
     ` },
   ],
+  backdrop: false,
 });

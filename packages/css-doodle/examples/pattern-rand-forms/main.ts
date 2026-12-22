@@ -1,7 +1,7 @@
 // rand(), rand(p), rand(p, k) and rand(p + 1)
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "rand()", code: `
         @grid: 1 / 100%;
@@ -44,4 +44,5 @@ export default simple({
   ],
   reroll: true,
   say: "Each form on a 20 × 20 grid",
+  backdrop: false,
 });

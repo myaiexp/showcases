@@ -1,7 +1,7 @@
 // smoothstep() inside $() eases a scale
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "0, 5", code: `
       @grid: 9 / 100% _1px;

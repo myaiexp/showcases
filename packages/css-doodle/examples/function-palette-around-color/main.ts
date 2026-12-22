@@ -1,7 +1,7 @@
 // @palette(5, #e6437d) keeps your color second
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     doodles: [
       { label: "(5, #e6437d)", code: `
       @grid: 5x1 / 100%;

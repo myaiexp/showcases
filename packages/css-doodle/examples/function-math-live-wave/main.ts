@@ -1,7 +1,7 @@
 // @sin(@ts + @i / 4) becomes CSS math and keeps moving
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 1x60 / 100%;
       @size: 65% 1px;

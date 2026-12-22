@@ -1,7 +1,7 @@
 // @invert with @flipH or @flipV makes a quarter turn
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "original", code: `
       @grid: 1 / 100%;

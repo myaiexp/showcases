@@ -1,7 +1,7 @@
 // @random picks cells with a probability, or an exact number of them
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   doodles: [
     { label: "@random", code: `
       @grid: 5 / 100% _1px;
@@ -25,4 +25,5 @@ export default simple({
     ` },
   ],
   reroll: true,
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // Four ways to join two overlapping circles
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "union", code: `
       @grid: 1 / 100%;

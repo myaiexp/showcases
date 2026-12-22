@@ -1,5 +1,5 @@
 // use="var(--rule)" loads the whole doodle code from a custom property
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
 const rule = `(
   @grid: 5x5 / 100%;
@@ -11,11 +11,12 @@ const rule = `(
     @p(--lg) 0 0 / 50% 50%;
 )`;
 
-export default simple({
+export default doodleExample({
   code: '',
   noEditor: true,
   reroll: true,
   attrs: { use: 'var(--rule)', style: `--rule: ${rule};` },
   source: { title: 'The element has use="var(--rule)" and its style holds', text: `--rule: ${rule};` },
   say: 'The code is not in the element: it is the value of --rule',
+  backdrop: false,
 });

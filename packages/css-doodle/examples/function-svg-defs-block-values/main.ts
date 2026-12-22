@@ -1,7 +1,7 @@
 // pattern, clipPath, mask and marker blocks in values
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "pattern", code: `
       @grid: 1 / 100%;

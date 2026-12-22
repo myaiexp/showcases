@@ -1,7 +1,7 @@
 // @even selects the cells where column plus row is odd, so rows alternate
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   doodles: [
     { label: "5 × 5", code: `
       @grid: 5 / 100%;
@@ -30,4 +30,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

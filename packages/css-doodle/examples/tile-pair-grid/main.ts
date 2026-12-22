@@ -1,7 +1,7 @@
 // Pair turn on a square grid
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 40x1 / 100% / #222;
       background: oklch(.78 .11 calc(@tile.k * 90));

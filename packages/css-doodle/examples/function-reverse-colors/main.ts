@@ -1,7 +1,7 @@
 // @pn.reverse hands out a list in reverse
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@pn.reverse", code: `
       @grid: 5x1 / 100% _1px;

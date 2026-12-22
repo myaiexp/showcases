@@ -1,7 +1,7 @@
 // @invert.invert.p is the original
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     doodles: [
       { label: "path", code: `
       @grid: 1 / 100%;

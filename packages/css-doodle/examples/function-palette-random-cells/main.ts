@@ -1,7 +1,7 @@
 // @p(@palette()) colors a grid of dots
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 10 / 100%;
       margin: 6%;

@@ -1,7 +1,7 @@
 // content: text sets the text inside an element
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "plain", code: `
       @grid: 1 / 100%;

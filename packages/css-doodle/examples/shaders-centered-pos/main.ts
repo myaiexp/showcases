@@ -1,7 +1,7 @@
 // pos: the centered position keeps circles round on any shape
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @shaders(
@@ -17,4 +17,5 @@ export default simple({
   `,
   frame: "wide",
   say: "pos.y points up and the short side is -0.5 to 0.5",
+  backdrop: false,
 });

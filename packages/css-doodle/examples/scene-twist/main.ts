@@ -1,7 +1,7 @@
 // twist: degrees of turn for each unit up y
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "twist: 0", code: `
         @grid: 1 / 100%;
@@ -33,4 +33,5 @@ export default simple({
       ` },
   ],
   say: "The higher up, the more it is turned",
+  backdrop: false,
 });

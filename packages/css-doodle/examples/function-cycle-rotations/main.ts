@@ -1,7 +1,7 @@
 // @p.cycle picks one rotation of a list per cell
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 5 / 100% _2px;
       background: #000;

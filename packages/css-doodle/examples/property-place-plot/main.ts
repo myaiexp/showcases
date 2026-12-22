@@ -1,7 +1,7 @@
 // @place takes points from @plot: twenty-four cells on a circle
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 24x1 / 100%;
     :container {
@@ -12,4 +12,5 @@ export default simple({
     border-radius: 50%;
     background: #e6437d;
   `,
+  backdrop: false,
 });

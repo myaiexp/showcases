@@ -1,7 +1,7 @@
 // light and shadow: a direction and a shadow strength
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "shadow: 0", code: `
         @grid: 1 / 100%;
@@ -44,4 +44,5 @@ export default simple({
       ` },
   ],
   say: "Shapes between the light and a surface darken it",
+  backdrop: false,
 });

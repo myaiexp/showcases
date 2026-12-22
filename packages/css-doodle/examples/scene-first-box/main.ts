@@ -1,7 +1,7 @@
 // A first @scene: a rounded box and a view row
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "35 25", code: `
         @grid: 1 / 100%;
@@ -33,4 +33,5 @@ export default simple({
       ` },
   ],
   say: "The model has no background of its own",
+  backdrop: false,
 });

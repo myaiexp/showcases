@@ -1,7 +1,7 @@
 // The noise seed follows the doodle seed unless fixed
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     doodles: [
       { label: "doodle seed", code: `
       @grid: 1 / 100%;

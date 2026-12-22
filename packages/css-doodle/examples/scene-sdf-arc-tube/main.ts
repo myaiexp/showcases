@@ -1,7 +1,7 @@
 // The 2D distances in 3D: a bent tube from arc()
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -13,4 +13,5 @@ export default simple({
     );
   `,
   say: "arc() measures in the plane; p.z thickens it into a tube",
+  backdrop: false,
 });

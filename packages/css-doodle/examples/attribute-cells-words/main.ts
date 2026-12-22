@@ -1,6 +1,6 @@
 // cells="#reader::words" makes each word a cell that an outline reads in turn
 import type { Mount } from '@/types.ts';
-import { paper } from '../../shared/a-kit.ts';
+import { paper } from '../../shared/attribute-scene.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {

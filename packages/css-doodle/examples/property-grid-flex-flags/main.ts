@@ -1,7 +1,7 @@
 // the row and col flags switch @grid from grid layout to flexbox
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "col 4", code: `
       @grid: col 4 / 100% _2px;
@@ -14,4 +14,5 @@ export default simple({
       flex: @r(1, 3);
     ` },
   ],
+  backdrop: false,
 });

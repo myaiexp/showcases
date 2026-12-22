@@ -1,7 +1,7 @@
 // rect#a.b, same-id blocks merge, style { } inside
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "class + style", code: `
       @grid: 1 / 100%;

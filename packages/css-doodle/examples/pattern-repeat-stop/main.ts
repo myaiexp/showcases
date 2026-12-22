@@ -1,7 +1,7 @@
 // repeat with a stop test: counting the steps until a sum passes 1
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -15,4 +15,5 @@ export default simple({
     );
   `,
   say: "Pixels that get big steps stop early and stay dark",
+  backdrop: false,
 });

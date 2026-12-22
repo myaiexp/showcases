@@ -1,7 +1,7 @@
 // Image sizes: @pattern, @pattern48 and @pattern64x36
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@pattern", code: `
         @grid: 1 / 100%;
@@ -27,4 +27,5 @@ export default simple({
   ],
   frame: "wide",
   say: "The same rules at three image sizes",
+  backdrop: false,
 });

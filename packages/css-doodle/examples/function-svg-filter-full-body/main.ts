@@ -1,7 +1,7 @@
 // feTurbulence and feDisplacementMap as a body
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: ".01 .5", code: `
       @grid: 1 / 100%;

@@ -1,7 +1,7 @@
 // @match with dr, dm, dc and db draws rings, diamonds and borders
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "dr, dc, db", code: `
       @grid: 21 / 100%;
@@ -37,4 +37,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // region: sets how far a filter draws outside
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "default", code: `
       @grid: 1 / 100%;

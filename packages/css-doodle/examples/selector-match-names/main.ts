@@ -1,7 +1,7 @@
 // @match can use the angle from the centre, random numbers and custom properties
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "da", code: `
       @grid: 15 / 100%;
@@ -29,4 +29,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

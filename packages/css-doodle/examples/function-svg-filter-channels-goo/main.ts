@@ -1,7 +1,7 @@
 // blur then channels { a: 20a - 8 } melts touching shapes
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 6 / 100%;
       @size: @r(40%, 90%);

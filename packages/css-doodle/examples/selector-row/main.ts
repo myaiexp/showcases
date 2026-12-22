@@ -1,7 +1,7 @@
 // @row picks rows by number, formula or odd/even; @y is an alias
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@row(even), @row(3)", code: `
       @grid: 5 / 100% _1px;
@@ -35,4 +35,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

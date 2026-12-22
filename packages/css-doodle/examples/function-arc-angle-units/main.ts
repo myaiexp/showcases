@@ -1,7 +1,7 @@
 // to: 90deg, 1.5708rad, 100grad and .25turn match
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "deg", code: `
       @grid: 1 / 100%;

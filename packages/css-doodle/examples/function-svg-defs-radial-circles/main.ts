@@ -1,7 +1,7 @@
 // Four circles each with a defs radialGradient fill
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "one stop", code: `
       @grid: 1 / 100%;

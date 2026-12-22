@@ -1,7 +1,7 @@
 // @pn.Mirror makes a bar chart that rises and falls
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 9x1 / 100%;
       background: #000;

@@ -1,7 +1,7 @@
 // subtract { } cuts holes, smooth rounds the joins
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "no smooth", code: `
       @grid: 1 / 100%;

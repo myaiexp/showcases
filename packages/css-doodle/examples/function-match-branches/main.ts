@@ -1,7 +1,7 @@
 // @match with several condition and value pairs
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "rings 3 5 7", code: `
       @grid: 15 / 100% _1px;

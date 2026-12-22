@@ -1,7 +1,7 @@
 // Operator shortcuts: 2t, **, a < b < c, ≠, and hsl without commas
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "2t and 2π", code: `
         @grid: 1 / 100%;
@@ -46,4 +46,5 @@ export default simple({
       ` },
   ],
   say: "Short forms for the GLSL you would otherwise write",
+  backdrop: false,
 });

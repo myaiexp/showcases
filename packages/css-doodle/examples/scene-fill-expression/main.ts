@@ -1,7 +1,7 @@
 // fill as an expression in p
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "along x", code: `
         @grid: 1 / 100%;
@@ -26,4 +26,5 @@ export default simple({
       ` },
   ],
   say: "p is the point on the surface",
+  backdrop: false,
 });

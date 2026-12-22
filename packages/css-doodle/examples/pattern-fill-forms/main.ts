@@ -1,7 +1,7 @@
 // Fill forms: a gray, vec3, vec4, a list of channels or a color
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "a number is gray", code: `
         @grid: 1 / 100% / #1b2a41;

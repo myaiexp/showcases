@@ -1,7 +1,7 @@
 // @match reads n inside @m for conic stops
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "12, n % 2", code: `
       @grid: 1 / 100%;

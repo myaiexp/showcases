@@ -1,7 +1,7 @@
 // u_time: an animated spiral from atan and length
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @shaders(
@@ -14,4 +14,5 @@ export default simple({
     );
   `,
   say: "Reading u_time makes css-doodle redraw each frame",
+  backdrop: false,
 });

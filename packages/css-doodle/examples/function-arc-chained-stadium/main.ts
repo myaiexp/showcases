@@ -1,7 +1,7 @@
 // Each arc continues the current path
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "stadium", code: `
       @grid: 1 / 100%;

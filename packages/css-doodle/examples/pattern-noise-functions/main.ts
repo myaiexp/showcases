@@ -1,7 +1,7 @@
 // noise, fbm, voronoi and rand follow the seed
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "noise(p)", code: `
         @grid: 1 / 100%;
@@ -34,4 +34,5 @@ export default simple({
   ],
   reroll: true,
   say: "Same functions, new seed, new pattern",
+  backdrop: false,
 });

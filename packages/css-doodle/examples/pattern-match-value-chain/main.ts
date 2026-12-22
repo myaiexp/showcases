@@ -1,7 +1,7 @@
 // match(t1, v1, t2, v2, …, else): a chain of values
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -11,4 +11,5 @@ export default simple({
     );
   `,
   say: "The first true test picks the color, the last value is the else",
+  backdrop: false,
 });

@@ -1,6 +1,6 @@
 // cells reads which row each wrapped tag landed in, so @y colours whole rows
 import type { Mount } from '@/types.ts';
-import { paper } from '../../shared/a-kit.ts';
+import { paper } from '../../shared/attribute-scene.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const words = ['css', 'doodle', 'grid', 'shape', 'svg', 'pattern', 'scene', 'plot', 'tile', 'palette', 'shaders'];

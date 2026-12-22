@@ -1,7 +1,7 @@
 // the * modifier of @grid rotates the container by an angle
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "*15deg", code: `
       @grid: 5 / 100% ß1 _2px *15deg;
@@ -20,4 +20,5 @@ export default simple({
       background: #e6437d;
     ` },
   ],
+  backdrop: false,
 });

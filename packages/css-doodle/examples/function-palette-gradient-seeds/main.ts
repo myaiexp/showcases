@@ -1,7 +1,7 @@
 // About one palette in four is a smooth gradient
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 9x1 / 100%;
       background: @pn(@palette(9));

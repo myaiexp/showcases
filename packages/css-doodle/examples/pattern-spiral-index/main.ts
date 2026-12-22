@@ -1,7 +1,7 @@
 // spiral(dx, dy): the index on a square spiral from the center
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -10,4 +10,5 @@ export default simple({
     );
   `,
   say: "Cell 0 is the center; the index grows along the spiral",
+  backdrop: false,
 });

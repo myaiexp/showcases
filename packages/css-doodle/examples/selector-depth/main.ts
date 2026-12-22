@@ -1,7 +1,7 @@
 // @depth picks cells of a grid with a third number, such as 1x1x8
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@depth(even)", code: `
       @grid: 1x1x8 / 100%;
@@ -37,4 +37,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

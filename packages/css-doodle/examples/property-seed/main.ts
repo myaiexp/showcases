@@ -1,7 +1,7 @@
 // @seed in the code fixes the picture; a nested @doodle draws from the parent
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   doodles: [
     { label: "@seed: 1234567", code: `
       @grid: 6 / 100% _1px;
@@ -24,4 +24,5 @@ export default simple({
     ` },
   ],
   reroll: true,
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // A palette as the stops of a radial gradient
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 1 / 100%;
       background: radial-gradient(@palette(3));

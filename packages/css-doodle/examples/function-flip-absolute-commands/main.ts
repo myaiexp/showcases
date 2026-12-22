@@ -1,7 +1,7 @@
 // Offsets from the start point mirror
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@flipH.p", code: `
       @grid: 1 / 100%;

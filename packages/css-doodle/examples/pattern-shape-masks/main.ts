@@ -1,7 +1,7 @@
 // shape: square, circle, diamond or none
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "square", code: `
         @grid: 1 / 100% / #0b132b;

@@ -1,7 +1,7 @@
 // @palette gives a seeded list of matching colors
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 5x1 / 100%;
       background: @pn(@palette());

@@ -1,7 +1,7 @@
 // @arc(r: 40 22; ...) is an elliptical arc
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "r: 40 22", code: `
       @grid: 1 / 100%;

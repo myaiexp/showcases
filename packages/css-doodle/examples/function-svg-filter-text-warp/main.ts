@@ -1,7 +1,7 @@
 // A small displacement on text makes it hand-drawn
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "scale 6", code: `
       @grid: 1 / 100%;

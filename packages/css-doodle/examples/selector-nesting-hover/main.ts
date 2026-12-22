@@ -1,6 +1,6 @@
 // :hover nested in a cell and in @cell(x = y); cards replay it with keyframes
 import type { Mount } from '@/types.ts';
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
 // A card has no pointer, so the same colours play as an animation instead.
 const ghost = (from: string, to: string): string => `
@@ -13,7 +13,7 @@ const ghost = (from: string, to: string): string => `
 
 const mount: Mount = (el, ctx) => {
   const card = ctx.preview;
-  return simple({
+  return doodleExample({
     hint: 'Hover the cells.',
     variants: [
       {
@@ -48,6 +48,7 @@ const mount: Mount = (el, ctx) => {
         `,
       },
     ],
+    backdrop: false,
   })(el, ctx);
 };
 

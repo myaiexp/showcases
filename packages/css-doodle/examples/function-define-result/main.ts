@@ -1,7 +1,7 @@
 // A body of result declarations works like @function
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "double", code: `
       @grid: 4 / 100% _1px;

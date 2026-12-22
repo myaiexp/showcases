@@ -1,7 +1,7 @@
 // Random edges like a jigsaw
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 60x1 / 100% / #1b1b1b;
       background: hsl(@r(190, 230) 55% @r(45, 70)%);

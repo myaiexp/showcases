@@ -1,7 +1,7 @@
 // @svg-polygon(points: N) draws regular polygons
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 3 / 100% _1px;
       animation: spin 8s linear infinite;

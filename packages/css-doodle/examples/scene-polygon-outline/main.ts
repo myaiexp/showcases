@@ -1,7 +1,7 @@
 // polygon: a @shape outline given depth
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "heart", code: `
         @grid: 1 / 100%;
@@ -26,4 +26,5 @@ export default simple({
       ` },
   ],
   say: "The outline language is the same as @shape",
+  backdrop: false,
 });

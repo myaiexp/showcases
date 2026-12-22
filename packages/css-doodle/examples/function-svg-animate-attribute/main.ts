@@ -1,7 +1,7 @@
 // animate r: .2; .8; .2 / 2s ease infinite
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 1 / 100%;
       background: @svg(

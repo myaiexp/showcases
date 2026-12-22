@@ -1,7 +1,7 @@
 // keyframes with functions get one animation per cell; without, cells share one
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   doodles: [
     { label: "per cell", code: `
       @grid: 6 / 100% _2px;
@@ -27,4 +27,5 @@ export default simple({
     ` },
   ],
   reroll: true,
+  backdrop: false,
 });

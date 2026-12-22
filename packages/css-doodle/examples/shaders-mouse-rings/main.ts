@@ -1,6 +1,6 @@
 // u_mouse: rings that follow the pointer
 import { createStage } from '../../shared/stage.ts';
-import { fakeMouse } from '../../shared/e-kit.ts';
+import { fakeMouse } from '../../shared/card-input.ts';
 import type { Mount } from '@/types.ts';
 
 const mount: Mount = (el, ctx) => {

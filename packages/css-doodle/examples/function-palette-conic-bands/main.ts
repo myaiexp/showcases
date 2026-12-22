@@ -1,7 +1,7 @@
 // @stripe(@palette(6)) cuts a palette into wedges
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 1 / 100%;
       border-radius: 50%;

@@ -1,7 +1,7 @@
 // @nth picks cells by index, formula or odd/even, like :nth-child
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "5, 3n + 8, 1 2", code: `
       @grid: 5x5 / 100% _1px;
@@ -49,4 +49,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

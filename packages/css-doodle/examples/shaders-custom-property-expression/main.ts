@@ -1,7 +1,7 @@
 // $name in an expression: --speed: @r(1, 3) feeds the shader
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 3 / 100% _3px;
     --speed: @r(1, 3);
@@ -14,4 +14,5 @@ export default simple({
   `,
   reroll: true,
   say: "One shader text, nine speeds",
+  backdrop: false,
 });

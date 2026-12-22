@@ -1,7 +1,7 @@
 // :container is the element between :doodle and the cells
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 3x1 / 100% / #181818 ß #888;
     @place: center;

@@ -1,7 +1,7 @@
 // :container transforms the grid or switches it to flexbox
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "rotate + scale", code: `
       @grid: 8 / 100%;
@@ -24,4 +24,5 @@ export default simple({
       flex: @iI;
     ` },
   ],
+  backdrop: false,
 });

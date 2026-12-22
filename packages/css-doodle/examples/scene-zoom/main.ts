@@ -1,7 +1,7 @@
 // zoom: scaling the view about its center
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "zoom: 1", code: `
         @grid: 1 / 100%;
@@ -32,4 +32,5 @@ export default simple({
       ` },
   ],
   say: "zoom crops instead of moving the camera",
+  backdrop: false,
 });

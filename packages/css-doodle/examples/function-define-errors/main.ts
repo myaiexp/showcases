@@ -1,7 +1,7 @@
 // Missing arguments and recursion produce warnings
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "valid", code: `
       @grid: 4 / 100% _1px;

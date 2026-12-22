@@ -1,7 +1,7 @@
 // $name: each cell's own custom property in a pattern
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "3 × 3", code: `
         @grid: 3 / 100% / #f4efe6 _2px;

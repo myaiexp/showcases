@@ -1,7 +1,7 @@
 // @svg is a url() for background, mask or border-image
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "background", code: `
       @grid: 1 / 100%;

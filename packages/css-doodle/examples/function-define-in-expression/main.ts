@@ -1,7 +1,7 @@
 // --wave(v) drives scale and opacity from @x and @y
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 9 / 100%;
       --wave(v): $(sin(v / 1.5) / 2 + .5);

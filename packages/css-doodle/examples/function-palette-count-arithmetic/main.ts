@@ -1,7 +1,7 @@
 // @palette counts take arithmetic, decimals are cut
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "2 * 3", code: `
       @grid: 6x1 / 100%;

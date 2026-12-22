@@ -1,7 +1,7 @@
 // Nested match blocks, each with its own scope
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -19,4 +19,5 @@ export default simple({
     );
   `,
   say: "The inner blocks only run where the outer test holds",
+  backdrop: false,
 });

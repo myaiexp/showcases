@@ -1,7 +1,7 @@
 // @shape clips each cell to a named shape; @p picks one per cell
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 5 / 100% _2px;
     @shape: @p(circle, star, heart, hexagon);
@@ -9,4 +9,5 @@ export default simple({
     transition: .6s;
   `,
   reroll: true,
+  backdrop: false,
 });

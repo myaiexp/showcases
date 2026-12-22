@@ -1,7 +1,7 @@
 // fill reads normal: color from the surface direction
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -10,4 +10,5 @@ export default simple({
     );
   `,
   say: "Facing right is red, up is green, toward you is blue",
+  backdrop: false,
 });

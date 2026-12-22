@@ -1,7 +1,7 @@
 // Sections in custom properties: --fragment: @raw(…) and --texture: @doodle(…)
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     --c: #000, #e6437d, #ebbf4d;
@@ -23,4 +23,5 @@ export default simple({
   `,
   reroll: true,
   say: "The same shader as before, assembled from variables",
+  backdrop: false,
 });

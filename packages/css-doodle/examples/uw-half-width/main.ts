@@ -1,7 +1,7 @@
 // Sizes from the doodle: @uw as a length
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
-import { breathe } from '../../shared/b-pointer.ts';
+import { breathe } from '../../shared/card-input.ts';
 const code = (v: string): string => `
   @grid: 1 / 100% / #f5f5f0;
   background: #000;

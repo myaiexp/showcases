@@ -1,7 +1,7 @@
 // @stripe turns colors into stripes of equal width
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 5 / 100% _1px;
       background: linear-gradient(

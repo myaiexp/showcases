@@ -1,7 +1,7 @@
 // @property is added to the page so a custom property can animate smoothly
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 5 / 100% _2px;
     @property --turn {
@@ -18,4 +18,5 @@ export default simple({
     }
   `,
   reroll: true,
+  backdrop: false,
 });

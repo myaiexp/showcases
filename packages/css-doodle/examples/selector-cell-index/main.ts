@@ -1,7 +1,7 @@
 // @cell picks by index, an+b formula or odd/even; not inverts
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@cell(1, 2, 3n)", code: `
       @grid: 5x5 / 100% _1px;
@@ -49,4 +49,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

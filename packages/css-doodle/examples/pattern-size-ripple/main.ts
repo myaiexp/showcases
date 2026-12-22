@@ -1,7 +1,7 @@
 // size and t: cells that breathe, and an image size with @pattern800
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100% / #fff;
     @content: @pattern800(

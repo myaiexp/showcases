@@ -1,7 +1,7 @@
 // g circle, g > circle and circle, rect share attributes
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "nested", code: `
       @grid: 1 / 100%;

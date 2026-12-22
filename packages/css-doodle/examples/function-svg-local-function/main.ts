@@ -1,7 +1,7 @@
 // --dots(): circle*9 { } called as $dots()
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "one set", code: `
       @grid: 1 / 100%;

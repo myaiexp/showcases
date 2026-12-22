@@ -1,7 +1,7 @@
 // smin(a, b, k): distances that melt into each other
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "min", code: `
         @grid: 1 / 100%;
@@ -27,4 +27,5 @@ export default simple({
       ` },
   ],
   say: "The same three discs, joined two ways",
+  backdrop: false,
 });

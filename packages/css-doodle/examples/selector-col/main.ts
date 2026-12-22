@@ -1,7 +1,7 @@
 // @col picks columns by number, formula or odd/even; @x is an alias
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@col(even), @col(3)", code: `
       @grid: 5 / 100% _1px;
@@ -35,4 +35,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

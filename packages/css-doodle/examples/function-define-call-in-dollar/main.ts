@@ -1,7 +1,7 @@
 // $(2 * $inc(3)) is 8, and inc(3) works too
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "$inc(3)", code: `
       @grid: 4x1 / 100%;

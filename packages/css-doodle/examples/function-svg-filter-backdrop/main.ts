@@ -1,7 +1,7 @@
 // | @svg-filter after @grid is a backdrop filter
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: ".015, 50", code: `
       @grid: 4 / 100% ^.85 _10px | @svg-filter(.015, 50);

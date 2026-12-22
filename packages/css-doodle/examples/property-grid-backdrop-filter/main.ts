@@ -1,7 +1,7 @@
 // the | modifier of @grid puts a backdrop-filter layer above the cells
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "blur + contrast", code: `
       @grid: 6 / 100% / #fff _4px | blur(3px) contrast(20);

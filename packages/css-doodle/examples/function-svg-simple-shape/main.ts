@@ -1,7 +1,7 @@
 // @svg blocks are elements, declarations attributes
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "viewBox: 10", code: `
       @grid: 1 / 100%;

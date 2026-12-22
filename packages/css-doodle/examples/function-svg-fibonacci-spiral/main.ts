@@ -1,7 +1,7 @@
 // 300 circles placed by @n and $()
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 1 / 100%;
       animation: turn 40s linear infinite;

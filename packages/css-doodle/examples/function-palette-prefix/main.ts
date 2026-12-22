@@ -1,7 +1,7 @@
 // @palette(3) is the first three of @palette(5)
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@palette(2)", code: `
       @grid: 2x1 / 100%;

@@ -1,7 +1,7 @@
 // @sin(30deg) is 0; radians(30) is the fix
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@sin(30deg)", code: `
       @grid: 1 / 100%;

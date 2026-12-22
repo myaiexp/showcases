@@ -1,7 +1,7 @@
 // $deg(@t / 100 * @i) turns each line at its own speed
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 12x1 / 100%;
       @place: center;

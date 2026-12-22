@@ -1,7 +1,7 @@
 // :doodle and the cells share one palette
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 12 / 100%;
       :doodle {

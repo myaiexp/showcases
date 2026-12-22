@@ -1,7 +1,7 @@
 // $(abs.sin(@i)) is $(abs(sin(@i)))
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "abs.sin", code: `
       @grid: 10 / 100% _1px;

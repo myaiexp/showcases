@@ -1,7 +1,7 @@
 // n and N: twelve spheres around a ring
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -15,4 +15,5 @@ export default simple({
     );
   `,
   say: "rotate: y n * 30 steps each copy round the axis",
+  backdrop: false,
 });

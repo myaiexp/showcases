@@ -1,7 +1,7 @@
 // 45deg, .25turn and a bare number rotate a gradient
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "45deg", code: `
       @grid: 1 / 100%;

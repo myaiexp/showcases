@@ -1,7 +1,7 @@
 // Shortcuts: gl_FragColor, texture2D, precision and // comments
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @shaders(
@@ -22,4 +22,5 @@ export default simple({
   `,
   reroll: true,
   say: "Older GLSL spellings still work",
+  backdrop: false,
 });

@@ -1,8 +1,8 @@
 // A custom property on :doodle(:hover) moves cells; cards fake the hover
 import type { Mount } from '@/types.ts';
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-const mount: Mount = simple({
+const mount: Mount = doodleExample({
   hint: 'Hover the doodle.',
   code: `
     :doodle {
@@ -35,6 +35,7 @@ const mount: Mount = simple({
     });
     stage.say('A card sets --s itself, where the full view uses :hover');
   },
+  backdrop: false,
 });
 
 export default mount;

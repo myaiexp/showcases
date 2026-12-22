@@ -1,7 +1,7 @@
 // A user function in a scene: --name() and $name()
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     --tint(a): hsl(a / 12, .7, .6);
@@ -16,4 +16,5 @@ export default simple({
     );
   `,
   say: "The function is called once per copy",
+  backdrop: false,
 });

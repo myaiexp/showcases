@@ -1,7 +1,7 @@
 // --fill(c, r): { ... } pastes a block of properties
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "circles and squares", code: `
       @grid: 7 / 100% _2px;

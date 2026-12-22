@@ -1,7 +1,7 @@
 // @shape with a number: points, petals, exponent, inner radius
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "squircle k", code: `
       @grid: 4 / 100% _2px;
@@ -24,4 +24,5 @@ export default simple({
       background: #e6437d;
     ` },
   ],
+  backdrop: false,
 });

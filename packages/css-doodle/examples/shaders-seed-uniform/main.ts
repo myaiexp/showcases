@@ -1,7 +1,7 @@
 // u_seed: a color per cell from the seed
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 3 / 100% _3px;
     background: @shaders(
@@ -14,4 +14,5 @@ export default simple({
   `,
   reroll: true,
   say: "Same colors everywhere, a different ring count per cell",
+  backdrop: false,
 });

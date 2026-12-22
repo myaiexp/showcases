@@ -1,7 +1,7 @@
 // texture0 { … }: a doodle bound as a sampler2D
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @shaders(
@@ -20,4 +20,5 @@ export default simple({
   `,
   reroll: true,
   say: "The doodle is an ordinary css-doodle, drawn once and sampled",
+  backdrop: false,
 });

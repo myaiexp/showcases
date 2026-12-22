@@ -1,7 +1,7 @@
 // When to is less than from the arc runs backwards
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     doodles: [
       { label: "clockwise", code: `
       @grid: 1 / 100%;
