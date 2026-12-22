@@ -127,9 +127,9 @@ export default defineConfig({
       exclude: ['**/*.test.ts', '**/*.d.ts'],
       reporter: ['text'],
       reportsDirectory: 'node_modules/.cache/showcases-coverage',
-      // A floor, set just under the measured numbers (45.2, 41.7, 47.5, 45.2 on 2026-12-22).
+      // A floor, set just under the measured numbers (52.9, 49.1, 55.1, 53.1 on 2026-12-22).
       // Raise it when tests raise them; never lower it to let untested code in.
-      thresholds: { statements: 44, branches: 40, functions: 46, lines: 44 },
+      thresholds: { statements: 51, branches: 47, functions: 53, lines: 51 },
     },
   },
 });

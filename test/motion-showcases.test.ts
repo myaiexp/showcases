@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { motionValue, scopeMotion } from 'motion';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createLive, type Controls } from '../packages/motion/shared/live.ts';
 import { exampleSources } from './example-sources.ts';
 import { blankLiterals, stripComments } from './source-text.ts';
@@ -117,8 +117,7 @@ describe('createLive', () => {
     const live = createLive();
     live.slot('a').animate(motionValue(0), 1, { duration: 0.05 });
     expect(live.size).toBe(1);
-    await sleep(200);
-    expect(live.size).toBe(0);
+    await vi.waitFor(() => expect(live.size).toBe(0), { timeout: 4000 });
   });
 
   it('stops the last animation on a slot when the next starts', () => {
@@ -242,7 +241,11 @@ const showcaseFiles = exampleSources('motion').filter(([name]) =>
   existsSync(join(root, name.split('/')[0]!, 'showcase.ts')),
 );
 
-describe.runIf(showcaseFiles.length > 0)('motion showcases', () => {
+describe('motion showcases', () => {
+  it('finds the showcases', () => {
+    expect(showcaseFiles.length).toBeGreaterThan(0);
+  });
+
   it.each(showcaseFiles)('%s', (_name, src) => {
     expect(guardProblems(stripComments(src))).toEqual([]);
   });

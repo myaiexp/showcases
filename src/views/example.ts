@@ -51,6 +51,8 @@ export function renderExample(
         .catch((err: unknown) => console.error('Source view failed', err));
     })
     .catch((err: unknown) => {
+      // `root` is the app's own element: after teardown it holds the next page.
+      if (stopped) return;
       console.error(err);
       root.replaceChildren(h('p', { class: 'sc-example-error' }, 'Could not load this example.'));
     });

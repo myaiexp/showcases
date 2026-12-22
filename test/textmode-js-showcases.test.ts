@@ -72,13 +72,17 @@ for (const [name, src] of sources) {
   folders.set(slug, { ...folders.get(slug), [file]: src });
 }
 
-describe.runIf(sources.length > 0)('textmode.js showcase files', () => {
+describe('textmode.js showcase files', () => {
+  it('finds the showcases', () => {
+    expect(sources.length).toBeGreaterThan(0);
+  });
+
   it.each(sources)('%s', (_name, src) => {
     expect(fileProblems(stripComments(src))).toEqual([]);
   });
 });
 
-describe.runIf(folders.size > 0)('textmode.js showcase folders', () => {
+describe('textmode.js showcase folders', () => {
   it.each([...folders])('%s', (_slug, files) => {
     expect(folderProblems(files)).toEqual([]);
   });

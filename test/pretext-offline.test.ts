@@ -12,7 +12,11 @@ const strip = (src: string): string => src.replace(/^\s*\/\/.*$/gm, '').replace(
 describe('pretext showcases make no network requests', () => {
   const files = exampleSources('pretext').filter(([name]) => isShowcase(name));
 
-  it.each(files.length ? files : [['(no showcases yet)', '']])('%s', (_name, src) => {
+  it('finds the showcases', () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  it.each(files)('%s', (_name, src) => {
     const code = strip(src).replace(/['"`]http:\/\/www\.w3\.org\/(?:2000\/svg|1999\/xhtml|1999\/xlink)['"`]/g, "''");
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
@@ -30,7 +34,11 @@ describe('pretext showcases restore the locale', () => {
   }
   const entries = [...bySlug].filter(([, src]) => /\bsetLocale\(\s*[^)\s]/.test(src));
 
-  it.each(entries.length ? entries : [['(none set a locale)', 'setLocale()']])('%s', (_slug, src) => {
+  it('finds a showcase that sets one', () => {
+    expect(entries.length).toBeGreaterThan(0);
+  });
+
+  it.each(entries)('%s', (_slug, src) => {
     expect(src).toMatch(/\bsetLocale\(\s*\)/);
   });
 });

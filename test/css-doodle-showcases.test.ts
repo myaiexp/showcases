@@ -79,13 +79,17 @@ for (const [name, src] of sources) {
   folders.set(slug, { ...folders.get(slug), [file]: src });
 }
 
-describe.runIf(sources.length > 0)('css-doodle showcase files', () => {
+describe('css-doodle showcase files', () => {
+  it('finds the showcases', () => {
+    expect(sources.length).toBeGreaterThan(0);
+  });
+
   it.each(sources)('%s', (_name, src) => {
     expect(fileProblems(stripComments(src))).toEqual([]);
   });
 });
 
-describe.runIf(folders.size > 0)('css-doodle showcase folders', () => {
+describe('css-doodle showcase folders', () => {
   it.each([...folders])('%s', (_slug, files) => {
     expect(folderProblems(files)).toEqual([]);
   });

@@ -108,7 +108,11 @@ const showcaseFiles = exampleSources('gsap').filter(([name]) =>
   existsSync(join(root, name.split('/')[0]!, 'showcase.ts')),
 );
 
-describe.runIf(showcaseFiles.length > 0)('gsap showcases', () => {
+describe('gsap showcases', () => {
+  it('finds the showcases', () => {
+    expect(showcaseFiles.length).toBeGreaterThan(0);
+  });
+
   it.each(showcaseFiles)('%s', (_name, src) => {
     expect(guardProblems(stripComments(src))).toEqual([]);
   });
