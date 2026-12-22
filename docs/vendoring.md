@@ -27,7 +27,9 @@ Purity rule).
   rules (`scripts/vendor/pathspec.ts`): `*` stays in one directory and a wildcard-free
   path also drops everything under it. MANIFEST pins the resolved commit and
   links each file to its blob URL. Several `git` sources share `docs/repo/`, each file
-  keeping its own repo's URL; two repos shipping the same path fail the run.
+  keeping its own repo's URL; two repos shipping the same path fail the run. A symlink
+  is copied as the file it points to; one that leads out of the clone, or to a path that
+  `paths` doesn't check out, is skipped with a warning.
 - **`pages`**: a fixed list of docs pages, fetched with `tfish fetch` as markdown into
   `docs/pages/<host>/<path>.md`. The first line of each file is its source URL. A URL
   ending in `.md`, `.markdown` or `.txt` (a site's raw-markdown copy, or `llms.txt`) is
