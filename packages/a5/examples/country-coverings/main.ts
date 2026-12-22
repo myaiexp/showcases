@@ -62,7 +62,11 @@ const mount: Mount = (el, ctx) => {
   stage.select('Operation', {
     options: ops.map((o, i) => ({ value: i, label: o.name })),
     value: op,
-    onChange: (v) => ((auto = false), (op = v), update()),
+    onChange: (v) => {
+      auto = false;
+      op = v;
+      update();
+    },
   });
   stage.slider('Cap radius (km)', {
     min: 100, max: 800, step: 50, value: km,

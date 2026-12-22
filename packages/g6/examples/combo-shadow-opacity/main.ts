@@ -37,7 +37,12 @@ const mount: Mount = (el, ctx) =>
       slider(stage.bar, 'shadowBlur', [0, 40, 1], blur, (v) => ((blur = v), void apply()));
       slider(stage.bar, 'shadowOffsetY', [-20, 20, 1], dy, (v) => ((dy = v), void apply()));
     } else {
-      stage.every(1200, (i) => ((blur = [4, 20, 36][i % 3]!), (dy = [2, 8, -8][i % 3]!), (opacity = i % 4 === 3 ? 0.5 : 1), apply()));
+      stage.every(1200, (i) => {
+        blur = [4, 20, 36][i % 3]!;
+        dy = [2, 8, -8][i % 3]!;
+        opacity = i % 4 === 3 ? 0.5 : 1;
+        return apply();
+      });
     }
   });
 

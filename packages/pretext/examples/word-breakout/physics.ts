@@ -52,9 +52,21 @@ export function keepSpeed(b: Ball, speed: number): void {
 /** Left, right and top walls; true if one was hit. */
 export function bounceWalls(b: Ball, w: number, top: number): boolean {
   let hit = false;
-  if (b.x < b.r) ((b.x = b.r), (b.vx = Math.abs(b.vx)), (hit = true));
-  if (b.x > w - b.r) ((b.x = w - b.r), (b.vx = -Math.abs(b.vx)), (hit = true));
-  if (b.y < top + b.r) ((b.y = top + b.r), (b.vy = Math.abs(b.vy)), (hit = true));
+  if (b.x < b.r) {
+    b.x = b.r;
+    b.vx = Math.abs(b.vx);
+    hit = true;
+  }
+  if (b.x > w - b.r) {
+    b.x = w - b.r;
+    b.vx = -Math.abs(b.vx);
+    hit = true;
+  }
+  if (b.y < top + b.r) {
+    b.y = top + b.r;
+    b.vy = Math.abs(b.vy);
+    hit = true;
+  }
   return hit;
 }
 

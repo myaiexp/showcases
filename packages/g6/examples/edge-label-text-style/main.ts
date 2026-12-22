@@ -40,7 +40,11 @@ const mount: Mount = (el, ctx) =>
       select(stage.bar, 'look', LOOKS, look, (v) => ((look = v), void apply()));
       slider(stage.bar, 'labelLetterSpacing', [0, 12, 1], spacing, (v) => ((spacing = v), void apply()));
     } else {
-      stage.every(1300, (i) => ((look = LOOKS[i % LOOKS.length]!), (spacing = look === 'spaced' ? 6 : 0), apply()));
+      stage.every(1300, (i) => {
+        look = LOOKS[i % LOOKS.length]!;
+        spacing = look === 'spaced' ? 6 : 0;
+        return apply();
+      });
     }
   });
 

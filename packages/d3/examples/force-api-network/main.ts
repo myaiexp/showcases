@@ -43,9 +43,20 @@ const mount: Mount = (el, ctx) =>
       node.call(
         d3
           .drag<SVGCircleElement, N>()
-          .on('start', (event, d) => (event.active || sim.alphaTarget(0.3).restart(), (d.fx = d.x), (d.fy = d.y)))
-          .on('drag', (event, d) => ((d.fx = event.x), (d.fy = event.y)))
-          .on('end', (event, d) => (event.active || sim.alphaTarget(0), (d.fx = null), (d.fy = null))),
+          .on('start', (event, d) => {
+            event.active || sim.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+          })
+          .on('drag', (event, d) => {
+            d.fx = event.x;
+            d.fy = event.y;
+          })
+          .on('end', (event, d) => {
+            event.active || sim.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+          }),
       );
       if (stage.preview) stage.every(3000, () => sim.alpha(0.6).restart());
     },

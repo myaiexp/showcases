@@ -31,9 +31,21 @@ const mount: Mount = (el, ctx) => {
     const state = { hue: 0, sat: 0, bri: 0 };
     const manual = (): void => apply(state.hue, state.sat, state.bri);
     toggle(stage.bar, 'Auto cycle', true, (v) => (auto = v));
-    slider(stage.bar, 'hueShift', [-1, 1, 0.05], 0, (v) => ((auto = false), (state.hue = v), manual()));
-    slider(stage.bar, 'saturationShift', [-1, 1, 0.05], 0, (v) => ((auto = false), (state.sat = v), manual()));
-    slider(stage.bar, 'brightnessShift', [-1, 1, 0.05], 0, (v) => ((auto = false), (state.bri = v), manual()));
+    slider(stage.bar, 'hueShift', [-1, 1, 0.05], 0, (v) => {
+      auto = false;
+      state.hue = v;
+      manual();
+    });
+    slider(stage.bar, 'saturationShift', [-1, 1, 0.05], 0, (v) => {
+      auto = false;
+      state.sat = v;
+      manual();
+    });
+    slider(stage.bar, 'brightnessShift', [-1, 1, 0.05], 0, (v) => {
+      auto = false;
+      state.bri = v;
+      manual();
+    });
     toggle(stage.bar, 'showGroundAtmosphere', true, (v) => (globe.showGroundAtmosphere = v));
   }
   return () => stage.dispose();

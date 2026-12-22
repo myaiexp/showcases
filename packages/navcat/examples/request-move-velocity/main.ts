@@ -77,7 +77,10 @@ const mount: Mount = (el, ctx) => {
   if (!stage.preview) {
     stage.toggle('follow pointer', { checked: false, onChange: (v) => (follow = v) });
     stage.slider('speed', { min: 0.5, max: 3, step: 0.1, value: speed, onInput: (v) => (speed = v) });
-    stage.hover(level.meshes, (p) => ((pointer[0] = p[0]), (pointer[2] = p[2])));
+    stage.hover(level.meshes, (p) => {
+      pointer[0] = p[0];
+      pointer[2] = p[2];
+    });
   }
   return stage.dispose;
 };

@@ -36,7 +36,11 @@ const mount: Mount = (el, ctx) =>
       draw();
       if (stage.bar) {
         select(stage.bar, 'tile', tiles, tile, (v) => ((tile = v), draw()));
-        slider(stage.bar, 'squarify ratio', [1, 6, 0.1], ratio, (v) => ((tile = 'treemapSquarify'), (ratio = v), draw()));
+        slider(stage.bar, 'squarify ratio', [1, 6, 0.1], ratio, (v) => {
+          tile = 'treemapSquarify';
+          ratio = v;
+          draw();
+        });
       } else {
         stage.every(1800, (i) => ((tile = tiles[i % tiles.length]!), draw()));
       }

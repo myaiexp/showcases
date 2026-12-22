@@ -38,6 +38,10 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   stage.slider('maxWidth', { min: 30, max: 200, step: 10, value: maxWidth, onInput: (v) => ((maxWidth = v), apply()) });
   stage.toggle('minimumFontSize: 10', { checked: shrink, onChange: (on) => ((shrink = on), apply()) });
   stage.toggle('truncate', { checked: truncate, onChange: (on) => ((truncate = on), apply()) });
-  if (stage.preview) stage.every(1400, (i) => ((maxWidth = [70, 40, 120][i % 3]!), (shrink = i % 2 === 0), apply()));
+  if (stage.preview) stage.every(1400, (i) => {
+    maxWidth = [70, 40, 120][i % 3]!;
+    shrink = i % 2 === 0;
+    apply();
+  });
   return stage.dispose;
 }

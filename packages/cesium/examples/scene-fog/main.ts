@@ -29,7 +29,10 @@ const mount: Mount = (el, ctx) => {
   if (stage.bar) {
     toggle(stage.bar, 'Fog', true, (v) => (fog.enabled = v));
     toggle(stage.bar, 'Animate density', true, (v) => (auto = v));
-    slider(stage.bar, 'density (x1e-5)', [0, 100, 2], density * 1e5, (v) => ((auto = false), (fog.density = v * 1e-5)));
+    slider(stage.bar, 'density (x1e-5)', [0, 100, 2], density * 1e5, (v) => {
+      auto = false;
+      fog.density = v * 1e-5;
+    });
     slider(stage.bar, 'minimumBrightness', [0, 0.5, 0.02], fog.minimumBrightness, (v) => (fog.minimumBrightness = v));
   }
   return () => stage.dispose();

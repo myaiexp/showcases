@@ -80,7 +80,11 @@ const mount: Mount = (el, ctx) => {
   update();
   if (stage.preview) {
     const places: City[] = ['Paris', 'Tokyo', 'Lima', 'Anchorage', 'Cape Town', 'Singapore'];
-    stage.every(1300, (i) => ((place = places[i % places.length]!), (res = 8 + ((i * 5) % 12)), update()));
+    stage.every(1300, (i) => {
+      place = places[i % places.length]!;
+      res = 8 + ((i * 5) % 12);
+      update();
+    });
   }
   return stage.dispose;
 };

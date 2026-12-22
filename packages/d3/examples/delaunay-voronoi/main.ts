@@ -39,7 +39,11 @@ const mount: Mount = (el, ctx) =>
             context.fill();
           }
           context.globalAlpha = 1;
-          context.beginPath(), voronoi.render(context), (context.strokeStyle = '#0b0f14'), (context.lineWidth = 1.5), context.stroke();
+          context.beginPath();
+          voronoi.render(context);
+          context.strokeStyle = '#0b0f14';
+          context.lineWidth = 1.5;
+          context.stroke();
           if (overlay) context.beginPath(), delaunay.render(context), (context.strokeStyle = 'rgba(255,255,255,0.7)'), (context.setLineDash([3, 3])), context.stroke(), context.setLineDash([]);
           context.beginPath(), delaunay.renderPoints(context, 2.5), (context.fillStyle = '#0b0f14'), context.fill();
         }),

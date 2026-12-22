@@ -35,7 +35,10 @@ const mount: Mount = async (el, ctx) => {
     const panel = createPanel(el);
     panel.select('scale mode', ['blend', 'none'] as const, 'blend', (v) => (state.mode = v));
     panel.slider('scale blend', 0, 1, 0.05, 0.5, (v) => (state.blend = v));
-    panel.slider('canvas width %', 30, 100, 1, 100, (v) => ((state.auto = false), (state.width = v)));
+    panel.slider('canvas width %', 30, 100, 1, 100, (v) => {
+      state.auto = false;
+      state.width = v;
+    });
     panel.button('Animate width', () => (state.auto = true));
     panel.readout('Blend: reference resolution 640 x 360. 0 follows the canvas width, 1 its height.');
   }

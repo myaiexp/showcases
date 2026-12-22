@@ -66,7 +66,10 @@ const mount: Mount = (el, ctx) => {
 
   if (!ctx.preview) {
     const bar = controlBar(el);
-    slider(bar, 'probe radius', 0.1, 1, 0.05, radius, (v) => ((radius = v), (probeRadius.value = v)));
+    slider(bar, 'probe radius', 0.1, 1, 0.05, radius, (v) => {
+      radius = v;
+      probeRadius.value = v;
+    });
   }
   const timer = window.setInterval(() => void query(), ctx.preview ? 400 : 150);
 

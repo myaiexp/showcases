@@ -56,7 +56,10 @@ export function createPilot(): { next(g: Game): Point | null } {
         if (m) return { x: m.x, y: m.y };
       }
       const f = g.floor;
-      if (depth !== g.depth) ((goal = null), (depth = g.depth));
+      if (depth !== g.depth) {
+        goal = null;
+        depth = g.depth;
+      }
       const gold = pathWhere(g, (x, y) => g.goldAt.has(idx(f, x, y)), 14);
       if (gold) return gold[0]!;
       const stair = pathWhere(g, (x, y) => x === f.stair.x && y === f.stair.y);

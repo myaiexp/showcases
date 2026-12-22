@@ -35,13 +35,22 @@ const mount: Mount = (el, ctx) =>
           context.beginPath(), path(graticule), (context.strokeStyle = mapColors.grid), context.stroke();
           context.beginPath(), path(land), (context.fillStyle = mapColors.land), context.fill();
           routes.forEach((r, i) => {
-            context.beginPath(), path(r.line), (context.strokeStyle = color(i)), (context.lineWidth = 1.3), (context.globalAlpha = 0.7), context.stroke();
+            context.beginPath();
+            path(r.line);
+            context.strokeStyle = color(i);
+            context.lineWidth = 1.3;
+            context.globalAlpha = 0.7;
+            context.stroke();
             context.globalAlpha = 1;
             const t = ((ms / 4000 + i * 0.13) % 1);
             const pos = r.f(t);
             context.beginPath(), path({ type: 'Point', coordinates: pos }), (context.fillStyle = '#fff'), context.fill();
           });
-          context.beginPath(), path({ type: 'Sphere' }), (context.strokeStyle = mapColors.line), (context.lineWidth = 1), context.stroke();
+          context.beginPath();
+          path({ type: 'Sphere' });
+          context.strokeStyle = mapColors.line;
+          context.lineWidth = 1;
+          context.stroke();
           context.fillStyle = '#e8eef7';
           context.font = `${stage.preview ? 10 : 13}px ui-monospace, monospace`;
           context.fillText('geoInterpolate(London, city)(t)', 8, 16);

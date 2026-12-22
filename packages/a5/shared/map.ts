@@ -219,7 +219,10 @@ export function createMap(stage: Stage, opts: MapOptions = {}): GeoMap {
   if (globe && !stage.preview && (opts.drag ?? true)) {
     canvas.style.cursor = 'grab';
     const o = { signal: stage.signal };
-    canvas.addEventListener('pointerdown', (e) => ((down = { x: e.clientX, y: e.clientY, c: center }), (dragged = false)), o);
+    canvas.addEventListener('pointerdown', (e) => {
+      down = { x: e.clientX, y: e.clientY, c: center };
+      dragged = false;
+    }, o);
     window.addEventListener(
       'pointermove',
       (e) => {

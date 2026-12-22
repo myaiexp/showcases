@@ -40,8 +40,14 @@ const mount: Mount = (el, ctx) => {
   });
 
   space.bindMouse().bindTouch().play();
-  stage.slider('Hue A', { min: 0, max: 360, step: 1, value: hueA, onInput: (v) => ((hueA = v), (auto = false)) });
-  stage.slider('Hue B', { min: 0, max: 360, step: 1, value: hueB, onInput: (v) => ((hueB = v), (auto = false)) });
+  stage.slider('Hue A', { min: 0, max: 360, step: 1, value: hueA, onInput: (v) => {
+    hueA = v;
+    auto = false;
+  } });
+  stage.slider('Hue B', { min: 0, max: 360, step: 1, value: hueB, onInput: (v) => {
+    hueB = v;
+    auto = false;
+  } });
   stage.toggle('Auto', { checked: auto, onChange: (v) => (auto = v) });
   stage.say(stage.preview ? 'Geom.interpolate in each mode' : 'Geom.interpolate(a, b, t) in each mode, then toMode("rgb", true)');
   return stage.dispose;

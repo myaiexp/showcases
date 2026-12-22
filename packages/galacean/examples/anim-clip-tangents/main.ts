@@ -15,7 +15,10 @@ const mount: Mount = async (el, ctx) => {
   keys(curve, [[0, -3], [2, 3], [4, -3]]);
   curve.interpolation = InterpolationType.Hermite;
   const tangent = (slope: number): void => {
-    curve.keys.forEach((k) => ((k.inTangent = slope), (k.outTangent = slope)));
+    curve.keys.forEach((k) => {
+      k.inTangent = slope;
+      k.outTangent = slope;
+    });
     say(`Hermite, in/out tangent ${slope.toFixed(1)}: ${slope === 0 ? 'eases in and out' : slope > 0 ? 'overshoots' : 'dips back first'}`);
   };
   clip.addCurveBinding('ball', Transform, 'position.x', curve);

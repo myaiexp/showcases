@@ -24,7 +24,10 @@ const mount: Mount = (el, ctx) =>
       const dots = svg.append('g').selectAll<SVGCircleElement, Pt>('circle').data(pts).join('circle').attr('r', stage.preview ? 4 : 6).attr('cursor', 'grab');
       const label = svg.append('text').attr('x', 8).attr('y', 17).attr('fill', '#e8eef7').attr('font-size', stage.preview ? 10 : 13).attr('font-family', 'ui-monospace, monospace');
       const held = new Set<Pt>();
-      dots.call(d3.drag<SVGCircleElement, Pt>().on('start', (_, d) => held.add(d)).on('drag', (e, d) => ((d[0] = e.x), (d[1] = e.y))).on('end', (e, d) => (held.delete(d), (home[pts.indexOf(d)] = [e.x, e.y]))));
+      dots.call(d3.drag<SVGCircleElement, Pt>().on('start', (_, d) => held.add(d)).on('drag', (e, d) => {
+        d[0] = e.x;
+        d[1] = e.y;
+      }).on('end', (e, d) => (held.delete(d), (home[pts.indexOf(d)] = [e.x, e.y]))));
 
       stage.own(
         d3.timer((ms) => {

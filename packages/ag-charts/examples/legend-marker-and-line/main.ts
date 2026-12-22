@@ -41,6 +41,10 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
     onChange: (s) => ((shape = s), apply()),
   });
   stage.slider('Line length', { min: 20, max: 100, step: 5, value: length, onInput: (v) => ((length = v), apply()) });
-  if (stage.preview) stage.every(1300, (i) => ((shape = SHAPES[(i + 1) % 6]!), (length = [40, 80, 30][i % 3]!), apply()));
+  if (stage.preview) stage.every(1300, (i) => {
+    shape = SHAPES[(i + 1) % 6]!;
+    length = [40, 80, 30][i % 3]!;
+    apply();
+  });
   return stage.dispose;
 }

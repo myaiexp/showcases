@@ -43,8 +43,14 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('parent width', 200, 600, 5, 440, (v) => ((state.auto = false), (state.w = v)));
-    panel.slider('parent height', 160, 360, 5, 280, (v) => ((state.auto = false), (state.h = v)));
+    panel.slider('parent width', 200, 600, 5, 440, (v) => {
+      state.auto = false;
+      state.w = v;
+    });
+    panel.slider('parent height', 160, 360, 5, 280, (v) => {
+      state.auto = false;
+      state.h = v;
+    });
     panel.slider('bar margin', 0, 150, 1, 60, (v) => {
       // `margin` copies from a Vec4, so assign a new one.
       bar.element!.margin = new pc.Vec4(v, 0, v, 0);

@@ -47,7 +47,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'strength', [0, 1, 0.01], 0.3, (v) => ((strength = v), applyAll()));
         slider(stage.bar, 'iterations', [1, 10, 1], 1, (v) => (link.iterations(v), sim.alpha(0.7).restart()));
       } else {
-        stage.every(2200, (i) => ((dist = [30, 70, 12, 45][i % 4]!), (strength = [0.5, 0.1, 1, 0.3][i % 4]!), applyAll()));
+        stage.every(2200, (i) => {
+          dist = [30, 70, 12, 45][i % 4]!;
+          strength = [0.5, 0.1, 1, 0.3][i % 4]!;
+          applyAll();
+        });
       }
     },
     { height: 460 },

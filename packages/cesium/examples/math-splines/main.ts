@@ -35,7 +35,10 @@ const mount: Mount = (el, ctx) => {
     markers.forEach((m, i) => (m.position = splines[i]!.spline.evaluate(time) as Cartesian3));
   });
 
-  if (stage.bar) splines.forEach(({ name, color }, i) => toggle(stage.bar!, `${name} (${color.toCssColorString()})`, true, (v) => ((traces[i]!.show = v), (markers[i]!.show = v))));
+  if (stage.bar) splines.forEach(({ name, color }, i) => toggle(stage.bar!, `${name} (${color.toCssColorString()})`, true, (v) => {
+    traces[i]!.show = v;
+    markers[i]!.show = v;
+  }));
   return () => stage.dispose();
 };
 

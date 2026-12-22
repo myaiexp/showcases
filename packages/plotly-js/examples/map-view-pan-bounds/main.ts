@@ -41,7 +41,11 @@ const mount: Mount = async (el, ctx) => {
     slider(stage.bar, 'south', [10, 35, 1], box.s, (v) => void ((box.s = v), apply()));
     slider(stage.bar, 'north', [40, 60, 1], box.n, (v) => void ((box.n = v), apply()));
   }
-  if (stage.preview) stage.every(500, (i) => void ((box.w = -125 + 12 * Math.sin(i / 4)), (box.s = 24 + 6 * Math.cos(i / 5)), apply()));
+  if (stage.preview) stage.every(500, (i) => {
+    box.w = -125 + 12 * Math.sin(i / 4);
+    box.s = 24 + 6 * Math.cos(i / 5);
+    apply();
+  });
 
   return () => stage.dispose();
 };

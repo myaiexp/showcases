@@ -45,7 +45,11 @@ const mount: Mount = (el, ctx) => {
     select(bar, 'cubicInterpolationMode', MODES, mode, (v) => ((mode = v), apply()));
   }
   const steps: [number, Mode][] = [[0, 'default'], [0.4, 'default'], [0.8, 'default'], [0.4, 'monotone']];
-  const stop = ctx.preview ? cycle(steps, 2000, ([t, m]) => ((tension = t), (mode = m), apply())) : () => {};
+  const stop = ctx.preview ? cycle(steps, 2000, ([t, m]) => {
+    tension = t;
+    mode = m;
+    apply();
+  }) : () => {};
 
   return () => {
     stop();

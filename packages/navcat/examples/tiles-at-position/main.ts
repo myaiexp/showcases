@@ -62,7 +62,10 @@ const mount: Mount = (el, ctx) => {
     lit = refs.slice(0, 40).map((ref) => stage.show(createNavMeshPolyHelper(navMesh, ref, [1, 0.8, 0.2])));
     stage.say(tile ? `tile (${tilePos[0]}, ${tilePos[1]}): ${refs.length} polygons near the probe` : `tile (${tilePos[0]}, ${tilePos[1]}): none`);
   });
-  stage.hover(level.meshes, (p) => ((mouse[0] = p[0]), (mouse[2] = p[2])));
+  stage.hover(level.meshes, (p) => {
+    mouse[0] = p[0];
+    mouse[2] = p[2];
+  });
   return stage.dispose;
 };
 

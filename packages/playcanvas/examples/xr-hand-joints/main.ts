@@ -112,8 +112,14 @@ const mount: Mount = async (el, ctx) => {
   let entry: XrEntryHandle | null = null;
   if (readout) {
     readout.check('animate', true, (on) => (state.animate = on));
-    readout.slider('curl', 0, 1, 0.01, 0, (v) => ((state.animate = false), (state.curl = v)));
-    readout.slider('pinch', 0, 1, 0.01, 0, (v) => ((state.animate = false), (state.pinch = v)));
+    readout.slider('curl', 0, 1, 0.01, 0, (v) => {
+      state.animate = false;
+      state.curl = v;
+    });
+    readout.slider('pinch', 0, 1, 0.01, 0, (v) => {
+      state.animate = false;
+      state.pinch = v;
+    });
     readout.check('tracking', true, (on) => (state.tracking = on));
     entry = addXrEntry(el, readout, scene, [{ type: pc.XRTYPE_VR, space: pc.XRSPACE_LOCALFLOOR, label: 'Enter VR'  }]);
   }

@@ -34,7 +34,10 @@ const mount: Mount = (el, ctx) => {
 
   space.bindMouse().bindTouch().play();
   createGhost(stage, space).wander({ speed: 0.8 });
-  stage.slider('Tension', { min: 0, max: 1, step: 0.01, value: tension, onInput: (v) => ((tension = v), (auto = false)) });
+  stage.slider('Tension', { min: 0, max: 1, step: 0.01, value: tension, onInput: (v) => {
+    tension = v;
+    auto = false;
+  } });
   stage.toggle('Sweep', { checked: auto, onChange: (v) => (auto = v) });
   stage.say(stage.preview ? 'Curve.cardinal(pts, steps, tension)' : 'Curve.cardinal(pts, 24, tension) against Curve.catmullRom(pts, 24)');
   return stage.dispose;

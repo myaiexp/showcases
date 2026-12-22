@@ -50,7 +50,11 @@ const mount: Mount = async (el, ctx) => {
     const bar = controlBar(el);
     check(bar, 'filled', true, (v) => ((style.filled = v), refresh()));
     check(bar, 'stroked', true, (v) => ((style.stroked = v), refresh()));
-    select(bar, 'lineWidthUnits', ['pixels', 'meters'] as const, (v) => ((style.lineWidthUnits = v), (style.lineWidth = v === 'pixels' ? 3 : 15_000), refresh()), 'pixels');
+    select(bar, 'lineWidthUnits', ['pixels', 'meters'] as const, (v) => {
+      style.lineWidthUnits = v;
+      style.lineWidth = v === 'pixels' ? 3 : 15_000;
+      refresh();
+    }, 'pixels');
     slider(bar, 'getLineWidth (x)', 0.5, 4, 0.5, 1, (v) => ((style.lineWidth = (style.lineWidthUnits === 'pixels' ? 3 : 15_000) * v), refresh()));
   }
   return () => {

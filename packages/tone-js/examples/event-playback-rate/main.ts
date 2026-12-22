@@ -41,7 +41,10 @@ const mount: Mount = (el, ctx) => {
     variants: [0.5, 1, 2].map((r) => ({ label: `playbackRate ${r}`, apply: () => void (rate = r) })),
     controls: ({ part, synth }, bar) => {
       playable(keys, synth);
-      slider(bar, 'playbackRate', 0.25, 4, 0.05, 1, (v) => ((rate = v), (part.playbackRate = v)), (v) => `${v.toFixed(2)}x`);
+      slider(bar, 'playbackRate', 0.25, 4, 0.05, 1, (v) => {
+        rate = v;
+        part.playbackRate = v;
+      }, (v) => `${v.toFixed(2)}x`);
     },
     dispose: ({ synth, part }) => {
       part.dispose();

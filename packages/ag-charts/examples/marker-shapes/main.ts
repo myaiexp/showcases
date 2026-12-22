@@ -37,7 +37,11 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   stage.slider('size', { min: 6, max: 40, step: 2, value: size, onInput: (v) => ((size = v), apply()) });
   if (stage.preview) {
     const pointer = ghost(stage);
-    stage.every(1300, (i) => ((shape = SHAPES[(i + 1) % SHAPES.length]!), (size = [20, 12, 30][i % 3]!), apply()));
+    stage.every(1300, (i) => {
+      shape = SHAPES[(i + 1) % SHAPES.length]!;
+      size = [20, 12, 30][i % 3]!;
+      apply();
+    });
     stage.every(900, (i) => pointer.move(((i % 5) + 0.1) / 4.4, 0.5));
   }
   return stage.dispose;

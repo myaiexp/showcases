@@ -40,7 +40,10 @@ const mount: Mount = (el, ctx) => {
     // A load of a Blob skips 'fetching', so 'decoding' can be where a run begins.
     if (phase === 'fetching' || (phase === 'decoding' && last !== 'fetching')) t0 = performance.now();
     last = phase;
-    if (phase === 'idle' || phase === 'fetching') chips.forEach((c) => ((c.style.background = ''), (c.style.color = '#6b7390')));
+    if (phase === 'idle' || phase === 'fetching') chips.forEach((c) => {
+      c.style.background = '';
+      c.style.color = '#6b7390';
+    });
     const chip = chips.get(phase)!;
     chip.style.background = phase === 'error' ? '#c0392b' : '#2f6f5e';
     chip.style.color = '#fff';

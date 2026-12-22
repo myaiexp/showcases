@@ -18,7 +18,10 @@ const mount: Mount = (el, ctx) =>
       const home = Float64Array.from(delaunay.points);
       let target: [number, number] = [width / 2, height / 2];
       let pointer = false;
-      canvas.addEventListener('pointermove', (e) => ((pointer = true), (target = d3.pointer(e))));
+      canvas.addEventListener('pointermove', (e) => {
+        pointer = true;
+        target = d3.pointer(e);
+      });
       canvas.addEventListener('pointerleave', () => (pointer = false));
 
       stage.own(
@@ -49,7 +52,11 @@ const mount: Mount = (el, ctx) =>
             context.fill();
           }
           context.globalAlpha = 1;
-          context.beginPath(), voronoi.render(context), (context.strokeStyle = '#0b0f14'), (context.lineWidth = 1), context.stroke();
+          context.beginPath();
+          voronoi.render(context);
+          context.strokeStyle = '#0b0f14';
+          context.lineWidth = 1;
+          context.stroke();
           context.beginPath(), context.arc(target[0], target[1], 5, 0, 2 * Math.PI), (context.fillStyle = '#fff'), context.fill();
         }),
       );

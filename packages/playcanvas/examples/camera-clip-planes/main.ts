@@ -44,8 +44,16 @@ const mount: Mount = async (el, ctx) => {
   });
 
   if (panel) {
-    panel.slider('nearClip', 0.1, 20, 0.1, cam.nearClip, (v) => ((auto = false), (cam.nearClip = v), show()));
-    panel.slider('farClip', 10, 80, 1, 80, (v) => ((auto = false), (cam.farClip = v), show()));
+    panel.slider('nearClip', 0.1, 20, 0.1, cam.nearClip, (v) => {
+      auto = false;
+      cam.nearClip = v;
+      show();
+    });
+    panel.slider('farClip', 10, 80, 1, 80, (v) => {
+      auto = false;
+      cam.farClip = v;
+      show();
+    });
     panel.button('sweep both', () => (auto = true));
     auto = true;
   }

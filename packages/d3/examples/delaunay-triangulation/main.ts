@@ -23,10 +23,18 @@ const mount: Mount = (el, ctx) =>
       function draw(): void {
         context.clearRect(0, 0, width, height);
         const tris = delaunay.triangles.length / 3;
-        context.beginPath(), delaunay.render(context), (context.strokeStyle = '#3f5f8a'), (context.lineWidth = 1), context.stroke();
+        context.beginPath();
+        delaunay.render(context);
+        context.strokeStyle = '#3f5f8a';
+        context.lineWidth = 1;
+        context.stroke();
         const i = walk % Math.max(1, tris);
         context.beginPath(), delaunay.renderTriangle(i, context), (context.fillStyle = 'rgba(233,196,106,0.75)'), context.fill();
-        context.beginPath(), delaunay.renderHull(context), (context.strokeStyle = '#e76f51'), (context.lineWidth = 2), context.stroke();
+        context.beginPath();
+        delaunay.renderHull(context);
+        context.strokeStyle = '#e76f51';
+        context.lineWidth = 2;
+        context.stroke();
         context.beginPath(), delaunay.renderPoints(context, stage.preview ? 2 : 3), (context.fillStyle = '#e8eef7'), context.fill();
         context.fillStyle = '#9db4d0';
         context.font = `${stage.preview ? 10 : 13}px ui-monospace, monospace`;

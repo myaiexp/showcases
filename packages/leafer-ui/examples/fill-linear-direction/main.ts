@@ -26,7 +26,11 @@ const mount: Mount = (el, ctx) => {
     select(stage.bar, 'to', aligns, (v) => ((to = v), paint()), to);
   } else {
     const pairs: [IAlign, IAlign][] = [['top', 'bottom'], ['top-left', 'bottom-right'], ['left', 'right'], ['bottom-right', 'top']];
-    cycle(stage, pairs, ([f, t]) => ((from = f), (to = t), paint()), 1600);
+    cycle(stage, pairs, ([f, t]) => {
+      from = f;
+      to = t;
+      paint();
+    }, 1600);
   }
 
   return stage.dispose;

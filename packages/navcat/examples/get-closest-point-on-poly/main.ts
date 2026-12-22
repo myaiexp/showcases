@@ -60,7 +60,10 @@ const mount: Mount = (el, ctx) => {
     link.add(dot(closest.position, closest.isOverPoly ? 0x4fe36a : YELLOW, 0.14));
     stage.say(closest.isOverPoly ? 'isOverPoly: the probe is above the polygon' : 'isOverPoly false: clamped to the polygon edge');
   });
-  stage.hover(level.meshes, (p) => ((mouse[0] = p[0]), (mouse[2] = p[2])));
+  stage.hover(level.meshes, (p) => {
+    mouse[0] = p[0];
+    mouse[2] = p[2];
+  });
   stage.pick(level.meshes, choose);
   return stage.dispose;
 };

@@ -49,8 +49,14 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('width', 1, 3.8, 0.05, 3, (v) => ((size.auto = false), (size.w = v)));
-    panel.slider('height', 1, 4.4, 0.05, 2.4, (v) => ((size.auto = false), (size.h = v)));
+    panel.slider('width', 1, 3.8, 0.05, 3, (v) => {
+      size.auto = false;
+      size.w = v;
+    });
+    panel.slider('height', 1, 4.4, 0.05, 2.4, (v) => {
+      size.auto = false;
+      size.h = v;
+    });
     panel.button('Animate', () => (size.auto = true));
     panel.readout('Left: Sliced. Right: Tiled.');
   }

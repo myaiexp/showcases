@@ -103,7 +103,11 @@ const mount: Mount = (el, ctx) => {
     button(bar, 'resize(300, 200)', () => chart.resize(300, 200));
     button(bar, 'resize()', () => chart.resize());
     button(bar, 'Destroy and rebuild', () => (chart.destroy(), build()));
-    button(bar, 'Clear log', () => ((lines = []), (seq = 0), show()));
+    button(bar, 'Clear log', () => {
+      lines = [];
+      seq = 0;
+      show();
+    });
     toggle(bar, 'animate', false, (v) => {
       chart.options.animation = v ? { duration: 600 } : false;
     });

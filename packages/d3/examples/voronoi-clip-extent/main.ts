@@ -28,8 +28,16 @@ const mount: Mount = (el, ctx) =>
           context.fill();
         }
         context.globalAlpha = 1;
-        context.beginPath(), voronoi.render(context), (context.strokeStyle = '#0b0f14'), (context.lineWidth = 1.2), context.stroke();
-        context.beginPath(), voronoi.renderBounds(context), (context.strokeStyle = '#fff'), (context.lineWidth = 2), context.stroke();
+        context.beginPath();
+        voronoi.render(context);
+        context.strokeStyle = '#0b0f14';
+        context.lineWidth = 1.2;
+        context.stroke();
+        context.beginPath();
+        voronoi.renderBounds(context);
+        context.strokeStyle = '#fff';
+        context.lineWidth = 2;
+        context.stroke();
         context.beginPath(), delaunay.renderPoints(context, 2.5), (context.fillStyle = '#0b0f14'), context.fill();
         context.fillStyle = '#fff';
         context.font = `${stage.preview ? 10 : 13}px ui-monospace, monospace`;

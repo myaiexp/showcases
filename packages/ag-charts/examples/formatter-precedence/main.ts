@@ -34,6 +34,10 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   apply();
   stage.toggle('Chart formatter', { checked: globalOn, onChange: (on) => ((globalOn = on), apply()) });
   stage.toggle('Axis label.formatter', { checked: axisOn, onChange: (on) => ((axisOn = on), apply()) });
-  if (stage.preview) stage.every(1500, (i) => ((globalOn = i % 4 !== 3), (axisOn = i % 4 === 2), apply()));
+  if (stage.preview) stage.every(1500, (i) => {
+    globalOn = i % 4 !== 3;
+    axisOn = i % 4 === 2;
+    apply();
+  });
   return stage.dispose;
 }

@@ -47,7 +47,12 @@ const mount: Mount = (el, ctx) => {
       [
         { say: 'inertia: true, a quick flick keeps gliding', run: () => (reset(), (map.options.inertia = true), gesture.drag([20, -10], [-130, 20], 140)), hold: 2600 },
         { say: 'inertia: false, the map stops where it is released', run: () => (reset(), (map.options.inertia = false), gesture.drag([20, -10], [-130, 20], 140)), hold: 2400 },
-        { say: 'inertiaDeceleration: 800, it glides much further', run: () => (reset(), (map.options.inertia = true), (map.options.inertiaDeceleration = 800), gesture.drag([20, -10], [-130, 20], 140)), hold: 3000 },
+        { say: 'inertiaDeceleration: 800, it glides much further', run: () => {
+          reset();
+          map.options.inertia = true;
+          map.options.inertiaDeceleration = 800;
+          return gesture.drag([20, -10], [-130, 20], 140);
+        }, hold: 3000 },
         { run: () => (map.options.inertiaDeceleration = 3400), hold: 100 },
       ],
       300,

@@ -13,7 +13,10 @@ const mount: Mount = async (el, ctx) => {
     extra: async (count, points) => {
       // The index is built on the projection here; a real table would index its embeddings.
       const data = new Float32Array(count * 2);
-      for (let i = 0; i < count; i++) (data[i * 2] = points.x[i]!), (data[i * 2 + 1] = points.y[i]!);
+      for (let i = 0; i < count; i++) {
+        data[i * 2] = points.x[i]!;
+        data[i * 2 + 1] = points.y[i]!;
+      }
       const nn = await createNNDescent(count, 2, data, { nNeighbors: 15, seed: 1 });
       const neighbors: { ids: number[]; distances: number[] }[] = [];
       for (let i = 0; i < count; i++) {

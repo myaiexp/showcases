@@ -42,7 +42,12 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'stop', [-20, 200, 0.01], b, (v) => ((b = v), draw()));
         slider(stage.bar, 'count', [1, 20, 1], count, (v) => ((count = v), draw()));
       } else {
-        stage.own(d3.timer((ms) => ((a = Math.sin(ms / 2100) * 4), (b = 8 + 6 * Math.sin(ms / 1400) + a), (count = Math.round(6 + 4 * Math.sin(ms / 2600))), draw())));
+        stage.own(d3.timer((ms) => {
+          a = Math.sin(ms / 2100) * 4;
+          b = 8 + 6 * Math.sin(ms / 1400) + a;
+          count = Math.round(6 + 4 * Math.sin(ms / 2600));
+          draw();
+        }));
       }
     },
     { height: 300 },

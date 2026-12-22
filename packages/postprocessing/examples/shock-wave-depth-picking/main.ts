@@ -39,7 +39,10 @@ const mount: Mount = (el, ctx) => {
   };
 
   const down = { x: 0, y: 0 };
-  const onDown = (e: PointerEvent): void => void ((down.x = e.clientX), (down.y = e.clientY));
+  const onDown = (e: PointerEvent): void => {
+    down.x = e.clientX;
+    down.y = e.clientY;
+  };
   const onUp = (e: PointerEvent): void => {
     if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
     const r = stage.canvas.getBoundingClientRect();

@@ -34,8 +34,14 @@ const mount: Mount = (el, ctx) => {
 
     controls: (player, bar) => {
       wave.setData(player.buffer.getChannelData(0), player.buffer.duration);
-      slider(bar, 'fadeIn', 0, 1.5, 0.05, 0, (v) => ((player.fadeIn = v), (fades[0] = v)), (v) => `${v} s`);
-      slider(bar, 'fadeOut', 0, 1.5, 0.05, 0, (v) => ((player.fadeOut = v), (fades[1] = v)), (v) => `${v} s`);
+      slider(bar, 'fadeIn', 0, 1.5, 0.05, 0, (v) => {
+        player.fadeIn = v;
+        fades[0] = v;
+      }, (v) => `${v} s`);
+      slider(bar, 'fadeOut', 0, 1.5, 0.05, 0, (v) => {
+        player.fadeOut = v;
+        fades[1] = v;
+      }, (v) => `${v} s`);
     },
 
     frame: (time) =>

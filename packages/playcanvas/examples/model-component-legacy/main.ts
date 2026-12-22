@@ -41,7 +41,10 @@ const mount: Mount = async (el, ctx) => {
   if (!ctx.preview) {
     const panel = createPanel(el);
     panel.select('type (both)', TYPES, 'sphere', setType);
-    panel.check('castShadows (both)', true, (on) => ((legacy.model!.castShadows = on), (current.render!.castShadows = on)));
+    panel.check('castShadows (both)', true, (on) => {
+      legacy.model!.castShadows = on;
+      current.render!.castShadows = on;
+    });
     panel.row();
     panel.readout('Left: model component (deprecated). Right: render component. Prefer render for new work.');
   }

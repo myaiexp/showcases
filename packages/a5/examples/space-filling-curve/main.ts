@@ -46,7 +46,11 @@ const mount: Mount = (el, ctx) => {
   stage.frame((_t, dt) => {
     if (head >= rings.length) {
       hold += dt;
-      if (hold > 1.8) (build(), (hold = 0), (shown = 0));
+      if (hold > 1.8) {
+        build();
+        hold = 0;
+        shown = 0;
+      }
     } else {
       head = Math.min(rings.length, head + (dt * rings.length) / 14);
     }

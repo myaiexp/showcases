@@ -21,7 +21,11 @@ const mount: Mount = async (el, ctx) => {
       gen.play();
     }
   });
-  if (!stage.preview) slider(stage.bar, 'startDelay', 0, 4, 0.1, 1.5, (v) => ((gen.main.startDelay = constant(v)), (clock = 0), gen.play()));
+  if (!stage.preview) slider(stage.bar, 'startDelay', 0, 4, 0.1, 1.5, (v) => {
+    gen.main.startDelay = constant(v);
+    clock = 0;
+    gen.play();
+  });
   return stage.dispose;
 };
 

@@ -29,7 +29,10 @@ const mount: Mount = async (el, ctx) => {
   scene.postProcessStages.exposure = 1;
   scene.light.intensity = 3;
 
-  if (stage.preview) stage.every(2200, (i) => ((scene.postProcessStages.tonemapper = Tonemapper[names[i % names.length]!]), (scene.postProcessStages.exposure = 0.6 + (i % 3) * 0.6)));
+  if (stage.preview) stage.every(2200, (i) => {
+    scene.postProcessStages.tonemapper = Tonemapper[names[i % names.length]!];
+    scene.postProcessStages.exposure = 0.6 + (i % 3) * 0.6;
+  });
   drift(stage, widget, 0.25);
 
   if (stage.bar) {

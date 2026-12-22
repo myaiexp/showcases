@@ -39,7 +39,10 @@ const mount: Mount = (el, ctx) => {
       },
     })),
     controls: ({ clock }, bar) =>
-      slider(bar, 'frequency', 1, 16, 0.5, 4, (v) => ((hz = v), (clock.frequency.value = v)), (v) => `${v} Hz`),
+      slider(bar, 'frequency', 1, 16, 0.5, 4, (v) => {
+        hz = v;
+        clock.frequency.value = v;
+      }, (v) => `${v} Hz`),
   });
 };
 

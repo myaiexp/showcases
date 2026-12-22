@@ -28,7 +28,10 @@ const mount: Mount = async (el, ctx) => {
     select(stage.bar, 'shadowCascades', NAMES, apply);
     slider(stage.bar, 'two-cascade split', 0.05, 0.95, 0.01, scene.shadowTwoCascadeSplits, (v) => (scene.shadowTwoCascadeSplits = v));
     const four = new Vector3().copyFrom(scene.shadowFourCascadeSplits);
-    (['x', 'y', 'z'] as const).forEach((k) => slider(stage.bar, `four split ${k}`, 0.02, 0.98, 0.01, four[k], (v) => ((four[k] = v), (scene.shadowFourCascadeSplits = four))));
+    (['x', 'y', 'z'] as const).forEach((k) => slider(stage.bar, `four split ${k}`, 0.02, 0.98, 0.01, four[k], (v) => {
+      four[k] = v;
+      scene.shadowFourCascadeSplits = four;
+    }));
   }
   return stage.dispose;
 };

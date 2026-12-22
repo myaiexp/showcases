@@ -41,7 +41,11 @@ const mount: Mount = (el, ctx) =>
       slider(stage.bar, 'backgroundRadius', [0, 20, 1], radius, (v) => ((radius = v), void apply()));
       slider(stage.bar, 'offsetX', [-30, 30, 1], dx, (v) => ((dx = v), void apply()));
     } else {
-      stage.every(1200, (i) => ((radius = i % 2 ? 0 : 10), (dx = [0, 12, -12][i % 3]!), apply()));
+      stage.every(1200, (i) => {
+        radius = i % 2 ? 0 : 10;
+        dx = [0, 12, -12][i % 3]!;
+        return apply();
+      });
     }
   });
 

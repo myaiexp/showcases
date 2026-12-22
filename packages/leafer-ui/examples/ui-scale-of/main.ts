@@ -27,7 +27,12 @@ const mount: Mount = (el, ctx) => {
     note.text = `scaleOf('${origin}', ${grow ? '1/1.3' : '1.3'})`;
     mark();
   };
-  pick(stage, 'origin', origins, (o) => ((origin = o), rect.set({ scaleX: 1, scaleY: 1, x: stage.width / 2 - S / 2, y: stage.height / 2 - S / 2 - 8 }), (grow = true), mark()), 5200);
+  pick(stage, 'origin', origins, (o) => {
+    origin = o;
+    rect.set({ scaleX: 1, scaleY: 1, x: stage.width / 2 - S / 2, y: stage.height / 2 - S / 2 - 8 });
+    grow = true;
+    mark();
+  }, 5200);
   mark();
   if (stage.bar) button(stage.bar, 'scale', go);
   else stage.every(900, go);

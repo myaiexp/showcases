@@ -27,7 +27,15 @@ const mount: Mount = async (el, ctx) => {
     }
   };
   if (!stage.preview) {
-    select(stage.bar, 'mode', [...MODES, 'custom frame rate'], (m) => (m === 'custom frame rate' ? ((engine.vSyncCount = 0), (engine.targetFrameRate = rate), (mode = MODES[3])) : apply(m as Mode)));
+    select(stage.bar, 'mode', [...MODES, 'custom frame rate'], (m) => {
+      if (m === 'custom frame rate') {
+        engine.vSyncCount = 0;
+        engine.targetFrameRate = rate;
+        mode = MODES[3];
+      } else {
+        apply(m as Mode);
+      }
+    });
     slider(stage.bar, 'custom targetFrameRate', 5, 120, 1, rate, (v) => {
       rate = v;
       engine.targetFrameRate = v;

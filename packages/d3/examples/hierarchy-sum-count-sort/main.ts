@@ -49,7 +49,11 @@ const mount: Mount = (el, ctx) =>
         select(stage.bar, 'value', values, value, (v) => ((value = v), draw()));
         select(stage.bar, 'sort', orders, order, (v) => ((order = v), draw()));
       } else {
-        stage.every(1700, (i) => ((value = values[Math.floor(i / 4) % 2]!), (order = orders[i % 4]!), draw()));
+        stage.every(1700, (i) => {
+          value = values[Math.floor(i / 4) % 2]!;
+          order = orders[i % 4]!;
+          draw();
+        });
       }
     },
     { height: 560 },

@@ -50,7 +50,11 @@ const mount: Mount = (el, ctx) => {
   });
 
   stage.slider('Deepest resolution', { min: 4, max: 14, step: 1, value: deepest, onInput: (v) => (deepest = v) });
-  stage.button('Restart', { onClick: () => ((chain = [chain[0]!]), (generations = []), (target = { c: city('Paris'), km: 6000 })) });
+  stage.button('Restart', { onClick: () => {
+    chain = [chain[0]!];
+    generations = [];
+    target = { c: city('Paris'), km: 6000 };
+  } });
   stage.every(stage.preview ? 1100 : 1700, step);
   step();
 

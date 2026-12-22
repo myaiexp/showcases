@@ -32,7 +32,12 @@ const mount: Mount = (el, ctx) => {
         ['timeScale = 2', () => (this.timeline.timeScale = 2)],
         ['pause()', () => this.timeline.pause()],
         ['resume()', () => this.timeline.resume()],
-        ['reset(), if(): odd lamps off', () => ((allowOdd = false), lamps.forEach((l) => l.setFillStyle(0x2a3a52)), (this.timeline.timeScale = 1), this.timeline.reset())],
+        ['reset(), if(): odd lamps off', () => {
+          allowOdd = false;
+          lamps.forEach((l) => l.setFillStyle(0x2a3a52));
+          this.timeline.timeScale = 1;
+          this.timeline.reset();
+        }],
         ['reset(), if(): all lamps on', () => ((allowOdd = true), lamps.forEach((l) => l.setFillStyle(0x2a3a52)), this.timeline.reset())],
       ];
       let k = 0;

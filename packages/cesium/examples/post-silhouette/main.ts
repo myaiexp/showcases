@@ -42,7 +42,10 @@ const mount: Mount = async (el, ctx) => {
   if (stage.bar) {
     select(stage.bar, 'Stage', modes, modes[0], choose);
     select(stage.bar, 'Selected tower', ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const, '4', (v) => (silhouette.selected = [towers[Number(v) - 1]!]));
-    slider(stage.bar, 'length', [0.005, 0.1, 0.005], 0.02, (v) => ((silhouette.uniforms.length = v), (edges.uniforms.length = v)));
+    slider(stage.bar, 'length', [0.005, 0.1, 0.005], 0.02, (v) => {
+      silhouette.uniforms.length = v;
+      edges.uniforms.length = v;
+    });
   }
   return () => stage.dispose();
 };

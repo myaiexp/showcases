@@ -35,8 +35,14 @@ const mount: Mount = (el, ctx) => {
     },
     variants: [
       { label: 'feedback 0.2', apply: ({ delay }) => (delay.feedback = 0.2) },
-      { label: 'feedback 0.6, time 0.4', apply: ({ delay }) => ((delay.feedback = 0.6), (delay.time = 0.4)) },
-      { label: 'feedback 0.9, time 0.25', apply: ({ delay }) => ((delay.feedback = 0.9), (delay.time = 0.25)) },
+      { label: 'feedback 0.6, time 0.4', apply: ({ delay }) => {
+        delay.feedback = 0.6;
+        delay.time = 0.4;
+      } },
+      { label: 'feedback 0.9, time 0.25', apply: ({ delay }) => {
+        delay.feedback = 0.9;
+        delay.time = 0.25;
+      } },
     ],
     frame: (t) => bars.head(t),
     controls: ({ delay }, bar) =>

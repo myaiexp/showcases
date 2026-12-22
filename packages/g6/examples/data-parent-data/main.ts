@@ -24,7 +24,10 @@ const mount: Mount = (el, ctx) =>
     await graph.render();
 
     if (stage.bar) {
-      select(stage.bar, 'hierarchy', ['tree', 'combo'] as const, kind, async (v) => ((kind = v), (ids = await loadHierarchy(graph, v))));
+      select(stage.bar, 'hierarchy', ['tree', 'combo'] as const, kind, async (v) => {
+        kind = v;
+        ids = await loadHierarchy(graph, v);
+      });
     }
     // The clicked element is selected and its parent is highlighted.
     await probe(stage, graph, el, () => ids, (id) => {

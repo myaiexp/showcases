@@ -47,7 +47,11 @@ const mount: Mount = (el, ctx) =>
         select(stage.bar, 'method', methods, method, (v) => ((method = v), draw()));
         select(stage.bar, 'country', picks, name, (v) => ((name = v), draw()));
       } else {
-        stage.every(1300, (i) => ((method = methods[i % 4]!), (name = picks[Math.floor(i / 2) % picks.length]!), draw()));
+        stage.every(1300, (i) => {
+          method = methods[i % 4]!;
+          name = picks[Math.floor(i / 2) % picks.length]!;
+          draw();
+        });
       }
     },
     { height: 440 },

@@ -31,7 +31,11 @@ const mount: Mount = (el, ctx) =>
       }
       draw();
       if (stage.bar) {
-        slider(stage.bar, 'inner', [0, 20, 1], inner, (v) => ((inner = v), (grid = false), draw()));
+        slider(stage.bar, 'inner', [0, 20, 1], inner, (v) => {
+          inner = v;
+          grid = false;
+          draw();
+        });
         slider(stage.bar, 'outer', [0, 30, 1], outer, (v) => ((outer = v), draw()));
       } else {
         const seq: [number, number, boolean][] = [[6, 6, false], [14, 0, false], [0, 18, false], [6, 0, true], [6, 6, true]];

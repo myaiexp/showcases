@@ -92,7 +92,11 @@ const mount: Mount = (el, ctx) => {
     chart.style.cssText = 'width:100%;height:150px;display:block;margin-top:8px';
     el.append(chart);
     const bar = controlBar(el);
-    slider(bar, 'range (x)', 1.2, 10, 0.2, range, (v) => ((range = v), (row = fillRow(packed, v)), show()));
+    slider(bar, 'range (x)', 1.2, 10, 0.2, range, (v) => {
+      range = v;
+      row = fillRow(packed, v);
+      show();
+    });
     slider(bar, 'inspect splat', 0, N - 1, 1, mark, (v) => ((mark = v), show()));
     note = readout(el);
   }

@@ -34,7 +34,11 @@ const mount: Mount = (el, ctx) => {
     map.dot(point, 3, '#0b1220', '#fff');
   });
 
-  map.onClick((at) => ((drifting = false), (point = at), test()));
+  map.onClick((at) => {
+    drifting = false;
+    point = at;
+    test();
+  });
   stage.button('Drift', { onClick: () => (drifting = true) });
   let time = 0;
   stage.frame((_t, dt) => {

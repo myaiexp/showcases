@@ -33,7 +33,10 @@ const mount: Mount = (el, ctx) => {
 
   if (stage.bar) {
     toggle(stage.bar, 'Animate', true, (v) => (auto = v));
-    slider(stage.bar, 'noiseOffset.x', [0, 40, 0.5], offset, (v) => ((auto = false), (offset = v)));
+    slider(stage.bar, 'noiseOffset.x', [0, 40, 0.5], offset, (v) => {
+      auto = false;
+      offset = v;
+    });
   }
   return () => stage.dispose();
 };

@@ -35,7 +35,10 @@ const mount: Mount = (el, ctx) => {
     },
     variants: [
       { label: 'time 0.5, decay 2', apply: () => undefined },
-      { label: 'time 4, decay 1', apply: ({ reverb }) => ((reverb.time = 4), (reverb.decay = 1)) },
+      { label: 'time 4, decay 1', apply: ({ reverb }) => {
+        reverb.time = 4;
+        reverb.decay = 1;
+      } },
     ],
     frame: (t) => tail.head(t),
     controls: ({ reverb }, bar) => {

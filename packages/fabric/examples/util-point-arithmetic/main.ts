@@ -72,7 +72,10 @@ const mount: Mount = (el, ctx) => {
     slider(stage.bar, 't', 0, 1.5, 0.05, o.t, (v) => ((o.t = v), redraw()));
   } else {
     let i = 0;
-    stage.every(1600, () => ((o.op = OPS[++i % OPS.length]!), (o.t = 0.3 + 0.4 * (i % 2))));
+    stage.every(1600, () => {
+      o.op = OPS[++i % OPS.length]!;
+      o.t = 0.3 + 0.4 * (i % 2);
+    });
     stage.loop((_dt, t) => {
       put(A, drift(t, O.x + 70, O.y - 45, 25, 20, 0.9));
       put(B, drift(t, O.x + 30, O.y + 25, 20, 15, 0.7, 2));

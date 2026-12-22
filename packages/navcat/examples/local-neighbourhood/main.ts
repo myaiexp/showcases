@@ -64,7 +64,10 @@ const mount: Mount = (el, ctx) => {
     stage.say(`${hood.nodeRefs.length} polygons in the neighbourhood, ${segments} wall segments`);
   });
   if (!stage.preview) {
-    stage.hover(level.meshes, (p) => ((mouse[0] = p[0]), (mouse[2] = p[2])));
+    stage.hover(level.meshes, (p) => {
+      mouse[0] = p[0];
+      mouse[2] = p[2];
+    });
     stage.slider('radius', { min: 1, max: 6, step: 0.5, value: radius, onInput: (v) => (radius = v) });
   }
   return stage.dispose;

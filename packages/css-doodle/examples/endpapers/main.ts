@@ -159,7 +159,11 @@ const mount: Mount = (el, ctx) => {
         pull,
         ink: (i) => ((state.inks = pickInk(state.inks, i)), touch('sheet', 'dish')),
         blend: () => ((state.blend = !state.blend), touch('sheet')),
-        mix: (i) => ((state.mix = i), (state.blend = true), touch('sheet')),
+        mix: (i) => {
+          state.mix = i;
+          state.blend = true;
+          touch('sheet');
+        },
         drops: (i) => ((state.drops = i), touch('sheet')),
         comb: (i) => ((state.comb = i), touch('sheet')),
         cloth: (i) => ((state.cloth = i), touch('cloth')),

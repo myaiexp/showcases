@@ -22,7 +22,10 @@ const mount: Mount = (el, ctx) => {
         ['right: anims.timeScale = 3', () => (c.anims.timeScale = 3)],
         ['middle: anims.resume()', () => b.anims.resume()],
         ['this.anims.globalTimeScale = 0.4 (all)', () => (this.anims.globalTimeScale = 0.4)],
-        ['globalTimeScale = 1, timeScales reset', () => ((this.anims.globalTimeScale = 1), (a.anims.timeScale = c.anims.timeScale = 1))],
+        ['globalTimeScale = 1, timeScales reset', () => {
+          this.anims.globalTimeScale = 1;
+          a.anims.timeScale = c.anims.timeScale = 1;
+        }],
         ['left: stopAfterRepeat(1)', () => a.anims.stopAfterRepeat(1)],
         ['left: play("run") again', () => a.play('run')],
       ];

@@ -55,7 +55,11 @@ const mount: Mount = async (el, ctx) => {
     max: axis.maxValue,
     step: 1,
     value: wght,
-    onInput: (v) => ((auto = false), (wght = v), render()),
+    onInput: (v) => {
+      auto = false;
+      wght = v;
+      render();
+    },
   });
   return stage.dispose;
 };

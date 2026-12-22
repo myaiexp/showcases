@@ -71,7 +71,10 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('characters z', -4, 4, 0.1, 3, (v) => ((state.auto = false), (state.depth = v)));
+    panel.slider('characters z', -4, 4, 0.1, 3, (v) => {
+      state.auto = false;
+      state.depth = v;
+    });
     panel.button('Walk', () => (state.auto = true));
     panel.readout('Walk the characters towards and away from the camera: only the blue tag changes size.');
   }

@@ -10,10 +10,24 @@ class Hero extends Sprite {
   override update(dt: number): boolean {
     const speed = 0.2 * dt;
     let moving = false;
-    if (input.isKeyPressed('left')) (this.pos.x -= speed), (this.flipX(true), (moving = true));
-    if (input.isKeyPressed('right')) (this.pos.x += speed), (this.flipX(false), (moving = true));
-    if (input.isKeyPressed('up')) (this.pos.y -= speed), (moving = true);
-    if (input.isKeyPressed('down')) (this.pos.y += speed), (moving = true);
+    if (input.isKeyPressed('left')) {
+      this.pos.x -= speed;
+      this.flipX(true);
+      moving = true;
+    }
+    if (input.isKeyPressed('right')) {
+      this.pos.x += speed;
+      this.flipX(false);
+      moving = true;
+    }
+    if (input.isKeyPressed('up')) {
+      this.pos.y -= speed;
+      moving = true;
+    }
+    if (input.isKeyPressed('down')) {
+      this.pos.y += speed;
+      moving = true;
+    }
     this.pos.x = Math.min(W - 20, Math.max(20, this.pos.x));
     this.pos.y = Math.min(H - 30, Math.max(30, this.pos.y));
     this.setCurrentAnimation(moving ? 'walk' : 'idle');

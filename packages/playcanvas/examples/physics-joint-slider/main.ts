@@ -46,8 +46,14 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('block motorSpeed (m/s)', -4, 4, 0.5, slideSpeed, (v) => ((slideSpeed = v), (slide.motorSpeed = v)));
-    panel.slider('lift motorSpeed (m/s)', -4, 4, 0.5, liftSpeed, (v) => ((liftSpeed = v), (raise.motorSpeed = v)));
+    panel.slider('block motorSpeed (m/s)', -4, 4, 0.5, slideSpeed, (v) => {
+      slideSpeed = v;
+      slide.motorSpeed = v;
+    });
+    panel.slider('lift motorSpeed (m/s)', -4, 4, 0.5, liftSpeed, (v) => {
+      liftSpeed = v;
+      raise.motorSpeed = v;
+    });
     panel.slider('maxMotorForce (0 = motor off)', 0, 600, 10, force, (v) => {
       force = v;
       slide.maxMotorForce = v;

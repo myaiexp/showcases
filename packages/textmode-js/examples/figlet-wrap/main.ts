@@ -20,7 +20,10 @@ const mount: Mount = (el, ctx) => {
   stage.select('wrap', { options: WRAPS.map((w) => ({ value: w, label: w })), value: wrap, onChange: (v) => (wrap = v) });
   stage.select('direction', { options: DIRS.map((d) => ({ value: d, label: d })), value: direction, onChange: (v) => (direction = v) });
   stage.slider('maxCols', { min: 10, max: 60, step: 1, value: maxCols, onInput: (v) => (maxCols = v) });
-  if (stage.preview) stage.every(2000, (i) => ((wrap = WRAPS[(i + 1) % 3]!), (direction = i % 4 === 3 ? 'rtl' : 'ltr')));
+  if (stage.preview) stage.every(2000, (i) => {
+    wrap = WRAPS[(i + 1) % 3]!;
+    direction = i % 4 === 3 ? 'rtl' : 'ltr';
+  });
 
   t.draw(() => {
     t.background(8, 10, 26);

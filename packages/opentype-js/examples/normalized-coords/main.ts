@@ -60,7 +60,11 @@ const mount: Mount = async (el, ctx) => {
     wght = axis.minValue + (axis.maxValue - axis.minValue) * (0.5 - 0.5 * Math.cos(t / 1100));
     render();
   });
-  stage.slider('wght', { min: axis.minValue, max: axis.maxValue, step: 1, value: wght, onInput: (v) => ((auto = false), (wght = v), render()) });
+  stage.slider('wght', { min: axis.minValue, max: axis.maxValue, step: 1, value: wght, onInput: (v) => {
+    auto = false;
+    wght = v;
+    render();
+  } });
   return stage.dispose;
 };
 

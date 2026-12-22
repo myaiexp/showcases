@@ -42,7 +42,11 @@ const mount: Mount = (el, ctx) => {
   if (stage.preview) {
     stage.cycle(
       [
-        { run: () => ((hide = true), (terrainListed = true), build()) },
+        { run: () => {
+          hide = true;
+          terrainListed = true;
+          build();
+        } },
         { run: dropTerrain },
         { run: () => ((hide = false), build()) },
       ],

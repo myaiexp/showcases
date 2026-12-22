@@ -43,7 +43,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'lopsided', [0, 1.5, 0.05], lopsided, (v) => ((lopsided = v), draw()));
         toggle(stage.bar, 'reverse vertex order', flip, (v) => ((flip = v), draw()));
       } else {
-        stage.own(d3.timer((ms) => ((inner = 0.5 + 0.4 * Math.sin(ms / 900)), (flip = Math.floor(ms / 2500) % 2 === 1), draw())));
+        stage.own(d3.timer((ms) => {
+          inner = 0.5 + 0.4 * Math.sin(ms / 900);
+          flip = Math.floor(ms / 2500) % 2 === 1;
+          draw();
+        }));
       }
     },
     { height: 420 },

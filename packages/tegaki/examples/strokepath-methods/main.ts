@@ -37,7 +37,10 @@ const mount: Mount = (el, ctx) => {
   const path = new StrokePath(points);
   const state = { t: 0.5, auto: true };
 
-  stage.slider('t', { min: 0, max: 1, step: 0.01, value: state.t, onInput: (v) => ((state.t = v), (state.auto = false)) });
+  stage.slider('t', { min: 0, max: 1, step: 0.01, value: state.t, onInput: (v) => {
+    state.t = v;
+    state.auto = false;
+  } });
 
   stage.frame((now) => {
     if (state.auto) state.t = 0.5 - 0.5 * Math.cos(now / 1200);

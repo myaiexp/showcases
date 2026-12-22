@@ -17,7 +17,10 @@ const mount: Mount = async (el, ctx) => {
     const curve = new AnimationFloatCurve();
     keys(curve, [[0, 0], [1, 2], [2, 0.5], [3, 2], [4, 0]]);
     curve.interpolation = InterpolationType[mode];
-    if (mode === 'Hermite') curve.keys.forEach((k, n) => ((k.inTangent = n % 2 ? 0 : -3), (k.outTangent = n % 2 ? 0 : 3)));
+    if (mode === 'Hermite') curve.keys.forEach((k, n) => {
+      k.inTangent = n % 2 ? 0 : -3;
+      k.outTangent = n % 2 ? 0 : 3;
+    });
     clip.addCurveBinding(mode, Transform, 'position.y', curve);
   });
   playClip(engine, holder, clip);

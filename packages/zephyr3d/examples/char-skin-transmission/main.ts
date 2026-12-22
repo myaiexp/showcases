@@ -64,7 +64,10 @@ export default zephyrExample(import.meta.url, async (stage) => {
       earMat.transmissionStrength = v;
       show();
     });
-    slider(stage.bar, 'roughness', [0.1, 1, 0.05], 0.45, (v) => ((headMat.roughness = v), (earMat.roughness = v)));
+    slider(stage.bar, 'roughness', [0.1, 1, 0.05], 0.45, (v) => {
+      headMat.roughness = v;
+      earMat.roughness = v;
+    });
     slider(stage.bar, 'backlight', [0, 12, 0.5], back.intensity, (v) => (back.intensity = v));
     toggle(stage.bar, 'camera.SSS', true, (v) => ((camera.SSS = v), show()));
   } else {

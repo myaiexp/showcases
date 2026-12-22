@@ -21,7 +21,10 @@ const mount: Mount = (el, ctx) =>
       const nodes = svg.append('g').selectAll<SVGCircleElement, Disc>('circle').data(discs).join('circle').attr('fill', (d) => color(d.i)).attr('fill-opacity', 0.9).attr('cursor', 'grab');
       const label = svg.append('text').attr('x', 8).attr('y', 16).attr('fill', '#e8eef7').attr('font-size', stage.preview ? 10 : 13).attr('font-family', 'ui-monospace, monospace');
       const held = new Set<Disc>();
-      nodes.call(d3.drag<SVGCircleElement, Disc>().on('start', (_, d) => held.add(d)).on('drag', (e, d) => ((d.x = e.x), (d.y = e.y))).on('end', (_, d) => held.delete(d)));
+      nodes.call(d3.drag<SVGCircleElement, Disc>().on('start', (_, d) => held.add(d)).on('drag', (e, d) => {
+        d.x = e.x;
+        d.y = e.y;
+      }).on('end', (_, d) => held.delete(d)));
 
       stage.own(
         d3.timer(() => {

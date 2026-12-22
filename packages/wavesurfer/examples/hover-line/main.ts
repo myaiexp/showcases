@@ -40,7 +40,11 @@ const mount: Mount = (el, ctx) => {
     createGhost(stage, ws.getWrapper()).wander({ speed: 1.3 });
     const widths = [1, 3, 6, 10];
     const colors = ['#ff7a59', '#4cc9f0', '#7ee0a8', '#c77dff'];
-    stage.every(2500, (i) => ((lineWidth = widths[i % 4]!), (lineColor = colors[i % 4]!), rebuild()));
+    stage.every(2500, (i) => {
+      lineWidth = widths[i % 4]!;
+      lineColor = colors[i % 4]!;
+      rebuild();
+    });
   }
   stage.drift(ws, { speed: 0.7 });
   return stage.dispose;

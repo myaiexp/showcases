@@ -38,7 +38,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'padding', [0, 20, 1], padding, (v) => ((padding = v), draw()));
         select(stage.bar, 'radius', ['by value', 'fixed 8'] as const, 'by value', (v) => ((fixed = v === 'fixed 8'), draw()));
       } else {
-        stage.every(1500, (i) => ((padding = [3, 12, 0, 6][i % 4]!), (fixed = i % 8 >= 6), draw()));
+        stage.every(1500, (i) => {
+          padding = [3, 12, 0, 6][i % 4]!;
+          fixed = i % 8 >= 6;
+          draw();
+        });
       }
     },
     { height: 520 },

@@ -35,6 +35,10 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   apply();
   stage.slider('item padding', { min: 0, max: 40, step: 2, value: itemPad, onInput: (v) => ((itemPad = v), apply()) });
   stage.slider('marker padding', { min: 0, max: 30, step: 2, value: markerPad, onInput: (v) => ((markerPad = v), apply()) });
-  if (stage.preview) stage.every(1400, (i) => ((itemPad = [16, 4, 30][i % 3]!), (markerPad = [8, 2, 20][i % 3]!), apply()));
+  if (stage.preview) stage.every(1400, (i) => {
+    itemPad = [16, 4, 30][i % 3]!;
+    markerPad = [8, 2, 20][i % 3]!;
+    apply();
+  });
   return stage.dispose;
 }

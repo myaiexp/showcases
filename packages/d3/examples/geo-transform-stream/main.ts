@@ -50,7 +50,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'waves', [1, 8, 0.5], waves, (v) => ((waves = v), draw()));
         slider(stage.bar, 'phase', [0, 6.28, 0.05], phase, (v) => ((phase = v), draw()));
       } else {
-        stage.own(d3.timer((ms) => ((phase = ms / 500), (amp = 8 + 6 * Math.sin(ms / 1500)), draw())));
+        stage.own(d3.timer((ms) => {
+          phase = ms / 500;
+          amp = 8 + 6 * Math.sin(ms / 1500);
+          draw();
+        }));
       }
     },
     { height: 420 },

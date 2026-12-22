@@ -41,7 +41,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'tilt', [0.15, 1, 0.01], tilt, (v) => ((tilt = v), draw()));
         slider(stage.bar, 'height', [0.2, 4, 0.05], rise, (v) => ((rise = v), draw()));
       } else {
-        stage.own(d3.timer((ms) => ((tilt = 0.55 + 0.3 * Math.sin(ms / 1400)), (rise = 1.5 + 0.8 * Math.sin(ms / 2300)), draw())));
+        stage.own(d3.timer((ms) => {
+          tilt = 0.55 + 0.3 * Math.sin(ms / 1400);
+          rise = 1.5 + 0.8 * Math.sin(ms / 2300);
+          draw();
+        }));
       }
     },
     { height: 460 },

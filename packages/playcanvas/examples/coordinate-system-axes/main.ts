@@ -45,9 +45,18 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('pitch (X)', -90, 90, 1, 0, (v) => ((auto = false), (pitch = v)));
-    panel.slider('yaw (Y)', -180, 180, 1, 0, (v) => ((auto = false), (yaw = v)));
-    panel.slider('roll (Z)', -180, 180, 1, 0, (v) => ((auto = false), (roll = v)));
+    panel.slider('pitch (X)', -90, 90, 1, 0, (v) => {
+      auto = false;
+      pitch = v;
+    });
+    panel.slider('yaw (Y)', -180, 180, 1, 0, (v) => {
+      auto = false;
+      yaw = v;
+    });
+    panel.slider('roll (Z)', -180, 180, 1, 0, (v) => {
+      auto = false;
+      roll = v;
+    });
     panel.row();
     const out = panel.readout();
     app.on('update', () => (out.textContent = `forward ${ship.forward.toString()}   right ${ship.right.toString()}   up ${ship.up.toString()}`));

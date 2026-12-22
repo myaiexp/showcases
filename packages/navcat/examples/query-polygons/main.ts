@@ -45,8 +45,14 @@ const mount: Mount = (el, ctx) => {
     stage.say(`queryPolygons: ${refs.length} polygons overlap the box`);
   });
   if (!stage.preview) {
-    stage.hover(level.meshes, (p) => ((centre.x = p[0]), (centre.z = p[2])));
-    stage.slider('box half size', { min: 0.5, max: 5, step: 0.5, value: half, onInput: (v) => ((half = v), (key = '')) });
+    stage.hover(level.meshes, (p) => {
+      centre.x = p[0];
+      centre.z = p[2];
+    });
+    stage.slider('box half size', { min: 0.5, max: 5, step: 0.5, value: half, onInput: (v) => {
+      half = v;
+      key = '';
+    } });
   }
   return stage.dispose;
 };

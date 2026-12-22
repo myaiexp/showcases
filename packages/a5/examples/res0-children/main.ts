@@ -37,7 +37,11 @@ const mount: Mount = (el, ctx) => {
   });
   stage.select('origin', { options: origins.map((_, i) => ({ value: i, label: `${i}` })), value: origin, onChange: (v) => ((origin = v), update()) });
   stage.select('parent resolution', { options: [{ value: 0, label: '0 (5 children)' }, { value: 1, label: '1 (4 children)' }], value: level, onChange: (v) => ((level = v), update()) });
-  if (stage.preview) stage.every(2200, (i) => ((origin = Math.floor(i / 2) % 12), (level = i % 2), update()));
+  if (stage.preview) stage.every(2200, (i) => {
+    origin = Math.floor(i / 2) % 12;
+    level = i % 2;
+    update();
+  });
   update();
   return stage.dispose;
 };

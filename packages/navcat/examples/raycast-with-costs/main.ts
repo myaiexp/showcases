@@ -49,7 +49,10 @@ const mount: Mount = (el, ctx) => {
         `straight distance ${Math.hypot(stop[0] - from[0], stop[2] - from[2]).toFixed(2)}`,
     );
   });
-  stage.hover(level.meshes, (p) => ((mouse[0] = p[0]), (mouse[2] = p[2])));
+  stage.hover(level.meshes, (p) => {
+    mouse[0] = p[0];
+    mouse[2] = p[2];
+  });
   return stage.dispose;
 };
 

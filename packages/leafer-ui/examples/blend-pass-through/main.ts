@@ -22,7 +22,10 @@ const mount: Mount = (el, ctx) => {
   };
   const a = make(stage.width * 0.08, 'pass-through');
   const b = make(stage.width * 0.55, 'normal');
-  drive(stage, 'blue x', [0.3, 1, 0.02], 0.5, (v) => ((a.x = s * v), (b.x = s * v)), 6);
+  drive(stage, 'blue x', [0.3, 1, 0.02], 0.5, (v) => {
+    a.x = s * v;
+    b.x = s * v;
+  }, 6);
 
   return stage.dispose;
 };

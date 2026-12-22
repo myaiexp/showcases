@@ -53,7 +53,11 @@ const mount: Mount = (el, ctx) =>
         select(stage.bar, 'sizing', sizing, mode, (v) => ((mode = v), draw()));
         select(stage.bar, 'separation', seps, sep, (v) => ((sep = v), draw()));
       } else {
-        stage.every(1800, (i) => ((mode = sizing[(i >> 1) % 2]!), (sep = seps[i % 3]!), draw()));
+        stage.every(1800, (i) => {
+          mode = sizing[(i >> 1) % 2]!;
+          sep = seps[i % 3]!;
+          draw();
+        });
       }
     },
     { height: 560 },

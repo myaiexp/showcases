@@ -22,7 +22,10 @@ const mount: Mount = (el, ctx) =>
       let cursor: [number, number] = [width / 2, height / 2];
       let held = false;
       d3.select(canvas)
-        .on('pointermove', (event) => ((cursor = d3.pointer(event)), (held = true)))
+        .on('pointermove', (event) => {
+          cursor = d3.pointer(event);
+          held = true;
+        })
         .on('pointerleave', () => (held = false));
 
       stage.own(
@@ -48,7 +51,10 @@ const mount: Mount = (el, ctx) =>
             const dx = x - cursor[0];
             const dy = y - cursor[1];
             const d = Math.hypot(dx, dy) || 1;
-            if (d < reach) (x += (dx / d) * (reach - d) * 0.3), (y += (dy / d) * (reach - d) * 0.3);
+            if (d < reach) {
+              x += (dx / d) * (reach - d) * 0.3;
+              y += (dy / d) * (reach - d) * 0.3;
+            }
             p[2 * i] = Math.max(0, Math.min(width, x));
             p[2 * i + 1] = Math.max(0, Math.min(height, y));
           }

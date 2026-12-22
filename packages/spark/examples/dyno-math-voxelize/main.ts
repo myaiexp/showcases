@@ -40,9 +40,18 @@ const mount: Mount = (el, ctx) => {
   let auto = true;
   if (!ctx.preview) {
     const bar = controlBar(el);
-    slider(bar, 'cell size', 0.03, 0.4, 0.01, cell.value, (v) => ((auto = false), (cell.value = v)));
-    slider(bar, 'colour levels', 2, 12, 1, levels.value, (v) => ((auto = false), (levels.value = v)));
-    slider(bar, 'amount', 0, 1, 0.02, amount.value, (v) => ((auto = false), (amount.value = v)));
+    slider(bar, 'cell size', 0.03, 0.4, 0.01, cell.value, (v) => {
+      auto = false;
+      cell.value = v;
+    });
+    slider(bar, 'colour levels', 2, 12, 1, levels.value, (v) => {
+      auto = false;
+      levels.value = v;
+    });
+    slider(bar, 'amount', 0, 1, 0.02, amount.value, (v) => {
+      auto = false;
+      amount.value = v;
+    });
   }
 
   stage.run((time) => {

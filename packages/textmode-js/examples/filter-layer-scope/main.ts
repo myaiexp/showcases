@@ -13,7 +13,10 @@ const mount: Mount = (el, ctx) => {
   let invert = true;
   stage.toggle('grayscale in draw()', { checked: true, onChange: (v) => (gray = v) });
   stage.toggle('invert in postDraw()', { checked: true, onChange: (v) => (invert = v) });
-  if (stage.preview) stage.every(1400, (i) => ((gray = i % 4 < 2), (invert = i % 4 === 1 || i % 4 === 3)));
+  if (stage.preview) stage.every(1400, (i) => {
+    gray = i % 4 < 2;
+    invert = i % 4 === 1 || i % 4 === 3;
+  });
 
   // A colourful moving scene for the filter to work on.
   const scene = (): void => {

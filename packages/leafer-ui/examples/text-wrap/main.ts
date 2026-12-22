@@ -17,7 +17,10 @@ const mount: Mount = (el, ctx) => {
     text.textWrap = v;
     note.text = `textWrap: '${v}'`;
   }, 1700);
-  drive(stage, 'width', [60, w, 2], w, (v) => ((text.width = v), (frame.width = v)), 6);
+  drive(stage, 'width', [60, w, 2], w, (v) => {
+    text.width = v;
+    frame.width = v;
+  }, 6);
 
   return stage.dispose;
 };

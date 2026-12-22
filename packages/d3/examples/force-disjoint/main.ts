@@ -48,7 +48,10 @@ const mount: Mount = (el, ctx) =>
           if (i % 2) set(false);
           else {
             // Bring everything home again after the escape.
-            for (const d of nodes) (d.x = width / 2 + (Math.random() - 0.5) * 30), (d.y = height / 2 + (Math.random() - 0.5) * 30);
+            for (const d of nodes) {
+              d.x = width / 2 + (Math.random() - 0.5) * 30;
+              d.y = height / 2 + (Math.random() - 0.5) * 30;
+            }
             set(true);
           }
         });

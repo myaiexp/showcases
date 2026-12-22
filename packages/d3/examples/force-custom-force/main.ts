@@ -23,7 +23,9 @@ const mount: Mount = (el, ctx) =>
           const sums = new Map<number, { x: number; y: number; n: number }>();
           for (const d of all) {
             const s = sums.get(d.group) ?? { x: 0, y: 0, n: 0 };
-            (s.x += d.x!), (s.y += d.y!), s.n++;
+            s.x += d.x!;
+            s.y += d.y!;
+            s.n++;
             sums.set(d.group, s);
           }
           for (const d of all) {
@@ -49,7 +51,12 @@ const mount: Mount = (el, ctx) =>
         return force;
       }
       const sim = stage.own(
-        d3.forceSimulation<GNode>(nodes).alphaTarget(0.1).force('cluster', cluster()).force('box', box()).force('collide', d3.forceCollide<GNode>((d) => d.r + 1)).force('wander', (a: number) => { for (const d of nodes) (d.vx! += (Math.random() - 0.5) * a * 3), (d.vy! += (Math.random() - 0.5) * a * 3); }),
+        d3.forceSimulation<GNode>(nodes).alphaTarget(0.1).force('cluster', cluster()).force('box', box()).force('collide', d3.forceCollide<GNode>((d) => d.r + 1)).force('wander', (a: number) => {
+          for (const d of nodes) {
+            d.vx! += (Math.random() - 0.5) * a * 3;
+            d.vy! += (Math.random() - 0.5) * a * 3;
+          }
+        }),
       );
       sim.on('tick', () => {
         context.clearRect(0, 0, width, height);

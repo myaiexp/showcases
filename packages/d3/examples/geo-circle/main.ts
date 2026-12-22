@@ -41,7 +41,11 @@ const mount: Mount = (el, ctx) =>
             context.stroke();
           }
           context.beginPath(), path({ type: 'Point', coordinates: cities[city] }), (context.fillStyle = mapColors.hot), context.fill();
-          context.beginPath(), path({ type: 'Sphere' }), (context.strokeStyle = mapColors.line), (context.lineWidth = 1), context.stroke();
+          context.beginPath();
+          path({ type: 'Sphere' });
+          context.strokeStyle = mapColors.line;
+          context.lineWidth = 1;
+          context.stroke();
           context.fillStyle = '#e8eef7';
           context.font = `${stage.preview ? 10 : 13}px ui-monospace, monospace`;
           context.fillText(`geoCircle().center(${city}).radius(…°)`, 8, 16);

@@ -25,7 +25,11 @@ const mount: Mount = async (el, ctx) => {
     angle += 0.012;
     const c = Math.cos(angle), s = Math.sin(angle);
     let cx = 0, cy = 0, cz = 0;
-    for (let i = 0; i < v.count; i++) (cx += e[i * 3]!), (cy += e[i * 3 + 1]!), (cz += e[i * 3 + 2]!);
+    for (let i = 0; i < v.count; i++) {
+      cx += e[i * 3]!;
+      cy += e[i * 3 + 1]!;
+      cz += e[i * 3 + 2]!;
+    }
     cx /= v.count; cy /= v.count; cz /= v.count;
     for (let i = 0; i < v.count; i++) {
       const x = e[i * 3]! - cx, y = e[i * 3 + 1]! - cy, z = e[i * 3 + 2]! - cz;
