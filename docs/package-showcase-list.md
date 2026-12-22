@@ -25,6 +25,8 @@ plain TypeScript are ranked; React-, Vue- and Svelte-only packages are listed at
   - **site**: crawled from the website, no licence found. Gitignored.
   - **site ✓**: crawled from the website, which states a licence. Committed.
   - **README**: the README is the whole docs.
+  - **site + repo ✓**: both. `redistribute` covers the whole folder, so an unlicensed site
+    gitignores the repo files too.
 - **~Ex**: rough number of distinct examples the docs could support.
 
 When a package's pure gallery ships, mark it `✅ built`.
@@ -78,7 +80,7 @@ library, fewer for a narrow one).
 |---|---|---|---|---|---|---|
 | 3 | MuTracer (`@meimu/mutracer`) | 5 | 0.3 2026-11 | repo ✓ MIT | 25 | Progressive path tracer, WebGPU with a WebGL2 fallback: OpenPBR materials, denoising, caustics, a three.js sync bridge. First release 2026-10. Docs are `docs/*.md` plus `docs/technical/`; `examples/` stays out. Scenes are built in code. Not verifiable on the VPS: SwiftShader loses the WebGL context compiling its 144 KB megakernel shader (tried 2026-11-28 at 0.4.0) |
 | 4 | Zephyr3D (`@zephyr3d/scene`) ✅ built | 5 | 0.10 2026-11 | repo ✓ MIT | 90 | TypeScript WebGPU/WebGL2 engine: PBR, SSGI, SSR, TAA, water, terrain, skinning. Docs are `apps/doc/web/en` (78 pages); its `editor/` pages assume the browser editor, and the zh-cn copy and `apps/*` demos stay out. Assets are generated in code |
-| 5 | css-doodle (`css-doodle`) ✅ built | 5 | 0.69 2026-11 (0.x since 2017) | repo ✓ MIT | 60 | `<css-doodle>` web component: grid, random and shape functions for generative CSS art. Docs are `docs/grammar.md` (the whole function reference), `docs/languages.md` and the README; no source was found for the css-doodle.com pages. No network, so it suits cards |
+| 5 | css-doodle (`css-doodle`) ✅ built | 5 | 0.69 2026-11 (0.x since 2017) | site + repo ✓ MIT | 60 | `<css-doodle>` web component: grid, random and shape functions for generative CSS art. Docs are the css-doodle.com guides and full reference (about 100 pages, no licence found, so the folder is gitignored), the repo's README, `docs/` (grammar, languages), changelog and `src/` at v0.69.0, and the addons repo's READMEs and entry sources (both repos MIT). No network, so it suits cards |
 | 6 | Shaders (`shaders`) | 5 | 4.0 2026-10 | site + repo ✓ MIT | 120 | ~200 WebGPU effect components with a vanilla entry (`shaders/js`, `createShader`), a `defineShader` std vocabulary and raw WGSL. First release 2025-06. Docs are the shaders.com guide and component reference (no licence stated, gitignored) plus the MIT `packages/core/docs/std` (46 pages). Pro presets and the design editor stay out. WebGPU-only, so cards need a fallback |
 | 7 | vgpu (`vgpu`) | 5 | 0.6 2026-10 | repo ✓ MIT | 80 | Vercel Labs WebGPU toolkit: typed WGSL imports, `effect`/`draw`/`frame`, std noise and colour, three.js interop. First release 2026-05. Docs are `apps/docs/content/docs` (~90 pages) plus `docs/topics` (54); `apps/docs/examples`, the agent evals and the macOS-native pages stay out. WebGPU-only |
 | 8 | gpu-curtains (`gpu-curtains`) | 5 | 0.17 2026-10 | repo ✓ MIT | 50 | WebGPU successor to curtains.js: planes synced to DOM images, render targets, compute, 3D. Docs are six `guides/*.md`, the README and the TypeDoc HTML in `docs/` (API only, awkward to vendor); `examples/` stays out. WebGPU-only |
@@ -333,9 +335,12 @@ These are better as compact, text-output examples. Build them after the visual t
   So do Fabric.js, Kaplay, Swup and Excalibur (docs repos without a licence), AntV G (no
   LICENSE file) and AG Charts / AG Grid ("MIT and Commercial" repo). Of the second
   2026-11-14 pass: Univer and MathLive (site, no licence), the shaders.com part of Shaders,
-  and Loro and That Open (docs repos without a licence). All of these vendor
-  with `redistribute: false` (gitignored). That's fine for building; it just means
-  re-vendoring per worktree.
+  and Loro and That Open (docs repos without a licence). Found while building: FullCalendar
+  (site, no licence), Zdog and Dexie.js (docs repos without a licence), and css-doodle,
+  dotLottie, billboard.js and Tone.js, whose repos are licensed but whose site pages (the
+  first two) or GitHub wiki (the last two) are not. All of these vendor with
+  `redistribute: false` (gitignored). That's fine for building; it just means re-vendoring
+  per worktree.
 - **Attribution.** Plotly's docs are CC BY 3.0, and MediaPipe's and EmbedPDF's prose is
   CC BY 4.0: committed docs and the gallery credit them.
 - **Copyleft.** Hydra (`hydra-synth`, AGPL) and Strudel (`@strudel/web`, AGPL, on

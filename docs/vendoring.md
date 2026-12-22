@@ -60,8 +60,9 @@ checks docs refs against `MANIFEST.json`, so CI never needs the files or the net
 
 ## Re-vendoring
 
-The script clears everything in `docs/` except `SOURCE.json`, `MANIFEST.json` and
-`.gitignore`, then refetches. MANIFEST stores a sha256 per file, so `git diff
+The script fetches every source into a staging folder (`packages/<pkg>/.vendor-*`). Once all
+of them have succeeded it replaces everything in `docs/` except `SOURCE.json`, so a failed
+run keeps the previous docs and MANIFEST. MANIFEST stores a sha256 per file, so `git diff
 MANIFEST.json` shows which pages changed upstream. After a bump, check that examples
 citing changed pages still match the docs.
 

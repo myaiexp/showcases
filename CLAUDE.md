@@ -41,7 +41,7 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
 - Ranked list of packages to build next: [docs/package-showcase-list.md](docs/package-showcase-list.md).
   When a package's pure gallery ships, mark its entry `✅ built`. Its showcases follow; the
   list's Showcases section ranks the built packages for that.
-- Each gallery's trap list (`shared/traps.md`, or comments in an older gallery's shared `.ts`):
+- Trap lists (`shared/traps.md`, or comments in an older gallery's shared `.ts`; some have none):
   [docs/pattern.md](docs/pattern.md) § Trap lists.
 - `docs/plans/`: dated design records, read for rationale only.
 

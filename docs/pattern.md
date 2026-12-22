@@ -92,7 +92,7 @@ galleries.
 
 ## Trap lists
 
-Every gallery keeps a list of what surprised its builders: docs claims that are wrong for the
+Most galleries keep a list of what surprised their builders: docs claims that are wrong for the
 installed version, page-wide state, cleanup the library does not do. Read it before building
 and add to it, one entry per trap with the version it applies to. Two forms exist:
 
@@ -101,6 +101,10 @@ and add to it, one entry per trap with the version it applies to. Two forms exis
   `shared/chart.ts` (ECharts, VChart), `shared/plot.ts` (Observable Plot), `shared/graph.ts`
   (G6), `shared/ui.ts` (Motion) or `shared/lifecycle.ts` (Sortable.js). Add to the list where
   it already is.
+
+Eleven older galleries have no list, only their package-rules.md entry: animejs, babylon-js,
+gsap, maplibre-gl, mermaid, perspective, playcanvas, pretext, sigma, spark and three-js. When
+you find the first trap in one, create its `shared/traps.md` and take it off this list.
 
 [package-rules.md](package-rules.md) holds each gallery's must-not-break rules and the tests
 that enforce them; the trap list holds the detail behind them.

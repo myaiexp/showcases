@@ -90,7 +90,7 @@ export interface ShowcaseMeta {
   title: string;
   /** One or two sentences: what the piece is. */
   summary: string;
-  /** The library APIs it composes; the package page's search matches them. */
+  /** The library APIs it composes, shown as tags on its page (package search covers reference examples only). */
   tags: readonly string[];
   /** Vendored docs files whose APIs it uses, as paths in docs/MANIFEST.json. Never empty. */
   docs: readonly string[];

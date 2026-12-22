@@ -14,7 +14,7 @@ A showcase is an example folder `packages/<pkg>/examples/<slug>/` whose metadata
 ```ts
 export default defineShowcase({
   title, summary,
-  tags,   // the library APIs it composes; the package page's search matches them
+  tags,   // the library APIs it composes, shown as tags on the showcase's page
   docs,   // vendored docs files whose APIs it uses; never empty
   added,
   audio?, // as for examples

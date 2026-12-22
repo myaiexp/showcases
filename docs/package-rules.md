@@ -2,8 +2,8 @@
 
 Each gallery's must-not-break rules: the shared stage to build on, page-wide state to leave
 alone, and the test that fails a broken rule. Entries run by package slug. The detail behind
-a rule, and every other surprise, is in the gallery's trap list (pattern.md § Trap lists):
-read both before building or changing its examples. Repo-wide rules stay in
+a rule, and every other surprise, is in the gallery's trap list if it has one (pattern.md §
+Trap lists): read both before building or changing its examples. Repo-wide rules stay in
 [CLAUDE.md](../CLAUDE.md) § Rules that bite. A new gallery with a shared stage, page-wide state
 or an offline test gets an entry here.
 
