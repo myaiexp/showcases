@@ -1,4 +1,5 @@
 // The docs' MNI152 scan and helpers that write generated data as NiiVue files
+import { once as oncePerPage, onceByKey } from '@/once.ts';
 import { NVImage } from '@niivue/niivue';
 import mni152Url from '../docs/repo/mni152.nii.gz?url';
 
@@ -34,16 +35,11 @@ export function voxToMM(affine: number[], i: number, j: number, k: number): [num
 
 // Generated files are made once per page and shared by every example that loads them, the
 // way a fetched dataset would sit in the browser cache. Their blob: urls live as long as the page.
-const files = new Map<string, Promise<FileRef>>();
+const files = onceByKey();
 
 /** Makes the file called `name` once per page and returns its blob: url and name. */
 export function once(name: string, make: () => BlobPart | Promise<BlobPart>): Promise<FileRef> {
-  let file = files.get(name);
-  if (!file) {
-    file = Promise.resolve(make()).then((part) => ({ url: URL.createObjectURL(new Blob([part])), name }));
-    files.set(name, file);
-  }
-  return file;
+  return files(name, async () => ({ url: URL.createObjectURL(new Blob([await make()])), name }));
 }
 
 /** The bytes of a NIfTI file holding `img`, written by NiiVue's own NIfTI writer. */
@@ -60,12 +56,8 @@ export function niftiBytes(
   return new Uint8Array(out);
 }
 
-let mni: Promise<NVImage> | null = null;
 /** The MNI152 voxels, decoded once per page, for generators that follow the brain's outline. */
-export function mni152Voxels(): Promise<NVImage> {
-  mni ??= NVImage.loadFromUrl({ url: MNI152 });
-  return mni;
-}
+export const mni152Voxels = oncePerPage((): Promise<NVImage> => NVImage.loadFromUrl({ url: MNI152 }));
 
 /** Samples MNI152 at a millimetre position (nearest voxel; 0 outside the volume). */
 export function sampleMNI(img: NVImage, x: number, y: number, z: number): number {

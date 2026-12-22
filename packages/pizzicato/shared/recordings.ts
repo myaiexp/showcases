@@ -1,5 +1,6 @@
 // Stand-in recordings rendered in code, as WAV blob URLs that file sounds can load
 import { wavBlob } from '@/assets/wav.ts';
+import { onceByKey } from '@/once.ts';
 import { recipe, type RecordingName } from './recipes.ts';
 
 /**
@@ -12,26 +13,21 @@ import { recipe, type RecordingName } from './recipes.ts';
 export type { RecordingName } from './recipes.ts';
 
 const RATE = 32000;
-const cache = new Map<RecordingName, Promise<{ url: string; samples: Float32Array; seconds: number }>>();
+const cache = onceByKey<RecordingName>();
 
 function load(name: RecordingName): Promise<{ url: string; samples: Float32Array; seconds: number }> {
-  let job = cache.get(name);
-  if (!job) {
-    job = (async () => {
-      const r = recipe(name);
-      const off = new OfflineAudioContext(r.channels, Math.ceil(r.seconds * RATE), RATE);
-      r.render(off);
-      const buffer = await off.startRendering();
-      const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c));
-      // Normalised to a steady peak, so every recording plays at about the same level.
-      let peak = 0.001;
-      for (const ch of channels) for (const s of ch) peak = Math.max(peak, Math.abs(s));
-      for (const ch of channels) for (let i = 0; i < ch.length; i++) ch[i]! *= 0.8 / peak;
-      return { url: URL.createObjectURL(wavBlob(channels, RATE)), samples: channels[0]!.slice(), seconds: r.seconds };
-    })();
-    cache.set(name, job);
-  }
-  return job;
+  return cache(name, async () => {
+    const r = recipe(name);
+    const off = new OfflineAudioContext(r.channels, Math.ceil(r.seconds * RATE), RATE);
+    r.render(off);
+    const buffer = await off.startRendering();
+    const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c));
+    // Normalised to a steady peak, so every recording plays at about the same level.
+    let peak = 0.001;
+    for (const ch of channels) for (const s of ch) peak = Math.max(peak, Math.abs(s));
+    for (const ch of channels) for (let i = 0; i < ch.length; i++) ch[i]! *= 0.8 / peak;
+    return { url: URL.createObjectURL(wavBlob(channels, RATE)), samples: channels[0]!.slice(), seconds: r.seconds };
+  });
 }
 
 /** A blob: URL of the named recording, for `{ source: 'file', options: { path } }`. */

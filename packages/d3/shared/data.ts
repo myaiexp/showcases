@@ -1,4 +1,5 @@
 // Datasets for the D3 examples: the docs' data files, world-atlas, seeded samples
+import { onceByKey } from '@/once.ts';
 import * as d3 from 'd3';
 import type { Feature, FeatureCollection, Geometry, MultiLineString } from 'geojson';
 import { feature, mesh } from 'topojson-client';
@@ -12,16 +13,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification';
  */
 
 const files = import.meta.glob<string>('../docs/repo/docs/public/data/*', { query: '?raw', import: 'default' });
-const cache = new Map<string, Promise<unknown>>();
-
-function once<T>(key: string, make: () => Promise<T>): Promise<T> {
-  let hit = cache.get(key) as Promise<T> | undefined;
-  if (!hit) {
-    hit = make();
-    cache.set(key, hit);
-  }
-  return hit;
-}
+const parsed = onceByKey();
 
 /** The raw text of a docs data file: "riaa-us-revenue.csv" or "volcano.json". */
 export function text(file: string): Promise<string> {
@@ -40,7 +32,7 @@ export interface RiaaRow {
 
 /** US recorded-music revenue by format and year, 1973–2018 (1,081 rows). Each call gets a copy. */
 export async function riaa(): Promise<RiaaRow[]> {
-  const rows = await once('riaa', async () => d3.csvParse(await text('riaa-us-revenue.csv'), d3.autoType) as unknown as RiaaRow[]);
+  const rows = await parsed('riaa', async () => d3.csvParse(await text('riaa-us-revenue.csv'), d3.autoType) as unknown as RiaaRow[]);
   return rows.map((d) => ({ ...d, year: new Date(d.year) }));
 }
 
@@ -53,7 +45,7 @@ export interface Volcano {
 
 /** Maunga Whau (Mt Eden), 87 × 61 grid of heights. */
 export async function volcano(): Promise<Volcano> {
-  const v = await once('volcano', async () => JSON.parse(await text('volcano.json')) as Volcano);
+  const v = await parsed('volcano', async () => JSON.parse(await text('volcano.json')) as Volcano);
   return { ...v, values: [...v.values] };
 }
 
@@ -69,7 +61,7 @@ export interface World {
 
 /** world-atlas at 1:110m, converted to GeoJSON with topojson-client. */
 export function world(): Promise<World> {
-  return once('world', async () => {
+  return parsed('world', async () => {
     const topo = (await import('world-atlas/countries-110m.json')).default as unknown as Topology<{
       countries: GeometryCollection<CountryProps>;
       land: GeometryCollection;

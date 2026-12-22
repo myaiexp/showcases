@@ -5,6 +5,8 @@
 // Each mount gets its own connection: loadParquet/loadCSV/loadObjects create TEMP tables by
 // default, and temp tables live per connection, so two cards loading "athletes" never collide and
 // closing the connection drops them. Pre-aggregated tables go to a schema of the mount's own.
+import { bootWorker } from '@/boot-worker.ts';
+import { once, onceByKey } from '@/once.ts';
 import * as duckdb from '@duckdb/duckdb-wasm';
 import wasmUrl from '@duckdb/duckdb-wasm/dist/duckdb-base.wasm?url';
 import workerUrl from '@duckdb/duckdb-wasm/dist/duckdb-browser-base.worker.js?url';
@@ -12,12 +14,9 @@ import * as vgplot from '@uwdata/vgplot';
 import { dataFile, dataFiles } from './data.ts';
 import { parquetToArrowIPC } from './parquet.ts';
 
-let dbPromise: Promise<duckdb.AsyncDuckDB> | null = null;
-
-/** The page's one DuckDB instance, started on first use. */
-export function pageDuckDB(): Promise<duckdb.AsyncDuckDB> {
-  dbPromise ??= (async () => {
-    const worker = new Worker(workerUrl);
+/** The page's one DuckDB instance, started on first use; a failed start is retried by the next mount. */
+export const pageDuckDB = once(() =>
+  bootWorker(workerUrl, async (worker) => {
     const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
     await db.instantiate(wasmUrl);
     // Extensions (parquet and json among them) would be fetched from extensions.duckdb.org.
@@ -25,37 +24,35 @@ export function pageDuckDB(): Promise<duckdb.AsyncDuckDB> {
     await con.query(`SET autoinstall_known_extensions = false; SET autoload_known_extensions = false;`);
     await con.close();
     return db;
-  })();
-  return dbPromise;
-}
+  }),
+);
 
 // Each bundled file is made readable once per page. A .parquet file becomes a page-wide table
 // (`data/flights-200k.parquet` -> "__data_flights_200k_parquet") that the connector reads in place
 // of `read_parquet('data/flights-200k.parquet')`, since DuckDB-WASM's Parquet reader is a
 // downloaded extension. Other files are registered under their data/ path for read_csv().
-const prepared = new Map<string, Promise<void>>();
+const prepared = onceByKey();
 
 /** The page-wide table holding a bundled parquet file's rows. */
 export const parquetTable = (name: string): string => `__data_${name.replace(/\W/g, '_')}`;
 
 function prepareFile(db: duckdb.AsyncDuckDB, name: string): Promise<void> {
-  let hit = prepared.get(name);
-  if (!hit) {
-    hit = (async () => {
-      const file = await dataFile(name);
-      if (file.kind === 'text') return db.registerFileText(`data/${name}`, file.text);
-      if (!name.endsWith('.parquet')) return db.registerFileBuffer(`data/${name}`, file.bytes.slice());
-      const ipc = await parquetToArrowIPC(file.bytes);
-      const con = await db.connect();
-      try {
-        await con.insertArrowFromIPCStream(ipc, { name: parquetTable(name), create: true });
-      } finally {
-        await con.close();
-      }
-    })();
-    prepared.set(name, hit);
-  }
-  return hit;
+  return prepared(name, async () => {
+    const file = await dataFile(name);
+    if (file.kind === 'text') return db.registerFileText(`data/${name}`, file.text);
+    if (!name.endsWith('.parquet')) return db.registerFileBuffer(`data/${name}`, file.bytes.slice());
+    const ipc = await parquetToArrowIPC(file.bytes);
+    const con = await db.connect();
+    try {
+      await con.insertArrowFromIPCStream(ipc, { name: parquetTable(name), create: true });
+    } catch (err) {
+      // A table left half-made would fail the retry's CREATE.
+      await con.query(`DROP TABLE IF EXISTS "${parquetTable(name)}"`).catch(() => undefined);
+      throw err;
+    } finally {
+      await con.close();
+    }
+  });
 }
 
 const DATA_REF = /'data\/([\w.-]+)'/g;

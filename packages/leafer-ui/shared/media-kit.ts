@@ -4,6 +4,7 @@
 // the page (palette 3-3-2, LZW) and the clip is a canvas recorded by MediaRecorder. Each mount gets
 // its own blob: URL for the same bytes, because Resource shares one decoder per URL, and a Film or
 // Video that two examples share would play, pause and seek together.
+import { once } from '@/once.ts';
 import { Resource } from 'leafer-ui';
 import type { Stage } from './stage.ts';
 
@@ -169,11 +170,10 @@ export function paintClip(g: CanvasRenderingContext2D, t: number, w = 192, h = 1
 }
 
 export const CLIP_SECONDS = 2;
-let clipPromise: Promise<Blob> | undefined;
 
 /** Records the clip once per page (it takes `CLIP_SECONDS` of real time) and resolves the WebM blob. */
-export function clipBlob(): Promise<Blob> {
-  clipPromise ??= new Promise<Blob>((resolve, reject) => {
+export const clipBlob = once(() =>
+  new Promise<Blob>((resolve, reject) => {
     const c = document.createElement('canvas');
     c.width = 192;
     c.height = 120;
@@ -194,9 +194,8 @@ export function clipBlob(): Promise<Blob> {
         rec.stop();
       }
     }, 1000 / 30);
-  });
-  return clipPromise;
-}
+  }),
+);
 
 /**
  * MediaRecorder's WebM has no duration in its header, so the element reports Infinity until it has

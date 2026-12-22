@@ -1,5 +1,6 @@
 // registerFont with a bundled stylesheet and font-family in the theme
 import { Infographic, registerFont } from '@antv/infographic';
+import { once } from '@/once.ts';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { FACES, fontCssUrl } from '../../shared/fonts.ts';
@@ -16,10 +17,10 @@ function addFont(family: string, faces: typeof FACES.serif): Promise<unknown> {
     }),
   );
 }
-const READY = Promise.all([
+const fontsReady = once(() => Promise.all([
   addFont('showcase-serif', FACES.serif),
   addFont('showcase-hand', FACES.hand),
-]);
+]));
 
 // Each step is a whole infographic syntax; the instance re-renders with the next one.
 const STEPS = [
@@ -84,7 +85,7 @@ data
 
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx);
-  await READY;
+  await fontsReady();
   const infographic = stage.own(
     new Infographic({
       container: stage.box,

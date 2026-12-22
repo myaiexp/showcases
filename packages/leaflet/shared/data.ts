@@ -1,4 +1,5 @@
 // The tutorials' data files and images, bundled so nothing is fetched
+import { once } from '@/once.ts';
 import type { Feature, FeatureCollection } from 'geojson';
 
 /**
@@ -15,11 +16,6 @@ function consts(src: string): Map<string, unknown> {
   }
   return out;
 }
-
-const once = <T>(load: () => Promise<T>): (() => Promise<T>) => {
-  let p: Promise<T> | null = null;
-  return () => (p ??= load());
-};
 
 /** US states with `properties.density` (people per square mile): the choropleth tutorial's data. */
 export const statesData = once(async () => {

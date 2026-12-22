@@ -1,4 +1,5 @@
 // Equirectangular images painted in code: globe skins, bump, water, clouds, stars
+import { onceByKey } from '@/once.ts';
 import { geoEquirectangular, geoGraticule10, geoPath } from 'd3-geo';
 import { seeded } from '@/random.ts';
 import { cities, near } from './places.ts';
@@ -26,17 +27,10 @@ export type TextureKind =
   /** Cream land on pale blue: a printed-atlas look. */
   | 'atlas';
 
-const cache = new Map<TextureKind, Promise<string>>();
+const painted = onceByKey<TextureKind>();
 
 /** A blob: URL of the image, painted on first use. */
-export function texture(kind: TextureKind): Promise<string> {
-  let p = cache.get(kind);
-  if (!p) {
-    p = paint(kind);
-    cache.set(kind, p);
-  }
-  return p;
-}
+export const texture = (kind: TextureKind): Promise<string> => painted(kind, () => paint(kind));
 
 const W = 2048;
 const H = 1024;

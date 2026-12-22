@@ -1,4 +1,5 @@
 // The repo's test fonts, served by this site and fetched once per page
+import { onceByKey } from '@/once.ts';
 import abril from '../docs/repo/test/fonts/AbrilFatface-Regular.otf?url';
 import singleLine from '../docs/repo/test/fonts/CFF1SingleLinePaintTypeTEST.otf?url';
 import changa from '../docs/repo/test/fonts/Changa-Regular.ttf?url';
@@ -45,19 +46,14 @@ export type FontName = keyof typeof FONTS;
 
 // One download per file per page, like the browser cache would give a fetched font. Callers get
 // the same ArrayBuffer: opentype.parse reads it and never writes to it.
-const files = new Map<FontName, Promise<ArrayBuffer>>();
+// A failed download is not cached, so the next example tries again.
+const files = onceByKey<FontName>();
 
 /** The bytes of one bundled font file, ready for `opentype.parse`. */
 export function fontFile(name: FontName): Promise<ArrayBuffer> {
-  let file = files.get(name);
-  if (!file) {
-    file = fetch(FONTS[name]).then((res) => {
-      if (!res.ok) throw new Error(`font ${name}: HTTP ${res.status}`);
-      return res.arrayBuffer();
-    });
-    // A failed download is not cached, so the next example tries again.
-    file.catch(() => files.delete(name));
-    files.set(name, file);
-  }
-  return file;
+  return files(name, async () => {
+    const res = await fetch(FONTS[name]);
+    if (!res.ok) throw new Error(`font ${name}: HTTP ${res.status}`);
+    return res.arrayBuffer();
+  });
 }

@@ -1,4 +1,5 @@
 // Stand-in recordings rendered in code, so Player examples load no audio files
+import { onceByKey } from '@/once.ts';
 import * as Tone from 'tone';
 
 /**
@@ -84,20 +85,16 @@ function normalize(buffer: AudioBuffer): AudioBuffer {
   return buffer;
 }
 
-const cache = new Map<string, Promise<AudioBuffer>>();
+const rendered = onceByKey();
 
 /** A stand-in recording, at the current context's sample rate. */
 export async function sample(name: SampleName): Promise<Tone.ToneAudioBuffer> {
   const rate = Tone.getContext().sampleRate;
-  const key = `${name}@${rate}`;
-  let pending = cache.get(key);
-  if (!pending) {
-    const recipe = RECIPES[name];
-    pending = Tone.Offline(() => recipe.render(), recipe.seconds, 1, rate).then((b) => normalize(b.get()!));
-    cache.set(key, pending);
-    pending.catch(() => cache.delete(key));
-  }
-  const cached = new Tone.ToneAudioBuffer(await pending);
+  const recipe = RECIPES[name];
+  const buffer = await rendered(`${name}@${rate}`, async () =>
+    normalize((await Tone.Offline(() => recipe.render(), recipe.seconds, 1, rate)).get()!),
+  );
+  const cached = new Tone.ToneAudioBuffer(buffer);
   const copy = cached.slice(0);
   cached.dispose();
   return copy;

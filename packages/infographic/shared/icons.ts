@@ -5,6 +5,8 @@
 // bundled with the app instead: exact name, then a few synonyms, then each word of the
 // keyword, then a stable pick from a generic set, so every keyword gets some icon.
 
+import { once } from '@/once.ts';
+
 interface IconSet {
   width: number;
   height: number;
@@ -13,15 +15,12 @@ interface IconSet {
 }
 
 let set: IconSet | null = null;
-let loading: Promise<void> | null = null;
 
 /** Loads the icon set once per page (one lazy chunk). */
-export function loadIcons(): Promise<void> {
-  loading ??= import('@iconify-json/fa6-solid/icons.json').then((m) => {
-    set = (m.default ?? m) as IconSet;
-  });
-  return loading;
-}
+export const loadIcons = once(async () => {
+  const m = await import('@iconify-json/fa6-solid/icons.json');
+  set = (m.default ?? m) as IconSet;
+});
 
 /** Keyword words that are not fa6 names, mapped to ones that are. */
 const SYNONYMS: Record<string, string> = {

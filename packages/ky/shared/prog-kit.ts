@@ -1,4 +1,5 @@
 // Pieces for the Progress chapter: bars, chunk mosaic, upload body, a generated picture
+import { once } from '@/once.ts';
 import { panel } from './panels.ts';
 import './prog.css';
 
@@ -140,16 +141,8 @@ export function tiles(parent: HTMLElement, title: string) {
   };
 }
 
-let picture: Promise<Uint8Array> | null = null;
-
 /** A small landscape drawn on a canvas and encoded as PNG bytes (drawn once per page). */
-export function makePicture(): Promise<Uint8Array> {
-  picture ??= draw().catch((err: unknown) => {
-    picture = null;
-    throw err;
-  });
-  return picture;
-}
+export const makePicture = once(draw);
 
 async function draw(): Promise<Uint8Array> {
   const w = 360;

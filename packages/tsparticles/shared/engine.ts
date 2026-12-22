@@ -5,6 +5,7 @@
 // in any order, so the gallery registers everything its examples use up front, and every
 // example's stage awaits this before it loads. An example that registers its own shape,
 // preset or plugin runs on a fresh engine of its own instead (shared/fresh-engine.ts).
+import { once } from '@/once.ts';
 import { tsParticles } from '@tsparticles/engine';
 import { loadAll } from '@tsparticles/all';
 import { confetti } from '@tsparticles/confetti';
@@ -41,8 +42,6 @@ import { loadDeepOceanPalette } from '@tsparticles/palette-deep-ocean';
 import { loadEmbersAndAshPalette } from '@tsparticles/palette-embers-and-ash';
 import { loadNebulaPalette } from '@tsparticles/palette-nebula';
 import { loadVaporwavePalette } from '@tsparticles/palette-vaporwave';
-
-let ready: Promise<void> | undefined;
 
 async function registerAll(): Promise<void> {
   const engine = tsParticles;
@@ -85,10 +84,4 @@ async function registerAll(): Promise<void> {
 }
 
 /** Resolves once every plugin is registered and the page's engine is initialised. */
-export function particlesReady(): Promise<void> {
-  ready ??= registerAll().catch((err: unknown) => {
-    ready = undefined;
-    throw err;
-  });
-  return ready;
-}
+export const particlesReady = once(registerAll);

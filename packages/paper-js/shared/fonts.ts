@@ -1,4 +1,5 @@
 // Bundled fonts for text examples, loaded once from the bundle (no CDN)
+import { once } from '@/once.ts';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import lora400 from '@fontsource/lora/files/lora-latin-400-normal.woff2?url';
 import lora700 from '@fontsource/lora/files/lora-latin-700-normal.woff2?url';
@@ -22,20 +23,17 @@ export const FONTS = {
   Caveat: [{ url: caveat700, weight: '700' }],
 } satisfies Record<string, Face[]>;
 
-let loading: Promise<void> | null = null;
-
 /**
  * Adds every bundled face to document.fonts and resolves once all have loaded. Paper measures
  * text with the canvas when it lays it out, so await this before creating text in these families.
  */
-export function loadFonts(): Promise<void> {
-  loading ??= Promise.all(
+export const loadFonts = once(async () => {
+  await Promise.all(
     Object.entries(FONTS).flatMap(([family, faces]) =>
       (faces as Face[]).map(async (f) => {
         const face = new FontFace(family, `url(${f.url})`, { weight: f.weight, style: f.style ?? 'normal' });
         document.fonts.add(await face.load());
       }),
     ),
-  ).then(() => undefined);
-  return loading;
-}
+  );
+});

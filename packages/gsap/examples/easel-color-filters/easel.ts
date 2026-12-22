@@ -1,4 +1,5 @@
 // Loads the classic EaselJS script once per page and types the few createjs members this example touches
+import { once } from '@/once.ts';
 import easelUrl from 'easeljs/lib/easeljs.min.js?url';
 
 export interface EaselGraphics {
@@ -24,21 +25,15 @@ export interface CreateJS {
   Shape: new () => EaselShape;
 }
 
-let loading: Promise<CreateJS> | undefined;
-
 /** easeljs.min.js is not an ES module: it is a classic script that sets window.createjs. */
-export function loadCreateJS(): Promise<CreateJS> {
-  const w = window as unknown as { createjs?: CreateJS };
-  if (w.createjs?.Stage) return Promise.resolve(w.createjs);
-  loading ??= new Promise<CreateJS>((resolve, reject) => {
+export const loadCreateJS = once(() =>
+  new Promise<CreateJS>((resolve, reject) => {
+    const w = window as unknown as { createjs?: CreateJS };
+    if (w.createjs?.Stage) return resolve(w.createjs);
     const s = document.createElement('script');
     s.src = easelUrl;
     s.onload = (): void => (w.createjs ? resolve(w.createjs) : reject(new Error('createjs missing after load')));
-    s.onerror = (): void => {
-      loading = undefined;
-      reject(new Error('could not load easeljs'));
-    };
+    s.onerror = (): void => reject(new Error('could not load easeljs'));
     document.head.append(s);
-  });
-  return loading;
-}
+  }),
+);

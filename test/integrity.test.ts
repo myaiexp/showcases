@@ -17,6 +17,11 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const FORMAT_MAGIC = /0x46546[cC]67|(['"`])RIFF(?:\1|\S{4}WAVE)|0x52494646|0x46464952/;
 /** The stage chrome's control bar style, or a control wrapper that only fills in label and signal. */
 const PASTED_STAGE = /flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px|\{ \.\.\.\w+, label, signal\b/;
+/** A promise kept in a module's own variable or map, or started as the module loads: a failure stays until reload. */
+const KEPT_PROMISE =
+  /^(?:export )?(?:let \w+: Promise<.*>(?: \| (?:null|undefined)\b|;)|const \w+ = (?:new Map<.*\bPromise<|(?:Promise\.all\(|new Promise\b|import\()))|^\s+let \w+: Promise<.*> \| null = null;[^}]*\?\?=/m;
+/** d2's engine replaces a stuck worker, so it clears its promise from outside the load as well. */
+const KEEPS_ITS_OWN = new Set(['d2/shared/engine.ts']);
 const hostOf = (url: string): string => new URL(url).host.replace(/^www\./, '');
 
 describe.each(packageSlugs())('package %s', async (slug) => {
@@ -69,6 +74,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   it('builds its stage chrome and control wrappers from src/stage and src/ui, not a pasted copy', () => {
     const pasted = packageSources(slug).filter(([, text]) => PASTED_STAGE.test(text));
     expect(pasted.map(([file]) => file), 'use createChrome (src/stage/chrome.ts) and boundControls (src/ui/bound-controls.ts)').toEqual([]);
+  });
+
+  it('loads what a page shares through src/once.ts, which forgets a failed load', () => {
+    const kept = packageSources(slug).filter(([file, text]) => KEPT_PROMISE.test(text) && !KEEPS_ITS_OWN.has(`${slug}/${file}`));
+    expect(kept.map(([file]) => file), "import { once, onceByKey } from '@/once.ts'").toEqual([]);
   });
 
   it('gives each state change its own statement, never two in one comma expression', () => {

@@ -1,4 +1,5 @@
 // Offline tile maps: a source-less dark MapLibre style, GeoJSON land and states
+import { once, onceByKey } from '@/once.ts';
 import type { FeatureCollection, Geometry } from 'geojson';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
@@ -22,20 +23,15 @@ export function darkMapStyle(background = '#10141b'): Record<string, unknown> {
 type Countries = FeatureCollection<Geometry, { name: string }>;
 /** Natural Earth scale: 110m for world views, 50m once a map zooms to a region. */
 export type Detail = '110m' | '50m';
-const countries = new Map<Detail, Promise<Countries>>();
+const countries = onceByKey<Detail>();
 
 /** Natural Earth countries (world-atlas), as GeoJSON with `id` and `properties.name`. */
 export function countriesGeoJSON(detail: Detail = '110m'): Promise<Countries> {
-  let hit = countries.get(detail);
-  if (!hit) {
-    const load = detail === '50m' ? import('world-atlas/countries-50m.json') : import('world-atlas/countries-110m.json');
-    hit = load.then((m) => {
-      const topo = m.default as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
-      return feature(topo, topo.objects.countries) as Countries;
-    });
-    countries.set(detail, hit);
-  }
-  return hit;
+  return countries(detail, async () => {
+    const m = await (detail === '50m' ? import('world-atlas/countries-50m.json') : import('world-atlas/countries-110m.json'));
+    const topo = m.default as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
+    return feature(topo, topo.objects.countries) as Countries;
+  });
 }
 
 /**
@@ -52,18 +48,14 @@ export async function landLayers(
   ];
 }
 
-let states: Promise<FeatureCollection> | null = null;
-
 /**
  * US states as GeoJSON, read from the usa_110m topojson plotly.js ships in its geo assets.
  * Each feature's `id` is the state's two-letter code (what locationmode 'USA-states' uses).
  */
-export function usStatesGeoJSON(): Promise<FeatureCollection> {
-  states ??= loadGeoAssets().then(() => {
-    const topo = window.PlotlyGeoAssets?.topojson['usa_110m'] as Topology | undefined;
-    const layer = topo?.objects['subunits'] as GeometryCollection | undefined;
-    if (!topo || !layer) throw new Error('plotly-js: usa_110m subunits missing from the geo assets');
-    return feature(topo, layer) as FeatureCollection;
-  });
-  return states;
-}
+export const usStatesGeoJSON = once(async () => {
+  await loadGeoAssets();
+  const topo = window.PlotlyGeoAssets?.topojson['usa_110m'] as Topology | undefined;
+  const layer = topo?.objects['subunits'] as GeometryCollection | undefined;
+  if (!topo || !layer) throw new Error('plotly-js: usa_110m subunits missing from the geo assets');
+  return feature(topo, layer) as FeatureCollection;
+});

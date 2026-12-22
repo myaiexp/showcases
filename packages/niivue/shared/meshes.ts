@@ -1,4 +1,5 @@
 // Meshes made in code: MNI152 cortex (MZ3), vertex layers and fibre tracts (TCK)
+import { onceByKey } from '@/once.ts';
 import { mni152Voxels, once, sampleMNI, seeded, type FileRef } from './data.ts';
 import { convexity, surfaceNets } from './surface.ts';
 
@@ -43,25 +44,20 @@ async function hemisphereField(side: 'lh' | 'rh'): Promise<Float32Array> {
   return out;
 }
 
-const hemis = new Map<string, Promise<Hemisphere>>();
+const hemis = onceByKey<'lh' | 'rh'>();
 /**
  * A cortical hemisphere ('lh' left, 'rh' right): the boundary of the MNI152 brain on that side,
  * extracted with surface nets, so its folds are the template's own.
  */
 export function hemisphere(side: 'lh' | 'rh'): Promise<Hemisphere> {
-  let h = hemis.get(side);
-  if (!h) {
-    h = hemisphereField(side).then((field) => {
-      const s = surfaceNets(field, GRID, 70, (i, j, k) => [
-        ORIGIN[0] + i * STEP,
-        ORIGIN[1] + j * STEP,
-        ORIGIN[2] + k * STEP,
-      ]);
-      return { ...s, depth: convexity(s) };
-    });
-    hemis.set(side, h);
-  }
-  return h;
+  return hemis(side, async () => {
+    const s = surfaceNets(await hemisphereField(side), GRID, 70, (i, j, k) => [
+      ORIGIN[0] + i * STEP,
+      ORIGIN[1] + j * STEP,
+      ORIGIN[2] + k * STEP,
+    ]);
+    return { ...s, depth: convexity(s) };
+  });
 }
 
 /** MZ3 bytes (Surf Ice's mesh format): faces and vertices, plus optional per-vertex scalars. */

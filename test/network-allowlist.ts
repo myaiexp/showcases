@@ -40,6 +40,7 @@ export const NETWORK_ALLOWLIST: Readonly<Record<string, readonly AllowedUse[]>> 
   spark: [
     { use: 'sparkjs.dev', file: 'shared/subjects.ts', why: "the docs' butterfly.spz: full views only, cards build a stand-in" },
   ],
+  vizzu: [{ use: 'fetch', file: 'shared/setup.ts', why: BUNDLED }],
   zod: ['192.168.0.1', 'ada.dev', 'evil.org', 'mase.fi', 'zombo.com'].map((use) => ({ use, why: SAMPLE })),
 };
 

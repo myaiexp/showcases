@@ -1,4 +1,5 @@
 // Bundled webfonts for the Pretext showcases, loaded before any text is prepared
+import { once } from '@/once.ts';
 import { clearCache } from '@chenglou/pretext';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import interLatinExt from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url';
@@ -44,16 +45,10 @@ const FACES: Face[] = [
   { family: SERIF, url: lora700Ext, weight: '700', range: LATIN_EXT },
 ];
 
-let loaded: Promise<void> | null = null;
-
-/**
- * Adds every face to document.fonts before loading it (Safari keeps fallback widths otherwise),
- * waits for all of them, then clears Pretext's caches once: an earlier example may have prepared
- * text in these families while they were still the fallback font.
- */
-export function loadFonts(): Promise<void> {
-  loaded ??= Promise.all(
-    FACES.map((f) => {
+const load = once(async () => {
+  const failed: string[] = [];
+  await Promise.all(
+    FACES.map(async (f) => {
       const face = new FontFace(f.family, `url(${f.url})`, {
         weight: f.weight,
         style: f.style ?? 'normal',
@@ -61,18 +56,17 @@ export function loadFonts(): Promise<void> {
       });
       document.fonts.add(face);
       // A face that fails to load leaves the CSS fallback in its place; the others still count.
-      return face.load().then(
-        () => true,
-        (err: unknown) => {
-          console.warn(`pretext fonts: ${f.family} ${f.weight} failed to load`, err);
-          return false;
-        },
-      );
+      await face.load().catch((err: unknown) => failed.push(`${f.family} ${f.weight}: ${String(err)}`));
     }),
-  ).then((ok) => {
-    clearCache();
-    // Not cached when a face failed, so the next mount tries again.
-    if (ok.includes(false)) loaded = null;
-  });
-  return loaded;
-}
+  );
+  clearCache();
+  if (failed.length) throw new Error(failed.join('; '));
+});
+
+/**
+ * Adds every face to document.fonts before loading it (Safari keeps fallback widths otherwise),
+ * waits for all of them, then clears Pretext's caches once: an earlier example may have prepared
+ * text in these families while they were still the fallback font. Never rejects: text uses the
+ * fallback for a face that failed, and the next mount tries again.
+ */
+export const loadFonts = (): Promise<void> => load().catch((err: unknown) => console.warn('pretext fonts failed to load', err));

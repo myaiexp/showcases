@@ -1,4 +1,5 @@
 // Page-wide setup, run once: local fonts and an offline icon/illustration loader
+import { once } from '@/once.ts';
 import { loadSVGResource, registerResourceLoader } from '@antv/infographic';
 import { installLocalFonts } from './fonts.ts';
 import { iconSvg, loadIcons } from './icons.ts';
@@ -22,10 +23,8 @@ export function installOfflineLoader(): void {
   registerResourceLoader(async (config) => offlineResource(config));
 }
 
-let ready: Promise<void> | null = null;
-
 /** Resolves once fonts and icons are local and the offline loader is registered. */
-export function infographicReady(): Promise<void> {
-  ready ??= Promise.all([installLocalFonts(), loadIcons()]).then(installOfflineLoader);
-  return ready;
-}
+export const infographicReady = once(async () => {
+  await Promise.all([installLocalFonts(), loadIcons()]);
+  installOfflineLoader();
+});

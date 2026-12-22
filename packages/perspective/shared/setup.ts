@@ -9,36 +9,43 @@ import '@perspective-dev/viewer/dist/css/themes.css';
 import SERVER_WASM from '@perspective-dev/server/dist/wasm/perspective-server.wasm?url';
 import CLIENT_WASM from '@perspective-dev/viewer/dist/wasm/perspective-viewer.wasm?url';
 import MIGRATE_WASM from '@perspective-dev/client/dist/wasm/perspective-migrate.wasm?url';
+import { once } from '@/once.ts';
 import type { MountContext } from '@/types.ts';
 
 export { perspective };
 export type { Client, Table, HTMLPerspectiveViewerElement, ViewerConfigUpdate };
 
+async function download(url: string): Promise<ArrayBuffer> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`perspective: ${url} answered HTTP ${res.status}`);
+  return res.arrayBuffer();
+}
+
+/**
+ * The migrate binary, downloaded by the first example that migrates (migrate.md). Await this
+ * before migrate() or validate(): Perspective asks for it once and keeps a failure for good.
+ */
+export const migrateBinary = once(() => download(MIGRATE_WASM));
+
 /**
  * The bootstrap from importing.md § Vite. init() registers the binaries for the page and
- * can run once, so every example shares this promise. The migrate binary is a thunk, so
- * only the first migrate() or validate() call downloads it (migrate.md).
+ * can run once, so every example shares this promise. Its registry keeps a binary that failed
+ * to load until the page reloads, so init() is handed finished downloads, never a pending fetch.
  */
-let booted: Promise<void> | null = null;
-export function boot(): Promise<void> {
-  booted ??= perspective_viewer.init({
-    server: fetch(SERVER_WASM),
-    viewer: fetch(CLIENT_WASM),
-    migrate: () => fetch(MIGRATE_WASM),
-  });
-  return booted;
-}
+export const boot = once(async () => {
+  const [server, viewer] = await Promise.all([download(SERVER_WASM), download(CLIENT_WASM)]);
+  await perspective_viewer.init({ server, viewer, migrate: migrateBinary });
+});
 
 /**
  * One Web Worker engine for the whole page (worker.md). A worker loads the whole engine,
  * and up to six previews run at once, so the gallery shares one and each example names
  * and deletes its own tables. Examples about workers themselves start their own.
  */
-let shared: Promise<Client> | null = null;
-export function worker(): Promise<Client> {
-  shared ??= boot().then(() => perspective.worker());
-  return shared;
-}
+export const worker = once(async (): Promise<Client> => {
+  await boot();
+  return perspective.worker();
+});
 
 let counter = 0;
 /**

@@ -5,6 +5,7 @@
 // the same file from node_modules, so nothing is fetched from a CDN. A file missing from `LIBS`
 // throws, naming the URL; add a row here. The version written in the URL must be the installed
 // one (`test/hyperframes-offline.test.ts` checks), so the reader sees what actually runs.
+import { once } from '@/once.ts';
 import gsapUrl from 'gsap/dist/gsap.min.js?url';
 import customEaseUrl from 'gsap/dist/CustomEase.min.js?url';
 import motionPathUrl from 'gsap/dist/MotionPathPlugin.min.js?url';
@@ -33,18 +34,15 @@ export const CDN_URL = /https:\/\/cdn\.jsdelivr\.net\/npm\/((?:@[\w.-]+\/)?[\w.-
 /** The `<package>/<file>` keys `localize()` knows, for the offline test. */
 export const LIB_KEYS: readonly string[] = Object.keys(LIBS);
 
-let three: Promise<string> | undefined;
-function threeModuleUrl(): Promise<string> {
-  three ??= Promise.all([
+const threeModuleUrl = once(async () => {
+  const [core, mod] = await Promise.all([
     import('/node_modules/three/build/three.core.js?raw'),
     import('/node_modules/three/build/three.module.js?raw'),
-  ]).then(([core, mod]) => {
-    const coreUrl = URL.createObjectURL(new Blob([core.default], { type: 'text/javascript' }));
-    const code = mod.default.replaceAll("'./three.core.js'", JSON.stringify(coreUrl));
-    return URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-  });
-  return three;
-}
+  ]);
+  const coreUrl = URL.createObjectURL(new Blob([core.default], { type: 'text/javascript' }));
+  const code = mod.default.replaceAll("'./three.core.js'", JSON.stringify(coreUrl));
+  return URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+});
 
 /** Any absolute http(s) URL other than a jsDelivr one, an XML namespace or a blob: URL. */
 const REMOTE = /(?<!blob:)https?:\/\/(?!www\.w3\.org\/)[^\s"'`)<>]+/;

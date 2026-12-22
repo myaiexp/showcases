@@ -1,4 +1,5 @@
 // The datasets the Plot docs load, read from the vendored docs data folder
+import { onceByKey } from '@/once.ts';
 import * as d3 from 'd3';
 import * as topojson from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
@@ -12,16 +13,7 @@ export type Row = Record<string, any>;
 // Each file is its own lazy chunk, bundled as text: loading one is a module import, never
 // a fetch, so preview cards make no network requests of their own.
 const files = import.meta.glob<string>('../docs/repo/test/data/*', { query: '?raw', import: 'default' });
-const cache = new Map<string, Promise<unknown>>();
-
-function once<T>(key: string, make: () => Promise<T>): Promise<T> {
-  let hit = cache.get(key) as Promise<T> | undefined;
-  if (!hit) {
-    hit = make();
-    cache.set(key, hit);
-  }
-  return hit;
-}
+const parsed = onceByKey();
 
 /** The raw text of a docs data file, e.g. "aapl.csv". */
 export function text(file: string): Promise<string> {
@@ -32,25 +24,25 @@ export function text(file: string): Promise<string> {
 
 /** d3.csv(file, d3.autoType), as the docs pages load their CSVs. */
 export const csv = (file: string): Promise<Row[]> =>
-  once(`csv:${file}`, async () => d3.csvParse(await text(file), d3.autoType) as Row[]);
+  parsed(`csv:${file}`, async () => d3.csvParse(await text(file), d3.autoType) as Row[]);
 
 /** d3.tsv(file, d3.autoType). */
 export const tsv = (file: string): Promise<Row[]> =>
-  once(`tsv:${file}`, async () => d3.tsvParse(await text(file), d3.autoType) as Row[]);
+  parsed(`tsv:${file}`, async () => d3.tsvParse(await text(file), d3.autoType) as Row[]);
 
 /** d3.json(file). */
 export const json = <T = unknown>(file: string): Promise<T> =>
-  once(`json:${file}`, async () => JSON.parse(await text(file)) as T);
+  parsed(`json:${file}`, async () => JSON.parse(await text(file)) as T);
 
 /** CSV rows without autoType: every field stays a string (docs/data/*.data.ts csvParse). */
 export const csvStrings = (file: string): Promise<Row[]> =>
-  once(`raw:${file}`, async () => d3.csvParse(await text(file)) as Row[]);
+  parsed(`raw:${file}`, async () => d3.csvParse(await text(file)) as Row[]);
 
 // Datasets whose docs loader does more than autoType (docs/data/<name>.ts).
 
 /** crimea.ts: the Crimean War table melted to {date, cause, deaths}. */
 export const crimea = (): Promise<Row[]> =>
-  once('crimea', async () => {
+  parsed('crimea', async () => {
     const data = d3.csvParse(await text('crimean-war.csv'));
     return data.columns
       .slice(2)
@@ -59,7 +51,7 @@ export const crimea = (): Promise<Row[]> =>
 
 /** hadcrut.ts: whitespace-separated year and anomaly columns. */
 export const hadcrut = (): Promise<{ year: number; anomaly: number }[]> =>
-  once('hadcrut', async () =>
+  parsed('hadcrut', async () =>
     (await text('hadcrut-annual.txt'))
       .trim()
       .split(/\n/g)
@@ -75,7 +67,7 @@ export interface Miserables {
 
 /** miserables.ts: the character graph, plus a node id → group map. */
 export const miserables = (): Promise<Miserables> =>
-  once('miserables', async () => {
+  parsed('miserables', async () => {
     const data = JSON.parse(await text('miserables.json')) as Omit<Miserables, 'groups'>;
     return Object.assign(data, { groups: new Map(data.nodes.map((d) => [d.id, d.group])) });
   });

@@ -1,8 +1,7 @@
 // Loads the Havok WebAssembly engine once per page, wasm URL resolved by Vite
+import { once } from '@/once.ts';
 import HavokPhysics, { type HavokPhysicsWithBindings } from '@babylonjs/havok';
 import wasmUrl from '@babylonjs/havok/lib/esm/HavokPhysics.wasm?url';
-
-let havok: Promise<HavokPhysicsWithBindings> | undefined;
 
 /**
  * The initialized Havok module, as `await HavokPhysics()` returns it in the docs. The
@@ -10,7 +9,4 @@ let havok: Promise<HavokPhysicsWithBindings> | undefined;
  * so `locateFile` points at the URL Vite emits instead. One module serves every example:
  * each `new HavokPlugin(true, havok)` creates its own physics world inside it.
  */
-export function loadHavok(): Promise<HavokPhysicsWithBindings> {
-  havok ??= HavokPhysics({ locateFile: () => wasmUrl });
-  return havok;
-}
+export const loadHavok = once((): Promise<HavokPhysicsWithBindings> => HavokPhysics({ locateFile: () => wasmUrl }));

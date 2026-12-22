@@ -1,4 +1,5 @@
 // Offline stand-ins for A-Frame's nine CDN text fonts, as blob: URLs.
+import { once } from '@/once.ts';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { buildAtlas, type FaceSpec } from './atlas.ts';
 import { bmfontJson, bmfontText } from './sdf.ts';
@@ -38,8 +39,6 @@ const FILES: FontFile[] = [
 /** text.js adds this to every yoffset of a font URL containing /Roboto-msdf.json; the file is written without it. */
 const ROBOTO_Y_HACK = 30;
 
-let cached: Promise<ReadonlyMap<string, string>> | undefined;
-
 async function build(): Promise<ReadonlyMap<string, string>> {
   const face = new FontFace(INTER, `url(${inter})`, { weight: '100 900' });
   document.fonts.add(await face.load());
@@ -66,7 +65,4 @@ async function build(): Promise<ReadonlyMap<string, string>> {
 }
 
 /** Paths relative to the CDN root ('fonts/Roboto-msdf.json', 'fonts/Roboto-msdf.png', 'fonts/DejaVu-sdf.fnt', …) to blob: URLs. Built once per page, cached. */
-export function cdnFonts(): Promise<ReadonlyMap<string, string>> {
-  cached ??= build().catch((e) => { cached = undefined; throw e; });
-  return cached;
-}
+export const cdnFonts = once(build);

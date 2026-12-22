@@ -3,6 +3,8 @@
 // The docs load data with `vg.loadParquet("athletes", "data/athletes.parquet")`, a path on the docs
 // site. Here every vendored file is its own lazy module, so loading one is a module import, never a
 // network request of the example's own. Binary files arrive as base64 data URLs (Vite `?inline`).
+import { onceByKey } from '@/once.ts';
+
 const binary = import.meta.glob<string>('../docs/repo/data/*.parquet', { query: '?inline', import: 'default' });
 const text = import.meta.glob<string>('../docs/repo/data/*.json', { query: '?raw', import: 'default' });
 
@@ -23,20 +25,17 @@ function decodeDataUrl(url: string): Uint8Array {
   return out;
 }
 
-const cache = new Map<string, Promise<DataFile>>();
+const loaded = onceByKey();
 
 /** Loads one bundled file by its name under data/ ("athletes.parquet"). */
 export function dataFile(name: string): Promise<DataFile> {
-  let hit = cache.get(name);
-  if (!hit) {
+  return loaded(name, async (): Promise<DataFile> => {
     const bin = binary[PREFIX + name];
+    if (bin) return { kind: 'buffer', bytes: decodeDataUrl(await bin()) };
     const txt = text[PREFIX + name];
-    if (bin) hit = bin().then((url) => ({ kind: 'buffer', bytes: decodeDataUrl(url) }) as const);
-    else if (txt) hit = txt().then((t) => ({ kind: 'text', text: t }) as const);
-    else return Promise.reject(new Error(`no bundled data file "data/${name}"; have: ${dataFiles.join(', ')}`));
-    cache.set(name, hit);
-  }
-  return hit;
+    if (txt) return { kind: 'text', text: await txt() };
+    throw new Error(`no bundled data file "data/${name}"; have: ${dataFiles.join(', ')}`);
+  });
 }
 
 /** A bundled JSON file parsed, for marks given data arrays directly (GeoJSON, TopoJSON). */

@@ -1,4 +1,5 @@
 // Volumes made from geometry: a CT head, the Shepp-Logan phantom, DTI maps
+import { once as oncePerPage } from '@/once.ts';
 import { DT, MNI2MM, mni152Voxels, niftiBytes, once, sampleMNI, seeded, voxToMM, type FileRef } from './data.ts';
 
 /** Signed distance-like value: < 1 inside the ellipsoid centred at c with radii r (mm). */
@@ -111,13 +112,7 @@ function fibre(x: number, y: number, z: number): [number, number, number] {
 }
 
 /** Fractional anisotropy (float32, 2 mm) and its principal eigenvector V1 (float32, 3 frames). */
-let dti: Promise<{ fa: FileRef; v1: FileRef }> | null = null;
-export function dtiMaps(): Promise<{ fa: FileRef; v1: FileRef }> {
-  dti ??= makeDti();
-  return dti;
-}
-
-function makeDti(): Promise<{ fa: FileRef; v1: FileRef }> {
+export const dtiMaps = oncePerPage((): Promise<{ fa: FileRef; v1: FileRef }> => {
   const maps = (async () => {
     const mni = await mni152Voxels();
     const [nx, ny, nz] = MNI2MM.dims as [number, number, number];
@@ -148,4 +143,4 @@ function makeDti(): Promise<{ fa: FileRef; v1: FileRef }> {
       niftiBytes([...MNI2MM.dims, 3], [...MNI2MM.pixDims, 1], MNI2MM.affine, DT.FLOAT32, (await maps).v1),
     ),
   ]).then(([fa, v1]) => ({ fa, v1 }));
-}
+});

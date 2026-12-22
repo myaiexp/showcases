@@ -101,6 +101,12 @@ a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm 
   package that pastes its own copy of `seeded` (mulberry32), aliases one of these, or names a
   function of its own `seeded` or `rng`. A page the example loads in an iframe cannot import it
   and keeps its own.
+- `src/once.ts`: `once(load)` and `onceByKey()` run a load on first use and share its promise with
+  the whole page, for wasm engines, fonts and data files. A failed load is forgotten, so the next
+  mount tries again. A library that keeps its own failed init (Perspective, Vizzu) needs its files
+  downloaded before it is started. The integrity test fails a module that keeps a promise itself.
+- `src/boot-worker.ts`: `bootWorker(url, boot)` starts a page-wide worker. It rejects when the
+  worker's script fails, and terminates a worker that did not start.
 
 Some older stages still style their own column with a `shared/stage.css`; they use the lifecycle,
 and ownership where their teardown fits it.

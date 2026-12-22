@@ -9,14 +9,10 @@
 // So before the first heatmap, ask for an adapter once per page; if there is none, shadow
 // `navigator.gpu` with undefined. Nothing on such a page could use WebGPU anyway: any other
 // library asking for an adapter would get null too.
-
-let checked: Promise<void> | null = null;
+import { once } from '@/once.ts';
 
 /** Resolves once the heatmaps layer will take a working path. Await it before `heatmapsData`. */
-export function heatmapBackend(): Promise<void> {
-  checked ??= probe();
-  return checked;
-}
+export const heatmapBackend = once(probe);
 
 async function probe(): Promise<void> {
   const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;

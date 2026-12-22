@@ -1,5 +1,6 @@
 // Firefly Field: six singing fireflies placed around you in 3D; a silent replay in cards, playable live
 import * as Tone from 'tone';
+import { once } from '@/once.ts';
 import type { Cleanup, Mount, MountContext } from '@/types.ts';
 import { fitCanvas } from '../../shared/canvas.ts';
 import { liveEars, type Ears } from '../../shared/ears.ts';
@@ -129,18 +130,15 @@ const run = async (el: HTMLElement, { preview, signal }: MountContext, fail: { c
   calls = callTimes;
   let clockNow = 0;
   let started = false;
-  let starting: Promise<void> | null = null;
   let lastPlace = -1;
 
   /** The first gesture unlocks audio (called synchronously inside the handler); the Transport starts once it runs. */
-  const begin = (): Promise<void> => {
-    starting ??= live.unlock().then(() => {
-      if (done) return;
-      engine.start();
-      started = true;
-    });
-    return starting;
-  };
+  const begin = once(async () => {
+    await live.unlock();
+    if (done) return;
+    engine.start();
+    started = true;
+  });
   const whenStarted = (fn: () => void): void => void begin().then(() => !done && fn());
   const noteCall = (i: number, delta: number): void => {
     const list = callTimes[i]!;

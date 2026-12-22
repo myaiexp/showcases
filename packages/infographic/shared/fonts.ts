@@ -6,6 +6,7 @@
 // document.fonts from a bundled Latin font that plays the same role:
 //   Alibaba PuHuiTi, Source Han Sans → Inter (sans) · Source Han Serif → Lora (serif)
 //   LXGW WenKai → Kalam (brush) · 851tegakizatsu, the hand-drawn theme's font → Caveat
+import { once } from '@/once.ts';
 import { registerFont } from '@antv/infographic';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import lora400 from '@fontsource/lora/files/lora-latin-400-normal.woff2?url';
@@ -66,23 +67,18 @@ export const FACES = {
   hand: STAND_INS['851tegakizatsu'] as Face[],
 };
 
-let ready: Promise<void> | null = null;
-
 /** Swaps the CDN fonts for the stand-ins once per page and waits until they can measure text. */
-export function installLocalFonts(): Promise<void> {
-  ready ??= (async () => {
-    const loads: Promise<FontFace>[] = [];
-    for (const [family, faces] of Object.entries(STAND_INS)) {
-      // Same family name, no URLs: getFontURLs() finds nothing, so no <link> is added.
-      registerFont({ fontFamily: family, name: family, baseUrl: '', fontWeight: {} });
-      for (const f of faces) {
-        const face = new FontFace(family, `url('${absolute(f.url)}') format('woff2')`, { weight: f.weight });
-        document.fonts.add(face);
-        loads.push(face.load());
-      }
+export const installLocalFonts = once(async () => {
+  const loads: Promise<FontFace>[] = [];
+  for (const [family, faces] of Object.entries(STAND_INS)) {
+    // Same family name, no URLs: getFontURLs() finds nothing, so no <link> is added.
+    registerFont({ fontFamily: family, name: family, baseUrl: '', fontWeight: {} });
+    for (const f of faces) {
+      const face = new FontFace(family, `url('${absolute(f.url)}') format('woff2')`, { weight: f.weight });
+      document.fonts.add(face);
+      loads.push(face.load());
     }
-    // Text is measured once, at render: a font still loading would be measured as the fallback.
-    await Promise.all(loads);
-  })();
-  return ready;
-}
+  }
+  // Text is measured once, at render: a font still loading would be measured as the fallback.
+  await Promise.all(loads);
+});

@@ -1,4 +1,5 @@
 // The docs' sample datasets (plotly/datasets), bundled as lazy text chunks: no fetch
+import { onceByKey } from '@/once.ts';
 import * as d3 from 'd3';
 
 /** A CSV row as d3.csv returns it: every field a string, the way the docs read them. */
@@ -10,16 +11,7 @@ const files = import.meta.glob<string>(
   ['../docs/repo/*.csv', '../docs/repo/*.json', '../docs/repo/api_docs/*.csv', '../docs/repo/_posts/plotly_js/animations/*/*.json'],
   { query: '?raw', import: 'default' },
 );
-const cache = new Map<string, Promise<unknown>>();
-
-function once<T>(key: string, make: () => Promise<T>): Promise<T> {
-  let hit = cache.get(key) as Promise<T> | undefined;
-  if (!hit) {
-    hit = make();
-    cache.set(key, hit);
-  }
-  return hit;
-}
+const parsed = onceByKey();
 
 /** Raw text of a dataset, by its plotly/datasets path, e.g. "api_docs/mt_bruno_elevation.csv". */
 export function text(file: string): Promise<string> {
@@ -29,11 +21,11 @@ export function text(file: string): Promise<string> {
 }
 
 /** d3.csv(url): the rows of a docs dataset, fields as strings. */
-export const csv = (file: string): Promise<Row[]> => once(`csv:${file}`, async () => d3.csvParse(await text(file)));
+export const csv = (file: string): Promise<Row[]> => parsed(`csv:${file}`, async () => d3.csvParse(await text(file)));
 
 /** d3.json(url). */
 export const json = <T = unknown>(file: string): Promise<T> =>
-  once(`json:${file}`, async () => JSON.parse(await text(file)) as T);
+  parsed(`json:${file}`, async () => JSON.parse(await text(file)) as T);
 
 /** The docs' unpack(rows, key) helper: one column as an array. */
 export const unpack = (rows: readonly Row[], key: string): string[] => rows.map((row) => row[key] ?? '');

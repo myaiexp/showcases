@@ -3,18 +3,17 @@
 // Mosaic's wasmConnector() fetches DuckDB from jsDelivr when it is not handed an instance,
 // so every coordinator here is built on the page's one AsyncDuckDB, loaded from the
 // package's own wasm and worker files (same-origin assets, never the CDN).
+import { bootWorker } from '@/boot-worker.ts';
+import { once } from '@/once.ts';
 import * as duckdb from '@duckdb/duckdb-wasm';
 import wasmUrl from '@duckdb/duckdb-wasm/dist/duckdb-base.wasm?url';
 import workerUrl from '@duckdb/duckdb-wasm/dist/duckdb-browser-base.worker.js?url';
 import { tableFromArrays, tableToIPC } from '@uwdata/flechette';
 import { Coordinator, wasmConnector } from '@uwdata/mosaic-core';
 
-let dbPromise: Promise<duckdb.AsyncDuckDB> | null = null;
-
-/** The page's one DuckDB instance, started on first use. */
-export function pageDuckDB(): Promise<duckdb.AsyncDuckDB> {
-  dbPromise ??= (async () => {
-    const worker = new Worker(workerUrl);
+/** The page's one DuckDB instance, started on first use; a failed start is retried by the next mount. */
+export const pageDuckDB = once(() =>
+  bootWorker(workerUrl, async (worker) => {
     const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
     await db.instantiate(wasmUrl);
     // Extensions would be fetched from extensions.duckdb.org; nothing here needs one.
@@ -25,9 +24,8 @@ export function pageDuckDB(): Promise<duckdb.AsyncDuckDB> {
       SET GLOBAL lambda_syntax = 'ENABLE_SINGLE_ARROW';`);
     await con.close();
     return db;
-  })();
-  return dbPromise;
-}
+  }),
+);
 
 /** Column arrays for one table: typed arrays, or plain arrays of numbers, strings, nulls or lists. */
 export type Columns = Record<string, ArrayLike<unknown>>;

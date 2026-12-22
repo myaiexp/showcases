@@ -1,8 +1,9 @@
 // Initializes recast-navigation-js once per page for the navigation V2 examples
+import { once } from '@/once.ts';
 import * as RecastCore from '@recast-navigation/core';
 import * as RecastGenerators from '@recast-navigation/generators';
 
-let ready: Promise<void> | undefined;
+const initRecast = once(() => RecastCore.init());
 
 /**
  * The `instance` the docs' ES6 setup passes to `CreateNavigationPluginAsync`, after
@@ -11,7 +12,6 @@ let ready: Promise<void> | undefined;
  * plugin, navmesh and crowd on top and disposes them itself.
  */
 export async function recastInstance(): Promise<typeof RecastCore & typeof RecastGenerators> {
-  ready ??= RecastCore.init();
-  await ready;
+  await initRecast();
   return { ...RecastCore, ...RecastGenerators };
 }

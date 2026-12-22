@@ -1,5 +1,6 @@
 // Home-page package card; packages with showcases get a featured card
 
+import { onceByKey } from '../once.ts';
 import { type PackageEntry, loadShowcaseTitles } from '../registry.ts';
 import { formatRoute } from '../router.ts';
 import { h } from '../ui/dom.ts';
@@ -8,7 +9,7 @@ import { h } from '../ui/dom.ts';
  * Titles per package once loaded, so redrawing the grid (every search keystroke) renders
  * them at once instead of flashing the placeholder.
  */
-const titleCache = new Map<string, Promise<string[]>>();
+const pendingTitles = onceByKey();
 const loadedTitles = new Map<string, string[]>();
 
 export function packageCard(p: PackageEntry): HTMLElement {
@@ -57,22 +58,18 @@ function showcaseTitles(p: PackageEntry): HTMLElement {
     return line;
   }
   line.classList.add('sc-card-showcases-loading');
-  let pending = titleCache.get(p.slug);
-  if (!pending) {
-    pending = loadShowcaseTitles(p).then((titles) => {
-      loadedTitles.set(p.slug, titles);
-      return titles;
-    });
-    titleCache.set(p.slug, pending);
-  }
-  pending.then(
+  const load = async (): Promise<string[]> => {
+    const titles = await loadShowcaseTitles(p);
+    loadedTitles.set(p.slug, titles);
+    return titles;
+  };
+  pendingTitles(p.slug, load).then(
     (titles) => {
       line.classList.remove('sc-card-showcases-loading');
       fill(titles);
     },
     (err: unknown) => {
-      // The stats line still names the count; drop the empty block and let a later draw retry.
-      titleCache.delete(p.slug);
+      // The stats line still names the count; drop the empty block. A later draw loads them again.
       console.warn(`Showcase titles for ${p.slug} failed to load`, err);
       line.remove();
     },

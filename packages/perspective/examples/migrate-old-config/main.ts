@@ -1,13 +1,15 @@
 // migrate() upgrades configs saved by older releases; validate() checks them
 import type { Mount } from '@/types.ts';
 import perspective_viewer from '@perspective-dev/viewer';
-import { worker, uniqueName, createViewer, teardown, type ViewerConfigUpdate } from '../../shared/setup.ts';
+import { migrateBinary, worker, uniqueName, createViewer, teardown, type ViewerConfigUpdate } from '../../shared/setup.ts';
 import { orders } from '../../shared/data.ts';
 import { controlBar, button, output, every } from '../../shared/controls.ts';
 import { OLD_TOKENS } from './old-tokens.ts';
 
 const mount: Mount = async (el, ctx) => {
   const client = await worker();
+  // Registered in init(), downloaded by the first example that migrates.
+  await migrateBinary();
   const name = uniqueName('superstore');
   const table = await client.table(orders(), { name });
 
@@ -19,8 +21,7 @@ const mount: Mount = async (el, ctx) => {
 
   // migrate.md: the release that wrote a token is read from its `version` field. The
   // result carries the upgraded value, notices for anything dropped or approximated,
-  // and the ids of the schema steps applied. The migrate binary was registered in
-  // init() and downloads on this first call.
+  // and the ids of the schema steps applied.
   const upgrade = async (label: string): Promise<void> => {
     const old = { ...OLD_TOKENS[label]!, table: name };
     try {

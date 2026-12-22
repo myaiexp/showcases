@@ -3,6 +3,7 @@
 // registerFont() takes TrueType/OpenType bytes and refuses WOFF and WOFF2 ("Font data may be
 // invalid"). The repo's fontsource packages ship WOFF, so this unwraps WOFF 1.0 into a plain
 // sfnt: copy each table out of the WOFF directory, inflating the ones that are zlib-compressed.
+import { onceByKey } from '@/once.ts';
 import { DotLottie } from '@lottiefiles/dotlottie-web';
 import caveat from '@fontsource/caveat/files/caveat-latin-700-normal.woff?inline';
 import kalam from '@fontsource/kalam/files/kalam-latin-700-normal.woff?inline';
@@ -13,17 +14,22 @@ import loraItalic from '@fontsource/lora/files/lora-latin-400-italic.woff?inline
 export const FONTS = { Caveat: caveat, Kalam: kalam, Lora: lora, 'Lora Italic': loraItalic } as const;
 export type FontName = keyof typeof FONTS;
 
-let registered: Promise<void> | null = null;
+const register = onceByKey<string>();
 
-/** Resolves when every FONTS family is registered with the player (only the first call works). */
-export function registerFonts(): Promise<void> {
-  registered ??= Promise.all(
-    Object.entries(FONTS).map(async ([name, url]: [string, string]) => {
-      const ok = await DotLottie.registerFont(name, await woffToSfnt(fromDataUrl(url)));
-      if (!ok) console.error(`dotlottie: registerFont(${name}) failed`);
-    }),
-  ).then(() => undefined);
-  return registered;
+/**
+ * Resolves when every FONTS family is registered with the player. Never rejects: a family that
+ * failed (registerFont() answers false when the player's wasm did not load) is tried again by the next call.
+ */
+export async function registerFonts(): Promise<void> {
+  const one = async (name: string, url: string): Promise<void> => {
+    const ok = await DotLottie.registerFont(name, await woffToSfnt(fromDataUrl(url)));
+    if (!ok) throw new Error(`registerFont(${name}) failed`);
+  };
+  await Promise.all(
+    Object.entries(FONTS).map(([name, url]) =>
+      register(name, () => one(name, url)).catch((err: unknown) => console.error('dotlottie:', err)),
+    ),
+  );
 }
 
 /** Vite's `?inline` gives a base64 data: URL; decode it without fetching. */
