@@ -58,14 +58,18 @@ The repo is public, so vendored files are republished. Check the licence of the
   in their worktree to get the files back.
 
 Record what you found in `license`, e.g. `"none found (site only)"`. The integrity test
-checks docs refs against `MANIFEST.json`, so CI never needs the files or the network.
+checks docs refs against `MANIFEST.json`, so CI never needs the files or the network. With
+`redistribute: false` it also fails if git tracks anything in `docs/` but those three files,
+or if `.gitignore` holds other rules than the script wrote.
 
 ## Re-vendoring
 
 The script fetches every source into a staging folder (`packages/<pkg>/.vendor-*`). Once all
 of them have succeeded it replaces everything in `docs/` except `SOURCE.json`, so a failed
 run keeps the previous docs and MANIFEST. MANIFEST stores a sha256 per file, so `git diff
-MANIFEST.json` shows which pages changed upstream. After a bump, check that examples
+MANIFEST.json` shows which pages changed upstream. Never edit a vendored page by hand: the
+integrity test compares each committed page with its sha256 and fails on a difference, and on a
+committed page MANIFEST does not list. After a bump, check that examples
 citing changed pages still match the docs.
 
 An unchanged sha for a tfish-fetched page doesn't prove the page is unchanged: on

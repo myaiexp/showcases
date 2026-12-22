@@ -189,11 +189,19 @@ The pattern takes only these changes:
 3. Write `main.ts`. In `meta.ts` fill `summary`, `tags` and `docs`, the files you read.
 4. `pnpm check:pkg <pkg>` (§ Checking). The integrity test (`test/integrity.test.ts`)
    checks the package (slug, category, sections, no "Showcase(s)" section, exactly one of
-   `npm`/`install`, docs only from official hosts, vendored files present or gitignored,
-   `lead` slugs that exist), each example (section, `added` date, each docs ref in MANIFEST,
+   `npm`/`install`, docs only from official hosts, vendored files matching their sha256 in
+   MANIFEST or, with `redistribute: false`, untracked and gitignored, `lead` slugs that exist,
+   no network use), each example (section, `added` date, each docs ref in MANIFEST,
    docs refs on every pure example and showcase, unique titles) and each CSS file (one block
    under the example's `[data-example]`, no `@keyframes`, at most 300 lines, opening with a
    `/* header */` comment), plus comparisons' `sourceUrl` and `ours` slugs.
+   The network check (`test/network-use.ts`) reads every `.ts`, `.tsx` and `.css` file in
+   `examples/` and `shared/`. It fails request calls (`fetch`, `new WebSocket`, …), any remote
+   `src` or `url()`, and any string naming a real host; name placeholder hosts `*.example`,
+   `*.test` or `example.com`. A use that sends nothing from a card (a link target, a `blob:`
+   fetch) gets an entry with its reason in `test/network-allowlist.ts`. It cannot see a request
+   the library makes by itself, such as a default tile or font URL: that needs the package's own
+   offline test.
 5. Look at the card and the full view in `pnpm dev`. To check many cards at once, open
    `/dev/cards.html?pkg=<pkg>` (`&slugs=a,b` or `&offset=16&limit=16`, `&settle=<ms>`).
    It mounts each card with `preview: true` into a 280×200 box (560×320 for a showcase), one

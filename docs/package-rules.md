@@ -7,10 +7,12 @@ Trap lists): read both before building or changing its examples. Repo-wide rules
 [CLAUDE.md](../CLAUDE.md) § Rules that bite. A new gallery with a shared stage, page-wide state
 or an offline test gets an entry here.
 
-Most offline tests (`test/<pkg>-offline.test.ts`) fail **the common set**: network requests
-and URLs, bare timers/rAF (use the stage's), and listeners without a signal. An entry says
-"the common set" where its test checks it, then lists what the test adds. WebGL galleries are
-checked with caxi as pattern.md § Adding an example says (**WebGL needs caxi with SwiftShader**).
+The integrity test scans every package for network use (pattern.md § Adding an example), so an
+offline test is for what that scan cannot see. Most offline tests (`test/<pkg>-offline.test.ts`)
+fail **the common set**: network requests and URLs, bare timers/rAF (use the stage's), and listeners
+without a signal. An entry says "the common set" where its test checks it, then lists what the test
+adds. WebGL galleries are checked with caxi as pattern.md § Adding an example says (**WebGL needs
+caxi with SwiftShader**).
 
 - **A5** (`a5`): build on `shared/stage.ts` (`createStage`) and `shared/map.ts` (`createMap`, a d3-geo
   canvas globe). Pass rings from `cellToBoundary` to `map.cell`/`map.cells`, which fix A5's winding for d3;

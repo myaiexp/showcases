@@ -1,10 +1,13 @@
 // Checks every package, example and comparison on disk against the repo's contracts
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, SHOWCASES } from '../src/types.ts';
+import { packageSources } from './example-sources.ts';
+import { NETWORK_ALLOWLIST, networkProblems } from './network-allowlist.ts';
+import { networkUses } from './network-use.ts';
 import { isScopedCss, loadPackage, packageSlugs, sourceUrls } from './tree.ts';
+import { docsProblems, trackedFiles } from './vendored-docs.ts';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -37,15 +40,14 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     }
   });
 
-  it('keeps vendored files present, or out of git when the licence forbids republishing', () => {
-    for (const file of Object.keys(pkg.manifest.files)) {
-      if (pkg.source.redistribute) {
-        expect(existsSync(join(pkg.dir, 'docs', file)), `docs/${file} missing`).toBe(true);
-      }
-    }
-    if (!pkg.source.redistribute && Object.keys(pkg.manifest.files).length > 0) {
-      expect(existsSync(join(pkg.dir, 'docs', '.gitignore'))).toBe(true);
-    }
+  it('keeps vendored files as fetched, or out of git when the licence forbids republishing', () => {
+    const docs = join(pkg.dir, 'docs');
+    expect(docsProblems(docs, pkg.source, pkg.manifest, trackedFiles(docs))).toEqual([]);
+  });
+
+  it('sends nothing over the network, except the uses test/network-allowlist.ts explains', () => {
+    const found = packageSources(slug).flatMap(([file, text]) => networkUses(file, text).map((use) => ({ file, ...use })));
+    expect(networkProblems(found, NETWORK_ALLOWLIST[slug] ?? [])).toEqual([]);
   });
 
   it.each(pkg.examples.map((e) => [e.slug, e] as const))('example %s', (exSlug, ex) => {
@@ -96,4 +98,9 @@ describe.each(packageSlugs())('package %s', async (slug) => {
       for (const ours of c.ours) expect(slugs, `${file} → ${ours}`).toContain(ours);
     }
   });
+});
+
+it('allows network uses only for packages that exist', () => {
+  const all = packageSlugs('');
+  expect(Object.keys(NETWORK_ALLOWLIST).filter((slug) => !all.includes(slug))).toEqual([]);
 });
