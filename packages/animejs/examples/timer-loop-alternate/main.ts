@@ -1,7 +1,8 @@
 // Timer playing with loop, loopDelay and alternate, read out live
 import { createTimer, type Timer } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, h, readout, slider } from './dom.ts';
+import { button, slider } from '../../shared/controls.ts';
+import { h, readout } from '../../shared/dom.ts';
 import './style.css';
 
 const DURATION = 1000;
@@ -45,7 +46,7 @@ const mount: Mount = (el, { preview }) => {
       start();
     });
     const delayLabel = h('span', 'label', `loopDelay ${settings.loopDelay} ms`, controls);
-    slider(controls, 'loopDelay', 0, 2000, settings.loopDelay, 50, (v) => {
+    slider(controls, 'loopDelay', { min: 0, max: 2000, step: 50, value: settings.loopDelay }, (v) => {
       settings.loopDelay = v;
       delayLabel.textContent = `loopDelay ${v} ms`;
       start();

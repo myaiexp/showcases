@@ -56,7 +56,7 @@ const mount: Mount = (el, ctx) => {
     });
   } else {
     // The outside positions depend on orient: a horizontal funnel rejects 'left'/'right' and a
-    // vertical one 'top'/'bottom' (ECharts warns and falls back), so the list follows orient.
+    // vertical one 'top'/'bottom' (ECharts warns and falls back), so those two are disabled.
     const shared = ['inside', 'insideLeft', 'insideRight', 'leftTop', 'rightBottom'];
     const outside = { horizontal: ['top', 'bottom'], vertical: ['left', 'right'] } as const;
     select(bar!, 'orient', ['horizontal', 'vertical'], (v) => {
@@ -65,19 +65,19 @@ const mount: Mount = (el, ctx) => {
       const i = (from as readonly string[]).indexOf(look.position);
       if (i >= 0) look.position = to[i]!;
       look.orient = v;
-      fillPositions();
+      limitPositions();
       apply();
     });
-    const positions = select(bar!, 'label.position', [], (v) => {
+    const positions = select(bar!, 'label.position', [...outside.horizontal, ...outside.vertical, ...shared], (v) => {
       look.position = v;
       apply();
     });
-    const fillPositions = (): void => {
-      positions.length = 0;
-      for (const p of [...outside[look.orient as keyof typeof outside], ...shared]) positions.add(new Option(p, p));
+    const limitPositions = (): void => {
+      const rejected: readonly string[] = outside[look.orient === 'horizontal' ? 'vertical' : 'horizontal'];
+      for (const o of positions.options) o.hidden = o.disabled = rejected.includes(o.value);
       positions.value = look.position;
     };
-    fillPositions();
+    limitPositions();
     slider(bar!, 'gap', [0, 20, 1], look.gap, (v) => { look.gap = v; apply(); });
     slider(bar!, 'labelLine.length', [0, 60, 1], look.lineLength, (v) => { look.lineLength = v; apply(); });
   }

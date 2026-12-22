@@ -1,8 +1,8 @@
 // Custom zoom-to-size: swap zoomToSizeRatioFunction while the camera zooms in and out
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { button, controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { button, controlRow, readout } from '../../shared/controls.ts';
 import './style.css';
 
 // The three functions shown on the docs page.
@@ -56,7 +56,7 @@ const mount: Mount = (el, { preview }) => {
   if (preview) {
     timer = window.setInterval(step, 1800);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     names.forEach((name, i) => button(row, name, () => choose(i)));
     button(row, 'Zoom in / out', step);
     readout(row, 'Scroll to zoom too. Compare how node and edge sizes follow the camera.');

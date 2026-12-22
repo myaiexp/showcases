@@ -1,7 +1,7 @@
 // Re-split with debug and includeSpaces flipped, characters tagged with a custom class
 import { animate, splitText, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, controlRow } from './ui.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

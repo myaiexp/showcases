@@ -2,8 +2,8 @@
 import { downloadAsImage, drawOnCanvas } from '@sigma/export-image';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph, COMMUNITIES } from './data.ts';
-import { button, controlsRow, readout } from './ui.ts';
+import { buildGraph, COMMUNITIES } from '../../shared/typed-graph.ts';
+import { button, controlRow, readout } from '../../shared/controls.ts';
 import './style.css';
 
 const COLORS = ['#2a9d8f', '#e76f51', '#277da1', '#c9a227'];
@@ -59,7 +59,7 @@ const mount: Mount = (el, { preview }) => {
     void snap().catch(() => undefined);
     timer = window.setInterval(() => void snap().catch(() => undefined), 2500);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     const status = readout(row);
     const fileName = 'my-graph';
     button(row, 'Download PNG', () => {

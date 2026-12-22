@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildGrid, POSITIONS } from './data.ts';
-import { addRange, addSelect, controlRow } from './ui.ts';
+import { controlRow, select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const MIXED = 'mixed (one each)';
@@ -48,8 +48,8 @@ const mount: Mount = (el, { preview }) => {
     }, 1200);
   } else {
     const row = controlRow(el);
-    addSelect(row, 'labelPosition', [MIXED, ...POSITIONS], MIXED, setPosition);
-    addRange(row, 'labelAngle (deg)', [0, 360, 5], 0, (deg) => {
+    select(row, 'labelPosition', [MIXED, ...POSITIONS], MIXED, setPosition);
+    slider(row, 'labelAngle (deg)', [0, 360, 5], 0, (deg) => {
       graph.updateEachNodeAttributes((_node, attrs) => ({ ...attrs, angle: (deg * Math.PI) / 180 }));
     });
   }

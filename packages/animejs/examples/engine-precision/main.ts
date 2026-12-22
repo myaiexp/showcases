@@ -1,7 +1,7 @@
 // engine.precision slider with a live readout of the rounded transform string on one particle
 import { engine, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { addParticle, buildField } from './particles.ts';
+import { addParticle, buildField } from '../../shared/particles.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

@@ -1,0 +1,10 @@
+/* Control row under the Sigma stage in the full view */
+.sigma-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--fg-2);
+  font-size: 13px;
+}

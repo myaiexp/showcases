@@ -1,7 +1,7 @@
 // Logs sigma's node and stage interaction events into a scrolling overlay panel
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
+import { buildGraph } from '../../shared/ring-graph.ts';
 import './style.css';
 
 const MAX_LINES = 60;

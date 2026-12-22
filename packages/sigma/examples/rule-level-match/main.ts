@@ -2,8 +2,8 @@
 import Sigma from 'sigma';
 import { extremityArrow, sdfCircle, sdfSquare } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { button, controlsRow } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -60,7 +60,7 @@ const mount: Mount = (el, { preview }) => {
   if (preview) {
     timer = window.setInterval(flipTypes, 1400);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     button(row, 'Flip node and edge types', flipTypes);
   }
 

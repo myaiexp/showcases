@@ -6,7 +6,6 @@
   .label { color: var(--fg-3); font-size: 0.75rem; }
   .value { color: var(--fg-1); font-family: monospace; font-size: 1.25rem; }
   .controls { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; }
-  .slider { display: flex; align-items: center; gap: var(--space-2); }
   .track { position: relative; width: min(100%, 320px); height: 8px; background: var(--border); border-radius: 4px; margin: var(--space-4) 0; }
   .dot { position: absolute; top: -6px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--green); }
   .controls { flex-direction: column; align-items: flex-start; }

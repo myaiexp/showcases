@@ -1,7 +1,7 @@
 // animate() fed four kinds of target: a CSS selector, a DOM element, a JS object, and an array of both
 import { animate, utils, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { h, readout } from './dom.ts';
+import { h, readout } from '../../shared/dom.ts';
 import './style.css';
 
 const lane = (parent: HTMLElement, tag: string): HTMLElement => {

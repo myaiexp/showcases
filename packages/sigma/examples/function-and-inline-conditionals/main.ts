@@ -1,9 +1,9 @@
 // Function values and inline conditionals: three ways to vary one property without a separate rule
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { hueToHex } from './hue.ts';
-import { controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { hueToHex } from '../../shared/hue.ts';
+import { controlRow, readout } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -54,7 +54,7 @@ const mount: Mount = (el, { preview }) => {
       renderer.setGraphState({ hasHovered: picked !== null });
     }, 1000);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     readout(row, 'Hue is a function of score and drifts. Size follows degree, and grows on hover. Everything else fades while hovering. Important nodes always show their label.');
   }
 

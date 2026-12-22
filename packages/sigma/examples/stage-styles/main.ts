@@ -1,8 +1,8 @@
 // Stage styles: the container's cursor and background react to graph state flags
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { controlRow, readout } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -34,7 +34,7 @@ const mount: Mount = (el, { preview }) => {
   });
 
   let timer = 0;
-  const row = preview ? null : controlsRow(el);
+  const row = preview ? null : controlRow(el);
   const status = row ? readout(row) : null;
   const describe = (): void => {
     if (!status) return;

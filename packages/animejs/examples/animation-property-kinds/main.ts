@@ -1,7 +1,7 @@
 // One tile per animatable property kind: CSS property, transform, CSS variable, HTML attribute, JS object, SVG attribute
 import { animate, utils, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { h, readout } from './dom.ts';
+import { h, readout } from '../../shared/dom.ts';
 import { svgStar } from './svg.ts';
 import './style.css';
 

@@ -1,6 +1,7 @@
 // Change an animation's playbackRate (speed) and frameRate (fps) live, per animation
 import { animate, utils, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import { buildLane } from './ui.ts';
 import './style.css';
 
@@ -8,8 +9,8 @@ const mount: Mount = (el, { preview }) => {
   const make = (target: HTMLElement, extra: { playbackRate?: number; frameRate?: number }): JSAnimation =>
     animate(target, { x: '12rem', loop: true, alternate: true, duration: 1500, ease: 'inOutSine', ...extra });
 
-  const rate = buildLane('playbackRate', preview ? '' : 'animation.speed', 0, 5, 0.01, 1);
-  const fps = buildLane('frameRate', preview ? '' : 'animation.fps', 1, 120, 1, 60);
+  const rate = buildLane('playbackRate');
+  const fps = buildLane('frameRate');
   el.append(rate.root, fps.root);
 
   const rateAnim = make(rate.circle, { playbackRate: 1 });
@@ -44,14 +45,10 @@ const mount: Mount = (el, { preview }) => {
     };
   }
 
-  const onRate = (): void => setRate(+rate.input.value);
-  const onFps = (): void => setFps(+fps.input.value);
-  rate.input.addEventListener('input', onRate);
-  fps.input.addEventListener('input', onFps);
+  slider(rate.root, 'animation.speed', { min: 0, max: 5, step: 0.01, value: 1 }, setRate);
+  slider(fps.root, 'animation.fps', { min: 1, max: 120, step: 1, value: 60 }, setFps);
 
   return () => {
-    rate.input.removeEventListener('input', onRate);
-    fps.input.removeEventListener('input', onFps);
     rateAnim.revert();
     fpsAnim.revert();
   };

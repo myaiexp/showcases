@@ -1,7 +1,7 @@
 // Clamps zoom with minCameraRatio/maxCameraRatio and panning with cameraPanBoundaries
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildClusterGraph } from './data.ts';
+import { buildClusterGraph } from '../../shared/cluster-graph.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

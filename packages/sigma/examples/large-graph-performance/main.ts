@@ -2,7 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { bigGraph } from './data.ts';
-import { button, checkbox, controlsRow } from './ui.ts';
+import { button, checkbox, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -59,7 +59,7 @@ const mount: Mount = (el, { preview }) => {
     step();
     timer = window.setInterval(step, 1900);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     const rate = document.createElement('span');
     rate.textContent = 'renders/s: 0';
     // Count renders per second: a rough stand-in for the GPU timing the docs measure with DEBUG_gpuTimerQueries.
@@ -69,14 +69,12 @@ const mount: Mount = (el, { preview }) => {
       rate.textContent = `renders/s: ${renders}`;
       renders = 0;
     }, 1000);
-    row.append(
-      checkbox('antialiasEdges', true, (v) => set('antialiasEdges', v)),
-      checkbox('hideEdgesOnMove', false, (v) => set('hideEdgesOnMove', v)),
-      checkbox('hideLabelsOnMove', false, (v) => set('hideLabelsOnMove', v)),
-      button('Zoom in / out', sweep),
-      rate,
-      document.createTextNode(`${graph.order} nodes, ${graph.size} edges`),
-    );
+    checkbox(row, 'antialiasEdges', true, (v) => set('antialiasEdges', v));
+    checkbox(row, 'hideEdgesOnMove', false, (v) => set('hideEdgesOnMove', v));
+    checkbox(row, 'hideLabelsOnMove', false, (v) => set('hideLabelsOnMove', v));
+    button(row, 'Zoom in / out', sweep);
+    row.append(rate);
+    row.append(document.createTextNode(`${graph.order} nodes, ${graph.size} edges`));
   }
 
   return () => {

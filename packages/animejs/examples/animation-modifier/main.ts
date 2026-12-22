@@ -1,7 +1,8 @@
 // Modifier functions: round a value, wrap it with modulo, and a per-property cosine modifier
 import { animate, utils, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, h } from './dom.ts';
+import { button } from '../../shared/controls.ts';
+import { h } from '../../shared/dom.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

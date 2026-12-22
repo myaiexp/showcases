@@ -1,7 +1,7 @@
 // Greys out every node outside the chosen community with a rule-level `when` predicate
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { COMMUNITIES, PALETTE, buildGraph } from './data.ts';
+import { COMMUNITIES, PALETTE, buildGraph } from '../../shared/scored-graph.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

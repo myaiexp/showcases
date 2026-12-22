@@ -2,8 +2,8 @@
 import { bindWebGLLayer, createHeatmapProgram } from '@sigma/layer-webgl';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { clusteredGraph } from './data.ts';
-import { checkbox, controlsRow, slider } from './ui.ts';
+import { clusteredGraph } from '../../shared/community-graph.ts';
+import { checkbox, controlRow, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const COLOR_STOPS = [
@@ -61,21 +61,19 @@ const mount: Mount = (el, { preview }) => {
       draw();
     }, 1100);
   } else {
-    const row = controlsRow(el);
-    row.append(
-      slider('Radius', [10, 80, 5, state.radius], (v) => {
-        state.radius = v;
-        draw();
-      }),
-      slider('Shading', [0, 1, 0.1, state.intensity], (v) => {
-        state.intensity = v;
-        draw();
-      }),
-      checkbox('Weight by node attribute', false, (on) => {
-        state.weighted = on;
-        draw();
-      }),
-    );
+    const row = controlRow(el);
+    slider(row, 'Radius', [10, 80, 5], state.radius, (v) => {
+      state.radius = v;
+      draw();
+    });
+    slider(row, 'Shading', [0, 1, 0.1], state.intensity, (v) => {
+      state.intensity = v;
+      draw();
+    });
+    checkbox(row, 'Weight by node attribute', false, (on) => {
+      state.weighted = on;
+      draw();
+    });
   }
 
   return () => {

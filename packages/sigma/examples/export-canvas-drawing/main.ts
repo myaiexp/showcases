@@ -2,8 +2,8 @@
 import { drawOnCanvas } from '@sigma/export-image';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { button, controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { button, controlRow, readout } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -84,7 +84,7 @@ const mount: Mount = (el, { preview }) => {
     next();
     timer = window.setInterval(next, 2200);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     const go = (opts: { watermark: boolean; highlight: boolean }) => (): void => void render(opts).catch(() => undefined);
     button(row, 'Plain export', go({ watermark: false, highlight: false }));
     button(row, 'Draw a watermark', go({ watermark: true, highlight: false }));

@@ -1,7 +1,7 @@
 // Styles keyed on node state flags (isHovered, isHighlighted, isDragged, isHidden, isLabelHovered)
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildClusterGraph } from './data.ts';
+import { buildClusterGraph } from '../../shared/cluster-graph.ts';
 import './style.css';
 
 // One colour per flag, so each state is recognisable on sight.

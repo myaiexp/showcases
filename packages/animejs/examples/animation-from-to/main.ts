@@ -1,7 +1,8 @@
 // Tween from and to objects: animate from a value to the current one, and from the current one to a value
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, h } from './dom.ts';
+import { button } from '../../shared/controls.ts';
+import { h } from '../../shared/dom.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

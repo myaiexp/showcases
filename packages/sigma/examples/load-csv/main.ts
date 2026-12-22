@@ -4,7 +4,7 @@ import Papa from 'papaparse';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildCsv } from './data.ts';
-import { button, controlsRow } from './ui.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 type Row = Record<string, string>;
@@ -53,7 +53,7 @@ const mount: Mount = (el, { preview }) => {
     breathe();
     timer = window.setInterval(breathe, 1800);
   } else {
-    const row = controlsRow(el);
+    const row = controlRow(el);
     const source = document.createElement('div');
     source.className = 'source';
     source.hidden = true;
@@ -67,12 +67,10 @@ const mount: Mount = (el, { preview }) => {
     }
     const info = document.createElement('span');
     info.textContent = `${graph.order} nodes and ${graph.size} edges from ${nodes.length} + ${edges.length} CSV rows`;
-    row.append(
-      info,
-      button('Toggle CSV source', () => {
-        source.hidden = !source.hidden;
-      }),
-    );
+    row.append(info);
+    button(row, 'Toggle CSV source', () => {
+      source.hidden = !source.hidden;
+    });
     el.append(source);
   }
 

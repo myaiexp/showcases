@@ -3,7 +3,7 @@ import Graph from 'graphology';
 import Sigma from 'sigma';
 import { layerDashed } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
-import { makePicker } from './ui.ts';
+import { makePicker } from '../../shared/controls.ts';
 import './style.css';
 
 // Dash and gap lengths in pixels, one pair per edge.

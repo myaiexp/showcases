@@ -3,8 +3,8 @@ import { layerBorder } from '@sigma/node-border';
 import Sigma from 'sigma';
 import { layerFill } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
-import { controlsRow, readout } from './ui.ts';
+import { buildGraph } from '../../shared/typed-graph.ts';
+import { controlRow, readout, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const PALETTE: Record<string, string> = {
@@ -69,7 +69,6 @@ const mount: Mount = (el, { preview }) => {
   });
 
   let timer = 0;
-  let readoutEl: HTMLOutputElement | null = null;
   if (preview) {
     // No pointer in a card: pulse the border attribute of the important nodes instead.
     let wide = false;
@@ -80,22 +79,13 @@ const mount: Mount = (el, { preview }) => {
       });
     }, 900);
   } else {
-    const row = controlsRow(el);
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = '0.45';
-    slider.step = '0.01';
-    slider.value = '0.3';
-    readoutEl = readout(row, 'Border of important nodes: 0.30. Hover a node to recolor its border.');
-    const onInput = (): void => {
+    const row = controlRow(el);
+    slider(row, 'Border of important nodes', [0, 0.45, 0.01], 0.3, (v) => {
       graph.forEachNode((node, attrs) => {
-        if (attrs['important']) graph.setNodeAttribute(node, 'borderSize', Number(slider.value));
+        if (attrs['important']) graph.setNodeAttribute(node, 'borderSize', v);
       });
-      if (readoutEl) readoutEl.textContent = `Border of important nodes: ${Number(slider.value).toFixed(2)}. Hover a node to recolor its border.`;
-    };
-    slider.addEventListener('input', onInput);
-    row.prepend(slider);
+    });
+    readout(row, 'Hover a node to recolor its border.');
   }
 
   return () => {

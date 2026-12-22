@@ -1,4 +1,6 @@
 // DOM helpers for the loop example: a lane with a circle, and the settings controls
+import { controlRow, select, slider, toggle } from '../../shared/controls.ts';
+
 export interface Settings {
   loop: number | boolean;
   alternate: boolean;
@@ -21,63 +23,25 @@ export const buildLane = (text: string) => {
   return { root, label, circle };
 };
 
-const loopChoices: { text: string; value: number | boolean }[] = [
-  { text: '0', value: 0 },
-  { text: '1', value: 1 },
-  { text: '3', value: 3 },
-  { text: 'true', value: true },
+const loopChoices: { label: string; value: number | boolean }[] = [
+  { label: '0', value: 0 },
+  { label: '1', value: 1 },
+  { label: '3', value: 3 },
+  { label: 'true', value: true },
 ];
 
-export const buildControls = (onChange: (s: Settings) => void) => {
-  const root = document.createElement('div');
-  root.className = 'controls';
-
-  const field = (text: string, input: HTMLElement): void => {
-    const wrap = document.createElement('label');
-    wrap.className = 'field';
-    const span = document.createElement('span');
-    span.textContent = text;
-    wrap.append(span, input);
-    root.append(wrap);
+/** Builds the settings row; returns the starting settings, and each change reports all four. */
+export const buildControls = (parent: HTMLElement, onChange: (s: Settings) => void): Settings => {
+  let settings: Settings = { loop: 3, alternate: false, reversed: false, loopDelay: 400 };
+  const set = (change: Partial<Settings>): void => {
+    settings = { ...settings, ...change };
+    onChange(settings);
   };
-
-  const loop = document.createElement('select');
-  loopChoices.forEach((c, i) => {
-    const o = document.createElement('option');
-    o.value = String(i);
-    o.textContent = c.text;
-    loop.append(o);
-  });
-  loop.value = '2';
-  const alternate = document.createElement('input');
-  alternate.type = 'checkbox';
-  const reversed = document.createElement('input');
-  reversed.type = 'checkbox';
-  const delay = document.createElement('input');
-  delay.type = 'range';
-  delay.min = '0';
-  delay.max = '1500';
-  delay.step = '100';
-  delay.value = '400';
-  const delayText = document.createElement('output');
-
-  field('loop', loop);
-  field('alternate', alternate);
-  field('reversed', reversed);
-  field('loopDelay', delay);
-  root.append(delayText);
-
-  const read = (): Settings => {
-    delayText.textContent = `${delay.value} ms`;
-    return {
-      loop: loopChoices[+loop.value]?.value ?? 0,
-      alternate: alternate.checked,
-      reversed: reversed.checked,
-      loopDelay: +delay.value,
-    };
-  };
-  const handler = (): void => onChange(read());
-  const inputs = [loop, alternate, reversed, delay];
-  inputs.forEach((i) => i.addEventListener('input', handler));
-  return { root, read, dispose: () => inputs.forEach((i) => i.removeEventListener('input', handler)) };
+  const row = controlRow(parent);
+  select(row, 'loop', loopChoices, settings.loop, (loop) => set({ loop }));
+  toggle(row, 'alternate', settings.alternate, (alternate) => set({ alternate }));
+  toggle(row, 'reversed', settings.reversed, (reversed) => set({ reversed }));
+  const delay = { min: 0, max: 1500, step: 100, value: settings.loopDelay, format: (v: number) => `${v} ms` };
+  slider(row, 'loopDelay', delay, (loopDelay) => set({ loopDelay }));
+  return settings;
 };

@@ -1,7 +1,7 @@
 // Clone split characters in four directions and roll them through a clip wrapper
 import { animate, splitText, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, controlRow, setActive } from './ui.ts';
+import { button, controlRow, setActive } from '../../shared/controls.ts';
 import './style.css';
 
 type Clone = 'bottom' | 'top' | 'left' | 'right';

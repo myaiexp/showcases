@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildRing } from './data.ts';
-import { addColor, addRange, addSelect, controlRow } from './ui.ts';
+import { color, controlRow, select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const FONTS = ['Arial, sans-serif', 'Georgia, serif', 'monospace', 'Courier New, monospace', 'Impact, sans-serif'];
@@ -48,9 +48,9 @@ const mount: Mount = (el, { preview }) => {
     timer = window.setInterval(() => apply(PRESETS[i++ % PRESETS.length] ?? {}), 1300);
   } else {
     const row = controlRow(el);
-    addSelect(row, 'labelFont', FONTS, 'Georgia, serif', (labelFont) => apply({ labelFont }));
-    addRange(row, 'labelSize', [8, 32, 1], 14, (labelSize) => apply({ labelSize }));
-    addColor(row, 'labelColor', '#333333', (labelColor) => apply({ labelColor }));
+    select(row, 'labelFont', FONTS, 'Georgia, serif', (labelFont) => apply({ labelFont }));
+    slider(row, 'labelSize', [8, 32, 1], 14, (labelSize) => apply({ labelSize }));
+    color(row, 'labelColor', '#333333', (labelColor) => apply({ labelColor }));
   }
 
   return () => {

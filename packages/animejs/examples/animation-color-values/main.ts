@@ -1,7 +1,8 @@
 // Colour value formats (HEX, RGB, HSL and their alpha forms) animated on the same property
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, h } from './dom.ts';
+import { button } from '../../shared/controls.ts';
+import { h } from '../../shared/dom.ts';
 import './style.css';
 
 const FORMATS: [string, string][] = [

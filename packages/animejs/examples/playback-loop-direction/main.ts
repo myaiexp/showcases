@@ -55,14 +55,9 @@ const mount: Mount = (el, { preview }) => {
     animations.push(start(lane.circle, s, readout));
     lane.label.textContent = `loop: ${s.loop}, alternate: ${s.alternate}, reversed: ${s.reversed}, loopDelay: ${s.loopDelay}`;
   };
-  const controls = buildControls(apply);
-  el.append(controls.root);
-  apply(controls.read());
+  apply(buildControls(el, apply));
 
-  return () => {
-    controls.dispose();
-    animations.forEach((a) => a.revert());
-  };
+  return () => animations.forEach((a) => a.revert());
 };
 
 export default mount;

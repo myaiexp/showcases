@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildExtremes } from './data.ts';
-import { addRange, addSelect, controlRow } from './ui.ts';
+import { controlRow, select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const MODES = ['positions', 'nodes', 'labels'] as const;
@@ -41,8 +41,8 @@ const mount: Mount = (el, { preview }) => {
     timer = window.setInterval(() => setMode(MODES[++i % MODES.length] ?? 'positions'), 1800);
   } else {
     const row = controlRow(el);
-    addSelect(row, 'autoRescaleContent', MODES, 'positions', (v) => setMode(v as Mode));
-    addRange(row, 'stagePadding', [0, 100, 5], 30, (v) => renderer.setSetting('stagePadding', v));
+    select(row, 'autoRescaleContent', MODES, 'positions', (v) => setMode(v as Mode));
+    slider(row, 'stagePadding', [0, 100, 5], 30, (v) => renderer.setSetting('stagePadding', v));
   }
 
   return () => {

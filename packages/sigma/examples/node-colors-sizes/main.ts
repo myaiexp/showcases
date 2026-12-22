@@ -1,7 +1,7 @@
 // Node colours and sizes read from graph attributes, switchable between three style recipes
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { COMMUNITIES, PALETTE, buildGraph } from './data.ts';
+import { COMMUNITIES, PALETTE, buildGraph } from '../../shared/scored-graph.ts';
 import './style.css';
 
 const MODES = ['stored', 'categorical', 'fixed'] as const;

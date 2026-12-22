@@ -1,7 +1,7 @@
 // Line animation kept alive across reflows by split.addEffect()
 import { animate, splitText, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { slider } from './ui.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

@@ -3,7 +3,7 @@ import Sigma from 'sigma';
 import { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildPile } from './data.ts';
-import { addButton, controlRow } from './ui.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -49,7 +49,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     renderer.on('clickNode', ({ node }) => toggle(node));
     const row = controlRow(el);
-    addButton(row, 'Clear selection', clear);
+    button(row, 'Clear selection', clear);
     const hint = document.createElement('span');
     hint.textContent = 'Click nodes to select them: they move to the top bucket and turn red.';
     row.append(hint);

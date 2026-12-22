@@ -1,7 +1,8 @@
 // Timer playbackRate and frameRate adjusted live through timer.speed and timer.fps
 import { createTimer } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { h, readout, slider } from './dom.ts';
+import { slider } from '../../shared/controls.ts';
+import { h, readout } from '../../shared/dom.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -43,8 +44,8 @@ const mount: Mount = (el, { preview }) => {
 
   if (!preview) {
     const controls = h('div', 'controls', '', stage);
-    slider(controls, 'playbackRate', 0, 10, 2, 0.1, setSpeed);
-    slider(controls, 'frameRate', 1, 120, 10, 1, setFps);
+    slider(controls, 'playbackRate', { min: 0, max: 10, step: 0.1, value: 2 }, setSpeed);
+    slider(controls, 'frameRate', { min: 1, max: 120, step: 1, value: 10 }, setFps);
   }
 
   return () => {

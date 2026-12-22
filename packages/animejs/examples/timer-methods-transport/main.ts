@@ -1,7 +1,8 @@
 // Timer methods: play, pause, resume, reverse, alternate, restart, seek, complete, reset, stretch
 import { createTimer } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, h, readout, slider } from './dom.ts';
+import { button, slider } from '../../shared/controls.ts';
+import { h, readout } from '../../shared/dom.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -44,9 +45,9 @@ const mount: Mount = (el, { preview }) => {
       timer.reset();
       $time.textContent = String(timer.currentTime);
     });
-    const range = slider(stage, 'seek(time)', 0, 2000, 0, 10, (v) => timer.seek(v));
+    const range = slider(stage, 'seek(time)', { min: 0, max: 2000, step: 10, value: 0 }, (v) => timer.seek(v));
     range.addEventListener('pointerdown', () => timer.pause());
-    slider(stage, 'stretch(duration)', 500, 6000, 2000, 100, (v) => {
+    slider(stage, 'stretch(duration)', { min: 500, max: 6000, step: 100, value: 2000 }, (v) => {
       timer.stretch(v);
       $duration.textContent = String(timer.duration);
       timer.restart();

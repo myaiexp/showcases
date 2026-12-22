@@ -1,7 +1,7 @@
 // Enables edge hit detection, then reports hovered edges and toggles highlight on click
 import Sigma, { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
-import { buildGraph } from './data.ts';
+import { buildGraph } from '../../shared/ring-graph.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {

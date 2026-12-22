@@ -4,7 +4,7 @@ import Sigma from 'sigma';
 import { layerPlain } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
 import { ringEdges, ringNodes } from './data.ts';
-import { makePicker } from './ui.ts';
+import { makePicker } from '../../shared/controls.ts';
 import './style.css';
 
 const MODES = ['Style: { attribute }', 'Layer: { attribute }', "Layer: { node: 'source' }", "Layer: { node: 'target' }"];

@@ -7,8 +7,6 @@
   .circle { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); }
   .readout { margin: 0; color: var(--green); font-size: 0.85rem; }
   .controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: center; margin-top: var(--space-5); }
-  .field { display: flex; gap: var(--space-2); align-items: center; color: var(--fg-2); font-size: 0.85rem; }
-  output { color: var(--fg-3); font-size: 0.8rem; min-width: 5ch; }
   &.is-preview .lanes { gap: var(--space-2); }
   &.is-preview .lane { gap: 2px; }
   &.is-preview .label { font-size: 0.65rem; }

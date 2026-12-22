@@ -1,7 +1,7 @@
 // Scroll thresholds: the same linked animation re-declared with each documented enter/leave syntax
 import { animate, onScroll } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { autoScroll, buildStage } from './stage.ts';
+import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
 type Threshold = string | { target: string; container: string };
@@ -16,7 +16,8 @@ const PRESETS: { label: string; enter: Threshold; leave: Threshold }[] = [
 ];
 
 const mount: Mount = (el, { preview }) => {
-  const { scroller, square } = buildStage(el, preview);
+  const { scroller, squares } = buildStage(el, preview);
+  const square = squares[0]!;
   const readout = document.createElement('div');
   readout.className = 'readout';
   el.append(readout);

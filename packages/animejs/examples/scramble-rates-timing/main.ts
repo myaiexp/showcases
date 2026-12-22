@@ -1,7 +1,7 @@
 // scrambleText timing: revealRate, settleRate, settleDuration and revealDelay sliders
 import { animate, scrambleText } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { button, controlRow, slider } from './ui.ts';
+import { button, controlRow, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const PRESETS = [

@@ -1,7 +1,7 @@
 // engine.pause() and engine.resume() freezing and releasing every animation, plus adding new ones while paused
 import { engine, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { addParticle, buildField } from './particles.ts';
+import { addParticle, buildField } from '../../shared/particles.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
