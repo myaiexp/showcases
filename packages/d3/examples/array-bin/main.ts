@@ -4,8 +4,18 @@ import type { Mount } from '@/types.ts';
 import { select, slider } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rules = ['count', 'ticks', 'thresholdSturges', 'thresholdScott', 'thresholdFreedmanDiaconis', 'explicit'] as const;
-type Rule = (typeof rules)[number];
+type Thresholds = number | number[] | d3.ThresholdCountGenerator<number>;
+/** What each rule hands to bin.thresholds(). */
+const RULES = {
+  count: (count) => count,
+  ticks: (count, x) => x.ticks(count),
+  thresholdSturges: () => d3.thresholdSturges,
+  thresholdScott: () => (v) => d3.thresholdScott(v, 0, 8),
+  thresholdFreedmanDiaconis: () => (v) => d3.thresholdFreedmanDiaconis(v, 0, 8),
+  explicit: () => [0.5, 1, 1.5, 2, 3, 5],
+} satisfies Record<string, (count: number, x: d3.ScaleLinear<number, number>) => Thresholds>;
+type Rule = keyof typeof RULES;
+const rules = Object.keys(RULES) as Rule[];
 
 const mount: Mount = (el, ctx) =>
   createStage(
@@ -28,8 +38,7 @@ const mount: Mount = (el, ctx) =>
 
       function draw(): void {
         const bin = d3.bin().domain([0, 8]);
-        const t: number | number[] | d3.ThresholdCountGenerator<number> =
-          rule === 'count' ? count : rule === 'ticks' ? x.ticks(count) : rule === 'explicit' ? [0.5, 1, 1.5, 2, 3, 5] : rule === 'thresholdSturges' ? d3.thresholdSturges : rule === 'thresholdScott' ? (v) => d3.thresholdScott(v, 0, 8) : (v) => d3.thresholdFreedmanDiaconis(v, 0, 8);
+        const t: Thresholds = RULES[rule](count, x);
         const bins = bin.thresholds(t as number)(data);
         // Bar height is density (count / width) so unequal bins stay comparable.
         const dens = (b: d3.Bin<number, number>): number => b.length / ((b.x1! - b.x0!) * data.length);

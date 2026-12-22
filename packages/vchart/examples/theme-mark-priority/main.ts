@@ -14,7 +14,8 @@ const trend = CATS.map((x, i) => ({ x, v: 30 + i * 7 }));
 function theme(mode: Mode): unknown {
   const byType = { mark: { symbol: { style: { size: 4 } }, rect: { style: { fillOpacity: 0.55 } } } };
   const byName = { markByName: { point: { style: { size: 14, fill: '#FFDB26' } }, bar: { style: { cornerRadius: [8, 8, 0, 0] } } } };
-  return mode === 'mark (by type)' ? byType : mode === 'markByName' ? byName : mode === 'both' ? { ...byType, ...byName } : {};
+  const themes: Record<Mode, object> = { none: {}, 'mark (by type)': byType, markByName: byName, both: { ...byType, ...byName } };
+  return themes[mode];
 }
 
 const mount: Mount = (el, ctx) =>

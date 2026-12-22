@@ -6,6 +6,9 @@ import { button } from '../../shared/controls.ts';
 import { overlap, recallBoard, sweep } from '../../shared/algo-nn.ts';
 import { clusteredVectors } from '../../shared/vectors.ts';
 
+/** The seed behind each bar. */
+const SEEDS = { 'seed 1': 1, 'seed 1 again': 1, 'seed 2': 2, 'seed 3': 3 };
+
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 260, maxWidth: 640 });
   const board = recallBoard(stage, 'share of neighbours matching a seed 1 build');
@@ -17,8 +20,8 @@ const mount: Mount = async (el, ctx) => {
     nn.destroy();
     return out;
   };
-  const rerun = sweep(stage, board, ['seed 1', 'seed 1 again', 'seed 2', 'seed 3'], async (label) => {
-    const [base, other] = await Promise.all([lists(1), lists(label === 'seed 1' ? 1 : label === 'seed 1 again' ? 1 : label === 'seed 2' ? 2 : 3)]);
+  const rerun = sweep(stage, board, Object.keys(SEEDS) as (keyof typeof SEEDS)[], async (label) => {
+    const [base, other] = await Promise.all([lists(1), lists(SEEDS[label])]);
     const same = base.reduce((s, row, i) => s + overlap(other[i]!, row), 0) / base.length;
     return { value: same, note: `${(same * 100).toFixed(1)}%` };
   });

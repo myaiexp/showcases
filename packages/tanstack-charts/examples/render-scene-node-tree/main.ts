@@ -15,10 +15,23 @@ const definitions = [
   ['line and dots', defineChart({ marks: [lineY(revenue, { x: 'month', y: 'revenue', stroke: '#fb923c' }), dot(revenue, { x: 'month', y: 'revenue', r: 4 })], scales: { x: { scale: () => scalePoint<string>().padding(0.3) }, y: yAxis } })],
 ] as const;
 
+/** What the tree prints after a node's key, for the kinds that have something short to show. */
+function detail(n: SceneNode): string {
+  switch (n.kind) {
+    case 'rect':
+      return ` ${n.width.toFixed(0)}x${n.height.toFixed(0)}`;
+    case 'label':
+      return ` "${n.text}"`;
+    case 'polyline':
+      return ` ${n.points.length} points`;
+    default:
+      return '';
+  }
+}
+
 function tree(nodes: readonly SceneNode[], depth = 0, out: string[] = []): string[] {
   for (const n of nodes) {
-    const geo = n.kind === 'rect' ? ` ${n.width.toFixed(0)}x${n.height.toFixed(0)}` : n.kind === 'label' ? ` "${n.text}"` : n.kind === 'polyline' ? ` ${n.points.length} points` : '';
-    out.push(`${'  '.repeat(depth)}${n.kind} ${n.key}${geo}`);
+    out.push(`${'  '.repeat(depth)}${n.kind} ${n.key}${detail(n)}`);
     if (n.kind === 'group') tree(n.children, depth + 1, out);
   }
   return out;

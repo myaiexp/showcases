@@ -4,7 +4,15 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { animate, BLUE, createPlane, GREEN, gridLines, ORANGE, orbit } from '../../shared/plane.ts';
 
-type Op = 'add' | 'subtract' | 'multiplyBy' | 'divideBy';
+/** Each method's call, as run and as printed. */
+const OPS = {
+  add: { run: (a: Point, b: Point) => a.add(b), code: 'a.add(b)' },
+  subtract: { run: (a: Point, b: Point) => b.subtract(a), code: 'b.subtract(a)' },
+  multiplyBy: { run: (a: Point) => a.multiplyBy(2), code: 'a.multiplyBy(2)' },
+  divideBy: { run: (_a: Point, b: Point) => b.divideBy(2), code: 'b.divideBy(2)' },
+};
+type Op = keyof typeof OPS;
+const ops = Object.keys(OPS) as Op[];
 const VIEW = [-20, -20, 260, 210] as const;
 
 const mount: Mount = (el, ctx) => {
@@ -18,7 +26,8 @@ const mount: Mount = (el, ctx) => {
   const draw = (): void => {
     plane.clear();
     const d = plane.live;
-    const result: Point = op === 'add' ? a.add(b) : op === 'subtract' ? b.subtract(a) : op === 'multiplyBy' ? a.multiplyBy(2) : b.divideBy(2);
+    const { run, code } = OPS[op];
+    const result = run(a, b);
     const origin = new Point(0, 0);
     d.arrow(origin, a, { stroke: BLUE, width: 2 });
     d.arrow(origin, b, { stroke: GREEN, width: 2 });
@@ -27,18 +36,16 @@ const mount: Mount = (el, ctx) => {
     d.dot(result, { fill: ORANGE, r: 4 });
     d.text(a, ` a ${a.toString()}`, { fill: BLUE });
     d.text(b, ` b ${b.toString()}`, { fill: GREEN });
-    const code = op === 'add' ? 'a.add(b)' : op === 'subtract' ? 'b.subtract(a)' : op === 'multiplyBy' ? 'a.multiplyBy(2)' : 'b.divideBy(2)';
     d.text({ x: result.x, y: result.y + 14 }, `${code} = ${result.toString()}`, { fill: ORANGE, anchor: result.x > 150 ? 'end' : 'start' });
     stage.say(`${code} = ${result.toString()}`);
   };
 
-  stage.select('Method', (['add', 'subtract', 'multiplyBy', 'divideBy'] as const).map((v) => ({ value: v, label: v })), op, (v) => { op = v; draw(); });
+  stage.select('Method', ops.map((v) => ({ value: v, label: v })), op, (v) => { op = v; draw(); });
   stage.slider('b.x', 0, 200, 5, b.x, (v) => { b = new Point(v, b.y); draw(); });
   stage.slider('b.y', 0, 160, 5, b.y, (v) => { b = new Point(b.x, v); draw(); });
   draw();
 
   if (stage.preview) {
-    const ops: Op[] = ['add', 'subtract', 'multiplyBy', 'divideBy'];
     animate(stage, (t) => {
       const p = orbit(100, 80, 40, 30, t);
       b = new Point(Math.round(p.x), Math.round(p.y));

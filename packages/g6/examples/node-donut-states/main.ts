@@ -6,6 +6,13 @@ import { mountGraph } from '../../shared/graph.ts';
 
 const STATES = ['active', 'selected', 'highlight', 'inactive', 'disabled'] as const;
 
+/** The ring of each node that has its own; the others share one. */
+const DONUTS: Record<string, number[] | { value: number; color?: string; fill?: string; stroke?: string; lineWidth?: number }[]> = {
+  default: [1, 2, 3],
+  halo: [{ value: 50, color: 'red' }, { value: 150, color: 'green' }, { value: 100, color: 'blue' }],
+  active: [{ value: 150, fill: 'pink', stroke: '#fff', lineWidth: 1 }, { value: 250, stroke: '#fff', lineWidth: 1 }, { value: 200, stroke: '#fff', lineWidth: 1 }],
+};
+
 const mount: Mount = (el, ctx) =>
   mountGraph(el, ctx, async (stage) => {
     const graph = stage.keep(
@@ -24,14 +31,7 @@ const mount: Mount = (el, ctx) =>
             size: 60,
             fill: '#DB9D0D',
             innerR: 14,
-            donuts: (d: NodeData) =>
-              d.id === 'halo'
-                ? [{ value: 50, color: 'red' }, { value: 150, color: 'green' }, { value: 100, color: 'blue' }]
-                : d.id === 'active'
-                  ? [{ value: 150, fill: 'pink', stroke: '#fff', lineWidth: 1 }, { value: 250, stroke: '#fff', lineWidth: 1 }, { value: 200, stroke: '#fff', lineWidth: 1 }]
-                  : d.id === 'default'
-                    ? [1, 2, 3]
-                    : [100, 200, 100, 200],
+            donuts: (d: NodeData) => DONUTS[d.id] ?? [100, 200, 100, 200],
             labelText: (d: NodeData) => d.id,
             halo: (d: NodeData) => d.id === 'halo',
             badges: (d: NodeData) =>

@@ -7,6 +7,12 @@ import { mountPlot } from '../../shared/plot.ts';
 
 const ORDERS = ['field name', 'channel, descending', 'comparator', 'accessor'] as const;
 type Order = (typeof ORDERS)[number];
+const SORTS: Record<Order, Plot.SortOrder> = {
+  'field name': 'body_mass_g',
+  'channel, descending': { channel: 'fill', order: 'descending' },
+  comparator: (a: Row, b: Row) => (b.body_mass_g ?? 0) - (a.body_mass_g ?? 0),
+  accessor: (d: Row) => -(d.body_mass_g ?? 0),
+};
 
 const mount: Mount = async (el, ctx) => {
   const penguins = await csv('penguins.csv');
@@ -15,14 +21,7 @@ const mount: Mount = async (el, ctx) => {
     render: ({ order }, { width, height, preview }) => {
       const o = { x: 'culmen_length_mm', y: 'culmen_depth_mm', fill: 'body_mass_g', r: preview ? 9 : 14, stroke: 'var(--plot-background)' };
       // Dots overlap, so the sort order decides which one is drawn on top.
-      const opts =
-        order === 'field name'
-          ? Plot.sort('body_mass_g', o)
-          : order === 'channel, descending'
-            ? Plot.sort({ channel: 'fill', order: 'descending' }, o)
-            : order === 'comparator'
-              ? Plot.sort((a: Row, b: Row) => (b.body_mass_g ?? 0) - (a.body_mass_g ?? 0), o)
-              : Plot.sort((d: Row) => -(d.body_mass_g ?? 0), o);
+      const opts = Plot.sort(SORTS[order], o);
       return Plot.plot({
         width,
         height,

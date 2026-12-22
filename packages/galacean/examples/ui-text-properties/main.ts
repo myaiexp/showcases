@@ -7,6 +7,7 @@ import { image, label, rect, uiScene } from '../../shared/ui-kit.ts';
 
 const H = ['Left', 'Center', 'Right'] as const;
 const V = ['Top', 'Center', 'Bottom'] as const;
+const STYLES = { None: 0, Bold: FontStyle.Bold, Italic: FontStyle.Italic, 'Bold | Italic': FontStyle.Bold | FontStyle.Italic };
 
 const mount: Mount = async (el, ctx) => {
   const ui = await uiScene(el, ctx);
@@ -32,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
     slider(stage.bar, 'lineSpacing', 0, 50, 1, 0, (v) => (text.lineSpacing = v));
     select(stage.bar, 'horizontal', H, (v) => (text.horizontalAlignment = TextHorizontalAlignment[v]), 'Left');
     select(stage.bar, 'vertical', V, (v) => (text.verticalAlignment = TextVerticalAlignment[v]), 'Top');
-    select(stage.bar, 'fontStyle', ['None', 'Bold', 'Italic', 'Bold | Italic'] as const, (v) => (text.fontStyle = v === 'None' ? 0 : v === 'Bold' ? FontStyle.Bold : v === 'Italic' ? FontStyle.Italic : FontStyle.Bold | FontStyle.Italic));
+    select(stage.bar, 'fontStyle', Object.keys(STYLES) as (keyof typeof STYLES)[], (v) => (text.fontStyle = STYLES[v]));
   }
   return stage.dispose;
 };

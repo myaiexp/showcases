@@ -25,11 +25,13 @@ const mount: Mount = async (el, ctx) => {
   };
 
   const arrange = (how: (typeof orders)[number]): string[] => {
-    const key = (i: number): number =>
-      how === 'by voting-age turnout' ? (votingPop[i] as number)
-      : how === 'by registered turnout' ? (regVoters[i] as number)
-      : how === 'by gap' ? (regVoters[i] as number) - (votingPop[i] as number)
-      : -i;
+    const keys: Record<(typeof orders)[number], (i: number) => number> = {
+      'as listed': (i) => -i,
+      'by voting-age turnout': (i) => votingPop[i] as number,
+      'by registered turnout': (i) => regVoters[i] as number,
+      'by gap': (i) => (regVoters[i] as number) - (votingPop[i] as number),
+    };
+    const key = keys[how];
     // Categories run bottom to top, so ascending keys put the largest at the top.
     return country.map((_, i) => i).sort((a, b) => key(a) - key(b)).map((i) => country[i] as string);
   };

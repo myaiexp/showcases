@@ -140,6 +140,9 @@ export async function loadComparisons(pkg: string): Promise<ComparisonDef[]> {
   return defs.sort((a, b) => a.title.localeCompare(b.title));
 }
 
+/** Where a file comes in the source list; a name not listed comes between main.ts and the metadata. */
+const SOURCE_RANK: Record<string, number> = { 'main.c': 0, 'composition.html': 0, 'main.ts': 1, 'meta.ts': 3, 'showcase.ts': 3 };
+
 /**
  * Every source file of one example, its metadata (meta.ts or showcase.ts) last. First comes what the example is about: main.c
  * (the compiled program) or composition.html (the played composition), then main.ts.
@@ -151,7 +154,6 @@ export async function loadSources(pkg: string, example: string): Promise<SourceF
       .filter(([path]) => path.startsWith(prefix))
       .map(async ([path, load]) => ({ name: path.slice(prefix.length), code: await load() })),
   );
-  const rank = (name: string): number =>
-    name === 'main.c' || name === 'composition.html' ? 0 : name === 'main.ts' ? 1 : name === 'meta.ts' || name === 'showcase.ts' ? 3 : 2;
+  const rank = (name: string): number => SOURCE_RANK[name] ?? 2;
   return files.sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
 }

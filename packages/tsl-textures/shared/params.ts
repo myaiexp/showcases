@@ -89,17 +89,27 @@ const write = (spec: Spec, u: UniformNode<never>, vals: Values): void => {
   else (u as unknown as { value: number }).value = spec.kind === 'float' ? vals[0]! : Math.round(vals[0]!);
 };
 
+function uniformFor(s: Spec) {
+  switch (s.kind) {
+    case 'float':
+      return uniform(s.value);
+    case 'int':
+      return uniform(s.value, 'int');
+    case 'flag':
+      return uniform(s.value ? 1 : 0, 'int');
+    case 'color':
+      return uniform(new THREE.Color(s.value));
+    case 'vec2':
+      return uniform(new THREE.Vector2(...s.value));
+    case 'vec3':
+      return uniform(new THREE.Vector3(...s.value));
+  }
+}
+
 export function params<S extends Record<string, Spec>>(stage: Stage, spec: S, opts: ParamOptions<S> = {}): Params<S> {
   const u = {} as Record<string, UniformNode<never>>;
   for (const [key, s] of Object.entries(spec)) {
-    const node =
-      s.kind === 'float' ? uniform(s.value)
-      : s.kind === 'int' ? uniform(s.value, 'int')
-      : s.kind === 'flag' ? uniform(s.value ? 1 : 0, 'int')
-      : s.kind === 'color' ? uniform(new THREE.Color(s.value))
-      : s.kind === 'vec2' ? uniform(new THREE.Vector2(...s.value))
-      : uniform(new THREE.Vector3(...s.value));
-    u[key] = node as unknown as UniformNode<never>;
+    u[key] = uniformFor(s) as unknown as UniformNode<never>;
   }
 
   const rows = new Map<string, (vals: Values) => void>();

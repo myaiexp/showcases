@@ -83,9 +83,9 @@ const mount: Mount = async (el, ctx) => {
 /** A starting input for a tool: a sample SQL query for `query`, empty values for the rest. */
 function sampleInput(tool: Tool, table: string): Record<string, unknown> {
   const props = (tool.inputSchema as { properties?: Record<string, { type?: string }> }).properties ?? {};
-  const value = (k: string, type?: string): unknown =>
-    k === 'query' ? `SELECT topic, count(*) AS n FROM ${table} GROUP BY topic ORDER BY n DESC` : type === 'number' ? 0 : type === 'array' ? [] : type === 'boolean' ? false : '';
-  return Object.fromEntries(Object.entries(props).map(([k, v]) => [k, value(k, v.type)]));
+  const query = `SELECT topic, count(*) AS n FROM ${table} GROUP BY topic ORDER BY n DESC`;
+  const empty: Record<string, unknown> = { number: 0, array: [], boolean: false };
+  return Object.fromEntries(Object.entries(props).map(([k, { type = 'string' }]) => [k, k === 'query' ? query : (empty[type] ?? '')]));
 }
 
 export default mount;

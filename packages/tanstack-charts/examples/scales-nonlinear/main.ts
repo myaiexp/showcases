@@ -9,7 +9,8 @@ import { select } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const rows = Array.from({ length: 12 }, (_, i) => ({ id: `s${i}`, step: `S${i + 1}`, users: Math.round(8 * 1.9 ** i) }));
-type Kind = 'linear' | 'log' | 'sqrt' | 'symlog';
+const SCALES = { linear: scaleLinear, log: scaleLog, sqrt: () => scalePow().exponent(0.5), symlog: scaleSymlog };
+type Kind = keyof typeof SCALES;
 const kinds: readonly (readonly [Kind, string])[] = [['linear', 'scaleLinear'], ['log', 'scaleLog'], ['sqrt', 'scalePow exponent 0.5'], ['symlog', 'scaleSymlog']];
 
 const mount: Mount = (el, ctx) => {
@@ -21,7 +22,7 @@ const mount: Mount = (el, ctx) => {
       scales: {
         x: { scale: () => scalePoint<string>().padding(0.3) },
         y: {
-          scale: kind === 'linear' ? scaleLinear : kind === 'log' ? scaleLog : kind === 'sqrt' ? () => scalePow().exponent(0.5) : scaleSymlog,
+          scale: SCALES[kind],
           nice: true,
           grid: true,
         },

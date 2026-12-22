@@ -8,6 +8,17 @@ export interface EditorHooks {
   onMove(i: number, patch: Partial<Hcl>): void;
 }
 
+/** What each key does to the selected colour. */
+const KEYS: Record<string, (p: Hcl) => Partial<Hcl>> = {
+  ArrowLeft: (p) => ({ h: (p.h + 357) % 360 }),
+  ArrowRight: (p) => ({ h: (p.h + 3) % 360 }),
+  ArrowUp: (p) => ({ c: Math.min(CMAX, p.c + 3) }),
+  ArrowDown: (p) => ({ c: Math.max(0, p.c - 3) }),
+  '+': (p) => ({ l: Math.min(100, p.l + 2) }),
+  '=': (p) => ({ l: Math.min(100, p.l + 2) }),
+  '-': (p) => ({ l: Math.max(0, p.l - 2) }),
+};
+
 interface Hit {
   i: number;
   zone: 'disc' | 'rail';
@@ -190,15 +201,7 @@ export function createEditor(host: HTMLElement, hooks: EditorHooks | null, bg: r
     canvas.addEventListener('keydown', (e) => {
       const p = points[sel];
       if (!p) return;
-      const k = e.key;
-      const patch: Partial<Hcl> | null =
-        k === 'ArrowLeft' ? { h: (p.h + 357) % 360 }
-        : k === 'ArrowRight' ? { h: (p.h + 3) % 360 }
-        : k === 'ArrowUp' ? { c: Math.min(CMAX, p.c + 3) }
-        : k === 'ArrowDown' ? { c: Math.max(0, p.c - 3) }
-        : k === '+' || k === '=' ? { l: Math.min(100, p.l + 2) }
-        : k === '-' ? { l: Math.max(0, p.l - 2) }
-        : null;
+      const patch = KEYS[e.key]?.(p);
       if (!patch) return;
       e.preventDefault();
       hooks.onMove(sel, patch);
