@@ -20,8 +20,8 @@ describe('opentype-js examples make no network requests', () => {
 
   it.each([...examples, ...shared])('%s', (name, src) => {
     const code = stripComments(src).replace(SVG_NS, "''");
-    // shared/fonts.ts is the one place that fetches: the site's own font files, once per page.
-    if (name !== 'shared/fonts.ts') expect(code, 'fonts come from fontFile()').not.toMatch(/(?<![\w$.])fetch\s*\(/);
+    // shared/fonts.ts is the one place that downloads: the site's own font files, once per page.
+    expect(code, 'fonts come from fontFile()').not.toMatch(name === 'shared/fonts.ts' ? /(?<![\w$.])fetch\s*\(/ : /(?<![\w$.])(fetch|download)\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker|SharedWorker)\b|\bsendBeacon\b/);
     expect(code).not.toMatch(/https?:\/\//i);
     expect(code).not.toMatch(/['"`]\/\/[a-z0-9-]+\./i);

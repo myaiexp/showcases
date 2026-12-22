@@ -32,15 +32,12 @@ export const NETWORK_ALLOWLIST: Readonly<Record<string, readonly AllowedUse[]>> 
     ...['a.org', 'c.fi', 'd.fi', 'g.fi', 'l.fi', 'x.y'].map((use) => ({ use, why: SAMPLE })),
   ],
   mermaid: ['mermaid.js.org', 'mermaidchart.atlassian.net', 'github.com'].map((use) => ({ use, why: LINK })),
-  'opentype-js': [{ use: 'fetch', file: 'shared/fonts.ts', why: BUNDLED }],
-  perspective: [{ use: 'fetch', file: 'shared/setup.ts', why: BUNDLED }],
   pretext: [{ use: 'fetch', file: 'examples/layout-in-a-worker/worker.ts', why: BUNDLED }],
   shiki: [{ use: 'shiki.style', why: SAMPLE }],
   sigma: [{ use: 'www.gexf.net', why: NAMESPACE }],
   spark: [
     { use: 'sparkjs.dev', file: 'shared/subjects.ts', why: "the docs' butterfly.spz: full views only, cards build a stand-in" },
   ],
-  vizzu: [{ use: 'fetch', file: 'shared/setup.ts', why: BUNDLED }],
   zod: ['192.168.0.1', 'ada.dev', 'evil.org', 'mase.fi', 'zombo.com'].map((use) => ({ use, why: SAMPLE })),
 };
 

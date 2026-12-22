@@ -1,4 +1,5 @@
 // Loads Vizzu's WebAssembly module once per page, from the copy Vite bundles
+import { withLocalCopy } from '@/assets/download.ts';
 import { once } from '@/once.ts';
 import Vizzu from 'vizzu';
 import wasmUrl from 'vizzu/cvizzu.wasm?url';
@@ -10,12 +11,9 @@ import wasmUrl from 'vizzu/cvizzu.wasm?url';
  * initialize() until the page reloads, so the file is downloaded first and handed over as a blob:
  * a failed download never reaches Vizzu, and the next chart tries again.
  */
-export const vizzuReady = once(async () => {
-  const res = await fetch(wasmUrl);
-  if (!res.ok) throw new Error(`vizzu: ${wasmUrl} answered HTTP ${res.status}`);
-  const wasm = new Blob([await res.arrayBuffer()], { type: 'application/wasm' });
-  const url = URL.createObjectURL(wasm);
-  Vizzu.options({ wasmUrl: url });
-  await Vizzu.initialize();
-  URL.revokeObjectURL(url);
-});
+export const vizzuReady = once(() =>
+  withLocalCopy(wasmUrl, 'application/wasm', (localWasm) => {
+    Vizzu.options({ wasmUrl: localWasm });
+    return Vizzu.initialize();
+  }),
+);

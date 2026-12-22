@@ -5,6 +5,7 @@
 // Each mount gets its own connection: loadParquet/loadCSV/loadObjects create TEMP tables by
 // default, and temp tables live per connection, so two cards loading "athletes" never collide and
 // closing the connection drops them. Pre-aggregated tables go to a schema of the mount's own.
+import { withLocalCopy } from '@/assets/download.ts';
 import { bootWorker } from '@/boot-worker.ts';
 import { once, onceByKey } from '@/once.ts';
 import * as duckdb from '@duckdb/duckdb-wasm';
@@ -14,17 +15,23 @@ import * as vgplot from '@uwdata/vgplot';
 import { dataFile, dataFiles } from './data.ts';
 import { parquetToArrowIPC } from './parquet.ts';
 
-/** The page's one DuckDB instance, started on first use; a failed start is retried by the next mount. */
+/**
+ * The page's one DuckDB instance, started on first use; a failed start is retried by the next mount.
+ * The wasm is downloaded here because DuckDB's worker drops the error of a failed download, and
+ * instantiate() would then wait for good.
+ */
 export const pageDuckDB = once(() =>
-  bootWorker(workerUrl, async (worker) => {
-    const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
-    await db.instantiate(wasmUrl);
-    // Extensions (parquet and json among them) would be fetched from extensions.duckdb.org.
-    const con = await db.connect();
-    await con.query(`SET autoinstall_known_extensions = false; SET autoload_known_extensions = false;`);
-    await con.close();
-    return db;
-  }),
+  withLocalCopy(wasmUrl, 'application/wasm', (localWasm) =>
+    bootWorker(workerUrl, async (worker) => {
+      const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
+      await db.instantiate(localWasm);
+      // Extensions (parquet and json among them) would be fetched from extensions.duckdb.org.
+      const con = await db.connect();
+      await con.query(`SET autoinstall_known_extensions = false; SET autoload_known_extensions = false;`);
+      await con.close();
+      return db;
+    }),
+  ),
 );
 
 // Each bundled file is made readable once per page. A .parquet file becomes a page-wide table

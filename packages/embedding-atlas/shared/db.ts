@@ -3,6 +3,7 @@
 // Mosaic's wasmConnector() fetches DuckDB from jsDelivr when it is not handed an instance,
 // so every coordinator here is built on the page's one AsyncDuckDB, loaded from the
 // package's own wasm and worker files (same-origin assets, never the CDN).
+import { withLocalCopy } from '@/assets/download.ts';
 import { bootWorker } from '@/boot-worker.ts';
 import { once } from '@/once.ts';
 import * as duckdb from '@duckdb/duckdb-wasm';
@@ -11,20 +12,26 @@ import workerUrl from '@duckdb/duckdb-wasm/dist/duckdb-browser-base.worker.js?ur
 import { tableFromArrays, tableToIPC } from '@uwdata/flechette';
 import { Coordinator, wasmConnector } from '@uwdata/mosaic-core';
 
-/** The page's one DuckDB instance, started on first use; a failed start is retried by the next mount. */
+/**
+ * The page's one DuckDB instance, started on first use; a failed start is retried by the next mount.
+ * The wasm is downloaded here because DuckDB's worker drops the error of a failed download, and
+ * instantiate() would then wait for good.
+ */
 export const pageDuckDB = once(() =>
-  bootWorker(workerUrl, async (worker) => {
-    const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
-    await db.instantiate(wasmUrl);
-    // Extensions would be fetched from extensions.duckdb.org; nothing here needs one.
-    // embedding-atlas 0.26 writes lambdas as `x -> …`, which this DuckDB rejects as deprecated
-    // (the features list then stays empty), so the old arrow syntax is switched back on.
-    const con = await db.connect();
-    await con.query(`SET autoinstall_known_extensions = false; SET autoload_known_extensions = false;
-      SET GLOBAL lambda_syntax = 'ENABLE_SINGLE_ARROW';`);
-    await con.close();
-    return db;
-  }),
+  withLocalCopy(wasmUrl, 'application/wasm', (localWasm) =>
+    bootWorker(workerUrl, async (worker) => {
+      const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
+      await db.instantiate(localWasm);
+      // Extensions would be fetched from extensions.duckdb.org; nothing here needs one.
+      // embedding-atlas 0.26 writes lambdas as `x -> …`, which this DuckDB rejects as deprecated
+      // (the features list then stays empty), so the old arrow syntax is switched back on.
+      const con = await db.connect();
+      await con.query(`SET autoinstall_known_extensions = false; SET autoload_known_extensions = false;
+        SET GLOBAL lambda_syntax = 'ENABLE_SINGLE_ARROW';`);
+      await con.close();
+      return db;
+    }),
+  ),
 );
 
 /** Column arrays for one table: typed arrays, or plain arrays of numbers, strings, nulls or lists. */

@@ -2,6 +2,8 @@
 import type { MultiLineString, MultiPolygon, Polygon } from 'geojson';
 import { feature, mesh } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
+import m110 from 'world-atlas/countries-110m.json';
+import m50 from 'world-atlas/countries-50m.json';
 
 /** [south, west, north, east] in degrees. */
 export type Box = readonly [number, number, number, number];
@@ -99,13 +101,11 @@ function build(topo: Countries): World {
   return { land, coast, borders, labels };
 }
 
-// Top-level await: any module importing this one waits until both scales are parsed, so tile
-// painting can stay synchronous (TileLayer sets img.src inside createTile).
-const [m110, m50] = await Promise.all([import('world-atlas/countries-110m.json'), import('world-atlas/countries-50m.json')]);
-
+// Parsed as this module loads, so tile painting can stay synchronous (TileLayer sets img.src inside
+// createTile). Static imports: a failed `await import()` here would be kept as this module's error.
 /** 1:110m for world views (zoom 0–2), 1:50m from zoom 3 in. */
-export const world110: World = build(m110.default as unknown as Countries);
-export const world50: World = build(m50.default as unknown as Countries);
+export const world110: World = build(m110 as unknown as Countries);
+export const world50: World = build(m50 as unknown as Countries);
 
 export const worldFor = (zoom: number): World => (zoom <= 2 ? world110 : world50);
 

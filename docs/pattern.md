@@ -103,8 +103,10 @@ a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm 
   and keeps its own.
 - `src/once.ts`: `once(load)` and `onceByKey()` run a load on first use and share its promise with
   the whole page, for wasm engines, fonts and data files. A failed load is forgotten, so the next
-  mount tries again. A library that keeps its own failed init (Perspective, Vizzu) needs its files
-  downloaded before it is started. The integrity test fails a module that keeps a promise itself.
+  mount tries again. A library that keeps its own failed init (Perspective, Vizzu) or never reports it
+  (DuckDB) needs its files downloaded before it is started: `src/assets/download.ts` returns a file's
+  bytes (`download`) or lends a blob: URL of it (`withLocalCopy`). The integrity test fails a module
+  that keeps a promise itself.
 - `src/boot-worker.ts`: `bootWorker(url, boot)` starts a page-wide worker. It rejects when the
   worker's script fails, and terminates a worker that did not start.
 

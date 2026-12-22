@@ -51,6 +51,8 @@ vi.mock('@uwdata/vgplot', () => ({
 beforeEach(() => {
   vi.resetModules();
   Object.assign(duck, { instantiate: [], inserts: [], sql: [], workers: [] });
+  // The wasm downloads; test/duckdb-wasm-retry.test.ts covers when it does not.
+  vi.stubGlobal('fetch', async () => new Response(new Uint8Array([0])));
   vi.stubGlobal(
     'Worker',
     class extends EventTarget {

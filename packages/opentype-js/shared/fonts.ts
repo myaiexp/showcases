@@ -1,4 +1,5 @@
 // The repo's test fonts, served by this site and fetched once per page
+import { download } from '@/assets/download.ts';
 import { onceByKey } from '@/once.ts';
 import abril from '../docs/repo/test/fonts/AbrilFatface-Regular.otf?url';
 import singleLine from '../docs/repo/test/fonts/CFF1SingleLinePaintTypeTEST.otf?url';
@@ -51,9 +52,5 @@ const files = onceByKey<FontName>();
 
 /** The bytes of one bundled font file, ready for `opentype.parse`. */
 export function fontFile(name: FontName): Promise<ArrayBuffer> {
-  return files(name, async () => {
-    const res = await fetch(FONTS[name]);
-    if (!res.ok) throw new Error(`font ${name}: HTTP ${res.status}`);
-    return res.arrayBuffer();
-  });
+  return files(name, () => download(FONTS[name]));
 }

@@ -9,17 +9,12 @@ import '@perspective-dev/viewer/dist/css/themes.css';
 import SERVER_WASM from '@perspective-dev/server/dist/wasm/perspective-server.wasm?url';
 import CLIENT_WASM from '@perspective-dev/viewer/dist/wasm/perspective-viewer.wasm?url';
 import MIGRATE_WASM from '@perspective-dev/client/dist/wasm/perspective-migrate.wasm?url';
+import { download } from '@/assets/download.ts';
 import { once } from '@/once.ts';
 import type { MountContext } from '@/types.ts';
 
 export { perspective };
 export type { Client, Table, HTMLPerspectiveViewerElement, ViewerConfigUpdate };
-
-async function download(url: string): Promise<ArrayBuffer> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`perspective: ${url} answered HTTP ${res.status}`);
-  return res.arrayBuffer();
-}
 
 /**
  * The migrate binary, downloaded by the first example that migrates (migrate.md). Await this
