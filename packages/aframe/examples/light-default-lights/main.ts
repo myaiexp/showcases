@@ -1,6 +1,6 @@
 // A-Frame's injected default lights, removed when the page adds a light
 import { sway } from '../../shared/card.ts';
-import { qa } from '../../shared/comp-dom.ts';
+import { qa } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

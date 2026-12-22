@@ -91,7 +91,7 @@ Found while building this gallery. Read before building an example; add to it.
 - **`THREE.Euler` has no `divideScalar`**, although the docs list `object3D.rotation.divideScalar(2)`.
 - **The `map` property type returns the `<img>` element** for an id selector, not a URL string.
 - **Markup attached after load (the host's path) lets `run()` start before `<a-asset-item>` data is set**:
-  `<a-assets>` misses children that upgrade after it. Wait with `itemsLoaded()` from `core-log.ts`.
+  `<a-assets>` misses children that upgrade after it. Wait with `itemsLoaded()` from `dom.ts`.
 - **`getAttribute('color')` on a primitive returns the DOM attribute at once; `material.color` updates a frame later.**
 - **`registerComponent<D>` with an explicit `D` rejects extra methods on the definition** (no partial type
   inference): leave the generic off and narrow `this.data` locally, or put helpers on `this` in `init`.

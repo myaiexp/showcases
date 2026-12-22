@@ -1,4 +1,5 @@
 // look-controls on a box: dragging turns the box while the camera stays put
+import { fmt } from '../../shared/format.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -21,7 +22,7 @@ export default aframeExample(import.meta.url, {
     }
     stage.every(150, () => {
       const r = box.getAttribute('rotation');
-      stage.caption(`box rotation: ${r.x.toFixed(0)} ${r.y.toFixed(0)} ${r.z.toFixed(0)}`);
+      stage.caption(`box rotation: ${fmt(r, 0)}`);
     });
   },
 });

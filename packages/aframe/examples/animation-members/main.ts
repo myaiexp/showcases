@@ -1,5 +1,5 @@
 // el.components.animation.animation is the anime.js object, .config what was passed to it
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
 

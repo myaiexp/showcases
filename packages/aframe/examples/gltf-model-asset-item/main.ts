@@ -2,7 +2,7 @@
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { glb } from '../../shared/models.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -18,7 +18,7 @@ export default aframeExample(import.meta.url, {
       <a-plane rotation="-90 0 0" position="0 0 -4" width="10" height="8" color="#39475a"></a-plane>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 4);
+    const log = createLog(stage, { max: 4 });
     for (const id of ['toy', 'tree', 'lantern']) {
       stage.scene.querySelector(`#m-${id}`)!.addEventListener('model-loaded', () => log(`model-loaded: #m-${id}`));
     }

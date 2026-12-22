@@ -1,6 +1,6 @@
 // Animating visible: the to value lands at the end of each cycle
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 
 export default aframeExample(import.meta.url, {

@@ -1,5 +1,5 @@
 // The camera's frustum: field of view, zoom factor and the near and far clipping planes
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

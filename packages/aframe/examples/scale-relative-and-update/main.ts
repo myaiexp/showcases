@@ -1,6 +1,6 @@
 // Nested scales multiply; object3D.scale is updated in place
-import { fmt } from '../../shared/comp-log.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { fmt } from '../../shared/format.ts';
+import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

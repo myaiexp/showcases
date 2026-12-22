@@ -1,5 +1,5 @@
 // Only the active camera renders; setting active: true on another switches the view
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

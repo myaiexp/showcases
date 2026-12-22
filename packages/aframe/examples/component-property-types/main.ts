@@ -1,6 +1,6 @@
 // Each built-in property type parses a string from the markup into a different value
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import * as images from '../../shared/images.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';

@@ -1,6 +1,6 @@
 // A link portal: appearance only, with traversal bound to an event that never fires here
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { panorama } from '../../shared/images.ts';

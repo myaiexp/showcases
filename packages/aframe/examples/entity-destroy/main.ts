@@ -1,7 +1,7 @@
 // destroy() frees a detached entity's components; on an attached entity it only warns
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

@@ -1,6 +1,6 @@
 // ambientOcclusionMap shades the ambient light only; intensity 0 to 1 fades it in
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { paint } from '../../shared/images.ts';

@@ -1,6 +1,6 @@
 // Phong's own properties, live: shininess, reflectivity, refract and refractionRatio
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { select, slider, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { cubeFaces } from '../../shared/images.ts';

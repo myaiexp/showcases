@@ -2,7 +2,7 @@
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import { photos } from '../../shared/core-gallery.ts';
+import { photos } from '../../shared/gallery.ts';
 import type { Entity } from '../../shared/types.ts';
 
 const STEPS = [

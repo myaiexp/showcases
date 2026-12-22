@@ -1,8 +1,8 @@
 // The finished 360 gallery: click a link, the sky fades to black, swaps its image and fades back
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { registerEventSet } from '../../shared/core-event-set.ts';
-import { photos, registerLayout, registerProxyEvent, registerTemplate } from '../../shared/core-gallery.ts';
+import { registerEventSet } from '../../shared/event-set.ts';
+import { photos, registerLayout, registerProxyEvent, registerTemplate } from '../../shared/gallery.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {

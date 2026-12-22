@@ -1,7 +1,7 @@
 // A schema names a component's properties; each parses the markup into this.data
 import { aframeExample } from '../../shared/frame.ts';
 import { select, slider } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

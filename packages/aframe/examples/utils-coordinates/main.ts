@@ -1,7 +1,7 @@
 // utils.coordinates parses and stringifies vec3 and vec4 strings and tests whether a string is one
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

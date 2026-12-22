@@ -1,7 +1,7 @@
 // What the cursor emits and which states it adds, with the event detail
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -13,7 +13,7 @@ export default aframeExample(import.meta.url, {
       <a-cone id="cone" class="hit" position="2 1.6 -4" radius-bottom="0.7" radius-top="0" color="#FFC65D"></a-cone>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 7);
+    const log = createLog(stage, { max: 7 });
     const cursor = stage.scene.querySelector('#cursor') as Entity;
     for (const name of ['mouseenter', 'mouseleave', 'mousedown', 'mouseup', 'click']) {
       cursor.addEventListener(name, (evt) => {

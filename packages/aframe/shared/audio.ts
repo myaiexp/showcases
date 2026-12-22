@@ -49,4 +49,12 @@ export const sounds = {
       return b * 1.6;
     });
   },
+  /** A 2 s soft looping rumble, like the background noise of the guide's basic scene. */
+  rumble: () => {
+    let low = 0;
+    return wavUrl(2, (t) => {
+      low += (Math.random() * 2 - 1 - low) * 0.05;
+      return low * 0.8 * (0.7 + 0.3 * Math.sin(t * TAU));
+    });
+  },
 };

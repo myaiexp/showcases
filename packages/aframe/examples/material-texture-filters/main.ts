@@ -1,6 +1,6 @@
 // magFilter nearest vs linear on a magnified texture; minFilter on the minified far edge
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { select } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { paint, seeded } from '../../shared/images.ts';

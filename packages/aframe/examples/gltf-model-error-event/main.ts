@@ -1,10 +1,10 @@
 // model-loaded and model-error from gltf-model
 import { toBase64 } from '@/assets/data-url.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { toyGlb } from '../../shared/gltf/props.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -15,7 +15,7 @@ export default aframeExample(import.meta.url, {
       <a-text value="not a glb" position="1.6 0 -3.5" width="3" align="center" color="#EF2D5E"></a-text>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 5);
+    const log = createLog(stage, { max: 5 });
     for (const id of ['good', 'broken']) {
       const el = q(stage, `#${id}`);
       el.addEventListener('model-loaded', () => log(`model-loaded on #${id}`));

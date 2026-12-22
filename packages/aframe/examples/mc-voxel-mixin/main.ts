@@ -1,7 +1,7 @@
 // A voxel mixin bundles geometry, material, random-color and snap like a prefab
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
-import { registerRandomColor, registerSnap } from '../../shared/core-voxel.ts';
+import { registerRandomColor, registerSnap } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
 
 export default aframeExample(import.meta.url, {

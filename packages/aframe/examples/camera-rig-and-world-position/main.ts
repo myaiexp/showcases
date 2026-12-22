@@ -1,6 +1,6 @@
 // Local versus world position of a camera that rides on a moving rig
 import { aframeExample } from '../../shared/frame.ts';
-import { fmt } from '../../shared/comp-log.ts';
+import { fmt } from '../../shared/format.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {

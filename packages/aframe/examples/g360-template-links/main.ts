@@ -1,7 +1,7 @@
 // A template component stamps one link definition three times, filling in data-thumb
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
-import { photos, registerTemplate } from '../../shared/core-gallery.ts';
+import { photos, registerTemplate } from '../../shared/gallery.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {

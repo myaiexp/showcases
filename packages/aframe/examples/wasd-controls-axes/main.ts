@@ -1,9 +1,9 @@
 // wsAxis / adAxis choose which axes the keys move; wsInverted / adInverted flip them
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { select, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { fmt } from '../../shared/comp-log.ts';
+import { fmt } from '../../shared/format.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `

@@ -2,7 +2,7 @@
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { panorama } from '../../shared/images.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { toggle } from '../../shared/controls.ts';
 
 export default aframeExample(import.meta.url, {
