@@ -6,6 +6,7 @@
 // the player card or full-view settings. Traps are in shared/traps.md.
 import '@hyperframes/player';
 import type { HyperframesPlayer } from '@hyperframes/player';
+import { createChrome } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { headFirst, serveFiles, swapPaths } from './files.ts';
@@ -75,35 +76,26 @@ export interface StageOptions {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = preview
-    ? 'position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center'
-    : `display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:${opts.width ?? 880}px;margin:0 auto`;
-  el.append(box);
-
   const screen = document.createElement('div');
   screen.style.cssText = preview
     ? 'position:relative;height:100%;max-width:100%;background:#000'
     : 'position:relative;width:100%;background:#000;border-radius:8px;overflow:hidden';
-  box.append(screen);
-
-  const caption = document.createElement('div');
-  caption.style.cssText = preview
-    ? 'position:absolute;left:6px;bottom:4px;z-index:3;font:11px/1.3 ui-monospace,monospace;color:var(--fg-2);pointer-events:none;text-shadow:0 1px 2px #000'
-    : 'font:12px/1.4 ui-monospace,monospace;color:var(--fg-2);text-align:center;min-height:1.4em';
-  box.append(caption);
-
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px';
-    box.append(bar);
+  const width = opts.width ?? 880;
+  const chrome = createChrome(el, screen, { preview, caption: 'readout', hint: opts.hint, maxWidth: width });
+  const { box, bar } = chrome;
+  const caption = chrome.caption!;
+  const captionColor = caption.style.color;
+  if (preview) {
+    // A card centres the player in its full height, and the caption sits at the card's foot, not
+    // the player's: a portrait player is too narrow to hold it.
+    box.style.position = 'relative';
+    box.style.height = '100%';
+    box.style.justifyContent = 'center';
+    box.append(caption);
+  } else {
+    // Examples append their own panels to the column, so the whole column is capped.
+    box.style.maxWidth = `${width}px`;
+    box.style.margin = '0 auto';
   }
 
   let player: HyperframesPlayer | null = null;
@@ -176,8 +168,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return p;
     },
     say(text, tone = 'info') {
-      caption.textContent = text;
-      caption.style.color = tone === 'warn' ? 'var(--orange, #f0a040)' : 'var(--fg-2)';
+      chrome.say(text);
+      caption.style.color = tone === 'warn' ? 'var(--orange, #f0a040)' : captionColor;
     },
     panel() {
       if (preview) return null;

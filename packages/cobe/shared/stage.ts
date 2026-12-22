@@ -43,7 +43,10 @@
 //   The shader decodes dot indexes only up to 32767, and dots are numbered from the north pole,
 //   so past 32768 samples the land vanishes south of a band: at 100000 only the top third has land.
 // - Cards have no pointer: drag examples animate what a drag would do.
+import { availableWidth, createChrome } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { createPaneRow } from '@/stage/pane-row.ts';
 import type { MountContext } from '@/types.ts';
 import type { Globe } from 'cobe';
 
@@ -111,68 +114,43 @@ let mounts = 0;
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
   const prefix = `m${++mounts}`;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
-  const row = document.createElement('div');
-  row.style.cssText = 'display:flex;justify-content:center;align-items:flex-start;gap:12px;width:100%';
-  box.append(row);
-
-  const captions = opts.panes ?? [null];
-  const n = captions.length;
+  // createPaneRow's sizes are replaced below: a cobe card is 196px, not 200, and keeps side margins.
+  const count = opts.panes?.length ?? 1;
   const aspect = opts.aspect ?? 1;
-  const avail = el.clientWidth || (preview ? 280 : 640);
-  const capH = captions[0] === null ? 0 : preview ? 16 : 22;
+  const capH = opts.panes === undefined ? 0 : preview ? 16 : 22;
   const maxH = preview ? 196 - capH : (opts.maxSize ?? 440);
-  const fitW = (avail - 12 * (n - 1) - (preview ? 8 : 24)) / n;
+  // 12 is the row's gap between panes.
+  const fitW = (availableWidth(el, preview, 640) - 12 * (count - 1) - (preview ? 8 : 24)) / count;
   const height = Math.floor(Math.min(maxH, fitW / aspect));
   const width = Math.floor(height * aspect);
 
-  const panes: Pane[] = captions.map((text) => {
-    const cell = document.createElement('div');
-    cell.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
-    const layer = document.createElement('div');
-    layer.style.cssText = `position:relative;width:${width}px;height:${height}px`;
+  const { row, panes: cells } = createPaneRow(el, { preview, captions: opts.panes, height: maxH });
+  const panes: Pane[] = cells.map(({ box: layer, caption }) => {
+    // Not clipped or rounded: markers anchored near the rim reach past the pane.
+    layer.style.width = `${width}px`;
+    layer.style.height = `${height}px`;
+    layer.style.overflow = 'visible';
+    layer.style.borderRadius = '0';
+    if (caption) caption.style.maxWidth = `${width}px`;
     const canvas = document.createElement('canvas');
     canvas.style.cssText = 'display:block;width:100%;height:100%';
     if (!preview) canvas.style.touchAction = 'none';
     layer.append(canvas);
-    cell.append(layer);
-    let caption: HTMLDivElement | null = null;
-    if (text !== null) {
-      caption = document.createElement('div');
-      caption.style.cssText = `font:${preview ? 11 : 13}px/1.3 ui-monospace,monospace;color:var(--fg-2);
-        text-align:center;max-width:${width}px;overflow-wrap:anywhere`;
-      caption.textContent = text;
-      cell.append(caption);
-    }
-    row.append(cell);
     return { canvas, layer, width, height, caption };
   });
+  const { box, bar } = createChrome(el, row, { preview, hint: opts.hint, maxWidth: 680 });
 
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3)';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:680px';
-    box.append(bar);
-  }
-
-  const owned = new Map<Globe, () => void>();
+  const paneOf = new WeakMap<Globe, Pane>();
   const life = createLifecycle({ label: 'cobe', parent: ctx.signal });
-  // Registered first, so it runs last: the example's own cleanups, then the globes, then the box.
-  life.onDispose(() => {
-    for (const free of owned.values()) free();
-    owned.clear();
-    box.remove();
-  });
+  // Created first, so it runs last: the example's own cleanups, then the globes, then the box.
+  const owned = createOwnership<Globe>(
+    life,
+    (globe) => {
+      globe.destroy();
+      freeCanvas(paneOf.get(globe)!, !life.disposed);
+    },
+    () => box.remove(),
+  );
 
   const stage: Stage = {
     ...panes[0]!,
@@ -193,19 +171,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       // createGlobe appended its visibility <style> to <head> synchronously, just now.
       const style = document.head.lastElementChild;
       if (style instanceof HTMLStyleElement) dedupeText(style);
-      const free = (): void => {
-        globe.destroy();
-        freeCanvas(pane, !life.disposed);
-      };
-      // A mount that awaited can get here after unmount: free it at once.
-      if (life.disposed) queueMicrotask(free);
-      else owned.set(globe, free);
-      return globe;
+      paneOf.set(globe, pane);
+      return owned.own(globe);
     },
     release(globe) {
-      const free = owned.get(globe);
-      owned.delete(globe);
-      free?.();
+      owned.release(globe);
     },
     loop(frame) {
       // life.frame gives (t ms, dt s) unclamped, the first dt 0: swap the args, clamp dt.

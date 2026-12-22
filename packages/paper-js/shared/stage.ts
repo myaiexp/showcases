@@ -5,7 +5,9 @@
 // drawing in scene units, then `return stage.dispose`. Showcases pass `fill: true` (the canvas fills
 // the mount element and follows its resizes; see shared/fill.ts). Traps are in shared/traps.md; read them first.
 import paper from 'paper';
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
 import type { MountContext } from '@/types.ts';
 import { createFillFrame } from './fill.ts';
 import { fitScene } from './fit.ts';
@@ -76,24 +78,14 @@ export interface Stage {
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
   const fill = opts.fill ? createFillFrame(el, opts.background ?? INK) : null;
-  let box: HTMLDivElement;
   let frame: HTMLDivElement;
   let width: number;
   let height: number;
   if (fill) {
     ({ frame, width, height } = fill);
-    box = frame;
   } else {
-    box = document.createElement('div');
-    box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-    el.append(box);
-    const avail = el.clientWidth || (preview ? 280 : 760);
-    width = Math.floor(preview ? avail : Math.min(avail, opts.width ?? 760));
-    height = preview ? 200 : (opts.height ?? 440);
-    frame = document.createElement('div');
-    frame.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;
-      border-radius:${preview ? 0 : 8}px;background:${opts.background ?? INK};flex:none`;
-    box.append(frame);
+    ({ root: frame, width, height } = createScene(el, { preview, width: opts.width ?? 760, height: opts.height ?? 440 }));
+    frame.style.background = opts.background ?? INK;
   }
   const canvas = document.createElement('canvas');
   // Paper reads the CSS size first, then these attributes, and sets the pixel ratio itself.
@@ -102,20 +94,12 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   canvas.style.cssText = `display:block;width:${width}px;height:${height}px;touch-action:none`;
   frame.append(canvas);
 
-  if (!fill && !preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:680px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!fill && !preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:760px';
-    box.append(bar);
-  }
+  // A showcase has no hint and no bar.
+  const chrome = fill ? null : createChrome(el, frame, { preview, hint: opts.hint });
+  const box = chrome?.box ?? frame;
+  const bar = chrome?.bar ?? null;
 
+  // The live scopes, oldest first: activated and resized. `owned` below frees them.
   const scopes: paper.PaperScope[] = [];
   const life = createLifecycle({
     label: 'paper',
@@ -124,9 +108,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       console.error(what === 'script' ? 'paper card script failed' : 'paper stage cleanup failed', err),
   });
   // Registered first, so it runs last: the example's own cleanups, then the scopes, then the box.
-  life.onDispose(() => {
+  const owned = createOwnership<paper.PaperScope>(life, freeScope, () => {
     fill?.release();
-    for (const scope of scopes.splice(0)) freeScope(scope);
+    scopes.length = 0;
     box.remove();
   });
   const activate = (): void => scopes[0]?.activate();
@@ -177,10 +161,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return life.disposed;
     },
     own(scope) {
-      if (life.disposed) {
-        queueMicrotask(() => freeScope(scope));
-        return scope;
-      }
+      owned.own(scope);
+      if (life.disposed) return scope;
       scopes.push(scope);
       fit(scope.view);
       scope.activate();
@@ -230,10 +212,6 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
 
 /** Stops a scope's frames and tools, removes its views' DOM listeners, then its projects. */
 function freeScope(scope: paper.PaperScope): void {
-  try {
-    for (const project of [...scope.projects]) project.view?.remove();
-    scope.remove();
-  } catch (err) {
-    console.error('paper scope cleanup failed', err);
-  }
+  for (const project of [...scope.projects]) project.view?.remove();
+  scope.remove();
 }

@@ -65,7 +65,7 @@ export default definePackage({
     join(dir, 'docs', 'MANIFEST.json'),
     `${JSON.stringify({ fetched: null, sources: [], files: {} }, null, 2)}\n`,
   );
-  writeFileSync(join(dir, 'shared', 'stage.ts'), starterStage(slug, npm));
+  writeFileSync(join(dir, 'shared', 'stage.ts'), starterStage(npm));
   writeFileSync(join(dir, 'shared', 'traps.md'), starterTraps(npm));
   writeFileSync(join(dir, 'comparisons', '.gitkeep'), '');
   writeFileSync(join(dir, 'examples', '.gitkeep'), '');

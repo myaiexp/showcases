@@ -4,6 +4,7 @@
 // effects as `stage.own(confetti(target, { canvas: stage.canvas, ... }))`, and returns
 // `stage.dispose`. Traps are in shared/traps.md.
 import type { Effect } from 'party-js';
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle, isStopped } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -70,17 +71,8 @@ export interface Stage {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
-  const avail = el.clientWidth || (preview ? 280 : 720);
-  const width = Math.floor(preview ? avail : Math.min(avail, opts.width ?? 720));
-  const height = preview ? 200 : (opts.height ?? 420);
-
-  const frame = document.createElement('div');
-  frame.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;flex:none;
-    border-radius:${preview ? 0 : 8}px;background:${opts.background ?? INK}`;
+  const { root: frame, width, height } = createScene(el, { preview, width: opts.width ?? 720, height: opts.height ?? 420 });
+  frame.style.background = opts.background ?? INK;
   const scene = document.createElement('div');
   scene.style.cssText = `position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
     justify-content:center;gap:12px;z-index:${opts.behind ? 2 : 1}`;
@@ -89,28 +81,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   canvas.style.cssText = `position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
     z-index:${opts.behind ? 1 : 2}`;
   frame.append(scene, canvas);
-  box.append(frame);
 
-  const caption = document.createElement('div');
-  caption.style.cssText = preview
-    ? 'position:absolute;left:6px;bottom:4px;z-index:3;font:11px/1.3 ui-monospace,monospace;color:var(--fg-2);pointer-events:none'
-    : 'font:12px/1.4 ui-monospace,monospace;color:var(--fg-2);text-align:center;max-width:720px;min-height:1.4em';
-  if (preview) frame.append(caption);
-  else box.append(caption);
-
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:720px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:760px';
-    box.append(bar);
-  }
+  const chrome = createChrome(el, frame, { preview, caption: 'readout', hint: opts.hint, maxWidth: 720 });
+  const { box, bar } = chrome;
+  const caption = chrome.caption!;
+  const captionColor = caption.style.color;
 
   const live = new Set<Effect>();
   const life = createLifecycle({
@@ -188,8 +163,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     },
     ghost: undefined as unknown as Ghost,
     say(text, tone = 'info') {
-      caption.textContent = text;
-      caption.style.color = tone === 'warn' ? 'var(--orange, #f0a040)' : 'var(--fg-2)';
+      chrome.say(text);
+      caption.style.color = tone === 'warn' ? 'var(--orange, #f0a040)' : captionColor;
     },
     every: life.every,
     after: life.after,

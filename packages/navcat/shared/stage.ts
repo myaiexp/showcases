@@ -7,16 +7,16 @@ import * as THREE from 'three';
 import type { Vec3 } from 'navcat';
 import type { DebugObject } from 'navcat/three';
 import type { MountContext } from '@/types.ts';
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
-import * as controls from '@/ui/controls.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { boundControls, type BoundControls } from '@/ui/bound-controls.ts';
 import { createOrbit, type Orbit } from './orbit.ts';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
 
 /** The scene background, around the light clay levels. */
 export const INK = 0x10141c;
-
-type Opts<O> = Omit<O, 'label' | 'signal'>;
 
 export interface StageOptions {
   /** Full-view canvas height in CSS px (default 440). Cards are always 200px. */
@@ -31,7 +31,7 @@ export interface StageOptions {
   hint?: string;
 }
 
-export interface Stage extends Lifecycle {
+export interface Stage extends Lifecycle, Omit<BoundControls, 'button'> {
   canvas: HTMLCanvasElement;
   renderer: THREE.WebGLRenderer;
   scene: THREE.Scene;
@@ -59,9 +59,6 @@ export interface Stage extends Lifecycle {
   /** Sets the caption line under the scene (inside the card, at its foot). */
   say(text: string): void;
   button(label: string, onClick: () => void): HTMLButtonElement | null;
-  slider(label: string, o: Opts<controls.SliderOptions>): controls.Control<number, HTMLInputElement> | null;
-  toggle(label: string, o: Opts<controls.ToggleOptions>): controls.Control<boolean, HTMLInputElement> | null;
-  select<T>(label: string, o: Opts<controls.SelectOptions<T>>): controls.Control<T, HTMLSelectElement> | null;
 }
 
 /** Frees the geometries and materials under `obj`. */
@@ -99,36 +96,12 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   const { preview } = ctx;
   const life = createLifecycle({ label: 'navcat', parent: ctx.signal });
 
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-  const frame = document.createElement('div');
-  frame.style.cssText = `position:relative;width:100%;height:${preview ? 200 : (opts.height ?? 440)}px;flex:none;
-    overflow:hidden;border-radius:${preview ? 0 : 8}px`;
-  box.append(frame);
+  const { root: frame } = createScene(el, { preview, height: opts.height ?? 440 });
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none';
   frame.append(canvas);
-
-  const caption = document.createElement('div');
-  caption.style.cssText = preview
-    ? 'position:absolute;left:6px;right:6px;bottom:4px;font:11px/1.3 ui-monospace,monospace;color:#e6e9ef;pointer-events:none;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'
-    : 'font:12px/1.4 ui-monospace,monospace;color:var(--fg-2);text-align:center;max-width:780px;min-height:1.4em;white-space:pre-wrap';
-  if (preview) frame.append(caption);
-  else box.append(caption);
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:780px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLDivElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:800px';
-    box.append(bar);
-  }
+  const { box, bar, say } = createChrome(el, frame, { preview, caption: 'readout', oneLine: true, hint: opts.hint });
+  const bound = boundControls(bar, life.signal);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !preview });
   renderer.setPixelRatio(preview ? 1 : Math.min(window.devicePixelRatio, 2));
@@ -160,20 +133,16 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   resize();
 
   // Registered first, so it runs last: owned things, then the scene, the renderer and the DOM.
-  const owned: { dispose(): void }[] = [];
-  life.onDispose(() => {
-    for (const thing of owned.splice(0).reverse()) {
-      try {
-        thing.dispose();
-      } catch (err) {
-        console.error('navcat: dispose failed', err);
-      }
-    }
-    free(scene);
-    renderer.dispose();
-    renderer.forceContextLoss();
-    box.remove();
-  });
+  const owned = createOwnership<{ dispose(): void }>(
+    life,
+    (thing) => thing.dispose(),
+    () => {
+      free(scene);
+      renderer.dispose();
+      renderer.forceContextLoss();
+      box.remove();
+    },
+  );
   life.signal.addEventListener('abort', () => {
     observer.disconnect();
     orbit.dispose();
@@ -202,6 +171,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
 
   const stage: Stage = {
     ...life,
+    ...bound,
     get disposed() {
       return life.disposed;
     },
@@ -220,7 +190,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     show(helper) {
       legible(helper.object);
       scene.add(helper.object);
-      owned.push(helper);
+      owned.own(helper);
       return helper;
     },
     drop(thing) {
@@ -231,16 +201,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         return;
       }
       thing.object.removeFromParent();
-      const i = owned.indexOf(thing);
-      if (i >= 0) owned.splice(i, 1);
+      owned.forget(thing);
       thing.dispose();
       free(thing.object); // what legible() swapped in
     },
-    own(thing) {
-      if (life.disposed) thing.dispose();
-      else owned.push(thing);
-      return thing;
-    },
+    own: owned.own,
     tick(fn) {
       ticks.push(fn);
     },
@@ -272,13 +237,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         { signal },
       );
     },
-    say(text) {
-      caption.textContent = text;
-    },
-    button: (label, onClick) => (bar ? controls.button(bar, { label, onClick, signal }) : null),
-    slider: (label, o) => (bar ? controls.slider(bar, { ...o, label, signal }) : null),
-    toggle: (label, o) => (bar ? controls.toggle(bar, { ...o, label, signal }) : null),
-    select: (label, o) => (bar ? controls.select(bar, { ...o, label, signal }) : null),
+    say,
+    button: (label, onClick) => bound.button(label, { onClick }),
   };
   return stage;
 }

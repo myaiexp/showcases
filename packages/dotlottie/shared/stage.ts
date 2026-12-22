@@ -3,7 +3,9 @@
 // Every example: `const stage = createStage(el, ctx)`, then its own
 // `const dotLottie = stage.own(new DotLottie({ canvas: stage.canvas, data, ... }))`, then the
 // library calls it is about, then `return stage.dispose`. Traps are in shared/traps.md.
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost, type GhostTarget } from './ghost.ts';
 import './setup.ts';
@@ -62,16 +64,10 @@ export interface Stage {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
-  const avail = el.clientWidth || (preview ? 280 : 560);
-  const width = Math.floor(preview ? avail : Math.min(avail, opts.width ?? 560));
-  const height = preview ? 200 : (opts.height ?? 420);
-  const frame = document.createElement('div');
-  frame.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;display:flex;
-    gap:${preview ? 4 : 10}px;border-radius:${preview ? 0 : 8}px;background:${opts.background ?? INK};flex:none`;
+  const { root: frame, width, height } = createScene(el, { preview, width: opts.width ?? 560, height: opts.height ?? 420 });
+  frame.style.display = 'flex';
+  frame.style.gap = `${preview ? 4 : 10}px`;
+  frame.style.background = opts.background ?? INK;
   const count = Math.max(1, opts.canvases ?? 1);
   const canvases: HTMLCanvasElement[] = [];
   for (let i = 0; i < count; i++) {
@@ -81,23 +77,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     frame.append(canvas);
     canvases.push(canvas);
   }
-  box.append(frame);
+  const { box, bar } = createChrome(el, frame, { preview, hint: opts.hint });
 
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:680px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:760px';
-    box.append(bar);
-  }
-
-  const players: Owned[] = [];
   const life = createLifecycle({
     label: 'dotlottie',
     parent: ctx.signal,
@@ -105,10 +86,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       console.error(what === 'script' ? 'dotlottie card script failed' : 'dotlottie stage cleanup failed', err),
   });
   // Registered first, so it runs last: the example's own cleanups, then the players, then the box.
-  life.onDispose(() => {
-    for (const player of players.splice(0)) free(player);
-    box.remove();
-  });
+  const players = createOwnership<Owned>(life, free, () => box.remove());
 
   const stage: Stage = {
     canvas: canvases[0]!,
@@ -122,11 +100,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     get disposed() {
       return life.disposed;
     },
-    own(player) {
-      players.push(player);
-      if (life.disposed) queueMicrotask(() => free(player));
-      return player;
-    },
+    own: players.own,
     ghost(target, canvas = canvases[0]!) {
       return createGhost(target, canvas, frame, () => !life.disposed, stage.onDispose);
     },

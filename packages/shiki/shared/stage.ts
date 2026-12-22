@@ -3,13 +3,11 @@
 import DOMPurify from 'dompurify';
 import type { MountContext } from '@/types.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
-import * as controls from '@/ui/controls.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { boundControls, type BoundControls } from '@/ui/bound-controls.ts';
 import './shiki.css';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
-
-type Omitted = 'label' | 'signal';
-type Opts<O> = Omit<O, Omitted>;
 
 /** Anything with a destroy() or a dispose(): highlighters, editors, renderers. */
 export type Ownable = { destroy(): void } | { dispose(): void };
@@ -21,7 +19,7 @@ export interface StageOptions {
   hint?: string;
 }
 
-export interface Stage extends Lifecycle {
+export interface Stage extends Lifecycle, BoundControls {
   // `every` is the lifecycle's, except that it stops calling back once the reader has used a
   // control in the bar (see createStage).
   /** The scene box: examples append their panes here. */
@@ -40,11 +38,6 @@ export interface Stage extends Lifecycle {
    * highlights; this still parses through DOMPurify, so no string reaches innerHTML.
    */
   show(target: HTMLElement, html: string): void;
-  button(label: string, o: Opts<controls.ButtonOptions>): HTMLButtonElement | null;
-  slider(label: string, o: Opts<controls.SliderOptions>): controls.Control<number, HTMLInputElement> | null;
-  toggle(label: string, o: Opts<controls.ToggleOptions>): controls.Control<boolean, HTMLInputElement> | null;
-  select<T>(label: string, o: Opts<controls.SelectOptions<T>>): controls.Control<T, HTMLSelectElement> | null;
-  text(label: string, o: Opts<controls.TextOptions>): controls.Control<string, HTMLInputElement> | null;
 }
 
 /** Parses Shiki's HTML into nodes, keeping its inline styles, classes and data attributes. */
@@ -72,13 +65,12 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   wrap.append(...(bar ? [bar] : []), root, caption);
   el.append(wrap);
 
-  // Registered first, so it runs last: owned things go after every other cleanup.
-  const owned: Ownable[] = [];
-  const free = (thing: Ownable) => ('dispose' in thing ? thing.dispose() : thing.destroy());
-  life.onDispose(() => {
-    for (const thing of owned.reverse()) free(thing);
-    wrap.remove();
-  });
+  // Created before any other onDispose, so owned things go after every other cleanup.
+  const owned = createOwnership<Ownable>(
+    life,
+    (thing) => ('dispose' in thing ? thing.dispose() : thing.destroy()),
+    () => wrap.remove(),
+  );
   const signal = life.signal;
 
   // Full views auto-cycle through samples with `every`. Once the reader uses a control the
@@ -96,17 +88,14 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     get disposed() {
       return life.disposed;
     },
+    ...boundControls(bar, life.signal),
     every: (ms, fn) => life.every(ms, (i) => {
       if (!tookOver) fn(i);
     }),
     root,
     bar,
     preview: ctx.preview,
-    own(thing) {
-      if (life.disposed) free(thing);
-      else owned.push(thing);
-      return thing;
-    },
+    own: owned.own,
     say(text) {
       caption.textContent = text;
     },
@@ -119,10 +108,5 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     show(target, html) {
       target.replaceChildren(htmlToFragment(html));
     },
-    button: (label, o) => (bar ? controls.button(bar, { ...o, label, signal }) : null),
-    slider: (label, o) => (bar ? controls.slider(bar, { ...o, label, signal }) : null),
-    toggle: (label, o) => (bar ? controls.toggle(bar, { ...o, label, signal }) : null),
-    select: (label, o) => (bar ? controls.select(bar, { ...o, label, signal }) : null),
-    text: (label, o) => (bar ? controls.text(bar, { ...o, label, signal }) : null),
   };
 }

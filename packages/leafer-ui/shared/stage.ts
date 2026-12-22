@@ -1,7 +1,10 @@
 // Leafer UI stage: panes on paper, engines freed on unmount, fake pointer
 //
 // Traps are listed in ./traps.md (add to it).
+import { createChrome } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { createPaneRow } from '@/stage/pane-row.ts';
 import type { MountContext } from '@/types.ts';
 import type { ILeaferBase } from 'leafer-ui';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -66,57 +69,20 @@ export { STOPPED } from '@/stage/lifecycle.ts';
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
-  const row = document.createElement('div');
-  row.style.cssText = 'display:flex;justify-content:center;align-items:flex-start;gap:12px;width:100%';
-  box.append(row);
-
-  const captions = opts.panes ?? [null];
-  const n = captions.length;
-  const avail = el.clientWidth || (preview ? 280 : 760);
-  const capH = captions[0] === null ? 0 : preview ? 16 : 22;
-  const height = Math.floor((preview ? 200 : (opts.height ?? 420)) - capH);
-  const width = Math.floor(Math.min(preview ? avail : (opts.width ?? 860), (avail - 12 * (n - 1)) / n));
-  const paper = opts.paper ?? PAPER;
-
-  const panes: Pane[] = captions.map((text) => {
-    const cell = document.createElement('div');
-    cell.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
-    const view = document.createElement('div');
-    view.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;
-      border-radius:6px;background:${paper}`;
-    cell.append(view);
-    let caption: HTMLDivElement | null = null;
-    if (text !== null) {
-      caption = document.createElement('div');
-      caption.style.cssText = `font:${preview ? 11 : 13}px/1.3 ui-monospace,monospace;color:var(--fg-2);
-        text-align:center;max-width:${width}px;overflow-wrap:anywhere`;
-      caption.textContent = text;
-      cell.append(caption);
-    }
-    row.append(cell);
-    return { view, width, height, caption };
+  const { row, panes: cells } = createPaneRow(el, {
+    preview,
+    captions: opts.panes,
+    height: opts.height ?? 420,
+    paneWidth: opts.width ?? 860,
   });
+  const paper = opts.paper ?? PAPER;
+  const panes: Pane[] = cells.map(({ box, width, height, caption }) => {
+    box.style.background = paper;
+    return { view: box, width, height, caption };
+  });
+  const { box, bar } = createChrome(el, row, { preview, hint: opts.hint });
 
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:680px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:760px';
-    box.append(bar);
-  }
-
-  const owned = new Map<Engine, () => void>();
-  const paneOf = new Map<Engine, Pane>();
+  const paneOf = new WeakMap<Engine, Pane>();
   const ghosts: Ghost[] = [];
   const life = createLifecycle({
     label: 'leafer-ui',
@@ -129,12 +95,12 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   });
   // Ghosts go first, before the example's own cleanups: the abort event fires ahead of every onDispose.
   life.signal.addEventListener('abort', () => ghosts.forEach((g) => g.dispose()), { once: true });
-  // Registered first, so it runs last: engines are freed after the example's cleanups, then the box goes.
-  life.onDispose(() => {
-    for (const free of owned.values()) free();
-    owned.clear();
-    box.remove();
-  });
+  // Created first, so it runs last: the example's own cleanups, then the engines, then the box.
+  const owned = createOwnership<Engine>(
+    life,
+    (engine) => freeEngine(engine, paneOf.get(engine)!),
+    () => box.remove(),
+  );
 
   const stage: Stage = {
     ...panes[0]!,
@@ -150,15 +116,10 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       // Every engine hears keys on the whole document (the editor moves its selection on arrow
       // keys), so a card would react to the reader's typing. Cards send keys through the ghost.
       if (preview && engine.interaction) engine.interaction.config.keyEvent = false;
-      // A mount that awaited can get here after unmount: free it at once.
-      if (life.disposed) queueMicrotask(() => freeEngine(engine, pane));
-      else owned.set(engine, () => freeEngine(engine, pane));
-      return engine;
+      return owned.own(engine);
     },
     release(engine) {
-      const free = owned.get(engine);
-      owned.delete(engine);
-      free?.();
+      owned.release(engine);
     },
     ghost(engine, pane) {
       const g = createGhost(engine, pane ?? paneOf.get(engine) ?? panes[0]!, () => !life.disposed && owned.has(engine));

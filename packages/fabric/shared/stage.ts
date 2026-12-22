@@ -50,7 +50,10 @@
 //   { offset, color } (fade with rgba). Coords and transforms pivot at the object's top left.
 // - Shadow.affectStroke defaults to false; use one new Shadow per object.
 import { Canvas, StaticCanvas } from 'fabric';
+import { createChrome } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { createPaneRow } from '@/stage/pane-row.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 
@@ -114,72 +117,34 @@ export interface Stage extends Pane {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-  const row = document.createElement('div');
-  row.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;width:100%';
-  box.append(row);
-
-  const captions = opts.panes ?? [null];
-  const n = captions.length;
-  const avail = el.clientWidth || (preview ? 280 : 760);
-  const capH = captions[0] === null ? 0 : preview ? 16 : 22;
-  const height = Math.floor((preview ? 200 : (opts.height ?? 420)) - capH);
-  const cap = preview ? avail : Math.min(avail, opts.width ?? 760);
-  const width = Math.floor((cap - 12 * (n - 1)) / n);
+  const { row, panes: cells } = createPaneRow(el, {
+    preview,
+    captions: opts.panes,
+    height: opts.height ?? 420,
+    width: opts.width ?? 760,
+  });
+  row.style.flexWrap = 'wrap';
   const paper = opts.paper ?? PAPER;
-
-  const panes: Pane[] = captions.map((text) => {
-    const cell = document.createElement('div');
-    cell.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
-    const frame = document.createElement('div');
-    frame.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;
-      border-radius:6px;background:${paper}`;
+  const panes: Pane[] = cells.map(({ box: frame, width, height, caption }) => {
+    frame.style.background = paper;
     const canvasEl = document.createElement('canvas');
     canvasEl.width = width;
     canvasEl.height = height;
     frame.append(canvasEl);
-    cell.append(frame);
-    let caption: HTMLDivElement | null = null;
-    if (text !== null) {
-      caption = document.createElement('div');
-      caption.style.cssText = `font:${preview ? 11 : 13}px/1.3 ui-monospace,monospace;color:var(--fg-2);
-        text-align:center;max-width:${width}px;overflow-wrap:anywhere`;
-      caption.textContent = text;
-      cell.append(caption);
-    }
-    row.append(cell);
     return { el: canvasEl, frame, width, height, caption };
   });
+  const { width, height } = panes[0]!;
+  const { box, bar } = createChrome(el, row, { preview, hint: opts.hint });
 
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:680px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:760px';
-    box.append(bar);
-  }
-
-  const owned = new Map<AnyCanvas, Pane>();
+  const paneOf = new WeakMap<AnyCanvas, Pane>();
   const life = createLifecycle({
     label: 'fabric',
     parent: ctx.signal,
     onError: (err, what) =>
       console.error(what === 'script' ? 'fabric card script failed' : 'fabric stage cleanup failed', err),
   });
-  // Registered first, so it runs last: the example's own cleanups, then the canvases, then the box.
-  life.onDispose(() => {
-    for (const canvas of owned.keys()) freeCanvas(canvas);
-    owned.clear();
-    box.remove();
-  });
+  // Created first, so it runs last: the example's own cleanups, then the canvases, then the box.
+  const owned = createOwnership<AnyCanvas>(life, freeCanvas, () => box.remove());
 
   const stage: Stage = {
     ...panes[0]!,
@@ -197,13 +162,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         const z = Math.min(pane.width / sw, pane.height / sh);
         canvas.setViewportTransform([z, 0, 0, z, (pane.width - sw * z) / 2, (pane.height - sh * z) / 2]);
       }
-      // A mount that awaited can get here after unmount: free it at once.
-      if (life.disposed) queueMicrotask(() => freeCanvas(canvas));
-      else owned.set(canvas, pane);
-      return canvas;
+      paneOf.set(canvas, pane);
+      return owned.own(canvas);
     },
     ghost(canvas) {
-      const pane = owned.get(canvas) ?? panes[0]!;
+      const pane = paneOf.get(canvas) ?? panes[0]!;
       return createGhost(canvas, pane.frame, () => !life.disposed && !canvas.disposed);
     },
     loop(frame) {

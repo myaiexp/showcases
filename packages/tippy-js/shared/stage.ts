@@ -43,7 +43,9 @@
 //   demonstrates delay hovers with the ghost instead of calling show().
 // - Destroy instances before their reference elements leave the page: `stage.own(...)`
 //   destroys everything it holds, in reverse order, before the scene is removed.
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
 import type { MountContext } from '@/types.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 
@@ -87,50 +89,37 @@ export { STOPPED } from '@/stage/lifecycle.ts';
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const outer = document.createElement('div');
-  outer.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(outer);
+  const { root } = createScene(el, { preview, height: opts.height ?? 320 });
+  root.className = 'scene';
+  // The examples' style.css pads and rounds `.scene`: padding adds to the height, and an inline
+  // radius would override theirs.
+  root.style.boxSizing = 'content-box';
+  root.style.borderRadius = '';
+  const { box, bar } = createChrome(el, root, { preview, hint: opts.hint, maxWidth: 640 });
   // The ghost's events bubble like real ones, but must stop here. A gallery card is an
   // <a>, and a click inside a link follows it even when propagation stops, so in a link
   // the ghost's click is also cancelled (a ghost click therefore never ticks a checkbox).
-  const inLink = outer.closest('a') !== null;
+  const inLink = box.closest('a') !== null;
   for (const type of ['click', 'contextmenu', 'mouseover', 'mouseout', 'focusin', 'focusout', 'input']) {
-    outer.addEventListener(type, (e) => {
+    box.addEventListener(type, (e) => {
       if (e.isTrusted) return;
       e.stopPropagation();
       if (type === 'click' && inLink) e.preventDefault();
     });
   }
 
-  const root = document.createElement('div');
-  root.className = 'scene';
-  root.style.cssText = `position:relative;width:100%;height:${preview ? 200 : (opts.height ?? 320)}px;overflow:hidden`;
-  outer.append(root);
-
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3)';
-    hint.textContent = opts.hint;
-    outer.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:640px';
-    outer.append(bar);
-  }
-
-  const owned: Destroyable[] = [];
   let ghost: Ghost | null = null;
   const life = createLifecycle({ label: 'tippy-js', parent: ctx.signal });
   // Registered first, so it runs last: the example's cleanups, then the owned tips (newest
   // first, while their reference elements are still on the page), then the pointer and scene.
-  life.onDispose(() => {
-    for (const item of owned.splice(0).reverse()) item.destroy();
-    ghost?.remove();
-    outer.remove();
-  });
+  const owned = createOwnership<Destroyable>(
+    life,
+    (item) => item.destroy(),
+    () => {
+      ghost?.remove();
+      box.remove();
+    },
+  );
 
   const stage: Stage = {
     root,
@@ -141,8 +130,8 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       return ghost;
     },
     own(item) {
-      if (Array.isArray(item)) owned.push(...(item as readonly Destroyable[]));
-      else owned.push(item as Destroyable);
+      if (Array.isArray(item)) for (const one of item as readonly Destroyable[]) owned.own(one);
+      else owned.own(item as Destroyable);
       return item;
     },
     signal: life.signal,
