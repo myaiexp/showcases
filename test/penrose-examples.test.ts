@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // Mounts every Penrose example and solves every trio it shows, so a Penrose slip fails here
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Cleanup, Mount } from '../src/types.ts';
@@ -10,7 +10,8 @@ import type { Cleanup, Mount } from '../src/types.ts';
  * time), and the page-wide solver for one that optimizes to convergence in one go. Each
  * trio is compiled, solved and rendered through the real layout code; a failure is kept
  * with the trio it came from. A program holding the comment "(deliberate error)" is
- * allowed to fail, and must.
+ * allowed to fail, and must. Penrose itself is wrapped to count its calls, so an example
+ * that solves nothing fails too, whichever of these it was meant to go through.
  */
 interface Failure {
   message: string;
@@ -18,7 +19,14 @@ interface Failure {
 }
 const failures: Failure[] = [];
 const slow: string[] = [];
-let runs = 0;
+/** Calls since the example mounted, by the layer they went through. */
+const calls = { playground: 0, layout: 0, core: 0 };
+/** Work the example started, awaited or not; settle() waits for all of it. */
+const pending: Promise<unknown>[] = [];
+const track = <T>(work: Promise<T>): Promise<T> => {
+  pending.push(work);
+  return work;
+};
 let deliberateFailed = false;
 const DELIBERATE = '(deliberate error)';
 /** A trio holding this comment may lay out shapes off canvas or with negative sizes. */
@@ -27,6 +35,31 @@ const DEGENERATE_OK = '(degenerate on purpose)';
 let lastTrio = '';
 /** A solve slower than this in Node would stall a card. */
 const SLOW_MS = 6000;
+
+const STARTS_WORK = new Set(['compile', 'diagram', 'problem']);
+
+/**
+ * `core` with the calls that start real work counted and tracked. Every export is read through a
+ * getter, because the bundle's are still undefined when its import resolves and fill in later.
+ */
+function counted<M extends object>(core: M): M {
+  const wrapped = {};
+  for (const name of Object.keys(core)) {
+    const get = (): unknown => {
+      const real: unknown = core[name as keyof M];
+      if (!STARTS_WORK.has(name) || typeof real !== 'function') return real;
+      return (...args: unknown[]) => {
+        calls.core++;
+        return track(real(...args) as Promise<unknown>);
+      };
+    };
+    Object.defineProperty(wrapped, name, { get, enumerable: true });
+  }
+  return wrapped as M;
+}
+
+vi.mock('@penrose/core', async (importActual) => counted(await importActual<typeof import('@penrose/core')>()));
+vi.mock('@penrose/core/bundle', async (importActual) => counted(await importActual<typeof import('@penrose/core/bundle')>()));
 
 vi.mock('../packages/penrose/shared/solver.ts', async () => {
   const core = await import('@penrose/core');
@@ -68,15 +101,20 @@ vi.mock('../packages/penrose/shared/layout.ts', async (importActual) => {
           hooks.onError?.(err);
         },
       });
-      const run = layout.run.bind(layout);
-      layout.run = async (trio) => {
-        runs++;
+      const { run, resample, replay } = layout;
+      const solveTrio = async (trio: Parameters<typeof run>[0]): Promise<void> => {
         last = lastTrio = `${trio.domain}\n---\n${trio.substance}\n---\n${trio.style}`;
         errored = false;
         await run(trio);
         // A trio marked as a deliberate error must not compile and solve cleanly.
         if (last.includes(DELIBERATE) && !errored) failures.push({ message: 'the deliberate error solved fine', trio: last });
       };
+      layout.run = (trio) => {
+        calls.layout++;
+        return track(solveTrio(trio));
+      };
+      layout.resample = (variation) => track(resample(variation));
+      layout.replay = () => track(replay());
       return layout;
     },
   };
@@ -88,11 +126,12 @@ vi.mock('../packages/penrose/shared/playground.ts', async (importActual) => {
   return {
     ...real,
     playground(stage: Parameters<typeof real.playground>[0], opts: Parameters<typeof real.playground>[1]) {
+      calls.playground++;
       const layout = createLayout(stage, opts);
       const variants: readonly import('../packages/penrose/shared/playground.ts').Variant[] = opts.variants?.length
         ? opts.variants
         : [{ label: '' }];
-      pending.push(
+      void track(
         (async () => {
           for (const v of [...variants.slice(1), variants[0]!]) {
             await layout.run(real.trioOf(opts, v));
@@ -105,7 +144,6 @@ vi.mock('../packages/penrose/shared/playground.ts', async (importActual) => {
     },
   };
 });
-const pending: Promise<unknown>[] = [];
 
 type Prop = { tag: string; contents: unknown };
 /**
@@ -195,6 +233,13 @@ const settle = async (): Promise<void> => {
   }
 };
 
+/** The layer an example's main.ts solves through, by what it imports: a mock that stops intercepting leaves its count at 0. */
+function layerOf(slug: string): keyof typeof calls {
+  const main = readFileSync(join(EXAMPLES, slug, 'main.ts'), 'utf8');
+  if (main.includes("from '../../shared/playground.ts'")) return 'playground';
+  return main.includes("from '../../shared/layout.ts'") ? 'layout' : 'core';
+}
+
 describe.each(slugs)('penrose/%s', (slug) => {
   afterAll(() => {
     document.body.replaceChildren();
@@ -205,6 +250,7 @@ describe.each(slugs)('penrose/%s', (slug) => {
     failures.length = 0;
     slow.length = 0;
     pending.length = 0;
+    Object.assign(calls, { playground: 0, layout: 0, core: 0 });
     deliberateFailed = false;
     const el = document.createElement('div');
     document.body.append(el);
@@ -215,13 +261,15 @@ describe.each(slugs)('penrose/%s', (slug) => {
     const bad = el.querySelector('[data-tone="bad"]')?.textContent ?? '';
     controller.abort();
     cleanup?.();
+    const layer = layerOf(slug);
+    expect(calls[layer], `the example solved nothing through ${layer}`).toBeGreaterThan(0);
+    expect(calls.core, 'the example never called Penrose').toBeGreaterThan(0);
     expect(failures.map((f) => `${f.message}\n${f.trio}`)).toEqual([]);
     expect(slow, `a solve took longer than ${SLOW_MS} ms`).toEqual([]);
     if (!deliberateFailed) expect(bad, 'the caption reports an error').toBe('');
   }, 60_000);
 });
 
-it('mounted Penrose examples', () => {
+it('found Penrose examples to mount', () => {
   expect(slugs.length).toBeGreaterThan(0);
-  expect(runs).toBeGreaterThanOrEqual(0);
 });
