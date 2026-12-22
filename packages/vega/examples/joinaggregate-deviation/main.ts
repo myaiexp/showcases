@@ -1,11 +1,12 @@
 // Joinaggregate: write group statistics back onto every row, then compare each row to its group
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const ops = ['mean', 'median', 'min', 'max', 'q1', 'q3'];
-const rand = rng(151);
+const rand = seeded(151);
 const teams = ['red', 'green', 'blue'];
 const rows = teams.flatMap((team, t) =>
   Array.from({ length: 7 }, (_, i) => ({ team, id: `${team[0]}${i + 1}`, score: Math.round(30 + t * 12 + rand() * 45) })),

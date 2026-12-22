@@ -1,5 +1,5 @@
 // Seeded data for the Extensions examples: OHLC candles, regression samples, storyline nodes, timeline events
-import { rng } from './components-data.ts';
+import { seededLcg } from '@/random.ts';
 
 export interface Candle {
   date: string;
@@ -12,7 +12,7 @@ export interface Candle {
 
 /** A random walk of daily candles; the date labels run 01-Nov, 02-Nov ... */
 export function candles(n = 24, seed = 5, start = 100): Candle[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   let last = start;
   return Array.from({ length: n }, (_, i) => {
     const open = last;
@@ -40,13 +40,13 @@ export function gaussian(r: () => number): number {
 
 /** `n` {value} rows around `mean`, for the histogram examples. */
 export function samples(n: number, mean = 5, sd = 3, seed = 9): { value: number }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: n }, () => ({ value: mean + gaussian(r) * sd }));
 }
 
 /** Noisy points along a curve: {x, y}. */
 export function noisyCurve(n = 50, seed = 4, fn: (x: number) => number = (x) => 8 + 0.5 * x + 0.04 * x * x): { x: number; y: number }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: n }, (_, i) => {
     const x = Math.round((i / (n - 1)) * 300) / 10;
     return { x, y: Math.round((fn(x) + gaussian(r) * 4) * 10) / 10 };

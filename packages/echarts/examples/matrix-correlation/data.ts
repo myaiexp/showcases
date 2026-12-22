@@ -1,12 +1,7 @@
 // Six generated daily series and their pairwise Pearson correlations
-const DAYS = 120;
+import { seededLcg } from '@/random.ts';
 
-function prng(seed: number): () => number {
-  return () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296 - 0.5;
-  };
-}
+const DAYS = 120;
 
 /** Variables grouped under two parent headers; the leaves are the matrix rows and columns. */
 export const GROUPS = [
@@ -17,7 +12,8 @@ export const LEAVES = GROUPS.flatMap((g) => g.children);
 
 /** Each variable mixes a few hidden drivers, so the correlations are not random noise. */
 export function series(seed: number): number[][] {
-  const r = prng(seed);
+  const rand = seededLcg(seed);
+  const r = (): number => rand() - 0.5;
   const temp: number[] = [];
   const rain: number[] = [];
   const wind: number[] = [];

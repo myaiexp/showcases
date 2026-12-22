@@ -1,9 +1,9 @@
 // customMark { type: 'group', children }: a card per cell, children positioned inside the group
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
 import { swatchGrid, type SwatchRow } from '../../shared/opt-swatch.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const NAMES = ['CPU', 'Memory', 'Disk', 'Network', 'GPU', 'Cache'];
 
@@ -12,7 +12,7 @@ interface Row extends SwatchRow {
 }
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(5);
+  const r = seededLcg(5);
   const rows = (): Row[] => NAMES.map((label, i) => ({ i, label, value: Math.round(10 + r() * 90) }));
   const initialRows = rows();
   const grid = swatchGrid<Row>(ctx, 3, initialRows.length);

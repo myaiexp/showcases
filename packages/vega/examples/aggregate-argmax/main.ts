@@ -1,14 +1,14 @@
 // Aggregate argmin and argmax ops return the whole data object that holds the extreme value
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const names = ['Ada', 'Bo', 'Cy', 'Di', 'Ed', 'Fay', 'Gus', 'Hal', 'Ivy', 'Jo', 'Kit', 'Lu'];
 const teams = ['red', 'green', 'blue'];
 const make = (n: number): object[] => {
-  const rand = rng(40 + n);
+  const rand = seeded(40 + n);
   return names.map((name, i) => ({ name, team: teams[i % 3], points: Math.round(5 + rand() * 90) }));
 };
 

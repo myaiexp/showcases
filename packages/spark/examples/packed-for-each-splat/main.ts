@@ -2,15 +2,15 @@
 import * as THREE from 'three';
 import { PackedSplats, SplatMesh } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, overlay, select } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 const height = (x: number, z: number): number => 0.45 * Math.sin(x * 1.8) * Math.cos(z * 1.5) + 0.12 * Math.sin(x * 4 + z * 3);
 
 /** Discs lying on the surface, each rotated so its thin axis (local y) is the surface normal; plain grey. */
 function pushHill(splats: PackedSplats, count: number): void {
-  const rand = rng(21);
+  const rand = seeded(21);
   const e = 0.01;
   const centre = new THREE.Vector3();
   const scales = new THREE.Vector3(0.05, 0.004, 0.05);

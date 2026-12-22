@@ -1,11 +1,12 @@
 // Regression methods: six parametric fits of the same points, each drawn over its own extent
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, normals, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle, normals } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const methods = ['linear', 'log', 'exp', 'pow', 'quad', 'poly'];
-const gauss = normals(rng(231));
+const gauss = normals(seeded(231));
 // Positive, growing, mildly curved data: every method can be fitted.
 const points = Array.from({ length: 36 }, (_, i) => {
   const x = 1 + (i / 35) * 9;

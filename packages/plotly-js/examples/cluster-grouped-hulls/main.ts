@@ -2,12 +2,13 @@
 import Plotly from 'plotly.js';
 import type { Data } from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { csv, unpackNum } from '../../shared/data.ts';
 import { slider } from '../../shared/controls.ts';
 import { restyle } from '../../shared/basic-util.ts';
 import { margin3d, orbit } from '../../shared/scene3d.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 
 const COLORS = ['#60a5fa', '#f59e0b', '#34d399'];
 
@@ -16,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   if (ctx.signal.aborted) return () => {};
   const stage = createStage(el, ctx, { height: 520 });
   // The CSV is two-dimensional; the third coordinate is seeded noise around a height per cluster.
-  const noise = gauss(rng(21));
+  const noise = gauss(seeded(21));
   const data: Data[] = [];
   [0, 1, 2].forEach((c) => {
     const x = unpackNum(rows, `x${c}`);

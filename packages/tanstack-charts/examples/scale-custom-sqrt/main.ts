@@ -3,11 +3,11 @@ import { defineChart, dot, mountChart } from '@tanstack/charts';
 import type { ChartScale, ResolvedScale } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(5);
+const random = seeded(5);
 const rows = Array.from({ length: 36 }, (_, i) => ({ id: `p${i}`, x: Math.round(random() * 100), y: Math.round(random() ** 3 * 1000) }));
 
 /** Maps values from 0 to the data maximum through sqrt, so small values get more room. */

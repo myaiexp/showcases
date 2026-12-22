@@ -4,7 +4,7 @@ import { api } from '../../shared/vega-api.ts';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
 import { slider } from '../../shared/controls.ts';
-import { labelMark, linspace, seeded } from '../../shared/stats-kit.ts';
+import { labelMark, linspace, withSeededRandom } from '../../shared/stats-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
     const curve = linspace(-6, 8, 160).map((x) => ({ x, d: api.densityNormal(x, mean, sd), c: api.cumulativeNormal(x, mean, sd) }));
     const band = curve.filter((r) => r.x >= q025 && r.x <= q975);
     // Five seeded draws from sampleNormal sit on the axis.
-    const dots = seeded(3, () => Array.from({ length: 12 }, () => ({ x: api.sampleNormal(mean, sd) })));
+    const dots = withSeededRandom(3, () => Array.from({ length: 12 }, () => ({ x: api.sampleNormal(mean, sd) })));
     return {
       curve,
       band,

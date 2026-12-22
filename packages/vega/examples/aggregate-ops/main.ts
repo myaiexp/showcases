@@ -1,12 +1,13 @@
 // Aggregate fields, ops and as: the same field summarised by a switchable operation
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, normals, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle, normals } from '../../shared/cards.ts';
 import { rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const ops = ['min', 'q1', 'median', 'mean', 'q3', 'max', 'stdev', 'distinct', 'sum'];
-const rand = rng(5);
+const rand = seeded(5);
 const gauss = normals(rand);
 const samples = ['north', 'south', 'east', 'west'].flatMap((site, i) =>
   Array.from({ length: 24 }, () => ({ site, reading: Math.round(40 + i * 8 + gauss() * 12) })),

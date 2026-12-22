@@ -1,7 +1,8 @@
 // Correlation heatmap: common chart, heatmap series, a linear color scale and a color legend
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { correlations, seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { correlations } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const NAMES = ['Debt ratio', 'Equity', 'Capital', 'Turnover', 'Margin', 'Growth'];

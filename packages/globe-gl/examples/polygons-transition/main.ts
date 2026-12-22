@@ -1,8 +1,8 @@
 // Polygons: polygonsTransitionDuration animates altitude as countries rise, fall
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 import { countries, type Country } from '../../shared/world.ts';
@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   let heights: number[] = [];
   let round = 0;
   const reroll = (): void => {
-    const rand = rng(100 + round++);
+    const rand = seeded(100 + round++);
     heights = countries.map(() => 0.01 + rand() ** 2 * 0.22);
     // Set the accessor again so the layer reads the new heights.
     globe.polygonAltitude((d) => heights[(d as Country).properties.index]!);

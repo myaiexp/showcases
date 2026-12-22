@@ -1,9 +1,9 @@
 // Spike lines on a 3D hover: colour, thickness and whether they reach the walls
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select, slider, toggle } from '../../shared/controls.ts';
 import { randoms } from '../../shared/fund-util.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const COLORS = ['#1fe5bd', '#f59e0b', '#f472b6', '#ffffff'] as const;
@@ -11,7 +11,7 @@ const AXES = ['x', 'y', 'z'] as const;
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(89);
+  const r = seeded(89);
   await Plotly.newPlot(
     stage.div,
     [{ type: 'scatter3d', mode: 'markers', opacity: 0.6, marker: { size: 4, color: '#60a5fa' }, x: randoms(r, 50, -75), y: randoms(r, 50, -75), z: randoms(r, 50, -75) }],

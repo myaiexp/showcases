@@ -1,10 +1,10 @@
 // Parallel coordinates with ten axes where axisExpandable fans out a few of them: axisExpandCenter, axisExpandCount, axisExpandWidth
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, slider, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/scatter-data.ts';
 
 const SUBJECTS = ['Maths', 'Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Art', 'Music', 'Sport', 'Language'];
-const r = rng(9);
+const r = seededLcg(9);
 // 60 students; science marks move together, so the lines form visible bundles.
 const students = Array.from({ length: 60 }, () => {
   const sci = 30 + r() * 65;

@@ -2,8 +2,9 @@
 // (The bin transform is registered by the histogram chart but missing from the BuildInTransformOptions types, hence the cast.)
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
-import { sample, seeded } from '../../shared/cartesian-data.ts';
+import { sample } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const raw = sample(seeded(8), 300, 5, 3).map((value) => ({ value }));

@@ -2,7 +2,7 @@
 //
 // Levels are sample data: each example hands their meshes to getPositionsAndIndices itself.
 import * as THREE from 'three';
-import { mulberry32 } from './random.ts';
+import { seeded } from '@/random.ts';
 
 export const FLOOR = 0xd9d2c3;
 export const WALL = 0xb3a993;
@@ -97,7 +97,7 @@ export function courtyard(): Level {
 
 /** A 24×24 open plaza with scattered pillars and benches, for crowds. */
 export function plaza(seed = 7): Level {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const meshes = [slab(24, 24)];
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2 + rand() * 0.3;
@@ -111,7 +111,7 @@ export function plaza(seed = 7): Level {
 
 /** An `n`×`n` cell maze on a floor of `n * cell` units, carved by a seeded depth-first search. */
 export function maze(n = 8, cell = 2.4, seed = 3): Level {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const size = n * cell;
   const half = size / 2;
   // walls[r][c] = [east, south] wall present

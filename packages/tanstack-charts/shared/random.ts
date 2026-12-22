@@ -1,7 +1,6 @@
-// Seeded random numbers, so generated sample data is the same on every visit
-export { seeded as rng } from '@/random.ts';
+// Normal draws, random walks and day lists for generated sample data
 
-/** Normally distributed numbers (Box–Muller) from a seeded generator. */
+/** Normally distributed numbers (Box–Muller) from a uniform generator. */
 export function normal(random: () => number, mean = 0, sd = 1): () => number {
   return () => {
     const u = 1 - random();

@@ -1,15 +1,12 @@
 // A third data dimension mapped to color and size by a continuous or piecewise visualMap
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, every } from '../../shared/chart.ts';
 
 // Seeded PRNG for a stable cloud of [x, y, value] points.
 function points(seed: number, n: number): number[][] {
-  let s = seed;
-  const next = (): number => {
-    s = (s * 1664525 + 1013904223) % 4294967296;
-    return s / 4294967296;
-  };
+  const next = seededLcg(seed);
   return Array.from({ length: n }, () => [Math.round(next() * 100), Math.round(next() * 100), Math.round(next() * 100)]);
 }
 

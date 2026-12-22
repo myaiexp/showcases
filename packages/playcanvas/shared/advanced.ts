@@ -4,8 +4,6 @@ import type { MountContext } from '@/types.ts';
 import { colorMaterial } from './graphics-basics.ts';
 import { createShaderScene, type ShaderScene, type ShaderSceneOptions } from './shaders.ts';
 
-export { seeded as rng } from '@/random.ts';
-
 /** A shader scene (camera on an orbit, shadow-casting sun, soft ambient) with an optional floor entity. */
 export async function createAdvScene(
   el: HTMLElement,

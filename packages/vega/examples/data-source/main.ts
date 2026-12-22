@@ -2,7 +2,7 @@
 import * as vega from "vega";
 import type { Spec } from "vega";
 import type { Mount } from "@/types.ts";
-import { rng } from "../../shared/cards.ts";
+import { seeded } from "@/random.ts";
 import { createStage } from "../../shared/stage.ts";
 
 const mount: Mount = async (el, ctx) => {
@@ -65,7 +65,7 @@ const mount: Mount = async (el, ctx) => {
   const view = await stage.render(spec);
   // Cards add a value to either source every step; "both" and "large" follow without being told.
   if (stage.preview) {
-    const rand = rng(11);
+    const rand = seeded(11);
     stage.every(700, (i) => {
       const target = i % 2 ? "left" : "right";
       const cs = vega.changeset().insert([{ v: Math.round(rand() * 100) }]);

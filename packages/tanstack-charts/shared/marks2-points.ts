@@ -1,5 +1,6 @@
 // Seeded car and penguin style point clouds for the spatial mark examples
-import { normal, rng } from './random.ts';
+import { seeded } from '@/random.ts';
+import { normal } from './random.ts';
 
 export interface Car {
   id: number;
@@ -10,7 +11,7 @@ export interface Car {
 
 /** `n` cars: heavier cars with more cylinders get fewer miles per gallon. */
 export function cars(n = 120, seed = 5): Car[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const noise = normal(random, 0, 2.2);
   const rows: Car[] = [];
   for (let id = 0; id < n; id++) {
@@ -39,7 +40,7 @@ const centers = {
 
 /** `n` penguins per species around three bill-size centers. */
 export function penguins(n = 60, seed = 11): Penguin[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const length = normal(random, 0, 2.6);
   const depth = normal(random, 0, 1);
   const rows: Penguin[] = [];

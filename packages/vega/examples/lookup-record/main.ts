@@ -1,7 +1,7 @@
 // Lookup of whole records: resolve two key fields per row against a table, then draw the links
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -10,7 +10,7 @@ const towns = [
   { id: 'Dun', x: 40, y: 56 }, { id: 'Eld', x: 12, y: 80 }, { id: 'Fen', x: 70, y: 88 },
 ];
 const make = (n: number): object[] => {
-  const rand = rng(170 + n);
+  const rand = seeded(170 + n);
   return Array.from({ length: 6 }, () => {
     const a = Math.floor(rand() * towns.length);
     const b = (a + 1 + Math.floor(rand() * (towns.length - 1))) % towns.length;

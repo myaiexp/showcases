@@ -1,17 +1,17 @@
 // A translucent GeoJSON layer above the traces, standing in for a radar overlay that drifts east
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { relayout } from '../../shared/basic-util.ts';
 import { slider } from '../../shared/controls.ts';
 import { precipitation } from '../../shared/map-kit.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { darkMapStyle, landLayers } from '../../shared/tiles.ts';
 
 // The docs add a WMS radar from Environment Canada (raster tiles on a URL). Raster URLs can't load
 // offline, so seeded storm cells drawn as GeoJSON polygons play the same role: a layer ABOVE the traces.
 const cells = (() => {
-  const r = rng(11);
+  const r = seeded(11);
   return Array.from({ length: 9 }, () => ({ lon: -112 + r() * 28, lat: 30 + r() * 15, rx: 1.2 + r() * 2.2, ry: 0.8 + r() * 1.6, ph: r() * 6 }));
 })();
 

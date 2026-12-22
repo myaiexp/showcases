@@ -1,9 +1,9 @@
 // Candlestick series on generated OHLC data, with slider and inside dataZoom
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
 
-let seed = 11;
-const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rnd = seededParkMiller(11);
 
 // Each item is [open, close, lowest, highest], the order candlestick expects by default.
 const days: string[] = [];

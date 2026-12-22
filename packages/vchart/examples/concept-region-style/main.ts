@@ -1,8 +1,9 @@
 // Region style: a stacked line chart whose region is outlined with region.style
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
-import { seeded, type Datum } from '../../shared/concepts-data.ts';
+import { type Datum } from '../../shared/concepts-data.ts';
 
 const TYPES = ['Nail polish', 'Rouge', 'Lipstick', 'Eyeliner', 'Foundation', 'Mascara'];
 const COUNTRIES = ['Africa', 'EU', 'China', 'USA'];

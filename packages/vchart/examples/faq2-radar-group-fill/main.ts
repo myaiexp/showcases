@@ -1,8 +1,8 @@
 // FAQ: area.style.fill as a callback gives each radar group its own fill
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const KEYS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
 

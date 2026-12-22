@@ -9,6 +9,7 @@ import type Instance from '@giro3d/giro3d/core/Instance.js';
 import ColorLayer from '@giro3d/giro3d/core/layer/ColorLayer.js';
 import Map from '@giro3d/giro3d/entities/Map.js';
 import StaticImageSource from '@giro3d/giro3d/sources/StaticImageSource.js';
+import { seededLcg } from '@/random.ts';
 import { CRS } from './terrain.ts';
 
 /** The town: 1 km square around the origin of the CRS (metres). */
@@ -17,19 +18,11 @@ export const TOWN = new Extent(CRS, -500, 500, -500, 500);
 const BLOCK = 160; // block pitch, metres
 const STREET = 26; // street width
 
-function rand(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
 export type Kind = 'house' | 'office' | 'tower' | 'park';
 
 /** Building footprints (Polygon features with `height`, `kind` and `name` properties). */
 export function makeBuildings(seed = 5): Feature<Polygon>[] {
-  const rnd = rand(seed);
+  const rnd = seededLcg(seed);
   const out: Feature<Polygon>[] = [];
   for (let i = -3; i < 3; i++) {
     for (let j = -3; j < 3; j++) {

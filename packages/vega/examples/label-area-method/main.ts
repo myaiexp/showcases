@@ -1,12 +1,13 @@
 // Labels on area marks: naive, reduced-search and floodfill look for the roomiest spot differently
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(31);
+  const rand = seeded(31);
   const values = ['wind', 'solar', 'hydro', 'gas'].flatMap((c, k) =>
     Array.from({ length: 12 }, (_, x) => ({ c, x, y: Math.round(10 + 14 * (1 + Math.sin(x / 2 + k * 1.7)) + rand() * 6) })),
   );

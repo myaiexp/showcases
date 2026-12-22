@@ -3,10 +3,11 @@ import { defineChart, lineY, linearRegressionY, mountChart } from '@tanstack/cha
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import type { Mount } from '@/types.ts';
-import { days, normal, rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { days, normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const noise = normal(rng(8), 0, 2.5);
+const noise = normal(seeded(8), 0, 2.5);
 const rows = days('2025-01-01', 90).map((date, i) => ({ date, level: Math.round((20 + i * 0.12 + noise()) * 10) / 10 }));
 
 const mount: Mount = (el, ctx) => {

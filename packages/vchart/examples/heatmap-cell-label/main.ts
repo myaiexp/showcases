@@ -1,8 +1,8 @@
 // Heatmap cells: value labels, rounded cells with a stroke, a cellBackground track
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const rand = seeded(61);

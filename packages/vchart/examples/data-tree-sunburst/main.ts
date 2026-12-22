@@ -1,7 +1,7 @@
 // Tree-structured data: nested name, value and children objects drawn as a sunburst
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 interface Node { name: string; value?: number; children?: Node[] }
 const rand = seeded(15);

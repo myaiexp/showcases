@@ -2,11 +2,12 @@
 import { areaY, defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const N = 40000;
-const values = walk(rng(2), N, 0, 1.2).map((v, i) => v + 14 * Math.sin(i / 2500));
+const values = walk(seeded(2), N, 0, 1.2).map((v, i) => v + 14 * Math.sin(i / 2500));
 
 interface Bucket {
   id: string;

@@ -5,10 +5,11 @@ import { dodgeY } from '@tanstack/charts/dodge';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(12);
+const random = seeded(12);
 const year = normal(random, 1990, 16);
 const rows = Array.from({ length: 110 }, (_, id) => ({
   id,

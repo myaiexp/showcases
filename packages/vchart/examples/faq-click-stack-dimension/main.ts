@@ -1,12 +1,13 @@
 // FAQ: from a click on one stacked bar, get every datum of the same x value
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every, readout } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
 const TEAMS = ['Red', 'Green', 'Blue'];
-const r = rng(23);
+const r = seededLcg(23);
 const values = MONTHS.flatMap((month) => TEAMS.map((team) => ({ month, team, sales: Math.round(10 + r() * 40) })));
 
 const spec: ISpec = {

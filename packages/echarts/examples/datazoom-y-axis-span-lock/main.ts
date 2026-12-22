@@ -1,7 +1,7 @@
 // dataZoom on the y axis of a long horizontal bar chart: minSpan, maxSpan, zoomLock and a value window
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/interaction-data.ts';
 
 const rand = seeded(21);
 const N = 40;

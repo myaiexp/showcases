@@ -1,6 +1,7 @@
 // Vector tile sources made in code: countries, borders and scattered towns as named tile layers
 import type { Feature, FeatureCollection, LineString, MultiLineString, Point, Polygon } from 'geojson';
-import { gauss, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { gauss } from './data.ts';
 import { EUROPE } from './line-data.ts';
 import { borders, countries } from './world.ts';
 
@@ -13,7 +14,7 @@ export interface TownProps {
 
 /** n towns scattered around the European cities, with name, id and pop. */
 export function towns(n = 160, seed = 4): FeatureCollection<Point, TownProps> {
-  const r = rng(seed);
+  const r = seeded(seed);
   const features = Array.from({ length: n }, (_, i): Feature<Point, TownProps> => {
     const c = EUROPE[Math.floor(r() * EUROPE.length)] ?? EUROPE[0]!;
     return {

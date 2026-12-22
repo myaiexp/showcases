@@ -1,8 +1,9 @@
 // setPointAttractors drawing shapes with a chain of links that still pulls
 import { Graph } from '@cosmos.gl/graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { CENTER, rng, scatter } from '../../shared/data.ts';
+import { CENTER, scatter } from '../../shared/data.ts';
 import { colors, hsl } from '../../shared/color.ts';
 import { keepFramed } from '../../shared/load.ts';
 
@@ -31,7 +32,7 @@ function curve(shape: Shape, t: number): [number, number] {
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Pick a shape: only the attractor positions change, the links stay as they are.' });
   const count = stage.preview ? 160 : 240;
-  const r = rng(4);
+  const r = seeded(4);
 
   const graph = stage.own(
     new Graph(

@@ -1,8 +1,8 @@
 // thumbnail: a miniature overview of a roamable graph, with its window box, placement and style
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/interaction-data.ts';
 
 // A 9 x 7 mesh of nodes with jittered positions, joined to the neighbour on the right and below.
 const COLS = 9;

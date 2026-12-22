@@ -1,13 +1,14 @@
 // A 2D density contour with points and marginal histograms on extra axes
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { toggle } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 
 /** t runs -1..1.2; x = t^3 and y = t^6, each blurred by 0.3 of normal noise (the docs' recipe). */
 function curve(seed: number, n: number): { x: number[]; y: number[] } {
-  const normal = gauss(rng(seed));
+  const normal = gauss(seeded(seed));
   const x: number[] = [];
   const y: number[] = [];
   for (let i = 0; i < n; i++) {

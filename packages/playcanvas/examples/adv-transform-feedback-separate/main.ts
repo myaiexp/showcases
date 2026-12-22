@@ -1,7 +1,8 @@
 // Transform feedback with one buffer per varying, feeding an instanced swarm
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createAdvScene, rng } from '../../shared/advanced.ts';
+import { seeded } from '@/random.ts';
+import { createAdvScene } from '../../shared/advanced.ts';
 import { colorMaterial } from '../../shared/graphics-basics.ts';
 import { showNotice } from '../../shared/notice.ts';
 import { createPanel } from '../../shared/panel.ts';
@@ -62,7 +63,7 @@ const mount: Mount = async (el, ctx) => {
   const gpu = (semantic: string, data?: Float32Array): pc.VertexBuffer =>
     new pc.VertexBuffer(device, format(semantic), COUNT, { usage: pc.BUFFER_GPUDYNAMIC, data });
 
-  const rand = rng(33);
+  const rand = seeded(33);
   const positions = new Float32Array(COUNT * 4);
   const velocities = new Float32Array(COUNT * 4);
   const constants = new Float32Array(COUNT * 4);

@@ -1,6 +1,6 @@
 // Map-chapter helpers: the docs' map datasets as typed columns, US state codes, seeded values
+import { seeded } from '@/random.ts';
 import { csv, unpack, unpackNum } from './data.ts';
-import { rng } from './stat-data.ts';
 
 /** The 2015 precipitation grid (Globvalue in inches at Lon/Lat), the docs' favourite map dataset. */
 export async function precipitation(): Promise<{ lon: number[]; lat: number[]; z: number[] }> {
@@ -42,6 +42,6 @@ export const STATE_CODES = [
 
 /** One seeded value per US state, between lo and hi: stand-in data for the docs' hosted tables. */
 export function stateValues(seed: number, lo = 0, hi = 100): number[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   return STATE_CODES.map(() => Math.round(lo + r() * (hi - lo)));
 }

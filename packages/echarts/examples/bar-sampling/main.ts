@@ -1,7 +1,7 @@
 // Bar downsampling: the sampling strategies compared on a series with far more points than pixels
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded } from '../../shared/bar-data.ts';
 
 const COUNT = 3000;
 const rand = seeded(5);

@@ -1,8 +1,8 @@
 // FAQ: a background track under a ring with gaps: a second pie series with one full-circle datum
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const AGES = ['0~9', '10~19', '20~29', '30~39', '40~49', '50~59'];
 

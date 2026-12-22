@@ -4,10 +4,10 @@ import { DEFAULT_QUERY_FILTER, findRandomPoint } from 'navcat';
 import { crowd, generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { agentBody, face, PALETTE } from '../../shared/draw.ts';
 import { terrain } from '../../shared/levels-extra.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const TRAIL = 90; // points kept per hiker
@@ -24,7 +24,7 @@ const mount: Mount = (el, ctx) => {
   );
   stage.show(createNavMeshHelper(navMesh));
 
-  const rand = mulberry32(13);
+  const rand = seeded(13);
   const hikers = crowd.create(0.4);
   const party: { id: string; body: THREE.Object3D; trail: THREE.BufferAttribute; line: THREE.Line; n: number }[] = [];
   const count = stage.preview ? 8 : 14;

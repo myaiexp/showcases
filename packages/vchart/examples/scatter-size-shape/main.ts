@@ -1,7 +1,8 @@
 // A scatter that encodes x, y, size and shape/color, with a hover state
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { bubbles, seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { bubbles } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(2);

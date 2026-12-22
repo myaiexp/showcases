@@ -1,7 +1,7 @@
 // Range column: separate minLabel and maxLabel with their own formatMethod
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(9);

@@ -1,13 +1,14 @@
 // A histogram2d heatmap with two scatter traces laid over it
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { toggle } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, uniform } from '../../shared/stat-data.ts';
+import { uniform } from '../../shared/stat-data.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 420 });
-  const rand = rng(23);
+  const rand = seeded(23);
 
   await Plotly.newPlot(
     stage.div,

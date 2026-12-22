@@ -1,9 +1,9 @@
 // scene.aspectmode: how a 3D scene's box relates to the data's ranges
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select, slider } from '../../shared/controls.ts';
 import { randoms } from '../../shared/fund-util.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const MODES = ['cube', 'data', 'auto', 'manual'] as const;
@@ -11,7 +11,7 @@ type Mode = (typeof MODES)[number];
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(21);
+  const r = seeded(21);
   // Ranges 4, 3 and 5 on purpose: they only show up in the box under 'data' or 'manual'.
   await Plotly.newPlot(
     stage.div,

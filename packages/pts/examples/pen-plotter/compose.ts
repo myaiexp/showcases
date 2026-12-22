@@ -41,7 +41,7 @@ export function layoutFor(w: number, h: number, preview: boolean): Layout {
 }
 
 /** The poster's own random numbers, so it repeats without touching the page-wide Num.seed. */
-export function rng(seed: number): () => number {
+export function seededPoster(seed: number): () => number {
   return seeded((seed * 2654435761) >>> 0 || 1);
 }
 
@@ -62,7 +62,7 @@ function star(c: Pt, r: number, points: number, turn: number): Group {
 
 /** Overlapping circles, squares, triangles, polygons, stars and rotated bands, all inside `art`. */
 export function primitives(seed: number, art: Rect, count: number): Group[] {
-  const rand = rng(seed);
+  const rand = seededPoster(seed);
   const m = Math.min(art.w, art.h);
   const box = Rectangle.corners(Rectangle.from([art.x, art.y], art.w, art.h));
   const shapes: Group[] = [];

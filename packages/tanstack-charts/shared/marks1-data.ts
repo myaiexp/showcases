@@ -1,5 +1,6 @@
 // Seeded sample rows shared by the mark examples: series over time, grouped observations
-import { days, normal, rng, walk } from './random.ts';
+import { seeded } from '@/random.ts';
+import { days, normal, walk } from './random.ts';
 
 export interface SeriesRow {
   date: Date;
@@ -10,7 +11,7 @@ export interface SeriesRow {
 /** Three random-walk series over `n` consecutive days, one row per series per day. */
 export function threeSeries(n = 30, seed = 7): SeriesRow[] {
   const dates = days('2025-03-01', n);
-  const random = rng(seed);
+  const random = seeded(seed);
   const rows: SeriesRow[] = [];
   const start = { North: 60, South: 45, West: 30 };
   for (const [series, from] of Object.entries(start)) {
@@ -30,7 +31,7 @@ export function groupedObservations(
   groups: Record<string, readonly [mean: number, sd: number, count: number]>,
   seed = 11,
 ): Observation[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const rows: Observation[] = [];
   for (const [group, [mean, sd, count]] of Object.entries(groups)) {
     const draw = normal(random, mean, sd);
@@ -48,7 +49,7 @@ export interface Reading {
 
 /** Penguin-like readings: three species with their own cluster of length, depth and mass. */
 export function readings(perSpecies = 40, seed = 3): Reading[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const spec: Record<string, readonly [number, number, number]> = {
     Adelie: [38, 18.3, 3700],
     Chinstrap: [48.8, 18.4, 3730],

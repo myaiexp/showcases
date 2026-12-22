@@ -1,13 +1,14 @@
 // A heatmap series on a geo component: pointSize, blurSize, minOpacity and maxOpacity shape the density blobs
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, slider, every, echarts } from '../../shared/chart.ts';
 import { COUNTRIES } from '../../shared/world.ts';
-import { CITIES, rng, gauss } from '../../shared/scatter-data.ts';
+import { CITIES, gauss } from '../../shared/scatter-data.ts';
 
 echarts.registerMap('heatmap-geo-density-world', { geoJSON: COUNTRIES as never, specialAreas: {} });
 
 // Points scattered around each city, [lon, lat, weight]; bigger cities get more points.
-const r = rng(21);
+const r = seededLcg(21);
 const data = CITIES.flatMap((c) =>
   Array.from({ length: Math.round(4 + c.pop * 1.5) }, () => [+(c.lon + gauss(r) * 4).toFixed(2), +(c.lat + gauss(r) * 3).toFixed(2), Math.round(1 + r() * 9)]),
 );

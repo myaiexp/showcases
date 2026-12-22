@@ -1,5 +1,6 @@
 // Seeded sample data for the transform examples
-import { normal, rng, walk } from './random.ts';
+import { seeded } from '@/random.ts';
+import { normal, walk } from './random.ts';
 
 export interface Order {
   id: string;
@@ -14,7 +15,7 @@ const START = Date.parse('2025-01-01T00:00:00Z');
 
 /** Orders over `n` days for three regions, a few per day each, with an upward drift. */
 export function makeOrders(n = 90, seed = 5): Order[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const amount = normal(random, 60, 18);
   const rows: Order[] = [];
   for (const [region, scale] of [['North', 1], ['South', 0.8], ['West', 1.3]] as const) {
@@ -71,7 +72,7 @@ export interface Latency {
 
 /** Right-skewed latencies in milliseconds for two services. */
 export function makeLatencies(n = 300, seed = 17): Latency[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const z = normal(random);
   return Array.from({ length: n }, (_, i) => {
     const service = i % 3 === 0 ? 'search' : 'auth';
@@ -90,7 +91,7 @@ export interface Dot {
 
 /** Scatter points in two overlapping clusters. */
 export function makeDots(n = 200, seed = 9): Dot[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const gx = normal(random);
   return Array.from({ length: n }, (_, i) => {
     const group = i % 2 ? 'B' : 'A';
@@ -108,7 +109,7 @@ export interface Tick {
 
 /** Noisy daily values for two series. */
 export function makeSeries(n = 60, seed = 21): Tick[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const rows: Tick[] = [];
   for (const [series, start] of [['alpha', 50], ['beta', 35]] as const) {
     walk(random, n, start, 4).forEach((value, day) => rows.push({ day, series, value }));
@@ -140,7 +141,7 @@ export const scale = ['Disagree', 'Neutral', 'Agree'] as const;
 
 /** Raw survey answers: each question has its own lean, so the mosaic cells differ in size. */
 export function makeResponses(seed = 41): Response[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const leans: Record<string, readonly [number, number]> = { Pay: [0.35, 0.3], Hours: [0.2, 0.3], Team: [0.1, 0.2], Tools: [0.3, 0.45] };
   const sizes: Record<string, number> = { Pay: 120, Hours: 80, Team: 140, Tools: 60 };
   const rows: Response[] = [];
@@ -162,7 +163,7 @@ export interface QuartetPoint {
 
 /** Four point sets with a similar line but different shapes. */
 export function makeQuartet(seed = 63): QuartetPoint[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const noise = normal(random, 0, 1);
   const rows: QuartetPoint[] = [];
   const shapes: Record<string, (t: number) => readonly [number, number]> = {

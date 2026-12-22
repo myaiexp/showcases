@@ -1,10 +1,11 @@
 // Scatter point labels resolved with labelLayout: hideOverlap, moveOverlap 'shiftY', and a right-aligned label column
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, every } from '../../shared/chart.ts';
-import { rng, gauss } from '../../shared/scatter-data.ts';
+import { gauss } from '../../shared/scatter-data.ts';
 
 function points(seed: number): { name: string; value: number[] }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: 26 }, (_, i) => ({
     name: `Item ${String(i + 1).padStart(2, '0')}`,
     value: [+(45 + gauss(r) * 14).toFixed(1), +(50 + gauss(r) * 14).toFixed(1)],

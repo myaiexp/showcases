@@ -1,8 +1,9 @@
 // Aggregates as JSON keyed by u64ToHex, read back with hexToU64 to draw
 import { cellToBoundary, hexToU64, lonLatToCell, u64ToHex } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap, type LonLat } from '../../shared/map.ts';
-import { cluster, rng } from '../../shared/random.ts';
+import { cluster } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { city } from '../../shared/world.ts';
 
@@ -13,7 +14,7 @@ const mount: Mount = (el, ctx) => {
   const map = createMap(stage, { center: city('Paris'), km: stage.preview ? 3 : 3.6 });
 
   // 1. Count synthetic points per cell, as the recipe's GROUP BY does.
-  const rand = rng(9);
+  const rand = seeded(9);
   const points: LonLat[] = [
     ...cluster(rand, [2.3522, 48.8566], 0.5, 500),
     ...cluster(rand, [2.3438, 48.8606], 0.25, 300),

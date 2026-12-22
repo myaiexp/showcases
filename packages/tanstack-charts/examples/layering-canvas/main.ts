@@ -4,12 +4,13 @@ import { canvasChartRenderer } from '@tanstack/charts/canvas';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { days, rng, walk } from '../../shared/random.ts';
+import { days, walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const dates = days('2025-01-01', 600);
-const mid = walk(rng(44), 600, 50, 1.2);
+const mid = walk(seeded(44), 600, 50, 1.2);
 const band = dates.map((date, i) => ({ id: `d${i}`, date, low: mid[i]! - 6, high: mid[i]! + 6 }));
 const summary = dates.filter((_, i) => i % 60 === 0).map((date, k) => ({ id: `s${k}`, date, value: mid[k * 60]!, label: `${k + 1}` }));
 

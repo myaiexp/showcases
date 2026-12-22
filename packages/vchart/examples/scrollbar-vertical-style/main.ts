@@ -1,11 +1,12 @@
 // A vertical ScrollBar: rail and slider styles, round, innerPadding and filterMode
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select } from '../../shared/chart.ts';
-import { rng, slideWindow } from '../../shared/components-data.ts';
+import { slideWindow } from '../../shared/components-data.ts';
 
 const data = (() => {
-  const r = rng(88);
+  const r = seededLcg(88);
   return Array.from({ length: 26 }, (_, i) => ({ team: `Team ${String.fromCharCode(65 + i)}`, score: Math.round(20 + r() * 80) }));
 })();
 

@@ -1,12 +1,12 @@
 // Flatten parallel arrays: several array fields unrolled together, the shorter padded with null
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle, rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const make = (n: number): object[] => {
-  const rand = rng(100 + n);
+  const rand = seeded(100 + n);
   return ['alpha', 'beta'].map((key, i) => {
     const count = 2 + Math.floor(rand() * 3) + (n + i) % 2;
     return {

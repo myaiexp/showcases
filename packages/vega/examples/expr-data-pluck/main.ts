@@ -1,13 +1,13 @@
 // Data functions: data() hands a data set to array functions, so a caption can summarise live rows
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { exprMarks, type ExprRow } from '../../shared/expr-kit.ts';
 import { reshuffle } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const make = (n: number): { k: string; v: number }[] => {
-  const rand = rng(300 + n * 17);
+  const rand = seeded(300 + n * 17);
   return Array.from({ length: 6 + Math.floor(rand() * 7) }, (_, i) => ({ k: String.fromCharCode(65 + i), v: Math.round(10 + rand() * 90) }));
 };
 

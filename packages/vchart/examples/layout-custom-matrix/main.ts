@@ -1,14 +1,14 @@
 // A custom layout that tiles regions into a matrix whose column count comes from a slider
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, slider } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { every } from '../../shared/chart.ts';
 
 const N = 6;
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(42);
+  const r = seededLcg(42);
   const values = () => Array.from({ length: N }, (_, i) => Array.from({ length: 4 }, (_, k) => ({ k: `k${k}`, v: Math.round(10 + r() * 60), g: `g${i}` })));
   const build = (vals: ReturnType<typeof values>): ISpec =>
     ({

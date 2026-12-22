@@ -1,7 +1,8 @@
 // Heatmaps: heatmapsData with two datasets, each with own bandwidth and colours
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
-import { cities, rng, type City } from '../../shared/places.ts';
+import { seeded } from '@/random.ts';
+import { cities, type City } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 import { heatmapBackend } from '../../shared/gpu.ts';
@@ -10,7 +11,7 @@ type Pt = [number, number];
 
 // Gaussian clouds of points around the big cities: the same data on every mount.
 function scatter(seed: number, perMillion: number, pick: (c: City) => boolean = () => true): Pt[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const gauss = (): number => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
   return cities.filter(pick).flatMap((c) =>
     Array.from({ length: Math.max(1, Math.round(c.pop * perMillion)) }, (): Pt => [

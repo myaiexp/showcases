@@ -1,8 +1,8 @@
 // two visualMaps on two scatter series: seriesIndex picks the series, dimension picks the data column
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded } from '../../shared/interaction-data.ts';
 
 // Rows are [x, y, temperature, humidity]; two stations drawn as two series.
 function station(seed: number, cx: number, cy: number): number[][] {

@@ -4,13 +4,14 @@ import { canvasChartRenderer } from '@tanstack/charts/canvas';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { days, rng, walk } from '../../shared/random.ts';
+import { days, walk } from '../../shared/random.ts';
 import { describeTree } from '../../shared/style-surface.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const dates = days('2025-01-01', 300);
-const values = walk(rng(33), 300, 50, 1.2);
+const values = walk(seeded(33), 300, 50, 1.2);
 const rows = dates.map((date, i) => ({ id: `d${i}`, date, value: values[i]! }));
 
 const mount: Mount = (el, ctx) => {

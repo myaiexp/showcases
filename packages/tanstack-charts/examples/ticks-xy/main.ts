@@ -4,11 +4,12 @@ import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(33);
+const random = seeded(33);
 const rows = ['North', 'South', 'East', 'West'].flatMap((region, k) => {
   const draw = normal(random, 40 + k * 8, 9);
   return Array.from({ length: 14 }, (_, i) => ({ id: `${region}${i}`, region, value: Math.round(draw()) }));

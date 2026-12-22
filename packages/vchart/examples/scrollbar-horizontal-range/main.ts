@@ -1,12 +1,13 @@
 // ScrollBar on a category axis: startValue / endValue as the initial window, roamDrag / roamZoom / roamScroll and scrollBarChange
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, slider, readout } from '../../shared/chart.ts';
-import { rng, slideWindow } from '../../shared/components-data.ts';
+import { slideWindow } from '../../shared/components-data.ts';
 
 const MONTHS = Array.from({ length: 36 }, (_, i) => `${2021 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`);
 const data = (() => {
-  const r = rng(77);
+  const r = seededLcg(77);
   return MONTHS.map((month) => ({ month, sales: Math.round(20 + r() * 80) }));
 })();
 

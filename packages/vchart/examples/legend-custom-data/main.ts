@@ -1,13 +1,13 @@
 // Legend `data` callback: add a value to every legend item and align it right
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const CATEGORIES = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 
 const rows = (seed: number): { category: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return CATEGORIES.map((category) => ({ category, value: Math.round(2 + r() * 20) }));
 };
 

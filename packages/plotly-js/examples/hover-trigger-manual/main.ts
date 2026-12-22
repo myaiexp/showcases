@@ -1,8 +1,8 @@
 // Plotly.Fx.hover shows hover labels on chosen points; plotly_beforehover returning false disables the mouse
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { normals } from '../../shared/events-kit.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { button } from '../../shared/controls.ts';
 import { Fx } from '../../shared/fx.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -12,7 +12,7 @@ const N = 16;
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 380 });
   const x = Array.from({ length: N }, (_, i) => i);
-  const rand = rng(71);
+  const rand = seeded(71);
 
   await Plotly.newPlot(
     stage.div,

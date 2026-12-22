@@ -1,8 +1,8 @@
 // Axis label sampling: sampling and label.minGap on a band axis with eighty categories
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const rand = seeded(41);

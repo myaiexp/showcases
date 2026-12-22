@@ -1,16 +1,16 @@
 // A common chart with a bar series and a line series, each bound to its own value axis
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const meals = (seed: number): { x: string; type: string; y: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return DAYS.flatMap((x) => ['breakfast', 'lunch'].map((type) => ({ x, type, y: Math.round(10 + r() * 20) })));
 };
 const drinks = (seed: number): { x: string; type: string; y: number }[] => {
-  const r = rng(seed + 100);
+  const r = seededLcg(seed + 100);
   return DAYS.map((x) => ({ x, type: 'drinks', y: Math.round(10 + r() * 40) }));
 };
 

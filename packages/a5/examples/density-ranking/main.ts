@@ -1,8 +1,9 @@
 // The a5-vs-h3 method: top cells worth 10 km² per city, summed and ranked
 import { cellArea, cellToBoundary, lonLatToCell } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap, type LonLat } from '../../shared/map.ts';
-import { cluster, rng } from '../../shared/random.ts';
+import { cluster } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { CITIES, city, type City } from '../../shared/world.ts';
 
@@ -21,7 +22,7 @@ const mount: Mount = (el, ctx) => {
 
   // Every cell has the same area, so "cells worth 10 km²" is one fixed number for every city.
   const topN = Math.ceil(TARGET_M2 / cellArea(RES));
-  const rand = rng(42);
+  const rand = seeded(42);
   const names = Object.keys(SPEC) as City[];
   const data = names.map((name) => {
     const [n, spread] = SPEC[name]!;

@@ -1,8 +1,8 @@
 // Hexed Polygons: hexPolygonsTransitionDuration animates altitude, margin
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 import { countries, type Country } from '../../shared/world.ts';
@@ -18,7 +18,7 @@ const mount: Mount = async (el, ctx) => {
   let margins: number[] = [];
   let round = 0;
   const reroll = (): void => {
-    const rand = rng(300 + round++);
+    const rand = seeded(300 + round++);
     heights = countries.map(() => 0.002 + rand() ** 2 * 0.12);
     margins = countries.map(() => rand() * 0.7);
     globe

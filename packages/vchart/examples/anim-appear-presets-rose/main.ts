@@ -1,13 +1,13 @@
 // animationAppear.preset on a rose series: growAngle, growRadius and fadeIn
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { mountReplay } from '../../shared/anim-data.ts';
-import { rng } from '../../shared/components-data.ts';
 import { select } from '../../shared/chart.ts';
 
 const PRESETS = ['growAngle', 'growRadius', 'fadeIn'] as const;
 type Preset = (typeof PRESETS)[number];
 
-const r = rng(21);
+const r = seededLcg(21);
 const rows = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'].map((month) => ({
   month,
   value: Math.round(20 + r() * 80),

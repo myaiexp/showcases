@@ -4,11 +4,11 @@ import { createFindNearestPolyResult, DEFAULT_QUERY_FILTER, findNearestPoly, fin
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { dot, marker, PINK, YELLOW } from '../../shared/draw.ts';
 import { courtyard } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
 import { lineSet } from '../../shared/q-props.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { buildGraph, dijkstra } from './graph.ts';
 
@@ -29,7 +29,7 @@ const mount: Mount = (el, ctx) => {
   let arrows = stage.add(lineSet([]));
   let parent: number[] = [];
   const nearest = createFindNearestPolyResult();
-  const rand = mulberry32(23);
+  const rand = seeded(23);
 
   const flowers = Array.from({ length: stage.preview ? 24 : 48 }, () => ({ at: 0, mesh: stage.add(dot([0, 0, 0], YELLOW, 0.13)), pos: new THREE.Vector3() }));
   const respawn = (f: (typeof flowers)[number]): void => {

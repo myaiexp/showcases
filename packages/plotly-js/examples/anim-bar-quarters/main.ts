@@ -2,14 +2,14 @@
 import Plotly from 'plotly.js';
 import type { Layout } from 'plotly.js';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/stat-data.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const NAMES = ['North', 'South', 'East', 'West', 'Centre', 'Coast'];
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 440 });
-  const rand = rng(201);
+  const rand = seeded(201);
   let vals = NAMES.map(() => 40 + rand() * 40);
   const frames = Array.from({ length: 8 }, (_, q) => {
     vals = vals.map((v) => Math.max(5, Math.min(95, v + (rand() - 0.5) * 40)));

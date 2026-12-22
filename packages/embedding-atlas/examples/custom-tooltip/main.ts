@@ -1,8 +1,9 @@
 // customTooltip: a class that renders the tooltip, plus props of your own
 import { EmbeddingView, type DataPoint } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, topicPoints } from '../../shared/data.ts';
+import { topicPoints } from '../../shared/data.ts';
 import { dataPoint, pointIndex } from '../../shared/query.ts';
 import './style.css';
 
@@ -57,7 +58,7 @@ const mount: Mount = (el, ctx) => {
   });
   stage.own(view);
 
-  const r = rng(9);
+  const r = seeded(9);
   if (stage.preview) stage.every(1600, () => view.update({ tooltip: dataPoint(points, Math.floor(r() * points.count)) }));
   return stage.dispose;
 };

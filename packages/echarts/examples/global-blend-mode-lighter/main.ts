@@ -1,18 +1,11 @@
 // Overlapping scatter clouds with blendMode source-over versus lighter, set globally or per series
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { createChart, controlBar, select, slider, every } from '../../shared/chart.ts';
 
-// Deterministic pseudo-random numbers so the clouds stay put between redraws.
-function rng(seed: number): () => number {
-  let s = seed;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return s / 2147483647;
-  };
-}
 function cloud(seed: number, cx: number, cy: number, n: number): [number, number][] {
-  const r = rng(seed);
+  const r = seededParkMiller(seed);
   // Sum of uniforms approximates a bell shape.
   const g = (): number => (r() + r() + r() - 1.5) * 2;
   return Array.from({ length: n }, () => [cx + g() * 14, cy + g() * 14]);

@@ -1,5 +1,5 @@
 // Plot plan: per-face hatch styles, pen strokes in plotting order, and the pen's position along them
-import { compose, primitiveCount, rng, type Face, type Rect } from './compose.ts';
+import { compose, primitiveCount, seededPoster, type Face, type Rect } from './compose.ts';
 import { hatch, inside, segLength, type Seg } from './hatch.ts';
 
 export const INK_COUNT = 3;
@@ -159,7 +159,7 @@ function rebuild(p: Poster): void {
 
 export function createPoster(seed: number, art: Rect, preview: boolean): Poster {
   const faces = compose(seed, art, primitiveCount(art, preview));
-  const rand = rng(seed + 977);
+  const rand = seededPoster(seed + 977);
   const styles = faces.map((_, i) => styleFor(rand, i));
   const cap = preview ? 520 : 1500;
   let spacing = Math.max(3.4, Math.min(8, Math.min(art.w, art.h) / 80)) * (preview ? 1.25 : 1);

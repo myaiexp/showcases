@@ -13,10 +13,10 @@ import {
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { LIME, marker, PALETTE, PINK, pathLine } from '../../shared/draw.ts';
 import { plaza } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -70,7 +70,7 @@ const mount: Mount = (el, ctx) => {
   };
   update();
 
-  const rand = mulberry32(33);
+  const rand = seeded(33);
   const randomPoint = (): Vec3 => findRandomPoint(navMesh, DEFAULT_QUERY_FILTER, rand).position.slice() as Vec3;
   const shuffle = (): void => {
     start = randomPoint();

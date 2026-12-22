@@ -1,10 +1,10 @@
 // A right-hand legend: maxCol caps the columns, maxHeight wraps items into columns
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { rng } from '../../shared/components-data.ts';
 
-const r = rng(9);
+const r = seededLcg(9);
 const ITEMS = Array.from({ length: 14 }, (_, i) => ({ name: `Item ${i + 1}`, value: Math.round(10 + r() * 60) }));
 
 const mount: Mount = (el, ctx) =>

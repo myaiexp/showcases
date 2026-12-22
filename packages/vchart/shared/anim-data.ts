@@ -1,8 +1,9 @@
 // Shared helpers for Animation, Layout and Custom Extension examples
 import type { MountContext } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { button, controlBar, createChart, every, type Chart, type ChartOptions } from './chart.ts';
-import { pick, rng } from './components-data.ts';
+import { pick } from './components-data.ts';
 
 export const GUIDE = 'repo/docs/assets/guide/en/tutorial_docs';
 export const ANIM_TYPES = `${GUIDE}/Animation/Animation_Types.md`;
@@ -23,13 +24,13 @@ export const EASINGS = [
 /** One value per weekday, the same every call for a given seed. */
 export function weekdayRows(seed = 5, days: readonly string[] = DAYS): { day: string; sales: number }[] {
   // A small LCG seed gives near-identical first values, so spread the seeds first.
-  const r = rng(Math.imul(seed, 2654435761) >>> 0);
+  const r = seededLcg(Math.imul(seed, 2654435761) >>> 0);
   return days.map((day) => ({ day, sales: Math.round(14 + r() * 36) }));
 }
 
 /** A fresh batch of categories with random values: the count and the names change, so bars enter and exit. */
 export function randomCategories(seed: number, min = 3, max = 8): { name: string; value: number }[] {
-  const r = rng(seed * 7919 + 13);
+  const r = seededLcg(seed * 7919 + 13);
   const n = min + Math.floor(r() * (max - min + 1));
   const pool = ['Alder', 'Birch', 'Cedar', 'Dogwood', 'Elm', 'Fir', 'Ginkgo', 'Hazel', 'Ivy', 'Juniper'];
   const start = Math.floor(r() * 3);

@@ -1,8 +1,8 @@
 // large and largeThreshold on a scatter series
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { select, slider } from '../../shared/chart.ts';
 import { mountProgressive } from '../../shared/progressive-data.ts';
-import { rng } from '../../shared/components-data.ts';
 
 interface State {
   points: number;
@@ -11,7 +11,7 @@ interface State {
 }
 
 function cloud(n: number): { x: number; y: number }[] {
-  const r = rng(5);
+  const r = seededLcg(5);
   return Array.from({ length: n }, () => {
     const a = r() * Math.PI * 2;
     const d = Math.sqrt(r()) * 50;

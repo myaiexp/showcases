@@ -1,7 +1,8 @@
 // Horizontal bars: a category yAxis and a value xAxis, with inverse ordering and a label at the bar end
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded, between } from '../../shared/bar-data.ts';
+import { between } from '../../shared/bar-data.ts';
 
 const languages = ['Rust', 'TypeScript', 'Python', 'Go', 'Kotlin', 'Swift', 'Zig', 'Elixir'];
 

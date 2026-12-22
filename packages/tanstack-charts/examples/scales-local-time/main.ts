@@ -4,12 +4,13 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import { scaleTime } from 'd3-scale';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const start = Date.parse('2026-06-01T00:00:00Z');
-const values = walk(rng(31), 72, 20, 1.2);
+const values = walk(seeded(31), 72, 20, 1.2);
 const rows = values.map((value, i) => ({ id: `h${i}`, time: new Date(start + i * 3_600_000), value }));
 
 const mount: Mount = (el, ctx) => {

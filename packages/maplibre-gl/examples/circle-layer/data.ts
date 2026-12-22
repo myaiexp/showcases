@@ -1,11 +1,12 @@
 // Seeded point dataset: scattered "stations" around the shared cities
 import type { Feature, FeatureCollection, Point } from 'geojson';
-import { cities, seeded } from '../../shared/basemap.ts';
+import { seededLcg } from '@/random.ts';
+import { cities } from '../../shared/basemap.ts';
 
 export const kinds = ['quake', 'storm', 'flood'] as const;
 
 export function stations(count = 360): FeatureCollection<Point> {
-  const rand = seeded(7);
+  const rand = seededLcg(7);
   const centres = Object.values(cities);
   const features: Feature<Point>[] = [];
   for (let i = 0; i < count; i++) {

@@ -1,5 +1,5 @@
 // One seeded batch of taxi-trip-like rows in column-oriented form
-import { rng } from '../../shared/data.ts';
+import { seeded } from '@/random.ts';
 
 const ZONES = ['Harbour', 'Old Town', 'Airport', 'University', 'Market', 'Station', 'Riverside', 'Hills'];
 const VENDORS = ['Aalto Cabs', 'Bore Taxi', 'Kide Ride'];
@@ -7,7 +7,7 @@ const PAYMENTS = ['card', 'cash', 'app'];
 
 /** Columnar input (a map of column name to values) skips per-row objects entirely. */
 export function columnarBatch(n: number, seed = 42): Record<string, unknown[]> {
-  const r = rng(seed);
+  const r = seeded(seed);
   const start = Date.UTC(2025, 5, 1);
   const zone = new Array<string>(n);
   const vendor = new Array<string>(n);

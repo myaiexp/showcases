@@ -1,7 +1,8 @@
 // Bars on a time xAxis: [timestamp, value] pairs, with the bar width derived from the data spacing
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded, between } from '../../shared/bar-data.ts';
+import { between } from '../../shared/bar-data.ts';
 
 const HOUR = 3600_000;
 const STEPS: Record<string, { ms: number; count: number }> = {

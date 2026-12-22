@@ -1,10 +1,11 @@
 // The resolution 30 trick: three low-bit patterns, quintants 0 to 41 only
 import { cellToBoundary, cellToChildren, getRes0Cells, getResolution, lonLatToCell } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap, type LonLat } from '../../shared/map.ts';
 import { createStage } from '../../shared/stage.ts';
 import { ll } from '../../shared/world.ts';
-import { globePoints, rng } from '../../shared/random.ts';
+import { globePoints } from '../../shared/random.ts';
 
 const CLASSES = [
   { name: 'pattern …1, quintants 0–31', color: 'rgba(90,160,255,0.6)' },
@@ -45,7 +46,7 @@ const mount: Mount = (el, ctx) => {
     map.dot(point, 5, '#fff', '#0b1220');
   });
 
-  const rand = rng(30);
+  const rand = seeded(30);
   const samples = globePoints(rand, 40);
   map.onClick((at) => choose(at));
   stage.button('Random point', { onClick: () => choose(samples[Math.floor(rand() * samples.length)]!) });

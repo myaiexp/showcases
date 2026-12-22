@@ -1,10 +1,10 @@
 // animationNormal: one looping timeline of two time slices, staggered with oneByOne
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(4);
+  const r = seededLcg(4);
   const values = Array.from({ length: ctx.preview ? 10 : 16 }, (_, i) => ({ x: String(i + 1), y: Math.round(10 + r() * 40) }));
   const { release } = createChart(el, ctx, {
     type: 'bar',

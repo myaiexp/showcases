@@ -2,8 +2,6 @@
 import * as THREE from 'three';
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 export interface SampleScene {
   group: THREE.Group;
   /** Moves the scene's animated parts; `t` is seconds since start. */

@@ -1,5 +1,4 @@
 // Small seeded datasets shared by the Basic and Concepts examples
-export { seeded } from '@/random.ts';
 
 export interface Datum {
   [key: string]: string | number | boolean | null | undefined;

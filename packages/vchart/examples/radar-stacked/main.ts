@@ -1,7 +1,8 @@
 // Stacked radar: stack: true adds each series on top of the previous one
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { monthRows, nudgeRows, rng } from '../../shared/polar-data.ts';
+import { monthRows, nudgeRows } from '../../shared/polar-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const rows = monthRows(['A', 'B', 'C'], undefined, 23);
@@ -19,7 +20,7 @@ const mount: Mount = (el, ctx) => {
       { orient: 'angle', tick: { visible: false } },
     ],
   });
-  const r = rng(8);
+  const r = seededLcg(8);
   let current = rows;
   const stop = every(2000, () => {
     current = nudgeRows(current, r);

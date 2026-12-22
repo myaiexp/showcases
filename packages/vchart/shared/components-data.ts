@@ -1,15 +1,7 @@
 // Sample data and preview drivers shared by the Concepts: Components examples
+import { seededLcg } from '@/random.ts';
 import { every } from './chart.ts';
 import type { IVChart } from './chart.ts';
-
-/** A small seeded random generator, so every load draws the same chart. */
-export function rng(seed: number): () => number {
-  let s = seed >>> 0 || 1;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
 
 /** Indexes an array that is known to be non-empty (the project compiles with noUncheckedIndexedAccess). */
 export function pick<T>(items: readonly T[], i: number): T {
@@ -27,13 +19,13 @@ export const GROUPS = ['North', 'South', 'East', 'West'];
 
 /** One value per (category, group) pair: the {x, y, c} shape used by grouped bar and line specs. */
 export function groupedRows(cats: readonly string[] = QUARTERS, groups: readonly string[] = GROUPS, seed = 7): Row[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return groups.flatMap((c) => cats.map((x) => ({ x, y: Math.round(20 + r() * 60), c })));
 }
 
 /** A random walk of `n` points with the labels D01, D02 ... */
 export function walk(n: number, seed = 3, group = 'Series'): Row[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   let y = 50;
   return Array.from({ length: n }, (_, i) => {
     y = Math.max(5, Math.min(95, y + (r() - 0.5) * 24));
@@ -50,7 +42,7 @@ export interface Point {
 
 /** Scatter points in three clusters, with a size and a type. */
 export function scatterPoints(n = 60, seed = 11): Point[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const types = ['Alpha', 'Beta', 'Gamma'];
   return Array.from({ length: n }, (_, i) => {
     const type = pick(types, i);

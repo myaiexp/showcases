@@ -1,6 +1,6 @@
 // Seeded tree data and a tooltip path helper for the Hierarchy examples (treemap, sunburst, circle packing)
+import { seededLcg } from '@/random.ts';
 import type { ISpec } from './chart.ts';
-import { rng } from './components-data.ts';
 
 export interface TreeNode {
   name: string;
@@ -10,7 +10,7 @@ export interface TreeNode {
 
 /** A small software-module tree: three levels, 36 leaves, values from a seeded generator. */
 export function moduleTree(seed = 5): TreeNode[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const leaves = (names: string[], base: number): TreeNode[] =>
     names.map((name) => ({ name, value: Math.round(base * (0.3 + r() * 1.4)) }));
   return [
@@ -44,7 +44,7 @@ export const reseed = (seed: number): TreeNode[] => moduleTree(seed);
 
 /** Country > region > product sales: three levels with six leaves per country. */
 export function salesTree(seed = 9): TreeNode[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const products = ['Office', 'Furniture', 'Electronics'];
   const region = (name: string): TreeNode => ({
     name,

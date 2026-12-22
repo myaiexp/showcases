@@ -1,10 +1,11 @@
 // Array functions: clampRange keeps a window's span inside bounds; inrange, span and extent read it
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycleSteps, normals, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycleSteps, normals } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const gauss = normals(rng(17));
+const gauss = normals(seeded(17));
 const values = Array.from({ length: 24 }, (_, i) => ({ i, v: Math.round(50 + 30 * Math.sin(i / 3.5) + gauss() * 8) }));
 
 const mount: Mount = async (el, ctx) => {

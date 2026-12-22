@@ -1,8 +1,8 @@
 // FAQ: a radar angle axis label as rich text: an icon, a bold name and a coloured value
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const KEYS = ['Speed', 'Power', 'Range', 'Armor', 'Magic', 'Luck'];
 // An icon drawn as an SVG data URL, so nothing is fetched.

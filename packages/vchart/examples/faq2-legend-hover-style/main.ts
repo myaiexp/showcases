@@ -1,8 +1,8 @@
 // FAQ: legend item hover: no item background, and a bigger shape in selectedHover/unSelectedHover
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const rand = seeded(5);

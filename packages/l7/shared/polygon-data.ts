@@ -1,7 +1,7 @@
 // Polygon sample data made in code: countries with fields, city blocks, card loops
 import type { ILayer, Scene } from '@antv/l7';
 import type { Feature, FeatureCollection, Geometry, Polygon } from 'geojson';
-import { rng } from './data.ts';
+import { seeded } from '@/random.ts';
 import type { Stage } from './stage.ts';
 import { pickCountries } from './world.ts';
 
@@ -49,7 +49,7 @@ function fields(i: number, name: string, r: () => number): RegionProps {
 
 /** European countries with density/floor/type/c fields (stand in for the docs' state-density JSON). */
 export function regions(names: readonly string[] = NAMES, seed = 5): FeatureCollection<Geometry, RegionProps> {
-  const r = rng(seed);
+  const r = seeded(seed);
   const picked = pickCountries(names);
   return {
     type: 'FeatureCollection',
@@ -68,7 +68,7 @@ export function blocks(
   opts: { center?: [number, number]; cell?: number; seed?: number } = {},
 ): FeatureCollection<Polygon, RegionProps> {
   const { center = [13.4, 52.5], cell = 0.012, seed = 9 } = opts;
-  const r = rng(seed);
+  const r = seeded(seed);
   const features: Feature<Polygon, RegionProps>[] = [];
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {

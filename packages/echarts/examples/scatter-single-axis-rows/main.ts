@@ -1,14 +1,14 @@
 // A punch card: seven singleAxis rows, one scatter series per row, with the symbol size showing the count per hour
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, slider, button, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/scatter-data.ts';
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const hours = Array.from({ length: 24 }, (_, h) => `${h}h`);
 
 /** counts[day][hour]: busy in the working hours, quiet at night. */
 function counts(seed: number): number[][] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return days.map((_, d) =>
     hours.map((__, h) => {
       const work = Math.exp(-((h - 14) ** 2) / 30) * (d < 5 ? 1 : 0.35);

@@ -1,10 +1,10 @@
 // Collect sort: order a data stream with a multi-field comparator, and read the order from a band scale
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rand = rng(61);
+const rand = seeded(61);
 const names = ['Ash', 'Birch', 'Cedar', 'Dogwood', 'Elm', 'Fir', 'Gum', 'Hazel', 'Iron', 'Juniper'];
 const rows = names.map((name, i) => ({ name, group: ['north', 'south', 'east'][i % 3], score: Math.round(10 + rand() * 80) }));
 

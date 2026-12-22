@@ -1,20 +1,12 @@
 // Small seeded datasets and a re-layout helper shared by the Layout section examples
 import type { BaseLayoutOptions, EdgeData, Graph, GraphData, NodeData } from '@antv/g6';
+import { seededLcg } from '@/random.ts';
 import { select, slider, toggle } from './controls.ts';
 import type { Stage } from './graph.ts';
 
-/** Deterministic pseudo-random numbers, so a layout example looks the same on every visit. */
-export function seeded(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
 /** A ring of `n` nodes with `chords` extra seeded edges across it. */
 export function ringGraph(n: number, chords = 0, seed = 7): GraphData {
-  const rnd = seeded(seed);
+  const rnd = seededLcg(seed);
   const nodes: NodeData[] = Array.from({ length: n }, (_, i) => ({ id: `n${i}` }));
   const edges: EdgeData[] = Array.from({ length: n }, (_, i) => ({ id: `r${i}`, source: `n${i}`, target: `n${(i + 1) % n}` }));
   for (let k = 0; k < chords; k++) {
@@ -27,7 +19,7 @@ export function ringGraph(n: number, chords = 0, seed = 7): GraphData {
 
 /** A random-looking tree of `n` nodes (each node hangs off an earlier one), as a graph. */
 export function treeGraph(n: number, seed = 3): GraphData {
-  const rnd = seeded(seed);
+  const rnd = seededLcg(seed);
   const nodes: NodeData[] = Array.from({ length: n }, (_, i) => ({ id: `t${i}`, data: { level: 0 } }));
   const edges: EdgeData[] = [];
   for (let i = 1; i < n; i++) {
@@ -125,7 +117,7 @@ export function toggleOption(
 
 /** `n` nodes that carry a seeded `data.value` in 0-100, with `m` seeded edges (the docs' grid and mds data, minus Math.random). */
 export function valueGraph(n: number, m: number, seed = 11): GraphData {
-  const rnd = seeded(seed);
+  const rnd = seededLcg(seed);
   return {
     nodes: Array.from({ length: n }, (_, i) => ({ id: `node-${i}`, data: { value: Math.round(rnd() * 100) } })),
     edges: Array.from({ length: m }, (_, i) => ({

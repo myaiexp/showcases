@@ -1,5 +1,5 @@
 // Gravel Rally forest: seeded tree spots clear of the road
-import { rng } from './rng.ts';
+import { seeded } from '@/random.ts';
 import { LIMIT, nearest, type Near, type Track } from './track.ts';
 
 export interface Tree {
@@ -22,7 +22,7 @@ export function worldRect(t: Track): { x: number; y: number; width: number; heig
 
 /** Trees on a jittered grid around the stage; none inside the wall (LIMIT) plus the canopy's reach. */
 export function treeSpots(t: Track, seed: number, variants: number): Tree[] {
-  const r = rng(seed * 977 + 3);
+  const r = seeded(seed * 977 + 3);
   const w = worldRect(t);
   const x0 = w.x - FOREST_PAD;
   const y0 = w.y - FOREST_PAD;

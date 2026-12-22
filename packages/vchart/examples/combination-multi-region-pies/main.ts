@@ -1,13 +1,13 @@
 // Four pie regions in a 2 x 2 grid layout with one shared legend underneath
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const REGIONS = ['DAU', 'New', 'MAU', 'Returning'];
 const TYPES = ['Mobile', 'Desktop', 'Tablet'];
 const rows = (region: string, seed: number): { type: string; value: number }[] => {
-  const r = rng(seed + region.length * 17);
+  const r = seededLcg(seed + region.length * 17);
   return TYPES.map((type) => ({ type, value: Math.round(10 + r() * 60) }));
 };
 

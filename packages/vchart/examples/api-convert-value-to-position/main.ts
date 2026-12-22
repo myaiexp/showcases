@@ -1,10 +1,10 @@
 // convertValueToPosition: an HTML threshold line at a value that is not part of the chart's data
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, readout, slider } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const CATS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const r = rng(4);
+const r = seededLcg(4);
 const DATA = CATS.map((day) => ({ day, value: Math.round(20 + r() * 70) }));
 
 const mount: Mount = (el, ctx) => {

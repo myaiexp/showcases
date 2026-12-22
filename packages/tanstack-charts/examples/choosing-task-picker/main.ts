@@ -5,13 +5,14 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scalePoint } from '@tanstack/charts/scales/point';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
 import { clusters, products, signups } from '../../shared/concepts-data.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const points = clusters(3, 15);
-const next = normal(rng(5), 100, 20);
+const next = normal(seeded(5), 100, 20);
 const samples = Array.from({ length: 300 }, (_, i) => ({ id: `o${i}`, value: next() }));
 const bins = binX(samples, { value: 'value', thresholds: 16 });
 const ranges = signups.map((r) => ({ ...r, low: r.value - 12, high: r.value + 15 }));

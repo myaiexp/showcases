@@ -1,5 +1,6 @@
 // Small inline datasets shared by the concept examples
-import { days, normal, rng, walk } from './random.ts';
+import { seeded } from '@/random.ts';
+import { days, normal, walk } from './random.ts';
 
 export interface MonthRow {
   month: string;
@@ -58,7 +59,7 @@ export const regionColors = ['#60a5fa', '#fb923c', '#4ade80'] as const;
 
 /** Three regional weekly series, 24 weeks each. */
 export function regionalSeries(seed = 7, weeks = 24): SeriesRow[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const out: SeriesRow[] = [];
   regions.forEach((region, r) => {
     const values = walk(random, weeks, 60 + r * 25, 4);
@@ -79,7 +80,7 @@ export interface PointRow {
 
 /** Scatter rows in three clusters with a third quantitative value. */
 export function clusters(seed = 11, perGroup = 24): PointRow[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const out: PointRow[] = [];
   const centers: [string, number, number][] = [['Adelie', 38, 18.5], ['Chinstrap', 49, 18], ['Gentoo', 47, 14.8]];
   for (const [group, cx, cy] of centers) {

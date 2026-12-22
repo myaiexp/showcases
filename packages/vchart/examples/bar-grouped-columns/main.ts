@@ -1,8 +1,9 @@
 // Grouped bars: xField as an array of category and group, seriesField for the column color
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { grouped, REGIONS, seeded } from '../../shared/cartesian-data.ts';
+import { grouped, REGIONS } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const all = grouped(seeded(5), ['Q1', 'Q2', 'Q3', 'Q4'], REGIONS);

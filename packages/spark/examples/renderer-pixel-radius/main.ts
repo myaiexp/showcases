@@ -2,16 +2,16 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, slider, overlay } from '../../shared/controls.ts';
 import { pingPong } from '../../shared/scenes.ts';
-import { rng } from '../../shared/subjects.ts';
 
 const quat = new THREE.Quaternion();
 
 /** A 6 x 30 unit checkered road of tiny splats, plus a few giant ones right by the camera. */
 function pushScene(splats: PackedSplats, count: number): void {
-  const rand = rng(21);
+  const rand = seeded(21);
   const c = new THREE.Vector3();
   const s = new THREE.Vector3();
   const col = new THREE.Color();

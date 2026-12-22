@@ -1,16 +1,8 @@
 // The four axis types side by side: category, value, time and log
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, button, every } from '../../shared/chart.ts';
-
-// Small seeded PRNG so the data is the same on every load.
-function rng(seed: number): () => number {
-  let s = seed;
-  return () => {
-    s = (s * 1664525 + 1013904223) % 4294967296;
-    return s / 4294967296;
-  };
-}
 
 const DAY = 86400000;
 const start = Date.UTC(2026, 0, 1);
@@ -62,7 +54,7 @@ function build(rand: () => number, logBase: number, preview: boolean): EChartsOp
 const mount: Mount = (el, ctx) => {
   const bar = ctx.preview ? null : controlBar(el);
   const { chart, dispose } = createChart(el, ctx, { height: 480 });
-  const rand = rng(7);
+  const rand = seededLcg(7);
   let logBase = 10;
   const refresh = (): void => {
     chart.setOption(build(rand, logBase, ctx.preview));

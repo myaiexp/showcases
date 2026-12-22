@@ -1,7 +1,8 @@
 // A ShaderMaterial with an INSTANCING branch and per-instance colour
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createAdvScene, rng } from '../../shared/advanced.ts';
+import { seeded } from '@/random.ts';
+import { createAdvScene } from '../../shared/advanced.ts';
 import { createPanel } from '../../shared/panel.ts';
 import type { ShaderDesc } from '../../shared/shaders.ts';
 
@@ -66,7 +67,7 @@ const mount: Mount = async (el, ctx) => {
     { semantic: pc.SEMANTIC_ATTR12, components: 4, type: pc.TYPE_FLOAT32 },
     { semantic: pc.SEMANTIC_ATTR13, components: 3, type: pc.TYPE_FLOAT32 },
   ]);
-  const rand = rng(5);
+  const rand = seeded(5);
   const data = new Float32Array(COUNT * 7);
   const colour = new pc.Color();
   const inner = new pc.Color().fromString('#ff7a45');

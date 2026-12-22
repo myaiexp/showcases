@@ -2,13 +2,13 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, slider, overlay } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 /** A translucent hollow sphere shell of soft splats in one colour. */
 function pushShell(splats: PackedSplats, hue: number, count: number, seed: number): void {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3().setScalar(0.035);
   const quaternion = new THREE.Quaternion();

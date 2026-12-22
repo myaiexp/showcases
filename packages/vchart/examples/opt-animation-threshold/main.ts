@@ -1,9 +1,9 @@
 // animationThreshold: the data size above which the chart's animation is skipped
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
 import { mountReplay } from '../../shared/anim-data.ts';
-import { rng } from '../../shared/components-data.ts';
 
 interface S {
   count: number;
@@ -11,7 +11,7 @@ interface S {
 }
 
 const rows = (count: number): { i: string; v: number }[] => {
-  const r = rng(count * 31 + 7);
+  const r = seededLcg(count * 31 + 7);
   return Array.from({ length: count }, (_, k) => ({ i: String(k + 1), v: Math.round(20 + r() * 70) }));
 };
 

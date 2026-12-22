@@ -1,8 +1,9 @@
 // One datum per mark: shape, size and colour encode fields, a custom state marks big scores
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { classScores, seeded } from '../../shared/concepts-data.ts';
+import { classScores } from '../../shared/concepts-data.ts';
 
 const rand = seeded(14);
 const DAYS = ['Monday', 'Tuesday', 'Wednesday'];

@@ -3,10 +3,10 @@ import { createFindNearestPolyResult, DEFAULT_QUERY_FILTER, findNearestPoly, fin
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { LIME, marker, PALETTE, pathLine } from '../../shared/draw.ts';
 import { courtyard } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { buildGraph, dijkstra } from './graph.ts';
 
@@ -22,7 +22,7 @@ const mount: Mount = (el, ctx) => {
   stage.show(createNavMeshHelper(navMesh));
 
   const graph = buildGraph(navMesh);
-  const rand = mulberry32(61);
+  const rand = seeded(61);
   const nearest = createFindNearestPolyResult();
   const targets: number[] = [];
   for (let i = 0; i < 5; i++) {

@@ -1,9 +1,10 @@
 // The regression helpers on one scatter: coef, rSquared and predict curves
 import * as vega from 'vega';
+import { seeded } from '@/random.ts';
 import { api } from '../../shared/vega-api.ts';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { normals, rng } from '../../shared/cards.ts';
+import { normals } from '../../shared/cards.ts';
 import { select } from '../../shared/controls.ts';
 import { labelMark } from '../../shared/stats-kit.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -13,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
 
   // Positive, curved data, so the log, exp and power forms are all legal fits.
-  const gauss = normals(rng(4));
+  const gauss = normals(seeded(4));
   const pts: Pt[] = Array.from({ length: 32 }, (_, i) => {
     const x = 1 + (i / 31) * 19;
     return { x: Math.round(x * 100) / 100, y: Math.max(0.5, Math.round((3 * Math.sqrt(x) + gauss() * 0.9) * 100) / 100) };

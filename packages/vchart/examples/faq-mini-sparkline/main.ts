@@ -1,11 +1,11 @@
 // FAQ: a minimal sparkline: a line chart with axes, legend, tooltip and padding switched off
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const series = (seed: number): { x: number; y: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   let y = 50;
   return Array.from({ length: 24 }, (_, x) => ({ x, y: (y = Math.max(5, Math.min(95, y + (r() - 0.5) * 30))) }));
 };

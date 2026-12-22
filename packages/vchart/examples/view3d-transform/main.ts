@@ -1,12 +1,12 @@
 // options3d alpha, beta and enableView3dTransform: set the camera, and let the reader drag it
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, readout, slider } from '../../shared/chart.ts';
 import { INIT_3D, orbit, register3d, setCamera } from '../../shared/chart3d.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const r = rng(5);
+const r = seededLcg(5);
 const data = DAYS.map((month) => ({ month, sales: Math.round(10 + r() * 35) }));
 
 const mount: Mount = (el, ctx) => {

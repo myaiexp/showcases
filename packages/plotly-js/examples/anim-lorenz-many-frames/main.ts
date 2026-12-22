@@ -1,7 +1,7 @@
 // Plotly.animate with zero durations as a fast redraw path for a numerical simulation
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/stat-data.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const n = 100;
@@ -9,7 +9,7 @@ const dt = 0.015;
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 420 });
-  const rand = rng(171);
+  const rand = seeded(171);
   const x = Array.from({ length: n }, () => rand() * 2 - 1);
   const y = Array.from({ length: n }, () => rand() * 2 - 1);
   const z = Array.from({ length: n }, () => 30 + rand() * 10);

@@ -1,8 +1,9 @@
 // Paths: changed pathsData animates, pathTransitionDuration sets how long
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, slider } from '../../shared/controls.ts';
-import { cities, rng } from '../../shared/places.ts';
+import { cities } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -12,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Set n always has the same paths: four walks of five cities each.
   const makeSet = (n: number) => {
-    const rand = rng(300 + n);
+    const rand = seeded(300 + n);
     return Array.from({ length: 4 }, () =>
       Array.from({ length: 5 }, () => {
         const c = cities[Math.floor(rand() * cities.length)]!;

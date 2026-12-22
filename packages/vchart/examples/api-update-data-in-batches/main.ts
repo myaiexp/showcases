@@ -1,15 +1,15 @@
 // updateDataInBatches: two data ids replaced in one render
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { button, controlBar, createChart, every, readout, type ISpec } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const CATS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const sales = (seed: number): { day: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return CATS.map((day) => ({ day, value: Math.round(30 + r() * 60) }));
 };
 const target = (seed: number): { day: string; goal: number }[] => {
-  const r = rng(seed + 100);
+  const r = seededLcg(seed + 100);
   return CATS.map((day) => ({ day, goal: Math.round(40 + r() * 40) }));
 };
 

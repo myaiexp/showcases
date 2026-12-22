@@ -1,7 +1,5 @@
-// Seeded random numbers and point clouds: the same sample data on every visit
+// Normal draws and point clouds drawn from a seeded generator
 import { ll, type LonLat } from './world.ts';
-
-export { seeded as rng } from '@/random.ts';
 
 /** A normally distributed number (mean 0, deviation 1) from a uniform generator. */
 export function gauss(rand: () => number): number {

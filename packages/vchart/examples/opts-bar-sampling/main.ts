@@ -1,11 +1,11 @@
 // Bar series sampling and samplingFactor on 2000 bars
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { select, slider } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const METHODS = ['none', 'lttb', 'min', 'max', 'sum', 'average'];
-const r = rng(23);
+const r = seededLcg(23);
 let level = 50;
 const rows = Array.from({ length: 2000 }, (_, i) => {
   level = Math.max(5, Math.min(95, level + (r() - 0.5) * 12));

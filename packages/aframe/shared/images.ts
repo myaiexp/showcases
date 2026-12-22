@@ -24,7 +24,7 @@ export function paint(key: string, w: number, h: number, painter: Painter): stri
 }
 
 /** A seeded random in [0, 1), so painted noise is the same on every load. */
-export function seeded(seed: number): () => number {
+export function seededXorshift(seed: number): () => number {
   let s = seed >>> 0 || 1;
   return () => {
     s ^= s << 13;
@@ -68,7 +68,7 @@ export function grid(lines = 8, ground = '#22313f', line = '#7fb8e0', size = 256
 /** Running-bond bricks with mortar and per-brick tint. */
 export function bricks(size = 256): string {
   return paint(`bricks:${size}`, size, size, (g, w) => {
-    const rnd = seeded(7);
+    const rnd = seededXorshift(7);
     g.fillStyle = '#c9c2b4';
     g.fillRect(0, 0, w, w);
     const rows = 8;
@@ -87,7 +87,7 @@ export function bricks(size = 256): string {
 /** Soft value noise in grey: clouds, a roughness map or a height map. */
 export function noise(seed = 1, size = 256, scale = 8): string {
   return paint(`noise:${seed}:${size}:${scale}`, size, size, (g, w) => {
-    const rnd = seeded(seed);
+    const rnd = seededXorshift(seed);
     const n = scale + 1;
     const lattice = Array.from({ length: n * n }, () => rnd());
     const at = (x: number, y: number): number => lattice[(y % n) * n + (x % n)]!;
@@ -164,7 +164,7 @@ export function panorama(opts: PanoramaOptions = {}, width = 1024): string {
     g.fillStyle = ground;
     g.fillRect(0, h / 2, w, h / 2);
     if (hills) {
-      const rnd = seeded(seed);
+      const rnd = seededXorshift(seed);
       const phases = [rnd() * 6, rnd() * 6, rnd() * 6];
       g.fillStyle = hills;
       g.beginPath();

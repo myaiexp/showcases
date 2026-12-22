@@ -1,6 +1,7 @@
 // A generated block grid of footprints with podium and tower parts
 import type { Feature, FeatureCollection, Polygon } from 'geojson';
-import { cities, seeded } from '../../shared/basemap.ts';
+import { seededLcg } from '@/random.ts';
+import { cities } from '../../shared/basemap.ts';
 
 export const CITY = cities.helsinki;
 
@@ -12,7 +13,7 @@ function box(lng: number, lat: number, w: number, h: number): Polygon {
 }
 
 export function blocks(n = 14): FeatureCollection<Polygon> {
-  const rand = seeded(99);
+  const rand = seededLcg(99);
   const dLat = 0.0011;
   const dLng = dLat / Math.cos((CITY[1] * Math.PI) / 180);
   const features: Feature<Polygon>[] = [];

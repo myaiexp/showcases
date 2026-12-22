@@ -86,8 +86,11 @@ package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`
   order its examples use.
 - `src/random.ts`: `seeded(seed)` returns a repeatable stand-in for `Math.random`, for sample
   data and drawings that must look the same on every mount. Examples import it straight from
-  `@/random.ts`. The integrity test fails a package that pastes its own copy of the generator
-  (mulberry32). A page the example loads in an iframe cannot import it and keeps its own.
+  `@/random.ts`, under that name. `seededLcg` and `seededParkMiller` are older generators kept for
+  the pictures already drawn from them; new examples use `seeded`. The integrity test fails a
+  package that pastes its own copy of `seeded` (mulberry32), aliases one of these, or names a
+  function of its own `seeded` or `rng`. A page the example loads in an iframe cannot import it
+  and keeps its own.
 
 Files made in code (examples never download) go through `src/assets/`, which knows no library:
 `wav.ts` (`wavBytes`, `wavBlob`), `data-url.ts` (`dataUrl`, `toBase64`) and `gltf/`, with `Glb`

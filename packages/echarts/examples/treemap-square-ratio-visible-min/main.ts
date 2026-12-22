@@ -1,10 +1,10 @@
 // Treemap layout tuning: squareRatio, visibleMin and childrenVisibleMin on many uneven nodes
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
 
 // Deterministic skewed sizes: a few big nodes, many tiny ones.
-let seed = 11;
-const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rnd = seededParkMiller(11);
 const data = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta'].map((group) => ({
   name: group,
   children: Array.from({ length: 14 }, (_, i) => ({ name: `${group[0]}${i + 1}`, value: Math.round(2 + rnd() ** 3 * 300) })),

@@ -1,8 +1,8 @@
 // Gauge with coloured segments: a gauge series for the bands plus a gaugePointer series, in a common chart
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/polar-data.ts';
 
 // Each band runs from the start of the dial to its end value, and the longest is drawn first, so the
 // shorter ones sit on top of it and only their remainders show.
@@ -65,7 +65,7 @@ const mount: Mount = (el, ctx) => {
     tooltip: { visible: false },
   } as unknown as ISpec;
   const { vchart, release } = createChart(el, ctx, spec);
-  const r = rng(11);
+  const r = seededLcg(11);
   const stop = every(2000, () => {
     void vchart.updateData('reading', [{ type: 'reading', value: Math.round(5 + r() * 90), length: 100 }]);
   });

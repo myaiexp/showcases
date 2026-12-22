@@ -1,10 +1,11 @@
 // FAQ: thin out crowded line points with markOverlap, pointDis and pointDisMul
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
-const r = rng(77);
+const r = seededLcg(77);
 let y = 50;
 const values = Array.from({ length: 160 }, (_, x) => ({ x, y: (y = Math.max(5, Math.min(95, y + (r() - 0.5) * 14))) }));
 const MODES = ['every point', 'markOverlap: true'] as const;

@@ -4,9 +4,9 @@ import { DEFAULT_QUERY_FILTER, findRandomPoint } from 'navcat';
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { plaza } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -29,7 +29,7 @@ const mount: Mount = (el, ctx) => {
   const matrix = new THREE.Matrix4();
 
   // Reservoir sampling over the polygons: every call returns one point and the polygon it is on.
-  let rand = mulberry32(3);
+  let rand = seeded(3);
   const sample = (): void => {
     cloud.count = 0;
     for (let i = 0; i < total; i++) {
@@ -45,7 +45,7 @@ const mount: Mount = (el, ctx) => {
 
   let seed = 3;
   const resample = (): void => {
-    rand = mulberry32(++seed);
+    rand = seeded(++seed);
     sample();
   };
   if (stage.preview) stage.every(2500, resample);

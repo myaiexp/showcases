@@ -2,16 +2,16 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, slider, overlay } from '../../shared/controls.ts';
 import { pingPong } from '../../shared/scenes.ts';
-import { rng } from '../../shared/subjects.ts';
 
 type Mode = 'focalAdjustment' | 'clipXY';
 
 /** A jittered grid of colourful splats on a wall 2 units ahead, wider than the view. */
 function pushWall(splats: PackedSplats): void {
-  const rand = rng(17);
+  const rand = seeded(17);
   const c = new THREE.Vector3();
   const s = new THREE.Vector3();
   const q = new THREE.Quaternion();

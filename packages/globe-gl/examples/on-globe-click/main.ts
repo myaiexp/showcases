@@ -1,8 +1,8 @@
 // onGlobeClick: the clicked lat and lng, used to drop a marker where you click
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { readout } from '../../shared/controls.ts';
-import { rng } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
   if (stage.preview) {
     // The fake pointer clicks a random spot on the visible face every 1.2 s.
     const ghost = stage.ghost(globe);
-    const rand = rng(4);
+    const rand = seeded(4);
     stage.every(1200, () => {
       ghost.px(stage.width / 2 + (rand() - 0.5) * 110, stage.height / 2 + (rand() - 0.5) * 110);
       stage.after(150, () => ghost.click());

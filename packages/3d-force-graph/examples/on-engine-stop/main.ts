@@ -1,15 +1,15 @@
 // Force engine: onEngineStop fires when the layout freezes, the moment to frame the finished graph
 import ForceGraph3D, { type ForceGraph3DInstance } from '3d-force-graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, checkbox } from '../../shared/controls.ts';
-import { rng } from '../../shared/data.ts';
 import type { TData, TLink, TNode } from '../../shared/data.ts';
 import { overlay } from '../../shared/overlay.ts';
 import { createStage } from '../../shared/stage.ts';
 
 /** A fresh random graph each call, of 20 to 40 nodes. */
 function randomGraph(seed: number): TData {
-  const r = rng(seed);
+  const r = seeded(seed);
   const n = 20 + Math.floor(r() * 20);
   const nodes: TNode[] = Array.from({ length: n }, (_, i) => ({ id: i, name: `node ${i}`, group: 1 + (i % 3) }));
   const links: TLink[] = nodes.slice(1).map((node) => ({ source: node.id, target: Math.floor(r() * (node.id as number)) }));

@@ -1,12 +1,12 @@
 // Extent: the [min, max] of a field lands in a signal, and the data passes through unchanged
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const make = (n: number): object[] => {
-  const rand = rng(70 + n);
+  const rand = seeded(70 + n);
   return Array.from({ length: 24 }, (_, i) => ({ i, v: Math.round(15 + rand() * 70) }));
 };
 

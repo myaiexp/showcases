@@ -1,14 +1,14 @@
 // isValidCell on a list of 64-bit values, plus a box to try your own hex value
 import { getResolution, hexToU64, isCompactionMarker, isValidCell, lonLatToCell, u64ToHex } from 'a5-js';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { city } from '../../shared/world.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { height: 360, hint: 'Type a hex value (up to 16 digits) to test it. A cell is valid; the marker and unused tags are not.' });
 
-  const rand = rng(5);
+  const rand = seeded(5);
   const random = (): bigint => (BigInt(Math.floor(rand() * 2 ** 32)) << 32n) | BigInt(Math.floor(rand() * 2 ** 32));
   // Random 64-bit values are valid about half the time (any odd one is a resolution 30 cell): draw until one is not.
   const invalid = (): bigint => {

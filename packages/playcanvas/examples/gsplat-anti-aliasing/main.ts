@@ -1,6 +1,7 @@
 // Anti-aliased and plain splats side by side, and the scene-wide override
 import type { Mount } from '@/types.ts';
-import { cloudContainer, createSplatScene, emptyCloud, gauss, hue, rng, type SplatCloud } from '../../shared/gsplat.ts';
+import { seeded } from '@/random.ts';
+import { cloudContainer, createSplatScene, emptyCloud, gauss, hue, type SplatCloud } from '../../shared/gsplat.ts';
 import { createPanel } from '../../shared/panel.ts';
 
 type Override = 'undefined (follow each resource)' | 'true (all compensated)' | 'false (none compensated)';
@@ -13,7 +14,7 @@ const OVERRIDES: Record<Override, boolean | undefined> = {
 /** A dense fuzz of tiny splats: the case where uncompensated opacity looks glittery. */
 function fuzz(count: number): SplatCloud {
   const cloud = emptyCloud(count);
-  const r = rng(17);
+  const r = seeded(17);
   for (let i = 0; i < count; i++) {
     const a = r() * Math.PI * 2;
     const u = r() * 2 - 1;

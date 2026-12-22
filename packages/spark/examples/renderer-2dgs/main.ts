@@ -2,13 +2,13 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, checkbox, slider, overlay } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 /** Flat discs tiling a sphere, each facing outward: scale z is exactly 0. */
 function pushDiscs(splats: PackedSplats, count: number): void {
-  const rand = rng(8);
+  const rand = seeded(8);
   const c = new THREE.Vector3();
   const dir = new THREE.Vector3();
   const s = new THREE.Vector3();

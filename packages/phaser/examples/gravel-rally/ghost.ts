@@ -1,5 +1,5 @@
 // Gravel Rally ghost: capped 20 Hz lap recorder and replay
-import { angleDiff } from './rng.ts';
+import { angleDiff } from './angle.ts';
 
 export const GHOST_HZ = 20;
 /** Frames kept at most: 3 minutes of one lap. A longer lap is cut off, not grown. */

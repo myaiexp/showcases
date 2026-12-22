@@ -1,5 +1,6 @@
 // Storm Jar scene state: pooled rain streaks, splashes and bolts, stepped by dt (no drawing, no Tone)
-import { flicker, makeBolt, rng, type Bolt } from './bolt.ts';
+import { seededLcg } from '@/random.ts';
+import { flicker, makeBolt, type Bolt } from './bolt.ts';
 import { closeness, flashPower } from './weather.ts';
 
 export const STREAKS = 150;
@@ -48,7 +49,7 @@ export interface Scene {
 }
 
 export function createScene(): Scene {
-  const rand = rng(7);
+  const rand = seededLcg(7);
   const fresh = (randomV: boolean): Streak => {
     const z = 0.25 + 0.75 * Math.random();
     return { u: Math.random(), v: randomV ? 0.1 + 0.8 * Math.random() : 0.1, z, speed: 0.55 + 0.7 * z };

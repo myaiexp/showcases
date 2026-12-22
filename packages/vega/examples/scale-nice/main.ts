@@ -1,12 +1,13 @@
 // nice extends an irregular data domain to round values, with a tick count for finer control
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(9);
+  const rand = seeded(9);
   const values = [{ v: 0.2014, j: 0.5 }, { v: 0.9967, j: 0.5 }, ...Array.from({ length: 30 }, () => ({ v: 0.2014 + rand() * 0.7953, j: rand() }))];
 
   const spec: Spec = {

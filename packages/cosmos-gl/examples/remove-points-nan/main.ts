@@ -1,15 +1,16 @@
 // A NaN position removes a point: it fades out and every other point stays put
 import { Graph } from '@cosmos.gl/graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { mesh, rng } from '../../shared/data.ts';
+import { mesh } from '../../shared/data.ts';
 import { colors, hsl } from '../../shared/color.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Remove points: their slots stay, so every other point keeps its index and place.' });
   const data = mesh(10, 7, 36);
   const positions = data.positions.slice();
-  const pick = rng(11);
+  const pick = seeded(11);
 
   const graph = stage.own(
     new Graph(

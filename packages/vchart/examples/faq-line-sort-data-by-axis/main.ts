@@ -1,11 +1,12 @@
 // FAQ: lines that double back on themselves, fixed by sortDataByAxis
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
 // Points are listed out of x order, as they would arrive from two merged queries.
-const r = rng(9);
+const r = seededLcg(9);
 const xs = [1, 7, 3, 9, 5, 2, 8, 4, 6, 10];
 const values = ['A', 'B'].flatMap((c, k) => xs.map((x) => ({ x, y: Math.round(20 + x * 6 + k * 15 + r() * 25), c })));
 

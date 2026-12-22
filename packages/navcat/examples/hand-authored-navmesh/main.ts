@@ -14,9 +14,9 @@ import {
 import { createNavMeshHelper } from 'navcat/three';
 import * as THREE from 'three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { LIME, marker, ORANGE, pathLine, PINK } from '../../shared/draw.ts';
 import { clay, FLOOR } from '../../shared/levels.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -95,7 +95,7 @@ const mount: Mount = (el, ctx) => {
     stage.say(`${tilePolys.polys.length} hand-written polygons; findPath: ${points.length} corner points`);
   };
 
-  const rand = mulberry32(5);
+  const rand = seeded(5);
   const randomPoint = (): Vec3 => findRandomPoint(navMesh, DEFAULT_QUERY_FILTER, rand).position.slice() as Vec3;
   if (stage.preview) {
     update(randomPoint(), randomPoint());

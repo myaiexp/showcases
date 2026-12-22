@@ -3,11 +3,11 @@ import { colorLegend, defineChart, dot, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleSequential } from 'd3-scale';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(77);
+const random = seeded(77);
 const rows = Array.from({ length: 50 }, (_, i) => ({ id: `p${i}`, x: random() * 10, y: random() * 10, level: 3.7 + random() * 92.5 }));
 const ramp = (t: number): string => `hsl(${Math.round(160 - 120 * t)} 75% ${Math.round(70 - 30 * t)}%)`;
 

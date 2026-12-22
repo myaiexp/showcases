@@ -1,8 +1,8 @@
 // Downsampling a long line: sampling and samplingFactor
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const rand = seeded(90);

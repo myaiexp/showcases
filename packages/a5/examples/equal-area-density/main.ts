@@ -1,8 +1,9 @@
 // Seeded points counted per cell: with equal areas, count is density
 import { cellArea, cellToBoundary, lonLatToCell } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap, type LonLat } from '../../shared/map.ts';
-import { cluster, rng } from '../../shared/random.ts';
+import { cluster } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { CITIES } from '../../shared/world.ts';
 
@@ -13,7 +14,7 @@ const mount: Mount = (el, ctx) => {
   const map = createMap(stage, { center: [5, 47], km: stage.preview ? 2600 : 2800 });
 
   // Synthetic data: Gaussian clouds around each city, shuffled so every city fills in at once.
-  const rand = rng(11);
+  const rand = seeded(11);
   const points: LonLat[] = Object.entries(SIZES).flatMap(([name, n]) => cluster(rand, CITIES[name as keyof typeof SIZES], 38, n));
   for (let i = points.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));

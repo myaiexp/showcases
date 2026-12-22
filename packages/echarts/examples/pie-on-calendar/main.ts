@@ -1,7 +1,7 @@
 // One small pie per day, each placed on a calendar through coordinateSystem 'calendar' and its date as the centre
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { controlBar, createChart, every, select, slider, button } from '../../shared/chart.ts';
-import { rng } from '../../shared/pie-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const bar = ctx.preview ? null : controlBar(el);
@@ -9,7 +9,7 @@ const mount: Mount = (el, ctx) => {
 
   const look = { month: '2026-03', radius: 15, seed: 7 };
   const apply = (): void => {
-    const rand = rng(look.seed);
+    const rand = seededParkMiller(look.seed);
     const [y, m] = look.month.split('-').map(Number) as [number, number];
     const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
     // A pie series per day: closed, pending and open tickets.

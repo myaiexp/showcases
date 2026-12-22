@@ -12,10 +12,10 @@ import {
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { dot, PALETTE } from '../../shared/draw.ts';
 import { terrain } from '../../shared/levels-extra.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 type Ball = { mesh: ReturnType<typeof dot>; x: number; z: number; y: number; floor: number; rest: number };
@@ -31,7 +31,7 @@ const mount: Mount = (el, ctx) => {
   );
   stage.show(createNavMeshHelper(navMesh));
 
-  const rand = mulberry32(48);
+  const rand = seeded(48);
   const nearest = createFindNearestPolyResult();
   const heightResult = createGetPolyHeightResult();
   const balls: Ball[] = [];

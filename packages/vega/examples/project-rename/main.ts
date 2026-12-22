@@ -1,13 +1,13 @@
 // Project: keep chosen fields, unnest sub-fields and rename them
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle, rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const names = ['Oulu', 'Kemi', 'Rovala', 'Kuusamo', 'Sodan', 'Ivalo'];
 const make = (n: number): object[] => {
-  const rand = rng(200 + n);
+  const rand = seeded(200 + n);
   return names.map((name) => ({
     station: { name, alt: Math.round(20 + rand() * 280) },
     reading: { temp: Math.round((-12 + rand() * 20) * 10) / 10 },

@@ -1,8 +1,8 @@
 // Mark styles from scales: size and shape of two series bound to shared spec.scales
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const rand = seeded(2);
 const data1 = (): { x: string; y: number; type: string }[] =>

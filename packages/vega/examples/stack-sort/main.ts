@@ -1,12 +1,13 @@
 // sort decides the order of segments inside every stack, by series name or by value
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(23);
+  const rand = seeded(23);
   const values = 'ABCDEF'.split('').flatMap((cat) =>
     ['p', 'q', 'r', 's'].map((s) => ({ cat, s, v: Math.round(3 + rand() * 14) })),
   );

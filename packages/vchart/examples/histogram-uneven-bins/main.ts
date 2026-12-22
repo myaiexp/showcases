@@ -1,7 +1,7 @@
 // Histogram with uneven intervals: bar widths follow the from and to fields
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const EDGES = [0, 10, 16, 20, 30, 50, 80, 100];

@@ -1,7 +1,8 @@
 // One mesh instance with an instancing buffer draws a forest into a layer
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createAdvScene, discBounds, rng, scatterMatrices } from '../../shared/advanced.ts';
+import { seeded } from '@/random.ts';
+import { createAdvScene, discBounds, scatterMatrices } from '../../shared/advanced.ts';
 import { colorMaterial } from '../../shared/graphics-basics.ts';
 import { createPanel } from '../../shared/panel.ts';
 
@@ -18,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
   const treeMesh = pc.Mesh.fromGeometry(device, new pc.ConeGeometry({ baseRadius: 0.5, peakRadius: 0, height: 1, heightSegments: 1, capSegments: 12 }));
 
   // The default instancing format holds a world matrix per instance, so the node stays at identity.
-  const matrices = scatterMatrices(MAX_TREES, RADIUS, rng(7), [0.8, 2.4]);
+  const matrices = scatterMatrices(MAX_TREES, RADIUS, seeded(7), [0.8, 2.4]);
   const instanceBuffer = new pc.VertexBuffer(device, pc.VertexFormat.getDefaultInstancingFormat(device), MAX_TREES, { data: matrices });
 
   const forest = new pc.MeshInstance(treeMesh, treeMaterial, new pc.GraphNode('Forest'));

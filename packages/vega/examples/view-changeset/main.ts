@@ -2,7 +2,7 @@
 import * as vega from 'vega';
 import type { Spec, ViewOptions } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { button } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -12,7 +12,7 @@ interface Row {
 }
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(52);
+  const rand = seeded(52);
   let next = 1;
   const make = (n: number): Row[] => Array.from({ length: n }, () => ({ id: next++, v: Math.round(20 + rand() * 75) }));
   const initial = make(5);

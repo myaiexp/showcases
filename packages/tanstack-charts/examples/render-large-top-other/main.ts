@@ -4,11 +4,11 @@ import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(77);
+const random = seeded(77);
 const categories = Array.from({ length: 3000 }, (_, i) => ({ name: `item-${i + 1}`, count: Math.round(9000 / (i + 1) ** 0.85 + random() * 3) })).sort((a, b) => b.count - a.count);
 const total = categories.reduce((s, c) => s + c.count, 0);
 

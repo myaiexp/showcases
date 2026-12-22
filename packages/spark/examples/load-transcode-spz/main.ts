@@ -2,17 +2,18 @@
 import * as THREE from 'three';
 import { PackedSplats, SplatFileType, SplatMesh, transcodeSpz } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, overlay, slider } from '../../shared/controls.ts';
 import { wrapInCard } from '../../shared/labels.ts';
-import { pushTorusKnot, rng } from '../../shared/subjects.ts';
+import { pushTorusKnot } from '../../shared/subjects.ts';
 import { formatBytes, spzFromPacked } from '../../shared/bytes.ts';
 
 /** A knot whose splats have scattered opacities, so an opacity threshold has something to cut. */
 async function sourceBytes(count: number): Promise<Uint8Array> {
   const splats = new PackedSplats();
   pushTorusKnot(splats, count);
-  const rand = rng(5);
+  const rand = seeded(5);
   splats.forEachSplat((i, center, scales, quat, _opacity, color) => {
     splats.setSplat(i, center, scales, quat, 0.1 + 0.9 * rand(), color);
   });

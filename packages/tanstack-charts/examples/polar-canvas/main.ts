@@ -4,11 +4,12 @@ import { canvasChartRenderer } from '@tanstack/charts/canvas';
 import { angleGrid, polar, radialDot, radialGrid } from '@tanstack/charts/polar';
 import { scaleLinear } from 'd3-scale';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(77);
+const random = seeded(77);
 const noise = normal(random, 0, 0.12);
 const rows = Array.from({ length: 1500 }, (_, id) => {
   const angle = random() * 360;

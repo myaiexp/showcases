@@ -4,11 +4,11 @@ import { cell, defineChart, mountChart } from '@tanstack/charts';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(5);
+const random = seeded(5);
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const hours = ['9', '10', '11', '12', '13', '14', '15', '16'];
 const rows = weekdays.flatMap((weekday, d) =>

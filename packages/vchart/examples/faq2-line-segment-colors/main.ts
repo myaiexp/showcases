@@ -1,9 +1,9 @@
 // FAQ: line.style.stroke and lineDash as callbacks give one line several colours
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const rand = seeded(2);
 const series = Array.from({ length: 12 }, (_, i) => ({ x: `W${i + 1}`, y: Math.round(30 + i * 3 + rand() * 12) }));

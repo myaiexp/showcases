@@ -2,7 +2,7 @@
 import * as vega from 'vega';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { button } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -42,7 +42,7 @@ class RunningMax extends vega.Transform {
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(31);
+  const rand = seeded(31);
   let n = 0;
   const reading = (): { n: number; v: number } => ({ n: n++, v: Math.round(20 + 60 * rand() ** 1.6) });
   const window = 24;

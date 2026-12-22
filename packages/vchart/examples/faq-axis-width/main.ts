@@ -1,8 +1,9 @@
 // FAQ: give long axis labels room with axes[i].width
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
 const NAMES = [
   'Department of Marine Biology',
@@ -12,7 +13,7 @@ const NAMES = [
   'Centre for Climate Research',
 ];
 const rows = (seed: number): { dept: string; n: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return NAMES.map((dept) => ({ dept, n: Math.round(20 + r() * 80) }));
 };
 

@@ -1,13 +1,13 @@
 // Heatmap cells with value labels: label.formatter, itemStyle gaps and rounded cells, and labelLayout hideOverlap on dense grids
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, slider, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/scatter-data.ts';
 
 const COLS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X'];
 
 /** [column, row, value] cells for a `cols` by `rows` grid. */
 function cells(cols: number, rows: number, seed: number): number[][] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const out: number[][] = [];
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) out.push([x, y, Math.round(100 * (0.5 + 0.5 * Math.sin(x * 0.7 + y * 0.9 + seed)) * (0.6 + 0.4 * r()))]);
   return out;

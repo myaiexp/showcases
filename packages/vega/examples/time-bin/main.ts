@@ -1,9 +1,10 @@
 // timeBin picks time units and a step for an extent; timeFloor then bins with them
 import * as vega from 'vega';
+import { seeded } from '@/random.ts';
 import { api } from '../../shared/vega-api.ts';
 import type { Spec, TimeUnit } from 'vega';
 import type { Mount } from '@/types.ts';
-import { normals, rng } from '../../shared/cards.ts';
+import { normals } from '../../shared/cards.ts';
 import { select, slider } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -14,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
   const day = 864e5;
   const base = new Date(2010, 0, 1).getTime();
-  const gauss = normals(rng(11));
+  const gauss = normals(seeded(11));
 
   const compute = (span: string, maxbins: number): { rows: { t0: number; t1: number; n: number }[]; label: string } => {
     const length = (spans[span] ?? 21) * day;

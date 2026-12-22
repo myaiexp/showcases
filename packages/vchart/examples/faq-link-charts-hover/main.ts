@@ -1,11 +1,12 @@
 // FAQ: link two charts: dimensionHover on one drives setDimensionIndex on the other
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const r = rng(14);
+const r = seededLcg(14);
 const visits = DAYS.map((day) => ({ day, n: Math.round(100 + r() * 400) }));
 const orders = DAYS.map((day) => ({ day, n: Math.round(10 + r() * 90) }));
 

@@ -1,8 +1,8 @@
 // Hover previews a detail trace, click pins it: two handlers sharing one piece of state
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { asEv } from '../../shared/events-kit.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { restyle } from '../../shared/basic-util.ts';
 import { Fx } from '../../shared/fx.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -13,7 +13,7 @@ const BASE = '#60a5fa';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 420 });
-  const rand = rng(91);
+  const rand = seeded(91);
   const series = PRODUCTS.map((_, p) => MONTHS.map((_, m) => Math.round(40 + 25 * Math.sin((m + p * 2) / 2) + rand() * 20)));
   const totals = series.map((s) => s.reduce((a, b) => a + b, 0));
   let pinned: number | null = null;

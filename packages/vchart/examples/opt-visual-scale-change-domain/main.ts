@@ -1,12 +1,12 @@
 // A global scale used in a mark style with changeDomain none | replace | expand
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const MODES = ['none', 'replace', 'expand'];
-const r = rng(15);
+const r = seededLcg(15);
 // v runs from 20 to 160, but the global scale only declares the domain [0, 100].
 const values = Array.from({ length: 12 }, (_, i) => ({ x: i + 1, y: Math.round(20 + r() * 60), v: 20 + i * 13 }));
 

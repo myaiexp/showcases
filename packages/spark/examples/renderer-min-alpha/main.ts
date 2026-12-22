@@ -2,14 +2,14 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, slider, overlay } from '../../shared/controls.ts';
 import { pingPong } from '../../shared/scenes.ts';
-import { rng } from '../../shared/subjects.ts';
 
 /** A helix of splats whose opacity climbs from nearly invisible to solid along its length. */
 function pushHelix(splats: PackedSplats, count: number): void {
-  const rand = rng(31);
+  const rand = seeded(31);
   const c = new THREE.Vector3();
   const s = new THREE.Vector3();
   const q = new THREE.Quaternion();

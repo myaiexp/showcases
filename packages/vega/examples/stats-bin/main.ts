@@ -1,9 +1,10 @@
 // vega.bin: the option set decides start, stop and step; the histogram follows
 import * as vega from 'vega';
+import { seeded } from '@/random.ts';
 import { api } from '../../shared/vega-api.ts';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { normals, rng } from '../../shared/cards.ts';
+import { normals } from '../../shared/cards.ts';
 import { select } from '../../shared/controls.ts';
 import { labelMark } from '../../shared/stats-kit.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -24,7 +25,7 @@ const names = Object.keys(presets);
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const gauss = normals(rng(9));
+  const gauss = normals(seeded(9));
   const values = Array.from({ length: 300 }, () => Math.min(97, Math.max(1.5, 46 + gauss() * 22)));
   const extent = vega.extent(values) as [number, number];
 

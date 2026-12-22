@@ -1,7 +1,8 @@
 // Multi-series line: seriesField draws one line per group, the legend filters them
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { seeded, trends } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { trends } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(6);

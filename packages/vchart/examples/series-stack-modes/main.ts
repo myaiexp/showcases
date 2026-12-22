@@ -1,8 +1,9 @@
 // Series stacking: grouped, stacked and percent layouts from the stack and percent options
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded, type Datum } from '../../shared/concepts-data.ts';
+import { type Datum } from '../../shared/concepts-data.ts';
 
 const MODES = ['grouped', 'stack', 'percent'] as const;
 type Mode = (typeof MODES)[number];

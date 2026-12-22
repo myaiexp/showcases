@@ -2,8 +2,8 @@
 import { registerPictogramChart } from '@visactor/vchart-extension';
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { VChart, createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { BAYS, LOT_SVG } from './svg.ts';
 
 const KEY = 'vchart-pictogram-lot';
@@ -11,7 +11,7 @@ let registered = false;
 const STATUS = ['Free', 'Taken', 'Reserved'];
 
 const bays = (seed: number): { name: string; status: string }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return BAYS.map((name) => ({ name, status: STATUS[Math.floor(r() * 3)] ?? 'Free' }));
 };
 

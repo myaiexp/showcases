@@ -2,11 +2,12 @@
 import { defineChart, dot, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rows = walk(rng(19), 40, 50, 9).map((value, i) => ({ id: `p${i}`, i, value }));
+const rows = walk(seeded(19), 40, 50, 9).map((value, i) => ({ id: `p${i}`, i, value }));
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The y range is fixed to 30..70, so part of the data lies outside the plot.' });

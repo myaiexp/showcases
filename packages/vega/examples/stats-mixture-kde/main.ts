@@ -4,7 +4,7 @@ import { api } from '../../shared/vega-api.ts';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
 import { slider } from '../../shared/controls.ts';
-import { labelMark, linspace, seeded } from '../../shared/stats-kit.ts';
+import { labelMark, linspace, withSeededRandom } from '../../shared/stats-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -12,7 +12,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Two bumps, the second twice as likely: weights are normalised, so [1, 2] means 1/3 and 2/3.
   const mixture = api.randomMixture([api.randomNormal(-1.5, 0.6), api.randomNormal(1.8, 0.9)], [1, 2]);
-  const samples = seeded(21, () => Array.from({ length: 120 }, () => mixture.sample()));
+  const samples = withSeededRandom(21, () => Array.from({ length: 120 }, () => mixture.sample()));
   const kde = api.randomKDE(samples);
   const auto = api.bandwidthNRD(samples);
   const xs = linspace(-4, 5, 150);

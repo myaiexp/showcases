@@ -1,12 +1,12 @@
 // A custom layout function: N pie regions placed on a circle like clock hours
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { mountReplay } from '../../shared/anim-data.ts';
-import { rng } from '../../shared/components-data.ts';
 import { slider } from '../../shared/chart.ts';
 
 function clockSpec(n: number): ISpec {
-  const r = rng(n * 31);
+  const r = seededLcg(n * 31);
   const region = Array.from({ length: n }, (_, i) => ({ id: `clock${i}` }));
   const series = region.map((reg, i) => ({
     regionId: reg.id,

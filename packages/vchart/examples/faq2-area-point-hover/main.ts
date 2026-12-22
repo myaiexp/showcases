@@ -1,7 +1,7 @@
 // FAQ: area points drawn at zero opacity still take hover; the hover state makes them visible
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createChart, every, readout } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const TIMES = ['2:00', '4:00', '6:00', '8:00', '10:00', '12:00', '14:00', '16:00'];
 

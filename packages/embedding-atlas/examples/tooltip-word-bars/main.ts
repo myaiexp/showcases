@@ -1,8 +1,9 @@
 // A richer tooltip: a small bar chart of where the hovered point's words occur
 import { EmbeddingView, defaultCategoryColors, type DataPoint } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, topicPoints, TOPICS } from '../../shared/data.ts';
+import { topicPoints, TOPICS } from '../../shared/data.ts';
 import { dataPoint, pointIndex } from '../../shared/query.ts';
 
 interface Props {
@@ -65,7 +66,7 @@ const mount: Mount = (el, ctx) => {
   });
   stage.own(view);
 
-  const r = rng(5);
+  const r = seeded(5);
   if (stage.preview) stage.every(1500, () => view.update({ tooltip: dataPoint(points, Math.floor(r() * points.count)) }));
   return stage.dispose;
 };

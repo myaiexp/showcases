@@ -1,8 +1,8 @@
 // extensionMark { type: 'group', children }: a group of rect and text children, each bound to the series data
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const CATS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -17,7 +17,7 @@ interface Pos {
 }
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(77);
+  const r = seededLcg(77);
   const frame = (): Datum[] => CATS.map((x) => ({ x, y: Math.round(20 + r() * 60) }));
   const spec = {
     type: 'bar',

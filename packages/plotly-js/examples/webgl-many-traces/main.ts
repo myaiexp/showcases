@@ -2,16 +2,17 @@
 import Plotly from 'plotly.js';
 import type { Data } from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { slider } from '../../shared/controls.ts';
 import { restyle } from '../../shared/basic-util.ts';
-import { gaussianRand, rng } from '../../shared/gl-data.ts';
+import { gaussianRand } from '../../shared/gl-data.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
   const pointNum = stage.preview ? 600 : 5000;
   const traceNum = stage.preview ? 6 : 10;
-  const rand = rng(3);
+  const rand = seeded(3);
 
   const series = (count: number): { x: number[]; noise: number[] }[] =>
     Array.from({ length: count }, () => ({

@@ -1,7 +1,7 @@
 // data.values: an array of plain numbers becomes rows with a `data` field; objects stay as written
 import type { Spec } from "vega";
 import type { Mount } from "@/types.ts";
-import { rng } from "../../shared/cards.ts";
+import { seeded } from "@/random.ts";
 import { reshuffle, rowsOf, tableMarks } from "../../shared/basic-kit.ts";
 import { createStage } from "../../shared/stage.ts";
 
@@ -74,7 +74,7 @@ const mount: Mount = async (el, ctx) => {
   };
 
   const view = await stage.render(spec);
-  const rand = rng(5);
+  const rand = seeded(5);
   // Fresh numbers go in as {data: n} rows, the shape Vega itself makes from plain numbers.
   reshuffle(
     stage,

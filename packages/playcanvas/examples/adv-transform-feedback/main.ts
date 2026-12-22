@@ -1,7 +1,8 @@
 // Transform feedback: a GPU particle simulation kept in one interleaved buffer
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createAdvScene, rng } from '../../shared/advanced.ts';
+import { seeded } from '@/random.ts';
+import { createAdvScene } from '../../shared/advanced.ts';
 import { showNotice } from '../../shared/notice.ts';
 import { createPanel } from '../../shared/panel.ts';
 import type { ShaderDesc } from '../../shared/shaders.ts';
@@ -77,7 +78,7 @@ const mount: Mount = async (el, ctx) => {
   }
 
   // The state buffer: position and life per particle, GPU-dynamic because the GPU rewrites it.
-  const rand = rng(21);
+  const rand = seeded(21);
   const data = new Float32Array(COUNT * 4);
   for (let i = 0; i < COUNT; i++) {
     const a = rand() * Math.PI * 2;

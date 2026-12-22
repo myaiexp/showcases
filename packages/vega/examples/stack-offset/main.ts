@@ -1,12 +1,13 @@
 // stack offsets: zero piles from the axis, center makes a streamgraph, normalize fills 0 to 1
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(17);
+  const rand = seeded(17);
   const values = ['north', 'south', 'east', 'west'].flatMap((g, k) =>
     Array.from({ length: 14 }, (_, x) => ({ g, x, y: Math.round(8 + 10 * (1 + Math.sin(x / 2.2 + k * 1.4)) + rand() * 4) })),
   );

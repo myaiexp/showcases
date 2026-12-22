@@ -1,11 +1,11 @@
 // labelLayout 'series' versus 'region' on two close lines with labels
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
-const r = rng(12);
+const r = seededLcg(12);
 const X = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'];
 const base = X.map(() => Math.round(40 + r() * 30));
 const a = X.map((x, i) => ({ x, y: base[i] ?? 0, c: 'north' }));

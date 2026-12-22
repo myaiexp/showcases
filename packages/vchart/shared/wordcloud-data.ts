@@ -1,5 +1,5 @@
 // Sample words and weights shared by the Word Cloud examples
-import { rng } from './components-data.ts';
+import { seededLcg } from '@/random.ts';
 
 export interface Word {
   word: string;
@@ -17,13 +17,13 @@ export const WORDS = [
 
 /** The first `n` words with a seeded weight; a different seed reshuffles who is big. */
 export function wordRows(seed: number, n = WORDS.length): Word[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return WORDS.slice(0, n).map((word) => ({ word, count: Math.round(10 + r() * r() * 190) }));
 }
 
 /** A few long phrases next to short words, for out-of-bound handling. */
 export function longRows(seed: number): Word[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const long = [
     'a very long phrase that is wider than the whole canvas',
     'supercalifragilisticexpialidocious',

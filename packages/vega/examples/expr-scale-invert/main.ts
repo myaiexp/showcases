@@ -1,10 +1,10 @@
 // Scale functions: invert turns a pointer position into data values and scale turns them back
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rand = rng(61);
+const rand = seeded(61);
 const points = Array.from({ length: 40 }, () => ({ a: Math.round(rand() * 100), b: Math.round(10 ** (rand() * 3)) }));
 
 const mount: Mount = async (el, ctx) => {

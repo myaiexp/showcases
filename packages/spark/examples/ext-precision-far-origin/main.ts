@@ -2,15 +2,15 @@
 import * as THREE from 'three';
 import { ExtSplats, PackedSplats, SplatMesh } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, overlay, select } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 const COUNT = 20000;
 
 /** A sphere of splats whose centres sit `offset` units out along x in the stored data. */
 function writeSphere(splats: PackedSplats | ExtSplats, offset: number): void {
-  const rand = rng(21);
+  const rand = seeded(21);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3().setScalar(0.012);
   const quaternion = new THREE.Quaternion();

@@ -1,11 +1,11 @@
 // Pie label layout: align, strategy and tangentConstraint decide how crowded labels are resolved
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { rng } from '../../shared/polar-data.ts';
 
 // Twenty-two sectors, a dozen of them thin, so the labels compete for room.
-const r = rng(21);
+const r = seededLcg(21);
 const CROWDED = Array.from({ length: 22 }, (_, i) => ({
   type: `Item ${String(i + 1).padStart(2, '0')}`,
   value: i % 2 ? 1 + Math.round(r() * 3) : 6 + Math.round(r() * 14),

@@ -1,6 +1,6 @@
-// Tests the shared seeded generator: pinned output, repeatability, and the seeds galleries pass
+// Tests the shared seeded generators: pinned output, repeatability, and the seeds galleries pass
 import { describe, expect, it } from 'vitest';
-import { seeded } from './random.ts';
+import { seeded, seededLcg, seededParkMiller } from './random.ts';
 
 const take = (next: () => number, n: number): number[] => Array.from({ length: n }, next);
 
@@ -45,5 +45,28 @@ describe('seeded', () => {
     a();
     expect(take(seeded(5), 3)).not.toEqual(take(a, 3));
     expect(take(seeded(), 3)).toEqual(take(seeded(1), 3));
+  });
+});
+
+describe('seededLcg', () => {
+  it('is the 1664525/1013904223 generator the galleries pasted, for every integer seed', () => {
+    for (const seed of [0, 1, 3, 7, 99, 2024, 2 ** 31, 2 ** 32 - 1]) {
+      let s = seed;
+      const pasted = (): number => {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        return s / 4294967296;
+      };
+      expect(take(seededLcg(seed), 50), `seed ${seed}`).toEqual(take(pasted, 50));
+    }
+  });
+});
+
+describe('seededParkMiller', () => {
+  it('is the 16807 generator the ECharts examples pasted', () => {
+    for (const seed of [1, 5, 11, 99, 2147483646]) {
+      let s = seed;
+      const pasted = (): number => (s = (s * 16807) % 2147483647) / 2147483647;
+      expect(take(seededParkMiller(seed), 50), `seed ${seed}`).toEqual(take(pasted, 50));
+    }
   });
 });

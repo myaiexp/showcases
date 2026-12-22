@@ -1,4 +1,5 @@
 // The night meadow backdrop: sky, stars, moon, hill layers and swaying grass, all placed by bearing
+import { seededLcg } from '@/random.ts';
 import { focalFor, horizonFor, wrap } from './flight.ts';
 
 const STARS = 110;
@@ -17,15 +18,6 @@ interface Blade {
   lean: number;
 }
 
-/** A small deterministic generator, so the meadow looks the same every visit. */
-function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
 const HILLS = [
   { base: 0.012, color: '#10243a', amp: [0.022, 0.012], freq: [2, 5], shift: [0.4, 2.1] },
   { base: -0.004, color: '#0b1b2c', amp: [0.026, 0.014], freq: [3, 7], shift: [1.7, 0.3] },
@@ -40,7 +32,7 @@ export class Meadow {
   private blades: Blade[];
 
   constructor() {
-    const r = rng(7);
+    const r = seededLcg(7);
     this.stars = Array.from({ length: STARS }, () => ({ bearing: r() * TAU - Math.PI, rise: 0.06 + r() * 0.94, size: 0.5 + r() * 1.1, phase: r() * TAU }));
     this.blades = Array.from({ length: BLADES }, () => ({ bearing: r() * TAU - Math.PI, depth: r() ** 1.6, lean: r() * 2 - 1 }));
   }

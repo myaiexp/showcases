@@ -1,9 +1,10 @@
 // Seeded weighted points clustered tightly around the shared cities
 import type { Feature, FeatureCollection, Point } from 'geojson';
-import { cities, seeded } from '../../shared/basemap.ts';
+import { seededLcg } from '@/random.ts';
+import { cities } from '../../shared/basemap.ts';
 
 export function clusters(count = 900): FeatureCollection<Point> {
-  const rand = seeded(21);
+  const rand = seededLcg(21);
   const centres = Object.values(cities);
   const features: Feature<Point>[] = [];
   for (let i = 0; i < count; i++) {

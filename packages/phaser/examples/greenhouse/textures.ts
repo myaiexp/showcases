@@ -1,5 +1,6 @@
 // Greenhouse textures drawn in code: lit tile sheet, normals, sprites, curtain
 import * as Phaser from 'phaser';
+import { seededLcg } from '@/random.ts';
 import { normalCanvas } from '../../shared/game/normals.ts';
 
 export const TILE = 32;
@@ -27,15 +28,6 @@ function canvasOf(w: number, h: number): [HTMLCanvasElement, CanvasRenderingCont
   return [c, c.getContext('2d', { willReadFrequently: true })!];
 }
 
-/** A small deterministic random, so the grain is the same every boot. */
-function rng(seed: number): () => number {
-  let s = seed;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
 function grain(c: CanvasRenderingContext2D, x: number, y: number, rand: () => number, rgb: string, n: number): void {
   for (let i = 0; i < n; i++) {
     c.fillStyle = `rgba(${rgb},${0.08 + rand() * 0.12})`;
@@ -47,7 +39,7 @@ function grain(c: CanvasRenderingContext2D, x: number, y: number, rand: () => nu
 function tileSheet(): [HTMLCanvasElement, HTMLCanvasElement] {
   const [col, c] = canvasOf(TILE * 3, TILE);
   const [hei, h] = canvasOf(TILE * 3, TILE);
-  const rand = rng(7);
+  const rand = seededLcg(7);
   for (let t = 0; t < 3; t++) {
     const x = t * TILE;
     if (t === T_WALL) {
@@ -219,7 +211,7 @@ function drawCurtain(c: CanvasRenderingContext2D): void {
 function drawGround(c: CanvasRenderingContext2D): void {
   c.fillStyle = '#10211c';
   c.fillRect(0, 0, 64, 64);
-  const rand = rng(11);
+  const rand = seededLcg(11);
   for (let i = 0; i < 70; i++) {
     c.fillStyle = `rgba(80,130,100,${0.05 + rand() * 0.08})`;
     c.fillRect(Math.floor(rand() * 64), Math.floor(rand() * 64), 2, 2);

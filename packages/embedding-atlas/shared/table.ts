@@ -1,5 +1,6 @@
 // A sample documents table for Mosaic: projection, text and metadata columns
-import { rng, texts, topicPoints, TOPICS, type Points, type PointsOptions } from './data.ts';
+import { seeded } from '@/random.ts';
+import { texts, topicPoints, TOPICS, type Points, type PointsOptions } from './data.ts';
 import type { Columns, Mosaic } from './db.ts';
 
 export interface DocsTable {
@@ -16,7 +17,7 @@ const SOURCES = ['forum', 'blog', 'wiki', 'news', 'paper'] as const;
  * 2024–2025), `tags` (list of text). Every column is seeded, so each mount is identical.
  */
 export function docsColumns(points: Points, seed = 17): Columns {
-  const r = rng(seed);
+  const r = seeded(seed);
   const n = points.count;
   const id = new Int32Array(n);
   const words = new Int32Array(n);

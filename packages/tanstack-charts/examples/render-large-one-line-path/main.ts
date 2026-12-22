@@ -2,12 +2,13 @@
 import { defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { walk } from '../../shared/random.ts';
 import { countNodes } from '../../shared/render-view.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const all = walk(rng(66), 30000, 0, 1).map((v, i) => ({ id: `r${i}`, i, v }));
+const all = walk(seeded(66), 30000, 0, 1).map((v, i) => ({ id: `r${i}`, i, v }));
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Raise the row count: the painted DOM stays small while the scene and its points grow.' });

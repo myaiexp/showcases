@@ -2,7 +2,7 @@
 import { PointLayer, Scene } from '@antv/l7';
 import { Map } from '@antv/l7-maps';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/data.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { worldLayers } from '../../shared/world.ts';
 
@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   await stage.ready(scene);
   for (const l of worldLayers()) scene.addLayer(l);
 
-  const r = rng(4);
+  const r = seeded(4);
   const birds = Array.from({ length: ctx.preview ? 40 : 90 }, (_, i) => ({ lng: 10 + (r() - 0.5) * 10, lat: 48 + (r() - 0.5) * 6, a: r() * 6.28, id: i, heading: 0 }));
   const layer = new PointLayer()
     .source(birds, { parser: { type: 'json', x: 'lng', y: 'lat' } })

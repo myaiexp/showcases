@@ -1,5 +1,5 @@
 // A seeded random-walk tick feed on a simulated clock
-import { rng } from '../../shared/data.ts';
+import { seeded } from '@/random.ts';
 
 export type Tick = {
   time: Date;
@@ -8,7 +8,7 @@ export type Tick = {
 
 /** Each next(n) returns n ticks, one simulated `stepMs` apart, walking the price. */
 export function tickFeed(seed = 5, stepMs = 4000): { next(n: number): Tick[] } {
-  const r = rng(seed);
+  const r = seeded(seed);
   let clock = Date.UTC(2026, 10, 13, 9, 0, 0);
   let price = 100;
   return {

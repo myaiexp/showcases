@@ -1,9 +1,9 @@
 // Calendar component with a heatmap series: a year of generated daily values
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
 
-let seed = 99;
-const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rnd = seededParkMiller(99);
 
 // One [date, value] per day of 2026; weekdays are busier.
 const data: [string, number][] = [];

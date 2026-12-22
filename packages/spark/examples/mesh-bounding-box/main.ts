@@ -2,15 +2,15 @@
 import * as THREE from 'three';
 import { SplatMesh } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { overlay } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 const N = 500;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { position: [0, 0.8, 3.6], orbit: 0.25 });
-  const rand = rng(9);
+  const rand = seeded(9);
   // Fixed random directions: every frame the same unit vectors get stretched differently.
   const dirs = Array.from({ length: N }, () => new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize());
   const hues = dirs.map(() => rand());

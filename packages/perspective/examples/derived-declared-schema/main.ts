@@ -1,12 +1,12 @@
 // A derived Table fixes its columns; declare them for later splits
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { worker, uniqueName, createViewer } from '../../shared/setup.ts';
 import { controlBar, button, output } from '../../shared/controls.ts';
 import { scope, show } from '../../shared/scope.ts';
-import { rng } from '../../shared/data.ts';
 
 const REGIONS = ['North', 'South', 'East', 'West'];
-const r = rng(12);
+const r = seeded(12);
 const day = (d: string) => REGIONS.map((region) => ({ Region: region, Day: d, Sales: Math.round(200 + r() * 800) }));
 
 const mount: Mount = async (el, ctx) => {

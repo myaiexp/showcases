@@ -1,5 +1,6 @@
 // Small datasets for the tooltip, focus, cursor and selection examples
-import { normal, rng } from './random.ts';
+import { seeded } from '@/random.ts';
+import { normal } from './random.ts';
 
 export interface Week {
   id: string;
@@ -53,7 +54,7 @@ export interface Blob {
 
 /** `n` seeded scatter points in three loose clusters. */
 export function scatter(n: number, seed = 7): Blob[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const spread = normal(random, 0, 1);
   const centres = { A: [28, 62], B: [55, 38], C: [74, 70] } as const;
   const groups = ['A', 'B', 'C'] as const;
@@ -89,7 +90,7 @@ export interface Reading {
 
 /** A smooth seeded signal of `n` readings, t = 0 … n - 1. */
 export function signal(n: number, seed = 3): Reading[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const noise = normal(random, 0, 1.2);
   return Array.from({ length: n }, (_, t) => ({ id: `r${t}`, t, value: Math.round((50 + 22 * Math.sin(t / 7) + 9 * Math.sin(t / 2.3) + noise()) * 10) / 10 }));
 }

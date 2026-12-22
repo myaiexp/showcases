@@ -1,14 +1,14 @@
 // Scatter series laid out on a calendar coordinate system: data is [date, value], symbolSize encodes the value
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, slider, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/scatter-data.ts';
 
 const DAY = 86400000;
 const start = Date.UTC(2026, 6, 1);
 
 /** [date string, value] for each day from July to September 2026. */
 function days(seed: number): [string, number][] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: 92 }, (_, i) => {
     const date = new Date(start + i * DAY).toISOString().slice(0, 10);
     const weekday = new Date(start + i * DAY).getUTCDay();

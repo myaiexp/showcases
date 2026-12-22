@@ -1,6 +1,7 @@
 // Component and Source demos: European places, dots, an event log, badges
 import { type ILayer, type IMarker, type IPopup, PointLayer, type Scene } from '@antv/l7';
-import { gauss, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { gauss } from './data.ts';
 import type { Stage } from './stage.ts';
 
 export interface Place {
@@ -106,7 +107,7 @@ export interface Spot {
 
 /** n spots scattered around PLACES (spread in degrees), each with a value: stands in for a point list. */
 export function spots(n: number, seed = 4, spread = 1.6): Spot[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   return Array.from({ length: n }, (_, i) => {
     const c = PLACES[Math.floor(r() * PLACES.length)] ?? PLACES[0]!;
     return { lng: c.lng + gauss(r) * spread, lat: c.lat + gauss(r) * spread * 0.7, value: Math.round(1 + 99 * r()), name: `spot ${i + 1}` };

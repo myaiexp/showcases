@@ -1,14 +1,14 @@
 // Continuous color legend on a heatmap: slider, handle text and a filtered range
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, slider, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const COLS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const ROWS = ['Dawn', 'Noon', 'Dusk', 'Night'];
 
 const cells = (seed: number): { day: string; part: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return ROWS.flatMap((part) => COLS.map((day) => ({ day, part, value: Math.round(r() * 100) })));
 };
 

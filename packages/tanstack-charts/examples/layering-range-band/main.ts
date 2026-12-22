@@ -4,10 +4,11 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from 'd3-scale';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { days, rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { days } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(61);
+const random = seeded(61);
 const temperatures = days('2026-07-01', 30).map((date, i) => {
   const low = 54 + Math.round(3 * Math.sin(i / 4) + random() * 3);
   return { date, low, high: low + 11 + Math.round(random() * 6) };

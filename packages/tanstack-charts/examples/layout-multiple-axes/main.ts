@@ -4,12 +4,13 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { days, rng, walk } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { days, walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const dates = days('2026-01-01', 20);
-const revenue = walk(rng(81), 20, 500, 20);
-const margin = walk(rng(82), 20, 24, 1.1);
+const revenue = walk(seeded(81), 20, 500, 20);
+const margin = walk(seeded(82), 20, 24, 1.1);
 const revenueRows = dates.map((date, i) => ({ id: `r${i}`, date, value: revenue[i]! }));
 const marginRows = dates.map((date, i) => ({ id: `m${i}`, date, percent: margin[i]! }));
 

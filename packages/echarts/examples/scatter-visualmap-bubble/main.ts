@@ -1,11 +1,11 @@
 // A bubble chart: two visualMap components map data dimensions 2 and 3 to symbolSize and to colour
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/scatter-data.ts';
 
 // Each row: [income (k$), life expectancy, population (millions), literacy %]
 function rows(seed: number): number[][] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: 34 }, () => {
     const income = 2 + r() * 58;
     const life = 52 + Math.log(income) * 6.5 + (r() - 0.5) * 6;

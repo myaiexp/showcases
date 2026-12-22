@@ -3,9 +3,9 @@ import { createFindNearestPolyResult, DEFAULT_QUERY_FILTER, findNearestPoly, fin
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, createNavMeshPolyHelper, type DebugObject, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { courtyard } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -40,7 +40,7 @@ const mount: Mount = (el, ctx) => {
   light([0, 0, 0]);
   stage.hover(level.meshes, light);
   // a card lights a random polygon every moment
-  const rand = mulberry32(12);
+  const rand = seeded(12);
   if (stage.preview) stage.every(900, () => light(findRandomPoint(navMesh, DEFAULT_QUERY_FILTER, rand).position as Vec3));
   return stage.dispose;
 };

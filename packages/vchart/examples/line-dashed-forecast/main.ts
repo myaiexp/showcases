@@ -1,7 +1,7 @@
 // A style function: lineDash is dashed for the forecast series and solid for the actual one
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(13);

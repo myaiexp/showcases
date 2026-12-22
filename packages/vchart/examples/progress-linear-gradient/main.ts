@@ -1,7 +1,7 @@
 // Linear progress with a linear gradient fill and visible axes
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/polar-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const { vchart, release } = createChart(el, ctx, {
@@ -33,7 +33,7 @@ const mount: Mount = (el, ctx) => {
       },
     },
   });
-  const r = rng(4);
+  const r = seededLcg(4);
   const stop = every(1800, () => {
     void vchart.updateData('job', [{ type: 'Goal A', value: Math.round((0.15 + r() * 0.85) * 100) / 100 }]);
   });

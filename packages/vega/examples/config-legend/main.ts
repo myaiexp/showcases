@@ -1,7 +1,7 @@
 // config legend: border, padding, symbol and label defaults for symbol and gradient legends
 import type { Config, Spec } from "vega";
 import type { Mount } from "@/types.ts";
-import { rng } from "../../shared/cards.ts";
+import { seeded } from "@/random.ts";
 import { modes } from "../../shared/spec-kit.ts";
 import { createStage } from "../../shared/stage.ts";
 
@@ -45,7 +45,7 @@ const configs: Record<Mode, Config> = {
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(21);
+  const rand = seeded(21);
   const groups = ["north", "south", "east"];
   const pts = Array.from({ length: 30 }, () => ({
     x: rand() * 10,

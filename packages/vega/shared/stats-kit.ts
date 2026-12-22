@@ -6,7 +6,7 @@ import type { Mark } from 'vega';
  * Runs fn with vega.random replaced by a seeded generator, then puts Math.random back.
  * The generator is page-wide state, so it is only swapped for the synchronous call.
  */
-export function seeded<T>(seed: number, fn: () => T): T {
+export function withSeededRandom<T>(seed: number, fn: () => T): T {
   // setRandom and randomLCG exist at runtime but are missing from vega's type definitions.
   const api = vega as unknown as { setRandom(f: () => number): void; randomLCG(seed: number): () => number };
   api.setRandom(api.randomLCG(seed));

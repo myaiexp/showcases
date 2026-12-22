@@ -1,13 +1,14 @@
 // A histogram2d trace: 500 x and y samples binned into a coloured grid
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, uniform } from '../../shared/stat-data.ts';
+import { uniform } from '../../shared/stat-data.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 420 });
-  const rand = rng(8);
+  const rand = seeded(8);
   const make = (): { x: number[]; y: number[] } => ({ x: uniform(rand, 500), y: uniform(rand, 500, 1, 1) });
   const { x, y } = make();
 

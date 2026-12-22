@@ -1,5 +1,5 @@
 // Small inline datasets shared by the style, motion and legend examples
-import { rng } from './random.ts';
+import { seeded } from '@/random.ts';
 
 export interface RevenueRow {
   id: string;
@@ -55,7 +55,7 @@ export interface PointRow {
 
 /** Scatter rows whose `value` field drives colour. */
 export function scatter(seed = 5, n = 60): PointRow[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   return Array.from({ length: n }, (_, i) => {
     const x = random() * 100;
     const y = 20 + x * 0.5 + (random() - 0.5) * 40;
@@ -65,6 +65,6 @@ export function scatter(seed = 5, n = 60): PointRow[] {
 
 /** Bar rows for `n` categories, new values for each `step`. */
 export function barStep(step: number, n = 6): { id: string; label: string; value: number }[] {
-  const random = rng(100 + step * 7);
+  const random = seeded(100 + step * 7);
   return Array.from({ length: n }, (_, i) => ({ id: `c${i}`, label: `Item ${i + 1}`, value: Math.round(20 + random() * 80) }));
 }

@@ -1,9 +1,10 @@
 // About 2000 seeded random points scattered around the shared cities
 import type { Feature, FeatureCollection, Point } from 'geojson';
-import { cities, seeded } from '../../shared/basemap.ts';
+import { seededLcg } from '@/random.ts';
+import { cities } from '../../shared/basemap.ts';
 
 export function scatter(count = 2000): FeatureCollection<Point> {
-  const rand = seeded(42);
+  const rand = seededLcg(42);
   const list = Object.values(cities);
   const features: Feature<Point>[] = [];
   for (let i = 0; i < count; i++) {

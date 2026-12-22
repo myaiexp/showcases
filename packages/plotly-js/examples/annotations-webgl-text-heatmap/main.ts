@@ -2,13 +2,13 @@
 import Plotly from 'plotly.js';
 import type { Layout } from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { relayout } from '../../shared/basic-util.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/stat-data.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 360 });
-  const rand = rng(77);
+  const rand = seeded(77);
   const n = 250;
   const t = 12;
   const letters = ['A', 'T', 'G', 'C'];

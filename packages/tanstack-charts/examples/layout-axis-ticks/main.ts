@@ -2,11 +2,12 @@
 import { defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rows = walk(rng(23), 50, 100, 5).map((value, i) => ({ id: `p${i}`, i, value }));
+const rows = walk(seeded(23), 50, 100, 5).map((value, i) => ({ id: `p${i}`, i, value }));
 type Ticks = { count?: number; spacing?: number; values?: number[]; size?: number; format?: (v: number) => string };
 const variants: readonly (readonly [Ticks, string])[] = [
   [{}, 'default candidates'],

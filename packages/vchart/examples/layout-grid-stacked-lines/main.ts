@@ -1,14 +1,14 @@
 // A grid layout with one region and left axis per row, one shared bottom axis and one legend
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const METRICS = ['temperature', 'humidity', 'wind'];
 
 const mount: Mount = (el, ctx) => {
   const rows = ctx.preview ? 2 : 3;
   const metrics = METRICS.slice(0, rows);
-  const r = rng(8);
+  const r = seededLcg(8);
   const rowsData = (m: string) =>
     ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].flatMap((date) => ['high', 'low'].map((kind) => ({ date, type: `${m} ${kind}`, value: Math.round(10 + r() * 30 + (kind === 'high' ? 15 : 0)) })));
   const leftCommon = { expand: { max: 0.2 }, label: { flush: true, visible: true }, tick: { visible: false }, forceTickCount: 3 };

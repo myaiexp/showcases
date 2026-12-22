@@ -1,7 +1,8 @@
 // Histogram plus a line: type common, two series on the same data, two value axes
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { binCounts, sample, seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { binCounts, sample } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(41);

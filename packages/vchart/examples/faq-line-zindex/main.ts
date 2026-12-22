@@ -1,11 +1,12 @@
 // FAQ: choose which line is on top with a zIndex callback on the line mark
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
 const NAMES = ['Product A', 'Product B', 'Product C'];
-const r = rng(12);
+const r = seededLcg(12);
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
 const values = NAMES.flatMap((type, k) => months.map((month) => ({ month, type, value: Math.round(40 + k * 4 + r() * 30) })));
 

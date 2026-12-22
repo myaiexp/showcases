@@ -3,11 +3,12 @@ import { defineChart, mountChart, rect } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const next = normal(rng(12), 50, 14);
+const next = normal(seeded(12), 50, 14);
 const samples = Float64Array.from({ length: 30000 }, () => next());
 
 function histogram(bins: number) {

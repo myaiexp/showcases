@@ -1,12 +1,13 @@
 // Threshold scale: red, white and blue regions between two moving cut points
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(3);
+  const rand = seeded(3);
   const values = Array.from({ length: 70 }, () => ({ v: (rand() + rand() + rand() - 1.5) * 2.4, j: rand() }));
 
   const spec: Spec = {

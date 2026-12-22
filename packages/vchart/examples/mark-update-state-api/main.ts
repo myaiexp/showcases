@@ -1,7 +1,7 @@
 // updateState: a custom state is declared in the spec, then switched on with vchart.updateState
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, readout } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const TYPES = ['a', 'b', 'c'];
 const rand = seeded(17);

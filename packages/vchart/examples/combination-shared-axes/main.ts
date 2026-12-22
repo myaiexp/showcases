@@ -1,12 +1,12 @@
 // One cartesian region, three series types (bar, line, scatter) sharing the same two axes
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
 const rows = (seed: number): { month: string; target: number; actual: number; low: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return MONTHS.map((month) => {
     const target = Math.round(40 + r() * 40);
     return { month, target, actual: Math.round(target + (r() - 0.5) * 30), low: Math.round(target * 0.6) };

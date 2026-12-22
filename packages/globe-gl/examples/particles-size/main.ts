@@ -1,8 +1,9 @@
 // Particles: particlesSize sets one size for every particle in a set
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { near, rng } from '../../shared/places.ts';
+import { near } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -16,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Three sets, three sizes: the size belongs to the set, not to a single particle.' });
   const dark = await texture('dark');
 
-  const rand = rng(11);
+  const rand = seeded(11);
   const blob = (lat: number, lng: number, size: number, color: string): ParticleSet => ({
     size,
     color,

@@ -1,12 +1,12 @@
 // animationUpdate split by channel: slow value change, quick rank move
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const NAMES = ['Aster', 'Basil', 'Clove', 'Dill', 'Fennel', 'Ginger', 'Hyssop', 'Mint'];
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(31);
+  const r = seededLcg(31);
   const scores = NAMES.map((name) => ({ name, value: Math.round(30 + r() * 60) }));
   const frame = () => {
     for (const s of scores) s.value = Math.max(5, Math.min(140, s.value + Math.round((r() - 0.35) * 30)));

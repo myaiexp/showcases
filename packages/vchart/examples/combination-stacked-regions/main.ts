@@ -1,12 +1,12 @@
 // Two cartesian regions stacked in a grid, their heights set by layout.rowHeight and changed from a slider
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const DAYS = Array.from({ length: 14 }, (_, i) => `D${i + 1}`);
-const r = rng(8);
+const r = seededLcg(8);
 let price = 100;
 const rows = DAYS.map((day) => {
   price += (r() - 0.45) * 8;

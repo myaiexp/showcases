@@ -11,11 +11,11 @@ import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, createNavMeshPolyHelper, getPositionsAndIndices } from 'navcat/three';
 import type { DebugObject } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { LIME, marker, PINK } from '../../shared/draw.ts';
 import { courtyard } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
 import { heat } from '../../shared/q-props.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -61,7 +61,7 @@ const mount: Mount = (el, ctx) => {
     stage.say(`findNodePath: ${nodePath.path.length} polygons from start to end`);
   };
 
-  const rand = mulberry32(31);
+  const rand = seeded(31);
   const randomPoint = (): Vec3 => findRandomPoint(navMesh, DEFAULT_QUERY_FILTER, rand).position.slice() as Vec3;
   const shuffle = (): void => {
     start = randomPoint();

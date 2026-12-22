@@ -1,10 +1,11 @@
 // Aggregate drop: after an update, empty groups are removed (true) or kept at zero (false)
 import type { Spec, Transforms } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, normals, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle, normals } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rand = rng(21);
+const rand = seeded(21);
 const gauss = normals(rand);
 const scores = Array.from({ length: 160 }, () => ({ score: Math.min(99, Math.max(0, Math.round(50 + gauss() * 20))) }));
 

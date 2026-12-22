@@ -1,8 +1,8 @@
 // Mark styles from functions: fill and corner radius computed from each datum
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const rand = seeded(6);
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon2', 'Tue2'];

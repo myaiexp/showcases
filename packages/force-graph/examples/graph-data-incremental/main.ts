@@ -1,8 +1,8 @@
 // Data input: graphData() as a getter, so new nodes and links can be pushed onto the live arrays
 import ForceGraph, { type LinkObject, type NodeObject } from 'force-graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, readout } from '../../shared/controls.ts';
-import { rng } from '../../shared/data.ts';
 import { keepFitted } from '../../shared/fit.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -12,7 +12,7 @@ type Link = LinkObject<Node>;
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each new node is pushed onto the arrays graphData() returns; the rest keep their places.' });
   const cap = stage.preview ? 36 : 120;
-  const rand = rng(11);
+  const rand = seeded(11);
 
   const graph = stage
     .own(new ForceGraph<Node, Link>(stage.container))

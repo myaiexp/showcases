@@ -5,10 +5,10 @@ import { d3Curve } from '@tanstack/charts/d3/shape';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(9);
+const random = seeded(9);
 const rows = ['Rock', 'Jazz', 'Folk', 'Pop', 'Soul'].flatMap((genre) => {
   const peak = 4 + random() * 22;
   const width = 3 + random() * 4;

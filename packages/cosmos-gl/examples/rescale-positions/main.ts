@@ -1,9 +1,9 @@
 // rescalePositions spreads 0..1 data; getScaleX/getScaleY read the map
 import { Graph } from '@cosmos.gl/graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { rebuilder } from '../../shared/rebuild.ts';
-import { rng } from '../../shared/data.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The data is 0..1. Switch rescalePositions and the layout sees different coordinates.' });
@@ -11,7 +11,7 @@ const mount: Mount = (el, ctx) => {
   const panel = stage.side();
 
   // 40 points with coordinates between 0 and 1, joined in a chain with a few cross links.
-  const r = rng(3);
+  const r = seeded(3);
   const count = 40;
   const positions = new Float32Array(count * 2).map(() => r());
   const links: number[] = [];

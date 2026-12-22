@@ -1,7 +1,7 @@
 // Seeded datasets for the Bar, Line, Area, Scatter, Heatmap and BoxPlot chapters
-import { seeded, type Datum } from './concepts-data.ts';
+import { seeded } from '@/random.ts';
+import { type Datum } from './concepts-data.ts';
 
-export { seeded };
 export type { Datum };
 
 export const REGIONS = ['North', 'South', 'East', 'West'];

@@ -1,7 +1,8 @@
 // Position-and-scale instancing format read by a transformInstancingVS override
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createAdvScene, rng } from '../../shared/advanced.ts';
+import { seeded } from '@/random.ts';
+import { createAdvScene } from '../../shared/advanced.ts';
 import { colorMaterial } from '../../shared/graphics-basics.ts';
 import { createPanel } from '../../shared/panel.ts';
 
@@ -45,7 +46,7 @@ const mount: Mount = async (el, ctx) => {
     { semantic: pc.SEMANTIC_ATTR12, components: 3, type: pc.TYPE_FLOAT32 },
     { semantic: pc.SEMANTIC_ATTR13, components: 1, type: pc.TYPE_FLOAT32 },
   ]);
-  const rand = rng(11);
+  const rand = seeded(11);
   const data = new Float32Array(COUNT * 4);
   for (let i = 0; i < COUNT; i++) {
     // a lumpy ball of small cubes

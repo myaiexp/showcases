@@ -1,12 +1,12 @@
 // Group roles turn groups into the headers, footers and titles around a grid of cells
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/cards.ts';
 
 const COLS = ['Q1', 'Q2', 'Q3'];
 const ROWS = ['North', 'South'];
-const rand = rng(11);
+const rand = seeded(11);
 const CELLS = ROWS.flatMap((r) => COLS.map((c) => ({ r, c, v: Math.round(20 + rand() * 80) })));
 
 const mount: Mount = async (el, ctx) => {

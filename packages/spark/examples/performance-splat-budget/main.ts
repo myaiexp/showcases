@@ -2,13 +2,13 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { checkbox, controlBar, overlay, select, slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 /** A dense nebula: `count` soft splats in a lumpy ball about 3 units across. */
 function pushNebula(splats: PackedSplats, count: number): void {
-  const rand = rng(5);
+  const rand = seeded(5);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3();
   const quaternion = new THREE.Quaternion();

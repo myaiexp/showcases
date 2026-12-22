@@ -1,7 +1,8 @@
 // Grouped radar: a seriesField with several values draws one overlapping shape per group
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { monthRows, nudgeRows, rng } from '../../shared/polar-data.ts';
+import { monthRows, nudgeRows } from '../../shared/polar-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const rows = monthRows(['A', 'B', 'C'], undefined, 17);
@@ -17,7 +18,7 @@ const mount: Mount = (el, ctx) => {
       { orient: 'angle', tick: { visible: false }, domainLine: { visible: true }, grid: { style: { lineDash: [0] } } },
     ],
   });
-  const r = rng(3);
+  const r = seededLcg(3);
   let current = rows;
   const stop = every(2000, () => {
     current = nudgeRows(current, r);

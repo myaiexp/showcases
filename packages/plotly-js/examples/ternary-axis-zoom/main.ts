@@ -1,16 +1,16 @@
 // Ternary axes with a minimum and a sum: raising an axis minimum zooms into a corner
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { relayout } from '../../shared/basic-util.ts';
 import { slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/gl-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 520 });
 
   // 90 points scattered around three alloy compositions (seeded).
-  const rand = rng(5);
+  const rand = seeded(5);
   const centres = [[60, 25, 15], [20, 55, 25], [25, 20, 55]] as const;
   const pts = Array.from({ length: 90 }, (_, i) => {
     const c = centres[i % 3] ?? centres[0];

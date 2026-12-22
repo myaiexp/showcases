@@ -1,9 +1,9 @@
 // Parallel coordinates: parallel component, parallelAxis list and a parallel series
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
 
-let seed = 3;
-const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rnd = seededParkMiller(3);
 const grades = ['A', 'B', 'C'];
 // Each row: [price, mileage, power, rating, grade]
 const rows = Array.from({ length: 60 }, () => [

@@ -1,8 +1,8 @@
 // Flat data and the fold transform: wide rows become one row per bar
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, readout, select } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const rand = seeded(12);

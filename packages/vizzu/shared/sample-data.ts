@@ -1,20 +1,12 @@
 // Made-up data sets beyond the music data: yearly sales, monthly cash flow
 import type { Data } from 'vizzu';
+import { seededLcg } from '@/random.ts';
 
 const YEARS = ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'];
 const REGIONS = ['North', 'East', 'South', 'West'];
 
-/** A tiny deterministic random source, so every load draws the same numbers. */
-function seeded(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 2 ** 32;
-  };
-}
-
 function buildSales(): Data.TableByRecords {
-  const rnd = seeded(7);
+  const rnd = seededLcg(7);
   const base = [120, 90, 60, 75];
   const growth = [1.06, 1.12, 1.02, 1.09];
   const records: [string, string, number, number, number][] = [];

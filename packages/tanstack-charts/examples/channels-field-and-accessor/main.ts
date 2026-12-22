@@ -3,8 +3,8 @@ import { defineChart, dot, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 interface Account {
@@ -14,7 +14,7 @@ interface Account {
   retained: number;
 }
 
-const random = rng(5);
+const random = seeded(5);
 const rows: Account[] = Array.from({ length: 30 }, (_, i) => {
   const accounts = 20 + Math.floor(random() * 180);
   return { id: `a${i}`, revenue: 50 + random() * 450, accounts, retained: Math.floor(accounts * (0.5 + random() * 0.45)) };

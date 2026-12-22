@@ -1,15 +1,16 @@
 // Two histograms drawn with barmode overlay, stack, group or relative
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, uniform } from '../../shared/stat-data.ts';
+import { uniform } from '../../shared/stat-data.ts';
 
 const MODES = ['overlay', 'stack', 'group', 'relative'] as const;
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 420 });
-  const rand = rng(21);
+  const rand = seeded(21);
 
   await Plotly.newPlot(
     stage.div,

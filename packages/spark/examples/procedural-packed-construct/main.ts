@@ -2,13 +2,13 @@
 import * as THREE from 'three';
 import { PackedSplats, SplatMesh } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, slider, readout } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 /** Two strands of splats winding round the Y axis, joined by rungs. */
 function helix(splats: PackedSplats, turns: number, strandSplats: number): void {
-  const rand = rng(5);
+  const rand = seeded(5);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3();
   const quaternion = new THREE.Quaternion();

@@ -58,6 +58,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     expect(pasted.map(([file]) => file), "import { seeded } from '@/random.ts'").toEqual([]);
   });
 
+  it('calls a seeded generator by its name in src/random.ts, never an alias or a second "seeded" or "rng"', () => {
+    const renamed = packageSources(slug).filter(([, text]) => /\bseeded\w* as \w|\bfunction (?:seeded|p?rng)\b/.test(text));
+    expect(renamed.map(([file]) => file), "import { seeded } from '@/random.ts'; name a generator of your own for what differs").toEqual([]);
+  });
+
   it('gives each state change its own statement, never two in one comma expression', () => {
     const found = packageSources(slug).flatMap(([file, text]) => packedWrites(file, text).map((line) => `${file}:${line}`));
     expect(found, 'use a block body, one statement per line; return a last call whose promise the caller awaits').toEqual([]);

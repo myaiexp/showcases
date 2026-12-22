@@ -1,6 +1,7 @@
 // Heatmap sample data made in code: quake-like points as JSON, CSV, GeoJSON, ramps
 import type { Feature, FeatureCollection, Point } from 'geojson';
-import { gauss, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { gauss } from './data.ts';
 
 /** Row shape of the docs' earthquake JSON: lng, lat, mag (a weight), plus v for aggregation. */
 export interface Quake {
@@ -20,7 +21,7 @@ const HUBS: [number, number][] = [
 
 /** n points clustered around European cities, a fifth of them spread evenly (stands in for the docs' heat-map JSON/CSV). */
 export function quakes(n: number, opts: { seed?: number; spread?: number } = {}): Quake[] {
-  const r = rng(opts.seed ?? 4);
+  const r = seeded(opts.seed ?? 4);
   const spread = opts.spread ?? 1.1;
   const out: Quake[] = [];
   for (let i = 0; i < n; i++) {

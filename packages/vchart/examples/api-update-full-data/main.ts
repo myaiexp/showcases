@@ -1,11 +1,11 @@
 // updateFullData: new values together with a new `fields` config for the same data id
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { button, controlBar, createChart, every, readout, type ISpec } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const CATS = ['A', 'B', 'C', 'D', 'E'];
 const values = (seed: number, max: number): { x: string; y: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return CATS.map((x) => ({ x, y: Math.round(10 + r() * (max - 10)) }));
 };
 
