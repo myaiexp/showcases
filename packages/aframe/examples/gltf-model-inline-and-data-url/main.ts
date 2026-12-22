@@ -4,7 +4,7 @@ import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { glb } from '../../shared/models.ts';
 import { toyGlb } from '../../shared/gltf/props.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 // toBase64 gives the text the docs get from `base64 -w 0 model.glb`.
 export default aframeExample(import.meta.url, {
@@ -16,7 +16,7 @@ export default aframeExample(import.meta.url, {
       <a-text value="data: URL" position="1.6 0 -3.5" width="3" align="center" color="#cfd8e3"></a-text>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 4);
+    const log = createLog(stage, { max: 4 });
     for (const id of ['inline', 'data']) stage.scene.querySelector(`#${id}`)!.addEventListener('model-loaded', () => log(`model-loaded: #${id}`));
     if (stage.preview) sway(stage, { yaw: 6 });
   },

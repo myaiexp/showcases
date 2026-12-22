@@ -1,8 +1,8 @@
 // A moving sound source: how distance changes the volume under each distance model
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { select, slider, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { sounds } from '../../shared/comp-audio.ts';
+import { sounds } from '../../shared/audio.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `

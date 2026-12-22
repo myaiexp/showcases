@@ -20,7 +20,7 @@ const STOPS: Record<string, MapViewState> = {
 
 const mount: Mount = async (el, ctx) => {
   const stage = await createStage(el, ctx);
-  let mode: Mode = ctx.preview ? 'BREAK' : 'BREAK';
+  let mode: Mode = 'BREAK';
   const log: string[] = [];
   const label = ctx.preview ? null : readout(el, 'Click two cities quickly.');
 

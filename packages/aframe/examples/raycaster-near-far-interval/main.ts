@@ -1,6 +1,6 @@
 // Distance limits and test rate of a raycaster
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

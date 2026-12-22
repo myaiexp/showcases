@@ -1,6 +1,6 @@
 // A point light's distance and decay set how far and how quickly it fades
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

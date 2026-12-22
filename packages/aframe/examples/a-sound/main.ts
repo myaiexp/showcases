@@ -1,5 +1,5 @@
 // <a-sound>: a positional sound circling the listener
-import { sounds } from '../../shared/comp-audio.ts';
+import { sounds } from '../../shared/audio.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

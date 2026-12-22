@@ -1,8 +1,8 @@
 // Links scale up on mouseenter, back on mouseleave and down while clicked, with event-set instances
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { registerEventSet } from '../../shared/core-event-set.ts';
-import { photos, registerLayout, registerTemplate } from '../../shared/core-gallery.ts';
+import { registerEventSet } from '../../shared/event-set.ts';
+import { photos, registerLayout, registerTemplate } from '../../shared/gallery.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {

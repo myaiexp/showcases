@@ -1,7 +1,7 @@
 // Raycasters ignore text; a plane geometry on the entity gives the cursor something to hit
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -22,7 +22,7 @@ export default aframeExample(import.meta.url, {
                 text="value: text + plane; width: 2.6; align: center" position="2 2 -4"></a-entity>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 4);
+    const log = createLog(stage, { max: 4 });
     stage.scene.addEventListener('hit', (e) => log((e as CustomEvent<string>).detail));
     stage.caption('Hover both labels');
     if (!stage.preview) return;

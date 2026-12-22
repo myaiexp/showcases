@@ -2,7 +2,7 @@
 import { sway } from '../../shared/card.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { fmt } from '../../shared/comp-log.ts';
+import { fmt } from '../../shared/format.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `

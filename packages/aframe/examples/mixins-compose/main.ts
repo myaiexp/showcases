@@ -1,6 +1,6 @@
 // A mixin bundles components; an entity lists mixin ids to absorb them, left to right
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

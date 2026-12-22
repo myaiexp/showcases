@@ -1,7 +1,7 @@
 // A custom property type: parse turns the string into data, stringify turns it back for the DOM
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

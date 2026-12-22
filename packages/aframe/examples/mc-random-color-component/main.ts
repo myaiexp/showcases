@@ -2,7 +2,7 @@
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import { registerRandomColor } from '../../shared/core-voxel.ts';
+import { registerRandomColor } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
 import type { Entity } from '../../shared/types.ts';
 

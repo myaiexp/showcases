@@ -1,8 +1,8 @@
 // startEvents restart an animation, pauseEvents freeze it, resumeEvents continue it
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const box = q(stage, '#box');
-    const log = logger(stage);
+    const log = createLog(stage, { max: 6 });
     for (const name of ['animationbegin', 'animationcomplete']) {
       box.addEventListener(name, (e) => log(`${name}: ${(e.detail as { name: string }).name}`));
     }

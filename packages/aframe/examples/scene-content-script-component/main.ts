@@ -1,6 +1,6 @@
 // The recommended way to script the scene: a component on <a-scene>, run after its children
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

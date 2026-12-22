@@ -46,7 +46,7 @@ const mount: Mount = (el, ctx) =>
         ['dispatch.call("end")', () => dispatch.call('end')],
       ];
       let k = 0;
-      const next = (): void => { const [t, f] = calls[k++ % calls.length]!; f(); if (!log.text().startsWith('tick')) log.text(t); else log.text(t); if (k % calls.length === 1) dispatch.on('start.b', () => flash('start.b')); };
+      const next = (): void => { const [t, f] = calls[k++ % calls.length]!; f(); log.text(t); if (k % calls.length === 1) dispatch.on('start.b', () => flash('start.b')); };
       next();
       if (stage.bar) button(stage.bar, 'next call', next);
       stage.every(stage.preview ? 900 : 1300, next);

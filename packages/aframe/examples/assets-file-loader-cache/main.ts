@@ -1,6 +1,7 @@
 // Assets are fetched once: a-assets.fileLoader and THREE.Cache hold the responses
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog, itemsLoaded } from '../../shared/core-log.ts';
+import { itemsLoaded } from '../../shared/dom.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

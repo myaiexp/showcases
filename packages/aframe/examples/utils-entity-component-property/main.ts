@@ -1,7 +1,7 @@
 // utils.entity reads and writes one property of a component by a dotted or custom-delimited path
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

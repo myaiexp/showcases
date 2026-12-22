@@ -42,7 +42,7 @@ function fields(svg: SVGSVGElement, w: number, r: () => number, p: string[], id:
 function bauhaus(svg: SVGSVGElement, w: number, r: () => number, p: string[]): void {
   el('rect', { width: w, height: 100, fill: p[0] ?? '#eee' }, svg);
   const cols = w < 90 ? 3 : w > 115 ? 5 : 4;
-  const rows = w < 90 ? 4 : 4;
+  const rows = 4;
   const cw = w / cols;
   const ch = 100 / rows;
   const ink = (): string => pick(r, p.slice(1));

@@ -1,6 +1,6 @@
 // tick runs every frame before rendering and tock after, each with time and timeDelta
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

@@ -2,7 +2,7 @@
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import { photos, registerLayout, registerTemplate } from '../../shared/core-gallery.ts';
+import { photos, registerLayout, registerTemplate } from '../../shared/gallery.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {

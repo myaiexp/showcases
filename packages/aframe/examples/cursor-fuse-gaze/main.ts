@@ -1,7 +1,7 @@
 // A gaze cursor on the camera: dwell on a box for fuseTimeout and it clicks
 import { aframeExample } from '../../shared/frame.ts';
 import type { Entity } from '../../shared/types.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -31,7 +31,7 @@ export default aframeExample(import.meta.url, {
       <a-box id="right" cursor-listener geometry="primitive: box" material="color: blue" position="2.5 1.6 -4"></a-box>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 4);
+    const log = createLog(stage, { max: 4 });
     stage.scene.addEventListener('note', (e) => log((e as CustomEvent<string>).detail));
     stage.caption('Look at a box and hold still');
     if (!stage.preview) return;

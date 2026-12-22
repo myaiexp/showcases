@@ -32,7 +32,7 @@ const mount: Mount = async (el, ctx) => {
 
   const deck = new Deck({
     device: stage.device,
-    initialViewState: ctx.preview ? { ...EU_VIEW, zoom: 3.3 } : { ...EU_VIEW, zoom: 3.3 },
+    initialViewState: { ...EU_VIEW, zoom: 3.3 },
     controller: !ctx.preview,
     layers: layers(),
   });

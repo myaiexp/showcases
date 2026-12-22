@@ -1,6 +1,6 @@
 // target: #id aims a directional light from its orientation, here down its own -Z axis
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

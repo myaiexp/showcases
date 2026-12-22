@@ -1,8 +1,8 @@
 // Custom events press and release the cursor through downEvents / upEvents
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -16,7 +16,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const target = q(stage, '#target');
     const cursor = q(stage, '#cursor');
-    const log = logger(stage, 5);
+    const log = createLog(stage, { max: 5 });
     target.addEventListener('mousedown', () => (target.setAttribute('scale', '0.8 0.8 0.8'), log('mousedown on the box (from pressbutton)')));
     target.addEventListener('mouseup', () => (target.setAttribute('scale', '1 1 1'), log('mouseup on the box (from releasebutton)')));
     target.addEventListener('click', () => {

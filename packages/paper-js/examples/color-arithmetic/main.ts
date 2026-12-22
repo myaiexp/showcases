@@ -30,7 +30,7 @@ const mount: Mount = (el, ctx) => {
       ['divide', a.divide(b), a.divide(amount * 2 + 0.3)],
     ];
     ops.forEach(([, withColour, withNumber], i) => {
-      swatch(185, 110 + i * 70 - (i ? 0 : 0), withColour);
+      swatch(185, 110 + i * 70, withColour);
       swatch(285, 110 + i * 70, withNumber);
     });
   };

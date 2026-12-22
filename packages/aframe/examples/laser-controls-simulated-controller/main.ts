@@ -1,9 +1,9 @@
 // laser-controls on a pretend controller: emit the events a headset would send
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -28,7 +28,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const hand = q(stage, '#hand');
-    const log = logger(stage, 5);
+    const log = createLog(stage, { max: 5 });
     stage.scene.addEventListener('note', (e) => log((e as CustomEvent<string>).detail));
     const connect = (): void => {
       // tracked-controls' event: a controller connected. The name picks laser-controls' cursor settings.

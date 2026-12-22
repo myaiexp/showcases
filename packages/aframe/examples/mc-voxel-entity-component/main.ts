@@ -1,7 +1,7 @@
 // A voxel is an entity with geometry and material components; shader standard or flat
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import * as images from '../../shared/images.ts';
 import type { Entity } from '../../shared/types.ts';

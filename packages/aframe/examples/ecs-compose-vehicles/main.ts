@@ -1,7 +1,7 @@
 // Composition over inheritance: a car, boat, motorcycle and airplane from a few reusable components
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -20,11 +20,15 @@ export default aframeExample(import.meta.url, {
       schema: { count: { default: 4 } },
       update() {
         const g = new THREE.Group();
+        const twoWheeled = this.data.count === 2;
         for (let i = 0; i < this.data.count; i++) {
           const w = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.16, 16), new THREE.MeshStandardMaterial({ color: '#222' }));
           w.rotation.z = Math.PI / 2;
-          const side = this.data.count === 2 ? 0 : i % 2 ? 0.55 : -0.55;
-          w.position.set(side, -0.35, ((i >> 1) - (this.data.count === 2 ? 0.5 : 0.5)) * 1.3 * (this.data.count === 2 ? 1.6 : 1) + (this.data.count === 2 ? (i ? 0.4 : -0.4) : 0.65));
+          // Two wheels run along the middle, one behind the other; four sit in left-right pairs.
+          const x = twoWheeled ? 0 : i % 2 ? 0.55 : -0.55;
+          const row = twoWheeled ? i : i >> 1;
+          const z = (row - 0.5) * 1.3;
+          w.position.set(x, -0.35, z);
           g.add(w);
         }
         this.el.setObject3D('wheels', g);

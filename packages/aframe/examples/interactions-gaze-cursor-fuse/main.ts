@@ -1,6 +1,6 @@
 // A fuse cursor on the camera clicks whatever it gazes at for a set time
 import { aframeExample } from '../../shared/frame.ts';
-import { createLog } from '../../shared/core-log.ts';
+import { createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 
 export default aframeExample(import.meta.url, {

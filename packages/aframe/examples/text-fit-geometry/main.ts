@@ -1,6 +1,6 @@
 // Text with a geometry: text fits the plane, the plane fits the text, or both default to 1 m
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

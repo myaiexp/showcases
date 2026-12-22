@@ -1,7 +1,8 @@
 // componentchanged tells a listener which component of an entity was modified
+import { fmt } from '../../shared/format.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -21,7 +22,7 @@ export default aframeExample(import.meta.url, {
     entity.addEventListener('componentchanged', (evt) => {
       if (evt.detail.name === 'position') {
         const p = evt.target.getAttribute('position');
-        log(`Entity has moved to ${p.x.toFixed(2)} ${p.y.toFixed(2)} ${p.z.toFixed(2)}!`);
+        log(`Entity has moved to ${fmt(p)}!`);
       } else log(`componentchanged: ${evt.detail.name}`);
     });
     if (stage.preview) sway(stage);

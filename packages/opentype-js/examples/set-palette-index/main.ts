@@ -16,7 +16,6 @@ const mount: Mount = async (el, ctx) => {
     const size = Math.min(stage.width * 0.45, stage.height * 0.58);
     font.glyphs.get(GLYPH.badge).getPath(stage.width / 2 - size / 2, 18 + size * 0.8, size, { fill: INK }, font).draw(c);
     const colors = font.palettes.get(0)!;
-    const cell = Math.min(34, stage.width / 8);
     font.layers.get(GLYPH.badge)!.forEach((l, i) => {
       c.fillStyle = INK;
       c.font = '11px ui-monospace, monospace';
@@ -32,7 +31,7 @@ const mount: Mount = async (el, ctx) => {
     c.fillStyle = ACCENT;
     c.textAlign = 'center';
     c.font = '13px ui-monospace, monospace';
-    c.fillText(note, stage.width / 2, stage.height - 8 + (cell > 0 ? 0 : 0));
+    c.fillText(note, stage.width / 2, stage.height - 8);
   };
 
   const set = (l: number, s: number) => {

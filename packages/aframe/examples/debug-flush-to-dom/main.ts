@@ -1,8 +1,8 @@
 // The raw DOM attribute versus component data, with and without the debug component
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { fmt } from '../../shared/comp-log.ts';
+import { fmt } from '../../shared/format.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `

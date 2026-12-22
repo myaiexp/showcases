@@ -1,8 +1,8 @@
 // Oriented bounding box collisions between a spinning bar and a block
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -13,7 +13,7 @@ export default aframeExample(import.meta.url, {
              animation__spin="property: rotation; to: 0 0 360; dur: 5000; easing: linear; loop: true"></a-box>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 5);
+    const log = createLog(stage, { max: 5 });
     const block = q(stage, '#block');
     block.addEventListener('obbcollisionstarted', (e) => {
       block.setAttribute('material', 'emissive', '#ff3355');

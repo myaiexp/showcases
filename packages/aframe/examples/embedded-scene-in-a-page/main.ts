@@ -1,6 +1,6 @@
 // <a-scene embedded> inside an ordinary page, sized by CSS and driven by an HTML button
 import { aframeExample } from '../../shared/frame.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 
 const css = (preview: boolean): string => `
   body { margin: 0; padding: ${preview ? 6 : 14}px; font: 14px system-ui, sans-serif; color: #cfd8e3; background: #1b2430; }

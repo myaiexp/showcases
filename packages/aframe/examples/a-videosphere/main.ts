@@ -1,6 +1,6 @@
 // <a-videosphere>: an equirectangular video around the camera, paused and played
 import { sway } from '../../shared/card.ts';
-import { canvasVideo, type VideoPainter } from '../../shared/comp-video.ts';
+import { canvasVideo, type VideoPainter } from '../../shared/video.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

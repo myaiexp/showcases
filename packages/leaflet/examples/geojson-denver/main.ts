@@ -12,7 +12,7 @@ type Props = { popupContent?: string; underConstruction?: boolean; style?: objec
 const mount: Mount = async (el, ctx) => {
   const [{ freeBus, lightRailStop, bicycleRental, campus, coorsField }, baseball] = await Promise.all([denverSample(), images.baseballMarker()]);
   const stage = createStage(el, ctx, { hint: 'Click a feature for its popup. Each GeoJSON layer uses a different option: style (function and properties), pointToLayer, onEachFeature.', height: 460 });
-  const map = stage.own(new LeafletMap(stage.box, { center: [39.749, -104.9945], zoom: stage.preview ? 14 : 14, zoomControl: !stage.preview }));
+  const map = stage.own(new LeafletMap(stage.box, { center: [39.749, -104.9945], zoom: 14, zoomControl: !stage.preview }));
   new LocalTileLayer('https://tiles.example/dark/{z}/{x}/{y}.png', { attribution: LAND_ATTRIBUTION }).addTo(map);
 
   function onEachFeature(feature: Feature, layer: Layer): void {

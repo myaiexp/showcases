@@ -19,7 +19,7 @@ const mount: Mount = (el, ctx) => {
       legends: { visible: false },
       tooltip: { visible: false },
     }) as ISpec;
-  let cols = ctx.preview ? 3 : 3;
+  let cols = 3;
   let relayout: () => void = () => {};
   const chart = createChart(el, ctx, build(values()), {
     init: {

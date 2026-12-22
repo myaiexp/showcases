@@ -25,7 +25,7 @@ const mount: Mount = (el, ctx) =>
         .attr('font-family', 'system-ui, sans-serif')
         .attr('font-size', stage.preview ? 10 : 12);
       stage.root.append(svg.node()!);
-      const cols = width < 500 ? 3 : 3;
+      const cols = 3;
       const rows = Math.ceil(ramps.length / cols);
       const cw = (width - 12) / cols;
       const ch = (height - 8) / rows;

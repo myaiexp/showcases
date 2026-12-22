@@ -1,6 +1,6 @@
 // opacity needs transparent: true; alphaTest cuts a soft alpha channel into a hard edge
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { glow } from '../../shared/images.ts';

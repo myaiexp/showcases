@@ -1,6 +1,7 @@
 // a-asset-item emits progress, loaded and error as its file is fetched
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog, itemsLoaded } from '../../shared/core-log.ts';
+import { itemsLoaded } from '../../shared/dom.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

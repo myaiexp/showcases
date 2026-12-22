@@ -1,7 +1,7 @@
 // torus arc and torusKnot p/q: coprime pairs make knots, others make links
 import { sway } from '../../shared/card.ts';
 import { slider } from '../../shared/controls.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 
 export default aframeExample(import.meta.url, {

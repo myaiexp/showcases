@@ -1,6 +1,6 @@
 // material src: #id uses an <img> from <a-assets>; repeat tiles it across a plane
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { checker } from '../../shared/images.ts';

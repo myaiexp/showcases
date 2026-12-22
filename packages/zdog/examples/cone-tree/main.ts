@@ -32,7 +32,7 @@ const mount: Mount = (el, ctx) => {
     let base = 56;
     for (let i = 0; i < tiers; i++) {
       const frac = tiers === 1 ? 0 : i / (tiers - 1);
-      const diameter = 150 - frac * 80 - (tiers > 3 ? 0 : 0);
+      const diameter = 150 - frac * 80;
       const length = height / tiers + 26;
       // a cone points front; a quarter turn about x points it up
       new Zdog.Cone({

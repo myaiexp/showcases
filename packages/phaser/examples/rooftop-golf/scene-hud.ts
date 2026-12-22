@@ -47,7 +47,7 @@ export class Hud extends Phaser.Scene {
     hudCamera(this);
     const small = this.ctx.stage.preview;
     const stroke = { stroke: '#0b0e1b', strokeThickness: 4 };
-    this.holeTag = label(this, 0, 0, '', { fontSize: small ? '12px' : '12px', fontStyle: '800', color: PAL.gold, ...stroke });
+    this.holeTag = label(this, 0, 0, '', { fontSize: '12px', fontStyle: '800', color: PAL.gold, ...stroke });
     this.name = label(this, 0, 0, '', { fontSize: small ? '15px' : '22px', fontStyle: '900', ...stroke });
     this.par = label(this, 0, 0, '', { fontSize: '13px', fontStyle: '700', color: '#dfe6f4', ...stroke });
     this.strokes = label(this, 0, 0, '0', { fontSize: small ? '30px' : '44px', fontStyle: '900', ...stroke }).setOrigin(1, 0);
