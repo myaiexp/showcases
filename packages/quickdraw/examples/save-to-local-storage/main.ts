@@ -1,5 +1,5 @@
 // Debounced save on store.listen, restored with loadSnapshot as remote
-import { createQuickdraw, type Editor, type QuickdrawInstance } from '@quickdrawjs/core';
+import { createQuickdraw, type Editor, type QuickdrawInstance, type Snapshot } from '@quickdrawjs/core';
 import type { Mount } from '@/types.ts';
 import { cameraFor } from '../../shared/camera.ts';
 import { createGhost } from '../../shared/ghost.ts';
@@ -8,10 +8,27 @@ import { createStage } from '../../shared/stage.ts';
 
 const KEY = 'showcases-quickdraw-doc';
 
-interface Storage {
-  getItem(k: string): string | null;
-  setItem(k: string, v: string): void;
-  removeItem(k: string): void;
+/** The stored text as a snapshot, or null when it is not one. */
+function parseSnapshot(raw: string): Snapshot | null {
+  try {
+    const snap = JSON.parse(raw) as Partial<Snapshot> | null;
+    return snap?.document?.store ? (snap as Snapshot) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Loads `snap` and fits it in view; on a malformed record, empties the board and returns false. */
+function restore(editor: Editor, snap: Snapshot): boolean {
+  try {
+    // source 'remote' keeps the load out of the undo history
+    editor.store.loadSnapshot(snap, 'remote');
+    editor.fitContent();
+    return true;
+  } catch {
+    editor.store.loadSnapshot({ document: { store: {} } }, 'remote');
+    return false;
+  }
 }
 
 const mount: Mount = (el, ctx) => {
@@ -21,14 +38,32 @@ const mount: Mount = (el, ctx) => {
 
   // A card must not write to the reader's localStorage, so it runs the same code over a Map.
   const memory = new Map<string, string>();
-  const storage: Storage = stage.preview
-    ? { getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => void memory.set(k, v), removeItem: (k) => void memory.delete(k) }
-    : window.localStorage;
-  const safely = <T,>(fn: () => T, fallback: T): T => {
+  // A full store throws on setItem; a blocked one throws on reading window.localStorage itself.
+  const read = (): string | null => {
     try {
-      return fn();
+      return stage.preview ? (memory.get(KEY) ?? null) : window.localStorage.getItem(KEY);
     } catch {
-      return fallback; // storage can be blocked or full
+      return null;
+    }
+  };
+  /** Stores `text`; false when the browser refused. */
+  const write = (text: string): boolean => {
+    try {
+      if (stage.preview) memory.set(KEY, text);
+      else window.localStorage.setItem(KEY, text);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  /** Removes the stored copy; false when the browser refused. */
+  const remove = (): boolean => {
+    try {
+      if (stage.preview) memory.delete(KEY);
+      else window.localStorage.removeItem(KEY);
+      return true;
+    } catch {
+      return false;
     }
   };
 
@@ -38,11 +73,16 @@ const mount: Mount = (el, ctx) => {
   let saves = 0;
   let note = '';
 
+  const stored = (): string => {
+    const raw = read();
+    if (!raw) return 'nothing';
+    const snap = parseSnapshot(raw);
+    return `${raw.length.toLocaleString()} bytes, ${snap ? `${Object.keys(snap.document.store).length} records` : 'unreadable'}`;
+  };
   const report = () => {
-    const raw = safely(() => storage.getItem(KEY), null);
     stage.info(
       `${stage.preview ? 'in-memory Map (a card never touches localStorage)' : `localStorage['${KEY}']`}\n` +
-        `stored      ${raw ? `${raw.length.toLocaleString()} bytes, ${Object.keys(JSON.parse(raw).document.store).length} records` : 'nothing'}\n` +
+        `stored      ${stored()}\n` +
         `saves       ${saves}\nlast event  ${note || 'none'}`,
     );
     stage.say(note);
@@ -50,9 +90,12 @@ const mount: Mount = (el, ctx) => {
   const save = () => {
     timer = null;
     if (!board) return;
-    safely(() => storage.setItem(KEY, JSON.stringify(board!.editor.store.getSnapshot())), undefined);
-    saves++;
-    note = `saved ${board.editor.store.size} records`;
+    if (write(JSON.stringify(board.editor.store.getSnapshot()))) {
+      saves++;
+      note = `saved ${board.editor.store.size} records`;
+    } else {
+      note = 'could not save: storage is full or blocked';
+    }
     report();
   };
 
@@ -60,19 +103,13 @@ const mount: Mount = (el, ctx) => {
     if (board) stage.forget(board).destroy();
     board = stage.own(createQuickdraw({ container, theme: 'dark', grid: 'dots', hideUi: stage.preview, watermark: !stage.preview }));
     const { editor } = board;
-    // restore: source 'remote' keeps the load out of the undo history
-    const raw = safely(() => storage.getItem(KEY), null);
-    if (raw) {
-      try {
-        editor.store.loadSnapshot(JSON.parse(raw), 'remote');
-        editor.fitContent();
-        note = `restored ${editor.store.size} records`;
-      } catch {
-        note = 'stored copy was unreadable';
-      }
+    const raw = read();
+    const snap = raw ? parseSnapshot(raw) : null;
+    if (snap && restore(editor, snap)) {
+      note = `restored ${editor.store.size} records`;
     } else {
       editor.setCamera(cameraFor(editor, { x: 0, y: 0, w: 640, h: 360 }));
-      note = 'nothing stored yet';
+      note = raw ? 'stored copy was unreadable' : 'nothing stored yet';
     }
     // save: debounced, so a stroke's many writes become one setItem
     editor.store.listen(() => {
@@ -100,8 +137,9 @@ const mount: Mount = (el, ctx) => {
     onClick: () => {
       timer?.();
       timer = null;
-      safely(() => storage.removeItem(KEY), undefined);
-      note = 'stored copy removed (the board still has it; the next change saves again)';
+      note = remove()
+        ? 'stored copy removed (the board still has it; the next change saves again)'
+        : 'could not remove the stored copy: storage is blocked';
       report();
     },
   });
@@ -116,13 +154,13 @@ const mount: Mount = (el, ctx) => {
   const hand = createGhost(stage, live);
 
   // A reader who already has a saved board keeps it: the scripted take only runs on an empty slot.
-  if (!stage.preview && safely(() => storage.getItem(KEY), null)) return stage.dispose;
+  if (!stage.preview && read()) return stage.dispose;
 
   stage.play(async () => {
     do {
       if (stage.preview) {
         board!.editor.clearBoard();
-        safely(() => storage.removeItem(KEY), undefined);
+        remove();
         await stage.wait(100);
       }
       board!.editor.setCamera(cameraFor(board!.editor, { x: 0, y: 0, w: 640, h: 360 }));

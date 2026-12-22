@@ -10,11 +10,40 @@ const ALBUMS = ['Blue Hour', 'Paper Planes', 'Night Shift', 'Slow Rivers', 'Gold
 // The store key comes from the group name. Cards use their own, so they never touch the full view's order.
 const PREFIX = 'showcases-sortablejs-remember-order:';
 
+// Storage can be full (setItem throws) or blocked (reading window.localStorage throws).
+function readOrder(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/** Stores `order`; false when the browser refused. */
+function writeOrder(key: string, order: string): boolean {
+  try {
+    localStorage.setItem(key, order);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Removes the stored order; false when the browser refused. */
+function clearOrder(key: string): boolean {
+  try {
+    localStorage.removeItem(key);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const mount: Mount = (el, { preview, signal }) => {
   const group = preview ? 'remember-order-card' : 'remember-order';
   const key = PREFIX + group;
   // Cards start from a clean slate every time; the full view keeps what you did last visit.
-  if (preview) localStorage.removeItem(key);
+  if (preview) clearOrder(key);
 
   const head = document.createElement('div');
   head.className = 'head';
@@ -43,11 +72,14 @@ const mount: Mount = (el, { preview, signal }) => {
       store: {
         // ...and store.get puts them back in the saved order while the list is created.
         get: (s) => {
-          const order = localStorage.getItem(PREFIX + groupName(s));
+          const order = readOrder(PREFIX + groupName(s));
           return order ? order.split('|') : [];
         },
-        // set runs after every drop.
-        set: (s) => localStorage.setItem(PREFIX + groupName(s), s.toArray().join('|')),
+        // set runs after every drop, before Sortable ends the drag: a throw here would leave
+        // that drag open, and with it every other list on the page.
+        set: (s) => {
+          if (!writeOrder(PREFIX + groupName(s), s.toArray().join('|'))) flash('Could not save: storage is full or blocked');
+        },
       },
     });
   };
@@ -59,18 +91,18 @@ const mount: Mount = (el, { preview, signal }) => {
     note.textContent = text;
   };
   build();
-  flash(localStorage.getItem(key) ? 'Restored your saved order' : 'Drag to rank');
+  flash(readOrder(key) ? 'Restored your saved order' : 'Drag to rank');
 
   const reload = (): void => {
     build();
-    flash('Reloaded: rebuilt from the saved order');
+    flash(readOrder(key) ? 'Reloaded: rebuilt from the saved order' : 'Reloaded: no saved order, back to the original');
   };
   if (!preview) {
     button(head, 'Reload list', reload);
     button(head, 'Reset', () => {
-      localStorage.removeItem(key);
+      const cleared = clearOrder(key);
       build();
-      flash('Cleared: back to the original order');
+      flash(cleared ? 'Cleared: back to the original order' : 'Could not clear the saved order: storage is blocked');
     });
     const hint = document.createElement('p');
     hint.className = 'hint';
@@ -89,7 +121,7 @@ const mount: Mount = (el, { preview, signal }) => {
   }
 
   return () => {
-    if (preview) localStorage.removeItem(key);
+    if (preview) clearOrder(key);
     if (sortable) release(sortable);
   };
 };
