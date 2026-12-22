@@ -37,7 +37,8 @@ caxi with SwiftShader**).
   pruned on `a.completed || a.cancelled` (an overridden animation is cancelled: its `onComplete` never fires
   and its `then` never resolves). Line reveals with `splitText` run after `document.fonts.ready` (guarded
   against unmount) or inside `split.addEffect(...)`: while a webfont loads, its `lines` come back empty and it
-  re-splits later, even after a revert. No test of its own.
+  re-splits later, even after a revert. No offline test; showcases with pure logic (drop rules, seeded
+  generators, path geometry) keep it in a module without DOM access, tested by `test/animejs-<slug>.test.ts`.
 - **Babylon.js** (`babylon-js`): load Havok and Recast WASM once per page through
   `shared/{havok,recast}.ts` (Vite's dep bundling moves Havok's .wasm). Babylon has page-wide registries
   (glTF extensions, loader plugins, `RegisterMaterialPlugin`, `TransformNode.BillboardUseParentOrientation`);

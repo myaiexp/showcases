@@ -182,7 +182,8 @@ const skyline = formation(
     const h = 0.35 + 6.4 * Math.max(0, 1 - rn) ** 1.4 * (0.25 + 0.75 * noise);
     const w = step * 0.74;
     Object.assign(p, { x: gx * step, y: -3 + h / 2, z: gz * step, sx: w, sy: h, sz: w });
-    Object.assign(p, { rx: 0, ry: 0, rz: 0, d: rn });
+    // rn is 1 at the middle of an edge and √2 in the corners
+    Object.assign(p, { rx: 0, ry: 0, rz: 0, d: rn / Math.SQRT2 });
     c.t = Math.min(1, h / 5.5);
   },
 );

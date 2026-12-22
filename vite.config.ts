@@ -116,5 +116,17 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'test/**/*.test.ts'],
     environment: 'node',
+    // Only `pnpm test:coverage` turns this on. It covers the app shell and the tooling: packages/
+    // is thousands of visual examples, which a percentage says nothing about.
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts', 'scripts/**/*.ts'],
+      exclude: ['**/*.test.ts', '**/*.d.ts'],
+      reporter: ['text'],
+      reportsDirectory: 'node_modules/.cache/showcases-coverage',
+      // A floor, set just under the measured numbers (45.2, 41.7, 47.5, 45.2 on 2026-12-22).
+      // Raise it when tests raise them; never lower it to let untested code in.
+      thresholds: { statements: 44, branches: 40, functions: 46, lines: 44 },
+    },
   },
 });

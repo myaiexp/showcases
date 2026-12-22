@@ -265,7 +265,11 @@ pushed the VPS into an out-of-memory kill. So the work is split:
   `flock` over `showcases-check.lock` in the git common dir, which every worktree shares.
   The tsc step goes through helm's `build-lock` where it exists, which runs it on another
   machine.
-- **CI** (`check:types`, `test`, `build`) and deploy's type-check gate always check the
+- **`pnpm test:coverage`** runs the `src/` and `scripts/` tests with v8 coverage and fails under
+  the floor in `vite.config.ts` (`test.coverage.thresholds`). Its table lists untested files too.
+  `packages/` is left out: a percentage says nothing about visual examples. CI runs it. Raise
+  the floor when new tests raise the numbers.
+- **CI** (`check:types`, `test`, `test:coverage`, `build`) and deploy's type-check gate always check the
   whole repo. A scoped check never replaces them, so anything it misses still fails there.
 
 What only the whole-repo check sees: one package's global declarations reaching another
