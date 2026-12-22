@@ -7,6 +7,7 @@ import { packageSources } from './example-sources.ts';
 import { NETWORK_ALLOWLIST, networkProblems } from './network-allowlist.ts';
 import { networkUses } from './network-use.ts';
 import { packedWrites } from './packed-writes.ts';
+import { sameBranches } from './same-branches.ts';
 import { isScopedCss, loadPackage, packageSlugs, sourceUrls } from './tree.ts';
 import { docsProblems, trackedFiles } from './vendored-docs.ts';
 
@@ -66,6 +67,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   it('leaves GLB and WAV headers to src/assets, so each format has one writer', () => {
     const writers = packageSources(slug).filter(([, text]) => FORMAT_MAGIC.test(text)).map(([file]) => file);
     expect(writers, 'use packGlb or Glb (src/assets/gltf/) and wavBytes or wavBlob (src/assets/wav.ts)').toEqual([]);
+  });
+
+  it('has no ternary whose two branches are the same', () => {
+    const found = packageSources(slug).flatMap(([file, text]) => sameBranches(file, text).map((line) => `${file}:${line}`));
+    expect(found, 'write the value once, or give the case the value it was meant to have').toEqual([]);
   });
 
   it.each(pkg.examples.map((e) => [e.slug, e] as const))('example %s', (exSlug, ex) => {

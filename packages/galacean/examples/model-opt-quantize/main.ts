@@ -22,7 +22,7 @@ const mount: Mount = async (el, ctx) => {
   }
   gltfs.forEach((g, i) => {
     const m = g.instantiateSceneRoot();
-    m.transform.setPosition(i ? 1.4 : -1.4, i ? 0 : 0, 0);
+    m.transform.setPosition(i ? 1.4 : -1.4, 0, 0);
     root.addChild(m);
     tick(m, (dt) => m.transform.rotate(0, 25 * dt, 0));
   });

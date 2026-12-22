@@ -19,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
     colorMap(stage.device, (u, v, o) => {
       const b = bricks(u, v);
       o[0] = b > 0.5 ? 0.62 : 0.3;
-      o[1] = b > 0.5 ? 0.28 : 0.28;
+      o[1] = 0.28;
       o[2] = b > 0.5 ? 0.2 : 0.26;
     }),
   );

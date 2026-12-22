@@ -16,7 +16,7 @@ function build(look: Look, preview: boolean): EChartsOption {
     legend: preview ? { show: false } : {},
     grid: [
       { top: small ? 8 : 24, height: small ? '36%' : '30%', left: 36, right: 16 },
-      { top: small ? '56%' : '56%', height: small ? '30%' : '26%', left: 36, right: 16 },
+      { top: '56%', height: small ? '30%' : '26%', left: 36, right: 16 },
     ],
     xAxis: [
       { type: 'category', data: cats, gridIndex: 0, show: !small },

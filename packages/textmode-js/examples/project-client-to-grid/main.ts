@@ -21,7 +21,7 @@ const mount: Mount = (el, ctx) => {
         const gy = Math.floor(y - rows / 2);
         const hit = gx === Math.floor(cell.x) && gy === Math.floor(cell.y);
         t.char(hit ? '#' : '·');
-        t.charColor(hit ? 255 : 30, hit ? 200 : 45, hit ? 80 : 80);
+        t.charColor(hit ? 255 : 30, hit ? 200 : 45, 80);
         t.push();
         t.translate(gx, gy);
         t.point();

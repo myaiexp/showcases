@@ -28,7 +28,7 @@ const mount: Mount = (el, ctx) => {
       stroke: '#e6edf3',
     });
     cols.append(cm.circle, { x: (_, i) => width * (0.28 + i * 0.44), y: height * 0.4, r: 4, fill: '#fcd34d' });
-    cols.append(cm.text, { text: (d) => `anchor: "${d}"`, x: (_, i) => width * (0.28 + i * 0.44) + (stage.preview ? 0 : 0), y: height * 0.85, fill: '#c9d1d9', fontSize: stage.preview ? 10 : 14, fontFamily: 'monospace', textAlign: 'center' });
+    cols.append(cm.text, { text: (d) => `anchor: "${d}"`, x: (_, i) => width * (0.28 + i * 0.44), y: height * 0.85, fill: '#c9d1d9', fontSize: stage.preview ? 10 : 14, fontFamily: 'monospace', textAlign: 'center' });
     root.render();
   });
 

@@ -28,7 +28,7 @@ const mount: Mount = (el, ctx) =>
           plugins: [
             {
               type: 'toolbar',
-              position: stage.preview ? 'left-top' : 'left-top',
+              position: 'left-top',
               getItems: () => ICONS.map((id) => ({ id, value: id })),
               // Logging only: the icons do nothing on their own, the handler decides.
               onClick: (value: string) => {

@@ -25,7 +25,7 @@ const mount: Mount = (el, ctx) => {
     // an infinite line is drawn far past both handles
     const draw = (u: typeof p1, v: typeof p2, inf: boolean, color: string): void => {
       const dir = util.getUnitVector(util.createVector(u, v));
-      seg(c, inf ? u.subtract(dir.scalarMultiply(600)) : u, inf ? v.add(dir.scalarMultiply(600)) : v, color, 2.5, inf ? [] : []);
+      seg(c, inf ? u.subtract(dir.scalarMultiply(600)) : u, inf ? v.add(dir.scalarMultiply(600)) : v, color, 2.5);
     };
     draw(p1, p2, o.aInfinite, BLUE);
     draw(q1, q2, o.bInfinite, RED);

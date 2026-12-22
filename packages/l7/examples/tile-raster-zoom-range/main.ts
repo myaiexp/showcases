@@ -13,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
   const scene = new Scene({
     id: stage.container,
     logoVisible: false,
-    map: new Map({ center: [12, 47], zoom: ctx.preview ? 2.4 : 2.4 }),
+    map: new Map({ center: [12, 47], zoom: 2.4 }),
   });
   await stage.ready(scene);
 
