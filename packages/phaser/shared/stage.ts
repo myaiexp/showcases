@@ -3,7 +3,7 @@
 import * as Phaser from 'phaser';
 import type { MountContext } from '@/types.ts';
 import { createChrome, createScene } from '@/stage/chrome.ts';
-import { createFillFrame } from '@/stage/fill.ts';
+import { createFillFrame, type FillFrame } from '@/stage/fill.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
 import { createOwnership } from '@/stage/ownership.ts';
 import { boundControls, type BoundControls } from '@/ui/bound-controls.ts';
@@ -82,29 +82,58 @@ function destroyGame(game: Phaser.Game): void {
   }
 }
 
+/** What a mode puts on the page. The rest of the stage reads this instead of asking which mode it is. */
+interface Layout extends Pick<Stage, 'root' | 'bar' | 'res' | 'say'> {
+  /** The box's live size, or null when the box keeps the size it was made with. */
+  fill: FillFrame | null;
+  /** Takes the layout off the page. */
+  remove(): void;
+}
+
+/** Showcases: the scene box alone, filling `el`. The game draws its own HUD, so there is nothing to say into. */
+function buildFillLayout(el: HTMLElement, preview: boolean): Layout {
+  const root = document.createElement('div');
+  // A card takes no input, so only the full view stops touch from scrolling the page.
+  if (!preview) root.style.touchAction = 'none';
+  el.append(root);
+  const fill = createFillFrame(el, root);
+  return {
+    root,
+    bar: null,
+    res: preview ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+    fill,
+    say() {},
+    remove() {
+      fill.release();
+      root.remove();
+    },
+  };
+}
+
+/** Reference examples: a scene box of fixed height with a caption and, in the full view, a hint and control bar. */
+function buildFramedLayout(el: HTMLElement, preview: boolean, opts: StageOptions): Layout {
+  const { root } = createScene(el, { preview, height: opts.height ?? 520 });
+  const { box, bar, say } = createChrome(el, root, {
+    preview,
+    caption: 'readout',
+    oneLine: true,
+    hint: opts.hint,
+    maxWidth: 800,
+  });
+  return { root, bar, res: 1, fill: null, say, remove: () => box.remove() };
+}
+
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const fillMode = opts.fill === true;
   const life = createLifecycle({ label: 'phaser', parent: ctx.signal });
-  const res = fillMode && !preview ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+  const layout = opts.fill ? buildFillLayout(el, preview) : buildFramedLayout(el, preview, opts);
+  const { root, bar, res, fill } = layout;
 
-  const root = fillMode
-    ? document.createElement('div')
-    : createScene(el, { preview, height: opts.height ?? 520 }).root;
   root.style.overflow = 'hidden';
   root.style.outline = 'none';
   root.style.background = INK;
   // Focusable, so the keyboard target only hears keys while the reader has clicked the game.
   root.tabIndex = preview ? -1 : 0;
-  // A card takes no input, so only the full view stops touch from scrolling the page.
-  if (fillMode && !preview) root.style.touchAction = 'none';
-  if (fillMode) el.append(root);
-  // A showcase draws its own HUD, so it has no caption, hint or bar.
-  const chrome = fillMode
-    ? null
-    : createChrome(el, root, { preview, caption: 'readout', oneLine: true, hint: opts.hint, maxWidth: 800 });
-  const bar = chrome?.bar ?? null;
-  const fill = fillMode ? createFillFrame(el, root) : null;
   if (!preview) {
     root.addEventListener('pointerdown', () => root.focus({ preventScroll: true }), { signal: life.signal });
   }
@@ -139,11 +168,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       if (thing instanceof Phaser.Game) destroyGame(thing);
       else thing.destroy();
     },
-    () => {
-      fill?.release();
-      chrome?.box.remove();
-      root.remove();
-    },
+    () => layout.remove(),
   );
   // Fill mode resizes every owned game with the box; Scale RESIZE events reach the scenes.
   const games: Phaser.Game[] = [];
@@ -191,7 +216,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       }
       return thing;
     },
-    say: chrome?.say ?? (() => {}),
+    say: layout.say,
     ghost: (game) => createGhost(root, game, life),
   };
 }
