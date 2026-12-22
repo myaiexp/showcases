@@ -7,6 +7,7 @@ import { bundleGuard } from './scripts/dev/bundle-guard.ts';
 import { packageWatcher } from './scripts/dev/package-watcher.ts';
 import { serverRecord } from './scripts/dev/server-record-plugin.ts';
 import { blocklyMedia } from './scripts/vite/blockly-media.ts';
+import { buildGuard } from './scripts/vite/build-guard.ts';
 import { cesiumAssets } from './scripts/vite/cesium-assets.ts';
 import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
 
@@ -38,7 +39,9 @@ export default defineConfig({
   // sounds are loaded at run time, not imported. bundleGuard: under pnpm dev, the server exits
   // rather than bundle dependencies inside itself (scripts/dev/serve.ts). serverRecord: one
   // dev server per worktree, and a second start gets the running one's URL (idea #9011).
+  // buildGuard: the whole-site build is refused where it cannot fit (idea #8816).
   plugins: [
+    buildGuard,
     threeAddonsOnWebgpu,
     pizzicatoEntry,
     cesiumAssets(),

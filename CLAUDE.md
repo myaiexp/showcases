@@ -53,6 +53,7 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   what the branch changed ([docs/pattern.md](docs/pattern.md) § Checking).
 - `pnpm check`: the whole repo, several GB per heavy step. Run it only after changing shared
   config; CI checks the whole repo on every land (same section).
+  Never `vite build` on the VPS: `build-lock --check --no-local vite build` (same section).
 - `pnpm test:coverage`: app shell and tooling tests with a coverage floor (same section); CI enforces it.
 - `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`
   for a reference example or `pnpm new-showcase <pkg> <slug> "<Title>"` for a showcase.

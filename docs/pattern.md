@@ -263,8 +263,11 @@ pushed the VPS into an out-of-memory kill. So the work is split:
   only print a note; the whole-repo check sees their importers.
 - **`pnpm check`** runs the whole-repo tsc, every test and the build. Each step queues on
   `flock` over `showcases-check.lock` in the git common dir, which every worktree shares.
-  The tsc step goes through helm's `build-lock` where it exists, which runs it on another
-  machine.
+  The tsc and build steps go through helm's `build-lock` where it exists, which runs them on
+  another machine. The build never runs on the VPS: with no machine free it fails, so try again.
+- **A bare `vite build`** is refused on a machine with under 24 GB of memory
+  (`scripts/vite/build-guard.ts`): it peaks near 19 GB. To see whether the site builds, run
+  `build-lock --check --no-local vite build`; the output stays on the other machine.
 - **`pnpm test:coverage`** runs the `src/` and `scripts/` tests with v8 coverage and fails under
   the floor in `vite.config.ts` (`test.coverage.thresholds`). Its table lists untested files too.
   `packages/` is left out: a percentage says nothing about visual examples. CI runs it. Raise

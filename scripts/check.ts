@@ -3,6 +3,7 @@
 //        pnpm check                  (whole repo: types, every test, the build)
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { buildCommand, buildLockHelp } from './check/build.ts';
 import { changedPaths, onPath, sharedLock, step, type StepResult } from './check/run.ts';
 import { coreRootsOf, packageTestFiles, scopeOf, sharedRootsOf, type Scope } from './check/scope.ts';
 import { packageInclude, rootInclude, rootPaths, writeScopedTsconfig } from './check/tsconfig.ts';
@@ -41,8 +42,8 @@ function fullCheck(lock: string | null): StepResult[] {
   return [
     fullTypeCheck(lock),
     step('tests: every test', vitest, ['run'], { lock }),
-    // vite build peaks near 6 GB: never two at once on one machine.
-    step('build', join(BIN, 'vite'), ['build'], { lock }),
+    // One at a time even when it runs elsewhere: two would not fit on one machine there.
+    step('build', ...buildCommand(buildLockHelp(), join(BIN, 'vite')), { lock }),
   ];
 }
 
