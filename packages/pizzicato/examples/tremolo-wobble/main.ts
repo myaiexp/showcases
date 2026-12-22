@@ -26,9 +26,18 @@ const mount: Mount = (el, ctx) => {
       at(1.95, () => chords.stop());
     },
     variants: [
-      { label: 'speed 3, depth 0.4', apply: ({ tremolo }) => ((tremolo.speed = 3), (tremolo.depth = 0.4)) },
-      { label: 'speed 7, depth 0.9', apply: ({ tremolo }) => ((tremolo.speed = 7), (tremolo.depth = 0.9)) },
-      { label: 'speed 14, depth 1', apply: ({ tremolo }) => ((tremolo.speed = 14), (tremolo.depth = 1)) },
+      { label: 'speed 3, depth 0.4', apply: ({ tremolo }) => {
+        tremolo.speed = 3;
+        tremolo.depth = 0.4;
+      } },
+      { label: 'speed 7, depth 0.9', apply: ({ tremolo }) => {
+        tremolo.speed = 7;
+        tremolo.depth = 0.9;
+      } },
+      { label: 'speed 14, depth 1', apply: ({ tremolo }) => {
+        tremolo.speed = 14;
+        tremolo.depth = 1;
+      } },
     ],
     frame: loudness,
     controls: ({ tremolo }, bar) => {

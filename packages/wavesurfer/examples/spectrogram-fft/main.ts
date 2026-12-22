@@ -39,7 +39,11 @@ const mount: Mount = (el, ctx) => {
   stage.say("fftSamples 512, windowFunc 'hann'");
 
   if (stage.preview) {
-    stage.every(2800, (i) => ((fft = SIZES[(i + 1) % SIZES.length]!), (fn = WINDOWS[(i + 1) % WINDOWS.length]!), apply()));
+    stage.every(2800, (i) => {
+      fft = SIZES[(i + 1) % SIZES.length]!;
+      fn = WINDOWS[(i + 1) % WINDOWS.length]!;
+      apply();
+    });
   }
   stage.drift(ws, { speed: 1.2 });
   return stage.dispose;

@@ -59,7 +59,10 @@ const mount: Mount = (el, ctx) => {
   let res = first;
   const compute = (): void => {
     if (res > last) {
-      if (stage.preview) (rows.length = 0), (res = first);
+      if (stage.preview) {
+        rows.length = 0;
+        res = first;
+      }
       return;
     }
     const covering = countryPolygons(country).map((p) => polygonToCells(p, res)).reduce((a, b) => union(a, b));
@@ -68,7 +71,10 @@ const mount: Mount = (el, ctx) => {
     draw();
   };
   stage.every(stage.preview ? 450 : 120, compute);
-  stage.button('Again', { onClick: () => ((rows.length = 0), (res = first)) });
+  stage.button('Again', { onClick: () => {
+    rows.length = 0;
+    res = first;
+  } });
   return stage.dispose;
 };
 

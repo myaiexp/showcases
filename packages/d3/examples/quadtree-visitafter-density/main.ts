@@ -35,7 +35,11 @@ const mount: Mount = (el, ctx) =>
         } else {
           for (const child of node as unknown as (typeof node | undefined)[]) {
             const c = child && agg.get(child);
-            if (c) (a.count += c.count), (a.cx += c.cx), (a.cy += c.cy);
+            if (c) {
+              a.count += c.count;
+              a.cx += c.cx;
+              a.cy += c.cy;
+            }
           }
         }
         agg.set(node, a);

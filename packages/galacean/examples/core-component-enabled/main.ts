@@ -17,7 +17,10 @@ const mount: Mount = async (el, ctx) => {
   const ball = solid(root, PrimitiveMesh.createSphere(engine, 1.2, 32), phong(engine, PALETTE.amber));
   const info = panel(stage);
   let auto = true;
-  const box = stage.preview ? undefined : checkbox(stage.bar, 'directLight.enabled', true, (v) => ((auto = false), (directLight.enabled = v)));
+  const box = stage.preview ? undefined : checkbox(stage.bar, 'directLight.enabled', true, (v) => {
+    auto = false;
+    directLight.enabled = v;
+  });
   tick(root, (_dt, t) => {
     if (auto) {
       directLight.enabled = Math.floor(t / 1.5) % 2 === 0;

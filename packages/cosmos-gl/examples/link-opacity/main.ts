@@ -29,7 +29,11 @@ const mount: Mount = (el, ctx) => {
   stage.slider('linkOpacity', 0, 1, 0.05, 1, (v) => ((opacity = v), apply()));
   stage.toggle('renderLinks', true, (v) => ((render = v), apply()));
   const steps: [number, boolean][] = [[1, true], [0.5, true], [0.15, true], [1, false]];
-  stage.cycle(steps.map(([o, r]) => ({ run: () => ((opacity = o), (render = r), apply()) })), 1800);
+  stage.cycle(steps.map(([o, r]) => ({ run: () => {
+    opacity = o;
+    render = r;
+    apply();
+  } })), 1800);
   return () => stage.dispose();
 };
 

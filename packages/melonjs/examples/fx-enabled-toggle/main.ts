@@ -27,7 +27,13 @@ export default melonExample(import.meta.url, async (stage) => {
     stage.caption(`outline.enabled = ${outline.enabled}, glow.enabled = ${glow.enabled}`);
   }, 900);
 
-  toggle(stage.bar, 'outline', true, (on) => ((manual = true), (outline.enabled = on)));
-  toggle(stage.bar, 'glow', true, (on) => ((manual = true), (glow.enabled = on)));
+  toggle(stage.bar, 'outline', true, (on) => {
+    manual = true;
+    outline.enabled = on;
+  });
+  toggle(stage.bar, 'glow', true, (on) => {
+    manual = true;
+    glow.enabled = on;
+  });
   stage.caption('effect.enabled, not removePostEffect');
 });

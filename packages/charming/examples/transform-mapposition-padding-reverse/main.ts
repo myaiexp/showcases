@@ -17,8 +17,14 @@ const mount: Mount = (el, ctx) => {
     state.padding = v;
     manual = true;
   });
-  checkbox(stage, 'reverseX', state.reverseX, (v) => ((state.reverseX = v), (manual = true)));
-  checkbox(stage, 'reverseY', state.reverseY, (v) => ((state.reverseY = v), (manual = true)));
+  checkbox(stage, 'reverseX', state.reverseX, (v) => {
+    state.reverseX = v;
+    manual = true;
+  });
+  checkbox(stage, 'reverseY', state.reverseY, (v) => {
+    state.reverseY = v;
+    manual = true;
+  });
   let n = 0;
   stage.every(1400, () => {
     if (manual) return;

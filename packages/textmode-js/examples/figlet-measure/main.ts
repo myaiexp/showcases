@@ -18,7 +18,10 @@ const mount: Mount = (el, ctx) => {
     value: layout,
     onChange: (v) => (layout = v),
   });
-  if (stage.preview) stage.every(1200, (i) => ((layout = (['full', 'fitted', 'smushed'] as const)[i % 3]!), (text = ['FIT', 'WIDE', 'MIM'][Math.floor(i / 3) % 3]!)));
+  if (stage.preview) stage.every(1200, (i) => {
+    layout = (['full', 'fitted', 'smushed'] as const)[i % 3]!;
+    text = ['FIT', 'WIDE', 'MIM'][Math.floor(i / 3) % 3]!;
+  });
 
   t.draw(() => {
     t.background(8, 10, 26);

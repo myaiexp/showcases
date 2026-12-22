@@ -44,9 +44,20 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const controls = createPanel(el);
-    controls.slider('slide', 0, 1, 0.01, 1, (v) => ((state.auto = false), (state.slide = v), apply()));
-    controls.slider('fade', 0, 1, 0.01, 1, (v) => ((state.auto = false), (state.fade = v), apply()));
-    controls.button('Play', () => ((state.auto = true), (state.t = 0)));
+    controls.slider('slide', 0, 1, 0.01, 1, (v) => {
+      state.auto = false;
+      state.slide = v;
+      apply();
+    });
+    controls.slider('fade', 0, 1, 0.01, 1, (v) => {
+      state.auto = false;
+      state.fade = v;
+      apply();
+    });
+    controls.button('Play', () => {
+      state.auto = true;
+      state.t = 0;
+    });
   }
 
   return () => ui.dispose();

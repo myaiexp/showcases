@@ -40,7 +40,10 @@ const mount: Mount = (el, ctx) => {
     const node = getNodeByRef(navMesh, nearest.nodeRef)!;
     stage.say(`node ${node.index}: tile ${node.tileId}, poly ${node.polyIndex}, area ${node.area}, flags ${node.flags}, ${node.links.length} links`);
   });
-  stage.hover(level.meshes, (p) => ((mouse[0] = p[0]), (mouse[2] = p[2])));
+  stage.hover(level.meshes, (p) => {
+    mouse[0] = p[0];
+    mouse[2] = p[2];
+  });
   return stage.dispose;
 };
 

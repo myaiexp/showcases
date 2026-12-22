@@ -22,7 +22,10 @@ const mount: Mount = (el, ctx) => {
   actions(
     stage,
     [
-      { name: 'rect3.x = rect1.x; rect3.y = rect1.y', run: () => (rect3.x = rect1.x, (rect3.y = rect1.y)) },
+      { name: 'rect3.x = rect1.x; rect3.y = rect1.y', run: () => {
+        rect3.x = rect1.x;
+        rect3.y = rect1.y;
+      } },
       { name: 'rect2.y = rect1.y + 30', run: () => (rect2.y = rect1.y! + 30) },
       { name: 'app.editor.updateEditBox()', run: () => app.editor.updateEditBox() },
     ],

@@ -54,7 +54,11 @@ const mount: Mount = (el, ctx) => {
         label.textContent = `${engine}, playbackRate ${rate}${engine === 'GrainPlayer' ? `, detune ${grain.detune}` : ''}`;
       };
       select(bar, 'engine', ['Player', 'GrainPlayer'] as const, (e) => ((engine = e), show()));
-      slider(bar, 'playbackRate', 0.25, 2, 0.05, 1, (r) => ((player.playbackRate = r), (grain.playbackRate = r), show()));
+      slider(bar, 'playbackRate', 0.25, 2, 0.05, 1, (r) => {
+        player.playbackRate = r;
+        grain.playbackRate = r;
+        show();
+      });
       slider(bar, 'detune (GrainPlayer)', -1200, 1200, 100, 0, (c) => ((grain.detune = c), show()), (c) => `${c} cents`);
       show();
     },

@@ -54,7 +54,11 @@ const mount: Mount = (el, ctx) => {
   refresh();
 
   if (stage.bar) {
-    slider(stage.bar, 'points', 3, 12, 1, 5, (v) => ((star.points = v), (star.dirty = true), refresh()));
+    slider(stage.bar, 'points', 3, 12, 1, 5, (v) => {
+      star.points = v;
+      star.dirty = true;
+      refresh();
+    });
     slider(stage.bar, 'inner radius', 0.1, 0.95, 0.05, 0.45, (v) => (star.set('innerRatio', v), refresh()), (v) => v.toFixed(2));
   } else {
     stage.loop((_dt, t) => {

@@ -110,7 +110,10 @@ const mount: Mount = (el, ctx) => {
     const ui = createUi(stage, {
       fresh: () => ((touched = true), fresh()),
       save: () => ((touched = true), save()),
-      speed: (v) => ((touched = true), (speed = v)),
+      speed: (v) => {
+        touched = true;
+        speed = v;
+      },
     });
     space.element.addEventListener(
       'pointerdown',

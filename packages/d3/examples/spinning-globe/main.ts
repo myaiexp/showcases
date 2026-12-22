@@ -29,8 +29,16 @@ const mount: Mount = (el, ctx) =>
         context.beginPath(), path(graticule), (context.strokeStyle = 'rgba(160,190,230,0.18)'), context.stroke();
         context.beginPath(), path(countries), (context.fillStyle = '#4c7a5a'), context.fill();
         if (picked) context.beginPath(), path(picked), (context.fillStyle = '#e9c46a'), context.fill();
-        context.beginPath(), path(borders), (context.strokeStyle = '#0b1d30'), (context.lineWidth = 0.6), context.stroke();
-        context.beginPath(), path({ type: 'Sphere' }), (context.strokeStyle = '#8fb3d9'), (context.lineWidth = 1.2), context.stroke();
+        context.beginPath();
+        path(borders);
+        context.strokeStyle = '#0b1d30';
+        context.lineWidth = 0.6;
+        context.stroke();
+        context.beginPath();
+        path({ type: 'Sphere' });
+        context.strokeStyle = '#8fb3d9';
+        context.lineWidth = 1.2;
+        context.stroke();
         if (picked) {
           const [x, y] = path.centroid(picked);
           context.font = `600 ${stage.preview ? 11 : 14}px system-ui, sans-serif`;

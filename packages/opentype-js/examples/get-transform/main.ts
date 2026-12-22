@@ -63,7 +63,11 @@ const mount: Mount = async (el, ctx) => {
     render();
   });
   stage.text('Glyph', { value: char, onChange: (v) => ((char = v.slice(-1) || 'g'), render()) });
-  stage.slider('wght', { min: 200, max: 800, step: 1, value: wght, onInput: (v) => ((auto = false), (wght = v), render()) });
+  stage.slider('wght', { min: 200, max: 800, step: 1, value: wght, onInput: (v) => {
+    auto = false;
+    wght = v;
+    render();
+  } });
   return stage.dispose;
 };
 

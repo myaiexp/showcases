@@ -18,7 +18,10 @@ const mount: Mount = async (el, ctx) => {
   const names = Object.keys(SCALES) as Name[];
   let name: Name = names[1]!;
   let auto = true;
-  if (!stage.preview) select(stage.bar, 'mode', names, (n) => ((auto = false), (name = n)), name);
+  if (!stage.preview) select(stage.bar, 'mode', names, (n) => {
+    auto = false;
+    name = n;
+  }, name);
   tick(root, (dt, t) => {
     knot.transform.rotate(25 * dt, 50 * dt, 0);
     if (auto && stage.preview) name = names[Math.floor(t / 2.2) % names.length]!;

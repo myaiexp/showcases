@@ -41,7 +41,11 @@ const mount: Mount = (el, ctx) =>
           context.save();
           context.beginPath(), context.rect(x, y, w, h), context.clip();
           context.beginPath(), path({ type: 'Sphere' }), (context.fillStyle = mapColors.sea), context.fill();
-          context.beginPath(), path(graticule), (context.strokeStyle = mapColors.grid), (context.lineWidth = 0.5), context.stroke();
+          context.beginPath();
+          path(graticule);
+          context.strokeStyle = mapColors.grid;
+          context.lineWidth = 0.5;
+          context.stroke();
           context.beginPath(), path(land), (context.fillStyle = mapColors.land), context.fill();
           context.beginPath(), path(tissot), (context.fillStyle = 'rgba(231,111,81,0.7)'), context.fill();
           context.restore();

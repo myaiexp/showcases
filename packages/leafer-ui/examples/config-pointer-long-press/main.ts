@@ -20,7 +20,11 @@ const mount: Mount = (el, ctx) => {
   let presses = 0;
   const say = label(stage, '', true);
   const show = (): void => say(`longPressTime ${leafer.config.pointer!.longPressTime} ms   long_press: ${presses}`);
-  rect.on(PointerEvent.LONG_PRESS, () => (presses++, (rect.fill = '#FEB027'), show()));
+  rect.on(PointerEvent.LONG_PRESS, () => {
+    presses++;
+    rect.fill = '#FEB027';
+    show();
+  });
   rect.on(PointerEvent.UP, () => (rect.fill = GREEN));
   const setTime = (v: number): void => {
     leafer.config.pointer!.longPressTime = v;

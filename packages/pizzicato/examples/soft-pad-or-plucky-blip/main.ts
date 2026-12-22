@@ -32,8 +32,14 @@ const mount: Mount = (el, ctx) => {
       });
     },
     variants: [
-      { label: 'plucky blip', apply: (n) => ((n.attack = 0), (n.release = 0.1)) },
-      { label: 'soft pad', apply: (n) => ((n.attack = 0.8), (n.release = 1.5)) },
+      { label: 'plucky blip', apply: (n) => {
+        n.attack = 0;
+        n.release = 0.1;
+      } },
+      { label: 'soft pad', apply: (n) => {
+        n.attack = 0.8;
+        n.release = 1.5;
+      } },
     ],
     controls: (note, bar) => {
       const unit = (v: number): string => `${v.toFixed(2)} s`;

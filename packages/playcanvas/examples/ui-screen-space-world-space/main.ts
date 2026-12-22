@@ -49,7 +49,10 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('sign yaw', -80, 80, 1, 30, (v) => ((state.auto = false), (state.yaw = v)));
+    panel.slider('sign yaw', -80, 80, 1, 30, (v) => {
+      state.auto = false;
+      state.yaw = v;
+    });
     panel.slider('sign scale', 0.002, 0.007, 0.0005, 0.004, (v) => (state.scale = v));
     panel.check('HUD screen enabled', true, (on) => (ui.screen.enabled = on));
     panel.button('Swing', () => (state.auto = true));

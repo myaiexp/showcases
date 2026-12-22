@@ -45,9 +45,15 @@ const mount: Mount = (el, ctx) => {
         });
     },
     variants: [
-      { label: 'fast: time 0.15', apply: ({ pingPong }) => ((pingPong.time = 0.15), (pingPong.feedback = 0.7)) },
+      { label: 'fast: time 0.15', apply: ({ pingPong }) => {
+        pingPong.time = 0.15;
+        pingPong.feedback = 0.7;
+      } },
       { label: 'medium: time 0.3', apply: () => undefined },
-      { label: 'slow: time 0.45', apply: ({ pingPong }) => ((pingPong.time = 0.45), (pingPong.feedback = 0.5)) },
+      { label: 'slow: time 0.45', apply: ({ pingPong }) => {
+        pingPong.time = 0.45;
+        pingPong.feedback = 0.5;
+      } },
     ],
     frame: (t) => bars.head(t),
     controls: ({ pingPong }, bar) => {

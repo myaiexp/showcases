@@ -49,7 +49,12 @@ const mount: Mount = (el, ctx) => {
   stage.slider('linkDashLength', 2, 24, 1, 8, (v) => ((length = v), apply()));
   stage.slider('linkDashGap', 2, 16, 1, 4, (v) => ((gap = v), apply()));
   const steps: [number, number, number][] = [[0, 8, 4], [2, 8, 4], [1, 8, 4], [1, 18, 9]];
-  stage.cycle(steps.map(([s, l, g]) => ({ run: () => ((style = s), (length = l), (gap = g), apply()) })), 2200);
+  stage.cycle(steps.map(([s, l, g]) => ({ run: () => {
+    style = s;
+    length = l;
+    gap = g;
+    apply();
+  } })), 2200);
   return () => stage.dispose();
 };
 

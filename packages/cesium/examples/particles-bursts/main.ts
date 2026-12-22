@@ -47,7 +47,10 @@ const mount: Mount = (el, ctx) => {
   );
   drift(stage, widget, 0.05);
 
-  if (stage.bar) slider(stage.bar, 'speed', [4, 30, 1], 14, (v) => made.forEach((s) => ((s.minimumSpeed = v * 0.9), (s.maximumSpeed = v * 1.1))));
+  if (stage.bar) slider(stage.bar, 'speed', [4, 30, 1], 14, (v) => made.forEach((s) => {
+    s.minimumSpeed = v * 0.9;
+    s.maximumSpeed = v * 1.1;
+  }));
   return () => stage.dispose();
 };
 

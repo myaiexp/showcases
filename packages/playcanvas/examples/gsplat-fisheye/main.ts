@@ -64,9 +64,18 @@ const mount: Mount = async (el, ctx) => {
     panel.check('Sweep automatically', true, (on) => (state.auto = on));
     panel.check('radialSorting', true, (on) => (app.scene.gsplat.radialSorting = on));
     panel.row();
-    fishSlider = panel.slider('fisheye', 0, 1, 0.01, 0, (v) => ((state.fisheye = v), (state.auto = false)));
-    fovSlider = panel.slider('camera fov', 40, 320, 1, 60, (v) => ((state.fov = v), (state.auto = false)));
-    panel.slider('pitch', -90, 90, 1, 0, (v) => ((state.pitch = v), (state.auto = false)));
+    fishSlider = panel.slider('fisheye', 0, 1, 0.01, 0, (v) => {
+      state.fisheye = v;
+      state.auto = false;
+    });
+    fovSlider = panel.slider('camera fov', 40, 320, 1, 60, (v) => {
+      state.fov = v;
+      state.auto = false;
+    });
+    panel.slider('pitch', -90, 90, 1, 0, (v) => {
+      state.pitch = v;
+      state.auto = false;
+    });
   }
 
   return () => {

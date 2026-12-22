@@ -78,7 +78,11 @@ const mount: Mount = async (el, ctx) => {
   const featureSelect = stage.select('Feature', {
     options: ['liga', 'dlig', 'rlig'].map((f) => ({ value: f, label: f })),
     value: feature,
-    onChange: (v) => ((feature = v), (page = 0), render()),
+    onChange: (v) => {
+      feature = v;
+      page = 0;
+      render();
+    },
   });
   stage.select('Font', {
     options: NAMES.map((n, i) => ({ value: i, label: n })),

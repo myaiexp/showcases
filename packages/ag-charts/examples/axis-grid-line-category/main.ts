@@ -41,6 +41,10 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
       apply();
     },
   });
-  if (stage.preview) stage.every(1500, (i) => ((xGrid = i % 2 === 0), (yGrid = i % 4 >= 2), apply()));
+  if (stage.preview) stage.every(1500, (i) => {
+    xGrid = i % 2 === 0;
+    yGrid = i % 4 >= 2;
+    apply();
+  });
   return stage.dispose;
 }

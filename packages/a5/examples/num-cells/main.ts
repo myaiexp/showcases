@@ -55,7 +55,11 @@ const mount: Mount = (el, ctx) => {
     );
   };
 
-  stage.slider('Resolution', { min: 0, max: 30, step: 1, value: selected, onInput: (v) => ((selected = v), (grown = 31), draw()) });
+  stage.slider('Resolution', { min: 0, max: 30, step: 1, value: selected, onInput: (v) => {
+    selected = v;
+    grown = 31;
+    draw();
+  } });
   stage.frame((_t, dt) => {
     // Bars fill in from resolution 0, then the highlight sweeps up and down (cards) or stays put (full view).
     grown = Math.min(31, grown + dt * 14);

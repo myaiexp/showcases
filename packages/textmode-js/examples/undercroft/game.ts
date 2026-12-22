@@ -130,7 +130,10 @@ function wander(g: Game, m: Monster, toHero: Int16Array): void {
       const nx = m.x + d.x;
       const ny = m.y + d.y;
       const dd = inside(g.floor, nx, ny) ? toHero[idx(g.floor, nx, ny)]! : -1;
-      if (dd >= 0 && dd < bestD && !monsterAt(g, nx, ny) && !(nx === g.x && ny === g.y)) ((bestD = dd), (best = { x: nx, y: ny }));
+      if (dd >= 0 && dd < bestD && !monsterAt(g, nx, ny) && !(nx === g.x && ny === g.y)) {
+        bestD = dd;
+        best = { x: nx, y: ny };
+      }
     }
   } else if (g.rand() < 0.5) {
     const d = DIRS[roll(g, 0, 3)]!;
@@ -138,7 +141,10 @@ function wander(g: Game, m: Monster, toHero: Int16Array): void {
     const ny = m.y + d.y;
     if (walkable(tileAt(g.floor, nx, ny)) && !monsterAt(g, nx, ny) && !(nx === g.x && ny === g.y)) best = { x: nx, y: ny };
   }
-  if (best) ((m.x = best.x), (m.y = best.y));
+  if (best) {
+    m.x = best.x;
+    m.y = best.y;
+  }
 }
 
 /** The wanderers' half of a turn. */

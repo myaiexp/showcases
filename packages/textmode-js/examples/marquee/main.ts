@@ -251,7 +251,10 @@ const mount: Mount = (el, ctx) => {
         let bestD = 3;
         for (let i = 0; i < spots.n; i++) {
           const d = (spots.x[i]! - p.x) ** 2 + ((spots.y[i]! - p.y) * 0.8) ** 2;
-          if (d < bestD) (bestD = d), (best = i);
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
         }
         if (best >= 0) killBulb(spots.key[best]!);
       },

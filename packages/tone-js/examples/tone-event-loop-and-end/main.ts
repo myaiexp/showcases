@@ -46,10 +46,16 @@ const mount: Mount = (el, ctx) => {
     },
     variants: ENDS.map((e) => ({
       label: `loopEnd ${e}`,
-      apply: ({ event }: { event: Tone.ToneEvent }) => void ((end = e), (event.loopEnd = e)),
+      apply: ({ event }: { event: Tone.ToneEvent }) => {
+        end = e;
+        event.loopEnd = e;
+      },
     })),
     controls: ({ event }, bar) =>
-      select(bar, 'loopEnd', ENDS, (v) => ((end = v), (event.loopEnd = v)), '4n'),
+      select(bar, 'loopEnd', ENDS, (v) => {
+        end = v;
+        event.loopEnd = v;
+      }, '4n'),
   });
 };
 

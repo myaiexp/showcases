@@ -46,7 +46,10 @@ const mount: Mount = (el, ctx) => {
   let wait = 0;
   stage.frame((_t, dt) => {
     wait += dt;
-    if (wait > 1) ((wait = 0), (shown = (shown + 1) % chain.length));
+    if (wait > 1) {
+      wait = 0;
+      shown = (shown + 1) % chain.length;
+    }
     km *= (edgeKm(shown) / km) ** Math.min(1, dt * 3);
     const goal = cellToLonLat(chain[shown]!);
     focus = [focus[0] + (goal[0] - focus[0]) * Math.min(1, dt * 3), focus[1] + (goal[1] - focus[1]) * Math.min(1, dt * 3)];

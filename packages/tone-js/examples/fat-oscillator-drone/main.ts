@@ -14,7 +14,10 @@ export default oscMount({
   caption: (osc) => `count ${osc.count}   spread ${osc.spread} cents`,
   variants: SETTINGS.map(([count, spread]) => ({
     label: `count ${count}, spread ${spread}`,
-    apply: (osc: Tone.FatOscillator) => ((osc.count = count), (osc.spread = spread)),
+    apply: (osc: Tone.FatOscillator) => {
+      osc.count = count;
+      osc.spread = spread;
+    },
   })),
   controls: (osc, bar, refresh) => {
     slider(bar, 'count', 1, 8, 1, 1, (n) => ((osc.count = n), refresh()));

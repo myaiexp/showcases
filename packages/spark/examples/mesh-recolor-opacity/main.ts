@@ -14,10 +14,22 @@ const mount: Mount = (el, ctx) => {
   let auto = true;
   if (!ctx.preview) {
     const bar = controlBar(el);
-    slider(bar, 'recolor.r', 0, 2, 0.05, 1, (v) => ((auto = false), (knot.recolor.r = v)));
-    slider(bar, 'recolor.g', 0, 2, 0.05, 1, (v) => ((auto = false), (knot.recolor.g = v)));
-    slider(bar, 'recolor.b', 0, 2, 0.05, 1, (v) => ((auto = false), (knot.recolor.b = v)));
-    slider(bar, 'opacity', 0, 1, 0.05, 1, (v) => ((auto = false), (knot.opacity = v)));
+    slider(bar, 'recolor.r', 0, 2, 0.05, 1, (v) => {
+      auto = false;
+      knot.recolor.r = v;
+    });
+    slider(bar, 'recolor.g', 0, 2, 0.05, 1, (v) => {
+      auto = false;
+      knot.recolor.g = v;
+    });
+    slider(bar, 'recolor.b', 0, 2, 0.05, 1, (v) => {
+      auto = false;
+      knot.recolor.b = v;
+    });
+    slider(bar, 'opacity', 0, 1, 0.05, 1, (v) => {
+      auto = false;
+      knot.opacity = v;
+    });
     button(bar, 'Animate again', () => (auto = true));
   }
 

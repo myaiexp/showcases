@@ -20,7 +20,11 @@ const mount: Mount = (el, ctx) => {
   let swipes = 0;
   const say = label(stage, '', true);
   const show = (): void => say(`swipeDistance ${leafer.config.pointer!.swipeDistance} px   swipe.right: ${swipes}`);
-  rect.on(SwipeEvent.RIGHT, () => (swipes++, (rect.fill = '#FEB027'), show()));
+  rect.on(SwipeEvent.RIGHT, () => {
+    swipes++;
+    rect.fill = '#FEB027';
+    show();
+  });
   const setDistance = (v: number): void => {
     leafer.config.pointer!.swipeDistance = v;
     swipes = 0;

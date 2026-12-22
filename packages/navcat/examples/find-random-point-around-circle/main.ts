@@ -60,7 +60,10 @@ const mount: Mount = (el, ctx) => {
     stage.say(`${cloud.count} samples within ${radius} of the centre`);
   });
   if (!stage.preview) {
-    stage.hover(level.meshes, (p) => ((mouse[0] = p[0]), (mouse[2] = p[2])));
+    stage.hover(level.meshes, (p) => {
+      mouse[0] = p[0];
+      mouse[2] = p[2];
+    });
     stage.slider('radius', { min: 1, max: 9, step: 0.5, value: radius, onInput: (v) => (radius = v) });
   }
   return stage.dispose;

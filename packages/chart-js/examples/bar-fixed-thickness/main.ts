@@ -57,7 +57,11 @@ const mount: Mount = (el, ctx) => {
     slider(bar, 'maxBarThickness (0 = off)', [0, 60, 2], cap, (v) => ((cap = v), apply()));
   }
   const steps: [Mode, number][] = [['not set', 0], ['8', 0], ['24', 0], ['flex', 0], ['flex', 20]];
-  const stop = ctx.preview ? cycle(steps, 2000, ([m, c]) => ((mode = m), (cap = c), apply())) : () => {};
+  const stop = ctx.preview ? cycle(steps, 2000, ([m, c]) => {
+    mode = m;
+    cap = c;
+    apply();
+  }) : () => {};
 
   return () => {
     stop();

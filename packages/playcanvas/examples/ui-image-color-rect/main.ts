@@ -59,8 +59,16 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('tint', 0, 6.28, 0.05, 0, (v) => ((state.auto = false), (state.hue = v), apply()));
-    panel.slider('opacity', 0, 1, 0.01, 1, (v) => ((state.auto = false), (state.opacity = v), apply()));
+    panel.slider('tint', 0, 6.28, 0.05, 0, (v) => {
+      state.auto = false;
+      state.hue = v;
+      apply();
+    });
+    panel.slider('opacity', 0, 1, 0.01, 1, (v) => {
+      state.auto = false;
+      state.opacity = v;
+      apply();
+    });
     panel.slider('rect v', 0, 0.5, 0.01, 0.5, (v) => (partial.element!.rect = new pc.Vec4(0, v, 0.5, 0.5)));
     panel.button('Animate', () => (state.auto = true));
   }

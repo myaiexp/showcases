@@ -37,8 +37,14 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('width', 60, 440, 1, 300, (v) => ((state.auto = false), (state.w = v)));
-    panel.slider('height', 40, 160, 1, 130, (v) => ((state.auto = false), (state.h = v)));
+    panel.slider('width', 60, 440, 1, 300, (v) => {
+      state.auto = false;
+      state.w = v;
+    });
+    panel.slider('height', 40, 160, 1, 130, (v) => {
+      state.auto = false;
+      state.h = v;
+    });
     panel.slider('pixels per unit', 0.5, 3, 0.1, 1, (v) => (state.ppu = v));
     panel.button('Animate', () => (state.auto = true));
   }

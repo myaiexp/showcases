@@ -77,8 +77,16 @@ const mount: Mount = (el, ctx) => {
     controls: (g, bar) => {
       wave.setData(g.whole.getChannelData(0), g.whole.duration);
       let [a, b] = g.cut;
-      slider(bar, 'slice start', 0, 1.75, 0.25, a, (v) => ((a = Math.min(v, b - 0.25)), g.recut(a, b), (shown = [a, b])), (v) => `${v} s`);
-      slider(bar, 'slice end', 0.25, 2, 0.25, b, (v) => ((b = Math.max(v, a + 0.25)), g.recut(a, b), (shown = [a, b])), (v) => `${v} s`);
+      slider(bar, 'slice start', 0, 1.75, 0.25, a, (v) => {
+        a = Math.min(v, b - 0.25);
+        g.recut(a, b);
+        shown = [a, b];
+      }, (v) => `${v} s`);
+      slider(bar, 'slice end', 0.25, 2, 0.25, b, (v) => {
+        b = Math.max(v, a + 0.25);
+        g.recut(a, b);
+        shown = [a, b];
+      }, (v) => `${v} s`);
     },
 
     frame: () => wave.draw({ regions: [shown], active: 0 }),

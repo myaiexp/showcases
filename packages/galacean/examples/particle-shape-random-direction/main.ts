@@ -15,7 +15,11 @@ const mount: Mount = async (el, ctx) => {
   e.gen.main.startSpeed.constant = 2.2;
   e.gen.emission.rateOverTime.constant = 26;
   const note = (): void => say(`randomDirectionAmount = ${shape.randomDirectionAmount.toFixed(2)}, shape.enabled = ${shape.enabled}`);
-  if (stage.preview) tick(root, (_dt, t) => ((shape.randomDirectionAmount = 0.5 + 0.5 * Math.sin(t * 0.8)), (shape.enabled = Math.sin(t * 0.25) > -0.7), note()));
+  if (stage.preview) tick(root, (_dt, t) => {
+    shape.randomDirectionAmount = 0.5 + 0.5 * Math.sin(t * 0.8);
+    shape.enabled = Math.sin(t * 0.25) > -0.7;
+    note();
+  });
   else {
     slider(stage.bar, 'randomDirectionAmount', 0, 1, 0.01, 0, (v) => ((shape.randomDirectionAmount = v), note()));
     checkbox(stage.bar, 'shape.enabled', true, (v) => ((shape.enabled = v), note()));

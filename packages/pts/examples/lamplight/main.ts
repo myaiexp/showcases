@@ -28,7 +28,10 @@ const mount: Mount = (el, ctx) => {
   const ui = preview
     ? null
     : createUi(stage, {
-        pick: (i) => ((g.selected = i), (g.auto = false)),
+        pick: (i) => {
+          g.selected = i;
+          g.auto = false;
+        },
         next: () => g.setRoom(room(), (g.layout + 1) % LAYOUTS),
       });
 

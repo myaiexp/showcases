@@ -44,7 +44,11 @@ const mount: Mount = (el, ctx) =>
       slider(stage.bar, 'curvePosition[0] (second is 1 minus it)', [0, 1, 0.05], pos, (v) => ((pos = v), void apply()));
       slider(stage.bar, 'curveOffset', [-60, 60, 1], off, (v) => ((off = v), void apply()));
     } else {
-      stage.every(1200, (i) => ((pos = [0.5, 0.2, 0.8, 0.5][i % 4]!), (off = [0, 0, 0, 30][i % 4]!), apply()));
+      stage.every(1200, (i) => {
+        pos = [0.5, 0.2, 0.8, 0.5][i % 4]!;
+        off = [0, 0, 0, 30][i % 4]!;
+        return apply();
+      });
     }
   });
 

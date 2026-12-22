@@ -42,6 +42,10 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   apply();
   stage.slider('strokeWidth', { min: 1, max: 6, step: 1, value: strokeWidth, onInput: (v) => ((strokeWidth = v), apply()) });
   stage.slider('scale', { min: 0.5, max: 3, step: 0.5, value: scale, onInput: (v) => ((scale = v), apply()) });
-  if (stage.preview) stage.every(1400, (i) => ((strokeWidth = [2, 4, 1][i % 3]!), (scale = [1, 2, 0.5][i % 3]!), apply()));
+  if (stage.preview) stage.every(1400, (i) => {
+    strokeWidth = [2, 4, 1][i % 3]!;
+    scale = [1, 2, 0.5][i % 3]!;
+    apply();
+  });
   return stage.dispose;
 }

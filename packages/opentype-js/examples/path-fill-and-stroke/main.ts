@@ -37,10 +37,26 @@ const mount: Mount = async (el, ctx) => {
   });
   render();
   stage.text('Text', { value: text, onChange: (v) => ((text = v || ' '), render()) });
-  stage.color('fill', { value: '#ffc857', onInput: (v) => ((auto = false), (fill = v), render()) });
-  stage.color('stroke', { value: '#5ad1ff', onInput: (v) => ((auto = false), (stroke = v), render()) });
-  stage.slider('strokeWidth', { min: 0, max: 12, step: 0.5, value: width, onInput: (v) => ((auto = false), (width = v), render()) });
-  stage.toggle('Fill', { checked: true, onChange: (v) => ((auto = false), (fill = v ? '#ffc857' : null), render()) });
+  stage.color('fill', { value: '#ffc857', onInput: (v) => {
+    auto = false;
+    fill = v;
+    render();
+  } });
+  stage.color('stroke', { value: '#5ad1ff', onInput: (v) => {
+    auto = false;
+    stroke = v;
+    render();
+  } });
+  stage.slider('strokeWidth', { min: 0, max: 12, step: 0.5, value: width, onInput: (v) => {
+    auto = false;
+    width = v;
+    render();
+  } });
+  stage.toggle('Fill', { checked: true, onChange: (v) => {
+    auto = false;
+    fill = v ? '#ffc857' : null;
+    render();
+  } });
   return stage.dispose;
 };
 

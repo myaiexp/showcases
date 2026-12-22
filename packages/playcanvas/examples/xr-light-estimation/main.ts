@@ -83,7 +83,10 @@ const mount: Mount = async (el, ctx) => {
   if (!ctx.preview) {
     const panel = createPanel(el);
     panel.check('animate', true, (on) => (state.animate = on));
-    panel.slider('time of day', 0, 1, 0.01, state.hour, (v) => ((state.animate = false), (state.hour = v)));
+    panel.slider('time of day', 0, 1, 0.01, state.hour, (v) => {
+      state.animate = false;
+      state.hour = v;
+    });
     const info = panel.readout('');
     app.on('update', () => {
       info.textContent = `${source}: intensity ${sun.light!.intensity.toFixed(2)}, colour ${sun.light!.color.toString(false)}, lightEstimation.supported ${!!real?.supported}`;

@@ -41,8 +41,14 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('width', 0.8, 2.6, 0.05, 2, (v) => ((size.auto = false), (size.w = v)));
-    panel.slider('height', 0.8, 3.6, 0.05, 3, (v) => ((size.auto = false), (size.h = v)));
+    panel.slider('width', 0.8, 2.6, 0.05, 2, (v) => {
+      size.auto = false;
+      size.w = v;
+    });
+    panel.slider('height', 0.8, 3.6, 0.05, 3, (v) => {
+      size.auto = false;
+      size.h = v;
+    });
     panel.button('Animate', () => (size.auto = true));
     panel.readout('Simple, Sliced, Tiled. The simple sprite is scaled by its entity; the others by width and height.');
   }

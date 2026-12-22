@@ -41,7 +41,11 @@ const mount: Mount = (el, ctx) =>
       select(stage.bar, 'look', LOOKS, look, (v) => ((look = v), void apply()));
       slider(stage.bar, 'labelBackgroundRadius', [0, 20, 1], radius, (v) => ((radius = v), void apply()));
     } else {
-      stage.every(1200, (i) => ((look = LOOKS[i % LOOKS.length]!), (radius = i % 2 ? 12 : 3), apply()));
+      stage.every(1200, (i) => {
+        look = LOOKS[i % LOOKS.length]!;
+        radius = i % 2 ? 12 : 3;
+        return apply();
+      });
     }
   });
 

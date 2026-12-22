@@ -44,7 +44,11 @@ const mount: Mount = (el, ctx) => {
   stage.select('pointDefaultStrokeColor', RULES, 'auto', (v) => ((rule = v), apply()));
   stage.slider('pointStrokeContrast', 0, 0.3, 0.01, 0.03, (v) => ((contrast = v), apply()));
   const steps: [Rule, number][] = [['auto', 0.03], ['auto', 0.15], ['darken', 0.15], ['lighten', 0.15]];
-  stage.cycle(steps.map(([r, c]) => ({ run: () => ((rule = r), (contrast = c), apply()) })), 2200);
+  stage.cycle(steps.map(([r, c]) => ({ run: () => {
+    rule = r;
+    contrast = c;
+    apply();
+  } })), 2200);
   return () => stage.dispose();
 };
 

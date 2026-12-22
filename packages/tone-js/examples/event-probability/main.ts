@@ -55,7 +55,10 @@ const mount: Mount = (el, ctx) => {
     },
     variants: [1, 0.6, 0.25].map((v) => ({ label: `probability ${v}`, apply: () => void (p = v) })),
     controls: ({ hits }, bar) =>
-      slider(bar, 'probability', 0, 1, 0.05, 1, (v) => ((p = v), (hits.probability = v)), (v) => v.toFixed(2)),
+      slider(bar, 'probability', 0, 1, 0.05, 1, (v) => {
+        p = v;
+        hits.probability = v;
+      }, (v) => v.toFixed(2)),
     dispose: ({ d, grid, hits }) => {
       grid.dispose();
       hits.dispose();

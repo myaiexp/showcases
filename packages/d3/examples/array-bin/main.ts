@@ -46,7 +46,11 @@ const mount: Mount = (el, ctx) =>
         select(stage.bar, 'thresholds', rules, rule, (v) => ((rule = v), draw()));
         slider(stage.bar, 'count', [2, 60, 1], count, (v) => ((count = v), draw()));
       } else {
-        stage.every(1400, (i) => ((rule = rules[i % rules.length]!), (count = [8, 24][i % 2]!), draw()));
+        stage.every(1400, (i) => {
+          rule = rules[i % rules.length]!;
+          count = [8, 24][i % 2]!;
+          draw();
+        });
       }
     },
     { height: 380 },

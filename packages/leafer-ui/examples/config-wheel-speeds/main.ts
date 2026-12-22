@@ -24,7 +24,10 @@ const mount: Mount = (el, ctx) => {
 
   if (stage.preview) {
     const values = [0.1, 0.9];
-    const apply = (s: (typeof values)[number]) => ((leafer.config.wheel!.zoomSpeed = s), (leafer.config.wheel!.moveSpeed = s));
+    const apply = (s: (typeof values)[number]) => {
+      leafer.config.wheel!.zoomSpeed = s;
+      leafer.config.wheel!.moveSpeed = s;
+    };
     wheelTour(stage, leafer, { hold: 300, reset: leafer, round: (n) => apply(values[n % values.length]!) });
   } else {
     slider(stage.bar!, 'zoomSpeed', 0, 1, 0.05, 0.5, (s) => (leafer.config.wheel!.zoomSpeed = s));

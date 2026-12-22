@@ -6,6 +6,7 @@ import { CATEGORIES, SHOWCASES } from '../src/types.ts';
 import { packageSources } from './example-sources.ts';
 import { NETWORK_ALLOWLIST, networkProblems } from './network-allowlist.ts';
 import { networkUses } from './network-use.ts';
+import { packedWrites } from './packed-writes.ts';
 import { isScopedCss, loadPackage, packageSlugs, sourceUrls } from './tree.ts';
 import { docsProblems, trackedFiles } from './vendored-docs.ts';
 
@@ -53,6 +54,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   it('takes its seeded random numbers from src/random.ts, not a pasted mulberry32', () => {
     const pasted = packageSources(slug).filter(([, text]) => /0x6d2b79f5|\b1831565813\b/i.test(text));
     expect(pasted.map(([file]) => file), "import { seeded } from '@/random.ts'").toEqual([]);
+  });
+
+  it('gives each state change its own statement, never two in one comma expression', () => {
+    const found = packageSources(slug).flatMap(([file, text]) => packedWrites(file, text).map((line) => `${file}:${line}`));
+    expect(found, 'use a block body, one statement per line; return a last call whose promise the caller awaits').toEqual([]);
   });
 
   it.each(pkg.examples.map((e) => [e.slug, e] as const))('example %s', (exSlug, ex) => {

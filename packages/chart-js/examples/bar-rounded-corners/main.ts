@@ -52,7 +52,11 @@ const mount: Mount = (el, ctx) => {
     select(bar, 'borderSkipped', SKIPPED, 'start', (v) => ((skipped = v), apply()));
   }
   const steps: [number, Skipped][] = [[0, 'start'], [8, 'start'], [20, 'start'], [20, 'false']];
-  const stop = ctx.preview ? cycle(steps, 2000, ([r, s]) => ((radius = r), (skipped = s), apply())) : () => {};
+  const stop = ctx.preview ? cycle(steps, 2000, ([r, s]) => {
+    radius = r;
+    skipped = s;
+    apply();
+  }) : () => {};
 
   return () => {
     stop();

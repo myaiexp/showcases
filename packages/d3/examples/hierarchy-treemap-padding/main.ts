@@ -42,7 +42,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'paddingTop', [0, 24, 1], p.top, (v) => ((p.top = v), draw()));
         toggle(stage.bar, 'round', p.round, (v) => ((p.round = v), draw()));
       } else {
-        stage.every(1200, (i) => ((p.inner = [2, 6, 0, 3][i % 4]!), (p.outer = [3, 8, 0, 5][i % 4]!), draw()));
+        stage.every(1200, (i) => {
+          p.inner = [2, 6, 0, 3][i % 4]!;
+          p.outer = [3, 8, 0, 5][i % 4]!;
+          draw();
+        });
       }
     },
     { height: 520 },

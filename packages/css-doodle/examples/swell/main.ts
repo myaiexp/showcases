@@ -17,8 +17,16 @@ const mount: Mount = (el, ctx) => {
     stage.root,
     stage.preview,
     {
-      plate: (p) => ((plate = p), (dirty = true), band.setPlate(p)),
-      ink: (i) => ((ink = i), (dirty = true), band.setInk(i)),
+      plate: (p) => {
+        plate = p;
+        dirty = true;
+        band.setPlate(p);
+      },
+      ink: (i) => {
+        ink = i;
+        dirty = true;
+        band.setInk(i);
+      },
     },
     stage.signal,
   );

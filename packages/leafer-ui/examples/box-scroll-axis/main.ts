@@ -22,7 +22,10 @@ const mount: Mount = (el, ctx) => {
     box.overflow = v;
     note.text = `overflow: '${v}'`;
   }, 2600);
-  if (stage.preview) stage.loop((_dt, t) => ((box.scrollX = -Math.abs(Math.sin(t * 0.5)) * 150), (box.scrollY = -Math.abs(Math.sin(t * 0.7)) * 150)));
+  if (stage.preview) stage.loop((_dt, t) => {
+    box.scrollX = -Math.abs(Math.sin(t * 0.5)) * 150;
+    box.scrollY = -Math.abs(Math.sin(t * 0.7)) * 150;
+  });
 
   return stage.dispose;
 };

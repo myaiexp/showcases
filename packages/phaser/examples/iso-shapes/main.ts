@@ -21,9 +21,18 @@ const mount: Mount = (el, ctx) => {
 
       const steps: [string, () => void][] = [
         ['showTop = false', () => (lone.showTop = pyramid.showTop = false)],
-        ['showTop = true, showLeft = false', () => ((lone.showTop = pyramid.showTop = true), (lone.showLeft = pyramid.showLeft = false))],
-        ['showLeft = true, showRight = false', () => ((lone.showLeft = pyramid.showLeft = true), (lone.showRight = pyramid.showRight = false))],
-        ['all faces, projection 2', () => ((lone.showRight = pyramid.showRight = true), (lone.projection = pyramid.projection = 2))],
+        ['showTop = true, showLeft = false', () => {
+          lone.showTop = pyramid.showTop = true;
+          lone.showLeft = pyramid.showLeft = false;
+        }],
+        ['showLeft = true, showRight = false', () => {
+          lone.showLeft = pyramid.showLeft = true;
+          lone.showRight = pyramid.showRight = false;
+        }],
+        ['all faces, projection 2', () => {
+          lone.showRight = pyramid.showRight = true;
+          lone.projection = pyramid.projection = 2;
+        }],
         ['projection 4 (default)', () => (lone.projection = pyramid.projection = 4)],
       ];
       let i = 0;

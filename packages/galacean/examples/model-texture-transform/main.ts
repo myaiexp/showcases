@@ -24,7 +24,11 @@ const mount: Mount = async (el, ctx) => {
     const t = material.tilingOffset;
     info.text(`tilingOffset (${t.x}, ${t.y}, ${t.z.toFixed(2)}, ${t.w})\nscale [3, 2], offset [0.25, 0] from the file`);
   });
-  if (!stage.preview) slider(stage.bar, 'u offset', 0, 1, 0.01, scroll, (v) => ((auto = false), (scroll = v), (material.tilingOffset.z = v)));
+  if (!stage.preview) slider(stage.bar, 'u offset', 0, 1, 0.01, scroll, (v) => {
+    auto = false;
+    scroll = v;
+    material.tilingOffset.z = v;
+  });
   return stage.dispose;
 };
 

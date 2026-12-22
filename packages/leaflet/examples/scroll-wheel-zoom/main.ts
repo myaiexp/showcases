@@ -59,7 +59,12 @@ const mount: Mount = (el, ctx) => {
           },
           hold: 2200,
         },
-        { say: 'wheelPxPerZoomLevel: 20, a faster wheel', run: () => ((map.options.scrollWheelZoom = true), (map.options.wheelPxPerZoomLevel = 20), reset(), gesture.wheel(spot, -120)), hold: 2200 },
+        { say: 'wheelPxPerZoomLevel: 20, a faster wheel', run: () => {
+          map.options.scrollWheelZoom = true;
+          map.options.wheelPxPerZoomLevel = 20;
+          reset();
+          gesture.wheel(spot, -120);
+        }, hold: 2200 },
         { run: () => (map.options.wheelPxPerZoomLevel = 60), hold: 200 },
       ],
       300,

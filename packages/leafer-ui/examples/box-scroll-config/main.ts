@@ -22,7 +22,10 @@ const mount: Mount = (el, ctx) => {
   pick(stage, 'theme', ['dark', 'light'], (v) => ((cfg.theme = v), apply()), 2400);
   drive(stage, 'size', [4, 24, 1], 8, (v) => ((cfg.size = v), apply()), 4);
   if (stage.bar) slider(stage.bar, 'sideMargin', 0, 20, 1, 2, (v) => ((cfg.sideMargin = v), apply()));
-  if (stage.preview) stage.loop((_dt, t) => ((box.scrollY = -Math.abs(Math.sin(t * 0.6)) * 200), (box.scrollX = -Math.abs(Math.sin(t * 0.4)) * 100)));
+  if (stage.preview) stage.loop((_dt, t) => {
+    box.scrollY = -Math.abs(Math.sin(t * 0.6)) * 200;
+    box.scrollX = -Math.abs(Math.sin(t * 0.4)) * 100;
+  });
 
   return stage.dispose;
 };

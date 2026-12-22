@@ -40,7 +40,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'turns', [-3, 3, 0.05], turns, (v) => ((turns = v), draw()));
         slider(stage.bar, 'saturation', [0, 2, 0.05], sat, (v) => ((sat = v), draw()));
       } else {
-        stage.own(d3.timer((ms) => ((hue = (ms / 20) % 360), (turns = 1.5 + Math.sin(ms / 1800)), draw())));
+        stage.own(d3.timer((ms) => {
+          hue = (ms / 20) % 360;
+          turns = 1.5 + Math.sin(ms / 1800);
+          draw();
+        }));
       }
     },
     { height: 400 },

@@ -69,8 +69,16 @@ const mount: Mount = (el, ctx) => {
   if (!ctx.preview) {
     const bar = controlBar(el);
     select(bar, 'switch with', MODES, install);
-    slider(bar, 'plane offset', -1, 1, 0.02, 0, (v) => ((auto = false), (offsetNow = v), setPlane(offsetNow, tiltNow)));
-    slider(bar, 'plane tilt', -1.5, 1.5, 0.05, 0, (v) => ((auto = false), (tiltNow = v), setPlane(offsetNow, tiltNow)));
+    slider(bar, 'plane offset', -1, 1, 0.02, 0, (v) => {
+      auto = false;
+      offsetNow = v;
+      setPlane(offsetNow, tiltNow);
+    });
+    slider(bar, 'plane tilt', -1.5, 1.5, 0.05, 0, (v) => {
+      auto = false;
+      tiltNow = v;
+      setPlane(offsetNow, tiltNow);
+    });
   }
 
   stage.run((time) => {

@@ -25,16 +25,28 @@ const mount: Mount = (el, ctx) =>
         projection.clipAngle(angle).scale(R / Math.tan((angle * Math.PI) / 360));
         context.clearRect(0, 0, width, height);
         context.beginPath(), path({ type: 'Sphere' }), (context.fillStyle = mapColors.sea), context.fill();
-        context.beginPath(), path(graticule), (context.strokeStyle = mapColors.grid), (context.lineWidth = 0.6), context.stroke();
+        context.beginPath();
+        path(graticule);
+        context.strokeStyle = mapColors.grid;
+        context.lineWidth = 0.6;
+        context.stroke();
         context.beginPath(), path(land), (context.fillStyle = mapColors.land), context.fill();
-        context.beginPath(), path({ type: 'Sphere' }), (context.strokeStyle = mapColors.accent), (context.lineWidth = 1.5), context.stroke();
+        context.beginPath();
+        path({ type: 'Sphere' });
+        context.strokeStyle = mapColors.accent;
+        context.lineWidth = 1.5;
+        context.stroke();
         context.fillStyle = '#fff';
         context.font = `${stage.preview ? 10 : 13}px ui-monospace, monospace`;
         context.fillText(`geoStereographic().clipAngle(${angle.toFixed(0)})`, 8, 16);
       }
       draw();
       if (stage.bar) slider(stage.bar, 'clipAngle', [5, 170, 1], angle, (v) => ((angle = v), draw()));
-      else stage.own(d3.timer((ms) => ((angle = 95 + 65 * Math.sin(ms / 1300)), (angle = Math.max(20, angle)), draw())));
+      else stage.own(d3.timer((ms) => {
+        angle = 95 + 65 * Math.sin(ms / 1300);
+        angle = Math.max(20, angle);
+        draw();
+      }));
     },
     { height: 460 },
   );

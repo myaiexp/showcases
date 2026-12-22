@@ -25,7 +25,10 @@ const mount: Mount = async (el, ctx) => {
 
   if (stage.bar) {
     toggle(stage.bar, 'Rack focus', true, (v) => (auto = v));
-    slider(stage.bar, 'focalDistance (m)', [80, 700, 10], 240, (v) => ((auto = false), (dof.uniforms.focalDistance = v)));
+    slider(stage.bar, 'focalDistance (m)', [80, 700, 10], 240, (v) => {
+      auto = false;
+      dof.uniforms.focalDistance = v;
+    });
     slider(stage.bar, 'sigma', [0.5, 8, 0.5], 3, (v) => (dof.uniforms.sigma = v));
     toggle(stage.bar, 'Enabled', true, (v) => (dof.enabled = v));
   }

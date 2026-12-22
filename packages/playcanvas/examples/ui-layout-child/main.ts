@@ -51,7 +51,10 @@ const mount: Mount = async (el, ctx) => {
 
   if (!ctx.preview) {
     const panel = createPanel(el);
-    panel.slider('toolbar width', 260, 600, 5, 520, (v) => ((state.auto = false), (state.w = v)));
+    panel.slider('toolbar width', 260, 600, 5, 520, (v) => {
+      state.auto = false;
+      state.w = v;
+    });
     panel.slider('x2 share proportion', 0.5, 4, 0.1, 2, (v) => (items[2]!.layoutchild!.fitWidthProportion = v));
     panel.slider('max width of "max 70"', 40, 200, 1, 70, (v) => (items[1]!.layoutchild!.maxWidth = v));
     panel.button('Animate', () => (state.auto = true));

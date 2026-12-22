@@ -44,7 +44,11 @@ const mount: Mount = (el, ctx) => {
   stage.button('Play / pause', { onClick: () => void ws.playPause() });
 
   if (stage.preview) {
-    stage.every(2200, (i) => ((fadeIn = i % 2 ? 0.6 : 2.6), (fadeOut = i % 2 ? 3 : 1), apply()));
+    stage.every(2200, (i) => {
+      fadeIn = i % 2 ? 0.6 : 2.6;
+      fadeOut = i % 2 ? 3 : 1;
+      apply();
+    });
   }
   stage.drift(ws);
   return stage.dispose;

@@ -31,7 +31,10 @@ const mount: Mount = (el, ctx) =>
         for (const d of nodes) {
           const dx = d.x! - pointer[0], dy = d.y! - pointer[1];
           const dist = Math.hypot(dx, dy) || 1;
-          if (dist < 60) (d.vx = (d.vx ?? 0) + (dx / dist) * 2), (d.vy = (d.vy ?? 0) + (dy / dist) * 2);
+          if (dist < 60) {
+            d.vx = (d.vx ?? 0) + (dx / dist) * 2;
+            d.vy = (d.vy ?? 0) + (dy / dist) * 2;
+          }
         }
       };
       sim.on('tick', () => {

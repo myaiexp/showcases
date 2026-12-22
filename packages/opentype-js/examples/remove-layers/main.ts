@@ -48,7 +48,11 @@ const mount: Mount = async (el, ctx) => {
   stage.slider('start', { min: 0, max: 3, step: 1, value: start, onInput: (v) => (start = v) });
   stage.slider('end', { min: 0, max: 3, step: 1, value: end, onInput: (v) => (end = v) });
   stage.button('remove', { onClick: () => (remove(start, Math.max(start, end)), render()) });
-  stage.button('Restore', { onClick: () => ((font = colorFont()), (note = 'colorFont()'), render()) });
+  stage.button('Restore', { onClick: () => {
+    font = colorFont();
+    note = 'colorFont()';
+    render();
+  } });
   return stage.dispose;
 };
 

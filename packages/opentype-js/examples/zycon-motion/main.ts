@@ -41,8 +41,14 @@ const mount: Mount = async (el, ctx) => {
     c.fillText(`M1 ${m1.toFixed(2)}   M2 ${m2.toFixed(2)}`, stage.width / 2, stage.height - 10);
   });
 
-  s1 = stage.slider('M1', { min: -1, max: 1, step: 0.01, value: 0, onInput: (v) => ((auto = false), (m1 = v)) });
-  s2 = stage.slider('M2', { min: -1, max: 1, step: 0.01, value: 0, onInput: (v) => ((auto = false), (m2 = v)) });
+  s1 = stage.slider('M1', { min: -1, max: 1, step: 0.01, value: 0, onInput: (v) => {
+    auto = false;
+    m1 = v;
+  } });
+  s2 = stage.slider('M2', { min: -1, max: 1, step: 0.01, value: 0, onInput: (v) => {
+    auto = false;
+    m2 = v;
+  } });
   stage.toggle('Wave', { checked: true, onChange: (v) => (auto = v) });
   return stage.dispose;
 };

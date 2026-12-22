@@ -26,7 +26,10 @@ const mount: Mount = async (el, ctx) => {
   let name: Name = 'Linear';
   let auto = true;
   const info = panel(stage);
-  const choice = stage.preview ? undefined : select(stage.bar, 'fogMode', names, (n) => ((auto = false), (name = n)), name);
+  const choice = stage.preview ? undefined : select(stage.bar, 'fogMode', names, (n) => {
+    auto = false;
+    name = n;
+  }, name);
   if (!stage.preview) {
     slider(stage.bar, 'fogStart', 0, 30, 1, scene.fogStart, (v) => (scene.fogStart = v));
     slider(stage.bar, 'fogEnd', 5, 60, 1, scene.fogEnd, (v) => (scene.fogEnd = v));

@@ -26,7 +26,12 @@ const mount: Mount = (el, ctx) =>
           context.beginPath(), context.arc(d.x!, d.y!, d.r + (d.fx != null ? 3 : 0), 0, 2 * Math.PI);
           context.fillStyle = groupColors[d.group]!;
           context.fill();
-          if (d.fx != null) (context.strokeStyle = '#fff'), (context.lineWidth = 2), context.stroke(), (context.lineWidth = 1);
+          if (d.fx != null) {
+            context.strokeStyle = '#fff';
+            context.lineWidth = 2;
+            context.stroke();
+            context.lineWidth = 1;
+          }
         }
         context.fillStyle = '#9db4d0';
         context.font = `${stage.preview ? 10 : 12}px ui-monospace, monospace`;
@@ -39,14 +44,23 @@ const mount: Mount = (el, ctx) =>
           .on('start', (event) => {
             if (!event.active) sim.alphaTarget(0.3).restart();
             held = event.subject;
-            if (held) (held.fx = held.x), (held.fy = held.y);
+            if (held) {
+              held.fx = held.x;
+              held.fy = held.y;
+            }
           })
           .on('drag', (event) => {
-            if (held) (held.fx = event.x), (held.fy = event.y);
+            if (held) {
+              held.fx = event.x;
+              held.fy = event.y;
+            }
           })
           .on('end', (event) => {
             if (!event.active) sim.alphaTarget(0);
-            if (held) (held.fx = null), (held.fy = null);
+            if (held) {
+              held.fx = null;
+              held.fy = null;
+            }
             held = undefined;
           }),
       );

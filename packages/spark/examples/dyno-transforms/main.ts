@@ -63,10 +63,26 @@ const mount: Mount = (el, ctx) => {
       if (v === WAYS[0]) squash.value.set(1, 1, 1);
       if (info) info.textContent = v === WAYS[0] ? 'transformGsplat: scale, rotate, translate and recolor in one block' : 'transformPos also takes per-axis `scales`: try the squash sliders';
     });
-    slider(bar, 'rotate (rad)', -3.14, 3.14, 0.05, 0, (v) => ((auto = false), (angle = v), set()));
-    slider(bar, 'scale', 0.3, 1.8, 0.05, 1, (v) => ((auto = false), (scale.value = v), knot.updateVersion()));
-    slider(bar, 'translate x', -1.5, 1.5, 0.05, 0, (v) => ((auto = false), (translate.value.x = v), knot.updateVersion()));
-    slider(bar, 'squash y', 0.2, 2, 0.05, 1, (v) => ((auto = false), (squash.value.y = v), knot.updateVersion()));
+    slider(bar, 'rotate (rad)', -3.14, 3.14, 0.05, 0, (v) => {
+      auto = false;
+      angle = v;
+      set();
+    });
+    slider(bar, 'scale', 0.3, 1.8, 0.05, 1, (v) => {
+      auto = false;
+      scale.value = v;
+      knot.updateVersion();
+    });
+    slider(bar, 'translate x', -1.5, 1.5, 0.05, 0, (v) => {
+      auto = false;
+      translate.value.x = v;
+      knot.updateVersion();
+    });
+    slider(bar, 'squash y', 0.2, 2, 0.05, 1, (v) => {
+      auto = false;
+      squash.value.y = v;
+      knot.updateVersion();
+    });
   }
 
   stage.run((time) => {

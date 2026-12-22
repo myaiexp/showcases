@@ -46,7 +46,11 @@ const mount: Mount = (el, ctx) => {
   };
   if (!ctx.preview) {
     const bar = controlBar(el);
-    slider(bar, 'mirror angle', 0, 6.28, 0.05, 0, (v) => ((auto = false), (angle = v), aim(v)));
+    slider(bar, 'mirror angle', 0, 6.28, 0.05, 0, (v) => {
+      auto = false;
+      angle = v;
+      aim(v);
+    });
     checkbox(bar, 'second mirror (cross product)', true, (v) => ((second = v), install()));
   }
 

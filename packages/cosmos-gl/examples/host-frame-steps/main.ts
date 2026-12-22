@@ -51,9 +51,18 @@ const mount: Mount = (el, ctx) => {
   stage.every(300, say);
   stage.cycle(
     [
-      { run: () => ((fps = 60), (perFrame = 1)) },
-      { run: () => ((fps = 3), (perFrame = 1)) },
-      { run: () => ((fps = 60), (perFrame = 8)) },
+      { run: () => {
+        fps = 60;
+        perFrame = 1;
+      } },
+      { run: () => {
+        fps = 3;
+        perFrame = 1;
+      } },
+      { run: () => {
+        fps = 60;
+        perFrame = 8;
+      } },
     ],
     3200,
   );

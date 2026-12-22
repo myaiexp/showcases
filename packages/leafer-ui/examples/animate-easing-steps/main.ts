@@ -38,7 +38,11 @@ const mount: Mount = (el, ctx) => {
     slider(stage.bar, 'steps', 1, 12, 1, count, (v) => ((count = v), redraw()));
     select(stage.bar, 'rounding', ROUNDING, (v) => ((rounding = v), redraw()), rounding);
   } else {
-    cycle(stage, PRESETS, ([n, r]) => ((count = n), (rounding = r), redraw()), 2600);
+    cycle(stage, PRESETS, ([n, r]) => {
+      count = n;
+      rounding = r;
+      redraw();
+    }, 2600);
   }
   readout(stage, () => `easing: { name: 'steps', value: [${count}, '${rounding}'] }`, true);
 

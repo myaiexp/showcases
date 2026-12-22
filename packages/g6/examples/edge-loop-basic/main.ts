@@ -35,7 +35,11 @@ const mount: Mount = (el, ctx) =>
       select(stage.bar, 'loopPlacement', PLACEMENTS, placement, (v) => ((placement = v), void apply()));
       slider(stage.bar, 'loopDist', [10, 100, 1], dist, (v) => ((dist = v), void apply()));
     } else {
-      stage.every(1000, (i) => ((placement = PLACEMENTS[i % 4]!), (dist = i % 2 ? 40 : 25), apply()));
+      stage.every(1000, (i) => {
+        placement = PLACEMENTS[i % 4]!;
+        dist = i % 2 ? 40 : 25;
+        return apply();
+      });
     }
   });
 

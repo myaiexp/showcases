@@ -27,8 +27,16 @@ const mount: Mount = (el, ctx) => {
     );
     stage.say(`drag(${seen.drag})  interaction(${seen.interaction})`);
   };
-  ws.on('dragstart', (x) => ((seen.dragstart = x.toFixed(3)), (moves = 0), show()));
-  ws.on('drag', (x) => ((seen.drag = x.toFixed(3)), moves++, show()));
+  ws.on('dragstart', (x) => {
+    seen.dragstart = x.toFixed(3);
+    moves = 0;
+    show();
+  });
+  ws.on('drag', (x) => {
+    seen.drag = x.toFixed(3);
+    moves++;
+    show();
+  });
   ws.on('dragend', (x) => ((seen.dragend = x.toFixed(3)), show()));
   ws.on('interaction', (t) => ((seen.interaction = `${t.toFixed(2)} s`), show()));
   show();

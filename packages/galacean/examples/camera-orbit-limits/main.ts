@@ -36,8 +36,14 @@ const mount: Mount = async (el, ctx) => {
       slider(stage.bar, `min ${label}`, min, max, 1, lo, (v) => set((a = v), b), deg);
       slider(stage.bar, `max ${label}`, min, max, 1, hi, (v) => set(a, (b = v)), deg);
     };
-    pair('azimuth', -60, 60, (a, b) => ((c.minAzimuthAngle = radians(a)), (c.maxAzimuthAngle = radians(b))), -180, 180);
-    pair('polar', 36, 99, (a, b) => ((c.minPolarAngle = radians(a)), (c.maxPolarAngle = radians(b))), 1, 179);
+    pair('azimuth', -60, 60, (a, b) => {
+      c.minAzimuthAngle = radians(a);
+      c.maxAzimuthAngle = radians(b);
+    }, -180, 180);
+    pair('polar', 36, 99, (a, b) => {
+      c.minPolarAngle = radians(a);
+      c.maxPolarAngle = radians(b);
+    }, 1, 179);
     slider(stage.bar, 'max distance', 5, 20, 0.5, 12, (v) => (c.maxDistance = v));
   }
   return stage.dispose;

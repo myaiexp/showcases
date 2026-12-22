@@ -57,7 +57,10 @@ const mount: Mount = (el, ctx) => {
   stage.select('View', {
     options: [{ value: true, label: 'compacted (stored)' }, { value: false, label: 'uncompacted' }],
     value: showCompact,
-    onChange: (v) => ((showCompact = v), (shown = 0)),
+    onChange: (v) => {
+      showCompact = v;
+      shown = 0;
+    },
   });
   stage.slider('Resolution', { min: 7, max: 9, step: 1, value: res, onInput: (v) => ((res = v), build()) });
   build();

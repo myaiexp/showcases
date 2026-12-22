@@ -44,7 +44,12 @@ const mount: Mount = (el, ctx) => {
       counts.set(id, (counts.get(id) ?? 0) + 1);
     }
   };
-  const restart = (to: number): void => ((counts = new Map()), rings.clear(), (seen = 0), count(to));
+  const restart = (to: number): void => {
+    counts = new Map();
+    rings.clear();
+    seen = 0;
+    count(to);
+  };
 
   // The recipe's tricolour ramp: white, then blue, then red at 14 restaurants and more.
   const ramp = (n: number): string => {

@@ -48,7 +48,11 @@ const mount: Mount = (el, ctx) =>
       slider(stage.bar, 'offset', [0, 40, 1], offset, (v) => ((offset = v), void apply()));
       slider(stage.bar, 'gridSize', [2, 30, 1], grid, (v) => ((grid = v), void apply()));
     } else {
-      stage.every(1300, (i) => ((avoid = i % 2 === 0), (grid = i % 4 < 2 ? 10 : 20), apply()));
+      stage.every(1300, (i) => {
+        avoid = i % 2 === 0;
+        grid = i % 4 < 2 ? 10 : 20;
+        return apply();
+      });
     }
   });
 

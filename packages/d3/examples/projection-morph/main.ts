@@ -51,8 +51,16 @@ const mount: Mount = (el, ctx) =>
         context.beginPath(), path(sphere), (context.fillStyle = '#0b1d30'), context.fill();
         context.beginPath(), path(graticule), (context.strokeStyle = 'rgba(160,190,230,0.2)'), context.stroke();
         context.beginPath(), path(countries), (context.fillStyle = '#d8b863'), context.fill();
-        context.beginPath(), path(borders), (context.strokeStyle = '#0b1d30'), (context.lineWidth = 0.5), context.stroke();
-        context.beginPath(), path(sphere), (context.strokeStyle = '#8fb3d9'), (context.lineWidth = 1), context.stroke();
+        context.beginPath();
+        path(borders);
+        context.strokeStyle = '#0b1d30';
+        context.lineWidth = 0.5;
+        context.stroke();
+        context.beginPath();
+        path(sphere);
+        context.strokeStyle = '#8fb3d9';
+        context.lineWidth = 1;
+        context.stroke();
         context.font = `${preview ? 10 : 13}px ui-monospace, monospace`;
         context.textAlign = 'center';
         context.fillStyle = '#c8c8c8';

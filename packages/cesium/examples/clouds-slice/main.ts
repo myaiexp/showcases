@@ -28,7 +28,10 @@ const mount: Mount = (el, ctx) => {
 
   if (stage.bar) {
     toggle(stage.bar, 'Sweep slice', true, (v) => (auto = v));
-    slider(stage.bar, 'slice', [-1, 1, 0.05], -1, (v) => ((auto = false), (cloud.slice = v)));
+    slider(stage.bar, 'slice', [-1, 1, 0.05], -1, (v) => {
+      auto = false;
+      cloud.slice = v;
+    });
   }
   return () => stage.dispose();
 };

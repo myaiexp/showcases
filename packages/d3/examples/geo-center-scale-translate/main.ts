@@ -27,9 +27,17 @@ const mount: Mount = (el, ctx) =>
         context.clearRect(0, 0, width, height);
         context.fillStyle = mapColors.sea;
         context.fillRect(0, 0, width, height);
-        context.beginPath(), path(graticule), (context.strokeStyle = mapColors.grid), (context.lineWidth = 0.6), context.stroke();
+        context.beginPath();
+        path(graticule);
+        context.strokeStyle = mapColors.grid;
+        context.lineWidth = 0.6;
+        context.stroke();
         context.beginPath(), path(countries), (context.fillStyle = mapColors.land), context.fill();
-        context.beginPath(), path(borders), (context.strokeStyle = '#26503a'), (context.lineWidth = 0.6), context.stroke();
+        context.beginPath();
+        path(borders);
+        context.strokeStyle = '#26503a';
+        context.lineWidth = 0.6;
+        context.stroke();
         context.strokeStyle = '#fff';
         context.beginPath(), context.moveTo(width / 2 - 9, height / 2), context.lineTo(width / 2 + 9, height / 2), context.moveTo(width / 2, height / 2 - 9), context.lineTo(width / 2, height / 2 + 9), context.stroke();
         context.fillStyle = '#fff';
@@ -44,9 +52,21 @@ const mount: Mount = (el, ctx) =>
       }
       draw();
       if (stage.bar) {
-        slider(stage.bar, 'scale', [120, 3000, 10], state.s, (v) => ((manual = true), (state.s = v), draw()));
-        slider(stage.bar, 'center lon', [-180, 180, 0.5], state.c[0], (v) => ((manual = true), (state.c = [v, state.c[1]]), draw()));
-        slider(stage.bar, 'center lat', [-70, 70, 0.5], state.c[1], (v) => ((manual = true), (state.c = [state.c[0], v]), draw()));
+        slider(stage.bar, 'scale', [120, 3000, 10], state.s, (v) => {
+          manual = true;
+          state.s = v;
+          draw();
+        });
+        slider(stage.bar, 'center lon', [-180, 180, 0.5], state.c[0], (v) => {
+          manual = true;
+          state.c = [v, state.c[1]];
+          draw();
+        });
+        slider(stage.bar, 'center lat', [-70, 70, 0.5], state.c[1], (v) => {
+          manual = true;
+          state.c = [state.c[0], v];
+          draw();
+        });
       }
       // Fly: interpolateZoom-free but smooth, an eased blend of centre (along a great arc) and log-scale.
       let k = 0, t0 = performance.now();
@@ -61,7 +81,10 @@ const mount: Mount = (el, ctx) =>
           const arc = d3.geoInterpolate(cities[fromName], cities[toName]);
           state = { c: arc(e) as [number, number], s: Math.exp(d3.interpolateNumber(Math.log(fromS), Math.log(toS))(e)) * (1 - 0.35 * Math.sin(Math.PI * e)) };
           draw();
-          if (u > 1.25) (k++, (t0 = performance.now()));
+          if (u > 1.25) {
+            k++;
+            t0 = performance.now();
+          }
         }),
       );
     },

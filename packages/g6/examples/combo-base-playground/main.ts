@@ -59,7 +59,11 @@ const mount: Mount = (el, ctx) =>
       slider(stage.bar, 'collapsedMarkerFontSize', [12, 20, 1], o.fontSize, (v) => ((o.fontSize = v), void apply()));
       select(stage.bar, 'collapsedMarkerType', TYPES, o.type, (v) => ((o.type = v), void apply()));
     } else {
-      stage.every(1500, (i) => ((o.collapsed = i % 2 === 1), (o.type = TYPES[(i >> 1) % 3]!), apply()));
+      stage.every(1500, (i) => {
+        o.collapsed = i % 2 === 1;
+        o.type = TYPES[(i >> 1) % 3]!;
+        return apply();
+      });
     }
   });
 

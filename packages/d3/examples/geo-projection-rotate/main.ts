@@ -40,7 +40,12 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'φ (phi)', [-90, 90, 1], a.p, (v) => ((a.p = v), draw()));
         slider(stage.bar, 'γ (gamma)', [-180, 180, 1], a.g, (v) => ((a.g = v), draw()));
       } else {
-        stage.own(d3.timer((ms) => ((a.l = ms / 30), (a.p = -20 + 35 * Math.sin(ms / 2500)), (a.g = 40 * Math.sin(ms / 3700)), draw())));
+        stage.own(d3.timer((ms) => {
+          a.l = ms / 30;
+          a.p = -20 + 35 * Math.sin(ms / 2500);
+          a.g = 40 * Math.sin(ms / 3700);
+          draw();
+        }));
       }
     },
     { height: 380 },

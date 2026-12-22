@@ -48,7 +48,10 @@ const mount: Mount = (el, ctx) => {
   stage.frame((_t, dt) => {
     head += dt * total * 0.18;
     if (head > total) hold += dt;
-    if (hold > 2.2) (hold = 0), (head = 0);
+    if (hold > 2.2) {
+      hold = 0;
+      head = 0;
+    }
     map.redraw();
   });
   return stage.dispose;

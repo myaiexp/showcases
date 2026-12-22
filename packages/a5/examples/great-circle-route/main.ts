@@ -64,7 +64,10 @@ const mount: Mount = (el, ctx) => {
     let near = base;
     for (let i = Math.max(0, base - 20); i < Math.min(ids.length, base + 40); i++) {
       const d = geoDistance(centres[i]!, plane);
-      if (d < best) ((best = d), (near = Math.max(near, i)));
+      if (d < best) {
+        best = d;
+        near = Math.max(near, i);
+      }
     }
     lit = Math.max(lit, near);
     map.view(plane);

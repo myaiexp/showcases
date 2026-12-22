@@ -50,7 +50,10 @@ const mount: Mount = (el, ctx) => {
     }
     stage.say(clear ? 'raycast: t reached 1, clear line of sight' : `raycast: blocked at t = ${result.t.toFixed(2)}`);
   });
-  stage.hover(level.meshes, (p) => ((mouse[0] = p[0]), (mouse[2] = p[2])));
+  stage.hover(level.meshes, (p) => {
+    mouse[0] = p[0];
+    mouse[2] = p[2];
+  });
   return stage.dispose;
 };
 

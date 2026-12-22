@@ -58,7 +58,11 @@ const mount: Mount = (el, ctx) => {
     }
   });
 
-  stage.slider('rings per drop', { min: 3, max: 9, step: 1, value: K, onInput: (v) => ((K = v), cache.clear(), (drops = [])) });
+  stage.slider('rings per drop', { min: 3, max: 9, step: 1, value: K, onInput: (v) => {
+    K = v;
+    cache.clear();
+    drops = [];
+  } });
   map.onClick((at) => drop(at));
   let next = 0;
   stage.frame((_t, dt) => {

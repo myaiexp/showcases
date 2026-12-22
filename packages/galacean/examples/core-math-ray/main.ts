@@ -26,7 +26,10 @@ const mount: Mount = async (el, ctx) => {
   const point = new Vector3();
   let angle = 0;
   let manual = false;
-  if (!stage.preview) slider(stage.bar, 'ray angle (deg from +Y)', -60, 60, 1, 0, (v) => ((manual = true), (angle = v)));
+  if (!stage.preview) slider(stage.bar, 'ray angle (deg from +Y)', -60, 60, 1, 0, (v) => {
+    manual = true;
+    angle = v;
+  });
   tick(root, (_dt, t) => {
     if (!manual) angle = Math.sin(t * 0.6) * 42;
     const a = (angle * Math.PI) / 180;

@@ -195,7 +195,8 @@ The pattern takes only these changes:
    checks the package (slug, category, sections, no "Showcase(s)" section, exactly one of
    `npm`/`install`, docs only from official hosts, vendored files matching their sha256 in
    MANIFEST or, with `redistribute: false`, untracked and gitignored, `lead` slugs that exist,
-   no network use), each example (section, `added` date, each docs ref in MANIFEST,
+   no network use, no comma expression with two or more assignments: write a block body, one
+   statement per line, and `return` a last call whose promise the caller awaits), each example (section, `added` date, each docs ref in MANIFEST,
    docs refs on every pure example and showcase, unique titles) and each CSS file (one block
    under the example's `[data-example]`, no `@keyframes`, at most 300 lines, opening with a
    `/* header */` comment), plus comparisons' `sourceUrl` and `ours` slugs.

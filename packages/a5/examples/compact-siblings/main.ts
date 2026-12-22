@@ -37,7 +37,11 @@ const mount: Mount = (el, ctx) => {
   });
 
   let auto = true;
-  stage.button('Compact / expand', { onClick: () => ((auto = false), (packed = !packed), show()) });
+  stage.button('Compact / expand', { onClick: () => {
+    auto = false;
+    packed = !packed;
+    show();
+  } });
   stage.every(1700, () => {
     if (!auto) return;
     packed = !packed;

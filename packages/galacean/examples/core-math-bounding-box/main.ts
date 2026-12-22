@@ -30,7 +30,10 @@ const mount: Mount = async (el, ctx) => {
   const points = Array.from({ length: 10 }, () => new Vector3());
   let mode: Mode = MODES[0];
   let auto = true;
-  if (!stage.preview) select(stage.bar, 'method', MODES, (m) => ((auto = false), (mode = m)));
+  if (!stage.preview) select(stage.bar, 'method', MODES, (m) => {
+    auto = false;
+    mode = m;
+  });
   tick(root, (_dt, t) => {
     if (auto) mode = MODES[Math.floor(t / 3) % MODES.length]!;
     const s = Math.sin(t * 1.5);

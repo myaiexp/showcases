@@ -22,8 +22,14 @@ const mount: Mount = async (el, ctx) => {
   let distance = -1;
   let auto = true;
   if (!stage.preview) {
-    select(stage.bar, 'mode', ['normal + distance', 'Plane.fromPoints'], (m) => ((auto = false), (mode = m)));
-    slider(stage.bar, 'distance', -3, 3, 0.1, distance, (v) => ((auto = false), (distance = v)));
+    select(stage.bar, 'mode', ['normal + distance', 'Plane.fromPoints'], (m) => {
+      auto = false;
+      mode = m;
+    });
+    slider(stage.bar, 'distance', -3, 3, 0.1, distance, (v) => {
+      auto = false;
+      distance = v;
+    });
   }
   tick(root, (_dt, t) => {
     if (auto) {

@@ -22,7 +22,11 @@ const mount: Mount = (el, ctx) => {
     if (Math.abs(rect[axis]!) > 44) sign = -sign;
     note.text = `skewOf('center', ...): ${axis} ${Math.round(rect[axis]!)}`;
   };
-  pick(stage, 'axis', ['skewX', 'skewY'] as const, (a) => ((axis = a), rect.set(home), (sign = 1)), 5600);
+  pick(stage, 'axis', ['skewX', 'skewY'] as const, (a) => {
+    axis = a;
+    rect.set(home);
+    sign = 1;
+  }, 5600);
   if (stage.bar) button(stage.bar, 'skew 15', go);
   else stage.every(700, go);
 

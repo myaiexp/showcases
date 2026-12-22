@@ -46,8 +46,16 @@ const mount: Mount = (el, ctx) => {
   };
 
   if (stage.bar) {
-    slider(stage.bar, 'box width', 40, 260, 10, 180, (v) => ((box.x0 = 160 - v / 2), (box.x1 = 160 + v / 2), fit()));
-    slider(stage.bar, 'box height', 40, 180, 10, 120, (v) => ((box.y0 = 110 - v / 2), (box.y1 = 110 + v / 2), fit()));
+    slider(stage.bar, 'box width', 40, 260, 10, 180, (v) => {
+      box.x0 = 160 - v / 2;
+      box.x1 = 160 + v / 2;
+      fit();
+    });
+    slider(stage.bar, 'box height', 40, 180, 10, 120, (v) => {
+      box.y0 = 110 - v / 2;
+      box.y1 = 110 + v / 2;
+      fit();
+    });
     button(stage.bar, 'scatter', scatter);
   } else {
     stage.every(1500, scatter);

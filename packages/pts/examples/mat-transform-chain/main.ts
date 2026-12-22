@@ -37,9 +37,18 @@ const mount: Mount = (el, ctx) => {
   });
 
   space.bindMouse().bindTouch().play();
-  stage.slider('Scale', { min: 0.4, max: 1.8, step: 0.05, value: scale, onInput: (v) => ((scale = v), (auto = false)) });
-  stage.slider('Shear', { min: -1, max: 1, step: 0.05, value: shear, onInput: (v) => ((shear = v), (auto = false)) });
-  stage.slider('Rotate', { min: -3.14, max: 3.14, step: 0.05, value: spin, onInput: (v) => ((spin = v), (auto = false)) });
+  stage.slider('Scale', { min: 0.4, max: 1.8, step: 0.05, value: scale, onInput: (v) => {
+    scale = v;
+    auto = false;
+  } });
+  stage.slider('Shear', { min: -1, max: 1, step: 0.05, value: shear, onInput: (v) => {
+    shear = v;
+    auto = false;
+  } });
+  stage.slider('Rotate', { min: -3.14, max: 3.14, step: 0.05, value: spin, onInput: (v) => {
+    spin = v;
+    auto = false;
+  } });
   stage.toggle('Animate', { checked: auto, onChange: (v) => (auto = v) });
   stage.say(stage.preview ? 'new Mat().scale2D().shear2D().rotate2D()' : 'new Mat().scale2D(…).shear2D(…).rotate2D(…) → Mat.transform2D(pt, mat.value)');
   return stage.dispose;

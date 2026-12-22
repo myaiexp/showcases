@@ -44,7 +44,11 @@ const mount: Mount = (el, ctx) => {
     slider(bar, 'categoryPercentage', [0.1, 1, 0.05], catPct, (v) => ((catPct = v), apply()));
   }
   const steps: [number, number][] = [[0.9, 0.8], [0.4, 0.8], [1, 1], [1, 0.4], [0.5, 1]];
-  const stop = ctx.preview ? cycle(steps, 2200, ([b, c]) => ((barPct = b), (catPct = c), apply())) : () => {};
+  const stop = ctx.preview ? cycle(steps, 2200, ([b, c]) => {
+    barPct = b;
+    catPct = c;
+    apply();
+  }) : () => {};
 
   return () => {
     stop();

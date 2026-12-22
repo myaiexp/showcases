@@ -31,7 +31,11 @@ const mount: Mount = (el, ctx) =>
           context.lineWidth = isEquator || isMajor ? 1.4 : 0.7;
           context.stroke();
         }
-        context.beginPath(), path(g.outline()), (context.strokeStyle = mapColors.line), (context.lineWidth = 1.5), context.stroke();
+        context.beginPath();
+        path(g.outline());
+        context.strokeStyle = mapColors.line;
+        context.lineWidth = 1.5;
+        context.stroke();
         context.fillStyle = '#e8eef7';
         context.font = `${stage.preview ? 10 : 13}px ui-monospace, monospace`;
         context.fillText(stage.preview ? `step ${step}° · lat ${lat0}…${lat1}` : `step([${step}, ${step}]) · extent lat [${lat0}, ${lat1}] · ${g.lines().length} lines`, 8, 15);
@@ -43,7 +47,11 @@ const mount: Mount = (el, ctx) =>
         slider(stage.bar, 'min lat', [-90, 0, 1], lat0, (v) => ((lat0 = v), draw(ms0)));
         slider(stage.bar, 'max lat', [0, 90, 1], lat1, (v) => ((lat1 = v), draw(ms0)));
       } else {
-        stage.every(1500, (i) => ((step = [15, 30, 10, 5, 20][i % 5]!), (lat0 = [-90, -60, -90, -30, -90][i % 5]!), (lat1 = [90, 60, 90, 30, 90][i % 5]!)));
+        stage.every(1500, (i) => {
+          step = [15, 30, 10, 5, 20][i % 5]!;
+          lat0 = [-90, -60, -90, -30, -90][i % 5]!;
+          lat1 = [90, 60, 90, 30, 90][i % 5]!;
+        });
       }
     },
     { height: 460 },

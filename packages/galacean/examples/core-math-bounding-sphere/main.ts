@@ -19,7 +19,10 @@ const mount: Mount = async (el, ctx) => {
   const points = Array.from({ length: 10 }, () => new Vector3());
   let mode: 'fromPoints' | 'fromBox' = 'fromPoints';
   let auto = true;
-  if (!stage.preview) select(stage.bar, 'method', ['fromPoints', 'fromBox'], (m) => ((auto = false), (mode = m)));
+  if (!stage.preview) select(stage.bar, 'method', ['fromPoints', 'fromBox'], (m) => {
+    auto = false;
+    mode = m;
+  });
   tick(root, (_dt, t) => {
     if (auto) mode = Math.floor(t / 4) % 2 === 0 ? 'fromPoints' : 'fromBox';
     for (const d of dots) d.entity.isActive = mode === 'fromPoints';

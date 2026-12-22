@@ -44,8 +44,16 @@ const mount: Mount = (el, ctx) => {
   stage.cycle(
     [
       { run: async () => { await stage.wait(500); home = graph.getZoomLevel(); range = [50, 150]; floor = 0.25; apply(); } },
-      { run: () => ((range = [10, 40]), (floor = 0), apply()) },
-      { run: () => ((range = [10, 40]), (floor = 0.6), apply()) },
+      { run: () => {
+        range = [10, 40];
+        floor = 0;
+        apply();
+      } },
+      { run: () => {
+        range = [10, 40];
+        floor = 0.6;
+        apply();
+      } },
       { run: () => { range = [200, 400]; floor = 0.25; apply(); } },
     ],
     2400,

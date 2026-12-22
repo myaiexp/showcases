@@ -17,8 +17,14 @@ const mount: Mount = async (el, ctx) => {
   const auto = { on: true };
   const boxes: HTMLInputElement[] = [];
   if (!stage.preview) {
-    boxes.push(checkbox(stage.bar, 'group.isActive', true, (v) => ((auto.on = false), (group.isActive = v))));
-    boxes.push(checkbox(stage.bar, 'cube 2.isActive', true, (v) => ((auto.on = false), (kids[1]!.isActive = v))));
+    boxes.push(checkbox(stage.bar, 'group.isActive', true, (v) => {
+      auto.on = false;
+      group.isActive = v;
+    }));
+    boxes.push(checkbox(stage.bar, 'cube 2.isActive', true, (v) => {
+      auto.on = false;
+      kids[1]!.isActive = v;
+    }));
   }
   tick(root, (_dt, t) => {
     if (auto.on) {

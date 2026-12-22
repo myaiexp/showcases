@@ -36,9 +36,18 @@ const mount: Mount = (el, ctx) => {
   });
 
   space.bindMouse().bindTouch().play();
-  stage.slider('Lightness', { min: 0, max: 1, step: 0.01, value: lightness, onInput: (v) => ((lightness = v), (auto = false)) });
-  stage.slider('Chroma', { min: 0, max: 0.35, step: 0.005, value: chroma, onInput: (v) => ((chroma = v), (auto = false)) });
-  stage.slider('Hue', { min: 0, max: 360, step: 1, value: hue, onInput: (v) => ((hue = v), (auto = false)) });
+  stage.slider('Lightness', { min: 0, max: 1, step: 0.01, value: lightness, onInput: (v) => {
+    lightness = v;
+    auto = false;
+  } });
+  stage.slider('Chroma', { min: 0, max: 0.35, step: 0.005, value: chroma, onInput: (v) => {
+    chroma = v;
+    auto = false;
+  } });
+  stage.slider('Hue', { min: 0, max: 360, step: 1, value: hue, onInput: (v) => {
+    hue = v;
+    auto = false;
+  } });
   stage.toggle('Auto hue', { checked: auto, onChange: (v) => (auto = v) });
   stage.say(stage.preview ? 'toMode(mode, true)' : 'Color.oklch(...).toMode("rgb", true), then rgb.clone().toMode(mode, true)');
   return stage.dispose;

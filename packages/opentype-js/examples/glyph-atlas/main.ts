@@ -65,7 +65,10 @@ const mount: Mount = async (el, ctx) => {
     },
   });
   stage.toggle('Scroll', { checked: true, onChange: (v) => (auto = v) });
-  stage.slider('Position', { min: 0, max: 1, step: 0.001, value: 0, format: () => '', onInput: (v) => ((auto = false), (scroll = v * sliderMax)) });
+  stage.slider('Position', { min: 0, max: 1, step: 0.001, value: 0, format: () => '', onInput: (v) => {
+    auto = false;
+    scroll = v * sliderMax;
+  } });
   return stage.dispose;
 };
 

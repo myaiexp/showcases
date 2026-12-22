@@ -20,11 +20,26 @@ const mount: Mount = (el, ctx) =>
 
       function draw(): void {
         context.clearRect(0, 0, width, height);
-        context.beginPath(), voronoi.render(context), (context.strokeStyle = '#1f2d44'), (context.lineWidth = 1), context.stroke();
+        context.beginPath();
+        voronoi.render(context);
+        context.strokeStyle = '#1f2d44';
+        context.lineWidth = 1;
+        context.stroke();
         context.beginPath(), delaunay.renderPoints(context, 1.6), (context.fillStyle = '#6b86ad'), context.fill();
         if (hit < 0) return;
-        context.beginPath(), voronoi.renderCell(hit, context), (context.fillStyle = 'rgba(233,196,106,0.35)'), context.fill(), (context.strokeStyle = '#e9c46a'), (context.lineWidth = 1.5), context.stroke();
-        context.beginPath(), context.moveTo(px, py), context.lineTo(...pts[hit]!), (context.strokeStyle = '#fff'), (context.lineWidth = 1), context.stroke();
+        context.beginPath();
+        voronoi.renderCell(hit, context);
+        context.fillStyle = 'rgba(233,196,106,0.35)';
+        context.fill();
+        context.strokeStyle = '#e9c46a';
+        context.lineWidth = 1.5;
+        context.stroke();
+        context.beginPath();
+        context.moveTo(px, py);
+        context.lineTo(...pts[hit]!);
+        context.strokeStyle = '#fff';
+        context.lineWidth = 1;
+        context.stroke();
         context.beginPath(), context.arc(...pts[hit]!, 4, 0, 2 * Math.PI), (context.fillStyle = '#e9c46a'), context.fill();
         context.beginPath(), context.arc(px, py, 3, 0, 2 * Math.PI), (context.fillStyle = '#fff'), context.fill();
         context.fillStyle = '#c9d3e0';

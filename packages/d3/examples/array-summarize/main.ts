@@ -44,7 +44,11 @@ const mount: Mount = (el, ctx) =>
       }
       draw();
       if (stage.bar) slider(stage.bar, 'sample size', [5, 400, 1], n, (v) => ((n = v), draw()));
-      else stage.every(1400, () => ((seed += 1), (n = 40 + ((seed * 37) % 80)), draw()));
+      else stage.every(1400, () => {
+        seed += 1;
+        n = 40 + ((seed * 37) % 80);
+        draw();
+      });
     },
     { height: 280 },
   );

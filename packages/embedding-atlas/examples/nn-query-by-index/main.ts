@@ -32,7 +32,10 @@ const mount: Mount = async (el, ctx) => {
       let best = 0, bd = Infinity;
       for (let i = 0; i < v.count; i++) {
         const d = (v.data[i * 2]! - x) ** 2 + (v.data[i * 2 + 1]! - y) ** 2;
-        if (d < bd) (bd = d), (best = i);
+        if (d < bd) {
+          bd = d;
+          best = i;
+        }
       }
       point = best;
       show();
