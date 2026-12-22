@@ -1,5 +1,6 @@
 // Seeded city generator: lines routed on an octilinear grid, with stations and interchanges
-import { LINE_COLORS, cityName, mulberry32, stationNames, type Rand } from './names.ts';
+import { seeded } from '@/random.ts';
+import { LINE_COLORS, cityName, stationNames, type Rand } from './names.ts';
 
 export interface Node {
   x: number;
@@ -163,7 +164,7 @@ function addLine(lines: Line[], occ: Occ, spec: Spec, r: Rand, base: number, f: 
 }
 
 export function generateCity(spec: Spec): City {
-  const r = mulberry32(spec.seed);
+  const r = seeded(spec.seed);
   const name = cityName(r);
   let lines: Line[] = [];
   let occ = newOcc();

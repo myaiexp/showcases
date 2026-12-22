@@ -1,21 +1,10 @@
 // The opening motion: ridges raised and valleys dug by a scripted hand, and a sea that breathes, until the reader takes over
+import { seeded } from '@/random.ts';
 import type { Stage } from '../../shared/stage.ts';
 import { SEA_MAX, SEA_MIN, type Atlas } from './atlas.ts';
 import type { Rect } from './layout.ts';
 
 export type XY = [number, number];
-
-/** A small seeded generator, so the script never touches the page-wide Num.random. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** A wandering stroke of `n` points inside the map: starts away from the edge and bends a little each step. */
 export function ridgePath(rand: () => number, map: Rect, n = 5): XY[] {
@@ -53,7 +42,7 @@ export interface DemoOptions {
 export function startDemo(o: DemoOptions): Demo {
   const { stage, atlas } = o;
   let claimed = false;
-  const rand = rng(20261219);
+  const rand = seeded(20261219);
   const base = atlas.sea;
 
   // the sea breathes about its resting level

@@ -1,15 +1,6 @@
 // A seeded bloom written as Lottie JSON: repeated petals, a trimmed ring, a pulsing core
+import { seeded } from '@/random.ts';
 import { animation, EASE, ellipse, fill, gradientFill, group, keys, repeater, rgb, shapeLayer, stroke, trim, value } from '../../shared/lottie.ts';
-
-/** mulberry32: the same seed gives the same flower. */
-function random(seed: number): () => number {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const PALETTES: [string, string, string][] = [
   ['#ff5f6d', '#ffc371', '#2b1055'],
@@ -27,7 +18,7 @@ export interface Bloom {
 
 /** 480×480 at 60 fps, 4 s loop. Colours are slots: `petal-a`, `petal-b`, `core`, `ring`. */
 export function bloom(seed: number): Bloom {
-  const r = random(seed);
+  const r = seeded(seed);
   const petals = 5 + Math.floor(r() * 9);
   const palette = PALETTES[Math.floor(r() * PALETTES.length)]!;
   const [a, b, dark] = [rgb(palette[0]), rgb(palette[1]), rgb(palette[2])];

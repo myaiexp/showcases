@@ -1,5 +1,6 @@
 // Race Replay: the illustrated city drawn in code: blocks, parks, the river, the harbour and its landmarks
-import { rng, spline, svgEl, type Pt } from './geom.ts';
+import { seeded } from '@/random.ts';
+import { spline, svgEl, type Pt } from './geom.ts';
 
 /** The river's centre line, from the west edge down to the harbour. */
 export const RIVER: Pt[] = [
@@ -12,7 +13,7 @@ const COAST: Pt[] = [
 
 /** Land cells fill three tones so the grid reads as streets and blocks, not a pattern. */
 function blocks(g: SVGGElement): void {
-  const rand = rng(7);
+  const rand = seeded(7);
   const tones = ['#ddd5c0', '#d6cdb6', '#e2dcc9'];
   const paths = tones.map(() => '');
   const step = 70;
@@ -30,7 +31,7 @@ function blocks(g: SVGGElement): void {
 }
 
 function trees(g: SVGGElement, cx: number, cy: number, rx: number, ry: number, seed: number): void {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   let d = '';
   for (let i = 0; i < 26; i++) {
     const a = rand() * Math.PI * 2;
@@ -45,7 +46,7 @@ function trees(g: SVGGElement, cx: number, cy: number, rx: number, ry: number, s
 
 function park(g: SVGGElement, cx: number, cy: number, rx: number, ry: number, seed: number): void {
   const pts: Pt[] = [];
-  const rand = rng(seed);
+  const rand = seeded(seed);
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
     const k = 0.86 + rand() * 0.26;

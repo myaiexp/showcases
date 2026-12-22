@@ -1,4 +1,6 @@
 // Synthetic stand-in for the docs' wikipedia.json: same shape, generated from a seeded PRNG
+import { seeded } from '@/random.ts';
+
 export interface DatasetNode {
   key: string;
   label: string;
@@ -30,23 +32,13 @@ const CLUSTERS: DatasetCluster[] = [
 ];
 const TAGS = ['Tool', 'Concept', 'Chart type', 'Person'];
 
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** Roughly Gaussian noise, from the sum of three uniforms. */
 function noise(rand: () => number): number {
   return (rand() + rand() + rand() - 1.5) / 1.5;
 }
 
 export function makeDataset(nodeCount: number, seed = 7): Dataset {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const nodes: DatasetNode[] = [];
   const byCluster = new Map<string, string[]>();
 

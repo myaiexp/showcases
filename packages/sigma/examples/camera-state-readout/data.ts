@@ -1,20 +1,11 @@
 // A seeded clustered random graph spread over roughly 100 x 100 graph units
 import Graph from 'graphology';
+import { seeded } from '@/random.ts';
 
 const COLORS = ['#e22653', '#277da1', '#43aa8b', '#f9a03f', '#7b5ea7', '#577590'];
 
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function buildClusterGraph(clusters: number, perCluster: number, seed = 7): Graph {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const graph = new Graph();
   for (let c = 0; c < clusters; c++) {
     const angle = (c / clusters) * Math.PI * 2;

@@ -1,7 +1,8 @@
 // Moth textures: lit garden table, ground and every part, all drawn in code
 import * as Phaser from 'phaser';
+import { seeded } from '@/random.ts';
 import { ARCH, FLIPPER_LEN, H, W } from './geometry.ts';
-import { canvas, dome, dot, litPair, mix, rng, tone, type Draw } from './art.ts';
+import { canvas, dome, dot, litPair, mix, tone, type Draw } from './art.ts';
 
 export const TABLE = { pad: 16, scale: 2 };
 export const FLIP_PAD = 12;
@@ -14,7 +15,7 @@ const STONES = ['#2c3a3f', '#33434a', '#2a363c', '#38474c'];
 /** The table: hedge all round, a flagstone path inside the playfield, moss and fallen leaves. */
 const drawTable: Draw = (ctx, mode) => {
   const { pad, scale } = TABLE;
-  const rand = rng(7);
+  const rand = seeded(7);
   ctx.setTransform(scale, 0, 0, scale, pad * scale, pad * scale);
   ctx.fillStyle = tone(mode, '#0f1c16', 120);
   ctx.fillRect(-pad, -pad, W + pad * 2, H + pad * 2);
@@ -82,7 +83,7 @@ const drawTable: Draw = (ctx, mode) => {
 };
 
 const drawGround: Draw = (ctx, mode) => {
-  const rand = rng(11);
+  const rand = seeded(11);
   ctx.fillStyle = tone(mode, '#0a130f', 90);
   ctx.fillRect(0, 0, 128, 128);
   for (let i = 0; i < 70; i++) {

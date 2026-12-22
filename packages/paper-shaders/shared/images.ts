@@ -4,6 +4,7 @@
 // painted once per page on a canvas, kept as a data: URL, and handed out as a decoded <img>
 // (ShaderMount throws on an image that has not finished loading). Photos are JPEG, logos
 // PNG with a transparent background, which liquid metal, gem smoke and heatmap need.
+import { seeded } from '@/random.ts';
 
 export type PictureName = 'landscape' | 'stillLife' | 'poster' | 'grid' | 'tiles';
 export type LogoName = 'star' | 'ring' | 'drop' | 'bolt' | 'heart' | 'letter';
@@ -45,16 +46,6 @@ function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContex
   return [c, c.getContext('2d')!];
 }
 
-/** Seeded random numbers, so every page paints the same pictures. */
-function rng(seed: number): () => number {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 const PAINTERS: Record<PictureName, () => string> = { landscape, stillLife, poster, grid, tiles };
 
 /** Sunset over mountains and a lake, 1200×800. */
@@ -74,7 +65,7 @@ function landscape(): string {
   sun.addColorStop(1, 'rgba(255,170,90,0)');
   g.fillStyle = sun;
   g.fillRect(0, 0, 1200, horizon);
-  const rand = rng(7);
+  const rand = seeded(7);
   const ridges = ['#5b3b78', '#3c2a5e', '#231a40'];
   ridges.forEach((color, i) => {
     const base = 360 + i * 60;
@@ -152,7 +143,7 @@ function stillLife(): string {
   fruit(330, 640, 150, '#ff9a2e', '#8a3300');
   fruit(610, 690, 120, '#ffe45c', '#8c6b00');
   fruit(800, 620, 135, '#e8363d', '#4f0610');
-  const rand = rng(3);
+  const rand = seeded(3);
   for (let i = 0; i < 14; i++) {
     fruit(470 + rand() * 120, 820 + rand() * 90 - (i % 3) * 30, 34, '#a36be0', '#2c0c4f');
   }
@@ -222,7 +213,7 @@ function grid(): string {
 /** Swimming-pool mosaic: small blue tiles with a darker lane line, 1024×1024. */
 function tiles(): string {
   const [c, g] = canvas(1024, 1024);
-  const rand = rng(11);
+  const rand = seeded(11);
   const t = 32;
   g.fillStyle = '#d8eef5';
   g.fillRect(0, 0, 1024, 1024);

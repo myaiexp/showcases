@@ -1,6 +1,7 @@
 // Record Crate: sleeve artwork, one generated SVG per record, laid out by genre and styled from its seed
+import { seeded } from '@/random.ts';
 import { RECORDS, type RecordInfo } from './data.ts';
-import { PALETTES, esc, mulberry, type Painter, type Pal } from './art-kit.ts';
+import { PALETTES, esc, type Painter, type Pal } from './art-kit.ts';
 import { electronic, jazz, soul } from './art-paint.ts';
 import { ambient, folk, rock } from './art-paint2.ts';
 
@@ -19,7 +20,7 @@ function look(r: RecordInfo): { v: number; pal: Pal } {
 export function coverSvg(r: RecordInfo): string {
   const { v, pal } = look(r);
   const id = `rc${++uid}`;
-  const { defs, body } = (PAINTERS[r.genre] ?? jazz)(r, pal, mulberry(r.seed * 7919), id, v);
+  const { defs, body } = (PAINTERS[r.genre] ?? jazz)(r, pal, seeded(r.seed * 7919), id, v);
   return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(r.title)} by ${esc(r.artist)}">${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`;
 }
 

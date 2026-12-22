@@ -1,5 +1,6 @@
 // After Hours textures drawn in code: the lit marble and wall sheet with its normals, props, figures
 import type * as Phaser from 'phaser';
+import { seeded } from '@/random.ts';
 import { normalCanvas } from '../../shared/game/normals.ts';
 
 export const TILE = 32;
@@ -31,22 +32,11 @@ function canvasOf(w: number, h: number): [HTMLCanvasElement, Ctx] {
   return [c, c.getContext('2d', { willReadFrequently: true })!];
 }
 
-function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** Three tiles (two marble floors, a panelled wall): colour sheet and the normal map of its height. */
 function tileSheet(): [HTMLCanvasElement, HTMLCanvasElement] {
   const [col, c] = canvasOf(TILE * 3, TILE);
   const [hei, h] = canvasOf(TILE * 3, TILE);
-  const rand = rng(41);
+  const rand = seeded(41);
   const grey = (v: number): string => `rgb(${v},${v},${v})`;
   for (let i = 0; i < 3; i++) {
     const x = i * TILE;
@@ -248,7 +238,7 @@ function drawLamp(c: Ctx): void {
 }
 
 function drawGround(c: Ctx): void {
-  const rand = rng(7);
+  const rand = seeded(7);
   c.fillStyle = '#17142a';
   c.fillRect(0, 0, 64, 64);
   for (let i = 0; i < 140; i++) {

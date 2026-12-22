@@ -1,6 +1,7 @@
 // The music player's pure logic: queue session, drag and release decisions, time maths, cover art
 import { describe, expect, it } from 'vitest';
-import { coverGradient, coverSvg, rng } from '../packages/motion/examples/music-player/covers.ts';
+import { seeded } from '../src/random.ts';
+import { coverGradient, coverSvg } from '../packages/motion/examples/music-player/covers.ts';
 import { ALBUMS, TRACK_IDS, TRACKS, albumOf, albumTracks } from '../packages/motion/examples/music-player/data.ts';
 import {
   QUEUE_MIN,
@@ -108,7 +109,7 @@ describe('session', () => {
 
   it('shuffles with the random source it is given, keeping every entry', () => {
     const s = start();
-    const r = rng(5);
+    const r = seeded(5);
     const out = shuffled(s, r);
     expect([...out.queue].sort()).toEqual([...s.queue].sort());
     expect(shuffled(s, () => 0).queue).not.toEqual(s.queue);
@@ -173,7 +174,7 @@ describe('cover art', () => {
     expect(coverSvg(12)).toBe(coverSvg(12));
     expect(coverSvg(12)).not.toBe(coverSvg(25));
     expect(coverGradient(12)).not.toBe(coverGradient(25));
-    expect(rng(3)()).toBe(rng(3)());
+    expect(seeded(3)()).toBe(seeded(3)());
   });
 
   it('draws one motif for each album, with no ids that copies could clash on', () => {

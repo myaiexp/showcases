@@ -1,4 +1,6 @@
 // Sample places as [lat, lon]: the cities the docs snippets use, and a few more
+export { seeded } from '@/random.ts';
+
 export type LatLon = [number, number];
 
 export interface Place {
@@ -30,15 +32,3 @@ export const PLACES = {
 export type PlaceKey = keyof typeof PLACES;
 
 export const ALL_PLACES: readonly Place[] = Object.values(PLACES);
-
-/** A repeatable pseudo-random number generator (mulberry32), for scattered sample points. */
-export function seeded(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}

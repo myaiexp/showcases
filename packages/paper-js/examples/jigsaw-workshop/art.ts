@@ -1,6 +1,6 @@
 // The picture: a vector landscape drawn in scene units, then rasterized once into a symbol
 import paper from 'paper';
-import { rng } from './cut.ts';
+import { seeded } from '@/random.ts';
 
 export const SCENE_W = 960;
 export const SCENE_H = 640;
@@ -53,7 +53,7 @@ function pine(colour: string): paper.Group {
 /** Draws seed's landscape and returns it rasterized at `resolution` ppi (72 = one pixel per unit). */
 export function buildArt(seed: number, moodIndex: number, resolution: number): Art {
   const { Path, Group, Color, Point, Rectangle, SymbolDefinition } = paper;
-  const rand = rng(seed * 7919 + 13);
+  const rand = seeded(seed * 7919 + 13);
   const mood = MOODS[moodIndex % MOODS.length]!;
   const W = SCENE_W;
   const H = SCENE_H;

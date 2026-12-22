@@ -1,17 +1,8 @@
 // Sample scenes built in code for effects to work on: no models, no network
 import * as THREE from 'three';
+import { seeded } from '@/random.ts';
 
-/** A small seeded random generator, so every mount builds the same scene. */
-export function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { seeded as rng };
 
 export interface SampleScene {
   group: THREE.Group;
@@ -176,7 +167,7 @@ export function room(scene: THREE.Scene): SampleScene {
   side.position.set(-4, 2, 0);
   group.add(floor, back, side);
 
-  const rand = rng(7);
+  const rand = seeded(7);
   for (let i = 0; i < 14; i++) {
     const s = 0.3 + rand() * 0.7;
     const box = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), std(0xf2f0ea, 0.9));

@@ -1,7 +1,8 @@
 // The map-sheet showcase's pure logic: detents, pan clamps, camera targets, zoom about a point, the town's data
 import { describe, expect, it } from 'vitest';
+import { seeded } from '../src/random.ts';
 import { PARKS, PLACES, RIVER, WORLD } from '../packages/motion/examples/map-sheet/data.ts';
-import { cameraTarget, clampPan, clampZoom, detentYs, distToPolyline, minZoom, nearestDetent, panBounds, projectDetent, rise, rng, soften, zoomAbout } from '../packages/motion/examples/map-sheet/logic.ts';
+import { cameraTarget, clampPan, clampZoom, detentYs, distToPolyline, minZoom, nearestDetent, panBounds, projectDetent, rise, soften, zoomAbout } from '../packages/motion/examples/map-sheet/logic.ts';
 
 const world = { w: WORLD.w, h: WORLD.h };
 const view = { w: 390, h: 700 };
@@ -114,8 +115,8 @@ describe('the town', () => {
     }
   });
   it('draws the same town every time', () => {
-    const a = rng(7);
-    const b = rng(7);
+    const a = seeded(7);
+    const b = seeded(7);
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
 });

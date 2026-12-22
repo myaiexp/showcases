@@ -5,7 +5,7 @@ import { think, newMemory, PULL_FULL_MS, type BallView, type View } from './auto
 import { Balls, type Ball } from './balls.ts';
 import { REG, type GameCtx } from './ctx.ts';
 import { Dress } from './dress.ts';
-import { rng } from './art.ts';
+import { seeded } from '@/random.ts';
 import { BUMPERS, H, SLINGS, TUNE, W } from './geometry.ts';
 import { HumanInput, type Intent } from './input.ts';
 import { followY, layoutFor, type Layout } from './layout.ts';
@@ -43,7 +43,7 @@ export class World extends Phaser.Scene {
     this.ctx = ctx;
     const balls: BallView[] = [];
     for (let i = 0; i < POOL; i++) balls.push({ x: 0, y: 0, vx: 0, vy: 0, inLane: false });
-    this.view = { time: 0, balls, count: 0, pullMs: 0, waitMs: 0, mem: newMemory(rng(1)) };
+    this.view = { time: 0, balls, count: 0, pullMs: 0, waitMs: 0, mem: newMemory(seeded(1)) };
   }
 
   private get mods(): Mods {
@@ -91,7 +91,7 @@ export class World extends Phaser.Scene {
     this.balls.serve(this.balls.list[0]!);
     this.dress.resetRound();
     this.human.clear();
-    this.view.mem = newMemory(rng(this.ctx.flow.phase === 'play' ? 7 : 1 + Math.floor(this.time.now) % 997));
+    this.view.mem = newMemory(seeded(this.ctx.flow.phase === 'play' ? 7 : 1 + Math.floor(this.time.now) % 997));
     this.pullMs = this.waitMs = this.roundMs = 0;
     this.spinV = 0;
     this.frozen = false;

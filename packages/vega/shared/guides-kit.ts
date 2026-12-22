@@ -1,5 +1,6 @@
 // Axes, legends and titles gallery kit: mount a spec, cycle its signals in cards, find guide items for the ghost
 import type { Spec, View } from 'vega';
+import { seeded } from '@/random.ts';
 import type { Mount, MountContext } from '@/types.ts';
 import { createStage, type Stage } from './stage.ts';
 
@@ -51,14 +52,7 @@ export function guideCentres(view: View, role: string): [number, number][] {
 
 /** Seeded scatter rows: x and y in 0..100, g one of A, B, C, v a size-like value in 1..9. */
 export function points(n: number, seed: number): { x: number; y: number; g: string; v: number }[] {
-  let a = seed >>> 0;
-  const rand = (): number => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  const rand = seeded(seed);
   return Array.from({ length: n }, (_, i) => ({
     x: Math.round(rand() * 100),
     y: Math.round(rand() * 100),

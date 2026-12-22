@@ -1,17 +1,6 @@
 // Cover art drawn from a seed: a graded square with one of six motifs, as inline SVG
+import { seeded } from '@/random.ts';
 import type { Album } from './data.ts';
-
-/** Deterministic random numbers in [0, 1) from a seed. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const hsl = (h: number, s: number, l: number): string => `hsl(${Math.round(h) % 360} ${s}% ${l}%)`;
 const n1 = (v: number): string => v.toFixed(1);
@@ -93,7 +82,7 @@ const MOTIFS: Motif[] = [
 /** The cover's SVG markup (no ids, so many copies can sit on one page). */
 export function coverSvg(seed: number): string {
   const motif = MOTIFS[seed % MOTIFS.length]!;
-  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motif(rng(seed * 7919), paletteOf(seed))}</svg>`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motif(seeded(seed * 7919), paletteOf(seed))}</svg>`;
 }
 
 /** Draws `album`'s cover into `el`. */

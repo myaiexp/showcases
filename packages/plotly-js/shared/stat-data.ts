@@ -1,17 +1,7 @@
 // Seeded random numbers and the Apple price rows the statistical and financial examples share
 import { csv, unpack, unpackNum } from './data.ts';
 
-/** A seeded uniform generator in [0, 1): the docs call Math.random, examples need stable pictures. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { seeded as rng } from '@/random.ts';
 
 /** Standard-normal draws from a uniform generator (Box-Muller, as the docs' density example does). */
 export function gauss(rand: () => number): () => number {

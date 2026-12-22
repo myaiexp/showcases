@@ -1,21 +1,12 @@
 // Seeded sample splat objects: knot, butterfly stand-in, garden, terrain
 import * as THREE from 'three';
 import type { PackedSplats } from '@sparkjsdev/spark';
+import { seeded } from '@/random.ts';
+
+export { seeded as rng };
 
 /** The splat file the docs' quick start loads. Full views only: cards never fetch it. */
 export const BUTTERFLY_URL = 'https://sparkjs.dev/assets/splats/butterfly.spz';
-
-/** mulberry32: a small seeded PRNG, so every sample object looks the same on every mount. */
-export function rng(seed = 1): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 // Reused for every pushSplat: Spark encodes them into 16 bytes and keeps no reference.
 const center = new THREE.Vector3();
@@ -25,7 +16,7 @@ const color = new THREE.Color();
 
 /** A (2,3) torus knot, about 2 units across, its tube surface covered in rainbow splats. */
 export function pushTorusKnot(splats: PackedSplats, count = 30000, seed = 3): void {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const p = 2;
   const q = 3;
   const point = (t: number, out: THREE.Vector3): THREE.Vector3 => {
@@ -60,7 +51,7 @@ export function pushTorusKnot(splats: PackedSplats, count = 30000, seed = 3): vo
  * about 1.5 units across. Cards use it where the full view loads the real butterfly.spz.
  */
 export function pushButterfly(splats: PackedSplats, count = 24000, seed = 7): void {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const edge = (theta: number): number =>
     Math.exp(Math.sin(theta)) - 2 * Math.cos(4 * theta) + Math.sin((2 * theta - Math.PI) / 24) ** 5;
   for (let i = 0; i < count; i++) {
@@ -85,7 +76,7 @@ export function pushButterfly(splats: PackedSplats, count = 24000, seed = 7): vo
  * sitting on y = 0. A busy target for edits, lights and modifiers.
  */
 export function pushGarden(splats: PackedSplats, count = 40000, seed = 11): void {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const trees = [
     [-0.9, -0.4],
     [0.8, -0.7],
@@ -129,7 +120,7 @@ export function pushGarden(splats: PackedSplats, count = 40000, seed = 11): void
  * rock and snow high. Dense enough at a few hundred thousand splats to show LoD at work.
  */
 export function pushTerrain(splats: PackedSplats, count = 200000, size = 8, seed = 13): void {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const height = (x: number, z: number): number =>
     0.45 * Math.sin(x * 0.9) * Math.cos(z * 0.7) + 0.2 * Math.sin(x * 2.3 + z * 1.7) + 0.06 * Math.cos(x * 7 - z * 5);
   const spacing = size / Math.sqrt(count);

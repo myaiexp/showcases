@@ -1,4 +1,6 @@
 // The crew's conversation: a phrase bank and a seeded generator that writes a sailing week
+import { seeded } from '@/random.ts';
+
 export type Member = { name: string; color: string };
 export type Msg = { id: number; who: number; ts: number; text: string };
 export type Phase = 'plan' | 'sail';
@@ -15,15 +17,6 @@ export const ME = 0;
 /** The crew member at index `who`. */
 export const crew = (who: number): Member => CREW[who]!;
 
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 type Rand = () => number;
 const pick = <T>(r: Rand, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
 
@@ -134,7 +127,7 @@ export function nextWho(r: Rand, prev: number): number {
 
 /** `count` messages ending at `endTs`, spread over days (08:00 to 23:00 each), planning first, then the week. */
 export function generateThread(count: number, seed: number, endTs: number, days = 120): Msg[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   const nDays = Math.max(1, Math.min(days, Math.ceil(count / 4)));
   const weights = Array.from({ length: nDays }, () => 0.15 + r() * r());
   const sum = weights.reduce((a, b) => a + b, 0);

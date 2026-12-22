@@ -4,17 +4,7 @@ import type { MountContext } from '@/types.ts';
 import { colorMaterial } from './graphics-basics.ts';
 import { createShaderScene, type ShaderScene, type ShaderSceneOptions } from './shaders.ts';
 
-/** A small seeded random generator, so every mount scatters the same way. */
-export function rng(seed = 1): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { seeded as rng } from '@/random.ts';
 
 /** A shader scene (camera on an orbit, shadow-casting sun, soft ambient) with an optional floor entity. */
 export async function createAdvScene(

@@ -48,14 +48,3 @@ export function star(c: CanvasRenderingContext2D, x: number, y: number, r: numbe
   c.quadraticCurveTo(x - t, y - t, x, y - r);
   c.fill();
 }
-
-/** Deterministic pseudo-random numbers, so the wood grain is the same on every paint. */
-export function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}

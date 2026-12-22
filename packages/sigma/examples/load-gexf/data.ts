@@ -1,4 +1,6 @@
 // Generates an inline GEXF document (XML) describing a small clustered network, with viz data
+import { seeded } from '@/random.ts';
+
 const COLORS: Array<[number, number, number]> = [
   [226, 38, 83],
   [39, 125, 161],
@@ -7,19 +9,8 @@ const COLORS: Array<[number, number, number]> = [
 ];
 const GROUPS = ['north', 'east', 'south', 'west'];
 
-// mulberry32: seeded PRNG so the generated file is identical on every load
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function buildGexf(perGroup = 14): string {
-  const rand = mulberry32(3);
+  const rand = seeded(3);
   const nodes: string[] = [];
   const edges: string[] = [];
   const keysByGroup: string[][] = GROUPS.map(() => []);

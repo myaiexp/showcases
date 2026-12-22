@@ -1,4 +1,5 @@
 // Sample pictures drawn in code (no files, no network), as data URLs for <img>
+import { seeded } from '@/random.ts';
 
 export type PictureKind = 'landscape' | 'city' | 'flowers' | 'portrait' | 'poster' | 'testcard';
 
@@ -7,17 +8,6 @@ export const PICTURE_KINDS: readonly PictureKind[] = ['landscape', 'city', 'flow
 const W = 480;
 const H = 320;
 const cache = new Map<PictureKind, string>();
-
-function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function landscape(g: CanvasRenderingContext2D): void {
   const sky = g.createLinearGradient(0, 0, 0, H * 0.62);
@@ -55,7 +45,7 @@ function landscape(g: CanvasRenderingContext2D): void {
 }
 
 function city(g: CanvasRenderingContext2D): void {
-  const r = rng(7);
+  const r = seeded(7);
   const sky = g.createLinearGradient(0, 0, 0, H);
   sky.addColorStop(0, '#05060f');
   sky.addColorStop(1, '#1a1440');
@@ -94,7 +84,7 @@ function city(g: CanvasRenderingContext2D): void {
 }
 
 function flowers(g: CanvasRenderingContext2D): void {
-  const r = rng(11);
+  const r = seeded(11);
   g.fillStyle = '#183b1f';
   g.fillRect(0, 0, W, H);
   for (let i = 0; i < 260; i++) {

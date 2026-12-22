@@ -1,18 +1,10 @@
 // Seeded sample graphs as cosmos.gl arrays, centred where gravity pulls
+import { seeded } from '@/random.ts';
+
+export { seeded as rng };
+
 /** Where gravity pulls at the default spaceSize (4096): every layout here is centred on it. */
 export const CENTER = 2048;
-
-/** Seeded random numbers in [0, 1), so a card looks the same on every visit. */
-export function rng(seed = 1): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export interface GraphData {
   /** Number of points. */
@@ -27,7 +19,7 @@ export interface GraphData {
 
 /** `count` points scattered in a disc of `radius` around CENTER. */
 export function scatter(count: number, radius = 200, seed = 1): Float32Array {
-  const r = rng(seed);
+  const r = seeded(seed);
   const out = new Float32Array(count * 2);
   for (let i = 0; i < count; i++) {
     const a = r() * Math.PI * 2;
@@ -40,7 +32,7 @@ export function scatter(count: number, radius = 200, seed = 1): Float32Array {
 
 /** A random tree: each new point links to an earlier one. group = depth from the root. */
 export function tree(count: number, seed = 1, spread = 200): GraphData {
-  const r = rng(seed);
+  const r = seeded(seed);
   const links: number[] = [];
   const group = [0];
   for (let i = 1; i < count; i++) {
@@ -76,7 +68,7 @@ export function mesh(cols: number, rows: number, gap = 10): GraphData {
  * group = community index.
  */
 export function communities(groups: number, size: number, seed = 1, inside = 2, between = 0.02): GraphData {
-  const r = rng(seed);
+  const r = seeded(seed);
   const count = groups * size;
   const group: number[] = [];
   const links: number[] = [];
@@ -127,7 +119,7 @@ export function ring(count: number, radius = 150): GraphData {
 
 /** `count` random links among `points` points, no self links. */
 export function randomLinks(points: number, count: number, seed = 1): Float32Array {
-  const r = rng(seed);
+  const r = seeded(seed);
   const out = new Float32Array(count * 2);
   for (let i = 0; i < count; i++) {
     const a = Math.floor(r() * points);

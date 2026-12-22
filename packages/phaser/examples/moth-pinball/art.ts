@@ -1,16 +1,5 @@
-// Moth drawing helpers: seeded random, canvases, height pairs, dome layers
+// Moth drawing helpers: canvases, height pairs, dome layers
 import { normalCanvas } from '../../shared/game/normals.ts';
-
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export function canvas(w: number, h: number): HTMLCanvasElement {
   const c = document.createElement('canvas');

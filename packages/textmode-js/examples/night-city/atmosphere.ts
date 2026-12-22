@@ -1,6 +1,6 @@
 // Night city atmosphere: the sky behind the city and the rain layer over it
 import type { Textmodifier } from 'textmode.js';
-import { rng } from './city.ts';
+import { seeded } from '@/random.ts';
 
 interface Star {
   az: number;
@@ -21,7 +21,7 @@ const FIELD = 1.3; // radians of sky across the screen width
 const MOON_AZ = 0.55;
 
 export function makeStars(count: number): Star[] {
-  const rand = rng(77);
+  const rand = seeded(77);
   return Array.from({ length: count }, () => ({
     az: rand() * Math.PI * 2,
     alt: Math.pow(rand(), 0.8),
@@ -31,7 +31,7 @@ export function makeStars(count: number): Star[] {
 }
 
 export function makeDrops(): Drop[] {
-  const rand = rng(31);
+  const rand = seeded(31);
   return Array.from({ length: MAX_DROPS }, () => ({ u: rand(), v: rand(), speed: 22 + rand() * 20, small: rand() < 0.4 }));
 }
 

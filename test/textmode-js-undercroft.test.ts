@@ -1,6 +1,7 @@
 // Undercroft: floors are connected, field of view respects walls, the rules and the autopilot work
 import { describe, expect, it } from 'vitest';
-import { WALL, allFloorCells, createRng, generateFloor, idx, reachable, tileAt, FLOOR } from '../packages/textmode-js/examples/undercroft/dungeon.ts';
+import { seeded } from '../src/random.ts';
+import { WALL, allFloorCells, generateFloor, idx, reachable, tileAt, FLOOR } from '../packages/textmode-js/examples/undercroft/dungeon.ts';
 import { shadowcast } from '../packages/textmode-js/examples/undercroft/fov.ts';
 import { newGame, step, type Game } from '../packages/textmode-js/examples/undercroft/game.ts';
 import { createPilot, pathTo } from '../packages/textmode-js/examples/undercroft/pilot.ts';
@@ -64,7 +65,7 @@ describe('field of view', () => {
 });
 
 describe('rules', () => {
-  const fresh = (seed = 3): Game => newGame(seed, createRng(seed + 1));
+  const fresh = (seed = 3): Game => newGame(seed, seeded(seed + 1));
 
   it('walks, bumps walls without spending a turn and picks up gold', () => {
     const g = fresh();
@@ -102,7 +103,7 @@ describe('rules', () => {
 
 describe('autopilot', () => {
   it.each([1, 2, 3, 4, 5])('explores and descends floor after floor (seed %i)', (seed) => {
-    const g = newGame(seed, createRng(seed * 31));
+    const g = newGame(seed, seeded(seed * 31));
     const pilot = createPilot();
     let guard = 0;
     while (!g.dead && g.depth < 3 && guard++ < 4000) {

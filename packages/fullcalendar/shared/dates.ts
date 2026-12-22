@@ -3,6 +3,7 @@
 // Every example's events sit around the current date, so the calendar a reader opens is never
 // empty. The strings carry no offset, so FullCalendar reads them in the calendar's time zone
 // (`'local'` unless an example sets `timeZone`).
+export { seeded } from '@/random.ts';
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
@@ -34,16 +35,4 @@ export function weekday(n: number): number {
 export function monthDay(date: number, monthOffset = 0): string {
   const d = new Date();
   return ymd(new Date(d.getFullYear(), d.getMonth() + monthOffset, date, 12));
-}
-
-/** A seeded random number generator (mulberry32), so generated events are the same on every visit. */
-export function seeded(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }

@@ -1,21 +1,12 @@
 // A seeded, clustered random graph (about 100 units wide) with typed attributes to style
 import Graph from 'graphology';
+import { seeded } from '@/random.ts';
 
 export const COMMUNITIES = ['science', 'art', 'tech', 'sport'] as const;
 
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** Four communities placed around a ring; edges mostly stay inside a community. */
 export function buildGraph(perCommunity = 22, seed = 7): Graph {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const graph = new Graph();
   const members: string[][] = COMMUNITIES.map(() => []);
 

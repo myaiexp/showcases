@@ -1,6 +1,7 @@
 // The town as one SVG, drawn from data: river, parks, streets, a few thousand pixels of buildings
+import { seeded } from '@/random.ts';
 import { DISTRICTS, PARKS, RIVER, STREETS, WORLD } from './data.ts';
-import { distToPolyline, rng } from './logic.ts';
+import { distToPolyline } from './logic.ts';
 
 /** A smooth path through the river's points (quadratic curves between midpoints). */
 function riverPath(): string {
@@ -20,7 +21,7 @@ const inPark = (x: number, y: number, pad: number): boolean =>
 
 /** Rectangles for the buildings: a few per block, none on the river or in a park. One path for all of them. */
 function buildings(): string {
-  const rand = rng(7);
+  const rand = seeded(7);
   const { rows, cols } = STREETS;
   let d = '';
   for (let r = 0; r < rows.length - 1; r++) {

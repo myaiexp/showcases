@@ -1,4 +1,5 @@
 // The mobile's blueprint: a seeded, balanced tree of rods (no DOM)
+import { seeded } from '@/random.ts';
 import type { ShapeKind } from './shapes.ts';
 
 /** Lengths are in rig units: the root rod is about 1 long, x to the right, y down. */
@@ -59,18 +60,6 @@ const ROD_DROP = 0.13;
 const LEAF_DROP = 0.16;
 /** No arm may be shorter than this share of its rod, so a rod never collapses to a point. */
 const MIN_ARM = 0.11;
-
-/** A small seedable generator, so a mobile repeats without touching the page-wide Num.seed. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0 || 1;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 interface Leaf {
   leaf: true;
@@ -186,7 +175,7 @@ function crowded(rig: Rig): boolean {
 export function generateRig(seed: number): Rig {
   let last: Rig | null = null;
   for (let attempt = 0; attempt < 60; attempt++) {
-    const rand = rng(seed * 7919 + attempt * 104729 + 1);
+    const rand = seeded(seed * 7919 + attempt * 104729 + 1);
     const tree = makeTree(rand, 1);
     if (!tree || tree.leaf) continue;
     last = flatten(tree, seed);
@@ -194,7 +183,7 @@ export function generateRig(seed: number): Rig {
   }
   if (last) return last;
   // Practically unreachable, but a mobile must always come back: a symmetric one balances by construction.
-  const rand = rng(seed + 1);
+  const rand = seeded(seed + 1);
   const a = makeLeaf(rand);
   const tree: Rod = { leaf: false, level: 1, len: 1, kids: [a, { ...a }], mass: ROD_MASS * 4 + a.weight * 2, armLeft: 0.5, armRight: 0.5 };
   return flatten(tree, seed);

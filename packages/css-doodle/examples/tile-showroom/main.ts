@@ -1,6 +1,7 @@
 // Tile showroom: a glazed floor in perspective, lit by a lamp that follows the pointer
 import '@css-doodle/addons/spring';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createShowcaseStage } from '../../shared/showcase-stage.ts';
 import type { CSSDoodle } from '../../shared/types.ts';
 import {
@@ -14,7 +15,6 @@ import {
   horizonY,
   layoutOf,
   reglaze,
-  seeded,
   type ShowroomState,
 } from './glaze.ts';
 import './style.css';

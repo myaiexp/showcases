@@ -1,7 +1,7 @@
 // The scene: sky colours, sun and moon on their arcs, parallax clouds, rain, and a skyline whose windows light after dusk
 import { mapValue, motionValue, styleEffect, transformValue, wrap, type MotionValue } from 'motion';
 import type { Live } from '../../shared/live.ts';
-import { rng } from './forecast.ts';
+import { seeded } from '@/random.ts';
 import { clamp, cloudX, moonAt, sunAt } from './logic.ts';
 import type { State } from './state.ts';
 
@@ -44,7 +44,7 @@ export function buildSky(host: HTMLElement, s: State, live: Live): Sky {
   live.onDispose(() => vals.forEach((v) => v.destroy()));
   const fx = (target: Element | Element[], map: Record<string, MotionValue<any>>): void => live.onDispose(styleEffect(target as HTMLElement, map));
   const tone = (stops: number[], colours: string[]): MotionValue<string> => keep(mapValue(s.hour, stops, colours));
-  const rand = rng(77);
+  const rand = seeded(77);
 
   host.innerHTML = '';
   const top = el('wd-sky-top', host);

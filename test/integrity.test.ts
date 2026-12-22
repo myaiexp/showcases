@@ -50,6 +50,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     expect(networkProblems(found, NETWORK_ALLOWLIST[slug] ?? [])).toEqual([]);
   });
 
+  it('takes its seeded random numbers from src/random.ts, not a pasted mulberry32', () => {
+    const pasted = packageSources(slug).filter(([, text]) => /0x6d2b79f5|\b1831565813\b/i.test(text));
+    expect(pasted.map(([file]) => file), "import { seeded } from '@/random.ts'").toEqual([]);
+  });
+
   it.each(pkg.examples.map((e) => [e.slug, e] as const))('example %s', (exSlug, ex) => {
     const { meta } = ex;
     expect(exSlug).toMatch(SLUG);

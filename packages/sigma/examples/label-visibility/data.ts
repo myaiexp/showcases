@@ -1,18 +1,9 @@
 // A clustered random graph of ~160 nodes: hubs are larger, so they win label culling
 import Graph from 'graphology';
-
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { seeded } from '@/random.ts';
 
 export function buildClusters(): Graph {
-  const rand = mulberry32(21);
+  const rand = seeded(21);
   const graph = new Graph();
   const centers = [
     [20, 20],

@@ -1,4 +1,6 @@
 // Starfall's storm: seeded spark patterns (spirals, curtains, bursts, rings)
+import { seeded } from '@/random.ts';
+
 export const FIELD = { w: 600, h: 800 };
 /** The storm's length; the last sparks spawn a few seconds before it. */
 export const STORM_MS = 120_000;
@@ -44,18 +46,6 @@ export interface Storm {
   peakLive: number;
 }
 
-/** A small seeded generator (mulberry32). */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** Time interval (s, t >= 0) during which x0 + v t lies within [lo, hi]; null when never. */
 function slab(x0: number, v: number, lo: number, hi: number): [number, number] | null {
   if (v === 0) return x0 >= lo && x0 <= hi ? [0, Infinity] : null;
@@ -85,7 +75,7 @@ class Builder {
   readonly rand: () => number;
 
   constructor(seed: number) {
-    this.rand = rng(seed);
+    this.rand = seeded(seed);
   }
 
   /** Adds a spark at (x, y) with velocity (vx, vy) units/s spawning at c ms; false if it never reaches the box. */

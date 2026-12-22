@@ -1,15 +1,7 @@
 // Seeded sample datasets: retail orders and a stream of market quotes
-/** A small deterministic PRNG (mulberry32), so every mount shows the same rows. */
-export function rng(seed = 1): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { seeded } from '@/random.ts';
+
+export { seeded as rng };
 
 const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
 const round = (n: number, d = 2): number => Math.round(n * 10 ** d) / 10 ** d;
@@ -47,7 +39,7 @@ export type Order = {
 
 /** Retail orders across 2025, row-oriented (loading_data.md: an array of row objects). */
 export function orders(count = 600, seed = 7): Order[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   const start = Date.UTC(2025, 0, 1);
   const rows: Order[] = [];
   for (let i = 0; i < count; i++) {
@@ -96,7 +88,7 @@ export type Quote = {
  * through `ids` values so a table indexed on `id` updates rows in place.
  */
 export function quoteStream(seed = 3, ids = 40): { next(size: number): Quote[] } {
-  const r = rng(seed);
+  const r = seeded(seed);
   const prices: Record<string, number> = { ...START_PRICE };
   let seq = 0;
   return {

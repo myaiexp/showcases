@@ -1,4 +1,6 @@
 // Pure chat logic: message types, caps, swipe and mic decisions, reply choice, clock labels, waveforms, bar placement
+import { seeded } from '@/random.ts';
+
 export interface Quote {
   who: string;
   text: string;
@@ -79,20 +81,9 @@ export function fmtDuration(sec: number): string {
   return `${Math.floor(s / 60)}:${pad2(s % 60)}`;
 }
 
-function rng(seed: number): () => number {
-  let a = seed >>> 0 || 1;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** `n` bar heights in 0.18..1 for a voice note, smoothed so neighbours look like speech. */
 export function waveHeights(seed: number, n = BARS): number[] {
-  const r = rng(seed * 7919 + 13);
+  const r = seeded(seed * 7919 + 13);
   const out: number[] = [];
   let prev = 0.5;
   for (let i = 0; i < n; i++) {

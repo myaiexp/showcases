@@ -1,7 +1,8 @@
 // Music Box: the parts of the scene that never move: case, velvet, cylinder body, comb plate, crank plate
+import { seeded } from '@/random.ts';
 import { P, SERIF } from './data.ts';
 import { baseY, colX, type Layout } from './layout.ts';
-import { BRASS_STOPS, hGrad, rng, rr, vGrad } from './paint.ts';
+import { BRASS_STOPS, hGrad, rr, vGrad } from './paint.ts';
 
 export function paintStatic(c: CanvasRenderingContext2D, L: Layout): void {
   wood(c, L);
@@ -14,7 +15,7 @@ export function paintStatic(c: CanvasRenderingContext2D, L: Layout): void {
 function wood(c: CanvasRenderingContext2D, L: Layout): void {
   c.fillStyle = vGrad(c, 0, L.h, [[0, P.woodA], [0.5, '#3d2413'], [1, P.woodB]]);
   c.fillRect(0, 0, L.w, L.h);
-  const r = rng(7);
+  const r = seeded(7);
   c.lineWidth = 1;
   for (let i = 0; i < Math.max(18, L.h / 5); i++) {
     const y = r() * L.h;

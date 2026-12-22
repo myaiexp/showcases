@@ -1,6 +1,7 @@
 // Poster state: Tempo clock, bar-by-bar rearrangement, beat bloom and hue
 import { Num, Shaping, Tempo } from 'pts';
-import { bestSetting, rng, type Rect, type Setting, type WordMetrics } from './layout.ts';
+import { seeded } from '@/random.ts';
+import { bestSetting, type Rect, type Setting, type WordMetrics } from './layout.ts';
 import { HUES, lerpHue, paletteFor, type Palette } from './palette.ts';
 import { buildTree, layoutTree, retarget, type Node } from './tree.ts';
 
@@ -104,7 +105,7 @@ export function createPoster(o: PosterOptions) {
    */
   function arrange(instant: boolean): void {
     if (!sheet) return;
-    const rnd = rng(bar * 7919 + Math.round(sheet.w * 31 + sheet.h));
+    const rnd = seeded(bar * 7919 + Math.round(sheet.w * 31 + sheet.h));
     const cut = instant || !tree || bar % 4 === 0;
     if (cut) tree = buildTree(sheet, Math.min(poster.count, o.words.length), poster.min, rnd);
     else retarget(tree!, rnd);

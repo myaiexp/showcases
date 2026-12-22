@@ -1,13 +1,14 @@
 // Beat poster: tap-tempo estimates from noisy taps, and a split tree that always tiles the sheet
 import { describe, expect, it } from 'vitest';
-import { bestSetting, breakWord, rng, sizeFor, type Rect } from '../packages/pts/examples/beat-poster/layout.ts';
+import { seeded } from '../src/random.ts';
+import { bestSetting, breakWord, sizeFor, type Rect } from '../packages/pts/examples/beat-poster/layout.ts';
 import { buildTree, layoutTree, retarget } from '../packages/pts/examples/beat-poster/tree.ts';
 import { createPoster } from '../packages/pts/examples/beat-poster/poster.ts';
 import { createTapper, RESET_MS } from '../packages/pts/examples/beat-poster/taptempo.ts';
 
 describe('tap tempo', () => {
   it('reads about 120 BPM from noisy taps around 500 ms', () => {
-    const rnd = rng(5);
+    const rnd = seeded(5);
     for (let run = 0; run < 20; run++) {
       const tapper = createTapper();
       let t = 1000;
@@ -80,7 +81,7 @@ describe('split tree', () => {
     for (const [w, h, min] of sizes) {
       for (let seed = 1; seed <= 8; seed++) {
         const sheet = { x: 8, y: 8, w, h };
-        const rnd = rng(seed);
+        const rnd = seeded(seed);
         const tree = buildTree(sheet, 9, min, rnd);
         for (let bar = 0; bar < 4; bar++) {
           retarget(tree, rnd);
@@ -99,7 +100,7 @@ describe('split tree', () => {
   it('reaches the requested count on a sheet with room, and stops short on one without', () => {
     const count = (w: number, h: number, min: number): number => {
       const cells: Rect[] = [];
-      layoutTree(buildTree({ x: 0, y: 0, w, h }, 9, min, rng(3)), { x: 0, y: 0, w, h }, 1, min, cells);
+      layoutTree(buildTree({ x: 0, y: 0, w, h }, 9, min, seeded(3)), { x: 0, y: 0, w, h }, 1, min, cells);
       return cells.length;
     };
     expect(count(1100, 600, 64)).toBe(9);
@@ -108,14 +109,14 @@ describe('split tree', () => {
 
   it('is repeatable for a seed and varies across seeds', () => {
     const sheet = { x: 0, y: 0, w: 800, h: 500 };
-    expect(buildTree(sheet, 8, 50, rng(9))).toEqual(buildTree(sheet, 8, 50, rng(9)));
-    expect(buildTree(sheet, 8, 50, rng(9))).not.toEqual(buildTree(sheet, 8, 50, rng(10)));
+    expect(buildTree(sheet, 8, 50, seeded(9))).toEqual(buildTree(sheet, 8, 50, seeded(9)));
+    expect(buildTree(sheet, 8, 50, seeded(9))).not.toEqual(buildTree(sheet, 8, 50, seeded(10)));
   });
 
   it('puts the first word in the largest cell', () => {
     const sheet = { x: 0, y: 0, w: 900, h: 500 };
     const cells: Rect[] = [];
-    layoutTree(buildTree(sheet, 7, 60, rng(4)), sheet, 1, 60, cells);
+    layoutTree(buildTree(sheet, 7, 60, seeded(4)), sheet, 1, 60, cells);
     for (let i = 1; i < cells.length; i++) expect(cells[i - 1]!.w * cells[i - 1]!.h).toBeGreaterThanOrEqual(cells[i]!.w * cells[i]!.h);
   });
 });

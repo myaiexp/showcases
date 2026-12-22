@@ -1,6 +1,7 @@
 // Life Score: Conway's Life as a sequencer; a silent replay in cards, playable live
 import * as Tone from 'tone';
 import type { Cleanup, Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { fitCanvas } from '../../shared/canvas.ts';
 import { liveEars } from '../../shared/ears.ts';
 import { openLive, type Live } from '../../shared/live.ts';
@@ -8,7 +9,7 @@ import { renderPreview, type Show } from '../../shared/replay.ts';
 import { bassMidiOfRow, CARD, midiOfRow, START_SEED } from './data.ts';
 import { build, type Engine } from './engine.ts';
 import { advance, createGame, touched } from './game.ts';
-import { BASS_ROWS, COLS, createBoard, population, rng, ROWS, soup, stamp, STAMPS, type StampName } from './life.ts';
+import { BASS_ROWS, COLS, createBoard, population, ROWS, soup, stamp, STAMPS, type StampName } from './life.ts';
 import { attachPaint } from './paint.ts';
 import { cardGame, perform } from './perform.ts';
 import { drive, type Driver } from './play.ts';
@@ -28,7 +29,7 @@ const mount: Mount = async (el, { preview, signal }) => {
   el.append(root);
   const fit = fitCanvas(stage, { maxDpr: preview ? 1.5 : 2 });
   const view = createView(fit);
-  const game = preview ? cardGame() : createGame(soup(START_SEED, 0.3), rng((Math.random() * 2 ** 32) >>> 0));
+  const game = preview ? cardGame() : createGame(soup(START_SEED, 0.3), seeded((Math.random() * 2 ** 32) >>> 0));
   view.reset(game.board);
 
   const ctl = new AbortController();

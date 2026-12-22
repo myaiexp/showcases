@@ -1,16 +1,7 @@
 // Seeded sample data: a shop's orders as rows or as CSV text of any length
+import { seeded } from '@/random.ts';
 
-/** A small seeded random generator (mulberry32), so every run draws the same data. */
-export function rng(seed = 1): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { seeded as rng };
 
 const CITIES = ['Oslo', 'Lyon', 'Porto', 'Turku', 'Graz', 'Malmö', 'Ghent', 'Cork', 'Bern', 'Riga'];
 const ITEMS = ['Tea', 'Coffee', 'Mug', 'Kettle', 'Honey', 'Biscuits', 'Teapot', 'Filter'];
@@ -27,7 +18,7 @@ export interface Order {
 }
 
 export function orders(count: number, seed = 7): Order[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   const pick = <T>(xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
   return Array.from({ length: count }, (_, i) => ({
     id: 1001 + i,

@@ -3,23 +3,14 @@
 // Each painting is drawn once on a canvas with a fixed seed and handed back as a data: URL, which an
 // example passes through `files` (`'assets/sunset.jpg': paint('sunset')`). The same call returns the
 // same picture, so a card and a full view show the same footage.
+import { seeded } from '@/random.ts';
 
 export type Painting = 'sunset' | 'city' | 'meadow' | 'poster';
 
 const cache = new Map<string, string>();
 
-function rng(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 function ridge(ctx: CanvasRenderingContext2D, w: number, h: number, base: number, amp: number, seed: number, fill: string | CanvasGradient): void {
-  const r = rng(seed);
+  const r = seeded(seed);
   const p = [r() * 6, r() * 6, r() * 6];
   ctx.beginPath();
   ctx.moveTo(0, h);
@@ -59,7 +50,7 @@ function sunset(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   sea.addColorStop(1, '#23163f');
   ctx.fillStyle = sea;
   ctx.fillRect(0, h * 0.74, w, h * 0.26);
-  const r = rng(5);
+  const r = seeded(5);
   for (let i = 0; i < 40; i++) {
     ctx.fillStyle = `rgba(255,240,200,${0.15 + r() * 0.4})`;
     const y = h * 0.75 + r() * h * 0.24;
@@ -86,7 +77,7 @@ function city(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   sky.addColorStop(1, '#5a3a8a');
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, w, h);
-  const r = rng(11);
+  const r = seeded(11);
   for (let i = 0; i < 120; i++) {
     ctx.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.7})`;
     ctx.fillRect(r() * w, r() * h * 0.5, 2, 2);
@@ -127,7 +118,7 @@ function meadow(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.beginPath();
   ctx.arc(w * 0.18, h * 0.2, 70, 0, Math.PI * 2);
   ctx.fill();
-  const r = rng(21);
+  const r = seeded(21);
   ctx.fillStyle = '#ffffffee';
   for (let c = 0; c < 4; c++) {
     const cx = w * (0.3 + c * 0.2) + r() * 40;

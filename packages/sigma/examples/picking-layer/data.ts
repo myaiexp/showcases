@@ -1,21 +1,11 @@
 // Seeded small graph with varied node sizes, so the picking colours differ visibly
 import Graph from 'graphology';
+import { seeded } from '@/random.ts';
 
 const PALETTE = ['#e22653', '#277da1', '#f9a03f', '#43aa8b', '#9b5de5'];
 
-// mulberry32: seeded PRNG so the layout is identical on every load
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function pickingGraph(nodeCount: number): Graph {
-  const rand = mulberry32(12);
+  const rand = seeded(12);
   const graph = new Graph();
   for (let i = 0; i < nodeCount; i++) {
     const a = rand() * Math.PI * 2;

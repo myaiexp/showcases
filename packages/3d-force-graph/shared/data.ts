@@ -1,4 +1,7 @@
 // Seeded sample graphs in the README's { nodes, links } input shape
+import { seeded } from '@/random.ts';
+
+export { seeded as rng };
 
 export interface SampleNode {
   id: string | number;
@@ -20,21 +23,9 @@ export interface SampleGraph<N extends SampleNode = SampleNode, L extends Sample
   links: L[];
 }
 
-/** A small deterministic random number generator (mulberry32), so every visit draws the same graph. */
-export function rng(seed = 1): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** A random tree: node `i` links to one earlier node. Ids are numbers 0..n-1. */
 export function randomTree(n: number, seed = 1): SampleGraph<SampleNode, SampleLink> {
-  const r = rng(seed);
+  const r = seeded(seed);
   const nodes = Array.from({ length: n }, (_, i) => ({ id: i, name: `node ${i}` }));
   const links = nodes.slice(1).map((node) => ({ source: node.id, target: Math.floor(r() * (node.id as number)) }));
   return { nodes, links };
@@ -45,7 +36,7 @@ export function randomTree(n: number, seed = 1): SampleGraph<SampleNode, SampleL
  * then across, so a force layout pulls each group together. Every node has `group` and `val`.
  */
 export function clusters(groups: number, size: number, seed = 3): SampleGraph {
-  const r = rng(seed);
+  const r = seeded(seed);
   const nodes: SampleNode[] = [];
   const links: SampleLink[] = [];
   for (let g = 0; g < groups; g++) {
@@ -65,7 +56,7 @@ export function clusters(groups: number, size: number, seed = 3): SampleGraph {
 
 /** A layered graph with no cycles: `levels` rows of up to `width` nodes, each linked from the row above. */
 export function layeredDag(levels: number, width: number, seed = 5): SampleGraph {
-  const r = rng(seed);
+  const r = seeded(seed);
   const nodes: SampleNode[] = [{ id: 'root', name: 'root', level: 0 }];
   const links: SampleLink[] = [];
   let above: string[] = ['root'];

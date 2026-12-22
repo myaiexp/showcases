@@ -1,18 +1,9 @@
 // A hub-and-spoke blob where node size follows degree and nodes overlap heavily
 import Graph from 'graphology';
-
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { seeded } from '@/random.ts';
 
 export function buildBlob(): Graph {
-  const rand = mulberry32(99);
+  const rand = seeded(99);
   const graph = new Graph();
   const palette = ['#264653', '#2a9d8f', '#e9c46a', '#f4a261', '#e76f51'];
   const n = 90;

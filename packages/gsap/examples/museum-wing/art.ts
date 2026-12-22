@@ -1,20 +1,9 @@
 // Museum Wing art: five seeded SVG generators, one per movement family
+import { seeded } from '@/random.ts';
 import type { Kind } from './data.ts';
 
 const NS = 'http://www.w3.org/2000/svg';
 let uid = 0;
-
-/** mulberry32: a small seeded generator, so a seed always paints the same picture */
-function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 type Attrs = Record<string, string | number>;
 const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs, parent?: Element): SVGElementTagNameMap[K] => {
@@ -140,7 +129,7 @@ export function paint(kind: Kind, seed: number, ar: number, palette: string[]): 
   const id = `mw${uid++}`;
   const svg = el('svg', { viewBox: `0 0 ${f(w)} 100`, preserveAspectRatio: 'xMidYMid slice', role: 'img' });
   svg.setAttribute('aria-hidden', 'true');
-  const r = rng(seed);
+  const r = seeded(seed);
   if (kind === 'fields') fields(svg, w, r, palette, id);
   else if (kind === 'bauhaus') bauhaus(svg, w, r, palette);
   else if (kind === 'waves') waves(svg, w, r, palette);

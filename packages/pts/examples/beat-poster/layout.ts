@@ -1,4 +1,4 @@
-// Poster type layout: seeded random, word breaking and the type size a word gets
+// Poster type layout: word breaking and the type size a word gets
 import { Group, Pt, Typography } from 'pts';
 
 export interface Rect {
@@ -23,17 +23,6 @@ export interface WordMetrics {
 /** Cap height and line step in em for Inter's uppercase; the poster sets capitals only. */
 export const CAP = 0.73;
 export const LEAD = 0.86;
-
-/** Small seeded generator: Num.seed is page-wide, so the poster keeps its own sequence. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0 || 1;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** Splits at the space nearest the middle; null when the word is a single token. */
 export function breakWord(word: string): [string, string] | null {

@@ -1,11 +1,12 @@
 // Messenger: a crew group chat of five thousand messages, laid out by Pretext's rich inline text
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { loadFonts } from '../../shared/fonts.ts';
 import { buildChrome } from './chrome.ts';
 import { createComposer } from './composer.ts';
 import { createList } from './list.ts';
 import { createSearch } from './search.ts';
-import { answer, generateThread, liveMessage, ME, rng, type Msg } from './thread.ts';
+import { answer, generateThread, liveMessage, ME, type Msg } from './thread.ts';
 import './style.css';
 
 const TOTAL = 5000;
@@ -16,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   await loadFonts();
   if (ctx.signal.aborted) return () => {};
   const preview = ctx.preview;
-  const r = rng(preview ? 11 : 2025);
+  const r = seeded(preview ? 11 : 2025);
   const all = preview ? generateThread(PREVIEW_MSGS, 7, Date.now(), 2) : generateThread(TOTAL, 7, Date.now());
 
   const ui = buildChrome(el);

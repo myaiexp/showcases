@@ -1,0 +1,49 @@
+// Tests the shared seeded generator: pinned output, repeatability, and the seeds galleries pass
+import { describe, expect, it } from 'vitest';
+import { seeded } from './random.ts';
+
+const take = (next: () => number, n: number): number[] => Array.from({ length: n }, next);
+
+/** mulberry32 as first published, with a signed state: what most galleries' sample data was drawn with. */
+function published(a: number): () => number {
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+describe('seeded', () => {
+  it('keeps its output: every gallery picture depends on it', () => {
+    expect(take(seeded(7), 4).map((v) => v * 4294967296)).toEqual(take(published(7), 4).map((v) => v * 4294967296));
+    expect(take(seeded(7), 3)).toMatchInlineSnapshot(`
+      [
+        0.011704753153026104,
+        0.06195825757458806,
+        0.97690763277933,
+      ]
+    `);
+  });
+
+  it('matches published mulberry32 for any integer seed, past 32 bits and below zero too', () => {
+    const seeds = [0, 1, -1, -7919, 2 ** 31 - 1, 2 ** 31, 2 ** 32 - 1, 2 ** 32 + 5, 131 * 2654435761];
+    for (let i = 0; i < 500; i++) seeds.push(i * 7919 + 13);
+    for (const seed of seeds) expect(take(seeded(seed), 20), `seed ${seed}`).toEqual(take(published(seed), 20));
+  });
+
+  it('stays in [0, 1) and spreads over it', () => {
+    const values = take(seeded(3), 10_000);
+    expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...values)).toBeLessThan(1);
+    expect(values.reduce((a, b) => a + b, 0) / values.length).toBeCloseTo(0.5, 1);
+  });
+
+  it('gives each call its own sequence, and uses seed 1 when none is given', () => {
+    const a = seeded(5);
+    a();
+    expect(take(seeded(5), 3)).not.toEqual(take(a, 3));
+    expect(take(seeded(), 3)).toEqual(take(seeded(1), 3));
+  });
+});

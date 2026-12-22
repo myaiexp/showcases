@@ -1,21 +1,11 @@
 // Seeded big graph: blobs of nodes on a ring, mostly intra-blob edges, built to a target edge count
 import Graph from 'graphology';
+import { seeded } from '@/random.ts';
 
 const PALETTE = ['#e22653', '#277da1', '#f9a03f', '#43aa8b', '#9b5de5', '#577590', '#f94144', '#90be6d'];
 
-// mulberry32: seeded PRNG so every load draws the same graph
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function bigGraph(nodeCount: number, edgeCount: number, blobs = 8): Graph {
-  const rand = mulberry32(17);
+  const rand = seeded(17);
   const graph = new Graph();
   const members: string[][] = Array.from({ length: blobs }, () => []);
 

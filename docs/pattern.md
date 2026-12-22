@@ -64,7 +64,7 @@ files when it would bury them. Every file stays ≤300 lines with a one-line hea
 basemap, a sample dataset) and is not shown as source, so the feature an example is
 about never lives there.
 
-A package's shared stage is built on two library-agnostic modules in `src/`. A new
+A package's shared stage is built on library-agnostic modules in `src/`. A new
 package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from
 `pnpm new-package`.
 
@@ -84,6 +84,10 @@ package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`
   objects. One DOM shape, `label.ctl > span.ctl-name + input (+ output)`, is styled by
   `controls.css` at zero specificity. A package's `controls.ts` adapts it to the argument
   order its examples use.
+- `src/random.ts`: `seeded(seed)` returns a repeatable stand-in for `Math.random`, for sample
+  data and drawings that must look the same on every mount. Examples import it straight from
+  `@/random.ts`. The integrity test fails a package that pastes its own copy of the generator
+  (mulberry32). A page the example loads in an iframe cannot import it and keeps its own.
 
 It uses the same two names for cleanup in every gallery: `own(thing)` destroys or
 disposes that object on cleanup and returns it, and `onDispose(fn)` runs a callback on

@@ -2,7 +2,8 @@
 import Graph from 'graphology';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
-import { mulberry32, pick, randomNodeAttributes } from './data.ts';
+import { seeded } from '@/random.ts';
+import { pick, randomNodeAttributes } from './data.ts';
 import { button, controlsRow } from './ui.ts';
 import './style.css';
 
@@ -11,7 +12,7 @@ const mount: Mount = (el, { preview }) => {
   container.className = 'stage';
   el.append(container);
 
-  const rand = mulberry32(4);
+  const rand = seeded(4);
   const graph = new Graph();
 
   // The docs' snippet, verbatim apart from the sizes being read as screen pixels below.

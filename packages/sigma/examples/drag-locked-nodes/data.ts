@@ -1,21 +1,12 @@
 // Seeded sample graph: a few clusters of labelled nodes on a ring
 import Graph from 'graphology';
-
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { seeded } from '@/random.ts';
 
 const PALETTE = ['#e4572e', '#17bebb', '#ffc914', '#76b041', '#6d5acf', '#f08cae'];
 const SYLLABLES = ['ar', 'bel', 'cor', 'dun', 'el', 'fa', 'gor', 'hin', 'ju', 'kal', 'lum', 'mir'];
 
 export function buildGraph(nodeCount: number, clusterCount: number, seed = 7): Graph {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const graph = new Graph();
   for (let i = 0; i < nodeCount; i++) {
     const cluster = i % clusterCount;

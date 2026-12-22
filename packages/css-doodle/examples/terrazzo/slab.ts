@@ -1,4 +1,6 @@
 // Pure logic for Terrazzo: stone mixes, binders, chip counts by area, doodle code for each layer, the pour timing
+import { seeded } from '@/random.ts';
+
 export interface Mix {
   id: string;
   name: string;
@@ -124,18 +126,8 @@ export interface Strip {
   r: number;
 }
 
-function rng(seed: number): () => number {
-  let a = (seed * 2654435761) >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function strips(seed: number, width: number, height: number): Strip[] {
-  const r = rng(seed);
+  const r = seeded(seed * 2654435761);
   const m = Math.min(width, height);
   const out: Strip[] = [
     { kind: 'h', at: 22 + r() * 18, at2: 0, r: 0 },

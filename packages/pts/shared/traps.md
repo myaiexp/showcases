@@ -11,6 +11,7 @@ newest last, with the version it applies to.
 - **`Num.seed` is page-wide** (1.0.3). It reseeds the one `Num.random` every card shares (and
   `Create.noisePts`, `Create.sampling`, `distributeRandom` draw from it). Seed right before the call that
   must repeat, in the same synchronous block; never rely on the sequence surviving an `await` or a frame.
+  For a sequence nothing else can disturb, use `seeded` from `@/random.ts`.
 - **The space is not ready in the constructor** (1.0.3). A div container gets its canvas through a
   MutationObserver, so `space.size`, `space.center` and `innerBound` are zero until the `start(bound)`
   callback runs. Build size-dependent data in `start`, not before `play()`. `space.pointer` starts at

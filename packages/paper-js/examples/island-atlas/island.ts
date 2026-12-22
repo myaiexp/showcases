@@ -1,6 +1,7 @@
 // The island: a seeded, noisy coastline of about fifty points, its smoothed twin, and a river
 import paper from 'paper';
-import { placeName, rng, type Rand } from './seed.ts';
+import { seeded } from '@/random.ts';
+import { placeName, type Rand } from './seed.ts';
 
 export const SCENE_W = 640;
 export const SCENE_H = 520;
@@ -69,7 +70,7 @@ function river(coast: paper.Path, rand: Rand): paper.Path | null {
 }
 
 export function generateIsland(seed: number): Island {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const coarse = coastline(rand);
   const coast = coarse.clone({ insert: false });
   coast.smooth({ type: 'catmull-rom', factor: 0.5 });

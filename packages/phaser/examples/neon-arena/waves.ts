@@ -1,4 +1,6 @@
 // Wave composition by number and a seeded spawn plan (no Phaser, tested in node)
+import { seeded } from '@/random.ts';
+
 export type Kind = 'drifter' | 'splitter' | 'dasher' | 'turret';
 
 export interface Group {
@@ -19,18 +21,6 @@ export const COST: Record<Kind, number> = { drifter: 1, splitter: 3, dasher: 3, 
 
 export const MAX_TURRETS = 10;
 
-/** Small seeded generator (mulberry32): same seed, same sequence. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** Total cost of wave n (n >= 1); strictly grows with n. */
 export function budget(n: number): number {
   return 16 + 5 * n + Math.floor((n * n) / 4);
@@ -47,7 +37,7 @@ export function turretCount(n: number): number {
  * rest of the budget (after any turrets) is drifters, so the costs always add up to `budget(n)`.
  */
 export function waveSpec(n: number, seed: number): Group[] {
-  const rand = rng(seed * 7919 + n * 104729);
+  const rand = seeded(seed * 7919 + n * 104729);
   let left = budget(n);
   const turrets = turretCount(n);
   left -= turrets * COST.turret;
@@ -75,7 +65,7 @@ export function spread(n: number): number {
  * clusters at one portal; turrets take the ring slots in order, a quarter second apart.
  */
 export function spawnPlan(n: number, seed: number, portals: number): Spawn[] {
-  const rand = rng(seed * 31337 + n * 7);
+  const rand = seeded(seed * 31337 + n * 7);
   const plan: Spawn[] = [];
   const span = spread(n);
   const mobile: Kind[] = [];

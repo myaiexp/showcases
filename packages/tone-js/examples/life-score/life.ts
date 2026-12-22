@@ -1,4 +1,6 @@
 // Life Score logic (Tone-free): the Life step, column to notes, stamps, soups, velocity
+import { seeded } from '@/random.ts';
+
 export const COLS = 16;
 export const ROWS = 10;
 /** The bottom rows feed the bass. */
@@ -11,18 +13,6 @@ export const createBoard = (): Board => new Uint8Array(COLS * ROWS);
 export const cellAt = (r: number, c: number): number => r * COLS + c;
 export const population = (b: Board): number => b.reduce((n, v) => n + v, 0);
 export const sameBoard = (a: Board, b: Board): boolean => a.every((v, i) => v === b[i]);
-
-/** Seeded random in [0, 1): mulberry32. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** One generation. `born` marks the cells that were dead and are alive now. */
 export function step(board: Board, wrap: boolean): { board: Board; born: Board } {
@@ -101,7 +91,7 @@ export function stamp(board: Board, shape: readonly string[], r0: number, c0: nu
 
 /** A random soup of about `density` live cells. */
 export function soup(seed: number, density = 0.3): Board {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const b = createBoard();
   for (let i = 0; i < b.length; i++) b[i] = rand() < density ? 1 : 0;
   return b;

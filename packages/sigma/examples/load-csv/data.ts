@@ -1,16 +1,7 @@
 // Builds two inline CSV texts (nodes.csv and edges.csv) for a small ring-and-hub network
-const COLORS = ['#e22653', '#277da1', '#43aa8b', '#f9a03f'];
+import { seeded } from '@/random.ts';
 
-// mulberry32: seeded PRNG so the CSV text is identical on every load
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+const COLORS = ['#e22653', '#277da1', '#43aa8b', '#f9a03f'];
 
 export interface CsvFiles {
   nodesCSV: string;
@@ -18,7 +9,7 @@ export interface CsvFiles {
 }
 
 export function buildCsv(hubs = 4, spokes = 8): CsvFiles {
-  const rand = mulberry32(9);
+  const rand = seeded(9);
   const nodes = ['id,label,x,y,size,color'];
   const edges = ['source,target,weight'];
 

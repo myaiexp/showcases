@@ -1,18 +1,8 @@
 // Small seeded datasets shared by the Basic and Concepts examples
+export { seeded } from '@/random.ts';
+
 export interface Datum {
   [key: string]: string | number | boolean | null | undefined;
-}
-
-/** A tiny seeded generator (mulberry32), so every run draws the same first frame. */
-export function seeded(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 export const YEARS = ['1930', '1940', '1950', '1960', '1970', '1980', '1990', '2000', '2010', '2018'];

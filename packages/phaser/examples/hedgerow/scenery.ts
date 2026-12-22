@@ -1,7 +1,7 @@
 // Hedgerow's garden scenery: grass, the dirt path, the hedge with its gap, the vegetable patch, blooms and butterflies
 import * as Phaser from 'phaser';
 import { GARDEN, PLOTS, type Pt } from './garden.ts';
-import { rng } from './textures-world.ts';
+import { seeded } from '@/random.ts';
 
 export interface Scenery {
   patch: Phaser.GameObjects.Image;
@@ -13,7 +13,7 @@ function drawPath(scene: Phaser.Scene, path: Phaser.Curves.Path, pts: Pt[]): voi
     g.lineStyle(w, col, a);
     path.draw(g, 700);
   }
-  const r = rng(5);
+  const r = seeded(5);
   for (let i = 4; i < pts.length - 2; i += 3) {
     const p = pts[i]!;
     g.fillStyle(r() > 0.5 ? 0xa88150 : 0xe0c797, 0.8).fillCircle(p.x + (r() - 0.5) * 30, p.y + (r() - 0.5) * 30, 1.5 + r() * 2);
@@ -29,7 +29,7 @@ function hedges(scene: Phaser.Scene): void {
 }
 
 function blooms(scene: Phaser.Scene, pts: Pt[]): void {
-  const r = rng(3);
+  const r = seeded(3);
   const tints = [0xffffff, 0xffb3d1, 0xfff29a, 0xc9b8ff, 0xff9a7a];
   const keep = pts.filter((_, i) => i % 3 === 0);
   for (let n = 0; n < 260; n++) {

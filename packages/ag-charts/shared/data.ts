@@ -2,18 +2,9 @@
 //
 // Only number generators live here. Each example writes its own field names, categories and
 // record shape in its main.ts (or a data.ts beside it), since that is what it teaches.
+import { seeded } from '@/random.ts';
 
-/** A seeded random source in [0, 1) (mulberry32): the same seed gives the same numbers. */
-export function seeded(seed = 1): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { seeded };
 
 /** A random walk of `n` values from `start`, each step within ±`step`, never under `floor`. */
 export function walk(n: number, start: number, step: number, seed = 1, floor = 0): number[] {

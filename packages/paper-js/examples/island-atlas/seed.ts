@@ -1,18 +1,6 @@
-// Seeded random numbers and invented place names built from syllables
+// Invented place names built from syllables
 
 export type Rand = () => number;
-
-/** mulberry32: a small seeded generator, so one seed always draws the same island. */
-export function rng(seed: number): Rand {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const START = ['Ar', 'Bel', 'Cor', 'Dun', 'Esk', 'Fal', 'Gor', 'Hal', 'Ivar', 'Kar', 'Lun', 'Mar', 'Nor', 'Ost', 'Pel', 'Ros', 'Sav', 'Tor', 'Val', 'Wen'];
 const MIDDLE = ['a', 'e', 'o', 'an', 'el', 'or', 'i', 'en', 'ad', 'in'];

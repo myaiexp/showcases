@@ -1,18 +1,10 @@
 // Canvas painting: the paper ground (made once), the poured lines, handles and caption
+import { seeded } from '@/random.ts';
 import { SANS, SERIF } from '../../shared/fonts.ts';
 import type { PouredLine, Pt } from './pour.ts';
 import type { Piece } from './texts.ts';
 
 const PAPER = '#f2e9d6';
-
-function rng(seed: number): () => number {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** Warm paper with grain, fibres and a soft vignette, painted once per size. */
 export function makePaper(w: number, h: number, dpr: number): HTMLCanvasElement {
@@ -23,7 +15,7 @@ export function makePaper(w: number, h: number, dpr: number): HTMLCanvasElement 
   g.scale(dpr, dpr);
   g.fillStyle = PAPER;
   g.fillRect(0, 0, w, h);
-  const rand = rng(7);
+  const rand = seeded(7);
   const tile = document.createElement('canvas');
   tile.width = tile.height = 96;
   const tg = tile.getContext('2d')!;

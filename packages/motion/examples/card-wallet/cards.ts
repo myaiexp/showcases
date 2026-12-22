@@ -1,22 +1,12 @@
 // Card faces and backs drawn in code from each card's seed
+import { seeded } from '@/random.ts';
 import type { CardDef } from './data.ts';
-
-function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const f = (n: number): string => n.toFixed(1);
 
 /** Generated artwork in a 160 x 100 box: a two-hue gradient and one of three patterns, chosen by the seed. */
 export function cardArt(seed: number): string {
-  const r = rng(seed * 977 + 13);
+  const r = seeded(seed * 977 + 13);
   const hue = Math.floor(r() * 360);
   const hue2 = (hue + 40 + Math.floor(r() * 70)) % 360;
   const id = `cw-g${seed}`;

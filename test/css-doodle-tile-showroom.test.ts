@@ -1,5 +1,6 @@
 // The tile showroom's pure logic: code from state, tile counts, the floor plane and the glaze draw
 import { describe, expect, it } from 'vitest';
+import { seeded } from '../src/random.ts';
 import {
   GLAZES,
   LAYOUTS,
@@ -7,7 +8,6 @@ import {
   floorSize,
   horizonY,
   reglaze,
-  seeded,
   tileCount,
   type ShowroomState,
 } from '../packages/css-doodle/examples/tile-showroom/glaze.ts';

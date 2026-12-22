@@ -196,18 +196,6 @@ export function reglaze(glaze: Glaze, rand: () => number, families: 1 | 2 | 3 = 
   return `oklch(from ${base} calc(l + ${wobble}) c h)`;
 }
 
-/** A small seeded random generator (mulberry32), so a floor and its taps replay. */
-export function seeded(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /** The 3D plane for a stage: wide enough to fill the frame, and deep enough that its far edge sits above it. */
 export function floorSize(stageWidth: number, stageHeight: number): Floor {
   const width = Math.round(Math.max(stageWidth * 2.4, stageHeight * 2.6));

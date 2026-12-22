@@ -1,6 +1,6 @@
 // Starfall's textures, drawn in code: spark atlas, comet, rings, stars, turret
 import type * as Phaser from 'phaser';
-import { rng } from './storm.ts';
+import { seeded } from '@/random.ts';
 
 /** Colours of the four spark frames (s0..s3). */
 export const SPARK_COLORS = ['#ff6a5c', '#ffc24a', '#ff4fb0', '#9b7bff'];
@@ -87,7 +87,7 @@ export function makeTextures(scene: Phaser.Scene): void {
   // Two star tiles for the parallax backdrop; a clear 2 px border keeps tile edges from drawing lines.
   const star = (key: string, count: number, size: number, seed: number): void => {
     canvasTexture(scene, key, 256, 256, (c) => {
-      const r = rng(seed);
+      const r = seeded(seed);
       for (let i = 0; i < count; i++) {
         const x = 4 + r() * 248;
         const y = 4 + r() * 248;

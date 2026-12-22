@@ -1,4 +1,5 @@
 // Cave generation: seeded automata, a carved hop route, then crystals, lamps and bats
+import { seeded } from '@/random.ts';
 import {
   AIR,
   LEDGE,
@@ -32,17 +33,6 @@ export interface Cave {
   bats: Cell[];
   /** The cheapest route from the start to the lift. */
   path: Step[];
-}
-
-export function mulberry32(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 const cheb = (a: Cell, b: Cell): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -194,7 +184,7 @@ function addLedges(g: Grid, keep: Uint8Array, graph: Graph, start: number, lift:
 }
 
 function build(seed: number, w: number, h: number, nBats: number): Cave | null {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const { cells, keep, plats } = carve(w, h, rand);
   const grid: Grid = { w, h, cells };
   const first = plats[0]!;

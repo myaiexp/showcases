@@ -1,5 +1,6 @@
 // The gallery plan: floor, walls, plinths, artworks and three layouts that scale to any aspect
 import { Group, Polygon, Pt } from 'pts';
+import { seeded } from '@/random.ts';
 
 export interface Rect {
   x: number;
@@ -36,17 +37,6 @@ export interface Scene {
 
 export const LAYOUTS = 3;
 const ROUND_SIDES = 16;
-
-/** A tiny seeded generator, so layouts repeat without touching the page-wide Num.seed. */
-function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return (((t ^ (t >>> 14)) >>> 0) / 4294967296);
-  };
-}
 
 /** Layout geometry is written for a landscape box (a long, b short); a portrait room is transposed. */
 interface Draft {
@@ -120,7 +110,7 @@ export function buildScene(index: number, rect: Rect, seed = 1): Scene {
   const a = Math.max(rect.w, rect.h);
   const b = Math.min(rect.w, rect.h);
   const t = Math.max(6, Math.min(14, b * 0.03));
-  const d = draft(((index % LAYOUTS) + LAYOUTS) % LAYOUTS, a, b, t, rng(seed * 31 + index));
+  const d = draft(((index % LAYOUTS) + LAYOUTS) % LAYOUTS, a, b, t, seeded(seed * 31 + index));
 
   // Draft coordinates are (long, short); a portrait room swaps them.
   const at = (x: number, y: number): Pt => (portrait ? new Pt(rect.x + y, rect.y + x) : new Pt(rect.x + x, rect.y + y));

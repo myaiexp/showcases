@@ -1,4 +1,5 @@
-// A small seeded random generator and the shuffled bag the board refills from
+// The puzzle's seeded dice and the shuffled bag the board refills from
+import { seeded } from '@/random.ts';
 
 export interface Rng {
   /** A float in [0, 1). */
@@ -7,16 +8,8 @@ export interface Rng {
   int(n: number): number;
 }
 
-/** mulberry32: tiny, fast and good enough for a puzzle's dice. */
 export function makeRng(seed: number): Rng {
-  let s = seed >>> 0;
-  const next = (): number => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  const next = seeded(seed);
   return { next, int: (n) => Math.floor(next() * n) };
 }
 

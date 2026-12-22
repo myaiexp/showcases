@@ -2,6 +2,8 @@
 import { NVImage } from '@niivue/niivue';
 import mni152Url from '../docs/repo/mni152.nii.gz?url';
 
+export { seeded } from '@/random.ts';
+
 /**
  * The MNI152 T1 template the docs load in every snippet, served by the app (nothing leaves the site).
  * NiiVue picks the format from the url's ending, and the build hashes the file to
@@ -56,18 +58,6 @@ export function niftiBytes(
   // The writer types its datatype as an enum the package does not export at run time.
   const out = NVImage.createNiftiArray(dims, pixDims, affine, datatype as never, bytes);
   return new Uint8Array(out);
-}
-
-/** A small seeded random generator (mulberry32), so generated data looks the same on every visit. */
-export function seeded(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 let mni: Promise<NVImage> | null = null;

@@ -1,8 +1,11 @@
 // Gaussian splatting chapter: splat clouds made in code, containers and a scene
 import * as pc from 'playcanvas';
 import type { MountContext } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createOrbit, type Orbit } from './orbit.ts';
 import { createStage, type Stage, type StageOptions } from './stage.ts';
+
+export { seeded as rng };
 
 /** Splat attributes in plain arrays: what the default GSplatFormat stores per splat. */
 export interface SplatCloud {
@@ -15,18 +18,6 @@ export interface SplatCloud {
   scales: Float32Array;
   /** xyzw quaternion per splat. */
   rotations: Float32Array;
-}
-
-/** A small seeded random generator (mulberry32), so a cloud looks the same on every mount. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /** Approximate normal deviate from the random generator. */
@@ -50,7 +41,7 @@ export function emptyCloud(count: number): SplatCloud {
 /** A (2,3) torus knot with a fuzzy tube; the hue follows the curve. */
 export function knotCloud(count: number, seed = 7, size = 0.045): SplatCloud {
   const cloud = emptyCloud(count);
-  const r = rng(seed);
+  const r = seeded(seed);
   for (let i = 0; i < count; i++) {
     const t = (i / count) * Math.PI * 2;
     const ring = 2 + Math.cos(3 * t);
@@ -67,7 +58,7 @@ export function knotCloud(count: number, seed = 7, size = 0.045): SplatCloud {
 /** A spiral galaxy disc: bright core, two arms, flat round splats. */
 export function galaxyCloud(count: number, seed = 3, radius = 3): SplatCloud {
   const cloud = emptyCloud(count);
-  const r = rng(seed);
+  const r = seeded(seed);
   for (let i = 0; i < count; i++) {
     const d = Math.pow(r(), 0.7);
     const arm = (i % 2) * Math.PI;
@@ -84,7 +75,7 @@ export function galaxyCloud(count: number, seed = 3, radius = 3): SplatCloud {
 /** Flat discs on a sphere, each turned to face outwards (position, scale and rotation all used). */
 export function discShellCloud(count: number, radius = 1.4, seed = 5): SplatCloud {
   const cloud = emptyCloud(count);
-  const r = rng(seed);
+  const r = seeded(seed);
   const q = new pc.Quat();
   const axis = new pc.Vec3();
   const normal = new pc.Vec3();
@@ -108,7 +99,7 @@ export function discShellCloud(count: number, radius = 1.4, seed = 5): SplatClou
 /** A hollow box surface of round splats: easy to read when clipped, shaded or picked. */
 export function boxCloud(count: number, half = 1, seed = 11, size = 0.05): SplatCloud {
   const cloud = emptyCloud(count);
-  const r = rng(seed);
+  const r = seeded(seed);
   for (let i = 0; i < count; i++) {
     const face = Math.floor(r() * 6);
     const u = (r() * 2 - 1) * half;

@@ -1,5 +1,6 @@
 // Life Score logic: the Life step, the column to notes mapping, velocity, the spark
 import { describe, expect, it } from 'vitest';
+import { seeded } from '../src/random.ts';
 import { CARD, MIDI, bassMidiOfRow, midiOfRow } from '../packages/tone-js/examples/life-score/data.ts';
 import {
   advance,
@@ -15,7 +16,6 @@ import {
   COLS,
   createBoard,
   population,
-  rng,
   ROWS,
   soup,
   stamp,
@@ -116,7 +116,7 @@ describe('velocity', () => {
 
 describe('the bar line and the spark', () => {
   it('advances once per bar however many callbacks ask', () => {
-    const g = createGame(from([[4, 5], [4, 6], [4, 7]]), rng(1));
+    const g = createGame(from([[4, 5], [4, 6], [4, 7]]), seeded(1));
     ensureBar(g, 1);
     ensureBar(g, 1);
     expect(cells(g.board)).toBe('3,6 4,6 5,6');
@@ -125,7 +125,7 @@ describe('the bar line and the spark', () => {
   });
 
   it('seeds a spark when the board is empty for a couple of bars', () => {
-    const g = createGame(createBoard(), rng(7));
+    const g = createGame(createBoard(), seeded(7));
     advance(g);
     expect(population(g.board)).toBe(0);
     expect(advance(g)).not.toBeNull();
@@ -135,18 +135,18 @@ describe('the bar line and the spark', () => {
   });
 
   it('seeds a spark when the board freezes into still lifes or blinkers', () => {
-    const g = createGame(from([[2, 2], [2, 3], [3, 2], [3, 3]]), rng(3), false);
+    const g = createGame(from([[2, 2], [2, 3], [3, 2], [3, 3]]), seeded(3), false);
     let sparked = 0;
     for (let i = 0; i < STILL_BARS; i++) if (advance(g)) sparked++;
     expect(sparked).toBe(1);
-    const b = createGame(from([[4, 5], [4, 6], [4, 7]]), rng(3), false);
+    const b = createGame(from([[4, 5], [4, 6], [4, 7]]), seeded(3), false);
     let n = 0;
     for (let i = 0; i < STILL_BARS + 1; i++) if (advance(b)) n++;
     expect(n).toBe(1);
   });
 
   it('records which bar sparked, and a touch resets the count', () => {
-    const g = createGame(createBoard(), rng(5));
+    const g = createGame(createBoard(), seeded(5));
     ensureBar(g, 3);
     expect(g.sparked?.bar).toBe(2);
     touched(g);
@@ -154,14 +154,14 @@ describe('the bar line and the spark', () => {
   });
 
   it('a busy board is left alone', () => {
-    const g = createGame(soup(CARD.seed, CARD.density), rng(9));
+    const g = createGame(soup(CARD.seed, CARD.density), seeded(9));
     let sparks = 0;
     for (let i = 0; i < 6; i++) if (advance(g)) sparks++;
     expect(sparks).toBe(0);
   });
 
   it('the card soup has a living, changing board across its six bars', () => {
-    const g = createGame(soup(CARD.seed, CARD.density), rng(9));
+    const g = createGame(soup(CARD.seed, CARD.density), seeded(9));
     for (let bar = 0; bar < 6; bar++) {
       expect(population(g.board)).toBeGreaterThan(8);
       expect(columnNotes(g.board, 0).rows.length + columnNotes(g.board, 5).rows.length).toBeGreaterThan(0);

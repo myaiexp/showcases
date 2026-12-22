@@ -1,4 +1,5 @@
 // Photo art drawn from a seed: a graded sky, a sun or moon, layered ridges and water, as inline SVG
+import { seeded } from '@/random.ts';
 import type { Mood, Photo, Scene } from './data.ts';
 
 interface Palette {
@@ -15,18 +16,6 @@ const PALETTES: Record<Mood, Palette> = {
   night: { sky: ['#050a1c', '#12234a', '#2b4a7a'], sun: '#f4f1de', far: '#2b4468', near: '#060b16' },
   mist: { sky: ['#8aa0ac', '#b8c6cc', '#e7eceb'], sun: '#ffffff', far: '#a9b9bf', near: '#3c5058' },
 };
-
-/** Deterministic random numbers in [0, 1) from a seed. */
-function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const channels = (hex: string): number[] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
@@ -66,7 +55,7 @@ export function artHtml(p: Photo): string {
   const hit = cache.get(p.n);
   if (hit) return hit;
   const pal = PALETTES[p.mood];
-  const r = rng(p.seed);
+  const r = seeded(p.seed);
   const vw = Math.round(p.aspect * 100);
   const horizon = HORIZON[p.scene];
   const water = p.scene === 'sea' || p.scene === 'lake';

@@ -1,4 +1,4 @@
-// Race Replay: small geometry helpers (smooth splines through points, a seeded random) shared by the map files
+// Race Replay: small geometry helpers (smooth splines through points) shared by the map files
 export type Pt = [number, number];
 
 /** Bezier control points of the Catmull-Rom segment p1 -> p2 (tension 1/6). */
@@ -54,18 +54,6 @@ export function nearest(p: Pt, line: Pt[]): number {
   let best = Infinity;
   for (const q of line) best = Math.min(best, Math.hypot(p[0] - q[0], p[1] - q[1]));
   return best;
-}
-
-/** A small seeded generator, so the map is the same on every mount. */
-export function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 const NS = 'http://www.w3.org/2000/svg';

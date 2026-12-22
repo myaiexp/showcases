@@ -1,9 +1,10 @@
 // The game: pieces cut from the picture, drag with a tool, snap home, lock, win
 import paper from 'paper';
+import { seeded } from '@/random.ts';
 import { buildArt, SCENE_H, SCENE_W, type Art } from './art.ts';
 import { paintBoard } from './board.ts';
 import { planLayout, type Plan } from './layout.ts';
-import { makeCut, rng } from './cut.ts';
+import { makeCut } from './cut.ts';
 
 export interface Piece {
   group: paper.Group;
@@ -148,7 +149,7 @@ export function createGame(scope: paper.PaperScope, opts: Options): Game {
 
   function scatter(animate: boolean): void {
     const loose = pieces.filter((p) => !p.locked && p !== grab?.piece);
-    const spots = plan!.slots(loose.length, rng(++cutSeed));
+    const spots = plan!.slots(loose.length, seeded(++cutSeed));
     loose.forEach((p, i) => {
       p.tween?.stop();
       const to = inside(p, spots[i]!);

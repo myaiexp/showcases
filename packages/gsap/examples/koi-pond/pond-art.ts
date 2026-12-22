@@ -1,6 +1,7 @@
 // The static pond: moss ground, a depth gradient (dark teal centre, light shallows), pebbles and a rim of stones
+import { seeded } from '@/random.ts';
 import type { Pond } from './geometry.ts';
-import { rng, sv } from './svg.ts';
+import { sv } from './svg.ts';
 
 let uid = 0;
 
@@ -76,7 +77,7 @@ export function createFloor(parent: HTMLElement): Floor {
     svg,
     paint(p) {
       svg.setAttribute('viewBox', `0 0 ${p.w} ${p.h}`);
-      const rand = rng(7);
+      const rand = seeded(7);
       const k = Math.max(0.5, p.u / 140);
       let moss = '';
       for (let i = 0; i < 46; i++) {

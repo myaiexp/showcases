@@ -3,18 +3,9 @@
 // Real embeddings come from a model; these stand in for its 2D projection. Each topic is a
 // blob (or a ring, or a curve) in the plane, and every point gets a sentence built from its
 // topic's words, so text-based cluster labels have something to find.
+import { seeded } from '@/random.ts';
 
-/** Mulberry32: a small seeded generator, so every mount draws the same points. */
-export function rng(seed = 1): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { seeded as rng };
 
 /** A standard normal sample (Box–Muller). */
 export function gauss(r: () => number): number {
@@ -88,7 +79,7 @@ export function topicPoints(opts: PointsOptions = {}): Points {
   const count = opts.count ?? 20000;
   const k = Math.min(opts.topics ?? 6, TOPICS.length);
   const seed = opts.seed ?? 7;
-  const r = rng(seed);
+  const r = seeded(seed);
   const cs = centres(k, r, 6);
   const weights = Array.from({ length: k }, () => 0.5 + r());
   const total = weights.reduce((s, w) => s + w, 0);
@@ -119,7 +110,7 @@ export function topicPoints(opts: PointsOptions = {}): Points {
     category,
     names,
     centres: cs,
-    text: (i) => sentence(rng(seed * 100003 + i), TOPICS[category[i]!]!),
+    text: (i) => sentence(seeded(seed * 100003 + i), TOPICS[category[i]!]!),
   };
 }
 

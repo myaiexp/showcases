@@ -1,21 +1,12 @@
 // Seeded clustered graph: each node carries community, score, and pre-baked color and size
 import Graph from 'graphology';
+import { seeded } from '@/random.ts';
 
 export const COMMUNITIES = ['science', 'art', 'tech', 'sport', 'music'] as const;
 export const PALETTE = ['#2a9d8f', '#e22653', '#277da1', '#f4a261', '#8e5ea2'];
 
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function buildGraph(perCommunity: number): Graph {
-  const rand = mulberry32(7);
+  const rand = seeded(7);
   const graph = new Graph();
   COMMUNITIES.forEach((community, c) => {
     const angle = (c / COMMUNITIES.length) * Math.PI * 2;

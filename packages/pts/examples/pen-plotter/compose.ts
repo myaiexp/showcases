@@ -1,5 +1,6 @@
 // Composition: sheet layout, a seeded set of overlapping primitives, and their faces from Path.divide
 import { Create, Group, Path, Polygon, Pt, Rectangle } from 'pts';
+import { seeded } from '@/random.ts';
 
 export interface Rect {
   x: number;
@@ -39,15 +40,9 @@ export function layoutFor(w: number, h: number, preview: boolean): Layout {
   return { w, h, sheet, art, block, compact: sheet.w < 480 };
 }
 
-/** A small seeded generator, so a poster repeats without touching the page-wide Num.seed. */
+/** The poster's own random numbers, so it repeats without touching the page-wide Num.seed. */
 export function rng(seed: number): () => number {
-  let a = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  return seeded((seed * 2654435761) >>> 0 || 1);
 }
 
 /** How many primitives suit an area: enough overlaps to make faces, few enough to hatch cheaply. */

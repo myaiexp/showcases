@@ -1,4 +1,5 @@
 // A seeded perfect maze and its canvas drawing, the robot's world
+import { seeded } from '@/random.ts';
 
 /** Open sides of a cell, as bits. */
 export const N = 1;
@@ -19,14 +20,7 @@ export interface Maze {
 
 /** Depth-first carving from the top-left corner: every cell reachable by one path. */
 export function makeMaze(cols: number, rows: number, seed: number): Maze {
-  let s = seed >>> 0;
-  const rand = () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  const rand = seeded(seed);
   const open = new Array<number>(cols * rows).fill(0);
   const seen = new Set<number>([0]);
   const stack = [0];
