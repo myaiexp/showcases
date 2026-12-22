@@ -2,9 +2,9 @@
 import { type Cartesian3, type Color, Material, type Polyline, PolylineCollection, type Scene } from 'cesium';
 
 export interface Lines {
-  /** Adds a polyline; `arrow` puts a PolylineArrow head on its end. */
   /** Removes every line added so far. */
   clear(): void;
+  /** Adds a polyline; `arrow` puts a PolylineArrow head on its end. */
   add(positions: Cartesian3[], color: Color, width?: number, arrow?: boolean): Polyline;
 }
 

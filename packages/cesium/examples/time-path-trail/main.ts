@@ -1,4 +1,4 @@
-// PathGraphics leadTime and trailTime: how much of an orbit is drawn behind
+// PathGraphics leadTime and trailTime: how much of an orbit is drawn ahead of and behind the satellite
 import { Cartesian3, CesiumWidget, ClockRange, Color, ConstantProperty, JulianDate, PolylineGlowMaterialProperty, SampledPositionProperty } from 'cesium';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';

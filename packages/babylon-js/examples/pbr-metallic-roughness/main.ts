@@ -43,7 +43,6 @@ const mount: Mount = (el, ctx) => {
     controls.color('Albedo', '#f2a640', (hex) => {
       for (const m of materials) m.albedoColor = Color3.FromHexString(hex);
     });
-    // Override the grid with one metallic / roughness value on every sphere, or restore the grid.
     controls.slider('Metallic (all)', 0, 1, 0.01, 0.5, (v) => materials.forEach((m) => (m.metallic = v)));
     controls.slider('Roughness (all)', 0, 1, 0.01, 0.5, (v) => materials.forEach((m) => (m.roughness = v)));
     stage.run();

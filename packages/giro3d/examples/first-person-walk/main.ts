@@ -7,7 +7,6 @@ import { createStage } from '../../shared/stage.ts';
 import { CRS, heightAt } from '../../shared/terrain.ts';
 import { addValleyMap } from '../../shared/b-valley.ts';
 
-/** FirstPersonControls has no dispose of its own: this one only switches itself off, for stage.own. */
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Click the view, drag to look around, arrow keys to walk' });
   const instance = stage.own(new Instance({ target: stage.root, crs: CRS, backgroundColor: '#9fb8cc' }));

@@ -10,7 +10,6 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { CRS, heightAt } from '../../shared/terrain.ts';
 
-/** FirstPersonControls has no dispose of its own: this one only switches itself off, for stage.own. */
 /** A 2:1 picture of the valley's skyline as seen from its floor, 360° round, with compass marks. */
 function paintPanorama(width: number): HTMLCanvasElement {
   const c = document.createElement('canvas');

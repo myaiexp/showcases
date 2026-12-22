@@ -5,10 +5,10 @@ import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
 import { slider } from '../../shared/controls.ts';
 
-/** The members Cesium reads from any ImageryProvider; requestImage returns a canvas. */
 /** The typings model ImageryProvider as a class, so a hand-written provider needs this one cast. */
 const asProvider = (p: MandelbrotProvider): ImageryProvider => p as unknown as ImageryProvider;
 
+/** The members Cesium reads from any ImageryProvider; requestImage returns a canvas. */
 class MandelbrotProvider {
   readonly tilingScheme = new GeographicTilingScheme();
   readonly rectangle = Rectangle.fromDegrees(-180, -90, 180, 90);
