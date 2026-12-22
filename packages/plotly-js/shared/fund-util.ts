@@ -1,7 +1,7 @@
 // Helpers for the Fundamentals examples: GUI-style relayout, canvas-drawn images, seeded scatter
 import Plotly from 'plotly.js';
 import type { PlotlyHTMLElement } from 'plotly.js';
-import { rng } from './stat-data.ts';
+import { seeded } from '@/random.ts';
 
 /**
  * Plotly._guiRelayout: relayout as the mode bar and the mouse do it. It records the old
@@ -40,7 +40,7 @@ export function badge(label: string, hue: number, size = 160): string {
 
 /** n seeded points uniform in [lo, hi] on both axes: the docs' Math.random()*(hi-lo)+lo clouds. */
 export function cloud(seed: number, n: number, lo: number, hi: number): { x: number[]; y: number[] } {
-  const r = rng(seed);
+  const r = seeded(seed);
   return {
     x: Array.from({ length: n }, () => r() * (hi - lo) + lo),
     y: Array.from({ length: n }, () => r() * (hi - lo) + lo),

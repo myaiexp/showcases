@@ -1,8 +1,8 @@
 // FAQ: tooltip.mark.content / dimension.content key and value callbacks on a radar
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const KEYS = ['Customer satisfaction', 'Delivery speed', 'Product range', 'Price level', 'After-sales service', 'Brand awareness'];
 

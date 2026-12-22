@@ -1,8 +1,8 @@
 // Heatmap palettes: the linear color scale's range
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { seeded } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const rand = seeded(3);

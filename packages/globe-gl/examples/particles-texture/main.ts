@@ -2,7 +2,8 @@
 import { CanvasTexture } from 'three';
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
-import { near, rng } from '../../shared/places.ts';
+import { seeded } from '@/random.ts';
+import { near } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -36,7 +37,7 @@ const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'One set of glowing dots and one of stars, both drawn on a canvas. A texture replaces particlesColor.' });
   const dark = await texture('dark');
 
-  const rand = rng(41);
+  const rand = seeded(41);
   const glow = sprite('glow', '#ffb347');
   const star = sprite('star', '#ffe27a');
   const sets = [

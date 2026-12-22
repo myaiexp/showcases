@@ -1,13 +1,13 @@
 // Discrete legend with more items than fit: autoPage, maxRow and the pager styles
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, slider, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const NAMES = Array.from({ length: 24 }, (_, i) => `Product ${String.fromCharCode(65 + (i % 26))}${i + 1}`);
 
 const build = (pagerType: string, maxRow: number, autoPage: boolean, current = 1): ISpec => {
-  const r = rng(5);
+  const r = seededLcg(5);
   return {
     type: 'bar',
     data: [{ id: 'items', values: NAMES.map((name) => ({ name, value: Math.round(10 + r() * 80) })) }],

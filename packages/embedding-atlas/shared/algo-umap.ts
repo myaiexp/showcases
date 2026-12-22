@@ -1,7 +1,8 @@
 // Helpers for UMAP and NNDescent examples: pacing, panels, overlays
 import type { UMAP } from 'embedding-atlas';
+import { seeded } from '@/random.ts';
 import { createScatter, type Scatter } from './canvas2d.ts';
-import { gauss, rng } from './data.ts';
+import { gauss } from './data.ts';
 import type { Stage } from './stage.ts';
 import type { Vectors } from './vectors.ts';
 
@@ -109,7 +110,7 @@ export function ring(plot: Scatter, x: number, y: number, r = 7, color = '#fff')
 
 /** Scales every row by a random magnitude (log-normal), so direction and length disagree. */
 export function withMagnitudes(v: Vectors, seed = 9, sigma = 0.9): Vectors {
-  const r = rng(seed);
+  const r = seeded(seed);
   const data = new Float32Array(v.data);
   for (let i = 0; i < v.count; i++) {
     const s = Math.exp(gauss(r) * sigma);

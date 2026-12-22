@@ -1,6 +1,6 @@
 // Seeded flow data shared by the Sankey examples: a household budget as nodes and links
+import { seededLcg } from '@/random.ts';
 import type { ISpec } from './chart.ts';
-import { rng } from './components-data.ts';
 
 export interface Link {
   source: string;
@@ -29,7 +29,7 @@ export const COLORS: Record<string, string> = {
 
 /** The budget links; the seed changes the amounts, the topology stays. */
 export function budgetLinks(seed = 4): Link[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const v = (base: number): number => Math.round(base * (0.7 + r() * 0.6));
   const links: [string, string, number][] = [
     ['Salary', 'Income', 3200],
@@ -55,7 +55,7 @@ export function budgetFlat(seed = 4, extraNodes: string[] = []): unknown[] {
 
 /** Nested sankey data: a tree whose levels become the columns. Names are unique, they key the nodes. */
 export function budgetNested(seed = 4): unknown[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const v = (base: number): number => Math.round(base * (0.7 + r() * 0.6));
   const leaf = (name: string, base: number): { name: string; value: number } => ({ name, value: v(base) });
   return [
@@ -76,7 +76,7 @@ export const asSpec = (spec: object): ISpec => spec as ISpec;
 
 /** Search phrases related to one keyword: `sim` is the relatedness (distance from the centre), `pv` the popularity. */
 export function relatedWords(seed = 3): { word: string; pv: number; sim: number }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const words = ['espresso machine', 'coffee grinder', 'french press', 'pour over', 'cold brew', 'moka pot', 'coffee beans', 'latte art', 'milk frother', 'drip coffee maker', 'decaf', 'arabica', 'robusta', 'coffee filter', 'cappuccino', 'aeropress', 'barista', 'roast levels', 'coffee scale', 'kettle', 'single origin', 'tamper', 'cortado', 'iced coffee', 'macchiato', 'descaler', 'burr grinder', 'coffee subscription', 'instant coffee', 'cezve'];
   return words.map((word, i) => ({
     word,
@@ -87,7 +87,7 @@ export function relatedWords(seed = 3): { word: string; pv: number; sim: number 
 
 /** Region by segment sales for the mosaic examples. */
 export function mosaicRows(seed = 2): { region: string; segment: string; sales: number }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const regions = ['North', 'South', 'East', 'West'];
   const segments = ['Consumer', 'Corporate', 'Home office'];
   return regions.flatMap((region, i) => segments.map((segment) => ({ region, segment, sales: Math.round((120 + i * 70) * (0.5 + r())) })));

@@ -1,14 +1,14 @@
 // A stacked area chart with zField: each country is a ribbon at its own depth
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
 import { INIT_3D, center3d, orbit, register3d, PREVIEW_Z_SIZE } from '../../shared/chart3d.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const TYPES = ['Nail polish', 'Eyebrow pencil', 'Rouge', 'Lipstick', 'Eyeshadows', 'Eyeliner'];
 const COUNTRIES = ['Africa', 'EU', 'China', 'USA'];
 const rows = (seed: number): { type: string; country: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return TYPES.flatMap((type) => COUNTRIES.map((country) => ({ type, country, value: Math.round(3000 + r() * 12000) })));
 };
 

@@ -3,11 +3,11 @@ import { barY, defineChart, mountChart } from '@tanstack/charts';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox, slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(77);
+const random = seeded(77);
 const rows = Array.from({ length: 36 }, (_, i) => ({ day: `Day ${i + 1}`, value: Math.round(20 + random() * 60) }));
 
 const mount: Mount = (el, ctx) => {

@@ -1,12 +1,13 @@
 // Twelve arcs sharing a centre: angle from a band scale, radius from a sqrt scale
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(3);
+  const rand = seeded(3);
   const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'].map((m, i) => ({ m: m + i, label: m, v: Math.round(20 + rand() * 80) }));
 
   const spec: Spec = {

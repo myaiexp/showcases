@@ -3,12 +3,12 @@ import { sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
 import { select } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { paint, seeded } from '../../shared/images.ts';
+import { paint, seededXorshift } from '../../shared/images.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => {
     const tiny = paint('tiny-4', 4, 4, (g) => {
-      const rnd = seeded(11);
+      const rnd = seededXorshift(11);
       for (let y = 0; y < 4; y++)
         for (let x = 0; x < 4; x++) {
           g.fillStyle = `hsl(${Math.floor(rnd() * 360)}, 70%, 55%)`;

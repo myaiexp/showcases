@@ -1,8 +1,8 @@
 // toolbox custom tools (names starting with my) and a dataView built by optionToContent / contentToOption
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded } from '../../shared/interaction-data.ts';
 
 const TEAMS = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'];
 const rand = seeded(51);

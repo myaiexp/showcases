@@ -1,5 +1,5 @@
 // A made-up source tree as flat path rows and parent-id rows
-import { rng } from './random.ts';
+import { seeded } from '@/random.ts';
 
 export interface FileRow {
   name: string;
@@ -22,7 +22,7 @@ const layout: Record<string, Record<string, number>> = {
 
 /** Leaf rows named `app.<group>.<file>`, with sizes jittered by a seed. */
 export function sourceFiles(seed = 3): FileRow[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   return Object.entries(layout).flatMap(([group, files]) =>
     Object.entries(files).map(([file, size]) => ({ name: `app.${group}.${file}`, size: Math.round(size * (0.7 + random() * 0.6) * 10) })),
   );
@@ -41,7 +41,7 @@ export function sourceNodes(seed = 3): NodeRow[] {
 
 /** Two levels deeper: every file gets two or three functions. */
 export function deepFiles(seed = 9): FileRow[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   return sourceFiles(seed).flatMap((f) => {
     const parts = 2 + Math.floor(random() * 2);
     const cuts = Array.from({ length: parts }, () => 0.3 + random());

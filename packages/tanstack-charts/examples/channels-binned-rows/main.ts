@@ -3,11 +3,12 @@ import { binX, defineChart, mountChart, rect } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const next = normal(rng(17), 120, 25);
+const next = normal(seeded(17), 120, 25);
 const observations = Array.from({ length: 400 }, (_, i) => ({ id: `o${i}`, latency: Math.max(10, next()) }));
 
 const mount: Mount = (el, ctx) => {

@@ -1,9 +1,9 @@
 // scene.camera: eye, center and up decide the view; the docs' five viewpoints
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select, toggle } from '../../shared/controls.ts';
 import { randoms } from '../../shared/fund-util.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 // Each view is one scene in the docs; here one scene moves between them.
@@ -19,7 +19,7 @@ const NAMES = Object.keys(VIEWS) as View[];
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(34);
+  const r = seeded(34);
   await Plotly.newPlot(
     stage.div,
     [{ type: 'scatter3d', mode: 'markers', opacity: 0.6, marker: { size: 4, color: '#a78bfa' }, x: randoms(r, 20, 4), y: randoms(r, 20, 3), z: randoms(r, 20, 5) }],

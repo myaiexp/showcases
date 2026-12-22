@@ -5,10 +5,11 @@ import { focusNearestX } from '@tanstack/charts/focus';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rows = walk(rng(14), 3000, 0, 1).map((v, i) => ({ id: `r${i}`, i, v }));
+const rows = walk(seeded(14), 3000, 0, 1).map((v, i) => ({ id: `r${i}`, i, v }));
 type Row = (typeof rows)[number];
 
 const mount: Mount = (el, ctx) => {

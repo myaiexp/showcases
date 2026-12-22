@@ -10,11 +10,11 @@ import {
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { CYAN, marker, ring } from '../../shared/draw.ts';
 import { courtyard } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
 import { wander } from '../../shared/q-props.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -37,7 +37,7 @@ const mount: Mount = (el, ctx) => {
     new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd23d }), MAX),
   );
   const matrix = new THREE.Matrix4();
-  const rand = mulberry32(12);
+  const rand = seeded(12);
   const mouse: Vec3 = [-5, 0, 5];
   const nearest = createFindNearestPolyResult();
 

@@ -1,8 +1,8 @@
 // Seeded request-trace data for the sequence chart examples: services as rows, events as dots on time
 import VChart from '@visactor/vchart';
 import { registerSequenceChart } from '@visactor/vchart-extension';
+import { seededLcg } from '@/random.ts';
 import type { ISpec } from './chart.ts';
-import { rng } from './components-data.ts';
 
 // Since VChart 2.2 the sequence chart (and its dot and link series) live in the extension package.
 registerSequenceChart({ VChart });
@@ -29,7 +29,7 @@ export interface Link {
 
 /** One row per service; each has 3 to 5 events between 09:00 and 10:00. Links join events of neighbouring services. */
 export function trace(seed = 6): { rows: Row[]; links: Link[] } {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const types = ['request', 'response', 'retry', 'error'];
   const rows: Row[] = SERVICES.map((service, si) => {
     const n = 3 + Math.floor(r() * 3);
@@ -65,7 +65,7 @@ export function fit(data: { rows: Row[]; links: Link[] }, preview: boolean, n = 
 
 /** Counts per five-minute bucket for the bar series: { start_time, end_time, value }. */
 export function buckets(seed = 1, scale = 10): { start_time: number; end_time: number; value: number }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: 12 }, (_, i) => ({
     start_time: T0 + i * 5 * MINUTE,
     end_time: T0 + (i + 1) * 5 * MINUTE,

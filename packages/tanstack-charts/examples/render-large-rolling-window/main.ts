@@ -2,8 +2,9 @@
 import { defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 interface Row {
@@ -17,7 +18,7 @@ const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Rows leave on the left and enter on the right; points that stay keep their identity.' });
   if (stage.preview) stage.height -= 34;
   const readout = stage.preview ? null : stage.readout();
-  const noise = normal(rng(19));
+  const noise = normal(seeded(19));
   const history: Row[] = [];
   let level = 50;
   let running = true;

@@ -1,6 +1,7 @@
 // Layer-chapter demos: ghost tours, a DOM legend panel, sample rows with category fields
 import type { Scene } from '@antv/l7';
-import { type City, cities, gauss, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { type City, cities, gauss } from './data.ts';
 import type { Ghost } from './ghost.ts';
 import type { Stage } from './stage.ts';
 
@@ -21,7 +22,7 @@ const TYPES = ['a', 'b', 'c'] as const;
 
 /** n rows scattered around the given cities (spread in degrees), with the fields the docs' snippets use. */
 export function rows(n: number, opts: { seed?: number; spread?: number; around?: readonly City[] } = {}): Row[] {
-  const r = rng(opts.seed ?? 5);
+  const r = seeded(opts.seed ?? 5);
   const around = opts.around ?? cities;
   const spread = opts.spread ?? 2;
   return Array.from({ length: n }, (_, i) => {
@@ -40,7 +41,7 @@ export function rows(n: number, opts: { seed?: number; spread?: number; around?:
 
 /** A cols x rows lattice around `center`, `step` degrees apart, with the same fields as rows(). */
 export function grid(cols: number, nrows: number, center: [number, number] = [10, 46], step = 4, seed = 2): Row[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   const out: Row[] = [];
   for (let y = 0; y < nrows; y++) {
     for (let x = 0; x < cols; x++) {

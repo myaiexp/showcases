@@ -1,4 +1,6 @@
 // The rock pool's scenery: geometry, the pool outline, rim rocks, floor pebbles and cheap caustics
+import { seededLcg } from '@/random.ts';
+
 export interface Geo {
   cx: number;
   cy: number;
@@ -43,15 +45,6 @@ export function tracePool(ctx: CanvasRenderingContext2D, g: Geo, k = 1): void {
   ctx.closePath();
 }
 
-/** A small seeded random stream, so scenery is the same every time. */
-function seeded(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
 export interface Rock {
   a: number;
   out: number;
@@ -60,7 +53,7 @@ export interface Rock {
 }
 
 export function makeRocks(): Rock[] {
-  const rnd = seeded(7);
+  const rnd = seededLcg(7);
   return Array.from({ length: 34 }, (_, i) => ({ a: (i / 34) * TAU + rnd() * 0.12, out: 1.02 + rnd() * 0.07, r: 0.55 + rnd() * 0.7, shade: rnd() }));
 }
 
@@ -89,7 +82,7 @@ export interface Stone {
 }
 
 export function makeStones(): Stone[] {
-  const rnd = seeded(31);
+  const rnd = seededLcg(31);
   return Array.from({ length: 46 }, () => ({ u: rnd() * 2 - 1, v: rnd() * 2 - 1, r: 0.012 + rnd() * 0.03, shade: rnd() }));
 }
 

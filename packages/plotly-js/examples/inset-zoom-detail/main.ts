@@ -1,15 +1,16 @@
 // An inset showing a magnified slice of the main series, with a box marking the slice
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { relayout } from '../../shared/basic-util.ts';
 import { slider } from '../../shared/controls.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 import { linspace } from '../../shared/scene3d.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const noise = gauss(rng(5));
+  const noise = gauss(seeded(5));
   const x = linspace(0, 100, 400);
   const y = x.map((v) => Math.sin(v / 9) * 3 + Math.sin(v * 1.3) * 0.5 + noise() * 0.25);
   const WIDTH = 8;

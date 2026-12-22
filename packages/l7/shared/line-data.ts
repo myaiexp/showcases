@@ -1,7 +1,8 @@
 // Line sample data made in code: routes, wandering paths, wall rings, 3D polylines, shared timers
 import type { Feature, FeatureCollection, LineString } from 'geojson';
 import type { ILayer, Scene } from '@antv/l7';
-import { cities, rng, routesFrom, type City } from './data.ts';
+import { seeded } from '@/random.ts';
+import { cities, routesFrom, type City } from './data.ts';
 import type { Stage } from './stage.ts';
 
 /** The parser the docs use for from/to rows: x/y is the start, x1/y1 the end. */
@@ -28,7 +29,7 @@ export interface Row {
 
 /** Rows from one hub to n other cities (stands in for the docs' lng1/lat1/lng2/lat2 CSV). */
 export function rows(hub: string, n: number, pool: readonly City[] = cities, seed = 3): Row[] {
-  const r = rng(seed + 11);
+  const r = seeded(seed + 11);
   return routesFrom(hub, pool, seed)
     .slice(0, n)
     .map((rt) => {
@@ -62,7 +63,7 @@ export function paths(
   opts: { n?: number; steps?: number; step?: number; seed?: number; z?: boolean } = {},
 ): FeatureCollection<LineString, PathProps> {
   const { n = 8, steps = 14, step = 1, seed = 5, z = false } = opts;
-  const r = rng(seed);
+  const r = seeded(seed);
   const types = ['path', 'road', 'rail'] as const;
   const colors = ['#4fc3f7', '#ffb74d', '#ba68c8'];
   const features = Array.from({ length: n }, (_, i): Feature<LineString, PathProps> => {
@@ -88,7 +89,7 @@ export function paths(
 
 /** A wobbly closed ring around a centre (stands in for the docs' geofence outline). */
 export function ring(center: [number, number], radius = 5, seed = 2): FeatureCollection<LineString, { height: number }> {
-  const r = rng(seed);
+  const r = seeded(seed);
   const coordinates: number[][] = [];
   const n = 36;
   for (let i = 0; i <= n; i++) {
@@ -126,7 +127,7 @@ export function wave(i: number, period: number): number {
 
 /** n short random arcs over a region (stands in for the docs' wind-field CSV of lng1/lat1/lng2/lat2). */
 export function windArcs(n: number, box: [number, number, number, number] = [-25, 35, 45, 70], seed = 9): Row[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   return Array.from({ length: n }, (_, i) => {
     const lng1 = box[0] + r() * (box[2] - box[0]);
     const lat1 = box[1] + r() * (box[3] - box[1]);

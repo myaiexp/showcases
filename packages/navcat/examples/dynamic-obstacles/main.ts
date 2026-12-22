@@ -15,9 +15,9 @@ import {
 import { crowd } from 'navcat/blocks';
 import { createNavMeshTileHelper, type DebugObject, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { agentBody, face, PALETTE } from '../../shared/draw.ts';
 import { block, plaza } from '../../shared/levels.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { buildCrateTile, cellSize, type Crate, markStatic, tileSizeWorld } from './tile-builder.ts';
 
@@ -91,7 +91,7 @@ const mount: Mount = (el, ctx) => {
   for (let x = 0; x < tilesX; x++) for (let y = 0; y < tilesY; y++) rebuild(x, y);
 
   // A crowd wandering between random points; corridors through rebuilt tiles are re-planned.
-  const rand = mulberry32(8);
+  const rand = seeded(8);
   const people = crowd.create(0.4);
   const nearest = createFindNearestPolyResult();
   const wander = (id: string): void => {

@@ -1,8 +1,8 @@
 // A custom DataSet transform: topN registered once, then named in data.transforms
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider, VChart } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 interface Row { name: string; value: number }
 // (data, options) => new data: the same shape as the built-in transforms.

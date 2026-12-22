@@ -1,8 +1,9 @@
 // Label overlap strategies: label.overlap as false, hideOnHit and strategy chains
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded, type Datum } from '../../shared/concepts-data.ts';
+import { type Datum } from '../../shared/concepts-data.ts';
 
 const rand = seeded(31);
 // Some segments are thin on purpose, so their inside labels collide.

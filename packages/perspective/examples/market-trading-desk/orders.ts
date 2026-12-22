@@ -1,5 +1,5 @@
 // A simulated order flow for one symbol: new orders, fills and cancels by id
-import { rng } from '../../shared/data.ts';
+import { seeded } from '@/random.ts';
 
 /** The blotter schema from market_data.md, so the table exists before any data. */
 export const ORDER_SCHEMA = {
@@ -15,7 +15,7 @@ export const ORDER_SCHEMA = {
 type Order = Record<string, string | number | Date>;
 
 export function orderFlow(seed = 21): { seed(n: number): Order[]; tick(): Order[] } {
-  const r = rng(seed);
+  const r = seeded(seed);
   let mid = 100;
   let seq = 0;
   const open: string[] = [];

@@ -1,17 +1,18 @@
 // mesh3d.alphahull wraps random points: -1 is the convex hull, larger values carve in
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { restyle } from '../../shared/basic-util.ts';
 import { select } from '../../shared/controls.ts';
 import { margin3d, orbit } from '../../shared/scene3d.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, uniform } from '../../shared/stat-data.ts';
+import { uniform } from '../../shared/stat-data.ts';
 
 const HULLS = ['-1', '0', '1', '5', '20'] as const;
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const rand = rng(7);
+  const rand = seeded(7);
   const x = uniform(rand, 50);
   const y = uniform(rand, 50);
   const z = uniform(rand, 50);

@@ -1,8 +1,9 @@
 // Box plot shapes: shaftShape line, bar and filled-line
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { boxRows, seeded } from '../../shared/cartesian-data.ts';
+import { boxRows } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = boxRows(seeded(7), ['Africa', 'Asia', 'Europe', 'Americas'], ['High income', 'Low income']);

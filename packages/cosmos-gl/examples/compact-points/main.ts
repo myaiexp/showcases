@@ -1,8 +1,9 @@
 // Compacting drops NaN slots and renumbers links; render(undefined, 0) snaps
 import { Graph } from '@cosmos.gl/graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { mesh, rng } from '../../shared/data.ts';
+import { mesh } from '../../shared/data.ts';
 import { colors, hsl } from '../../shared/color.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -12,7 +13,7 @@ const mount: Mount = (el, ctx) => {
   let positions = data.positions.slice();
   let links = data.links;
   let slotColors = colors(data.count, hue);
-  const pick = rng(21);
+  const pick = seeded(21);
 
   const graph = stage.own(
     new Graph(

@@ -13,8 +13,8 @@ import {
 } from 'navcat';
 import { createCompactHeightfieldSolidHelper, type DebugObject, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { level as makeLevel, slab } from '../../shared/levels.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -41,7 +41,7 @@ const mount: Mount = (el, ctx) => {
 
     // A solid patch of area 2, and a sprinkle of single-cell specks of it, the same every time.
     markBoxArea([-6, -1, -3, -1, 2, 3], MUD, compactHeightfield);
-    const rand = mulberry32(4);
+    const rand = seeded(4);
     for (let i = 0; i < 90; i++) {
       const x = -7.6 + rand() * 15.2;
       const z = -5.6 + rand() * 11.2;

@@ -1,7 +1,8 @@
 // A dynamic batch group keeps 180 moving bullets in one draw call
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createAdvScene, rng } from '../../shared/advanced.ts';
+import { seeded } from '@/random.ts';
+import { createAdvScene } from '../../shared/advanced.ts';
 import { colorMaterial } from '../../shared/graphics-basics.ts';
 import { createPanel } from '../../shared/panel.ts';
 
@@ -14,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Bullets that all look alike share a material: that is what a dynamic group is for.
   const material = colorMaterial('#ff8a5c', { gloss: 0.7, emissive: new pc.Color(0.25, 0.08, 0.02) });
-  const rand = rng(9);
+  const rand = seeded(9);
   const bullets = Array.from({ length: COUNT }, (_, i) => {
     const e = new pc.Entity(`bullet ${i}`, app);
     e.addComponent('render', { type: 'capsule', material, castShadows: false });

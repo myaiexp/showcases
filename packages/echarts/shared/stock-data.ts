@@ -1,4 +1,6 @@
 // Generated daily OHLC and volume series shared by the candlestick examples (data only)
+import { seededParkMiller } from '@/random.ts';
+
 export interface Stock {
   dates: string[];
   /** Rows in candlestick's default order: [open, close, lowest, highest]. */
@@ -8,8 +10,7 @@ export interface Stock {
 
 /** Seeded random walk, so every mount draws the same chart. */
 export function makeStock(days: number, seed = 7, start = 100): Stock {
-  let s = seed;
-  const rnd = (): number => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const rnd = seededParkMiller(seed);
   const dates: string[] = [];
   const oclh: number[][] = [];
   const volume: number[] = [];

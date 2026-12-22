@@ -1,15 +1,16 @@
 // A graph grows over time: each new point starts next to the point it links to
 import { Graph } from '@cosmos.gl/graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { CENTER, rng } from '../../shared/data.ts';
+import { CENTER } from '../../shared/data.ts';
 import { hsl } from '../../shared/color.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Every new point links to a random older one and is placed beside it, so the layout barely jumps.' });
   const start = 4;
   const max = 150;
-  const pick = rng(17);
+  const pick = seeded(17);
   let positions = new Float32Array(0);
   let links = new Float32Array(0);
   let hues = new Float32Array(0);

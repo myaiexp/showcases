@@ -5,6 +5,7 @@
 import { Box3, BufferAttribute, Color, Float32BufferAttribute, IntType, Uint16BufferAttribute, Uint8BufferAttribute, Vector3 } from 'three';
 import StaticPointCloudSource from '@giro3d/giro3d/sources/StaticPointCloudSource.js';
 import type { PointCloudAttribute } from '@giro3d/giro3d/sources/PointCloudSource.js';
+import { seededLcg } from '@/random.ts';
 import { fbm, heightAt, noise } from './terrain.ts';
 import { groundColor } from './imagery.ts';
 
@@ -22,14 +23,6 @@ export const GROUND = 2;
 export const VEGETATION = 5;
 export const BUILDING = 6;
 export const WATER = 9;
-
-function rand(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
 
 export interface CloudOptions {
   /** Ground points on the square (default 120,000). */
@@ -53,7 +46,7 @@ export interface Cloud {
 
 /** Scans the survey: ground, trees and houses, with Color, Classification and Intensity. */
 export function makeCloud(o: CloudOptions = {}): Cloud {
-  const rnd = rand(o.seed ?? 7);
+  const rnd = seededLcg(o.seed ?? 7);
   const [cx, cy] = o.center ?? [SURVEY.cx, SURVEY.cy];
   const half = SURVEY.size / 2;
   const xs: number[] = [];

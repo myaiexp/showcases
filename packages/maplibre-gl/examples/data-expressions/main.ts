@@ -3,15 +3,16 @@ import { Map } from 'maplibre-gl';
 import type { ExpressionSpecification } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Point } from 'geojson';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { controlBar, mapContainer, readout } from '../../shared/setup.ts';
-import { cities, palette, seeded, worldStyle } from '../../shared/basemap.ts';
+import { cities, palette, worldStyle } from '../../shared/basemap.ts';
 import { select } from '../../shared/controls.ts';
 
 const nicknames: Record<string, string> = { newYork: 'Big Apple', reykjavik: 'Smoky Bay', singapore: 'Lion City', helsinki: 'Daughter of the Baltic' };
 
 /** City points with invented properties: pop (millions), an optional nickname, and a capital flag. */
 function places(): FeatureCollection<Point> {
-  const rand = seeded(11);
+  const rand = seededLcg(11);
   const features = Object.entries(cities).map(([key, coordinates]): Feature<Point> => {
     const nickname = nicknames[key];
     return {

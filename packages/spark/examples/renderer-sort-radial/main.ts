@@ -2,16 +2,16 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, checkbox, slider, overlay } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 /**
  * Two rings of 16 pillars around the origin, bright ones at 2.5 units and pale ones at
  * 5.5 between them. A stale sort draws far pillars over near ones, and the sides go bare.
  */
 function pushPillars(splats: PackedSplats, perPillar: number): void {
-  const rand = rng(13);
+  const rand = seeded(13);
   const c = new THREE.Vector3();
   const s = new THREE.Vector3();
   const q = new THREE.Quaternion();

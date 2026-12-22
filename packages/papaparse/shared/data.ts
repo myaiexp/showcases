@@ -1,8 +1,6 @@
 // Seeded sample data: a shop's orders as rows or as CSV text of any length
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 const CITIES = ['Oslo', 'Lyon', 'Porto', 'Turku', 'Graz', 'Malmö', 'Ghent', 'Cork', 'Bern', 'Riga'];
 const ITEMS = ['Tea', 'Coffee', 'Mug', 'Kettle', 'Honey', 'Biscuits', 'Teapot', 'Filter'];
 const NAMES = ['Ada', 'Bruno', 'Chen', 'Dalia', 'Emil', 'Fatima', 'Goran', 'Hana', 'Ivo', 'Jana'];

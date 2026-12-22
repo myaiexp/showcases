@@ -1,5 +1,6 @@
 // Geographic-transform helpers: seeded point clouds and raster grids made in code
-import { normals, rng } from './cards.ts';
+import { seeded } from '@/random.ts';
+import { normals } from './cards.ts';
 
 export interface Cluster {
   /** Centre in pixels. */
@@ -23,7 +24,7 @@ export interface CloudPoint {
 
 /** Seeded Gaussian blobs of pixel points, the input every kde2d, contour and heatmap example needs. */
 export function cloud(seed: number, clusters: readonly Cluster[]): CloudPoint[] {
-  const gauss = normals(rng(seed));
+  const gauss = normals(seeded(seed));
   const out: CloudPoint[] = [];
   for (const c of clusters) {
     for (let i = 0; i < c.n; i++) {

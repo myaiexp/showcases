@@ -1,8 +1,6 @@
 // Seeded sample datasets: retail orders and a stream of market quotes
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 const pick = <T>(r: () => number, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
 const round = (n: number, d = 2): number => Math.round(n * 10 ** d) / 10 ** d;
 

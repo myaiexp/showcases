@@ -1,4 +1,6 @@
 // The world as TopoJSON and GeoJSON for VChart.registerMap, registered once per page
+import { seededLcg } from '@/random.ts';
+
 import VChart from '@visactor/vchart';
 import type { FeatureCollection } from 'geojson';
 import type { GeometryCollection, Topology } from 'topojson-specification';
@@ -54,9 +56,6 @@ export function registerWorldMaps(): void {
 
 /** Seeded values for a list of countries, so the same load draws the same map. */
 export function countryValues(names: readonly string[], seed: number, max = 100): { name: string; value: number }[] {
-  let s = seed >>> 0 || 1;
-  return names.map((name) => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return { name, value: Math.round((s / 4294967296) * max) };
-  });
+  const rand = seededLcg(seed);
+  return names.map((name) => ({ name, value: Math.round(rand() * max) }));
 }

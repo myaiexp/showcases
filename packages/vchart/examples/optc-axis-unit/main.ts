@@ -1,8 +1,9 @@
 // Axis unit: a short text at the end of an axis, set through axes.unit
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { QUARTERS, REGIONS, grouped, seeded } from '../../shared/cartesian-data.ts';
+import { QUARTERS, REGIONS, grouped } from '../../shared/cartesian-data.ts';
 
 const UNITS = ['USD k', 'EUR k', 'units', 'kg'];
 

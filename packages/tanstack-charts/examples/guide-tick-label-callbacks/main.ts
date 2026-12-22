@@ -3,11 +3,11 @@ import { barY, defineChart, mountChart } from '@tanstack/charts';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(8);
+const random = seeded(8);
 const weeks = Array.from({ length: 8 }, (_, i) => i + 1);
 const rows = weeks.map((week) => ({ id: `w${week}`, week, value: Math.round(30 + random() * 60) }));
 

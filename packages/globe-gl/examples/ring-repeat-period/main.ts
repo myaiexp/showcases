@@ -1,8 +1,9 @@
 // Rings: ringRepeatPeriod spaces the rings, 0 or less emits a single ring
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { cities, rng } from '../../shared/places.ts';
+import { cities } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -37,7 +38,7 @@ const mount: Mount = async (el, ctx) => {
     .ringColor(() => '#5ec8ff');
 
   // The right-hand globe pings a random city twice a second: a new object, so a new ring.
-  const rand = rng(77);
+  const rand = seeded(77);
   let rings: Ring[] = [];
   stage.every(600, () => {
     const c = cities[Math.floor(rand() * cities.length)]!;

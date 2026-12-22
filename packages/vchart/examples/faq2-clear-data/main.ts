@@ -1,7 +1,7 @@
 // FAQ: updateData(id, []) clears the marks but keeps axes and legend; release destroys the chart
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const rand = seeded(4);

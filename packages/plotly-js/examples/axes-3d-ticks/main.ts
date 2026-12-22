@@ -1,14 +1,14 @@
 // 3D axis ticks: custom tick text, a font and suffix, and outside tick marks
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { toggle } from '../../shared/controls.ts';
 import { randoms } from '../../shared/fund-util.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(8);
+  const r = seeded(8);
   const scene = {
     xaxis: { ticktext: ['H20', 'C02', 'O2'], tickvals: [-30, -45, -65, -10] },
     yaxis: { nticks: 5, tickfont: { color: '#34d399', family: 'Old Standard TT, serif', size: 14 }, ticksuffix: '$' },

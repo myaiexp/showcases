@@ -61,6 +61,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
     expect(pasted.map(([file]) => file), "import { seeded } from '@/random.ts'").toEqual([]);
   });
 
+  it('calls a seeded generator by its name in src/random.ts, never an alias or a second "seeded" or "rng"', () => {
+    const renamed = packageSources(slug).filter(([, text]) => /\bseeded\w* as \w|\bfunction (?:seeded|p?rng)\b/.test(text));
+    expect(renamed.map(([file]) => file), "import { seeded } from '@/random.ts'; name a generator of your own for what differs").toEqual([]);
+  });
+
   it('builds its stage chrome and control wrappers from src/stage and src/ui, not a pasted copy', () => {
     const pasted = packageSources(slug).filter(([, text]) => PASTED_STAGE.test(text));
     expect(pasted.map(([file]) => file), 'use createChrome (src/stage/chrome.ts) and boundControls (src/ui/bound-controls.ts)').toEqual([]);

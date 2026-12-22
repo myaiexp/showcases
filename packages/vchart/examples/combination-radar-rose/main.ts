@@ -1,16 +1,16 @@
 // Polar combination: a rose and a radar in one chart, with the angle and radius axes declared by hand
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const DIRS = ['North', 'Northeast', 'East', 'Southeast', 'South', 'Southwest', 'West', 'Northwest'];
 const roseRows = (seed: number): { key: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return DIRS.map((key) => ({ key, value: Math.round(15 + r() * 40) }));
 };
 const radarRows = (seed: number): { key: string; value: number; category: string }[] => {
-  const r = rng(seed + 9);
+  const r = seededLcg(seed + 9);
   return ['Destroyer', 'Carrier'].flatMap((category) => DIRS.map((key) => ({ key, category, value: Math.round(8 + r() * 40) })));
 };
 

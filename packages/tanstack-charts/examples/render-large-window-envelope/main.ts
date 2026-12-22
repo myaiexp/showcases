@@ -2,12 +2,13 @@
 import { areaY, defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const N = 200_000;
-const values = Float64Array.from(walk(rng(8), N, 0, 1.1), (v, i) => v + 20 * Math.sin(i / 9000) + 4 * Math.sin(i / 300));
+const values = Float64Array.from(walk(seeded(8), N, 0, 1.1), (v, i) => v + 20 * Math.sin(i / 9000) + 4 * Math.sin(i / 300));
 const BUCKETS = 180;
 
 const mount: Mount = (el, ctx) => {

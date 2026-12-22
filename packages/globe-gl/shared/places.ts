@@ -1,5 +1,4 @@
-// Sample places: big cities with rough populations, and a seeded RNG
-export { seeded as rng } from '@/random.ts';
+// Sample places: big cities with rough populations
 
 export interface City {
   name: string;

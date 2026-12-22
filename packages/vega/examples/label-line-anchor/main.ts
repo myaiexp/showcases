@@ -1,13 +1,13 @@
 // With line marks inside group marks, lineAnchor picks the start or the end of each line
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { cycle } from '../../shared/cards.ts';
-import { rng } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(12);
+  const rand = seeded(12);
   const values = ['ash', 'birch', 'cedar', 'elm'].flatMap((c, k) =>
     Array.from({ length: 10 }, (_, x) => ({ c, x, y: 20 + k * 22 + Math.round((rand() - 0.5) * 12 + x * (k - 1.5) * 1.5) })),
   );

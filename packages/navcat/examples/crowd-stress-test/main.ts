@@ -4,10 +4,10 @@ import { createFindNearestPolyResult, DEFAULT_QUERY_FILTER, findNearestPoly, fin
 import { crowd, generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { PALETTE } from '../../shared/draw.ts';
 import { maze } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -28,7 +28,7 @@ const mount: Mount = (el, ctx) => {
   const color = new THREE.Color();
   for (let i = 0; i < MAX; i++) swarm.setColorAt(i, color.set(PALETTE[i % PALETTE.length]!));
 
-  const rand = mulberry32(77);
+  const rand = seeded(77);
   const nearest = createFindNearestPolyResult();
   let people = crowd.create(0.35);
   let ids: string[] = [];

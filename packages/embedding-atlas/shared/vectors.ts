@@ -1,5 +1,6 @@
 // Seeded high-dimensional vectors for UMAP and NNDescent examples
-import { gauss, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { gauss } from './data.ts';
 
 export interface Vectors {
   count: number;
@@ -12,7 +13,7 @@ export interface Vectors {
 
 /** `k` Gaussian clusters in `dim` dimensions with random centres; `spread` is each one's σ. */
 export function clusteredVectors(count: number, dim: number, k: number, seed = 3, spread = 1): Vectors {
-  const r = rng(seed);
+  const r = seeded(seed);
   const centres = Array.from({ length: k }, () => Array.from({ length: dim }, () => gauss(r) * 6));
   const data = new Float32Array(count * dim);
   const label = new Uint8Array(count);
@@ -29,7 +30,7 @@ export function clusteredVectors(count: number, dim: number, k: number, seed = 3
  * noise: UMAP should unroll it back into a ring. Labels split the loop into 8 arcs.
  */
 export function ringVectors(count: number, dim: number, seed = 5, noise = 0.05): Vectors {
-  const r = rng(seed);
+  const r = seeded(seed);
   const u = Array.from({ length: dim }, () => gauss(r));
   const v = Array.from({ length: dim }, () => gauss(r));
   const data = new Float32Array(count * dim);
@@ -45,7 +46,7 @@ export function ringVectors(count: number, dim: number, seed = 5, noise = 0.05):
 
 /** A Swiss roll in 3D padded with noisy extra dimensions; labels follow the roll's length. */
 export function swissRoll(count: number, dim = 3, seed = 11): Vectors {
-  const r = rng(seed);
+  const r = seeded(seed);
   const data = new Float32Array(count * dim);
   const label = new Uint8Array(count);
   for (let i = 0; i < count; i++) {

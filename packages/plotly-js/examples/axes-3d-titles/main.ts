@@ -1,14 +1,14 @@
 // scene axis titles: a title and its font on each of the three axes
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
 import { randoms } from '../../shared/fund-util.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(55);
+  const r = seeded(55);
   const mesh = (color: string): Plotly.Data => ({ type: 'mesh3d', x: randoms(r, 300, 200), y: randoms(r, 300, 300), z: randoms(r, 300, 150), color });
   await Plotly.newPlot(
     stage.div,

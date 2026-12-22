@@ -1,8 +1,9 @@
 // Callbacks instead of scales: size as a function of the datum, shape by a threshold
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
-import { bubbles, seeded } from '../../shared/cartesian-data.ts';
+import { bubbles } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = bubbles(seeded(55), 36);

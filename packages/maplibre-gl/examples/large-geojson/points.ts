@@ -1,10 +1,11 @@
 // Generates many seeded points in Gaussian clouds around the shared cities
 import type { FeatureCollection, Point } from 'geojson';
-import { cities, seeded } from '../../shared/basemap.ts';
+import { seededLcg } from '@/random.ts';
+import { cities } from '../../shared/basemap.ts';
 
 /** `count` points, each with a small integer `weight`, spread around the 12 cities. */
 export function generatePoints(count: number): FeatureCollection<Point> {
-  const rand = seeded(42);
+  const rand = seededLcg(42);
   const centres = Object.values(cities);
   const gauss = (): number => (rand() + rand() + rand() + rand() - 2) / 2;
   const features = new Array<FeatureCollection<Point>['features'][number]>(count);

@@ -1,8 +1,9 @@
 // series.lines large mode: thousands of lines drawn in one batch once the count passes largeThreshold
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, echarts, every, select, slider } from '../../shared/chart.ts';
 import { COUNTRIES } from '../../shared/world.ts';
-import { CITIES, rng } from '../../shared/scatter-data.ts';
+import { CITIES } from '../../shared/scatter-data.ts';
 
 echarts.registerMap('lines-large-mode-world', { geoJSON: COUNTRIES as never, specialAreas: {} });
 
@@ -10,7 +11,7 @@ const COLORS = ['#f2b94c', '#5aa3d6', '#6cc28b', '#d47474'];
 
 /** `n` random city-to-city lines with a little jitter, each tagged with its own colour. */
 function makeLines(n: number): { coords: [number, number][]; lineStyle: { color: string } }[] {
-  const r = rng(11);
+  const r = seededLcg(11);
   const pick = (): [number, number] => {
     const c = CITIES[Math.floor(r() * CITIES.length)]!;
     return [c.lon + (r() - 0.5) * 8, c.lat + (r() - 0.5) * 6];

@@ -1,6 +1,7 @@
 // Point-layer sample data: lattices, scatters and card camera loops
 import type { ILayer, Scene } from '@antv/l7';
-import { type City, cities, gauss, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { type City, cities, gauss } from './data.ts';
 import type { Stage } from './stage.ts';
 
 export interface Pt {
@@ -42,7 +43,7 @@ function row(i: number, lng: number, lat: number, r: () => number): Pt {
 
 /** A cols x rows lattice, `step` degrees apart, centred on `center`. Stands in for the docs' small JSON lists. */
 export function lattice(cols: number, rows: number, step = 4, center: [number, number] = [10, 46], seed = 1): Pt[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   const out: Pt[] = [];
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
@@ -59,7 +60,7 @@ export function lattice(cols: number, rows: number, step = 4, center: [number, n
  * Stands in for the docs' earthquake JSON (fields lng, lat, mag).
  */
 export function quakes(n: number, opts: { seed?: number; spread?: number; around?: readonly City[] } = {}): Pt[] {
-  const r = rng(opts.seed ?? 11);
+  const r = seeded(opts.seed ?? 11);
   const around = opts.around ?? cities;
   const spread = opts.spread ?? 3;
   const out: Pt[] = [];

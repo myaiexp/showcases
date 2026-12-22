@@ -1,8 +1,9 @@
 // Custom states: point.state.<name>.filter picks the marks that get the state style
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { classScores, seeded, WEEK } from '../../shared/concepts-data.ts';
+import { classScores, WEEK } from '../../shared/concepts-data.ts';
 
 const DAYS = [...WEEK, 'Saturday', 'Sunday'];
 

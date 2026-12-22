@@ -1,4 +1,6 @@
 // Procedural lightning: a jagged polyline by midpoint displacement, plus short branches
+import { seededLcg } from '@/random.ts';
+
 export interface Pt {
   x: number;
   y: number;
@@ -6,15 +8,6 @@ export interface Pt {
 export interface Bolt {
   trunk: Pt[];
   branches: Pt[][];
-}
-
-/** Deterministic random in [0,1) from a seed. */
-export function rng(seed: number): () => number {
-  let s = seed >>> 0 || 1;
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
 }
 
 /** Subdivides a -> b `levels` times, pushing midpoints sideways by up to `jitter` of the length. */
@@ -40,7 +33,7 @@ export function jag(a: Pt, b: Pt, levels: number, jitter: number, rand: () => nu
 
 /** A bolt from `from` to `to` with up to `branches` forks that peel off the lower trunk. */
 export function makeBolt(from: Pt, to: Pt, branches: number, seed: number): Bolt {
-  const rand = rng(seed);
+  const rand = seededLcg(seed);
   const trunk = jag(from, to, 5, 0.22, rand);
   const forks: Pt[][] = [];
   for (let b = 0; b < branches; b++) {

@@ -1,13 +1,13 @@
 // Plotly.animate with a layout: the axis ranges transition instead of snapping
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/stat-data.ts';
+import { seeded } from '@/random.ts';
 import { button } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 400 });
-  const rand = rng(181);
+  const rand = seeded(181);
   const n = 500;
   const x = Array.from({ length: n }, (_, i) => i / (n - 1));
   const y = x.map((v) => v + 0.2 * (rand() - 0.5));

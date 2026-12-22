@@ -1,6 +1,6 @@
 // Gravel Rally textures: floor, canopies, car, gate and brushes, drawn in code
 import type * as Phaser from 'phaser';
-import { rng } from './rng.ts';
+import { seeded } from '@/random.ts';
 import { HALF } from './track.ts';
 
 export const TREE_FRAMES = 6;
@@ -18,7 +18,7 @@ function refresh(scene: Phaser.Scene, key: string): void {
 function floor(scene: Phaser.Scene): void {
   const S = 256;
   const g = canvas(scene, 'gr-floor', S, S);
-  const r = rng(11);
+  const r = seeded(11);
   g.fillStyle = '#2b3622';
   g.fillRect(0, 0, S, S);
   const tones = ['#33402a', '#263020', '#3a3a28', '#2f3b27', '#40402c'];
@@ -49,7 +49,7 @@ function floor(scene: Phaser.Scene): void {
 function trees(scene: Phaser.Scene): void {
   const tex = scene.textures.createCanvas('gr-trees', TREE * TREE_FRAMES, TREE)!;
   const g = tex.getContext();
-  const r = rng(29);
+  const r = seeded(29);
   const looks = [
     { rad: 40, dark: '#173a2b', mid: '#24573d', light: '#3f8057' },
     { rad: 50, dark: '#143325', mid: '#215239', light: '#397650' },

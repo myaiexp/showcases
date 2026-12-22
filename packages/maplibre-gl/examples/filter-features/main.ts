@@ -3,14 +3,15 @@ import { Map } from 'maplibre-gl';
 import type { ExpressionSpecification } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Point } from 'geojson';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { controlBar, mapContainer, readout } from '../../shared/setup.ts';
-import { palette, seeded, worldStyle } from '../../shared/basemap.ts';
+import { palette, worldStyle } from '../../shared/basemap.ts';
 import { slider } from '../../shared/controls.ts';
 
 const kinds = ['quake', 'volcano', 'landslide'] as const;
 const kindColors = [palette.red, palette.accent, palette.blue] as const;
 
-const rand = seeded(42);
+const rand = seededLcg(42);
 const features: Feature<Point>[] = Array.from({ length: 300 }, (_, i) => ({
   type: 'Feature',
   id: i,

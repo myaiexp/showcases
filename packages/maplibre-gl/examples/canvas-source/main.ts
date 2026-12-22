@@ -2,8 +2,9 @@
 import { Map } from 'maplibre-gl';
 import type { CanvasSource } from 'maplibre-gl';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { button, controlBar, mapContainer } from '../../shared/setup.ts';
-import { worldStyle, seeded } from '../../shared/basemap.ts';
+import { worldStyle } from '../../shared/basemap.ts';
 
 const SIZE = 300;
 
@@ -12,7 +13,7 @@ const mount: Mount = (el, { preview }) => {
   canvas.width = SIZE;
   canvas.height = SIZE;
   const g = canvas.getContext('2d') as CanvasRenderingContext2D;
-  const rand = seeded(5);
+  const rand = seededLcg(5);
   const blips = Array.from({ length: 14 }, () => {
     const a = rand() * Math.PI * 2;
     const r = 30 + rand() * 105;

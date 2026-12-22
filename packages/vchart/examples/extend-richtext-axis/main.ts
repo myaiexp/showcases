@@ -1,14 +1,14 @@
 // axes.label.formatMethod returning rich text: a rank badge image and a styled name
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { badge } from '../../shared/richtext-icons.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const NAMES = ['Ada', 'Bo', 'Cy', 'Di'];
 const MEDAL = ['#d4a017', '#9aa4b2', '#b87333', '#4d7cff'];
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(77);
+  const r = seededLcg(77);
   const ranking = () =>
     NAMES.map((name) => ({ name, value: Math.round(100 + r() * 800) })).sort((a, b) => b.value - a.value);
   let order = ranking();

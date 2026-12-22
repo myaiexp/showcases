@@ -3,7 +3,8 @@ import * as pc from 'playcanvas';
 // @ts-expect-error untyped module
 import { GSplatLines } from 'playcanvas/scripts/esm/gsplat/gsplat-lines.mjs';
 import type { Mount } from '@/types.ts';
-import { createSplatScene, hue, rng } from '../../shared/gsplat.ts';
+import { seeded } from '@/random.ts';
+import { createSplatScene, hue } from '../../shared/gsplat.ts';
 import { createPanel } from '../../shared/panel.ts';
 
 interface Lines {
@@ -39,7 +40,7 @@ const mount: Mount = async (el, ctx) => {
     // The card keeps adding and removing a line: the script rebuilds when primitives change.
     let t = 0;
     let handle = -1;
-    const r = rng(4);
+    const r = seeded(4);
     app.on('update', (dt: number) => {
       t += dt;
       if (t > 0.8) {
@@ -52,7 +53,7 @@ const mount: Mount = async (el, ctx) => {
     });
   } else {
     const handles: number[] = [];
-    const r = rng(9);
+    const r = seeded(9);
     const panel = createPanel(el);
     const count = panel.readout();
     const show = (): void => void (count.textContent = `primitiveCount ${lines.primitiveCount}`);

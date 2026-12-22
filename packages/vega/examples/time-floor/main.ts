@@ -1,8 +1,8 @@
 // timeFloor and utcFloor snap each timestamp to the start of its unit
+import { seeded } from '@/random.ts';
 import { api } from '../../shared/vega-api.ts';
 import type { Spec, TimeUnit } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
 import { select } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -24,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
   const t0 = new Date(2024, 0, 1).getTime();
   const t1 = new Date(2024, 4, 1).getTime();
-  const rand = rng(7);
+  const rand = seeded(7);
   const stamps = Array.from({ length: 40 }, () => Math.round(t0 + rand() * (t1 - t0 - 1))).sort((a, b) => a - b);
 
   const spec: Spec = {

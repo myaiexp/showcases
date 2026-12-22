@@ -1,10 +1,10 @@
 // Legend lazyload with a scrollbar pager over sixty items
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { rng } from '../../shared/components-data.ts';
 
-const r = rng(21);
+const r = seededLcg(21);
 const ITEMS = Array.from({ length: 60 }, (_, i) => ({ name: `Series ${i + 1}`, value: Math.round(5 + r() * 40) }));
 
 const mount: Mount = (el, ctx) =>

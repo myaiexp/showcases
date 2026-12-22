@@ -3,12 +3,13 @@ import { areaY, defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { days, rng, walk } from '../../shared/random.ts';
+import { days, walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const dates = days('2026-01-01', 180);
-const values = walk(rng(91), 180, 100, 3);
+const values = walk(seeded(91), 180, 100, 3);
 const rows = dates.map((date, i) => ({ id: `d${i}`, date, value: values[i]! }));
 const DAY = 86_400_000;
 

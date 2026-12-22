@@ -17,10 +17,10 @@ import { generateTiledNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { DebugObject } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { dot } from '../../shared/draw.ts';
 import { plaza } from '../../shared/levels.ts';
 import { tiledOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -39,7 +39,7 @@ const mount: Mount = (el, ctx) => {
   };
 
   // refs saved when the samples were found: they are what goes stale
-  const rand = mulberry32(40);
+  const rand = seeded(40);
   const samples: { ref: NodeRef; position: Vec3 }[] = [];
   for (let i = 0; i < 40; i++) {
     const r = findRandomPoint(navMesh, DEFAULT_QUERY_FILTER, rand);

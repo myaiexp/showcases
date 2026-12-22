@@ -1,10 +1,10 @@
 // sankey overflow: fixed node height makes a tall diagram, scroll bars keep it readable
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { select, slider } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { rng } from '../../shared/components-data.ts';
 
-const r = rng(31);
+const r = seededLcg(31);
 const SOURCES = Array.from({ length: 12 }, (_, i) => `Source ${i + 1}`);
 const TARGETS = ['Team A', 'Team B', 'Team C'];
 const LINKS = SOURCES.flatMap((source) => TARGETS.filter(() => r() > 0.45).map((target) => ({ source, target, value: Math.round(5 + r() * 25) })));

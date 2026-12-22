@@ -1,8 +1,8 @@
 // brush on one grid linked to a series on another grid: brushLink, brushMode, throttle and takeGlobalCursor
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/interaction-data.ts';
 
 const N = 60;
 const rand = seeded(61);

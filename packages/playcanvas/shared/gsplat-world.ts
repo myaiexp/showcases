@@ -1,12 +1,13 @@
 // Gaussian splatting chapter: a splat plaza and a sky for wide-angle scenes
 import * as pc from 'playcanvas';
-import { emptyCloud, hue, rng, type SplatCloud } from './gsplat.ts';
+import { seeded } from '@/random.ts';
+import { emptyCloud, hue, type SplatCloud } from './gsplat.ts';
 import { daySky, equirectTexture } from './pbr.ts';
 
 /** A checkered ground disc with a ring of tall pillars, seen best from its middle. */
 export function plazaCloud(count = 26000, radius = 9, seed = 2): SplatCloud {
   const cloud = emptyCloud(count);
-  const r = rng(seed);
+  const r = seeded(seed);
   const ground = Math.floor(count * 0.7);
   for (let i = 0; i < count; i++) {
     let x: number;

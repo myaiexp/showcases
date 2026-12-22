@@ -1,12 +1,13 @@
 // An area mark whose y and y2 both come from data draws a band between two series
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(21);
+  const rand = seeded(21);
   const rows = Array.from({ length: 24 }, (_, i) => ({ t: i, mid: Math.round(50 + 24 * Math.sin(i / 3.2) + (rand() - 0.5) * 10), w: 8 + rand() * 10 }));
 
   const spec: Spec = {

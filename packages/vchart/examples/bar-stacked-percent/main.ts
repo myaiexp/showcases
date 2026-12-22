@@ -1,7 +1,8 @@
 // Percent-stacked bars: stack and percent together, y axis labels formatted as percent
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { grouped, seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { grouped } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(12);

@@ -1,14 +1,14 @@
 // A scatter plot in 3D: zField is the third axis, sizeField the bubble size, shapeField the symbol
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
 import { INIT_3D, center3d, orbit, register3d, PREVIEW_Z_SIZE } from '../../shared/chart3d.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const AREAS = ['Northeast', 'Zhongnan', 'Southwest', 'North China', 'East China'];
 const TYPES = ['Technology', 'office supplies', 'furniture'];
 const rows = (seed: number): { x: number; y: number; size: number; type: string; area: string }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return AREAS.flatMap((area) =>
     TYPES.map((type) => ({ area, type, x: Math.round(200000 + r() * 1500000), y: Math.round(300 + r() * 6000), size: Math.round(20000 + r() * 230000) })),
   );

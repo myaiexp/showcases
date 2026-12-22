@@ -1,14 +1,14 @@
 // A line chart gets a third dimension from zField and a z axis in 3d mode (registerAxis3dPlugin)
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
 import { INIT_3D, center3d, orbit, register3d, PREVIEW_Z_SIZE } from '../../shared/chart3d.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const YEARS = ['1950', '1960', '1970', '1980', '1990', '2000', '2010'];
 const COUNTRIES = ['France', 'Germany', 'Japan', 'United States'];
 const rows = (seed: number): { year: string; country: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return COUNTRIES.flatMap((country, c) => {
     let v = 2 + c;
     return YEARS.map((year) => ({ year, country, value: Math.round((v += 1 + r() * 4) * 10) / 10 }));

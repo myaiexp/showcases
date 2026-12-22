@@ -1,8 +1,9 @@
 // Particles: particlesColor gives each set its own colour
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
-import { near, rng } from '../../shared/places.ts';
+import { near } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -18,7 +19,7 @@ const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Five sets, five colours. The colour is read per set, from an attribute or a function.' });
   const dark = await texture('dark');
 
-  const rand = rng(31);
+  const rand = seeded(31);
   const set = (name: string, lat: number, lng: number, warm: string, cool: string): ParticleSet => ({
     name,
     colors: { warm, cool },

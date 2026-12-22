@@ -1,13 +1,13 @@
 // Polar crosshair: categoryField (angle spokes) and valueField (radius rings) on a radar chart
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const SKILLS = ['Speed', 'Power', 'Range', 'Defense', 'Magic', 'Luck', 'Stamina'];
 
 const makeRows = (seed: number): { name: string; type: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return ['Knight', 'Mage'].flatMap((type) => SKILLS.map((name) => ({ name, type, value: Math.round(30 + r() * 70) })));
 };
 const rows = makeRows(23);

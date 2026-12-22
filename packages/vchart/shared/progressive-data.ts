@@ -1,18 +1,18 @@
 // Seeded large datasets and a rebuilding mount for progressive demos
 import type { MountContext } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, readout, type Chart } from './chart.ts';
-import { rng } from './components-data.ts';
 
 /** `n` rows {time, value} around `base`, seeded so every run draws the same series. */
 export function series(n: number, base: number, seed: number, spread = 200): { time: number; value: number }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: n }, (_, time) => ({ time, value: Math.floor(r() * spread) + base }));
 }
 
 /** Rows {x, type, y} for a grouped area chart: `n` points per group. */
 export function groupedSeries(n: number, groups: readonly string[], seed: number): { x: number; type: string; y: number }[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return groups.flatMap((type, g) => Array.from({ length: n }, (_, x) => ({ x, type, y: Math.floor(r() * 300) + 400 + g * 250 })));
 }
 

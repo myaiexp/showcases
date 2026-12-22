@@ -1,8 +1,8 @@
 // Time axis: type 'time', layers with a timeFormat and tickStep in milliseconds
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const rand = seeded(23);

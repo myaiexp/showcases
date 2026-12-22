@@ -2,10 +2,10 @@
 import * as THREE from 'three';
 import { PackedSplats, SplatMesh, utils, defines } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, overlay, readout, slider } from '../../shared/controls.ts';
 import { wrapInCard } from '../../shared/labels.ts';
-import { rng } from '../../shared/subjects.ts';
 
 const BULBS = 12;
 const PER_BULB = 90;
@@ -18,7 +18,7 @@ const intensityOf = (k: number): number => 0.5 + (k / (BULBS - 1)) * (MAX_INTENS
 function buildArray(encoding: Partial<defines.SplatEncoding> | undefined): Uint32Array {
   const count = BULBS * PER_BULB;
   const array = new Uint32Array(utils.computeMaxSplats(count) * 4);
-  const rand = rng(9);
+  const rand = seeded(9);
   for (let k = 0; k < BULBS; k++) {
     const i0 = intensityOf(k);
     for (let j = 0; j < PER_BULB; j++) {

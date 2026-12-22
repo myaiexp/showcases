@@ -1,7 +1,8 @@
 // A static batch group merges 240 props into few draw calls
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createAdvScene, rng } from '../../shared/advanced.ts';
+import { seeded } from '@/random.ts';
+import { createAdvScene } from '../../shared/advanced.ts';
 import { colorMaterial } from '../../shared/graphics-basics.ts';
 import { createPanel } from '../../shared/panel.ts';
 
@@ -14,7 +15,7 @@ const mount: Mount = async (el, ctx) => {
 
   // Batching needs one shared material (and the same layer and shader parameters).
   const material = colorMaterial('#d9a066', { gloss: 0.3 });
-  const rand = rng(3);
+  const rand = seeded(3);
   const props = Array.from({ length: COUNT }, (_, i) => {
     const e = new pc.Entity(`prop ${i}`, app);
     e.addComponent('render', { type: i % 2 ? 'cylinder' : 'box', material, castShadows: false });

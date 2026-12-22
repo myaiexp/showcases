@@ -2,8 +2,8 @@
 import Globe from 'globe.gl';
 import { MeshLambertMaterial } from 'three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -39,7 +39,7 @@ const mount: Mount = async (el, ctx) => {
   let sizes: number[] = [];
   let round = 0;
   const reroll = (): void => {
-    const rand = rng(500 + round++);
+    const rand = seeded(500 + round++);
     alts = tiles.map(() => 0.005 + rand() ** 2 * 0.12);
     sizes = tiles.map(() => 4 + rand() * 7.5);
     globe

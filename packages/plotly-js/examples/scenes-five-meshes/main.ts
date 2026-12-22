@@ -2,13 +2,13 @@
 import Plotly from 'plotly.js';
 import type { Data, Layout } from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { orbit } from '../../shared/scene3d.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/stat-data.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 620 });
-  const rand = rng(3);
+  const rand = seeded(3);
   const cloud = (mul: number): number[] => Array.from({ length: 51 }, () => rand() * mul);
   const specs = [
     { color: 'rgba(255,127,80,0.7)', m: [-75, 75, 75] },

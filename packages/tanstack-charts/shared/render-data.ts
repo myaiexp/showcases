@@ -1,5 +1,6 @@
 // Seeded datasets for the rendering, export and large-data examples
-import { days, normal, rng, walk } from './random.ts';
+import { seeded } from '@/random.ts';
+import { days, normal, walk } from './random.ts';
 
 export interface Revenue {
   month: string;
@@ -24,7 +25,7 @@ export interface Tick {
 /** An ordered signal of `n` samples, one per day, with a slow wave and noise. */
 export function signal(n: number, seed = 7): Tick[] {
   const dates = days('2024-01-01', n);
-  const w = walk(rng(seed), n, 50, 0.9);
+  const w = walk(seeded(seed), n, 50, 0.9);
   return dates.map((date, i) => ({ id: `t${i}`, date, value: w[i]! + 8 * Math.sin(i / 90) }));
 }
 
@@ -36,7 +37,7 @@ export interface Pt {
 
 /** `n` points scattered around three centres. */
 export function cloud(n: number, seed = 3): Pt[] {
-  const r = rng(seed);
+  const r = seeded(seed);
   const g = normal(r);
   const centres = [
     [30, 40, 9, 6],

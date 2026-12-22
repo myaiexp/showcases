@@ -1,10 +1,10 @@
 // A striped splat cylinder, 2 tall, for showing bends and twists
 import * as THREE from 'three';
 import type { PackedSplats } from '@sparkjsdev/spark';
-import { rng } from '../../shared/subjects.ts';
+import { seeded } from '@/random.ts';
 
 export function pushPillar(splats: PackedSplats, count: number, radius = 0.35): void {
-  const rand = rng(21);
+  const rand = seeded(21);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3(0.03, 0.03, 0.012);
   const quat = new THREE.Quaternion();

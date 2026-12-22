@@ -2,15 +2,15 @@
 import { registerPictogramChart } from '@visactor/vchart-extension';
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { VChart, createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { SHAPES_SVG, SHAPE_NAMES } from './svg.ts';
 
 const KEY = 'vchart-pictogram-shapes';
 let registered = false;
 
 const rows = (seed: number): { name: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return SHAPE_NAMES.map((name) => ({ name, value: Math.round(r() * 100) }));
 };
 

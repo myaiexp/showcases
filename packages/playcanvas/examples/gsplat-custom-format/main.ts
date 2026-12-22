@@ -1,7 +1,8 @@
 // A custom GSplatFormat: an RGBA8 stream decoded in shader code
 import * as pc from 'playcanvas';
 import type { Mount } from '@/types.ts';
-import { createSplatScene, rng } from '../../shared/gsplat.ts';
+import { seeded } from '@/random.ts';
+import { createSplatScene } from '../../shared/gsplat.ts';
 import { createPanel } from '../../shared/panel.ts';
 
 const COUNT = 5000;
@@ -57,7 +58,7 @@ const mount: Mount = async (el, ctx) => {
   // Each splat is one RGBA8 texel: a point on a sphere shell, and its height as the gradient.
   const tex = container.getTexture('data')!;
   const bytes = tex.lock() as Uint8Array;
-  const r = rng(21);
+  const r = seeded(21);
   for (let i = 0; i < COUNT; i++) {
     const u = r() * 2 - 1;
     const a = r() * Math.PI * 2;

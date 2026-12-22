@@ -2,7 +2,7 @@
 import * as vega from "vega";
 import type { Spec } from "vega";
 import type { Mount } from "@/types.ts";
-import { rng } from "../../shared/cards.ts";
+import { seeded } from "@/random.ts";
 import { button } from "../../shared/controls.ts";
 import { createStage } from "../../shared/stage.ts";
 
@@ -11,7 +11,7 @@ const groups = ["north", "south", "east"] as const;
 function makeRows(
   seed: number,
 ): { id: number; g: string; x: number; y: number }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   return Array.from({ length: 18 }, (_, id) => ({
     id,
     g: groups[id % 3] ?? "north",

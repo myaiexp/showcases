@@ -2,15 +2,15 @@
 import { registerPictogramChart } from '@visactor/vchart-extension';
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { VChart, createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { FLOOR_SVG, ROOMS } from './svg.ts';
 
 const KEY = 'vchart-pictogram-floor-plan';
 let registered = false;
 
 const temps = (seed: number): { name: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return ROOMS.map(({ name }) => ({ name, value: Math.round((18 + r() * 10) * 10) / 10 }));
 };
 

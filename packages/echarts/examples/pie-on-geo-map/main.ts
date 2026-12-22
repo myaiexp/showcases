@@ -1,8 +1,8 @@
 // City pies placed on a world map: series.pie with coordinateSystem 'geo' and a [lon, lat] centre
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { controlBar, createChart, every, echarts, select, slider, button } from '../../shared/chart.ts';
 import { COUNTRIES } from '../../shared/world.ts';
-import { rng } from '../../shared/pie-data.ts';
 
 echarts.registerMap('pie-on-geo-map-world', { geoJSON: COUNTRIES as never, specialAreas: {} });
 
@@ -22,7 +22,7 @@ const mount: Mount = (el, ctx) => {
 
   const look = { scale: 1, rose: 'none', seed: 3 };
   const apply = (): void => {
-    const rand = rng(look.seed);
+    const rand = seededParkMiller(look.seed);
     const px = ctx.preview ? 0.55 : 1;
     chart.setOption({
       tooltip: { trigger: 'item' },

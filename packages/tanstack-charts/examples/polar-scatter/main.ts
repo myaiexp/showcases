@@ -4,10 +4,11 @@ import { angleGrid, polar, radialDot, radialGrid } from '@tanstack/charts/polar'
 import { tooltip } from '@tanstack/charts/tooltip';
 import { scaleLinear, scaleSqrt } from 'd3-scale';
 import type { Mount } from '@/types.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(61);
+const random = seeded(61);
 const spread = normal(random, 0, 0.35);
 const rows = Array.from({ length: 70 }, (_, id) => {
   const group = id % 3;

@@ -1,8 +1,9 @@
 // The Paris restaurant recipe's counting step in JS, on synthetic points
 import { cellArea, cellToBoundary, lonLatToCell } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap, type LonLat } from '../../shared/map.ts';
-import { cluster, gauss, rng } from '../../shared/random.ts';
+import { cluster, gauss } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { city, ll } from '../../shared/world.ts';
 
@@ -14,7 +15,7 @@ const mount: Mount = (el, ctx) => {
   const map = createMap(stage, { center: paris, km: stage.preview ? 5 : 6.5 });
 
   // Made-up streets: straight lines through the centre area. Restaurants sit along them, thickest near the middle.
-  const rand = rng(75);
+  const rand = seeded(75);
   const kmLon = KM_LAT * Math.cos((paris[1] * Math.PI) / 180);
   const streets = Array.from({ length: 14 }, () => {
     const a = rand() * Math.PI;

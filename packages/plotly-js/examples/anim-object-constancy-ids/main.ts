@@ -1,7 +1,7 @@
 // trace.ids lets Plotly match a point before and after an animation, so it moves instead of morphing
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/stat-data.ts';
+import { seeded } from '@/random.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -10,7 +10,7 @@ const COLORS = ['#631357', '#AD1457', '#F06292', '#60a5fa', '#34d399', '#f59e0b'
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 420 });
-  const rand = rng(191);
+  const rand = seeded(191);
   let order = [0, 1, 2, 3, 4, 5];
   let useIds = true;
 

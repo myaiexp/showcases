@@ -1,11 +1,11 @@
 // series.morph { morphKey, morphElementKey }: a bar splits into scatter points and merges back
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(52);
+  const r = seededLcg(52);
   const points = (type: string) => Array.from({ length: 10 }, (_, x) => ({ x, y: 0.15 + r() * 0.75, type }));
   const a = points('A');
   const b = points('B');

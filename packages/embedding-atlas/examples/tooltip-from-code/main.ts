@@ -1,9 +1,10 @@
 // The tooltip prop set from code: walk the tooltip from point to point
 import { EmbeddingView } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { button, readout } from '../../shared/controls.ts';
-import { rng, topicPoints } from '../../shared/data.ts';
+import { topicPoints } from '../../shared/data.ts';
 import { dataPoint } from '../../shared/query.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -24,7 +25,7 @@ const mount: Mount = (el, ctx) => {
   });
   stage.own(view);
 
-  const r = rng(4);
+  const r = seeded(4);
   const next = (): void => view.update({ tooltip: dataPoint(points, Math.floor(r() * points.count)) });
   if (stage.bar) {
     button(stage.bar, 'random point', next);

@@ -1,12 +1,12 @@
 // Pivot: unique values of one field become columns, aggregated from another field
 import type { Mark, Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle, rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const make = (n: number): object[] => {
-  const rand = rng(180 + n);
+  const rand = seeded(180 + n);
   return ['Norway', 'Germany', 'Canada', 'Japan'].flatMap((country) =>
     [['gold', 18], ['silver', 14], ['bronze', 12]].map(([type, hi]) => ({ country, type, count: 3 + Math.floor(rand() * (hi as number)) })),
   );

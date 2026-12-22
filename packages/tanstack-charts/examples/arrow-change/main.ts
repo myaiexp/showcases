@@ -3,11 +3,12 @@ import { arrow, defineChart, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(21);
+const random = seeded(21);
 const jitter = normal(random, 0, 7);
 const rows = Array.from({ length: 22 }, (_, i) => {
   const x1 = 15 + random() * 70;

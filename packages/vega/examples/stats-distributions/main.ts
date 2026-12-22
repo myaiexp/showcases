@@ -4,7 +4,7 @@ import { api } from '../../shared/vega-api.ts';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
 import { select } from '../../shared/controls.ts';
-import { histogram, labelMark, linspace, seeded } from '../../shared/stats-kit.ts';
+import { histogram, labelMark, linspace, withSeededRandom } from '../../shared/stats-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 interface Dist {
@@ -29,7 +29,7 @@ const mount: Mount = async (el, ctx) => {
     const dist = (makers[name] ?? makers[names[0] ?? '']!)();
     const lo = dist.icdf(0.002);
     const hi = dist.icdf(0.998);
-    const samples = seeded(5, () => Array.from({ length: 1500 }, () => dist.sample()));
+    const samples = withSeededRandom(5, () => Array.from({ length: 1500 }, () => dist.sample()));
     const bins = api.bin({ extent: [lo, hi], step: (hi - lo) / 32, nice: false });
     const curve = linspace(lo, hi, 140).map((x) => ({ x, pdf: dist.pdf(x), cdf: dist.cdf(x) }));
     return { curve, hist: histogram(samples, bins), label: `${name}   icdf(0.5) = ${dist.icdf(0.5).toFixed(3)}   sample() × 1500` };

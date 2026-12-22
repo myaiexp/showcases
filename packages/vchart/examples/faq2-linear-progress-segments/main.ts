@@ -1,8 +1,8 @@
 // FAQ: segment a linearProgress bar with extensionMark rules at 1/n of its length
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, controlBar, every, select } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const TYPES = ['Tradition', 'Business', 'Customer'];
 

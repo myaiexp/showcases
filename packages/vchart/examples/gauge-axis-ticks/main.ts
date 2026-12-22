@@ -1,8 +1,8 @@
 // Gauge angle axis: a linear axis with min, max, tickCount and label formatMethod turns the dial into a scale
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
 import { createChart, controlBar, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/polar-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const bar = ctx.preview ? null : controlBar(el);
@@ -30,7 +30,7 @@ const mount: Mount = (el, ctx) => {
   });
   let ticks = 9;
   const { vchart, release } = createChart(el, ctx, spec(ticks));
-  const r = rng(13);
+  const r = seededLcg(13);
   let timer = (): void => {};
   if (bar) {
     slider(bar, 'tickCount', [3, 25, 1], ticks, (v) => {

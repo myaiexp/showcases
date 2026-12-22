@@ -1,10 +1,10 @@
 // A torus of flat splats lying on its surface, so each has a clear normal
 import * as THREE from 'three';
 import type { PackedSplats } from '@sparkjsdev/spark';
-import { rng } from '../../shared/subjects.ts';
+import { seeded } from '@/random.ts';
 
 export function pushFlatTorus(splats: PackedSplats, count: number): void {
-  const rand = rng(41);
+  const rand = seeded(41);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3(0.04, 0.04, 0.008);
   const quat = new THREE.Quaternion();

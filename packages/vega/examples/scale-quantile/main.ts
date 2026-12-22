@@ -1,12 +1,13 @@
 // Quantile scale: skewed values coloured into groups that each hold the same number of dots
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(7);
+  const rand = seeded(7);
   const values = Array.from({ length: 60 }, () => ({ v: Math.round(Math.pow(rand(), 2.6) * 1000) / 10, j: rand() }));
 
   const spec: Spec = {

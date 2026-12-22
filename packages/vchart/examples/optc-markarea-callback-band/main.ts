@@ -1,11 +1,11 @@
 // markArea y / y1 as callbacks over the series data: a mean +/- one standard deviation band
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, button, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 type Datum = Record<string, number>;
 const rows = (seed: number, spread: number): { x: number; y: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: 24 }, (_, i) => ({ x: i + 1, y: Math.round(50 + (r() - 0.5) * spread * 2) }));
 };
 const stats = (data: Datum[]): { mean: number; sd: number } => {

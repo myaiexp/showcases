@@ -1,5 +1,5 @@
 // Canvas-drawn icon pictures as data URLs, rows for the image cloud examples (no files, no network)
-import { rng } from './components-data.ts';
+import { seededLcg } from '@/random.ts';
 
 const COLORS = ['#4d7cff', '#e5534b', '#fbbf24', '#3ec486', '#a78bfa', '#38bdf8', '#fb923c', '#f472b6'];
 
@@ -33,7 +33,7 @@ export interface IconRow {
 
 /** `n` badges (A, B, C ...) with seeded weights. */
 export function iconRows(n: number, seed = 5): IconRow[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return Array.from({ length: n }, (_, i) => {
     const letter = String.fromCharCode(65 + (i % 26));
     return { url: badge(letter, COLORS[i % COLORS.length] as string), name: `Icon ${letter}${i}`, value: Math.round(10 + r() * 90) };

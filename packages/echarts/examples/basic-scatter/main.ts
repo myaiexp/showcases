@@ -1,15 +1,12 @@
 // Scatter points with built-in or SVG-path symbols and a symbolSize that is a function of the data
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, button, every } from '../../shared/chart.ts';
 
 // Seeded generator: three clusters of [x, y, weight] points.
 function cloud(seed: number): number[][][] {
-  let s = seed;
-  const next = (): number => {
-    s = (s * 1664525 + 1013904223) % 4294967296;
-    return s / 4294967296;
-  };
+  const next = seededLcg(seed);
   return ([[20, 30], [55, 60], [75, 25]] as const).map(([cx, cy]) =>
     Array.from({ length: 16 }, () => [Math.round(cx + (next() - 0.5) * 36), Math.round(cy + (next() - 0.5) * 36), Math.round(1 + next() * 99)]),
   );

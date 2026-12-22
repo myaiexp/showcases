@@ -1,14 +1,14 @@
 // A striped splat tube along Y (-1..1) and the weights binding it to bones
 import * as THREE from 'three';
 import type { PackedSplats, SplatMesh, SplatSkinning } from '@sparkjsdev/spark';
-import { rng } from '../../shared/subjects.ts';
+import { seeded } from '@/random.ts';
 
 export const NUM_BONES = 6;
 /** Distance between neighbouring bones, in the tube's rest pose. */
 export const SEGMENT = 2 / (NUM_BONES - 1);
 
 export function pushWorm(splats: PackedSplats, count: number): void {
-  const rand = rng(31);
+  const rand = seeded(31);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3(0.035, 0.035, 0.012);
   const quat = new THREE.Quaternion();

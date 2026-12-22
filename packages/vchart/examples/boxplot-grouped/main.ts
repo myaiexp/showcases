@@ -1,7 +1,8 @@
 // Grouped box plot: xField as [category, group], one color per group
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { boxRows, seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { boxRows } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(15);

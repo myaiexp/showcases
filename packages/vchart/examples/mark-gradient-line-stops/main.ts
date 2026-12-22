@@ -1,8 +1,8 @@
 // A line gradient with a hard colour split: two stops share one offset
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const rand = seeded(10);
 const make = (): { x: number; score: number }[] => {

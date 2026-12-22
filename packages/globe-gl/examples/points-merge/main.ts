@@ -1,8 +1,9 @@
 // pointsMerge: thousands of columns merged into one Three.js object for speed
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox, readout } from '../../shared/controls.ts';
-import { randomSpot, rng } from '../../shared/places.ts';
+import { randomSpot } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -15,7 +16,7 @@ interface Spot {
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Merged, the columns look the same but are one mesh: no per-point hover or click, and changes jump.' });
   const dark = await texture('dark');
-  const rand = rng(21);
+  const rand = seeded(21);
   const count = stage.preview ? 1500 : 6000;
   const data: Spot[] = Array.from({ length: count }, () => ({ ...randomSpot(rand), size: rand() }));
 

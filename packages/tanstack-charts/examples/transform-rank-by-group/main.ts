@@ -3,11 +3,12 @@ import { defineChart, dot, lineY, mountChart, rank } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { normal, rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { normal } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { readoutPanel, tableText } from '../../shared/xform-table.ts';
 
-const draw = normal(rng(31), 70, 12);
+const draw = normal(seeded(31), 70, 12);
 const scores = ['Ash', 'Birch', 'Cedar', 'Elm'].flatMap((team) => Array.from({ length: 6 }, (_, round) => ({ team, round: round + 1, score: Math.round(draw()) })));
 
 const mount: Mount = (el, ctx) => {

@@ -1,8 +1,8 @@
 // customMark animation: animation, animationAppear/Enter/Update/Exit, with a dataKey so rows keep their rect
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { swatchGrid, type SwatchRow } from '../../shared/opt-swatch.ts';
 
 const POOL = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
@@ -14,7 +14,7 @@ interface Row extends SwatchRow {
 }
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(61);
+  const r = seededLcg(61);
   // A random subset of the pool, in pool order: some rows stay, some enter, some leave.
   const frame = (): Row[] => {
     const keep = POOL.filter(() => r() > 0.35);

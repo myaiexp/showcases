@@ -1,12 +1,13 @@
 // Bin-ordinal scale: bin transform output feeds a colour scale and a legend with bin labels
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(11);
+  const rand = seeded(11);
   const values = Array.from({ length: 150 }, () => ({ v: Math.round((rand() + rand() + rand()) * 333) / 10 }));
 
   const spec: Spec = {

@@ -1,13 +1,13 @@
 // Per-mark animationAppear on a bar + line chart, timed with delay, oneByOne and totalTime
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { DAYS, mountReplay } from '../../shared/anim-data.ts';
-import { rng } from '../../shared/components-data.ts';
 import { select } from '../../shared/chart.ts';
 
 const MODES = ['defaults', 'fadeIn', 'scaleIn'] as const;
 type Mode = (typeof MODES)[number];
 
-const r = rng(77);
+const r = seededLcg(77);
 const bars = DAYS.map((day) => ({ day, kind: 'bars', value: Math.round(15 + r() * 25) }));
 const line = DAYS.map((day) => ({ day, kind: 'trend', value: Math.round(20 + r() * 25) }));
 

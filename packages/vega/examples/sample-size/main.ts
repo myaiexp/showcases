@@ -1,10 +1,11 @@
 // Sample: reservoir sampling keeps at most `size` rows of the stream
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rand = rng(251);
+const rand = seeded(251);
 const points = Array.from({ length: 400 }, () => ({ x: rand() * 100, y: rand() * 100 }));
 
 const mount: Mount = async (el, ctx) => {

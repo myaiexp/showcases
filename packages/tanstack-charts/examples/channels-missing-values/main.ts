@@ -4,8 +4,9 @@ import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { days, rng } from '../../shared/random.ts';
+import { days } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 interface Reading {
@@ -14,7 +15,7 @@ interface Reading {
   temperature: number | null;
 }
 
-const random = rng(8);
+const random = seeded(8);
 const times = days('2026-03-01', 24);
 const readings: Reading[] = times.map((time, i) => ({
   id: `r${i}`,

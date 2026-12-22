@@ -1,12 +1,12 @@
 // FAQ: HTML axis labels through enableHtmlAttribute and formatMethod returning type 'html'
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every, readout } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const TEAMS = ['Ant', 'Bee', 'Cat', 'Dog', 'Elk', 'Fox'];
 const rows = (seed: number): { team: string; score: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return TEAMS.map((team) => ({ team, score: Math.round(20 + r() * 70) }));
 };
 

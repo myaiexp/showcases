@@ -3,10 +3,10 @@ import { DEFAULT_QUERY_FILTER, findPath, findRandomPoint, type Vec3 } from 'navc
 import { generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { agentBody, face, marker, ORANGE, PINK, pathLine } from '../../shared/draw.ts';
 import { plaza } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -17,7 +17,7 @@ const mount: Mount = (el, ctx) => {
   const { navMesh } = generateSoloNavMesh({ positions, indices }, navOptions());
   stage.show(createNavMeshHelper(navMesh));
 
-  const rand = mulberry32(44);
+  const rand = seeded(44);
   const body = stage.add(agentBody(0.3, 1.2, ORANGE));
   const pin = stage.add(marker(PINK));
   let route = stage.add(pathLine([]));

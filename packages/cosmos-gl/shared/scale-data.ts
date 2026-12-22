@@ -1,5 +1,6 @@
 // Typed-array generators for big graphs: clustered points, links and colours
-import { CENTER, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { CENTER } from './data.ts';
 import { PALETTE } from './color.ts';
 
 export interface BigGraph {
@@ -17,7 +18,7 @@ export interface BigGraph {
  * own cluster (clusters are point index modulo `clusters`).
  */
 export function bigGraph(count: number, linksPerPoint = 1, clusters = 24, seed = 5): BigGraph {
-  const r = rng(seed);
+  const r = seeded(seed);
   const positions = new Float32Array(count * 2);
   const colors = new Float32Array(count * 4);
   const spread = 90 + Math.sqrt(count) * 0.35;

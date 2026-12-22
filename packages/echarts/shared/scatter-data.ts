@@ -1,11 +1,5 @@
-// Seeded random numbers, point clouds and a city list shared by the scatter/heatmap examples
-export function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s * 1664525 + 1013904223) % 4294967296;
-    return s / 4294967296;
-  };
-}
+// Point clouds and a city list shared by the scatter/heatmap examples
+import { seededLcg } from '@/random.ts';
 
 /** Approximately normal random number (sum of four uniforms), mean 0, spread about ±1. */
 export function gauss(r: () => number): number {
@@ -14,7 +8,7 @@ export function gauss(r: () => number): number {
 
 /** `n` points of [x, y] in three overlapping gaussian blobs; `shift` moves the blobs. */
 export function blobs(n: number, seed: number, shift = 0): number[][] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const centres = [
     [30 + shift, 35],
     [62, 60 - shift],

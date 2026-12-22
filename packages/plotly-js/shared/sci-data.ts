@@ -1,5 +1,6 @@
 // Scientific chart data: soil classes, engine block, airfoil, contour grid
-import { gaussianRand, rng } from './gl-data.ts';
+import { seeded } from '@/random.ts';
+import { gaussianRand } from './gl-data.ts';
 
 /**
  * The docs load these from gists and a third-party datasets repo, which the vendored docs do
@@ -41,7 +42,7 @@ export function soilClasses(): SoilClass[] {
 
 /** 220 engine-block design rows: ten correlated columns plus the colour value. */
 export function engineBlock(): Record<string, number[]> {
-  const rand = rng(11);
+  const rand = seeded(11);
   const cols: Record<string, number[]> = {};
   const keys = ['blockHeight', 'blockWidth', 'cycMaterial', 'blockMaterial', 'totalWeight', 'assemblyPW', 'HstW', 'minHW', 'minWD', 'rfBlock', 'colorVal'];
   for (const k of keys) cols[k] = [];

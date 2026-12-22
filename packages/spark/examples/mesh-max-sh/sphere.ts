@@ -1,7 +1,7 @@
 // A grey splat sphere carrying packed first-order spherical harmonics (extra.sh1)
 import * as THREE from 'three';
 import type { PackedSplats } from '@sparkjsdev/spark';
-import { rng } from '../../shared/subjects.ts';
+import { seeded } from '@/random.ts';
 
 /**
  * Packs nine values (3 coefficients x RGB) into two uint32 words as signed 7-bit fields,
@@ -25,7 +25,7 @@ function packSh1(out: Uint32Array, index: number, values: number[], sh1Max: numb
 }
 
 export function pushShSphere(splats: PackedSplats, count: number): void {
-  const rand = rng(17);
+  const rand = seeded(17);
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3(0.05, 0.05, 0.05);
   const quat = new THREE.Quaternion();

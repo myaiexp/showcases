@@ -1,8 +1,9 @@
 // Scatter labels: label.position and a formatMethod that prints the category
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { bubbles, seeded } from '../../shared/cartesian-data.ts';
+import { bubbles } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = bubbles(seeded(70), 9);

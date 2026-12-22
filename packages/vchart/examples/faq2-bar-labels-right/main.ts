@@ -1,8 +1,8 @@
 // FAQ: a right-aligned column of values from an extensionMark text mark
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const NAMES = ['Walmart', 'Amazon', 'Apple', 'CVS', 'Costco', 'Kroger', 'Target', 'Home Depot'];
 

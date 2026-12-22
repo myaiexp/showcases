@@ -1,15 +1,15 @@
 // Two regions in a grid layout: a pie on top spanning two columns, a line chart below with its axes
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const pieRows = (seed: number): { type: string; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return ['a', 'b'].map((type) => ({ type, value: Math.round(10 + r() * 40) }));
 };
 const lineRows = (seed: number): { x: string; y: number; type: string }[] => {
-  const r = rng(seed + 50);
+  const r = seededLcg(seed + 50);
   return ['1', '2', '3', '4', '5'].flatMap((x) => ['a', 'b'].map((type) => ({ x, y: Math.round(10 + r() * 50), type })));
 };
 

@@ -1,9 +1,9 @@
 // scene axis backgrounds: tinted walls, grid and zero-line colours on the three planes
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { toggle } from '../../shared/controls.ts';
 import { randoms } from '../../shared/fund-util.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 // The docs' pastel walls with white grids, darkened one step so they sit on a dark page.
@@ -11,7 +11,7 @@ const WALLS = { xaxis: 'rgb(70, 70, 120)', yaxis: 'rgb(110, 70, 120)', zaxis: 'r
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(13);
+  const r = seeded(13);
   const cloud = (n: number, mul: number, opacity: number): Plotly.Data => ({
     type: 'scatter3d', mode: 'markers', opacity, marker: { size: 3 }, x: randoms(r, n, mul), y: randoms(r, n, mul), z: randoms(r, n, mul),
   });

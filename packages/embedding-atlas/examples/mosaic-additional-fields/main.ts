@@ -1,8 +1,8 @@
 // additionalFields: extra columns or SQL expressions carried on each DataPoint
 import { EmbeddingViewMosaic, type DataPoint } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/data.ts';
 import { pointsTable } from '../../shared/table.ts';
 
 interface Props {
@@ -55,7 +55,7 @@ const mount: Mount = async (el, ctx) => {
   });
   stage.own(view);
 
-  const r = rng(8);
+  const r = seeded(8);
   if (stage.preview) stage.every(1500, () => view.update({ tooltip: Math.floor(r() * count) }));
   return stage.dispose;
 };

@@ -1,12 +1,13 @@
 // FAQ: left-aligned bar labels with position inside-left, and what smartInvert does to their colour
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
 const NAMES = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn'];
 const rows = (seed: number): { planet: string; moons: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return NAMES.map((planet) => ({ planet, moons: Math.round(1 + r() * 60) }));
 };
 

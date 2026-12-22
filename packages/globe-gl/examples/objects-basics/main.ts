@@ -1,7 +1,7 @@
 // Objects: without objectThreeObject each datum is a translucent yellow sphere
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/places.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -16,7 +16,7 @@ const mount: Mount = async (el, ctx) => {
   const dark = await texture('dark');
 
   // Objects read `lat`, `lng` and `name` by default (the name is the tooltip).
-  const rand = rng(11);
+  const rand = seeded(11);
   const sites: Site[] = Array.from({ length: stage.preview ? 14 : 24 }, (_, i) => ({
     name: `Site ${i + 1}`,
     lat: 36 + rand() * 24,

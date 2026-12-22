@@ -1,8 +1,8 @@
 // Fully styled box plots: jittered points, thin whiskers, translucent fills
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/stat-data.ts';
 
 const names = ['Carmelo<br>Anthony', 'Dwyane<br>Wade', 'Deron<br>Williams', 'Brook<br>Lopez', 'Damian<br>Lillard', 'David<br>West', 'Blake<br>Griffin', 'David<br>Lee', 'Demar<br>Derozan'];
 const spread = [10, 20, 25, 40, 45, 30, 20, 15, 43];
@@ -10,7 +10,7 @@ const colors = ['rgba(93, 164, 214, 0.5)', 'rgba(255, 144, 14, 0.5)', 'rgba(44, 
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 480 });
-  const rand = rng(7); // the docs draw Math.random() * mul, 31 points a player
+  const rand = seeded(7); // the docs draw Math.random() * mul, 31 points a player
 
   await Plotly.newPlot(
     stage.div,

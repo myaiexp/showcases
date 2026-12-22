@@ -1,5 +1,6 @@
 // Builds a binary 3DGS .ply file in memory: header plus one float row per splat
-import { hue, rng } from '../../shared/gsplat.ts';
+import { seeded } from '@/random.ts';
+import { hue } from '../../shared/gsplat.ts';
 
 const PROPERTIES = ['x', 'y', 'z', 'f_dc_0', 'f_dc_1', 'f_dc_2', 'opacity', 'scale_0', 'scale_1', 'scale_2', 'rot_0', 'rot_1', 'rot_2', 'rot_3'];
 const SH_C0 = 0.28209479177387814; // degree-0 spherical harmonic, colour = 0.5 + SH_C0 * f_dc
@@ -14,7 +15,7 @@ export function buildPly(count: number, seed = 5): Uint8Array {
   const bytes = new Uint8Array(header.length + count * PROPERTIES.length * 4);
   bytes.set(header);
   const view = new DataView(bytes.buffer);
-  const r = rng(seed);
+  const r = seeded(seed);
   const row = new Float32Array(PROPERTIES.length);
   for (let i = 0; i < count; i++) {
     const t = i / count;

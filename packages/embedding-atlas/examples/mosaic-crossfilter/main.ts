@@ -2,8 +2,9 @@
 import { EmbeddingViewMosaic } from 'embedding-atlas';
 import { Selection } from '@uwdata/mosaic-core';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng, topicPoints } from '../../shared/data.ts';
+import { gauss, topicPoints } from '../../shared/data.ts';
 import { pointsTable } from '../../shared/table.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -12,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
   const count = stage.preview ? 6000 : 40000;
   // A second projection of the same rows: topics side by side on u, y (plus noise) on v.
   const points = topicPoints({ count });
-  const r = rng(21);
+  const r = seeded(21);
   const u = new Float32Array(count);
   const v = new Float32Array(count);
   for (let i = 0; i < count; i++) {

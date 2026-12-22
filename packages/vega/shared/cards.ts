@@ -1,8 +1,6 @@
-// Card helpers: a seeded rng, normal draws, and timers that step signals in cards only
+// Card helpers: normal draws and timers that step signals in cards only
 import type { View } from 'vega';
 import type { Stage } from './stage.ts';
-
-export { seeded as rng } from '@/random.ts';
 
 /** Standard normal draws (Box-Muller) from a uniform generator. */
 export function normals(rand: () => number): () => number {

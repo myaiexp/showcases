@@ -2,12 +2,12 @@
 import * as THREE from 'three';
 import { SplatMesh, type PackedSplats } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { controlBar, slider } from '../../shared/controls.ts';
-import { rng } from '../../shared/subjects.ts';
 
 function buildGalaxy(splats: PackedSplats, count: number, arms: number): void {
-  const rand = rng(42);
+  const rand = seeded(42);
   // One set of objects for every splat: pushSplat encodes them and keeps no reference.
   const center = new THREE.Vector3();
   const scales = new THREE.Vector3();

@@ -5,8 +5,6 @@
 // topic's words, so text-based cluster labels have something to find.
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 /** A standard normal sample (Box–Muller). */
 export function gauss(r: () => number): number {
   return Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());

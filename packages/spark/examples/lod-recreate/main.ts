@@ -2,9 +2,10 @@
 import * as THREE from 'three';
 import { SplatMesh } from '@sparkjsdev/spark';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { button, controlBar, overlay } from '../../shared/controls.ts';
-import { pushTerrain, rng } from '../../shared/subjects.ts';
+import { pushTerrain } from '../../shared/subjects.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, {
@@ -18,7 +19,7 @@ const mount: Mount = (el, ctx) => {
   terrain.initialized.then(() => terrain.createLodSplats());
   stage.scene.add(terrain);
 
-  const rand = rng(99);
+  const rand = seeded(99);
   const scorch = new THREE.Color(0.12, 0.08, 0.05);
   let busy = false;
   const dig = async (): Promise<void> => {

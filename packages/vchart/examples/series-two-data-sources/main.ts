@@ -1,7 +1,7 @@
 // A bar series and a line series, each bound to its own data entry through dataId
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const YEARS = ['1990', '1991', '1993', '1995'];
 const rand = seeded(13);

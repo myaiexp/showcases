@@ -1,13 +1,13 @@
 // dataKey: which datum a bar stands for across updateData calls
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const NAMES = ['Alder', 'Birch', 'Cedar', 'Dogwood', 'Elm', 'Fir', 'Ginkgo'];
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(9);
+  const r = seededLcg(9);
   const scores = new Map(NAMES.map((n) => [n, Math.round(20 + r() * 60)]));
   // Every step moves each score and sorts the ranking, so the order of the data changes.
   const step = (): { name: string; value: number }[] => {

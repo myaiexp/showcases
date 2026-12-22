@@ -1,7 +1,8 @@
 // Horizontal bars: direction horizontal, the value on xField and the category on yField
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { seeded, type Datum } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { type Datum } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const BRANDS = ['Apple', 'Google', 'Amazon', 'Microsoft', 'Coca-Cola', 'Samsung', 'Toyota', 'Mercedes', 'Intel', 'Nike'];

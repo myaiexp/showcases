@@ -22,12 +22,6 @@ export const UNEVEN: Slice[] = [
   { name: 'Other', value: 4 },
 ];
 
-/** Deterministic pseudo-random numbers (seeded), so reloads show the same data. */
-export function rng(seed: number): () => number {
-  let s = seed;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
-
 /** Funnel stages with the planned (expected) and the achieved (actual) count. */
 export const STAGES = [
   { name: 'Visits', expected: 100, actual: 100 },

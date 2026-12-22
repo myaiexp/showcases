@@ -2,7 +2,7 @@
 import * as vega from "vega";
 import type { Spec } from "vega";
 import type { Mount } from "@/types.ts";
-import { rng } from "../../shared/cards.ts";
+import { seeded } from "@/random.ts";
 import { toggle } from "../../shared/controls.ts";
 import { createStage } from "../../shared/stage.ts";
 
@@ -63,7 +63,7 @@ const mount: Mount = async (el, ctx) => {
   const view = await stage.render(spec);
 
   // A random walk, one point per tick: insert the newest point and remove the one that fell off.
-  const rand = rng(33);
+  const rand = seeded(33);
   let t = 0;
   let v = 0;
   let running = true;

@@ -1,8 +1,8 @@
 // Two regions on a grid layout: a pie and a bar chart sharing one legend
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const rand = seeded(9);
 const pieValues = (): { type: string; value: number }[] =>

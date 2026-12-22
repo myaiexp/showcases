@@ -1,9 +1,9 @@
 // A cell's children overlap their parent instead of nesting inside it
 import { cellEdgeLengthAvg, cellToBoundary, cellToChildren, cellToLonLat, lonLatToCell } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap, ll, type LonLat } from '../../shared/map.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/random.ts';
 import { city } from '../../shared/world.ts';
 
 type Ring = ReturnType<typeof cellToBoundary>;
@@ -24,7 +24,7 @@ const mount: Mount = (el, ctx) => {
     parentRing = cellToBoundary(parent);
     kids = ids.map((c) => cellToBoundary(c));
     // Sample points inside each child (by lonLatToCell) and ask whether the parent cell holds them too.
-    const rand = rng(3);
+    const rand = seeded(3);
     share = ids.map((child, i) => {
       const xs = kids[i]!.map((p) => p[0]);
       const ys = kids[i]!.map((p) => p[1]);

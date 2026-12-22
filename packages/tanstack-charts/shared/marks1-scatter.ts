@@ -1,5 +1,6 @@
 // Noisy x/y points around a line, grouped, for regression and dot examples
-import { normal, rng } from './random.ts';
+import { seeded } from '@/random.ts';
+import { normal } from './random.ts';
 
 export interface Point {
   group: string;
@@ -14,7 +15,7 @@ export function noisyLines(
   noise = 3,
   seed = 17,
 ): Point[] {
-  const random = rng(seed);
+  const random = seeded(seed);
   const jitter = normal(random, 0, noise);
   const rows: Point[] = [];
   for (const [group, [intercept, slope]] of Object.entries(groups)) {

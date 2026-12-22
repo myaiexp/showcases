@@ -1,8 +1,9 @@
 // Stack totals: totalLabel, its position and a formatMethod
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { grouped, seeded } from '../../shared/cartesian-data.ts';
+import { grouped } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = grouped(seeded(61), ['Q1', 'Q2', 'Q3', 'Q4'], ['Web', 'Store', 'Phone'], 10, 50);

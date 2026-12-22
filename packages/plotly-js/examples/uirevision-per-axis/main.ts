@@ -1,8 +1,8 @@
 // xaxis.uirevision and yaxis.uirevision: reset one axis' zoom and keep the other's
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, select } from '../../shared/controls.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 import { guiRelayout } from '../../shared/fund-util.ts';
 
@@ -11,7 +11,7 @@ type Which = (typeof AXES)[number];
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 400 });
-  const rand = rng(11);
+  const rand = seeded(11);
   const x = Array.from({ length: 12 }, (_, i) => i);
   const newData = (): Plotly.Data[] => [{ x, y: x.map((i) => Math.sin(i / 2) * 3 + rand() * 2), mode: 'lines+markers', line: { color: '#f472b6' } }];
 

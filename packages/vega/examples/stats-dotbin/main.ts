@@ -1,16 +1,17 @@
 // dotbin gives sorted values dot-plot bin locations; smoothing evens the stacks
 import * as vega from 'vega';
+import { seeded } from '@/random.ts';
 import { api } from '../../shared/vega-api.ts';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { normals, rng } from '../../shared/cards.ts';
+import { normals } from '../../shared/cards.ts';
 import { slider, toggle } from '../../shared/controls.ts';
 import { labelMark } from '../../shared/stats-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const gauss = normals(rng(23));
+  const gauss = normals(seeded(23));
   const sorted = Array.from({ length: 70 }, () => 50 + gauss() * 14).sort((a, b) => a - b);
 
   const compute = (step: number, smooth: boolean): { dots: object[]; label: string } => {

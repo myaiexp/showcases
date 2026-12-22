@@ -1,9 +1,10 @@
 // One scattermap trace per meteorite class, so the legend names and toggles each group of landings
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { restyle } from '../../shared/basic-util.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 import { darkMapStyle, landLayers } from '../../shared/tiles.ts';
 
 // The docs read meteorites_subset.csv from a personal repo; that host stays out, so seeded landings
@@ -23,7 +24,7 @@ const mount: Mount = async (el, ctx) => {
   const land = await landLayers({ detail: '110m', fill: '#2a2f3a' });
   if (ctx.signal.aborted) return () => {};
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(77);
+  const r = seeded(77);
   const g = gauss(r);
   const found = classes.map(() =>
     Array.from({ length: 70 }, () => {

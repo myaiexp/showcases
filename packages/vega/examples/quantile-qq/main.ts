@@ -1,11 +1,12 @@
 // Quantile: compare two samples by their quantiles in a quantile-quantile plot
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { groupedRows } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rand = rng(211);
+const rand = seeded(211);
 // Sample b is skewed right, so its upper quantiles outrun sample a's.
 const skewed = Array.from({ length: 80 }, () => ({ g: 'b', v: Math.round((12 - Math.log(1 - rand()) * 22) * 10) / 10 }));
 const values = [...groupedRows(212, [['a', 40, 14]], 80), ...skewed];

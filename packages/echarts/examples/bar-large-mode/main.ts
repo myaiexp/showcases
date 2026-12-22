@@ -1,7 +1,7 @@
 // Large mode: one bar series with thousands of bars, switching large and largeThreshold and timing the redraw
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/bar-data.ts';
 
 /** A noisy wave, deterministic for a given count. */
 function wave(count: number): number[] {

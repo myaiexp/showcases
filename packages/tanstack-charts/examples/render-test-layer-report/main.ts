@@ -3,14 +3,15 @@ import { createChartScene, defineChart, lineY, renderChartSvg } from '@tanstack/
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleUtc } from '@tanstack/charts/scales/time';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
-import { days, rng, walk } from '../../shared/random.ts';
+import { days, walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 type Defect = 'none' | 'dates' | 'unit';
 const defects: readonly (readonly [Defect, string])[] = [['none', 'no defect'], ['dates', 'every date parsed as the same day'], ['unit', 'values multiplied by 1000']];
 const dates = days('2025-03-01', 30);
-const values = walk(rng(5), 30, 50, 3);
+const values = walk(seeded(5), 30, 50, 3);
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Pick a defect: the first flagged layer is where to look, and the renderer is not the cause.' });

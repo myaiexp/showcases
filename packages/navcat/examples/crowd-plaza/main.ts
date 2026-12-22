@@ -3,10 +3,10 @@ import { createFindNearestPolyResult, DEFAULT_QUERY_FILTER, findNearestPoly, typ
 import { crowd, generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { agentBody, face, PALETTE } from '../../shared/draw.ts';
 import { plaza } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -23,7 +23,7 @@ const mount: Mount = (el, ctx) => {
   stage.show(createNavMeshHelper(navMesh));
 
   // Each commuter walks from one side of the plaza to the opposite one, then turns round.
-  const rand = mulberry32(11);
+  const rand = seeded(11);
   const sideTarget = (side: number): Vec3 => {
     const along = (rand() - 0.5) * 18;
     const edge = 10.5;

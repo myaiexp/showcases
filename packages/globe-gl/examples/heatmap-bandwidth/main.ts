@@ -1,8 +1,9 @@
 // Heatmaps: heatmapBandwidth sets how far each point spreads, in angular degrees
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { cities, rng } from '../../shared/places.ts';
+import { cities } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 import { heatmapBackend } from '../../shared/gpu.ts';
@@ -16,7 +17,7 @@ const mount: Mount = async (el, ctx) => {
   await heatmapBackend();
 
   // About 100 points: a few jittered copies of the biggest cities.
-  const rand = rng(7);
+  const rand = seeded(7);
   const points: Pt[] = cities.slice(0, 30).flatMap((c) =>
     Array.from({ length: Math.ceil(c.pop / 8) }, (): Pt => [c.lat + (rand() - 0.5) * 6, c.lng + (rand() - 0.5) * 6]),
   );

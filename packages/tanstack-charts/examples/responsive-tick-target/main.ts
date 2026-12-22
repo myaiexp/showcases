@@ -2,12 +2,13 @@
 import { defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
 import { breathe } from '../../shared/style-box.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rows = walk(rng(31), 60, 50, 3).map((value, i) => ({ id: `p${i}`, i, value }));
+const rows = walk(seeded(31), 60, 50, 3).map((value, i) => ({ id: `p${i}`, i, value }));
 const clamp = (lo: number, v: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 
 const mount: Mount = (el, ctx) => {

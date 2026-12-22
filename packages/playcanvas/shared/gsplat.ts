@@ -5,8 +5,6 @@ import { seeded } from '@/random.ts';
 import { createOrbit, type Orbit } from './orbit.ts';
 import { createStage, type Stage, type StageOptions } from './stage.ts';
 
-export { seeded as rng };
-
 /** Splat attributes in plain arrays: what the default GSplatFormat stores per splat. */
 export interface SplatCloud {
   count: number;

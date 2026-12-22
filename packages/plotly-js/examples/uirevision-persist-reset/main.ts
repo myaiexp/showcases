@@ -1,14 +1,14 @@
 // layout.uirevision: keep the reader's zoom across Plotly.react, or reset it by changing the value
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, toggle } from '../../shared/controls.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 import { guiRelayout } from '../../shared/fund-util.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 400 });
-  const rand = rng(7);
+  const rand = seeded(7);
   const x = [1, 2, 3, 4, 5];
   const newData = (): Plotly.Data[] =>
     ['#f59e0b', '#60a5fa', '#34d399'].map((color) => ({ x, y: x.map(() => rand()), mode: 'lines', line: { color } }));

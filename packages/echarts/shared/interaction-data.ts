@@ -1,7 +1,5 @@
 // Sample data for the tooltip, axisPointer, dataZoom, visualMap and brush examples
-import { seeded } from './line-data.ts';
-
-export { seeded };
+import { seeded } from '@/random.ts';
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

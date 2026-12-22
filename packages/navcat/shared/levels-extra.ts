@@ -1,12 +1,12 @@
 // Larger sample levels: rolling terrain, islands over a void, two-storey tower
 import * as THREE from 'three';
 import type { Vec3 } from 'navcat';
+import { seeded } from '@/random.ts';
 import { block, clay, FLOOR, level, type Level, PROP, pillar, ramp, slab } from './levels.ts';
-import { mulberry32 } from './random.ts';
 
 /** Smooth seeded value noise in [0, 1] over the plane. */
 function valueNoise(seed: number): (x: number, z: number) => number {
-  const rand = mulberry32(seed);
+  const rand = seeded(seed);
   const grid = Array.from({ length: 64 * 64 }, () => rand());
   const at = (i: number, j: number): number => grid[(((j % 64) + 64) % 64) * 64 + (((i % 64) + 64) % 64)]!;
   const s = (t: number): number => t * t * (3 - 2 * t);

@@ -1,6 +1,7 @@
 // Several scatter readings per category on a category axis, in either orientation
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { button, controlBar, createChart, every, select } from '../../shared/chart.ts';
 
 const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -8,11 +9,7 @@ const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 // Seeded readings: 6 per day, as [dayName, value]. With a category axis the first element of
 // a pair may be the category name (or its index).
 function readings(seed: number): [string, number][] {
-  let s = seed;
-  const next = (): number => {
-    s = (s * 1664525 + 1013904223) % 4294967296;
-    return s / 4294967296;
-  };
+  const next = seededLcg(seed);
   return days.flatMap((d, i) => Array.from({ length: 6 }, (): [string, number] => [d, Math.round(160 + 50 * Math.sin(i) + next() * 120)]));
 }
 

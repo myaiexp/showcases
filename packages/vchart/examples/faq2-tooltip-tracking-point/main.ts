@@ -1,7 +1,7 @@
 // FAQ: follow the tooltip with your own marker: dimensionHover plus convertDatumToPosition
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createChart, every, readout } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const XS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 

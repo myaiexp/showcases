@@ -1,8 +1,9 @@
 // Box plot outliers: outliersField and outliersStyle
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select, slider } from '../../shared/chart.ts';
-import { boxRows, seeded } from '../../shared/cartesian-data.ts';
+import { boxRows } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = boxRows(seeded(48), ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);

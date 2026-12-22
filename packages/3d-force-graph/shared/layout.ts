@@ -1,5 +1,5 @@
 // Layout helpers for the force engine examples: throw the nodes about, so a layout has to settle again
-import { rng } from './data.ts';
+import { seeded } from '@/random.ts';
 
 interface Positioned {
   x?: number;
@@ -16,7 +16,7 @@ interface Positioned {
  * `d3ReheatSimulation()`. `dims` leaves y and z alone below 3 (they are erased by numDimensions).
  */
 export function scramble(nodes: readonly object[], spread: number, dims: 1 | 2 | 3 = 3, seed = Math.floor(Math.random() * 1e6)): void {
-  const r = rng(seed);
+  const r = seeded(seed);
   for (const n of nodes as Positioned[]) {
     n.x = (r() * 2 - 1) * spread;
     if (dims > 1) n.y = (r() * 2 - 1) * spread;

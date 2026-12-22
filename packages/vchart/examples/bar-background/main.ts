@@ -1,8 +1,9 @@
 // Bar background tracks: barBackground visible, per bar or per group through fieldLevel
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { grouped, seeded } from '../../shared/cartesian-data.ts';
+import { grouped } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = grouped(seeded(4), ['Mon', 'Tue', 'Wed', 'Thu'], ['a', 'b'], 20, 90);

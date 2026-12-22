@@ -1,10 +1,10 @@
 // layout.type 'grid': legend, pie region, left axis, line region and bottom axis on a 2 x 4 grid
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(11);
+  const r = seededLcg(11);
   const pie = () => ['a', 'b', 'c'].map((type) => ({ type, value: Math.round(10 + r() * 40) }));
   const line = () => ['1', '2', '3', '4', '5'].flatMap((x) => ['a', 'b'].map((type) => ({ x, type, y: Math.round(10 + r() * 50) })));
   const { vchart, release } = createChart(el, ctx, {

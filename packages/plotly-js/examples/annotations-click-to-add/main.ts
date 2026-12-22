@@ -2,16 +2,17 @@
 import Plotly from 'plotly.js';
 import type { Annotation } from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { relayout } from '../../shared/basic-util.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
 const COLORS = ['rgba(200, 50, 100, .9)', 'rgba(150, 90, 220, .9)', 'rgba(10, 180, 180, .9)'];
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 460 });
-  const normal = gauss(rng(5));
+  const normal = gauss(seeded(5));
   const around = (mean: number): number[] => MONTHS.map(() => mean + normal());
   const x = around(3);
   const series = [

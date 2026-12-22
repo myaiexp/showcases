@@ -1,8 +1,9 @@
 // Mark states: point.state.hover and point.state.selected, driven by setHovered and setSelected
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
-import { classScores, seeded } from '../../shared/concepts-data.ts';
+import { classScores } from '../../shared/concepts-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const bar = ctx.preview ? null : controlBar(el);

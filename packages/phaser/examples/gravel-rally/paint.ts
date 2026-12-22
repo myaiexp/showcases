@@ -1,6 +1,6 @@
 // Gravel Rally paint: road, tarmac and verge drawn once into a RenderTexture
 import * as Phaser from 'phaser';
-import { rng } from './rng.ts';
+import { seeded } from '@/random.ts';
 import { GATES, HALF, isTarmac, type Track } from './track.ts';
 import { worldRect } from './trees.ts';
 
@@ -17,7 +17,7 @@ export function paintTrack(scene: Phaser.Scene, t: Track, scale: number): Phaser
   rt.setOrigin(0, 0).setScale(1 / scale);
   const g = scene.add.graphics();
   g.setPosition(-rect.x * scale, -rect.y * scale).setScale(scale);
-  const r = rng(t.seed * 5 + 1);
+  const r = seeded(t.seed * 5 + 1);
 
   const at = (i: number, off: number): [number, number] => {
     const k = ((i % t.n) + t.n) % t.n;

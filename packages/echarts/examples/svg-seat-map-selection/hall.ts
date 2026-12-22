@@ -1,5 +1,5 @@
 // A cinema hall drawn as an SVG string: a screen and 6 rows of 8 named seats, some already taken
-import { rng } from '../../shared/scatter-data.ts';
+import { seededLcg } from '@/random.ts';
 
 export const ROWS = ['A', 'B', 'C', 'D', 'E', 'F'];
 export const COLS = 8;
@@ -7,7 +7,7 @@ export const PRICE: Record<string, number> = { A: 16, B: 16, C: 12, D: 12, E: 9,
 
 export const seatName = (row: string, col: number): string => `${row}${col + 1}`;
 
-const r = rng(3);
+const r = seededLcg(3);
 /** Seats that are sold already, decided once with a seeded generator. */
 export const TAKEN = new Set(ROWS.flatMap((row) => Array.from({ length: COLS }, (_, c) => seatName(row, c))).filter(() => r() < 0.3));
 

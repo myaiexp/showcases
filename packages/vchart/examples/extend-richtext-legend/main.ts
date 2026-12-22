@@ -1,12 +1,12 @@
 // legends.item.value.formatMethod: rich text with a colour that depends on the data
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const TYPES = ['oxygen', 'silicon', 'aluminum'];
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(5);
+  const r = seededLcg(5);
   const frame = () => TYPES.map((type) => ({ type, value: Math.round(10 + r() * 60), change: Math.round((r() - 0.5) * 40) }));
   let current = frame();
   const { vchart, release } = createChart(el, ctx, {

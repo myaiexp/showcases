@@ -7,8 +7,8 @@ import {
   registerDomTooltipHandler,
   registerTooltip,
 } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { createChart, every, readout } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 // The register functions from How_to_Import_VChart.md. Registering again is harmless here,
 // because the gallery's shared setup imports the whole package.

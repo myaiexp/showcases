@@ -1,10 +1,10 @@
 // animationAppear.bar { oneByOne: true, totalTime }: a capped stagger over many bars
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { mountReplay } from '../../shared/anim-data.ts';
-import { rng } from '../../shared/components-data.ts';
 import { slider } from '../../shared/chart.ts';
 
-const r = rng(63);
+const r = seededLcg(63);
 const rows = Array.from({ length: 40 }, (_, i) => ({ n: String(i + 1), v: Math.round(10 + r() * 60) }));
 
 const mount: Mount = (el, ctx) =>

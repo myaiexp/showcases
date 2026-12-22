@@ -1,6 +1,7 @@
 // Helpers for the Chart Events, Controls, Animations and Streaming examples
 import Plotly from 'plotly.js';
-import { gauss, rng } from './stat-data.ts';
+import { seeded } from '@/random.ts';
+import { gauss } from './stat-data.ts';
 
 /** The parts of a plotly event payload the examples read (the bundled types are narrower). */
 export interface EvPoint {
@@ -34,7 +35,7 @@ export const asEv = (raw: unknown): Ev => raw as Ev;
 
 /** n seeded normal draws around a mean: the docs' d3.range(N).map(d3.random.normal(mean)). */
 export function normals(seed: number, n: number, mean = 0, sd = 1): number[] {
-  const g = gauss(rng(seed));
+  const g = gauss(seeded(seed));
   return Array.from({ length: n }, () => mean + sd * g());
 }
 

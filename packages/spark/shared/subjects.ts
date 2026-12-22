@@ -3,8 +3,6 @@ import * as THREE from 'three';
 import type { PackedSplats } from '@sparkjsdev/spark';
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 /** The splat file the docs' quick start loads. Full views only: cards never fetch it. */
 export const BUTTERFLY_URL = 'https://sparkjs.dev/assets/splats/butterfly.spz';
 

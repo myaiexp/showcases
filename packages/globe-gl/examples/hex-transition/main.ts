@@ -1,8 +1,9 @@
 // Hex Bin: hexTransitionDuration grows and shrinks hexagons when the points change
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, slider } from '../../shared/controls.ts';
-import { cities, rng } from '../../shared/places.ts';
+import { cities } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -15,7 +16,7 @@ interface Spot {
 
 // Gaussian clouds around the big cities, the same on every mount.
 function scatter(seed: number, perMillion: number, spread = 3): Spot[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const gauss = (): number => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
   return cities.flatMap((c) =>
     Array.from({ length: Math.max(1, Math.round(c.pop * perMillion)) }, (): Spot => ({

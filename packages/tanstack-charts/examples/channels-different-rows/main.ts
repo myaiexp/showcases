@@ -3,7 +3,8 @@ import { defineChart, lineY, mountChart, rect, text } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 interface Window {
@@ -19,7 +20,7 @@ interface Annotation {
 }
 
 const windows: Window[] = [{ start: 6, end: 10, minimum: 10, maximum: 40 }, { start: 15, end: 18, minimum: 10, maximum: 40 }];
-const readings = walk(rng(2), 24, 24, 2.5).map((temperature, hour) => ({ id: `h${hour}`, hour, temperature }));
+const readings = walk(seeded(2), 24, 24, 2.5).map((temperature, hour) => ({ id: `h${hour}`, hour, temperature }));
 const annotations: Annotation[] = [{ hour: 8, level: 38, label: 'maintenance' }, { hour: 16.5, level: 38, label: 'maintenance' }];
 
 const mount: Mount = (el, ctx) => {

@@ -1,5 +1,6 @@
 // Sample data shared by the Pie, Rose, Radar, Gauge, Progress, Liquid and Funnel examples
-import { pick, rng } from './components-data.ts';
+import { seededLcg } from '@/random.ts';
+import { pick } from './components-data.ts';
 
 export interface Slice {
   type: string;
@@ -20,7 +21,7 @@ export const ELEMENTS: Slice[] = [
 
 /** Returns a function that gives the items with every value rescaled at random, a new set on each call. */
 export function jitterer<T extends { value: number }>(items: readonly T[], seed = 5, spread = 0.6): () => T[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return () => items.map((d) => ({ ...d, value: Math.round(d.value * (1 - spread / 2 + r() * spread) * 100) / 100 }));
 }
 
@@ -34,7 +35,7 @@ export interface MonthRow {
 
 /** One value per (month, type) pair for the rose and radar charts. */
 export function monthRows(types: readonly string[] = ['A', 'B', 'C'], months: readonly string[] = MONTHS, seed = 9): MonthRow[] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return types.flatMap((type) => months.map((month) => ({ month, type, value: Math.round(20 + r() * 70) })));
 }
 
@@ -43,4 +44,4 @@ export function nudgeRows(rows: readonly MonthRow[], r: () => number): MonthRow[
   return rows.map((d) => ({ ...d, value: Math.max(5, Math.round(d.value + (r() - 0.5) * 40)) }));
 }
 
-export { pick, rng };
+export { pick };

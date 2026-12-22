@@ -1,9 +1,9 @@
 // EffectScatter with rippleEffect on points and a switch between render and emphasis triggers
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
 
-let seed = 5;
-const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rnd = seededParkMiller(5);
 const plain = Array.from({ length: 40 }, () => [Math.round(rnd() * 100), Math.round(rnd() * 100)]);
 const hot = [[20, 70], [55, 40], [80, 85]];
 

@@ -1,7 +1,8 @@
 // Percentage stacked radar: percent: true on top of stack normalises every month to 100%
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { monthRows, nudgeRows, rng } from '../../shared/polar-data.ts';
+import { monthRows, nudgeRows } from '../../shared/polar-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const rows = monthRows(['A', 'B', 'C'], undefined, 23);
@@ -26,7 +27,7 @@ const mount: Mount = (el, ctx) => {
       { orient: 'angle', tick: { visible: false }, domainLine: { visible: false }, grid: { style: { lineDash: [0] } } },
     ],
   });
-  const r = rng(15);
+  const r = seededLcg(15);
   let current = rows;
   const stop = every(2000, () => {
     current = nudgeRows(current, r);

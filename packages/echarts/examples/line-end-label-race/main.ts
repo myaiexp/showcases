@@ -1,8 +1,8 @@
 // endLabel on a growing multi-series line, with valueAnimation and moveOverlap toggles
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createChart, controlBar, button, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/line-data.ts';
 
 const names = ['Alpha', 'Bravo', 'Charlie', 'Delta'];
 const WINDOW = 24;

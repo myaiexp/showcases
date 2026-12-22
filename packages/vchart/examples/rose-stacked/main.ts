@@ -1,7 +1,8 @@
 // Stacked rose: stack: true piles the series of each month outward along the radius
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { monthRows, nudgeRows, rng } from '../../shared/polar-data.ts';
+import { monthRows, nudgeRows } from '../../shared/polar-data.ts';
 
 const mount: Mount = (el, ctx) => {
   const rows = monthRows(['0-3', '3-6', '6-9', '9-12'], ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 31);
@@ -21,7 +22,7 @@ const mount: Mount = (el, ctx) => {
       { orient: 'radius', label: { visible: !ctx.preview }, grid: { visible: true, smooth: true } },
     ],
   });
-  const r = rng(6);
+  const r = seededLcg(6);
   let current = rows;
   const stop = every(2000, () => {
     current = nudgeRows(current, r);

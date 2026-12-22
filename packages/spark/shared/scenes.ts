@@ -1,7 +1,7 @@
 // Sample splat scenes: blob shells, plus an easing helper
 import * as THREE from 'three';
 import type { PackedSplats } from '@sparkjsdev/spark';
-import { rng } from './subjects.ts';
+import { seeded } from '@/random.ts';
 
 const center = new THREE.Vector3();
 const scales = new THREE.Vector3();
@@ -25,7 +25,7 @@ export interface BlobShellOptions {
  */
 export function pushBlobShell(splats: PackedSplats, opts: BlobShellOptions = {}): void {
   const { count = 1500, radius = 0.9, scale = 0.08, opacity = 0.9, seed = 5, hue = 0 } = opts;
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const dir = new THREE.Vector3();
   for (let i = 0; i < count; i++) {
     dir.set(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize();

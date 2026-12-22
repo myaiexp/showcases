@@ -3,11 +3,11 @@ import { colorGradientLegend, defineChart, dot, mountChart } from '@tanstack/cha
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { scaleLinear as d3Linear } from 'd3-scale';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
-import { rng } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(61);
+const random = seeded(61);
 const rows = Array.from({ length: 70 }, (_, i) => ({ id: `p${i}`, x: random() * 100, y: random() * 100, change: Math.round((random() - 0.5) * 40) }));
 const ranges = [
   [['#1d4ed8', '#f1f5f9', '#b91c1c'], 'blue, near white, red'],

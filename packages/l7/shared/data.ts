@@ -1,8 +1,6 @@
-// Sample data made in code: seeded random, world cities, scattered points, routes
+// Sample data made in code: world cities, scattered points, routes
 import type { Feature, FeatureCollection, LineString, Point } from 'geojson';
 import { seeded } from '@/random.ts';
-
-export { seeded as rng };
 
 /** A normal deviate from a uniform source (Box–Muller). */
 export function gauss(r: () => number): number {

@@ -1,12 +1,13 @@
 // FAQ: make the stack, legend and tooltip order agree: stackInverse, field domain and updateContent
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { pick, rng } from '../../shared/components-data.ts';
+import { pick } from '../../shared/components-data.ts';
 
 const GROUPS = ['China', 'USA', 'EU', 'Africa'];
 const TYPES = ['Nail polish', 'Lipstick', 'Mascara', 'Rouge'];
-const r = rng(31);
+const r = seededLcg(31);
 const values = TYPES.flatMap((type) => GROUPS.map((country) => ({ type, country, value: Math.round(3000 + r() * 12000) })));
 const MODES = ['default', 'stackInverse', 'updateContent reverse', 'domain + sortIndex'] as const;
 

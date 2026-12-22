@@ -1,15 +1,16 @@
 // Continuous error bands: two hidden lines filled with tonexty around a line
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 
 const days = Array.from({ length: 50 }, (_, i) => new Date(Date.UTC(2001, 1, 1 + i)).toISOString().slice(0, 10));
 
 /** A wandering measurement with a variable-width band; the docs fill three random series instead. */
 function series(seed: number): { lower: number[]; mid: number[]; upper: number[] } {
-  const normal = gauss(rng(seed));
+  const normal = gauss(seeded(seed));
   const mid: number[] = [];
   let v = 12;
   for (let i = 0; i < days.length; i++) mid.push((v = Math.min(20, Math.max(4, v + normal() * 1.2))));

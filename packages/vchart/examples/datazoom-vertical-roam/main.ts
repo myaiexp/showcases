@@ -1,11 +1,12 @@
 // Vertical DataZoom with roam (drag, zoom, scroll inside the chart) and minSpan / maxSpan
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, slider } from '../../shared/chart.ts';
-import { rng, slideWindow } from '../../shared/components-data.ts';
+import { slideWindow } from '../../shared/components-data.ts';
 
 const data = (() => {
-  const r = rng(61);
+  const r = seededLcg(61);
   return Array.from({ length: 30 }, (_, i) => ({ name: `Item ${String(i + 1).padStart(2, '0')}`, value: Math.round(10 + r() * 90) }));
 })();
 

@@ -1,10 +1,11 @@
 // FAQ: a scrollBar on a combination chart, bound to its band axis, with axis sampling off
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, select } from '../../shared/chart.ts';
-import { rng, slideWindow } from '../../shared/components-data.ts';
+import { slideWindow } from '../../shared/components-data.ts';
 
-const r = rng(63);
+const r = seededLcg(63);
 const names = Array.from({ length: 36 }, (_, i) => `Item ${String(i + 1).padStart(2, '0')}`);
 const bars = names.map((x) => ({ x, y: Math.round(20 + r() * 60) }));
 const line = names.map((x) => ({ x, y: Math.round(1000 + r() * 800) }));

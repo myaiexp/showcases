@@ -1,7 +1,8 @@
 // Box plot: one field each for min, Q1, median, Q3 and max
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { boxRows, seeded } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { boxRows } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(5);

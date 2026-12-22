@@ -1,8 +1,9 @@
 // Transforms: Basic helpers: seeded data sets, data reshuffles, a text table of a dataset
 import { changeset } from 'vega';
 import type { Data, Mark, View } from 'vega';
+import { seeded } from '@/random.ts';
 import { button } from './controls.ts';
-import { normals, rng } from './cards.ts';
+import { normals } from './cards.ts';
 import type { Stage } from './stage.ts';
 
 export interface Column {
@@ -91,7 +92,7 @@ export function reshuffle(
 
 /** n seeded normal draws around mean, as `{v}` rows rounded to 2 decimals and clamped to [lo, hi]. */
 export function gaussRows(seed: number, n: number, mean: number, sd: number, lo = 0, hi = 100): { v: number }[] {
-  const gauss = normals(rng(seed));
+  const gauss = normals(seeded(seed));
   return Array.from({ length: n }, () => ({
     v: Math.round(Math.min(hi, Math.max(lo, mean + gauss() * sd)) * 100) / 100,
   }));
@@ -99,13 +100,13 @@ export function gaussRows(seed: number, n: number, mean: number, sd: number, lo 
 
 /** n values per group: `{g, v}` rows from normals with a distinct mean and spread per group. */
 export function groupedRows(seed: number, groups: [string, number, number][], n: number): { g: string; v: number }[] {
-  const gauss = normals(rng(seed));
+  const gauss = normals(seeded(seed));
   return groups.flatMap(([g, mean, sd]) => Array.from({ length: n }, () => ({ g, v: Math.round((mean + gauss() * sd) * 10) / 10 })));
 }
 
 /** Seeded timestamps over 2022-2023 (UTC ms), weighted to summer and to weekdays, as `{t}` rows. */
 export function dateRows(seed: number, n: number): { t: number }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const start = Date.UTC(2022, 0, 1);
   const rows: { t: number }[] = [];
   while (rows.length < n) {

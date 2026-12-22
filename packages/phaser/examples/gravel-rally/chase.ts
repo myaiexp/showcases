@@ -2,7 +2,7 @@
 import * as Phaser from 'phaser';
 import { speedOf, type Car } from './car.ts';
 import type { Pose } from './ghost.ts';
-import { angleDiff } from './rng.ts';
+import { angleDiff } from './angle.ts';
 import { LIMIT, type Track } from './track.ts';
 import type { Rect, Screen } from '../../shared/game/view.ts';
 

@@ -1,8 +1,8 @@
 // onGlobeRightClick: a right-click on the globe sends out rings from that spot
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { readout } from '../../shared/controls.ts';
-import { rng } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -26,7 +26,7 @@ const mount: Mount = async (el, ctx) => {
 
   if (stage.preview) {
     const ghost = stage.ghost(globe);
-    const rand = rng(8);
+    const rand = seeded(8);
     stage.every(1300, () => {
       ghost.px(stage.width / 2 + (rand() - 0.5) * 110, stage.height / 2 + (rand() - 0.5) * 110);
       stage.after(150, () => ghost.click(2));

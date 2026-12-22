@@ -1,8 +1,9 @@
 // A slot that goes from NaN to a real position fades in where it belongs
 import { Graph } from '@cosmos.gl/graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { mesh, rng } from '../../shared/data.ts';
+import { mesh } from '../../shared/data.ts';
 import { colors, hsl } from '../../shared/color.ts';
 import { bounds } from '../../shared/shapes.ts';
 
@@ -11,7 +12,7 @@ const mount: Mount = (el, ctx) => {
   const data = mesh(10, 7, 36);
   const positions = data.positions.slice();
   const order = Array.from({ length: data.count }, (_, i) => i);
-  const r = rng(5);
+  const r = seeded(5);
   order.sort(() => r() - 0.5);
   // Start with only the first 20 slots filled; the others are NaN.
   for (const i of order.slice(20)) {

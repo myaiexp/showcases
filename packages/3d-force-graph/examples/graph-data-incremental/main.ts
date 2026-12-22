@@ -1,8 +1,8 @@
 // Data input: read graphData(), append a node and a link, set it again: the layout grows in place
 import ForceGraph3D, { type ForceGraph3DInstance } from '3d-force-graph';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, readout } from '../../shared/controls.ts';
-import { rng } from '../../shared/data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 type Node = { id: number; x?: number; y?: number; z?: number };
@@ -11,7 +11,7 @@ type Link = { source: number | Node; target: number | Node };
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each click appends nodes to the data that graphData() returned and sets it again.' });
   const log = stage.bar && readout(stage.bar);
-  const rand = rng(17);
+  const rand = seeded(17);
 
   const graph = stage
     .own(new ForceGraph3D(stage.container) as ForceGraph3DInstance<Node, Link>)

@@ -1,5 +1,6 @@
 // Sized points piled in a heap, and a count of how many pairs still overlap
-import { CENTER, rng, scatter, type GraphData } from './data.ts';
+import { seeded } from '@/random.ts';
+import { CENTER, scatter, type GraphData } from './data.ts';
 import { colors, hsl } from './color.ts';
 
 export interface Crowd {
@@ -15,7 +16,7 @@ export interface Crowd {
  * each linked to a nearby earlier point so the links pull the heap inward.
  */
 export function crowd(count: number, seed = 1, min = 6, max = 26, heap = 30): Crowd {
-  const r = rng(seed);
+  const r = seeded(seed);
   const sizes = new Float32Array(count);
   const links: number[] = [];
   for (let i = 0; i < count; i++) {

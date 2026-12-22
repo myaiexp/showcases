@@ -1,8 +1,8 @@
 // FAQ: word cloud font size from fontSizeRange, colour and opacity from callbacks on the value
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const WORDS = ['chart', 'bar', 'line', 'pie', 'axis', 'legend', 'tooltip', 'label', 'theme', 'data', 'spec', 'series', 'scale', 'event', 'mark', 'state', 'layout', 'region', 'radar', 'gauge', 'funnel', 'sankey', 'map', 'scatter'];
 

@@ -1,8 +1,8 @@
 // timeline styled and re-laid out: orient, inverse, controlPosition, label position, checkpointStyle, rewind
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, select, slider } from '../../shared/chart.ts';
-import { seeded } from '../../shared/interaction-data.ts';
 
 const YEARS = ['2022', '2023', '2024', '2025', '2026'];
 const KINDS = ['Search', 'Social', 'Email', 'Direct'];

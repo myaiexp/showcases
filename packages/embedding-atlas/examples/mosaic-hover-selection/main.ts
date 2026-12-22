@@ -2,9 +2,9 @@
 import { EmbeddingViewMosaic } from 'embedding-atlas';
 import { Selection } from '@uwdata/mosaic-core';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { readout } from '../../shared/controls.ts';
-import { rng } from '../../shared/data.ts';
 import { pointsTable } from '../../shared/table.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -42,7 +42,7 @@ const mount: Mount = async (el, ctx) => {
   stage.own(view);
 
   // Cards have no pointer: with a Selection bound, an id still opens the tooltip on the next update.
-  const r = rng(3);
+  const r = seeded(3);
   if (stage.preview) stage.every(1500, () => view.update({ tooltip: Math.floor(r() * count) }));
   return stage.dispose;
 };

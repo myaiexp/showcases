@@ -1,10 +1,10 @@
 // A cellular automaton on pentagons, neighbours from gridDisk or gridDiskVertex
 import { cellToBoundary, gridDisk, gridDiskVertex, lonLatToCell, sphericalCap, uncompact } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap } from '../../shared/map.ts';
 import { createStage } from '../../shared/stage.ts';
 import { city } from '../../shared/world.ts';
-import { rng } from '../../shared/random.ts';
 
 const RES = 10;
 // B2/S23: a dead cell with 2 alive neighbours is born, an alive one with 2 or 3 survives.
@@ -15,7 +15,7 @@ const STAY = new Set([2, 3]);
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Click a cell to flip it.' });
   const map = createMap(stage, { center: city('Paris'), km: stage.preview ? 300 : 330, drag: false });
-  const rand = rng(5);
+  const rand = seeded(5);
 
   const centre = lonLatToCell(city('Paris'), RES);
   const ids = [...uncompact(sphericalCap(centre, 120_000))];

@@ -1,17 +1,17 @@
 // scatter3d markers coloured by value with a colorscale and sized per point
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { restyle } from '../../shared/basic-util.ts';
 import { select } from '../../shared/controls.ts';
 import { margin3d, orbit } from '../../shared/scene3d.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/stat-data.ts';
 
 const SCALES = ['Viridis', 'Portland', 'Electric', 'Jet', 'Hot', 'Cividis', 'Blues'] as const;
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 520 });
-  const rand = rng(12);
+  const rand = seeded(12);
   const n = stage.preview ? 120 : 260;
   const x: number[] = [];
   const y: number[] = [];

@@ -1,9 +1,9 @@
 // The tooltip prop with an id: open a row's tooltip without knowing where it is
 import { EmbeddingViewMosaic } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { button, readout } from '../../shared/controls.ts';
-import { rng } from '../../shared/data.ts';
 import { pointsTable } from '../../shared/table.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
   });
   stage.own(view);
 
-  const r = rng(12);
+  const r = seeded(12);
   const next = (): void => view.update({ tooltip: Math.floor(r() * count) });
   if (stage.bar) button(stage.bar, 'random id', next);
   if (stage.preview) stage.every(1600, next);

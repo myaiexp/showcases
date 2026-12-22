@@ -1,8 +1,6 @@
 // Seeded sample graphs as cosmos.gl arrays, centred where gravity pulls
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 /** Where gravity pulls at the default spaceSize (4096): every layout here is centred on it. */
 export const CENTER = 2048;
 

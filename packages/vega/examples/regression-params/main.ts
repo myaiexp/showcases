@@ -1,11 +1,12 @@
 // Regression params: return the fitted coefficients and R-squared per group instead of trend points
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, normals, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle, normals } from '../../shared/cards.ts';
 import { rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const gauss = normals(rng(241));
+const gauss = normals(seeded(241));
 const points = ['a', 'b', 'c'].flatMap((g, k) =>
   Array.from({ length: 20 }, (_, i) => {
     const x = (i / 19) * 10;

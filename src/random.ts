@@ -13,3 +13,25 @@ export function seeded(seed = 1): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/*
+ * Two older generators that existing pictures were drawn from. New examples use seeded().
+ */
+
+/** The 32-bit linear congruential generator (x1664525 + 1013904223), in [0, 1), from an integer seed. */
+export function seededLcg(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+/** The Park-Miller generator (x16807 mod 2^31 - 1), in (0, 1). The seed is an integer from 1 to 2147483646. */
+export function seededParkMiller(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return state / 2147483647;
+  };
+}

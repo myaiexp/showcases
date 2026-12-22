@@ -1,10 +1,10 @@
 // markLine coordinates + process: aggregate the points, or fit a regression line
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { rng } from '../../shared/components-data.ts';
 
-const r = rng(14);
+const r = seededLcg(14);
 const POINTS = Array.from({ length: 40 }, (_, i) => ({ x: i * 2.5 + r() * 4, y: Math.round(10 + i * 1.6 + (r() - 0.5) * 36) }));
 const MODES = ['regression', 'y average', 'y median', 'y standardDeviation'];
 

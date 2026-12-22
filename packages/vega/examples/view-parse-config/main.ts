@@ -2,7 +2,7 @@
 import * as vega from 'vega';
 import type { Config, Spec, View, ViewOptions } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -10,7 +10,7 @@ const mount: Mount = async (el, ctx) => {
   const row = stage.options.container;
   row.style.display = 'flex';
   row.style.gap = '12px';
-  const rand = rng(77);
+  const rand = seeded(77);
   const fresh = (): { k: string; v: number }[] => ['a', 'b', 'c', 'd'].map((k) => ({ k, v: Math.round(25 + rand() * 70) }));
 
   // One spec, no colours of its own: everything below comes from the config it is parsed with.

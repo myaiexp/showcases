@@ -1,11 +1,12 @@
 // Bin interval and as: write only the start edge, or both edges, to custom output fields
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { gaussRows, rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const jitter = rng(31);
+const jitter = seeded(31);
 const points = gaussRows(29, 36, 50, 22).map((d) => ({ ...d, row: Math.floor(jitter() * 5) }));
 
 const mount: Mount = async (el, ctx) => {

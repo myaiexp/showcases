@@ -5,10 +5,11 @@ import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
 import type { Mount } from '@/types.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const heights = walk(rng(31), 90, 40, 6).map((v) => Math.abs(v));
+const heights = walk(seeded(31), 90, 40, 6).map((v) => Math.abs(v));
 const rows = heights.map((value, i) => ({ id: `b${i}`, slot: `s${i}`, value }));
 
 const mount: Mount = (el, ctx) => {

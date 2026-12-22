@@ -3,13 +3,13 @@ import { defineChart, lineY, rollingWindow } from '@tanstack/charts';
 import type { TransformOrder } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/random.ts';
+import { seeded } from '@/random.ts';
 import { makeSeries } from '../../shared/xform-data.ts';
 import { lab } from '../../shared/xform-lab.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const ordered = makeSeries(40).filter((r) => r.series === 'alpha');
-const random = rng(3);
+const random = seeded(3);
 const shuffled = ordered.map((r) => [random(), r] as const).sort((a, b) => a[0] - b[0]).map(([, r]) => r);
 
 type Mode = { orderBy?: 'day'; order?: TransformOrder };

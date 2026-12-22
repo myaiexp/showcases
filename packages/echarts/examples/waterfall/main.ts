@@ -1,6 +1,7 @@
 // A waterfall built from stacked bars: an invisible helper series floats the colored deltas
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, button, every } from '../../shared/chart.ts';
 
 const labels = Array.from({ length: 11 }, (_, i) => `Oct/${i + 1}`);
@@ -53,11 +54,7 @@ const mount: Mount = (el, ctx) => {
   const { chart, dispose } = createChart(el, ctx);
   let deltas = [900, 345, 393, -108, -154, 135, 178, 286, -119, -361, -203];
   // Seeded wobble so "new data" and the preview loop change values but stay plausible.
-  let seed = 5;
-  const next = (): number => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296;
-  };
+  const next = seededLcg(5);
   const shuffle = (): void => {
     let total = 0;
     deltas = deltas.map((_, i) => {

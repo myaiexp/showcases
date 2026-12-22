@@ -2,13 +2,9 @@
 //
 // The guides load photos from fabricjs.com (pug.jpg and friends). Here every picture is drawn on
 // a canvas: pass the canvas to `new FabricImage(el)`, or its data URL to `FabricImage.fromURL`.
+import { seededLcg } from '@/random.ts';
 
 export type Picture = 'landscape' | 'fruit' | 'portrait' | 'city';
-
-function rng(seed: number): () => number {
-  let s = seed >>> 0 || 1;
-  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-}
 
 function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas');
@@ -137,7 +133,7 @@ function city(g: CanvasRenderingContext2D, w: number, h: number, r: () => number
 /** A picture painted on a new canvas, the same every time for the same arguments. */
 export function picture(kind: Picture = 'landscape', w = 320, h = 220, seed = 7): HTMLCanvasElement {
   const [c, g] = canvas(w, h);
-  const r = rng(seed);
+  const r = seededLcg(seed);
   if (kind === 'landscape') landscape(g, w, h, r);
   else if (kind === 'fruit') fruit(g, w, h, r);
   else if (kind === 'portrait') portrait(g, w, h);

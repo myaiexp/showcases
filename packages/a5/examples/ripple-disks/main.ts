@@ -1,10 +1,10 @@
 // Raindrops: each drop's gridDisk rings expand outward and fade, several at once
 import { cellToBoundary, gridDisk, lonLatToCell, uncompact } from 'a5-js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createMap, ll, type LonLat } from '../../shared/map.ts';
 import { createStage } from '../../shared/stage.ts';
 import { city } from '../../shared/world.ts';
-import { rng } from '../../shared/random.ts';
 
 type Ring = ReturnType<typeof cellToBoundary>;
 const RES = 9;
@@ -15,7 +15,7 @@ const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Click the pond to make it rain on one spot.' });
   const paris = city('Paris');
   const map = createMap(stage, { center: paris, km: stage.preview ? 230 : 260, drag: false });
-  const rand = rng(11);
+  const rand = seeded(11);
 
   let K = 7;
   const cache = new Map<bigint, Ring[][]>();

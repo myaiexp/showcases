@@ -3,8 +3,9 @@ import { Map } from 'maplibre-gl';
 import type { GeoJSONSource } from 'maplibre-gl';
 import type { Feature, Point } from 'geojson';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { button, controlBar, mapContainer, readout } from '../../shared/setup.ts';
-import { palette, seeded, worldStyle } from '../../shared/basemap.ts';
+import { palette, worldStyle } from '../../shared/basemap.ts';
 
 interface Mover {
   id: number;
@@ -15,7 +16,7 @@ interface Mover {
 }
 
 const mount: Mount = (el, { preview }) => {
-  const rand = seeded(7);
+  const rand = seededLcg(7);
   let nextId = 1;
   const movers: Mover[] = [];
 

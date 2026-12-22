@@ -1,7 +1,8 @@
 // series.lines on a cartesian grid: arrows from each score pair before to after, with labels and curveness
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
-import { gauss, rng } from '../../shared/scatter-data.ts';
+import { gauss } from '../../shared/scatter-data.ts';
 
 interface Move {
   name: string;
@@ -11,7 +12,7 @@ interface Move {
 
 /** 36 made-up students: [maths, reading] before and after a term. */
 function moves(): Move[] {
-  const r = rng(5);
+  const r = seededLcg(5);
   return Array.from({ length: 36 }, (_, i) => {
     const from: [number, number] = [30 + r() * 50, 30 + r() * 50];
     const to: [number, number] = [

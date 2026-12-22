@@ -1,10 +1,10 @@
 // A torus of elongated flat splats, each rolled by a random angle about its normal
 import * as THREE from 'three';
 import type { PackedSplats } from '@sparkjsdev/spark';
-import { rng } from '../../shared/subjects.ts';
+import { seeded } from '@/random.ts';
 
 export function pushRolledTorus(splats: PackedSplats, count: number): void {
-  const rand = rng(57);
+  const rand = seeded(57);
   const center = new THREE.Vector3();
   // Long in X, medium in Y, paper-thin in Z: three clearly different local axes.
   const scales = new THREE.Vector3(0.07, 0.03, 0.006);

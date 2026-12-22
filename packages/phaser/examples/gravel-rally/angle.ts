@@ -1,5 +1,4 @@
-// Gravel Rally: a seeded random generator and angle helper
-export { seeded as rng } from '@/random.ts';
+// Gravel Rally: angle helper
 
 /** The shortest signed difference b - a between two angles, in -PI..PI. */
 export function angleDiff(a: number, b: number): number {

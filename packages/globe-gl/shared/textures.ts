@@ -1,6 +1,7 @@
 // Equirectangular images painted in code: globe skins, bump, water, clouds, stars
 import { geoEquirectangular, geoGraticule10, geoPath } from 'd3-geo';
-import { cities, near, rng } from './places.ts';
+import { seeded } from '@/random.ts';
+import { cities, near } from './places.ts';
 import { land } from './world.ts';
 
 // The docs' image props take URLs. Cards must not fetch, so each image here is painted on a
@@ -70,7 +71,7 @@ function latGradient(ctx: CanvasRenderingContext2D, stops: [number, string][]): 
 
 /** Specks over whatever is already drawn, clipped to the land. */
 function speckleLand(ctx: CanvasRenderingContext2D, colors: string[], count: number, seed: number, size = 3): void {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   ctx.save();
   landPath(ctx);
   ctx.clip();
@@ -125,7 +126,7 @@ const PAINTERS: Record<TextureKind, (ctx: CanvasRenderingContext2D) => void> = {
     landPath(ctx);
     ctx.fillStyle = '#0b111c';
     ctx.fill();
-    const rand = rng(11);
+    const rand = seeded(11);
     ctx.save();
     landPath(ctx);
     ctx.clip();
@@ -170,7 +171,7 @@ const PAINTERS: Record<TextureKind, (ctx: CanvasRenderingContext2D) => void> = {
     ctx.fill();
   },
   clouds(ctx) {
-    const rand = rng(5);
+    const rand = seeded(5);
     ctx.filter = 'blur(10px)';
     for (let i = 0; i < 900; i++) {
       // Cloud bands: storms near the equator and the mid-latitudes.
@@ -190,7 +191,7 @@ const PAINTERS: Record<TextureKind, (ctx: CanvasRenderingContext2D) => void> = {
   stars(ctx) {
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, W, H);
-    const rand = rng(9);
+    const rand = seeded(9);
     // A faint band of the galaxy across the sky.
     const band = ctx.createLinearGradient(0, H * 0.3, 0, H * 0.7);
     band.addColorStop(0, 'rgba(90,100,140,0)');

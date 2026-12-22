@@ -1,10 +1,10 @@
 // Filter: keep rows whose predicate expression is true; the expression may read signals
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rand = rng(81);
+const rand = seeded(81);
 const points = Array.from({ length: 90 }, () => ({ x: Math.round(rand() * 100), y: Math.round(10 ** (rand() * 3) * 10) / 10 }));
 
 const mount: Mount = async (el, ctx) => {

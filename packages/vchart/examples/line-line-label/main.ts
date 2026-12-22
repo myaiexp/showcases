@@ -1,8 +1,9 @@
 // A label for the line itself: lineLabel at the start or the end, showing the series name
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
-import { seeded, trends } from '../../shared/cartesian-data.ts';
+import { trends } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = trends(seeded(18), ['2019', '2020', '2021', '2022', '2023'], ['Solar', 'Wind', 'Hydro']);

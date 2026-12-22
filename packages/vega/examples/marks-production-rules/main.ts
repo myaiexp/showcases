@@ -1,12 +1,13 @@
 // A test-guarded value array: the first true test wins, the last entry is else
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(11);
+  const rand = seeded(11);
   const rows = Array.from({ length: 16 }, (_, i) => ({ i, v: Math.round(8 + rand() * 84) }));
 
   const spec: Spec = {

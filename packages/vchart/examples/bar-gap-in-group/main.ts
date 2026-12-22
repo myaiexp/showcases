@@ -1,8 +1,9 @@
 // Grouped bars: barGapInGroup sets the spacing inside a group
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/chart.ts';
-import { grouped, seeded } from '../../shared/cartesian-data.ts';
+import { grouped } from '../../shared/cartesian-data.ts';
 import { mountLive } from '../../shared/live-spec.ts';
 
 const values = grouped(seeded(17), ['A', 'B', 'C', 'D'], ['x', 'y', 'z']);

@@ -1,9 +1,9 @@
 // Brush component: rect, polygon and lineX selection with a brushSelected readout
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { button, controlBar, createChart, every } from '../../shared/chart.ts';
 
-let seed = 21;
-const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rnd = seededParkMiller(21);
 const points = Array.from({ length: 80 }, () => [Math.round(rnd() * 100), Math.round(rnd() * 100)]);
 
 const mount: Mount = (el, ctx) => {

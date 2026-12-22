@@ -4,11 +4,11 @@ import { crowd, generateSoloNavMesh } from 'navcat/blocks';
 import { createNavMeshHelper, createNavMeshPolyHelper, getPositionsAndIndices } from 'navcat/three';
 import type { DebugObject } from 'navcat/three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { agentBody, face, marker, ORANGE, PINK } from '../../shared/draw.ts';
 import { maze } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
 import { heat } from '../../shared/q-props.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -22,7 +22,7 @@ const mount: Mount = (el, ctx) => {
   const { navMesh } = generateSoloNavMesh({ positions, indices }, navOptions({ walkableRadiusWorld: 0.35 }));
   stage.show(createNavMeshHelper(navMesh));
 
-  const rand = mulberry32(27);
+  const rand = seeded(27);
   const people = crowd.create(0.4);
   const nearest = createFindNearestPolyResult();
   const pin = stage.add(marker(PINK));

@@ -1,14 +1,15 @@
 // Circle shapes sized from the min and max of each cluster's x and y values
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
 import { relayout } from '../../shared/basic-util.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 460 });
-  const normal = gauss(rng(12));
+  const normal = gauss(seeded(12));
   const cluster = (mean: number, sd: number, n: number): number[] => Array.from({ length: n }, () => mean + sd * normal());
   const x0 = cluster(2, 0.45, 300);
   const y0 = cluster(2, 0.45, 300);

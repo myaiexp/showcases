@@ -1,8 +1,8 @@
 // A common chart with a map series and a scatter series sharing one geo region
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 import { WORLD_GEO, registerWorldMaps } from '../../shared/world.ts';
 
 const CITIES: [string, number, number][] = [
@@ -11,7 +11,7 @@ const CITIES: [string, number, number][] = [
   ['Sydney', 151.2, -33.9], ['Moscow', 37.6, 55.8], ['Jakarta', 106.8, -6.2], ['Los Angeles', -118.2, 34.1],
 ];
 const cityRows = (seed: number): { name: string; lon: number; lat: number; value: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return CITIES.map(([name, lon, lat]) => ({ name, lon, lat, value: Math.round(10 + r() * 90) }));
 };
 

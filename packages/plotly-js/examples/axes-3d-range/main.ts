@@ -1,14 +1,14 @@
 // scene.xaxis.range and nticks: where a 3D axis starts, ends and puts its ticks
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
 import { randoms } from '../../shared/fund-util.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 500 });
-  const r = rng(5);
+  const r = seeded(5);
   // The docs' getrandom(50, mul): 51 values between 0 and mul, so a negative mul goes below zero.
   const cloud = (mx: number, my: number, mz: number, opacity: number): Plotly.Data => ({
     type: 'scatter3d',

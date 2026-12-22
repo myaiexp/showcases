@@ -1,12 +1,12 @@
 // Flatten with index: one output row per array entry, plus the entry's position
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle, rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const make = (n: number): object[] => {
-  const rand = rng(90 + n);
+  const rand = seeded(90 + n);
   return ['ann', 'bob', 'cat'].map((name) => ({
     name,
     laps: Array.from({ length: 3 + Math.floor(rand() * 4) }, () => Math.round(50 + rand() * 40)),

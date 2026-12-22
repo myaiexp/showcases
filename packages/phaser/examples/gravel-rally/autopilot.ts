@@ -1,6 +1,7 @@
 // Gravel Rally autopilot: pure pursuit with a corner speed plan
+import { seeded } from '@/random.ts';
 import { speedOf, type Car, type Controls, GRIP, lockAt, WHEELBASE } from './car.ts';
-import { angleDiff, rng } from './rng.ts';
+import { angleDiff } from './angle.ts';
 import { HALF, isTarmac, pointAt, type Near, type Track } from './track.ts';
 
 /** What the driver knows each tick. */
@@ -22,7 +23,7 @@ export interface Pilot {
 }
 
 export function newPilot(seed: number): Pilot {
-  const rand = rng(seed * 13 + 101);
+  const rand = seeded(seed * 13 + 101);
   return { rand, wander: 0, pace: 0.85 + rand() * 0.06, slip: 0, t: 0 };
 }
 

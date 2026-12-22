@@ -1,7 +1,7 @@
 // Gauge with a conical gradient dial, a custom path pointer and a pin
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/polar-data.ts';
 
 // Paths are drawn in a unit box around the pivot: the pointer's tip is at y = -1.
 const POINTER = 'M0 -1 L0.07 -0.05 L0.07 0.1 L-0.07 0.1 L-0.07 -0.05 Z';
@@ -38,7 +38,7 @@ const mount: Mount = (el, ctx) => {
     pin: { style: { path: CIRCLE, fill: '#888' } },
     pinBackground: { width: 0.08, height: 0.08, style: { path: CIRCLE, fill: '#ddd' } },
   });
-  const r = rng(9);
+  const r = seededLcg(9);
   const stop = every(2000, () => {
     void vchart.updateData('gauge', [{ type: 'Target A', value: Math.round((0.05 + r() * 0.9) * 100) / 100 }]);
   });

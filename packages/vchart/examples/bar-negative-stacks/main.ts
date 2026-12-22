@@ -1,7 +1,8 @@
 // Positive and negative values: stacks grow away from zero, the x axis line sits at value 0
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
-import { seeded, type Datum } from '../../shared/cartesian-data.ts';
+import { seeded } from '@/random.ts';
+import { type Datum } from '../../shared/cartesian-data.ts';
 import { mountData } from '../../shared/cartesian-mount.ts';
 
 const rand = seeded(30);

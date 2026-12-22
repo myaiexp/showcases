@@ -1,8 +1,9 @@
 // Arcs: new arcsData animates, arcsTransitionDuration sets how long
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, slider } from '../../shared/controls.ts';
-import { cities, rng } from '../../shared/places.ts';
+import { cities } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -12,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
 
   // The same sets of random links on every mount: set number n always draws the same arcs.
   const makeSet = (n: number) => {
-    const rand = rng(100 + n);
+    const rand = seeded(100 + n);
     const hue = (n * 67) % 360;
     return Array.from({ length: 7 }, (_, i) => {
       const a = cities[Math.floor(rand() * cities.length)]!;

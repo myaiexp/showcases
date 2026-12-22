@@ -1,10 +1,10 @@
 // choroplethmap on world countries, matched through featureidkey: 'properties.name'
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { restyle } from '../../shared/basic-util.ts';
 import { select } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { countriesGeoJSON, darkMapStyle } from '../../shared/tiles.ts';
 
 const mount: Mount = async (el, ctx) => {
@@ -14,7 +14,7 @@ const mount: Mount = async (el, ctx) => {
   // Features carry numeric ids; locations here are the names in properties.name instead.
   const names = countries.features.map((f) => f.properties.name);
   const draw = (seed: number): number[] => {
-    const r = rng(seed);
+    const r = seeded(seed);
     return names.map(() => Math.round(r() * 100));
   };
 

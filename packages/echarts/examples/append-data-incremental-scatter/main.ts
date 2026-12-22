@@ -1,16 +1,13 @@
 // A scatter series filled chunk by chunk with chart.appendData, then reset to start over
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { button, controlBar, createChart, every, select } from '../../shared/chart.ts';
 
 const LIMIT = 60000;
 
 // Seeded points around a drifting centre, so each chunk lands in a new region of the plane.
 function makeChunker(): (n: number) => number[][] {
-  let s = 12345;
-  const rnd = (): number => {
-    s = (s * 1664525 + 1013904223) % 4294967296;
-    return s / 4294967296;
-  };
+  const rnd = seededLcg(12345);
   let t = 0;
   return (n) =>
     Array.from({ length: n }, () => {

@@ -1,10 +1,10 @@
 // Graph with force layout, categories and draggable nodes
 import type { Mount } from '@/types.ts';
+import { seededParkMiller } from '@/random.ts';
 import { controlBar, createChart, slider } from '../../shared/chart.ts';
 
 // Deterministic PRNG so the graph is the same every run.
-let seed = 7;
-const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rnd = seededParkMiller(7);
 
 const categories = [{ name: 'Core' }, { name: 'Plugins' }, { name: 'Tools' }];
 const nodes = Array.from({ length: 28 }, (_, i) => ({

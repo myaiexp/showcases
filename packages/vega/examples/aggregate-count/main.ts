@@ -1,11 +1,12 @@
 // Aggregate with only a groupby: one output row per group, holding its count
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const rand = rng(11);
+const rand = seeded(11);
 const kinds = ['pine', 'oak', 'birch', 'elm', 'ash'];
 const trees = Array.from({ length: 70 }, () => ({
   kind: kinds[Math.floor(rand() ** 1.6 * kinds.length)],

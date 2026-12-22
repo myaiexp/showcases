@@ -1,12 +1,13 @@
 // Domain data reference with sort: categories ordered by an aggregate of another field
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(21);
+  const rand = seeded(21);
   const names = ['alder', 'birch', 'cedar', 'fir', 'larch', 'maple', 'oak'];
   const values = names.flatMap((c, k) => Array.from({ length: 6 }, () => ({ c, v: Math.round(15 + k * 7 + rand() * 40 + (k % 3) * 8 * rand()) })));
 

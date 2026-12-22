@@ -1,11 +1,11 @@
 // Parallel coordinates mixing category and value axes: series.smooth, axis inverse and category order, realtime off
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, controlBar, select, button, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/scatter-data.ts';
 
 const TEAMS = ['Design', 'Platform', 'Data', 'Support'];
 const MODES = ['Office', 'Hybrid', 'Remote'];
-const r = rng(31);
+const r = seededLcg(31);
 // Row: [team, years, salary (k), satisfaction, work mode]
 const rows = Array.from({ length: 70 }, () => {
   const years = Math.round(r() * 15);

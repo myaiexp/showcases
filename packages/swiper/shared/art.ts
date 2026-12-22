@@ -29,7 +29,7 @@ export const SCENES: readonly Scene[] = [
 ];
 
 /** Deterministic pseudo-random numbers in [0, 1) from a seed. */
-function rng(seed: number): () => number {
+function seededXorshift(seed: number): () => number {
   let s = (seed * 2654435761) >>> 0 || 1;
   return () => {
     s ^= s << 13;
@@ -259,7 +259,7 @@ export function picture(i: number, w = 640, h = 400): string {
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
-    PAINTERS[n]!(c.getContext('2d')!, w, h, rng(n + 1));
+    PAINTERS[n]!(c.getContext('2d')!, w, h, seededXorshift(n + 1));
     url = c.toDataURL('image/jpeg', 0.86);
     cache.set(key, url);
   }

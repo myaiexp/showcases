@@ -2,8 +2,8 @@
 import Plotly from 'plotly.js';
 import type { Layout } from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { asEv } from '../../shared/events-kit.ts';
-import { rng } from '../../shared/stat-data.ts';
 import { restyle } from '../../shared/basic-util.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -13,7 +13,7 @@ const C1_LIGHT = '#c2a5cf';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 480 });
-  const rand = rng(141);
+  const rand = seeded(141);
   const x = Array.from({ length: N }, () => rand());
   const y = Array.from({ length: N }, () => rand());
 

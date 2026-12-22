@@ -1,14 +1,15 @@
 // Contour labels (showlabels, labelfont) and a restyled hover label
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { toggle } from '../../shared/controls.ts';
 import { Fx } from '../../shared/fx.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, uniform } from '../../shared/stat-data.ts';
+import { uniform } from '../../shared/stat-data.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 420 });
-  const rand = rng(47);
+  const rand = seeded(47);
 
   await Plotly.newPlot(
     stage.div,

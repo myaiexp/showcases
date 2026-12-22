@@ -3,8 +3,9 @@ import { Map, LngLatBounds } from 'maplibre-gl';
 import type { GeoJSONSource, LngLatLike } from 'maplibre-gl';
 import type { FeatureCollection, Feature, Polygon } from 'geojson';
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { mapContainer, controlBar, button, readout } from '../../shared/setup.ts';
-import { worldStyle, palette, seeded } from '../../shared/basemap.ts';
+import { worldStyle, palette } from '../../shared/basemap.ts';
 
 const empty: FeatureCollection = { type: 'FeatureCollection', features: [] };
 
@@ -64,7 +65,7 @@ const mount: Mount = (el, { preview }) => {
     map.addLayer({ id: 'points', type: 'circle', source: 'points', paint: { 'circle-radius': 5, 'circle-color': palette.text } });
 
     if (preview) {
-      const rand = seeded(7);
+      const rand = seededLcg(7);
       timer = window.setInterval(() => {
         if (points.length >= 6) {
           points.length = 0;

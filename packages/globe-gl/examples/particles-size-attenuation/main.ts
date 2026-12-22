@@ -1,7 +1,8 @@
 // Particles: particlesSizeAttenuation shrinks dots with distance, or not
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
-import { randomSpot, rng } from '../../shared/places.ts';
+import { seeded } from '@/random.ts';
+import { randomSpot } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -12,7 +13,7 @@ const mount: Mount = async (el, ctx) => {
   });
   const dark = await texture('dark');
 
-  const rand = rng(21);
+  const rand = seeded(21);
   const dots = Array.from({ length: 500 }, () => ({ ...randomSpot(rand), alt: 0.02 + rand() * 0.15 }));
 
   const [left, right] = stage.panes;

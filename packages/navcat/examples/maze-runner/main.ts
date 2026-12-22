@@ -5,10 +5,10 @@ import { createNavMeshHelper, createSearchNodesHelper, getPositionsAndIndices } 
 import type { DebugObject } from 'navcat/three';
 import type * as THREE from 'three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { agentBody, marker, ORANGE, pathLine, PINK } from '../../shared/draw.ts';
 import { maze } from '../../shared/levels.ts';
 import { navOptions } from '../../shared/options.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
@@ -26,7 +26,7 @@ const mount: Mount = (el, ctx) => {
   const runner = stage.add(agentBody(0.35, 1, ORANGE));
   const goalPin = stage.add(marker(PINK));
   const halfExtents: Vec3 = [1, 1, 1];
-  const rand = mulberry32(21);
+  const rand = seeded(21);
   let here: Vec3 = [-8.4, 0, -8.4];
   runner.position.set(...here);
 

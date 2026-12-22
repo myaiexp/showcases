@@ -1,8 +1,9 @@
 // pointsTransitionDuration: columns grow, shrink and move to new values over time
 import Globe from 'globe.gl';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
-import { cities, rng } from '../../shared/places.ts';
+import { cities } from '../../shared/places.ts';
 import { createStage } from '../../shared/stage.ts';
 import { texture } from '../../shared/textures.ts';
 
@@ -16,7 +17,7 @@ interface Reading {
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Every two seconds each city gets a new value; new columns rise from the ground.' });
   const day = await texture('day');
-  const rand = rng(3);
+  const rand = seeded(3);
 
   // A random subset of cities with fresh values: some stay, some leave, some arrive.
   const readings = (): Reading[] =>

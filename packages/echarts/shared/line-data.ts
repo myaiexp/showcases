@@ -1,8 +1,6 @@
 // Sample data for the series.line examples: a seeded random walk and time labels
 import { seeded } from '@/random.ts';
 
-export { seeded };
-
 /** A random walk of `n` values starting at `start`, each step within ±`step`. */
 export function walk(n: number, seed: number, start = 100, step = 5): number[] {
   const rand = seeded(seed);

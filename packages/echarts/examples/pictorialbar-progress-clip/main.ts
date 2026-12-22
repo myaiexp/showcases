@@ -1,7 +1,8 @@
 // pictorialBar as progress meters: one symbol per item, symbolClip cutting it to the value, symbolBoundingData fixing its size
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every } from '../../shared/chart.ts';
-import { seeded, between } from '../../shared/bar-data.ts';
+import { between } from '../../shared/bar-data.ts';
 
 const names = ['Disk', 'Memory', 'Network', 'Battery', 'CPU'];
 // A battery-like outline; the same path is used for the track and for the fill.

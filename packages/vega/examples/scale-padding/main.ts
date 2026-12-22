@@ -1,12 +1,13 @@
 // padding widens a quantitative domain by a number of pixels at each end of the range
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(14);
+  const rand = seeded(14);
   const values = [{ a: 10, b: 20 }, { a: 90, b: 80 }, ...Array.from({ length: 24 }, () => ({ a: 10 + rand() * 80, b: 15 + rand() * 70 }))];
 
   const spec: Spec = {

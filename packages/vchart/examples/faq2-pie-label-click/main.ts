@@ -1,7 +1,7 @@
 // FAQ: labels ignore events until label.interactive is true; then listen with { level: 'model', type: 'label' }
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createChart, every, readout } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const TYPES = ['oxygen', 'silicon', 'aluminum', 'iron', 'calcium'];
 

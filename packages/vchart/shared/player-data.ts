@@ -1,5 +1,5 @@
 // Frame data for the Player examples: one data entry per time step
-import { rng } from './components-data.ts';
+import { seededLcg } from '@/random.ts';
 
 export interface BarFrame {
   year: string;
@@ -12,7 +12,7 @@ export const YEARS = ['2018', '2019', '2020', '2021', '2022', '2023', '2024'];
 
 /** One array of rows per year, each browser's share drifting from the year before. */
 export function barFrames(seed = 5): BarFrame[][] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const level = BROWSERS.map((_, i) => 60 - i * 11);
   return YEARS.map((year) =>
     BROWSERS.map((name, i) => {
@@ -34,7 +34,7 @@ export const COUNTRIES = ['Alba', 'Brenn', 'Carro', 'Dunmar', 'Estra', 'Fenwick'
 
 /** Scatter frames: income and life expectancy drift upward, with a population for the size. */
 export function dotFrames(seed = 9): DotFrame[][] {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   const state = COUNTRIES.map(() => ({ income: 10 + r() * 40, life: 50 + r() * 15, pop: 10 + r() * 70 }));
   return YEARS.map((year) =>
     COUNTRIES.map((country, i) => {

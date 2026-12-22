@@ -1,8 +1,8 @@
 // series.sampling strategies compared on a long signal with rare spikes
 import type { EChartsOption } from 'echarts';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createChart, controlBar, select, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/line-data.ts';
 
 const MODES = ['none', 'lttb', 'average', 'min', 'max', 'minmax', 'sum'] as const;
 type Mode = (typeof MODES)[number];

@@ -1,5 +1,6 @@
 // Gravel Rally track model: seeded closed spline, surfaces, gates, queries
-import { angleDiff, rng } from './rng.ts';
+import { seeded } from '@/random.ts';
+import { angleDiff } from './angle.ts';
 
 export type Surface = 'tarmac' | 'gravel' | 'grass';
 
@@ -79,7 +80,7 @@ function spline(pts: P[], per: number): P[] {
 
 /** Control points: a stretched ring with low harmonics and a little noise; `tries` damps the wobble. */
 function controls(seed: number, tries: number): P[] {
-  const r = rng(seed * 7919 + tries * 104729 + 17);
+  const r = seeded(seed * 7919 + tries * 104729 + 17);
   const k = 18;
   const damp = 0.88 ** tries;
   const phase = [0, 0, 1, 2, 3, 4].map(() => r() * Math.PI * 2);
@@ -135,7 +136,7 @@ function build(seed: number, pts: P[]): Track {
     for (let d = -3; d <= 3; d++) sum += raw[(i + d + n) % n]!;
     return sum / 7;
   });
-  const r = rng(seed * 31 + 5);
+  const r = seeded(seed * 31 + 5);
   const tarmac: [number, number][] = [[-length * (0.05 + r() * 0.04), length * (0.1 + r() * 0.05)]];
   const s1 = length * (0.34 + r() * 0.14);
   tarmac.push([s1, s1 + length * (0.12 + r() * 0.06)]);

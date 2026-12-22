@@ -1,7 +1,5 @@
-// Seeded random numbers and the Apple price rows the statistical and financial examples share
+// Normal draws and the Apple price rows the statistical and financial examples share
 import { csv, unpack, unpackNum } from './data.ts';
-
-export { seeded as rng } from '@/random.ts';
 
 /** Standard-normal draws from a uniform generator (Box-Muller, as the docs' density example does). */
 export function gauss(rand: () => number): () => number {

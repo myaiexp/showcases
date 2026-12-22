@@ -1,12 +1,13 @@
 // Rules from data: a vertical rule per row from low to high, with caps
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(14);
+  const rand = seeded(14);
   const rows = 'ABCDEFGH'.split('').map((k) => ({ k, m: Math.round(30 + rand() * 40), e: Math.round(6 + rand() * 14) }));
 
   const spec: Spec = {

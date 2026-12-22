@@ -1,11 +1,11 @@
 // Pivot op and limit: choose how cells aggregate and how many new columns may be created
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const ops = ['sum', 'mean', 'max', 'min', 'count'];
-const rand = rng(190);
+const rand = seeded(190);
 // Two readings per (year, quarter): sum and mean differ.
 const rows = [2021, 2022, 2023].flatMap((year) =>
   ['q1', 'q2', 'q3', 'q4'].flatMap((quarter) => [0, 1].map(() => ({ year, quarter, v: Math.round(20 + rand() * 60) }))),

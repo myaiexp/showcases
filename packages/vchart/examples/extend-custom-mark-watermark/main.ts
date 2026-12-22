@@ -1,12 +1,12 @@
 // customMark { type: 'text', dataId }: a big year bound to its own dataset, updated with the bars
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const NAMES = ['Pine', 'Oak', 'Maple', 'Larch', 'Rowan', 'Yew'];
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(23);
+  const r = seededLcg(23);
   let year = 2020;
   const scores = NAMES.map((name) => ({ name, value: Math.round(20 + r() * 60) }));
   const next = () => {

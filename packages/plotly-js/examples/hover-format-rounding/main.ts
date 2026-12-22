@@ -1,17 +1,18 @@
 // xaxis.hoverformat and yaxis.hoverformat: d3 number formats for hover values
 import Plotly from 'plotly.js';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/controls.ts';
 import { relayout } from '../../shared/basic-util.ts';
 import { Fx } from '../../shared/fx.ts';
 import { createStage } from '../../shared/stage.ts';
-import { gauss, rng } from '../../shared/stat-data.ts';
+import { gauss } from '../../shared/stat-data.ts';
 
 const FORMATS = ['.2f', '.2r', '.0f', '.4f', ',.1e', '$.2f'] as const;
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx, { height: 440 });
-  const normal = gauss(rng(8));
+  const normal = gauss(seeded(8));
   const N = 40;
   const x = Array.from({ length: N }, normal);
   const y1 = Array.from({ length: N }, normal);

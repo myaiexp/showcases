@@ -2,13 +2,13 @@
 import type { Spec } from 'vega';
 import { changeset } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { button } from '../../shared/controls.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(5);
+  const rand = seeded(5);
   let t = 0;
   const names = ['north', 'south', 'east'];
   const step = (): { s: string; t: number; y: number }[] => {

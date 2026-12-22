@@ -3,11 +3,12 @@ import { defineChart, lineY, mountChart } from '@tanstack/charts';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { fold } from '@tanstack/charts/transform/fold';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { checkbox } from '../../shared/controls.ts';
-import { rng, walk } from '../../shared/random.ts';
+import { walk } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const random = rng(12);
+const random = seeded(12);
 const wide = Array.from({ length: 24 }, (_, hour) => ({ hour, cpu: 0, memory: 0, disk: 0, network: 0 }));
 for (const field of ['cpu', 'memory', 'disk', 'network'] as const) {
   walk(random, 24, 40 + random() * 30, 5).forEach((v, i) => (wide[i]![field] = v));

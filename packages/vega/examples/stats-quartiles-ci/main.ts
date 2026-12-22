@@ -1,17 +1,18 @@
 // quartiles, quantiles and bootstrapCI summarise one skewed sample
 import * as vega from 'vega';
+import { seeded } from '@/random.ts';
 import { api } from '../../shared/vega-api.ts';
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { normals, rng } from '../../shared/cards.ts';
+import { normals } from '../../shared/cards.ts';
 import { slider } from '../../shared/controls.ts';
-import { labelMark, seeded } from '../../shared/stats-kit.ts';
+import { labelMark, withSeededRandom } from '../../shared/stats-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const gauss = normals(rng(17));
-  const rand = rng(18);
+  const gauss = normals(seeded(17));
+  const rand = seeded(18);
   const sample = Array.from({ length: 70 }, () => Math.exp(1.2 + gauss() * 0.55));
   const dots = sample.map((v) => ({ v, j: rand() }));
   const [q1, med, q3] = api.quartiles(sample) as [number, number, number];
@@ -19,7 +20,7 @@ const mount: Mount = async (el, ctx) => {
   const mean = sample.reduce((a, b) => a + b, 0) / sample.length;
 
   const compute = (alpha: number, samples: number): { ci: object[]; label: string } => {
-    const [lo, hi] = seeded(2, () => api.bootstrapCI(sample, samples, alpha)) as [number, number];
+    const [lo, hi] = withSeededRandom(2, () => api.bootstrapCI(sample, samples, alpha)) as [number, number];
     return { ci: [{ lo, hi }], label: `bootstrapCI(sample, ${samples}, ${alpha})  →  [${lo.toFixed(2)}, ${hi.toFixed(2)}]   mean ${mean.toFixed(2)}` };
   };
   const first = compute(0.05, 500);

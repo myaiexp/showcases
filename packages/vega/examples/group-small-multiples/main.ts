@@ -1,12 +1,13 @@
 // One group mark per category, each with its own axis, from a faceted data set
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(8);
+  const rand = seeded(8);
   const rows = ['red', 'green', 'blue'].flatMap((s) => ['q1', 'q2', 'q3', 'q4'].map((q) => ({ s, q, v: Math.round(20 + rand() * 70) })));
 
   const spec: Spec = {

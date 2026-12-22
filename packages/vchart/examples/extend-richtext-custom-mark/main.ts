@@ -1,8 +1,8 @@
 // A custom text mark whose text callback returns rich text with an arrow image
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { arrow } from '../../shared/richtext-icons.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
 
@@ -12,7 +12,7 @@ interface Geometry {
 }
 
 const mount: Mount = (el, ctx) => {
-  const r = rng(99);
+  const r = seededLcg(99);
   let previous = QUARTERS.map(() => 50);
   const frame = () => {
     const values = QUARTERS.map((q) => ({ q, value: Math.round(30 + r() * 70) }));

@@ -1,20 +1,13 @@
 // Scatter on a category axis: no jitter, random jitter, then a non-overlapping beeswarm
 import type { Mount } from '@/types.ts';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select, slider } from '../../shared/chart.ts';
 
 const groups = ['Morning', 'Noon', 'Evening', 'Night'];
 
-/** A small seeded PRNG so the sample is the same on every load. */
-function prng(seed: number): () => number {
-  return () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296;
-  };
-}
-
 /** Points per group, piled up around a few integer values so they overlap without jitter. */
 function sample(perGroup: number): [string, number][] {
-  const rand = prng(7);
+  const rand = seededLcg(7);
   const centres = [6, 7.5, 5, 3];
   return groups.flatMap((g, i) =>
     Array.from({ length: perGroup }, (): [string, number] => {

@@ -1,16 +1,16 @@
 // A temperature log read only as far as preview says
 import Papa from 'papaparse';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { slider } from '../../shared/controls.ts';
 import { csvInput, output } from '../../shared/config-kit.ts';
-import { rng } from '../../shared/data.ts';
 import { flow } from '../../shared/panes.ts';
 import { createStage } from '../../shared/stage.ts';
 import { dataTable } from '../../shared/table.ts';
 
 /** `count` hourly temperatures as CSV text. */
 const log = (count: number): string => {
-  const r = rng(5);
+  const r = seeded(5);
   const rows = Array.from({ length: count }, (_, i) => `${String(8 + i).padStart(2, '0')}:00,${(17 + r() * 6).toFixed(1)}`);
   return ['time,temp', ...rows].join('\n');
 };

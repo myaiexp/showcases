@@ -1,5 +1,6 @@
 // Target layouts for the same points: grid, circle, clusters and a wave
-import { CENTER, rng } from './data.ts';
+import { seeded } from '@/random.ts';
+import { CENTER } from './data.ts';
 
 /** `n` points on a square grid, about `size` across, centred on CENTER. */
 export function gridPositions(n: number, size = 300): Float32Array {
@@ -26,7 +27,7 @@ export function circlePositions(n: number, radius = 150): Float32Array {
 
 /** Point i joins blob `i % k`; the k blobs sit round a circle of `radius`. */
 export function clusterPositions(n: number, k = 4, radius = 110, spread = 40, seed = 3): Float32Array {
-  const r = rng(seed);
+  const r = seeded(seed);
   const out = new Float32Array(n * 2);
   for (let i = 0; i < n; i++) {
     const c = (i % k) / k * Math.PI * 2 + 0.6;

@@ -1,13 +1,14 @@
 // maxDensityModeCategories(): the most categories density mode will colour
 import { EmbeddingView, maxDensityModeCategories } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { readout, select } from '../../shared/controls.ts';
-import { gauss, rng } from '../../shared/data.ts';
+import { gauss } from '../../shared/data.ts';
 
 /** `k` small blobs on a spiral, one category each. */
 function spiral(k: number, count: number): { x: Float32Array<ArrayBuffer>; y: Float32Array<ArrayBuffer>; category: Uint8Array<ArrayBuffer> } {
-  const r = rng(k);
+  const r = seeded(k);
   const x = new Float32Array(count), y = new Float32Array(count), category = new Uint8Array(count);
   for (let i = 0; i < count; i++) {
     const c = Math.floor(r() * k);

@@ -1,10 +1,11 @@
 // Loess: locally weighted smoothing of a scatterplot, with the bandwidth as a signal
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { cycle, normals, rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
+import { cycle, normals } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const gauss = normals(rng(161));
+const gauss = normals(seeded(161));
 const points = Array.from({ length: 80 }, (_, i) => {
   const x = (i / 79) * 10;
   return { x, y: 50 + 25 * Math.sin(x * 0.9) + gauss() * 10 };

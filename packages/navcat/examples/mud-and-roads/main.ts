@@ -12,10 +12,10 @@ import {
 import { createNavMeshHelper, getPositionsAndIndices } from 'navcat/three';
 import type * as THREE from 'three';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { agentBody, CYAN, ORANGE, pathLine } from '../../shared/draw.ts';
 import { follower } from '../../shared/follow.ts';
 import { level, pillar, slab } from '../../shared/levels.ts';
-import { mulberry32 } from '../../shared/random.ts';
 import { createStage } from '../../shared/stage.ts';
 import { buildWithAreas } from './area-build.ts';
 
@@ -72,7 +72,7 @@ const mount: Mount = (el, ctx) => {
     walk: follower(3.2),
     line: null as THREE.Group | null,
   }));
-  const rand = mulberry32(2);
+  const rand = seeded(2);
   let east = false;
   const trip = (from: Vec3, to: Vec3): void => {
     const costs: string[] = [];

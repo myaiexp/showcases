@@ -1,8 +1,9 @@
 // customTooltip as a bare class: no extra props, just the hovered point
 import { EmbeddingView, type DataPoint } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rng, topicPoints } from '../../shared/data.ts';
+import { topicPoints } from '../../shared/data.ts';
 import { dataPoint, pointIndex } from '../../shared/query.ts';
 
 // The shortest form: a class whose props hold only `tooltip`. update and destroy are optional.
@@ -37,7 +38,7 @@ const mount: Mount = (el, ctx) => {
   });
   stage.own(view);
 
-  const r = rng(2);
+  const r = seeded(2);
   if (stage.preview) stage.every(1400, () => view.update({ tooltip: dataPoint(points, Math.floor(r() * points.count)) }));
   return stage.dispose;
 };

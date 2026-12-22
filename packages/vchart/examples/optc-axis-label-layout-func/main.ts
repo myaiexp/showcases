@@ -1,8 +1,8 @@
 // label.dataFilter and layoutFunc: custom choice and placement of band-axis labels
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { select } from '../../shared/chart.ts';
 import { mountLive } from '../../shared/live-spec.ts';
-import { seeded } from '../../shared/cartesian-data.ts';
 
 const rand = seeded(12);
 const ROWS = Array.from({ length: 16 }, (_, i) => ({ name: `Station ${i + 1}`, value: Math.round(20 + rand() * 70) }));

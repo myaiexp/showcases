@@ -1,12 +1,12 @@
 // Fold: collapse several columns of a wide table into key and value rows, ready for one line mark
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
-import { rng } from '../../shared/cards.ts';
+import { seeded } from '@/random.ts';
 import { reshuffle, rowsOf, tableMarks } from '../../shared/basic-kit.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const make = (n: number): object[] => {
-  const rand = rng(110 + n);
+  const rand = seeded(110 + n);
   let a = 30, b = 50, c = 70;
   return Array.from({ length: 8 }, (_, i) => {
     a += (rand() - 0.45) * 16;

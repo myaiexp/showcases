@@ -1,5 +1,5 @@
 // Seeded trees, order tables, word lists and flights for layout examples
-import { rng } from './cards.ts';
+import { seeded } from '@/random.ts';
 
 /** One row of a flat tree table, ready for the stratify transform. */
 export interface TreeRow {
@@ -25,7 +25,7 @@ const PACKAGE_TREE: Record<string, string[]> = {
 
 /** A small package tree (root app, five modules, leaves with file sizes), seeded and flat. */
 export function packageTree(seed = 7): TreeRow[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const rows: TreeRow[] = [{ id: 'app', name: 'app', parent: null, size: 0, branch: 'app', i: 0 }];
   for (const [mod, leaves] of Object.entries(PACKAGE_TREE)) {
     rows.push({ id: mod, name: mod, parent: 'app', size: 0, branch: mod, i: rows.length });
@@ -54,7 +54,7 @@ export function smallTree(): TreeRow[] {
 
 /** Orders: a flat table to nest by region, then product. */
 export function orders(seed = 3, n = 24): { id: string; region: string; product: string; amount: number }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const regions = ['North', 'South', 'East', 'West'];
   const products = ['Tea', 'Coffee', 'Cocoa'];
   return Array.from({ length: n }, (_, i) => ({
@@ -72,7 +72,7 @@ const VOCAB =
 
 /** Words with Zipf-like counts, as `{text, count}` rows. */
 export function words(seed = 5, n = 40): { text: string; count: number }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const pool = [...VOCAB];
   const out: { text: string; count: number }[] = [];
   for (let i = 0; i < n && pool.length; i++) {
@@ -84,7 +84,7 @@ export function words(seed = 5, n = 40): { text: string; count: number }[] {
 
 /** Flights like the docs' cross-filter example: delay (minutes), time (hour of day), distance (miles). */
 export function flights(seed = 11, n = 4000): { delay: number; time: number; distance: number }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   const gauss = (): number => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
   return Array.from({ length: n }, () => {
     const time = Math.min(23.9, Math.max(0, 13 + gauss() * 4.2));
@@ -97,7 +97,7 @@ export function flights(seed = 11, n = 4000): { delay: number; time: number; dis
 
 /** Seeded points on a unit square, as `{id, u, v}` rows. */
 export function scatter(seed: number, n: number): { id: number; u: number; v: number }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   return Array.from({ length: n }, (_, id) => ({ id, u: Math.round(rand() * 1000) / 1000, v: Math.round(rand() * 1000) / 1000 }));
 }
 
@@ -111,7 +111,7 @@ export function ringGraph(n: number, skip = 5): { nodes: { id: number; group: nu
 
 /** n bubbles of seeded radius, as `{id, r, group}` rows. */
 export function bubbles(seed: number, n: number, rMin = 4, rMax = 18): { id: number; r: number; group: string }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   return Array.from({ length: n }, (_, id) => ({
     id,
     r: Math.round((rMin + rand() ** 2 * (rMax - rMin)) * 10) / 10,
@@ -121,6 +121,6 @@ export function bubbles(seed: number, n: number, rMin = 4, rMax = 18): { id: num
 
 /** n scattered points with a word each, as `{name, u, v, size}` rows on a unit square. */
 export function namedPoints(seed: number, n: number): { name: string; u: number; v: number; size: number }[] {
-  const rand = rng(seed);
+  const rand = seeded(seed);
   return words(seed, n).map((w) => ({ name: w.text, u: Math.round(rand() * 1000) / 1000, v: Math.round(rand() * 1000) / 1000, size: w.count }));
 }

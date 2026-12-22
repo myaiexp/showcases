@@ -1,8 +1,6 @@
 // Seeded sample graphs in the README's { nodes, links } input shape
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 export interface SampleNode {
   id: string | number;
   name?: string;

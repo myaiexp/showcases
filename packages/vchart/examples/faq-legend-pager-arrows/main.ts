@@ -1,10 +1,10 @@
 // FAQ: restyle the legend pager arrows and their disabled state
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { rng } from '../../shared/components-data.ts';
 
-const r = rng(4);
+const r = seededLcg(4);
 const values = Array.from({ length: 14 }, (_, i) => ({ name: `Series ${i + 1}`, value: Math.round(20 + r() * 80) }));
 
 const build = (styled: boolean, current: number): ISpec => ({

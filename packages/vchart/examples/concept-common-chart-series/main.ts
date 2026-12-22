@@ -1,8 +1,8 @@
 // A combined chart: a bar series and an area series in one region, each reading its own data
 import type { Mount } from '@/types.ts';
 import type { ISpec } from '@visactor/vchart';
+import { seeded } from '@/random.ts';
 import { button, controlBar, createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const HOURS = ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
 const rand = seeded(5);

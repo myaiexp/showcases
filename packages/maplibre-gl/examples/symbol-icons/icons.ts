@@ -1,6 +1,7 @@
 // Icons drawn on a canvas as ImageData, and seeded points to place them on
 import type { Feature, FeatureCollection, Point } from 'geojson';
-import { cities, cityLabels, seeded, type CityName } from '../../shared/basemap.ts';
+import { seededLcg } from '@/random.ts';
+import { cities, cityLabels, type CityName } from '../../shared/basemap.ts';
 
 const SIZE = 32;
 
@@ -35,7 +36,7 @@ export const iconColors = { 'arrow-blue': '#58a6ff', 'arrow-amber': '#e8a308', '
 
 /** The named cities plus a seeded scatter around them, so labels and icons collide. */
 export function places(extra = 70): FeatureCollection<Point> {
-  const rand = seeded(5);
+  const rand = seededLcg(5);
   const base = (Object.keys(cities) as CityName[]).map((key) => [cityLabels[key], cities[key]] as const);
   const features: Feature<Point>[] = base.map(([name, c]) => ({
     type: 'Feature',

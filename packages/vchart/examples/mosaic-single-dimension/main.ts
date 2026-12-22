@@ -1,13 +1,13 @@
 // Mosaic with one dimension: proportional-width columns, no stacking
 import type { Mount } from '@/types.ts';
 import { registerMosaicChart } from '@visactor/vchart';
+import { seededLcg } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
 import { asSpec } from '../../shared/flow-data.ts';
-import { rng } from '../../shared/components-data.ts';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const days = (seed: number): { month: string; sales: number }[] => {
-  const r = rng(seed);
+  const r = seededLcg(seed);
   return DAYS.map((month) => ({ month, sales: Math.round(10 + r() * 30) }));
 };
 

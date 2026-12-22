@@ -1,8 +1,6 @@
 // Seeded random clouds for the WebGL vs SVG examples (the docs' gaussianRand, made repeatable)
 import { seeded } from '@/random.ts';
 
-export { seeded as rng };
-
 /** The docs' gaussianRand: the mean of six uniform numbers, centred on 0 (roughly -0.5..0.5). */
 export function gaussianRand(rand: () => number): number {
   let sum = 0;

@@ -1,7 +1,7 @@
 // Axis interaction: hover and select with background and label states
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createChart, every } from '../../shared/chart.ts';
-import { seeded } from '../../shared/concepts-data.ts';
 
 const rand = seeded(53);
 const YEARS = ['1990', '1995', '2000', '2005', '2010', '2015'];

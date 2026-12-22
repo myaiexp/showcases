@@ -1,7 +1,7 @@
 // config axis: grid, domain, ticks, label and title defaults that every axis inherits
 import type { Config, Spec } from "vega";
 import type { Mount } from "@/types.ts";
-import { rng } from "../../shared/cards.ts";
+import { seeded } from "@/random.ts";
 import { modes } from "../../shared/spec-kit.ts";
 import { createStage } from "../../shared/stage.ts";
 
@@ -40,7 +40,7 @@ const configs: Record<Mode, Config> = {
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(7);
+  const rand = seeded(7);
   const pts = Array.from({ length: 24 }, () => ({
     x: Math.round(rand() * 100),
     y: Math.round(rand() * 100),

@@ -1,12 +1,13 @@
 // domainMin and domainMax override the ends of a data-driven domain
 import type { Spec } from 'vega';
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { createStage } from '../../shared/stage.ts';
-import { cycleSteps, rng } from '../../shared/cards.ts';
+import { cycleSteps } from '../../shared/cards.ts';
 
 const mount: Mount = async (el, ctx) => {
   const stage = createStage(el, ctx);
-  const rand = rng(5);
+  const rand = seeded(5);
   const values = Array.from({ length: 70 }, () => ({ a: Math.round(rand() * 100), b: Math.round(rand() * 100) }));
 
   const spec: Spec = {

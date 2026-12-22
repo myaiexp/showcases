@@ -1,7 +1,8 @@
 // Gradient fills on bars: linear colorStops per series, a colour callback per bar, and global versus local gradients
 import type { Mount } from '@/types.ts';
+import { seeded } from '@/random.ts';
 import { controlBar, createChart, every, select } from '../../shared/chart.ts';
-import { seeded, between, MONTHS } from '../../shared/bar-data.ts';
+import { between, MONTHS } from '../../shared/bar-data.ts';
 
 type Direction = 'vertical' | 'horizontal' | 'diagonal';
 const VECTORS: Record<Direction, { x: number; y: number; x2: number; y2: number }> = {
