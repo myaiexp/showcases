@@ -1,7 +1,7 @@
 // Fill: a later fill paints over the one before
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "no fill is transparent", code: `
         @grid: 1 / 100% / #1b2a41;

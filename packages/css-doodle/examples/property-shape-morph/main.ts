@@ -1,7 +1,7 @@
 // @shape in keyframes morphs a circle into a heart
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     background: #e6437d;
@@ -11,4 +11,5 @@ export default simple({
       to { clip-path: @shape(heart) }
     }
   `,
+  backdrop: false,
 });

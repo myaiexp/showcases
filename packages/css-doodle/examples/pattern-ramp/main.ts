@@ -1,7 +1,7 @@
 // ramp(t, stop, …): colors and positions as in a CSS gradient
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "hard edges", code: `
         @grid: 1 / 100%;
@@ -29,4 +29,5 @@ export default simple({
       ` },
   ],
   say: "Stops hold below the first and above the last",
+  backdrop: false,
 });

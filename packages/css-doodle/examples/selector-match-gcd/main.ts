@@ -1,7 +1,7 @@
 // @match(gcd(x-1, y-1) ≠ 1) draws a number-theory cover with a Math function
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     :doodle {
       @grid: 18 / 100% / #e14431 *x 180deg noclip;

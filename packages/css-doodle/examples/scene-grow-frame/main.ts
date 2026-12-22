@@ -1,7 +1,7 @@
 // grow and frame: fatter shapes and hollow shells
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "frame: .05", code: `
         @grid: 1 / 100%;
@@ -29,4 +29,5 @@ export default simple({
       ` },
   ],
   say: "Both rows reshape the surface",
+  backdrop: false,
 });

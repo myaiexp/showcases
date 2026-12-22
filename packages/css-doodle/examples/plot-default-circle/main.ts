@@ -1,7 +1,7 @@
 // Variants without a shape
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       {
         label: "@plot.scatter()",

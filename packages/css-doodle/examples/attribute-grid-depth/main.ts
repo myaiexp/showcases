@@ -1,6 +1,6 @@
 // The grid attribute with a third number nests cells into a chain of squares
 import type { Mount } from '@/types.ts';
-import { cycleAttr } from '../../shared/a-kit.ts';
+import { cycleAttr } from '../../shared/attribute-scene.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {

@@ -1,7 +1,7 @@
 // the probability is an expression: it grows towards the bottom of the grid
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 24 / 100% _1px;
     
@@ -10,4 +10,5 @@ export default simple({
     }
   `,
   reroll: true,
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // @cell with an expression over dr draws a disc and a ring
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "dr < 3", code: `
       @grid: 15 / 100%;
@@ -31,4 +31,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

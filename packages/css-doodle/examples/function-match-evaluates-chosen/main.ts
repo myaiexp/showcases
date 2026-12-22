@@ -1,7 +1,7 @@
 // @match(@i = 1, @r(10), 0) draws one random number
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 5 / 100% _1px;
       background: #000;

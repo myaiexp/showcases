@@ -1,7 +1,7 @@
 // Mirror two lobes into a butterfly
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 3 / 100% _2px;
       background: #000;

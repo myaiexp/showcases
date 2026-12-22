@@ -1,7 +1,7 @@
 // Reusing a stored body with $name
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       :doodle {
         --petal: (points: 240; r: cos(k * t)^2 + .25; scale: .75);

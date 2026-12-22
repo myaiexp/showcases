@@ -1,7 +1,7 @@
 // @once(@p(...)) picks a single @shape
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 4 / 100% _2px;
       background: #000;

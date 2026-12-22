@@ -1,7 +1,7 @@
 // @pn.cycle walks the rotations in order
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "spaces", code: `
       @grid: 1x4 / 100% _2px;

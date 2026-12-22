@@ -1,7 +1,7 @@
 // :doodle reaches the host element that top-level rules never touch
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     :doodle {
       @grid: 5 / 100%;
@@ -16,4 +16,5 @@ export default simple({
       to { scale: .4 }
     }
   `,
+  backdrop: false,
 });

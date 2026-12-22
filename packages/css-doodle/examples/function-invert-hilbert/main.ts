@@ -1,7 +1,7 @@
 // A base segment and three transformed copies
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 1 / 100%;
       background: @svg(

@@ -1,7 +1,7 @@
 // Doodle size in pixels: @uw and @uh
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
-import { breathe } from '../../shared/b-pointer.ts';
+import { breathe } from '../../shared/card-input.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx);
   const doodle = stage.doodle(`

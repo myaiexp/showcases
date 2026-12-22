@@ -1,7 +1,7 @@
 // Stripes without a size share the space left over
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "60% 30% rest", code: `
       @grid: 1 / 100%;

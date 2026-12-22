@@ -1,6 +1,6 @@
 // Letters with keyframes of their own: each shows a bar of sound first
 import type { Mount } from '@/types.ts';
-import { paper } from '../../shared/a-kit.ts';
+import { paper } from '../../shared/attribute-scene.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {

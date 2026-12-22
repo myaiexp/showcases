@@ -1,7 +1,7 @@
 // @invert reflects path data along the diagonal
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "h 3 v 3 h 3 v -3", code: `
       @grid: 1 / 100%;

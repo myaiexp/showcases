@@ -1,7 +1,7 @@
 // Grow as an expression
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       {
         label: "sin(24t)",

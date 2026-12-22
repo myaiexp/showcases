@@ -52,11 +52,6 @@ export function edt2d(grid: Float64Array, w: number, h: number): void {
   for (let y = 0; y < h; y++) edt1d(grid, y * w, 1, w, f, v, z);
 }
 
-/**
- * Signed distance field from antialiased coverage (0 to 255 per pixel, row-major w*h).
- * Output bytes: 128 on the glyph edge, rising to 255 at `spread` pixels inside, falling to 0 at
- * `spread` pixels outside. Partial coverage places the edge at sub-pixel precision.
- */
 /** Signed distance in pixels from each pixel to the coverage edge, positive outside. */
 export function signedDistances(coverage: ArrayLike<number>, w: number, h: number): Float32Array {
   const outer = new Float64Array(w * h);
@@ -89,6 +84,11 @@ export function encodeDistances(signed: ArrayLike<number>, spread: number): Uint
   return out;
 }
 
+/**
+ * Signed distance field from antialiased coverage (0 to 255 per pixel, row-major w*h).
+ * Output bytes: 128 on the glyph edge, rising to 255 at `spread` pixels inside, falling to 0 at
+ * `spread` pixels outside. Partial coverage places the edge at sub-pixel precision.
+ */
 export function signedDistanceField(coverage: ArrayLike<number>, w: number, h: number, spread: number): Uint8Array {
   return encodeDistances(signedDistances(coverage, w, h), spread);
 }

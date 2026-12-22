@@ -1,7 +1,7 @@
 // @flip.invert.reverse.p is flip(invert(reverse(p)))
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@p", code: `
       @grid: 1 / 100%;

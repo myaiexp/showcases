@@ -1,7 +1,7 @@
 // Sampling a texture along a spiral
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -15,4 +15,5 @@ export default simple({
   `,
   reroll: true,
   say: "A new seed gives a new gradient angle",
+  backdrop: false,
 });

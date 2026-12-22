@@ -1,7 +1,7 @@
 // $deg, $turn, $px and $% append a unit
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "$deg", code: `
       @grid: 12x1 / 100%;

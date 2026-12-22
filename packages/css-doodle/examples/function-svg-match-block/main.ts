@@ -1,7 +1,7 @@
 // A match block keeps elements where the test holds
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "both diagonals", code: `
       @grid: 1 / 100%;

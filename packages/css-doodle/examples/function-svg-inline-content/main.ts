@@ -1,7 +1,7 @@
 // @content: @svg(...) puts the element in the cell
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "12 rings", code: `
       @grid: 1 / 100% auto;

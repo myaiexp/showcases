@@ -1,7 +1,7 @@
 // Voronoi kinds never repeat next to each other
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 100x1 / 100%;
       background: oklch(.75 .12 calc(@tile.k * 72));

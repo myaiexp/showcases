@@ -1,7 +1,7 @@
 // @mirror inside linear-gradient makes it symmetric
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "3 colors", code: `
       @grid: 1 / 100%;

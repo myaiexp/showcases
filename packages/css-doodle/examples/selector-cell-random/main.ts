@@ -1,7 +1,7 @@
 // @cell(random) picks cells by chance, by ratio or by exact count
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "random 3", code: `
       @grid: 5x5 / 100% _1px;
@@ -40,4 +40,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // perspective: none for a parallel view
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "perspective: none", code: `
         @grid: 1 / 100%;
@@ -44,4 +44,5 @@ export default simple({
       ` },
   ],
   say: "Same boxes, different cameras",
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // fill paints the inside; r: cos(kt) draws a rose
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "cos(2t)", code: `
       @grid: 1 / 100%;

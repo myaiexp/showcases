@@ -1,7 +1,7 @@
 // match { … }: an else chain, the first test that holds wins
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -14,4 +14,5 @@ export default simple({
     );
   `,
   say: "x = y or x + y = 33 wins first, then the moving rings, then else",
+  backdrop: false,
 });

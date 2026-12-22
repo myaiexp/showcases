@@ -1,7 +1,7 @@
 // ::after on a cell takes the cell functions, so each gets its own dot
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 5 / 100% _1px;
     background: #333;
@@ -14,4 +14,5 @@ export default simple({
     }
   `,
   reroll: true,
+  backdrop: false,
 });

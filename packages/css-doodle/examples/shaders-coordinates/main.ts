@@ -1,7 +1,7 @@
 // gl_FragCoord and u_resolution: coordinates as color
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "vec4(p.yx, .8, 1)", code: `
         @grid: 1 / 100%;
@@ -41,4 +41,5 @@ export default simple({
       ` },
   ],
   say: "No uniform changes, so each is drawn once",
+  backdrop: false,
 });

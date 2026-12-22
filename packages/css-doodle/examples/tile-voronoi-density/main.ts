@@ -1,7 +1,7 @@
 // Voronoi density: more points at the bottom
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       {
         label: "density: 1 - y",

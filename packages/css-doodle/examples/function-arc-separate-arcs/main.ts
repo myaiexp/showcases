@@ -1,7 +1,7 @@
 // @arc(...) M @arc(...) draws two pieces
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "brackets", code: `
       @grid: 1 / 100%;

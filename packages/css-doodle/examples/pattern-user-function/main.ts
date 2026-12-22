@@ -1,7 +1,7 @@
 // A user function with a result: --name(params): { … }
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     --noise2(p): {
@@ -14,4 +14,5 @@ export default simple({
     );
   `,
   say: "The body runs before the statement that calls it",
+  backdrop: false,
 });

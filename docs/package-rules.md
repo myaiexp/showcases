@@ -101,10 +101,12 @@ caxi with SwiftShader**).
   `debugRenderer.init` outside `stage.debug`, `createShapeHelper` outside `stage.own`, `innerHTML`, registry
   writes and two examples on one `USER_n`.
 - **css-doodle** (`css-doodle`): build on `shared/stage.ts` (`createStage`): `stage.doodle(code)` frames a
-  `<css-doodle>` with a live editor in full views. Addons are imported from `@css-doodle/addons/<name>` so
-  `@use` never hits a CDN. Showcases use `shared/showcase-stage.ts` instead (`createShowcaseStage`: a root
-  filling the mount element, layered doodles, `stage.ghost` for cards); `test/css-doodle-showcases.test.ts`
-  guards them. `@scene`/`@pattern`/`@shaders` are WebGL.
+  `<css-doodle>` with a live editor in full views. An example that is only doodles is
+  `export default doodleExample({…})` (`shared/doodle-example.ts`; `backdrop: false` drops the paper-white
+  behind it); `shared/card-input.ts` scripts pointer paths for cards. Addons are imported from
+  `@css-doodle/addons/<name>` so `@use` never hits a CDN. Showcases use `shared/showcase-stage.ts` instead
+  (`createShowcaseStage`: a root filling the mount element, layered doodles, `stage.ghost` for cards);
+  `test/css-doodle-showcases.test.ts` guards them. `@scene`/`@pattern`/`@shaders` are WebGL.
 - **D2** (`d2`): build on `shared/stage.ts` (`createStage`) and `shared/playground.ts`; each main.ts writes its
   D2 source and compile options. Never `new D2()`: `stage.d2()` is the page's one queued engine (22 MB WASM).
   Icons come from `shared/icons.ts`, quoted (`icon: "${icons.x}"`). `test/d2-examples.test.ts` compiles every

@@ -1,7 +1,7 @@
 // fill: linearGradient { ... } builds defs for you
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "linearGradient", code: `
       @grid: 1 / 100%;

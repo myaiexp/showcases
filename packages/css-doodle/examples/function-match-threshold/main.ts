@@ -1,7 +1,7 @@
 // @match(condition, value, fallback) by cell index
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "i > 12", code: `
       @grid: 5 / 100% _1px;

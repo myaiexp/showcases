@@ -1,7 +1,7 @@
 // @arc(...) L 0 0 Z is a pie slice
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "-40 to 40", code: `
       @grid: 1 / 100%;

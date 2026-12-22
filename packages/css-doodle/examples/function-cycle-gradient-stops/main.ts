@@ -1,7 +1,7 @@
 // @p.cycle rotates the colors of a gradient
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 4 / 100% _2px;
       background: linear-gradient(90deg, @p.cycle(#000, #e6437d, #ebbf4d));

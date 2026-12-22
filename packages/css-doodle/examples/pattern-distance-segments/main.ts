@@ -1,7 +1,7 @@
 // segment(p, a, b): string art from lines
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -15,4 +15,5 @@ export default simple({
     );
   `,
   say: "Point k joins point k × m",
+  backdrop: false,
 });

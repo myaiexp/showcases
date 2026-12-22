@@ -1,7 +1,7 @@
 // mirror and repeat: reflected and endless copies
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "mirror: x z", code: `
         @grid: 1 / 100%;
@@ -32,4 +32,5 @@ export default simple({
       ` },
   ],
   say: "Copies without writing each one",
+  backdrop: false,
 });

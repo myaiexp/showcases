@@ -1,7 +1,7 @@
 // $ink and $n read custom properties by name
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 5 / 100% _1px;
       --ink: @p(#000, #e6437d);

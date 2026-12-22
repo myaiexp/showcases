@@ -1,7 +1,7 @@
 // escape(c): the Mandelbrot set in one call
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "the whole set", code: `
         @grid: 1 / 100%;
@@ -19,4 +19,5 @@ export default simple({
       ` },
   ],
   say: "escape is 0 where the point never leaves, else how soon it does",
+  backdrop: false,
 });

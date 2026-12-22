@@ -1,7 +1,7 @@
 // @random rules draw independently: borders and bars land on different cells
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 16 / 100%;
     
@@ -19,4 +19,5 @@ export default simple({
     }
   `,
   reroll: true,
+  backdrop: false,
 });

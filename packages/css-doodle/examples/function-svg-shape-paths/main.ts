@@ -1,7 +1,7 @@
 // @shape(star) as d, in a box from -1 to 1
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "star", code: `
       @grid: 1 / 100%;

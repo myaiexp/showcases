@@ -1,7 +1,7 @@
 // hsl(h, s, l) and hsv(h, s, v), with spaces for commas
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "hsv(h .9 1)", code: `
         @grid: 1 / 100% / #0b132b;

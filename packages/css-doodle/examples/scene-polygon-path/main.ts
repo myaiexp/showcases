@@ -1,7 +1,7 @@
 // polygon { path }: an SVG path as the outline
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -14,4 +14,5 @@ export default simple({
     );
   `,
   say: "The path is drawn in the xy plane and given depth",
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // the ß modifier and border flag of @grid draw a border on the component
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "ß8", code: `
       @grid: 1 / 100% ß8;
@@ -24,4 +24,5 @@ export default simple({
       border-right: 1px solid #e6437d;
     ` },
   ],
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // @PI, @E and π print their values
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@PI", code: `
       @grid: 1 / 100%;

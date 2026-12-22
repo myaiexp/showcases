@@ -1,7 +1,7 @@
 // @match picks cells for which an expression over x and y is true
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "x ≤ y", code: `
       @grid: 10 / 100% _1px;
@@ -48,4 +48,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

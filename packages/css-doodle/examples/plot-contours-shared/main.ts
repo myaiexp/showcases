@@ -1,7 +1,7 @@
 // Contours share the cells
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 60x1 / 100%;
       @size: 4%;

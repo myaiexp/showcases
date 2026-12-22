@@ -1,7 +1,7 @@
 // @pn.mirror repeats a list backwards
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 6x1 / 100% _1px;
       background: @pn.mirror(#000, #e6437d, #ebbf4d);

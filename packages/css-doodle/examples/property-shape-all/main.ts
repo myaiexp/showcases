@@ -1,7 +1,7 @@
 // @shape with @pn walks the whole list of shape names in order
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 5 / 100% _2px;
     @shape: @pn(circle, square, squircle, triangle, pentagon, hexagon, octagon, star, infinity, heart, fish, drop, bean, leaf, cross, vase, windmill, cloud, clover, hypocycloid, bud, none);
@@ -12,4 +12,5 @@ export default simple({
       to { rotate: 1turn }
     }
   `,
+  backdrop: false,
 });

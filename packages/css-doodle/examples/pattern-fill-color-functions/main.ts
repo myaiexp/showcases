@@ -1,7 +1,7 @@
 // Fill: CSS color functions read as channels inside an expression
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "oklch mix", code: `
         @grid: 1 / 100%;
@@ -33,4 +33,5 @@ export default simple({
       ` },
   ],
   say: "Both ends of the mix are plain CSS colors",
+  backdrop: false,
 });

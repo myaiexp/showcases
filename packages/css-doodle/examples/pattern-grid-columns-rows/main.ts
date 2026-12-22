@@ -1,7 +1,7 @@
 // grid: n x m, columns by rows
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -11,4 +11,5 @@ export default simple({
   `,
   frame: "wide",
   say: "grid: 32 x 18 gives 32 columns and 18 rows",
+  backdrop: false,
 });

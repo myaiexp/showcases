@@ -1,7 +1,7 @@
 // Pieces that pulse in place
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 40x1 / 100%;
       background: #e6437d;

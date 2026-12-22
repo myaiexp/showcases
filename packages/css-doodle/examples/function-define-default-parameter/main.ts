@@ -1,7 +1,7 @@
 // --dot(r, c = #000) is called as $dot(30%)
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "two dots", code: `
       @grid: 6 / 100% _2px;

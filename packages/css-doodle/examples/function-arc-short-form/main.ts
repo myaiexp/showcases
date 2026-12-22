@@ -1,7 +1,7 @@
 // @arc(40 at 50 50, 0 to 180) lists the same values
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "long form", code: `
       @grid: 1 / 100%;

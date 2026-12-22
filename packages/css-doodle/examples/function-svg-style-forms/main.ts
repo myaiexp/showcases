@@ -1,7 +1,7 @@
 // style fill: red, style: { } and style circle { }
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "style fill: red", code: `
       @grid: 1 / 100%;

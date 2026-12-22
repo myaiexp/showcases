@@ -1,7 +1,7 @@
 // rot(p, a): turning the whole plane by a distance-dependent angle
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -10,4 +10,5 @@ export default simple({
     );
   `,
   say: "Plain vertical stripes, twisted by rot()",
+  backdrop: false,
 });

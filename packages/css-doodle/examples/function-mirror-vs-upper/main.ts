@@ -1,7 +1,7 @@
 // @mirror doubles the middle, @Mirror does not
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     doodles: [
       { label: "@mirror", code: `
       @grid: 6x1 / 100% _1px;

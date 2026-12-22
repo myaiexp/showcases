@@ -1,7 +1,7 @@
 // move, rotate and scale run in the order written
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "move, then rotate", code: `
         @grid: 1 / 100%;
@@ -29,4 +29,5 @@ export default simple({
       ` },
   ],
   say: "Order matters: each step works on the result of the one before",
+  backdrop: false,
 });

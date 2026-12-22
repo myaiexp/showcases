@@ -1,7 +1,7 @@
 // shape(d, size) for layering: mixing discs with mix()
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -13,4 +13,5 @@ export default simple({
     );
   `,
   say: "Each layer is a mix toward its color by a 0 to 1 mask",
+  backdrop: false,
 });

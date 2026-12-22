@@ -1,7 +1,7 @@
 // Colored lights and ambient: warm, cool, and the shade filled in
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -12,4 +12,5 @@ export default simple({
     );
   `,
   say: "An orange light from the left, a blue one from the right",
+  backdrop: false,
 });

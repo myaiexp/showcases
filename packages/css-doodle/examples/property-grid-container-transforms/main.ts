@@ -1,7 +1,7 @@
 // the + ~ and ^ modifiers of @grid transform the container
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "+1.2", code: `
       @grid: 8 / 100% ß1 _2px +1.2;
@@ -28,4 +28,5 @@ export default simple({
       background: #e6437d;
     ` },
   ],
+  backdrop: false,
 });

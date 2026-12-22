@@ -1,7 +1,7 @@
 // smooth: rounded joins that blend the colors
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "smooth: 0", code: `
         @grid: 1 / 100%;
@@ -53,4 +53,5 @@ export default simple({
       ` },
   ],
   say: "The small sphere has its own fill; the big one takes the group's",
+  backdrop: false,
 });

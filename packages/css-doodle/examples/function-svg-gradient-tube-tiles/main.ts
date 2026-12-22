@@ -1,7 +1,7 @@
 // Stops that rise and fall shade a ring like a tube
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 6 / 100%;
       background: @svg(

@@ -1,7 +1,7 @@
 // Grid and fill: a Sierpinski triangle from a bitwise test
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "16 × 16", code: `
         @grid: 1 / 100%;
@@ -35,4 +35,5 @@ export default simple({
       ` },
   ],
   say: "Each cell knows its column x and row y, counted from 1",
+  backdrop: false,
 });

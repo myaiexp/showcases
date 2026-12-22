@@ -1,7 +1,7 @@
 // A polyline from @Plot points
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 1 / 100% / #f4f1ea;
       background: @svg(

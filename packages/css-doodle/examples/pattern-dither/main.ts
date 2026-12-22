@@ -1,7 +1,7 @@
 // dither(x, y): a 4×4 Bayer threshold
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -11,4 +11,5 @@ export default simple({
     );
   `,
   say: "The brighter the gradient, the more cells pass the threshold",
+  backdrop: false,
 });

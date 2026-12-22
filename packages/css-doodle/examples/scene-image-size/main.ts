@@ -1,7 +1,7 @@
 // Sizes: @scene400 and @scene400x225
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@scene24", code: `
         @grid: 1 / 100%;
@@ -26,4 +26,5 @@ export default simple({
       ` },
   ],
   say: "A smaller image is stretched over the element",
+  backdrop: false,
 });

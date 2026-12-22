@@ -1,7 +1,7 @@
 // One comma-list argument is split into stops
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "pink, yellow", code: `
       @grid: 1 / 100%;

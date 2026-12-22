@@ -1,7 +1,7 @@
 // @code(@ri(9632, 9687)) prints geometric shapes
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 5 / 100% _1px;
       background: #000;

@@ -1,7 +1,7 @@
 // repeat(n, stop): iterating a Julia set
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "c = (-.8, .156)", code: `
         @grid: 1 / 100%;
@@ -31,4 +31,5 @@ export default simple({
       ` },
   ],
   say: "The loop stops early where z has already left",
+  backdrop: false,
 });

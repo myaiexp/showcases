@@ -1,7 +1,7 @@
 // @at picks one cell by column and row, and @cell picks several
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@at(4, 3)", code: `
       @grid: 5 / 100% _1px;
@@ -31,4 +31,5 @@ export default simple({
       }
     ` },
   ],
+  backdrop: false,
 });

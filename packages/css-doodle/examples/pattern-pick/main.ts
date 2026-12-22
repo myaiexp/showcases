@@ -1,7 +1,7 @@
 // pick(k: a, b, …): item k from 1, wrapping around
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -10,4 +10,5 @@ export default simple({
     );
   `,
   say: "k wraps: item 4 is item 1 again",
+  backdrop: false,
 });

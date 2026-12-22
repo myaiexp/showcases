@@ -1,7 +1,7 @@
 // lathe with points: a profile turned into a goblet
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -13,4 +13,5 @@ export default simple({
     );
   `,
   say: "x is the radius, y the height",
+  backdrop: false,
 });

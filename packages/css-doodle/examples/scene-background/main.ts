@@ -1,7 +1,7 @@
 // A scene as a background: fixed images, one per cell
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 3 / 100% / #14213d _3px;
     background: @scene(

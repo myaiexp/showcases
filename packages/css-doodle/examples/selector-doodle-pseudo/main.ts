@@ -1,7 +1,7 @@
 // :doodle::before and ::after, or nested with &, add text to the host
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     :doodle {
       @grid: 1 / 100%;
@@ -27,4 +27,5 @@ export default simple({
       to { opacity: .1 }
     }
   `,
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // Pieces on the left half
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 60x1 / 100% / #111;
       background: @match(@tile.x < 50, #e76f51, #2a9d8f);

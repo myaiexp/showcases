@@ -1,7 +1,7 @@
 // plane: everything below y = 0, to cut with
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "move: 0 -0.2 0", code: `
         @grid: 1 / 100%;
@@ -35,4 +35,5 @@ export default simple({
       ` },
   ],
   say: "Intersecting with a plane keeps one side",
+  backdrop: false,
 });

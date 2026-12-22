@@ -1,7 +1,7 @@
 // @code(65, 66) gives A,B
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@code(65, 66)", code: `
       @grid: 2 / 100% _1px;

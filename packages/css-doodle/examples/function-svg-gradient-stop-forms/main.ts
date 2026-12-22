@@ -1,7 +1,7 @@
 // A stop is a color, an offset and an opacity: red 30% .5
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "colors only", code: `
       @grid: 1 / 100%;

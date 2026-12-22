@@ -1,7 +1,7 @@
 // @place takes a cell out of the grid and centres it on a point
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 5x1 / 100% ß #888;
     :doodle {
@@ -24,4 +24,5 @@ export default simple({
     @cell(4) { @place: .8em calc(100% - .8em) }
     @cell(5) { @place: 75% 80% }
   `,
+  backdrop: false,
 });

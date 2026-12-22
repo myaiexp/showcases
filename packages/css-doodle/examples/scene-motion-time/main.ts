@@ -1,7 +1,7 @@
 // Motion: values that read t move the scene
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -11,4 +11,5 @@ export default simple({
     );
   `,
   say: "The camera fits the model over its first 2π seconds",
+  backdrop: false,
 });

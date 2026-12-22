@@ -1,6 +1,6 @@
 // @udx and @udy: letters near the pointer rise and turn pink
 import type { Mount } from '@/types.ts';
-import { paper } from '../../shared/a-kit.ts';
+import { paper } from '../../shared/attribute-scene.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {

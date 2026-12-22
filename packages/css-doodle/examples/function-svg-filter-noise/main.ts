@@ -1,7 +1,7 @@
 // @svg-filter(frequency, scale) wobbles the edge
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: ".02, 30", code: `
       @grid: 1 / 100%;

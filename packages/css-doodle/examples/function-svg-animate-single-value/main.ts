@@ -1,7 +1,7 @@
 // A single animate value is the target; no name is draw
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "animate to a value", code: `
       @grid: 1 / 100%;

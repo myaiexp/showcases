@@ -1,7 +1,7 @@
 // $(match(...)) with a fallback of 0
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "x = 1, 5, 7", code: `
       @grid: 4 / 100% _1px;

@@ -1,7 +1,7 @@
 // union with grow: d outsets the joined shape
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "grow .8", code: `
       @grid: 1 / 100%;

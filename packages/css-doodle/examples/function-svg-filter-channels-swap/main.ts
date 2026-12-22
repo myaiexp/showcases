@@ -1,7 +1,7 @@
 // channels { r: b; b: r; } is a color matrix
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 6 / 100%;
       background: @p(#e6437d, #ebbf4d, #000);

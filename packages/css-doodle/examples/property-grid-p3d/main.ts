@@ -1,7 +1,7 @@
 // the p3d flag keeps a rotating ring of cells in three dimensions
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 12x1 / 100% p3d;
     :container {
@@ -14,4 +14,5 @@ export default simple({
     background: #fff2;
     rotate: y @iI(*360deg);
   `,
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // Eight-pointed stars with op and star
-import { show } from '../../shared/d-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 150x1 / 100% / #000;
       background: @match(@tile.k == 3, #fff, #e6437d);

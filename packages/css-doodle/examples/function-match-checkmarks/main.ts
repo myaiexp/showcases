@@ -1,7 +1,7 @@
 // @match(x = y, ...) in @content
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "x = y", code: `
       @grid: 7 / 100% _1px;

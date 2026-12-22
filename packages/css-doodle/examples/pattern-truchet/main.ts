@@ -1,7 +1,7 @@
 // Truchet tiles: random arcs in each cell with arc() and rand()
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @pattern(
@@ -14,4 +14,5 @@ export default simple({
   `,
   reroll: true,
   say: "Two arcs per tile, mirrored by a coin flip",
+  backdrop: false,
 });

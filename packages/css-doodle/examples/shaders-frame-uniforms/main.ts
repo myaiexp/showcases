@@ -1,7 +1,7 @@
 // u_frameIndex and u_timeDelta: counting frames
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @shaders(
@@ -16,4 +16,5 @@ export default simple({
     );
   `,
   say: "Frame counter as a bar; its tint is the frame time",
+  backdrop: false,
 });

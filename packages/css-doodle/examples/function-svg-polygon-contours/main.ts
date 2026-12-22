@@ -1,7 +1,7 @@
 // Two contours and fill-rule: evenodd cut a hole
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "evenodd", code: `
       @grid: 1 / 100%;

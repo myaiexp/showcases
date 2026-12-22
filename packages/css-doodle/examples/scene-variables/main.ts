@@ -1,7 +1,7 @@
 // Named rows are variables: k: .3 and c: #f06
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -14,4 +14,5 @@ export default simple({
     );
   `,
   say: "A name that nothing reads is reported, which finds typos",
+  backdrop: false,
 });

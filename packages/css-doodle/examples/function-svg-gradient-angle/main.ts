@@ -1,7 +1,7 @@
 // @linearGradient(45deg, stops) for fill and stroke
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     code: `
       @grid: 6 / 100%;
       background: @svg(

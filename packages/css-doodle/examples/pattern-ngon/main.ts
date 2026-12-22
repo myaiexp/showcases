@@ -1,7 +1,7 @@
 // ngon(p, n): polygons as distances
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "ngon 3", code: `
         @grid: 1 / 100%;
@@ -41,4 +41,5 @@ export default simple({
       ` },
   ],
   say: "ngon(p, n): the second argument is the number of sides",
+  backdrop: false,
 });

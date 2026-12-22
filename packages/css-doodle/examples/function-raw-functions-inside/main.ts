@@ -1,7 +1,7 @@
 // @raw(<b>@i</b>) fills HTML with cell values
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "@i", code: `
       @grid: 3 / 100% _1px;

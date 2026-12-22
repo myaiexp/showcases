@@ -1,7 +1,7 @@
 // i { } nests as a descendant of each cell, around @raw content
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 3 / 100% _1px;
     @content: @raw(<i>@i</i>);
@@ -17,4 +17,5 @@ export default simple({
       }
     }
   `,
+  backdrop: false,
 });

@@ -2,7 +2,6 @@
 import type { Mount } from '@/types.ts';
 import { readout, textInput } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
-import { rerollAll } from '../../shared/a-kit.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Try 1x35, 100, 1x4000 or 64x64; larger values are clamped.' });
@@ -18,7 +17,7 @@ const mount: Mount = (el, ctx) => {
   `,
     { attrs: { grid: '1x35' } },
   );
-  rerollAll(stage, [doodle]);
+  stage.reroll(doodle);
   if (stage.bar) {
     const show = readout(stage.bar);
     const report = (): void => {

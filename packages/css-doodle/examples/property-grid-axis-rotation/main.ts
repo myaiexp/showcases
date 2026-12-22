@@ -1,7 +1,7 @@
 // the * modifier takes x, y or z, or three numbers for an axis of your own
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "*y 65deg", code: `
       @grid: 5 / 100% _2px *y 65deg;
@@ -20,4 +20,5 @@ export default simple({
       background: #e6437d;
     ` },
   ],
+  backdrop: false,
 });

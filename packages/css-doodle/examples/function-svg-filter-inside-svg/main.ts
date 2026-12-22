@@ -1,7 +1,7 @@
 // In @svg the filter goes into that SVG's defs
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "noise", code: `
       @grid: 1 / 100%;

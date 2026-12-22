@@ -1,7 +1,7 @@
 // the _ modifier of @grid sets the gap and draws a rule in it
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "_10px 2px", code: `
       @grid: 4 / 100% _10px 2px;
@@ -16,4 +16,5 @@ export default simple({
       background: #222;
     ` },
   ],
+  backdrop: false,
 });

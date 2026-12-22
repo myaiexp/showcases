@@ -1,7 +1,7 @@
 // Duration, delay, repeat, easing, discrete, forwards
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "2s ease infinite", code: `
       @grid: 1 / 100%;

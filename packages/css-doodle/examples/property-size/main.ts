@@ -1,7 +1,7 @@
 // @size sizes every cell, or the component on :doodle, with an optional ratio
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   variants: [
     { label: "@size: 10em", code: `
       @grid: 1 / 100%;
@@ -29,4 +29,5 @@ export default simple({
     ` },
   ],
   boxed: true,
+  backdrop: false,
 });

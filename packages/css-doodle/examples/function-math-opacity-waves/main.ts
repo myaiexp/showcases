@@ -1,7 +1,7 @@
 // @abs(@sin(@x / 2) * @cos(@y / 2)) as opacity
-import { show } from '../../shared/c-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default show({
+export default doodleExample({
     variants: [
       { label: "/ 2", code: `
       @grid: 12 / 100% _1px;

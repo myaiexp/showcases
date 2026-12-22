@@ -1,7 +1,7 @@
 // @media wraps rules in a doodle the way it does in CSS
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 5 / 100% _1px;
     background: #e6437d;
@@ -23,4 +23,5 @@ export default simple({
       background: #333;
     }
   `,
+  backdrop: false,
 });

@@ -1,7 +1,7 @@
 // rand() and @pn in copies: each one different
-import { simple } from '../../shared/a-kit.ts';
+import { doodleExample } from '../../shared/doodle-example.ts';
 
-export default simple({
+export default doodleExample({
   code: `
     @grid: 1 / 100%;
     @content: @scene(
@@ -15,4 +15,5 @@ export default simple({
   `,
   reroll: true,
   say: "Each copy rolls its own numbers",
+  backdrop: false,
 });
