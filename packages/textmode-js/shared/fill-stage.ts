@@ -3,6 +3,8 @@ import type { Textmodifier } from 'textmode.js';
 import type { MountContext } from '@/types.ts';
 import type { Lifecycle } from '@/stage/lifecycle.ts';
 import { createFillFrame } from '@/stage/fill.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { boundControls } from '@/ui/bound-controls.ts';
 import { runGhost } from './ghost.ts';
 import { onPointer } from './pointer.ts';
 import type { Stage, StageSize } from './stage.ts';
@@ -36,19 +38,16 @@ export function createFillStage(el: HTMLElement, ctx: MountContext, life: Lifecy
     frameRate: preview ? 30 : 60,
   };
 
-  // Registered first, so it runs last: sketches are destroyed after every other cleanup.
+  const owned = createOwnership<Textmodifier>(
+    life,
+    (t) => t.destroy(),
+    () => {
+      fill.release();
+      root.remove();
+    },
+  );
+  // The sketches to resize with the stage.
   const sketches: Textmodifier[] = [];
-  life.onDispose(() => {
-    for (const t of sketches.splice(0).reverse()) {
-      try {
-        t.destroy();
-      } catch (err) {
-        console.error('textmode.js: destroy failed', err);
-      }
-    }
-    fill.release();
-    root.remove();
-  });
 
   const resized: ((w: number, h: number) => void)[] = [];
   fill.observe((w, h) => {
@@ -59,12 +58,12 @@ export function createFillStage(el: HTMLElement, ctx: MountContext, life: Lifecy
     for (const fn of resized) fn(w, h);
   });
 
-  const none = (): null => null;
   return {
     ...life,
     get disposed() {
       return life.disposed;
     },
+    ...boundControls(null, life.signal),
     root,
     bar: null,
     preview,
@@ -72,8 +71,8 @@ export function createFillStage(el: HTMLElement, ctx: MountContext, life: Lifecy
     own(t) {
       pin(t, fill.width, fill.height);
       root.append(t.canvas);
-      if (life.disposed) t.destroy();
-      else sketches.push(t);
+      owned.own(t);
+      if (!life.disposed) sketches.push(t);
       return t;
     },
     ghost(t, o) {
@@ -85,12 +84,6 @@ export function createFillStage(el: HTMLElement, ctx: MountContext, life: Lifecy
       resized.push(fn);
     },
     say() {},
-    button: none,
-    slider: none,
-    toggle: none,
-    select: none,
-    color: none,
-    text: none,
   };
 }
 

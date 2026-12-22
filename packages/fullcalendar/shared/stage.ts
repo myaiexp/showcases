@@ -8,14 +8,12 @@
 import type { CalendarOptions } from 'fullcalendar';
 import type { MountContext } from '@/types.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
-import * as controls from '@/ui/controls.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { boundControls, type BoundControls } from '@/ui/bound-controls.ts';
 import './setup.ts';
 import './stage.css';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
-
-type Omitted = 'label' | 'signal';
-type Opts<O> = Omit<O, Omitted>;
 
 /** A card draws the calendar at full size and shrinks it by this factor to fit 280×200. */
 const CARD_SCALE = 0.5;
@@ -29,7 +27,7 @@ export interface StageOptions {
   hint?: string;
 }
 
-export interface Stage extends Lifecycle {
+export interface Stage extends Lifecycle, BoundControls {
   /** The calendar element: pass it to `new Calendar(stage.root, …)`. It fills the stage. */
   root: HTMLDivElement;
   /** Options every calendar spreads first: dark colour scheme, and the stage's height. */
@@ -59,11 +57,6 @@ export interface Stage extends Lifecycle {
    * swaps that selector, and this swaps it for one that matches this stage.
    */
   palette(css: string): void;
-  button(label: string, o: Opts<controls.ButtonOptions>): HTMLButtonElement | null;
-  slider(label: string, o: Opts<controls.SliderOptions>): controls.Control<number, HTMLInputElement> | null;
-  toggle(label: string, o: Opts<controls.ToggleOptions>): controls.Control<boolean, HTMLInputElement> | null;
-  select<T>(label: string, o: Opts<controls.SelectOptions<T>>): controls.Control<T, HTMLSelectElement> | null;
-  text(label: string, o: Opts<controls.TextOptions>): controls.Control<string, HTMLInputElement> | null;
 }
 
 let palettes = 0;
@@ -117,43 +110,32 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   let paletteStyle: HTMLStyleElement | null = null;
   let side: HTMLDivElement | null = null;
 
-  // Registered first, so it runs last: owned calendars are destroyed after every other
-  // cleanup, newest first, and only then does the stage's DOM go.
-  const owned: { destroy(): void }[] = [];
-  life.onDispose(() => {
-    for (const thing of owned.reverse()) {
-      try {
-        thing.destroy();
-      } catch (err) {
-        console.error('fullcalendar: destroy failed', err);
-      }
-    }
-    paletteStyle?.remove();
-    wrap.remove();
-  });
-  const signal = life.signal;
+  // Created before any other onDispose, so owned calendars are destroyed after every other cleanup,
+  // newest first, and only then does the stage's DOM go.
+  const owned = createOwnership<{ destroy(): void }>(
+    life,
+    (thing) => thing.destroy(),
+    () => {
+      paletteStyle?.remove();
+      wrap.remove();
+    },
+  );
 
   return {
     ...life,
     get disposed() {
       return life.disposed;
     },
+    ...boundControls(bar, life.signal),
     root,
     options: { colorScheme: 'dark', height: '100%' },
     width,
     height,
     preview,
     bar,
-    own(thing) {
-      if (life.disposed) thing.destroy();
-      else owned.push(thing);
-      return thing;
-    },
+    own: owned.own,
     drop(thing) {
-      const i = owned.indexOf(thing);
-      if (i < 0) return;
-      owned.splice(i, 1);
-      thing.destroy();
+      owned.release(thing);
     },
     say(text) {
       caption.textContent = text;
@@ -189,10 +171,5 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         .replace(/\[data-color-scheme=dark\]/g, `${sel}[data-color-scheme=dark], ${sel} [data-color-scheme=dark]`);
       root.dataset.fcPalette = id;
     },
-    button: (label, o) => (bar ? controls.button(bar, { ...o, label, signal }) : null),
-    slider: (label, o) => (bar ? controls.slider(bar, { ...o, label, signal }) : null),
-    toggle: (label, o) => (bar ? controls.toggle(bar, { ...o, label, signal }) : null),
-    select: (label, o) => (bar ? controls.select(bar, { ...o, label, signal }) : null),
-    text: (label, o) => (bar ? controls.text(bar, { ...o, label, signal }) : null),
   };
 }

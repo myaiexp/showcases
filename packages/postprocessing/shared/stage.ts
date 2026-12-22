@@ -3,6 +3,7 @@
 // Traps: read shared/traps.md before building an example, and add to it.
 import * as THREE from 'three';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
 import type { MountContext } from '@/types.ts';
 import { createOrbit, type Orbit } from './orbit.ts';
 import { controlBar } from './controls.ts';
@@ -96,7 +97,6 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         });
   if (!orbit) camera.lookAt(target);
 
-  const owned: Disposable[] = [];
   const sized: Sized[] = [];
   const size = { width: 0, height: 0 };
 
@@ -116,20 +116,23 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
 
   const bar = preview ? null : controlBar(box);
   const life = createLifecycle({ label: 'postprocessing', parent: ctx.signal });
-  // Registered first, so it runs last: the example's cleanups, then owned things (newest
+  // Created before any other onDispose: the example's cleanups, then owned things (newest
   // first), then the scene's geometry and materials, then the renderer and the box.
-  life.onDispose(() => {
-    for (const thing of owned.splice(0).reverse()) thing.dispose();
-    scene.traverse((obj) => {
-      if (obj instanceof THREE.Mesh || obj instanceof THREE.Points || obj instanceof THREE.Line) {
-        obj.geometry.dispose();
-        for (const m of [obj.material].flat()) m.dispose();
-      }
-    });
-    renderer.dispose();
-    renderer.forceContextLoss();
-    box.remove();
-  });
+  const owned = createOwnership<Disposable>(
+    life,
+    (thing) => thing.dispose(),
+    () => {
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh || obj instanceof THREE.Points || obj instanceof THREE.Line) {
+          obj.geometry.dispose();
+          for (const m of [obj.material].flat()) m.dispose();
+        }
+      });
+      renderer.dispose();
+      renderer.forceContextLoss();
+      box.remove();
+    },
+  );
   // Abort fires before any cleanup runs: stop three's own loop, the observer and the orbit first.
   life.signal.addEventListener('abort', () => {
     renderer.setAnimationLoop(null);
@@ -150,7 +153,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     bar,
     size,
     own(thing) {
-      owned.push(thing);
+      owned.own(thing);
       const s = thing as unknown as Partial<Sized>;
       if (typeof s.setSize === 'function') {
         sized.push(s as Sized);

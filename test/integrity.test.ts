@@ -15,6 +15,8 @@ const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** What a hand-written header starts with: the GLB magic number, or RIFF as a string or a number. */
 const FORMAT_MAGIC = /0x46546[cC]67|(['"`])RIFF(?:\1|\S{4}WAVE)|0x52494646|0x46464952/;
+/** The stage chrome's control bar style, or a control wrapper that only fills in label and signal. */
+const PASTED_STAGE = /flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px|\{ \.\.\.\w+, label, signal\b/;
 const hostOf = (url: string): string => new URL(url).host.replace(/^www\./, '');
 
 describe.each(packageSlugs())('package %s', async (slug) => {
@@ -62,6 +64,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   it('calls a seeded generator by its name in src/random.ts, never an alias or a second "seeded" or "rng"', () => {
     const renamed = packageSources(slug).filter(([, text]) => /\bseeded\w* as \w|\bfunction (?:seeded|p?rng)\b/.test(text));
     expect(renamed.map(([file]) => file), "import { seeded } from '@/random.ts'; name a generator of your own for what differs").toEqual([]);
+  });
+
+  it('builds its stage chrome and control wrappers from src/stage and src/ui, not a pasted copy', () => {
+    const pasted = packageSources(slug).filter(([, text]) => PASTED_STAGE.test(text));
+    expect(pasted.map(([file]) => file), 'use createChrome (src/stage/chrome.ts) and boundControls (src/ui/bound-controls.ts)').toEqual([]);
   });
 
   it('gives each state change its own statement, never two in one comma expression', () => {

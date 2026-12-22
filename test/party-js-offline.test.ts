@@ -1,34 +1,9 @@
 // party.js examples stay offline, draw in their own pane and stop their effects on unmount
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { callArgs, stripComments, type Call } from './source-text.ts';
 
-/** The argument text of the call whose "(" is at `open`, up to its matching ")". */
-function callArgs(src: string, open: number): string {
-  let depth = 0;
-  for (let i = open; i < src.length; i++) {
-    const ch = src[i];
-    if (ch === '(' || ch === '{' || ch === '[') depth++;
-    else if (ch === ')' || ch === '}' || ch === ']') {
-      depth--;
-      if (depth === 0) return src.slice(open + 1, i);
-    }
-  }
-  return src.slice(open + 1);
-}
-
-/** Whether `args` has a comma at the top level (a second argument). */
-function hasSecondArg(args: string): boolean {
-  let depth = 0;
-  for (const ch of args) {
-    if ('([{'.includes(ch)) depth++;
-    else if (')]}'.includes(ch)) depth--;
-    else if (ch === ',' && depth === 0) return true;
-  }
-  return false;
-}
-
-const strip = (src: string): string => src.replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
-const EFFECT_CALL = /(?<![.\w])(confetti|sparkles|createEffect)\(/g;
+const EFFECTS = ['confetti', 'sparkles', 'createEffect'];
 
 describe('party-js examples make no network requests', () => {
   const files = exampleSources('party-js');
@@ -38,7 +13,7 @@ describe('party-js examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/https?:\/\//i);
@@ -57,18 +32,18 @@ describe('party-js effects draw on the stage canvas and are owned', () => {
   const files = exampleSources('party-js');
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src);
-    for (const m of code.matchAll(EFFECT_CALL)) {
-      const at = m.index;
-      const before = code.slice(Math.max(0, at - 40), at);
-      if (/\bfunction\s+$/.test(before)) continue; // a declaration, not a call
-      const args = callArgs(code, at + m[0].length - 1);
-      expect(args, `${m[1]}() at ${at} passes canvas`).toMatch(/\bcanvas\b/);
-      expect(before, `${m[1]}() at ${at} is stage.own()'d or returned`).toMatch(/(stage\.own\(\s*|\breturn\s+)$/);
+    const code = stripComments(src);
+    /** Calls of the imported function, not of a method that shares its name. */
+    const calls = (name: string): Call[] => callArgs(code, name).filter(({ index }) => code[index - 1] !== '.');
+    for (const name of EFFECTS) {
+      for (const { args, index } of calls(name)) {
+        const before = code.slice(Math.max(0, index - 40), index);
+        expect(args, `${name}() at ${index} passes canvas`).toMatch(/\bcanvas\b/);
+        expect(before, `${name}() at ${index} is stage.own()'d or returned`).toMatch(/(stage\.own\(\s*|\breturn\s+)$/);
+      }
     }
-    for (const m of code.matchAll(/(?<![.\w])measureTarget\(/g)) {
-      const args = callArgs(code, m.index + m[0].length - 1);
-      expect(hasSecondArg(args), `measureTarget() at ${m.index} gets the canvas`).toBe(true);
+    for (const { count, index } of calls('measureTarget')) {
+      expect(count, `measureTarget() at ${index} gets the canvas`).toBeGreaterThan(1);
     }
     if (/setDefaultReducedMotion\(\s*['"]play['"]/.test(code)) {
       expect(code).toMatch(/setDefaultReducedMotion\(\s*['"]skip['"]/);

@@ -11,7 +11,8 @@ The integrity test scans every package for network use (pattern.md § Adding an 
 offline test is for what that scan cannot see. Most offline tests (`test/<pkg>-offline.test.ts`)
 fail **the common set**: network requests and URLs, bare timers/rAF (use the stage's), and listeners
 without a signal. An entry says "the common set" where its test checks it, then lists what the test
-adds. WebGL galleries are checked with caxi as pattern.md § Adding an example says (**WebGL needs
+adds. Scan source with `test/source-text.ts` (`stripComments`, `emptyStrings`, `callArgs`), which parses
+it: a regex of your own takes a `/*` in a string for a comment and hides the code after it. WebGL galleries are checked with caxi as pattern.md § Adding an example says (**WebGL needs
 caxi with SwiftShader**).
 
 - **A5** (`a5`): build on `shared/stage.ts` (`createStage`) and `shared/map.ts` (`createMap`, a d3-geo

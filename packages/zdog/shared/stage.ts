@@ -40,6 +40,7 @@
 // - Cards have no pointer: drag examples animate what the drag would do on a timer.
 // - Dragger listens for pointerdown on its startElement and adds its move/up listeners to
 //   window only while a drag runs, so removing the element is enough to clean it up.
+import { createChrome } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 
@@ -86,10 +87,6 @@ export function createStage<K extends Kind = 'canvas'>(
   opts: StageOptions<K> = {},
 ): Stage<ElementOf<K>> {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
   const avail = el.clientWidth || (preview ? 260 : 560);
   const width = Math.round(preview ? Math.min(avail, 300) : Math.min(avail, 640));
   const height = preview ? 200 : Math.min(480, Math.round(width * (opts.aspect ?? 0.75)));
@@ -103,21 +100,9 @@ export function createStage<K extends Kind = 'canvas'>(
   element.setAttribute('height', String(height));
   element.style.display = 'block';
   if (!preview) element.style.touchAction = 'none';
-  box.append(element);
-
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3)';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:640px';
-    box.append(bar);
-  }
+  // An <svg> is not an HTMLElement; without a caption createChrome only appends the scene.
+  const scene = element as unknown as HTMLElement;
+  const { box, bar } = createChrome(el, scene, { preview, hint: opts.hint, maxWidth: 640 });
 
   const life = createLifecycle({ label: 'Zdog', parent: ctx.signal });
   // Registered first, so it runs last: the example's own cleanups, then the box.

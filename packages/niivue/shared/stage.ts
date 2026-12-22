@@ -7,13 +7,11 @@
 import type { Niivue, NVConfigOptions } from '@niivue/niivue';
 import type { MountContext } from '@/types.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
-import * as controls from '@/ui/controls.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { boundControls, type BoundControls } from '@/ui/bound-controls.ts';
 import './stage.css';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
-
-type Omitted = 'label' | 'signal';
-type Opts<O> = Omit<O, Omitted>;
 
 export interface StageOptions {
   /** Full-view canvas height in CSS px (default 480). Cards are always 200 tall. */
@@ -25,7 +23,7 @@ export interface StageOptions {
 /** What `own` frees: a Niivue instance, or anything with a destroy(). */
 type Ownable = Niivue | { destroy(): void };
 
-export interface Stage extends Lifecycle {
+export interface Stage extends Lifecycle, BoundControls {
   /** The box the canvas sits in. Niivue sizes its canvas to fill it. */
   root: HTMLDivElement;
   /** The canvas to pass to `nv.attachToCanvas`. */
@@ -45,11 +43,6 @@ export interface Stage extends Lifecycle {
   say(text: string): void;
   /** Adds a line to the event log under the canvas (full view only; keeps the last 8). */
   log(text: string): void;
-  button(label: string, o: Opts<controls.ButtonOptions>): HTMLButtonElement | null;
-  slider(label: string, o: Opts<controls.SliderOptions>): controls.Control<number, HTMLInputElement> | null;
-  toggle(label: string, o: Opts<controls.ToggleOptions>): controls.Control<boolean, HTMLInputElement> | null;
-  select<T>(label: string, o: Opts<controls.SelectOptions<T>>): controls.Control<T, HTMLSelectElement> | null;
-  text(label: string, o: Opts<controls.TextOptions>): controls.Control<string, HTMLInputElement> | null;
 }
 
 const isNiivue = (thing: Ownable): thing is Niivue => typeof (thing as Niivue).attachToCanvas === 'function';
@@ -104,22 +97,16 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   el.append(wrap);
   let logEl: HTMLOListElement | null = null;
 
-  // Registered first, so it runs last: owned viewers are freed after every other cleanup,
+  // Created before any other onDispose, so owned viewers are freed after every other cleanup,
   // newest first, and only then does the stage's DOM go.
-  const owned: Ownable[] = [];
-  const free = (thing: Ownable): void => {
-    try {
+  const owned = createOwnership<Ownable>(
+    life,
+    (thing) => {
       if (isNiivue(thing)) freeNiivue(thing);
       else thing.destroy();
-    } catch (err) {
-      console.error('niivue: cleanup failed', err);
-    }
-  };
-  life.onDispose(() => {
-    for (const thing of owned.reverse()) free(thing);
-    wrap.remove();
-  });
-  const signal = life.signal;
+    },
+    () => wrap.remove(),
+  );
 
   const options: Partial<NVConfigOptions> = {
     backColor: [0.06, 0.06, 0.08, 1],
@@ -135,16 +122,13 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     get disposed() {
       return life.disposed;
     },
+    ...boundControls(bar, life.signal),
     root,
     canvas,
     options,
     preview,
     bar,
-    own(thing) {
-      if (life.disposed) free(thing);
-      else owned.push(thing);
-      return thing;
-    },
+    own: owned.own,
     canvases(n, direction = 'row') {
       root.replaceChildren();
       root.classList.toggle('nv-column', direction === 'column');
@@ -175,10 +159,5 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       logEl.prepend(li);
       while (logEl.children.length > 8) logEl.lastElementChild?.remove();
     },
-    button: (label, o) => (bar ? controls.button(bar, { ...o, label, signal }) : null),
-    slider: (label, o) => (bar ? controls.slider(bar, { ...o, label, signal }) : null),
-    toggle: (label, o) => (bar ? controls.toggle(bar, { ...o, label, signal }) : null),
-    select: (label, o) => (bar ? controls.select(bar, { ...o, label, signal }) : null),
-    text: (label, o) => (bar ? controls.text(bar, { ...o, label, signal }) : null),
   };
 }

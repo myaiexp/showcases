@@ -2,6 +2,7 @@
 // Read shared/traps.md (Leaflet traps found while building the gallery) first.
 import 'leaflet/dist/leaflet.css';
 import { createLifecycle, STOPPED } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
 import type { MountContext } from '@/types.ts';
 import { addButton, addSelect, addSlider, addToggle, type SelectOption } from './controls.ts';
 import './stage.css';
@@ -92,7 +93,6 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   }
   el.append(wrap);
 
-  const owned: { remove(): unknown }[] = [];
   const life = createLifecycle({
     label: 'Leaflet',
     parent: ctx.signal,
@@ -102,17 +102,12 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       if (what === 'script') stage.say(`Stopped: ${err instanceof Error ? err.message : String(err)}`, 'bad');
     },
   });
-  // Registered first, so it runs last: the example's own cleanups, then the owned things (newest first), then the wrapper.
-  life.onDispose(() => {
-    for (const thing of owned.reverse()) {
-      try {
-        thing.remove();
-      } catch (err) {
-        console.error('Leaflet remove() failed', err);
-      }
-    }
-    wrap.remove();
-  });
+  // Created before any other onDispose: the example's own cleanups, then the owned things (newest first), then the wrapper.
+  const owned = createOwnership<{ remove(): unknown }>(
+    life,
+    (thing) => thing.remove(),
+    () => wrap.remove(),
+  );
 
   const stage: Stage = {
     box,
@@ -132,8 +127,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
         }
         throw STOPPED;
       }
-      owned.push(thing);
-      return thing;
+      return owned.own(thing);
     },
     say(text, tone = 'info') {
       caption.textContent = text;

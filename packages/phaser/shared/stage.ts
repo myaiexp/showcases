@@ -2,16 +2,15 @@
 // Read shared/traps.md first, and add every trap you find to it.
 import * as Phaser from 'phaser';
 import type { MountContext } from '@/types.ts';
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createFillFrame } from '@/stage/fill.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
-import * as controls from '@/ui/controls.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { boundControls, type BoundControls } from '@/ui/bound-controls.ts';
 import { createGhost, type Ghost } from './ghost.ts';
 import { fixParentCheck } from './parent-check.ts';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
-
-type Omitted = 'label' | 'signal';
-type Opts<O> = Omit<O, Omitted>;
 
 export interface StageOptions {
   /** Height of the scene box in the full view, px (default 520). Cards are always 200. */
@@ -26,7 +25,7 @@ export interface StageOptions {
   fill?: boolean;
 }
 
-export interface Stage extends Lifecycle {
+export interface Stage extends Lifecycle, BoundControls {
   /** The scene box the game's canvas goes into (the config's `parent`). */
   root: HTMLDivElement;
   /** Control bar under the scene, or null in a card (cards have no controls). */
@@ -57,10 +56,6 @@ export interface Stage extends Lifecycle {
   say(text: string): void;
   /** Scripted pointer for cards: sends real mouse events to the game's canvas. */
   ghost(game: Phaser.Game): Ghost;
-  button(label: string, o: Opts<controls.ButtonOptions>): HTMLButtonElement | null;
-  slider(label: string, o: Opts<controls.SliderOptions>): controls.Control<number, HTMLInputElement> | null;
-  toggle(label: string, o: Opts<controls.ToggleOptions>): controls.Control<boolean, HTMLInputElement> | null;
-  select<T>(label: string, o: Opts<controls.SelectOptions<T>>): controls.Control<T, HTMLSelectElement> | null;
 }
 
 /** The page's background, also every game's default backgroundColor. */
@@ -93,46 +88,25 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   const life = createLifecycle({ label: 'phaser', parent: ctx.signal });
   const res = fillMode && !preview ? Math.min(window.devicePixelRatio || 1, 2) : 1;
 
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  const root = document.createElement('div');
+  const root = fillMode
+    ? document.createElement('div')
+    : createScene(el, { preview, height: opts.height ?? 520 }).root;
+  root.style.overflow = 'hidden';
+  root.style.outline = 'none';
+  root.style.background = INK;
   // Focusable, so the keyboard target only hears keys while the reader has clicked the game.
   root.tabIndex = preview ? -1 : 0;
-  if (fillMode) {
-    // A card takes no input, so only the full view stops touch from scrolling the page.
-    root.style.cssText = `overflow:hidden;outline:none;background:${INK};${preview ? '' : 'touch-action:none;'}`;
-    el.append(root);
-  } else {
-    root.style.cssText = `position:relative;width:100%;height:${preview ? 200 : (opts.height ?? 520)}px;flex:none;
-    overflow:hidden;outline:none;border-radius:${preview ? 0 : 8}px;background:${INK}`;
-    el.append(box);
-    box.append(root);
-  }
+  // A card takes no input, so only the full view stops touch from scrolling the page.
+  if (fillMode && !preview) root.style.touchAction = 'none';
+  if (fillMode) el.append(root);
+  // A showcase draws its own HUD, so it has no caption, hint or bar.
+  const chrome = fillMode
+    ? null
+    : createChrome(el, root, { preview, caption: 'readout', oneLine: true, hint: opts.hint, maxWidth: 800 });
+  const bar = chrome?.bar ?? null;
   const fill = fillMode ? createFillFrame(el, root) : null;
   if (!preview) {
     root.addEventListener('pointerdown', () => root.focus({ preventScroll: true }), { signal: life.signal });
-  }
-
-  const caption = document.createElement('div');
-  caption.style.cssText = preview
-    ? 'position:absolute;left:6px;right:6px;bottom:4px;font:11px/1.3 ui-monospace,monospace;color:#e6e9ef;pointer-events:none;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3'
-    : 'font:12px/1.4 ui-monospace,monospace;color:var(--fg-2);text-align:center;max-width:780px;min-height:1.4em;white-space:pre-wrap';
-  if (fillMode) {
-    // A game draws its own HUD.
-  } else if (preview) root.append(caption);
-  else box.append(caption);
-  if (!fillMode && !preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:780px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLDivElement | null = null;
-  if (!fillMode && !preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:800px';
-    box.append(bar);
   }
 
   const gameSize = (w: number, h: number): [number, number] => [Math.round(w * res), Math.round(h * res)];
@@ -159,12 +133,18 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     render: { failIfMajorPerformanceCaveat: false },
   };
 
-  // Registered first, so it runs last: owned things go after every other cleanup.
-  const owned: { destroy(): void }[] = [];
-  const free = (thing: { destroy(): void }): void => {
-    if (thing instanceof Phaser.Game) destroyGame(thing);
-    else thing.destroy();
-  };
+  const { own } = createOwnership<{ destroy(): void }>(
+    life,
+    (thing) => {
+      if (thing instanceof Phaser.Game) destroyGame(thing);
+      else thing.destroy();
+    },
+    () => {
+      fill?.release();
+      chrome?.box.remove();
+      root.remove();
+    },
+  );
   // Fill mode resizes every owned game with the box; Scale RESIZE events reach the scenes.
   const games: Phaser.Game[] = [];
   const fit = (game: Phaser.Game): void => {
@@ -186,24 +166,12 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     for (const game of games) fit(game);
   });
 
-  life.onDispose(() => {
-    fill?.release();
-    for (const thing of owned.reverse()) {
-      try {
-        free(thing);
-      } catch (err) {
-        console.error('phaser: cleanup failed', err);
-      }
-    }
-    box.remove();
-    root.remove();
-  });
-
   return {
     ...life,
     get disposed() {
       return life.disposed;
     },
+    ...boundControls(bar, life.signal),
     root,
     bar,
     preview,
@@ -216,24 +184,14 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     },
     config,
     own(thing) {
-      const t = thing as unknown as { destroy(): void };
-      if (life.disposed) free(t);
-      else {
-        owned.push(t);
-        if (thing instanceof Phaser.Game) {
-          fixParentCheck(thing.scale);
-          if (fill) adopt(thing);
-        }
+      own(thing as unknown as { destroy(): void });
+      if (!life.disposed && thing instanceof Phaser.Game) {
+        fixParentCheck(thing.scale);
+        if (fill) adopt(thing);
       }
       return thing;
     },
-    say(text) {
-      if (!fillMode) caption.textContent = text;
-    },
+    say: chrome?.say ?? (() => {}),
     ghost: (game) => createGhost(root, game, life),
-    button: (label, o) => (bar ? controls.button(bar, { ...o, label, signal: life.signal }) : null),
-    slider: (label, o) => (bar ? controls.slider(bar, { ...o, label, signal: life.signal }) : null),
-    toggle: (label, o) => (bar ? controls.toggle(bar, { ...o, label, signal: life.signal }) : null),
-    select: (label, o) => (bar ? controls.select(bar, { ...o, label, signal: life.signal }) : null),
   };
 }

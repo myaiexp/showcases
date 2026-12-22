@@ -4,7 +4,9 @@
 // `stage.own(cm.canvas({width: stage.width, height: stage.height, dpi: stage.dpi}))`, puts the node
 // on screen with `stage.show(renderer.node())`, and returns `stage.dispose`. Traps: shared/traps.md.
 import type { Renderer } from 'charmingjs';
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
 import type { MountContext } from '@/types.ts';
 import { nodeSize, toNode, trackPointer, type Pointer } from './pointer.ts';
 
@@ -63,54 +65,24 @@ export interface Stage {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
+  const scene = createScene(el, { preview, width: opts.width ?? 720, height: opts.height ?? 480 });
+  const { root: frame, width, height } = scene;
+  frame.style.display = 'flex';
+  frame.style.alignItems = 'center';
+  frame.style.justifyContent = 'center';
+  frame.style.background = opts.background ?? INK;
+  const chrome = createChrome(el, frame, { preview, caption: 'readout', hint: opts.hint, maxWidth: 720 });
+  const { box, bar, say } = chrome;
+  const caption = chrome.caption!;
 
-  const avail = el.clientWidth || (preview ? 280 : 720);
-  const width = Math.floor(preview ? avail : Math.min(avail, opts.width ?? 720));
-  const height = preview ? 200 : (opts.height ?? 480);
-
-  const frame = document.createElement('div');
-  frame.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;flex:none;
-    display:flex;align-items:center;justify-content:center;border-radius:${preview ? 0 : 8}px;
-    background:${opts.background ?? INK}`;
-  box.append(frame);
-
-  const caption = document.createElement('div');
-  caption.style.cssText = preview
-    ? 'position:absolute;left:6px;bottom:4px;font:11px/1.3 ui-monospace,monospace;color:#c9d1d9;pointer-events:none;text-shadow:0 0 3px #000'
-    : 'font:12px/1.4 ui-monospace,monospace;color:var(--fg-2);text-align:center;max-width:720px;min-height:1.4em';
-  if (preview) frame.append(caption);
-  else box.append(caption);
-
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:720px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:760px';
-    box.append(bar);
-  }
-
-  const renderers: Renderer[] = [];
   const pointers: { tick(t: number): void }[] = [];
   const born = performance.now();
 
   const free = (r: Renderer): void => {
-    try {
-      // Neither renderer frees itself: a WebGL context lives until the page drops it (browsers cap
-      // them at ~16), and a terminal's grid sits in the shared WASM memory until freed.
-      if ('_gl' in r) r._gl.getExtension('WEBGL_lose_context')?.loseContext();
-      if ('_backend' in r) r._backend.free();
-    } catch (err) {
-      console.error('charming renderer cleanup failed', err);
-    }
+    // Neither renderer frees itself: a WebGL context lives until the page drops it (browsers cap
+    // them at ~16), and a terminal's grid sits in the shared WASM memory until freed.
+    if ('_gl' in r) r._gl.getExtension('WEBGL_lose_context')?.loseContext();
+    if ('_backend' in r) r._backend.free();
   };
 
   const life = createLifecycle({
@@ -124,10 +96,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     },
   });
   // Registered first, so it runs last: a frame already queued must not draw into a freed backend.
-  life.onDispose(() => {
-    for (const r of renderers.splice(0)) free(r);
-    box.remove();
-  });
+  const renderers = createOwnership<Renderer>(life, free, () => box.remove());
 
   const stage: Stage = {
     width,
@@ -149,11 +118,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       (node as unknown as HTMLElement).style.flex = 'none';
       return node;
     },
-    own(renderer) {
-      if (life.disposed) free(renderer);
-      else renderers.push(renderer);
-      return renderer;
-    },
+    own: renderers.own,
     loop(draw, fps) {
       // The fps throttle is ours; a throw ends the loop and onError puts it in the caption.
       const start = performance.now();
@@ -189,9 +154,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       };
       node.addEventListener('pointerdown', onDown, { signal: life.signal });
     },
-    say(text) {
-      caption.textContent = text;
-    },
+    say,
     every: life.every,
     after: life.after,
     onDispose: life.onDispose,

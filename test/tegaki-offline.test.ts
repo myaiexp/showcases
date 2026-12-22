@@ -3,27 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-/** Empties quoted strings, so a caption such as 'fetch(url)' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g, "''");
-
-/** The argument text of every `name(...)` call, matched to its closing parenthesis. */
-function callArgs(code: string, name: string): string[] {
-  const out: string[] = [];
-  const re = new RegExp(`\\b${name}\\(`, 'g');
-  for (const m of code.matchAll(re)) {
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < code.length && depth > 0; i++) {
-      if (code[i] === '(') depth++;
-      else if (code[i] === ')') depth--;
-    }
-    out.push(code.slice(start, i - 1));
-  }
-  return out;
-}
+import { callArgs, emptyStrings, stripComments } from './source-text.ts';
 
 const pkgDir = join(import.meta.dirname, '../packages/tegaki');
 const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'))
@@ -53,7 +33,7 @@ describe('Tegaki examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker|SharedWorker)\b|\bsendBeacon\b/);
     const urls = code.replace(/['"`]http:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)['"`]/g, "''");
@@ -71,11 +51,11 @@ describe('Tegaki examples make no network requests', () => {
 
 describe('Tegaki examples free what they start', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     expect(code, 'animate with stage.frame, not requestAnimationFrame').not.toMatch(/\brequestAnimationFrame\s*\(/);
     expect(code, 'time with stage.every/after/wait, not bare timers').not.toMatch(/(?<![.\w])set(Interval|Timeout)\s*\(/);
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);
-    for (const args of callArgs(code, 'addEventListener')) {
+    for (const { args } of callArgs(code, 'addEventListener')) {
       expect(args, 'DOM listeners pass { signal: stage.signal }').toMatch(/\bsignal\b/);
     }
     // An engine left alive keeps its rAF loop, ResizeObserver and IntersectionObserver.
@@ -92,7 +72,7 @@ describe('Tegaki examples free what they start', () => {
 
 describe('Tegaki examples leave page-wide registries alone', () => {
   it.each(examples)('%s', (_name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     // shared/setup.ts registers harfbuzz once; a second registration or null clears every engine's shaper.
     expect(code, 'registerShaper is page-wide: shared/setup.ts owns it').not.toMatch(/\bregisterShaper\s*\(/);
     // registerTegakiElement checks the registry first; define() throws on a second card.
@@ -102,7 +82,7 @@ describe('Tegaki examples leave page-wide registries alone', () => {
   it('every createPlugin name is unique and none is a built-in name', () => {
     const seen = new Map<string, string>();
     for (const [name, src] of examples) {
-      for (const args of callArgs(strip(src), 'createPlugin')) {
+      for (const { args } of callArgs(stripComments(src), 'createPlugin')) {
         const m = /\bname:\s*['"`]([^'"`]+)['"`]/.exec(args);
         expect(m, `${name}: createPlugin needs a literal name`).not.toBeNull();
         const plugin = m![1]!;

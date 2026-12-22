@@ -1,11 +1,9 @@
 // Charming examples stay offline, own their renderers and animate only through the stage
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { emptyStrings, stripComments } from './source-text.ts';
 
-const strip = (src: string): string => src.replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
 const RENDERER = /\bcm\.(canvas|webgl|terminal)\s*\(/g;
-/** Empties quoted strings, so a label such as 'cm.terminal()' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"/g, "''");
 
 describe('charming examples make no network requests', () => {
   const files = exampleSources('charming');
@@ -15,7 +13,7 @@ describe('charming examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/https?:\/\/(?!www\.w3\.org\/)/i);
@@ -33,7 +31,7 @@ describe('charming examples clean up', () => {
   const files = exampleSources('charming');
 
   it.each(files)('%s', (_name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     for (const m of code.matchAll(RENDERER)) {
       const before = code.slice(Math.max(0, m.index - 30), m.index);
       expect(before, `cm.${m[1]}() at ${m.index} is stage.own()'d`).toMatch(/stage\.own\(\s*$/);

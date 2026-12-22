@@ -3,39 +3,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-
-/** Top-level argument count of the call whose `(` is at `open`. Skips strings and nesting. */
-function argCount(src: string, open: number): number {
-  let depth = 0;
-  let commas = 0;
-  let empty = true;
-  for (let i = open; i < src.length; i++) {
-    const c = src[i];
-    if (c === '"' || c === "'" || c === '`') {
-      const close = src.indexOf(c, i + 1);
-      i = close === -1 ? src.length : close;
-      empty = false;
-      continue;
-    }
-    if (c === '(' || c === '[' || c === '{') depth++;
-    else if (c === ')' || c === ']' || c === '}') {
-      depth--;
-      if (depth === 0) return empty ? 0 : commas + 1;
-    } else if (c === ',' && depth === 1) commas++;
-    else if (depth === 1 && c !== undefined && /\S/.test(c)) empty = false;
-  }
-  return -1;
-}
+import { callArgs, stripComments } from './source-text.ts';
 
 /** Every `new Entity(...)` / `new pc.Entity(...)` built with fewer than two arguments. */
 export function entitiesWithoutApp(src: string): string[] {
-  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-  const out: string[] = [];
-  for (const m of code.matchAll(/new\s+(?:pc\.)?Entity\s*\(/g)) {
-    const open = (m.index ?? 0) + m[0].length - 1;
-    if (argCount(code, open) < 2) out.push(code.slice(m.index, code.indexOf(')', open) + 1));
-  }
-  return out;
+  const code = stripComments(src);
+  return callArgs(code, 'new Entity')
+    .filter(({ count }) => count < 2)
+    .map(({ args }) => `new Entity(${args})`);
 }
 
 const sharedDir = join(import.meta.dirname, '../packages/playcanvas/shared');

@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { callArgs, stripComments } from './source-text.ts';
 
 /**
  * Cesium's defaults reach the network: CesiumWidget and Viewer put Bing imagery from Cesium ion
@@ -21,30 +22,11 @@ function sharedSources(): [string, string][] {
 }
 
 function strip(src: string): string {
-  return src
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/^\s*\/\/.*$/gm, '')
+  return stripComments(src)
     .replace(
       /https?:\/\/(?:www\.w3\.org\/(?:2000\/svg|1999\/xhtml|1999\/xlink|2005\/Atom)|www\.opengis\.net\/kml\/2\.2|www\.google\.com\/kml\/ext\/2\.2)/g,
       '',
     );
-}
-
-/** The argument text of every `new <name>(…)` call, up to its closing parenthesis. */
-export function constructorArgs(code: string, name: string): string[] {
-  const out: string[] = [];
-  const re = new RegExp(`new\\s+${name}\\s*\\(`, 'g');
-  for (const m of code.matchAll(re)) {
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < code.length && depth > 0; i++) {
-      if (code[i] === '(') depth++;
-      else if (code[i] === ')') depth--;
-    }
-    out.push(code.slice(start, i - 1));
-  }
-  return out;
 }
 
 const ION =
@@ -55,10 +37,6 @@ describe('cesium examples make no network requests', () => {
 
   it('finds the examples', () => {
     expect(files.length).toBeGreaterThan(1);
-  });
-
-  it('reads constructor arguments across nested calls', () => {
-    expect(constructorArgs('new Viewer(c, { a: f(1), b: 2 }); x()', 'Viewer')).toEqual(['c, { a: f(1), b: 2 }']);
   });
 
   it.each(files)('%s', (_name, src) => {
@@ -72,10 +50,10 @@ describe('cesium examples make no network requests', () => {
     // `sources` (sky box faces) are URLs; a Fabric `source` is GLSL, so the singular is not checked.
     expect(code).not.toMatch(/\b(?:url|uri|image|sources|href)\s*:\s*['"`](?!data:|#)/);
     expect(code).not.toMatch(/\b(?:fromUrl|fromGltfAsync|load|fromUrlAsync|fetch\w*)\(\s*['"`](?!data:)/);
-    for (const args of [...constructorArgs(code, 'CesiumWidget'), ...constructorArgs(code, 'Viewer')]) {
+    for (const { args } of [...callArgs(code, 'new CesiumWidget'), ...callArgs(code, 'new Viewer')]) {
       expect(args, 'every widget sets baseLayer (the default is ion imagery)').toMatch(/\bbaseLayer\s*:/);
     }
-    for (const args of constructorArgs(code, 'Viewer')) {
+    for (const { args } of callArgs(code, 'new Viewer')) {
       expect(args, "Viewer's picker and geocoder default to ion").toMatch(/\bbaseLayerPicker\s*:\s*false/);
       expect(args).toMatch(/\bgeocoder\s*:\s*false/);
     }

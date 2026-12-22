@@ -1,6 +1,7 @@
 // Paper.js examples stay offline and own their scope: no URLs, no fetch, pictures made in code
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 /**
  * Paper loads whatever it is handed as a URL: `new Raster('…')`, `raster.source = '…'`,
@@ -17,7 +18,7 @@ describe('paper-js examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = src.replace(/^\s*\/\/.*$/gm, '');
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     const plain = code.replace(/['"`]http:\/\/www\.w3\.org\/(?:2000\/svg|1999\/xhtml|1999\/xlink)['"`]/g, "''");

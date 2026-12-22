@@ -51,7 +51,9 @@
 // - Never use Mosaic's global `coordinator()` (EmbeddingViewMosaic's default when the
 //   `coordinator` prop is left out): it would be shared by every card on the page.
 import type { MountContext } from '@/types.ts';
+import { availableWidth, createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
 import { select } from './controls.ts';
 import { createMosaic, type Mosaic } from './db.ts';
 
@@ -108,19 +110,14 @@ export interface Stage {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
-  const avail = el.clientWidth || (preview ? 280 : 720);
   const zoom = preview ? (opts.cardZoom ?? 1) : 1;
-  const outerW = Math.floor(preview ? avail : Math.min(avail - 16, opts.maxWidth ?? 900));
-  const outerH = preview ? 200 : (opts.height ?? 460);
-  const width = Math.floor(outerW / zoom);
-  const height = Math.floor(outerH / zoom);
-  const frame = document.createElement('div');
-  frame.style.cssText = `position:relative;width:${outerW}px;height:${outerH}px;flex:none;
-    border-radius:${preview ? 0 : 6}px;overflow:hidden;background:#0b0d12`;
+  // The full view keeps 16px clear of the column's edges.
+  const cap = Math.min(availableWidth(el, preview, 720) - 16, opts.maxWidth ?? 900);
+  const scene = createScene(el, { preview, width: cap, height: opts.height ?? 460 });
+  const { root: frame } = scene;
+  frame.style.background = '#0b0d12';
+  const width = Math.floor(scene.width / zoom);
+  const height = Math.floor(scene.height / zoom);
   const view = document.createElement('div');
   view.style.cssText = `position:absolute;left:0;top:0;width:${width}px;height:${height}px`;
   if (zoom !== 1) {
@@ -128,38 +125,13 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     view.style.transformOrigin = '0 0';
   }
   frame.append(view);
-  box.append(frame);
+  const { box, bar } = createChrome(el, frame, { preview, hint: opts.hint, maxWidth: 900 });
 
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3)';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:900px';
-    box.append(bar);
-  }
-
-  const owned: Destroyable[] = [];
-  const mosaics: Mosaic[] = [];
   const life = createLifecycle({ label: 'embedding-atlas', parent: ctx.signal });
-  // Registered first, so it runs last: the example's own cleanups, then components (they still
-  // hold Mosaic clients on the coordinator), then the coordinators, then the box.
-  life.onDispose(() => {
-    for (const c of owned.splice(0)) {
-      try {
-        c.destroy();
-      } catch (err) {
-        console.error('embedding-atlas: destroy failed', err);
-      }
-    }
-    for (const m of mosaics.splice(0)) void m.dispose();
-    box.remove();
-  });
+  // Two lists, the coordinators' created first so it frees last: the example's own cleanups, then
+  // components (they still hold Mosaic clients on the coordinator), then the coordinators, then the box.
+  const mosaics = createOwnership<Mosaic>(life, (m) => void m.dispose(), () => box.remove());
+  const owned = createOwnership<Destroyable>(life, (c) => c.destroy());
 
   const stage: Stage = {
     preview,
@@ -171,16 +143,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     get disposed() {
       return life.disposed;
     },
-    own(component) {
-      if (life.disposed) component.destroy();
-      else owned.push(component);
-      return component;
-    },
+    own: owned.own,
     async mosaic() {
-      const m = await createMosaic();
-      if (life.disposed) void m.dispose();
-      else mosaics.push(m);
-      return m;
+      return mosaics.own(await createMosaic());
     },
     loop(frame) {
       let last = performance.now();

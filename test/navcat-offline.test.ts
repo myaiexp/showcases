@@ -3,26 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-/** Empties quoted strings, so a caption such as 'fetch(url)' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g, "''");
-
-/** The argument text of every `name(...)` call, matched to its closing parenthesis. */
-function callArgs(code: string, name: string): { args: string; index: number }[] {
-  const out: { args: string; index: number }[] = [];
-  for (const m of code.matchAll(new RegExp(`${name}\\(`, 'g'))) {
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < code.length && depth > 0; i++) {
-      if (code[i] === '(') depth++;
-      else if (code[i] === ')') depth--;
-    }
-    out.push({ args: code.slice(start, i - 1), index: m.index });
-  }
-  return out;
-}
+import { callArgs, emptyStrings, stripComments } from './source-text.ts';
 
 /** Names a file imports from `module`, e.g. createNavMeshHelper from 'navcat/three'. */
 function importsFrom(src: string, module: string): string[] {
@@ -50,7 +31,7 @@ describe('navcat examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(
       /(?<![\w$.])fetch\s*\(|\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker)\b|\bsendBeacon\b/,
     );
@@ -63,13 +44,13 @@ describe('navcat examples make no network requests', () => {
 
 describe('navcat examples free what they start', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     expect(code, 'animate with stage.tick, not requestAnimationFrame').not.toMatch(/\brequestAnimationFrame\s*\(/);
     expect(code, 'time with stage.every/after/wait, not bare timers').not.toMatch(
       /(?<![.\w])set(Interval|Timeout)\s*\(/,
     );
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);
-    for (const { args } of callArgs(code, '\\baddEventListener')) {
+    for (const { args } of callArgs(code, 'addEventListener')) {
       expect(args, 'listeners pass { signal: stage.signal }').toMatch(/\bsignal\b/);
     }
     expect(code, 'elements go in the stage, which removes them').not.toMatch(
@@ -79,7 +60,7 @@ describe('navcat examples free what they start', () => {
     expect(code, 'the stage owns the one renderer and loses its context on cleanup').not.toMatch(
       /\bnew\s+(THREE\.)?WebGL(1|2)?Renderer\b/,
     );
-    expect(strip(src), 'a canvas of your own is 2d; WebGL belongs to the stage').not.toMatch(
+    expect(stripComments(src), 'a canvas of your own is 2d; WebGL belongs to the stage').not.toMatch(
       /\.getContext\s*\(\s*['"`](webgl|webgl2|experimental-webgl)/,
     );
     const created = (code.match(/\bURL\.createObjectURL\s*\(/g) ?? []).length;
@@ -92,11 +73,11 @@ describe('navcat examples free what they start', () => {
   });
 
   it.each(examples)('%s shows or owns every navcat/three helper', (_name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     // navcat/three helpers hold GPU geometry and materials: stage.show adds and disposes them.
     const helpers = importsFrom(src, 'navcat/three').filter((n) => /^create\w+Helper$/.test(n));
     for (const helper of helpers) {
-      for (const { index } of callArgs(code, `\\b${helper}`)) {
+      for (const { index } of callArgs(code, helper)) {
         const before = code.slice(Math.max(0, index - 40), index);
         expect(before, `${helper}(...) goes straight into stage.show( or stage.own(`).toMatch(/\b(show|own)\(\s*$/);
       }
@@ -104,7 +85,7 @@ describe('navcat examples free what they start', () => {
   });
 
   it.each(examples)('%s saves files only from a full-view button', (_name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     for (const m of code.matchAll(/\.download\s*=|\bdownload:/g)) {
       const before = code.slice(Math.max(0, m.index - 600), m.index);
       expect(before, 'the download link is made in a stage.button onClick').toMatch(/stage\.button\(/);
@@ -114,7 +95,7 @@ describe('navcat examples free what they start', () => {
 
 describe('navcat examples leave page-wide navcat state alone', () => {
   it.each(examples)('%s', (_name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     // DEFAULT_QUERY_FILTER and ANY_QUERY_FILTER are module singletons every card shares.
     expect(code, 'make your own filter with createDefaultQueryFilter()').not.toMatch(
       /\b(DEFAULT_QUERY_FILTER|ANY_QUERY_FILTER)\s*\.\s*\w+\s*(=(?!=)|\+=|-=|\|=|&=)/,

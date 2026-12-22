@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-import { stripComments } from './source-text.ts';
+import { callArgs, stripComments } from './source-text.ts';
 
 /** Every rule one source file (comments stripped) breaks. */
 export function fileProblems(code: string): string[] {
@@ -11,18 +11,8 @@ export function fileProblems(code: string): string[] {
   if (/\b(?:document|window)\.addEventListener\(/.test(code)) {
     problems.push('listener on document/window: listen on stage.root');
   }
-  for (const m of code.matchAll(/\.addEventListener\(/g)) {
-    const call = code.slice(m.index, m.index + 400);
-    let depth = 0;
-    let end = call.length;
-    for (let i = call.indexOf('('); i < call.length; i++) {
-      if (call[i] === '(') depth++;
-      else if (call[i] === ')' && --depth === 0) {
-        end = i;
-        break;
-      }
-    }
-    if (!/\bsignal\b/.test(call.slice(0, end))) problems.push(`listener without a signal: ${call.slice(0, 50)}`);
+  for (const { args } of callArgs(code, '.addEventListener')) {
+    if (!/\bsignal\b/.test(args)) problems.push(`listener without a signal: .addEventListener(${args.slice(0, 32)}`);
   }
   // textmode's key events listen on window, so every mounted sketch would hear the page's typing.
   for (const m of code.matchAll(/\.(keyPressed|keyReleased|keyTyped|isKeyPressed)\s*\(/g)) {

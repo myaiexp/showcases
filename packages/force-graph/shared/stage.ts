@@ -45,7 +45,10 @@
 // - `showPointerCursor` only matters for objects with a matching `on…Click` handler: the canvas gets a `clickable` class.
 // - `nodeCanvasObject` draws in graph coordinates under the zoom transform: divide pixel sizes
 //   (font size, line width) by `globalScale` to keep them constant on screen.
+import { createChrome } from '@/stage/chrome.ts';
 import { createLifecycle } from '@/stage/lifecycle.ts';
+import { createOwnership } from '@/stage/ownership.ts';
+import { createPaneRow } from '@/stage/pane-row.ts';
 import type { MountContext } from '@/types.ts';
 import type { ForceGraphGeneric } from 'force-graph';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -103,64 +106,27 @@ export interface Stage extends Pane {
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {
   const { preview } = ctx;
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
-  const row = document.createElement('div');
-  row.style.cssText = 'display:flex;justify-content:center;align-items:flex-start;gap:12px;width:100%';
-  box.append(row);
-
-  const captions = opts.panes ?? [null];
-  const n = captions.length;
-  const avail = el.clientWidth || (preview ? 280 : 720);
-  const capH = captions[0] === null ? 0 : preview ? 16 : 22;
-  const height = Math.floor((preview ? 200 : (opts.height ?? 440)) - capH);
-  const width = Math.floor(Math.min(preview ? avail : 900, (avail - 12 * (n - 1)) / n));
+  const { row, panes: cells } = createPaneRow(el, {
+    preview,
+    captions: opts.panes,
+    height: opts.height ?? 440,
+    paneWidth: 900,
+  });
   const paper = opts.paper ?? PAPER;
-
-  const panes: Pane[] = captions.map((text) => {
-    const cell = document.createElement('div');
-    cell.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
-    const container = document.createElement('div');
-    container.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;
-      border-radius:6px;background:${paper}`;
-    cell.append(container);
-    let caption: HTMLDivElement | null = null;
-    if (text !== null) {
-      caption = document.createElement('div');
-      caption.style.cssText = `font:${preview ? 11 : 13}px/1.3 ui-monospace,monospace;color:var(--fg-2);
-        text-align:center;max-width:${width}px;overflow-wrap:anywhere`;
-      caption.textContent = text;
-      cell.append(caption);
-    }
-    row.append(cell);
-    return { container, width, height, caption };
+  const panes: Pane[] = cells.map(({ box, width, height, caption }) => {
+    box.style.background = paper;
+    return { container: box, width, height, caption };
   });
+  const { box, bar } = createChrome(el, row, { preview, hint: opts.hint, maxWidth: 720 });
 
-  if (!preview && opts.hint) {
-    const hint = document.createElement('div');
-    hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:680px';
-    hint.textContent = opts.hint;
-    box.append(hint);
-  }
-  let bar: HTMLElement | null = null;
-  if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:720px';
-    box.append(bar);
-  }
-
-  const owned = new Map<AnyGraph, () => void>();
-  const paneOf = new Map<AnyGraph, Pane>();
+  const paneOf = new WeakMap<AnyGraph, Pane>();
   const life = createLifecycle({ label: 'force-graph', parent: ctx.signal });
-  // Registered first, so it runs last: the example's own cleanups, then the graphs, then the box.
-  life.onDispose(() => {
-    for (const free of owned.values()) free();
-    owned.clear();
-    box.remove();
-  });
+  // Created first, so it runs last: the example's own cleanups, then the graphs, then the box.
+  const owned = createOwnership<AnyGraph>(
+    life,
+    (graph) => freeGraph(graph, paneOf.get(graph)!),
+    () => box.remove(),
+  );
 
   const stage: Stage = {
     ...panes[0]!,
@@ -176,16 +142,11 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       graph.width(pane.width).height(pane.height);
       // Cards have no pointer: skip the per-frame hover lookup until a ghost asks for it.
       if (preview) graph.enablePointerInteraction(false);
-      // A mount that awaited can get here after unmount: free it at once.
-      if (life.disposed) queueMicrotask(() => freeGraph(graph, pane));
-      else owned.set(graph, () => freeGraph(graph, pane));
       paneOf.set(graph, pane);
-      return graph;
+      return owned.own(graph);
     },
     release(graph) {
-      const free = owned.get(graph);
-      owned.delete(graph);
-      free?.();
+      owned.release(graph);
     },
     ghost(graph) {
       graph.enablePointerInteraction(true);

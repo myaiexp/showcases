@@ -3,10 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-/** Empties quoted strings, so a caption such as 'gridDisk(cell, 1)' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g, "''");
+import { emptyStrings, stripComments } from './source-text.ts';
 
 const sharedDir = join(import.meta.dirname, '../packages/a5/shared');
 const shared: [string, string][] = readdirSync(sharedDir)
@@ -24,7 +21,7 @@ describe('A5 examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker)\b|\bsendBeacon\b/);
     expect(code).not.toMatch(/https?:\/\//i);
@@ -42,7 +39,7 @@ const COVERING_FNS = 'gridDisk|gridDiskVertex|sphericalCap|polygonToCells|cellTo
 
 describe('A5 examples clean up and read coverings through the API', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     expect(code, 'animate with stage.frame, not requestAnimationFrame').not.toMatch(/\brequestAnimationFrame\s*\(/);
     expect(code, 'time with stage.every/after, not bare timers').not.toMatch(/(?<![.\w])set(Interval|Timeout)\s*\(/);
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);

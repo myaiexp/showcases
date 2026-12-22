@@ -5,8 +5,9 @@
 // (canvas pixels, CSS-sized) or into `stage.svg`, then `return stage.dispose`.
 // Read shared/traps.md first, and add every trap you find to it.
 import type { MountContext } from '@/types.ts';
+import { createChrome, createScene } from '@/stage/chrome.ts';
 import { createLifecycle, type Lifecycle } from '@/stage/lifecycle.ts';
-import * as controls from '@/ui/controls.ts';
+import { boundControls, type BoundControls } from '@/ui/bound-controls.ts';
 
 export { STOPPED } from '@/stage/lifecycle.ts';
 
@@ -32,10 +33,7 @@ export interface StageOptions {
   svg?: boolean;
 }
 
-type Omitted = 'label' | 'signal';
-type Opts<O> = Omit<O, Omitted>;
-
-export interface Stage extends Lifecycle {
+export interface Stage extends Lifecycle, BoundControls {
   /** The canvas (absent in svg mode: a 0×0 canvas that is not in the DOM). */
   canvas: HTMLCanvasElement;
   /** 2D context scaled for devicePixelRatio: draw in CSS px. */
@@ -58,12 +56,6 @@ export interface Stage extends Lifecycle {
   say(text: string): void;
   /** A monospace text panel under the pane in the full view (null in a card). */
   panel(): HTMLPreElement | null;
-  button(label: string, o: Opts<controls.ButtonOptions>): HTMLButtonElement | null;
-  slider(label: string, o: Opts<controls.SliderOptions>): controls.Control<number, HTMLInputElement> | null;
-  toggle(label: string, o: Opts<controls.ToggleOptions>): controls.Control<boolean, HTMLInputElement> | null;
-  select<T>(label: string, o: Opts<controls.SelectOptions<T>>): controls.Control<T, HTMLSelectElement> | null;
-  text(label: string, o: Opts<controls.TextOptions>): controls.Control<string, HTMLInputElement> | null;
-  color(label: string, o: Opts<controls.ColorOptions>): controls.Control<string, HTMLInputElement> | null;
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -76,17 +68,9 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     onError: (err, what) => console.error(`opentype.js stage: ${what} failed`, err),
   });
 
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%';
-  el.append(box);
-
-  const avail = el.clientWidth || (preview ? 280 : 760);
-  const width = Math.floor(preview ? avail : Math.min(avail, opts.width ?? 760));
-  const height = preview ? 200 : (opts.height ?? 420);
-  const pane = document.createElement('div');
-  pane.style.cssText = `position:relative;width:${width}px;height:${height}px;overflow:hidden;flex:none;
-    border-radius:${preview ? 0 : 8}px;background:${opts.paper ? PAPER : PANE}`;
-  box.append(pane);
+  const scene = createScene(el, { preview, width: opts.width ?? 760, height: opts.height ?? 420 });
+  const { root: pane, width, height } = scene;
+  pane.style.background = opts.paper ? PAPER : PANE;
 
   const canvas = document.createElement('canvas');
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -107,28 +91,25 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
   const context = canvas.getContext('2d')!;
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+  const { box, bar } = createChrome(el, pane, { preview });
+  // The hint line is the stage's own, not createChrome's: say() writes into it, so it exists
+  // even without a hint.
   const hint = document.createElement('div');
   hint.style.cssText = 'font-size:13px;color:var(--fg-3);text-align:center;max-width:680px';
-  if (!preview && opts.hint) hint.textContent = opts.hint;
-  if (!preview) box.append(hint);
-
-  let bar: HTMLDivElement | null = null;
   if (!preview) {
-    bar = document.createElement('div');
-    bar.style.cssText =
-      'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:760px';
-    box.append(bar);
+    hint.textContent = opts.hint ?? '';
+    box.insertBefore(hint, bar);
   }
 
   // Registered first, so it runs last: the example's own cleanups, then the DOM goes.
   life.onDispose(() => box.remove());
-  const signal = life.signal;
 
   return {
     ...life,
     get disposed() {
       return life.disposed;
     },
+    ...boundControls(bar, life.signal),
     canvas,
     ctx: context,
     svg,
@@ -156,11 +137,5 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
       box.append(pre);
       return pre;
     },
-    button: (label, o) => (bar ? controls.button(bar, { ...o, label, signal }) : null),
-    slider: (label, o) => (bar ? controls.slider(bar, { ...o, label, signal }) : null),
-    toggle: (label, o) => (bar ? controls.toggle(bar, { ...o, label, signal }) : null),
-    select: (label, o) => (bar ? controls.select(bar, { ...o, label, signal }) : null),
-    text: (label, o) => (bar ? controls.text(bar, { ...o, label, signal }) : null),
-    color: (label, o) => (bar ? controls.color(bar, { ...o, label, signal }) : null),
   };
 }

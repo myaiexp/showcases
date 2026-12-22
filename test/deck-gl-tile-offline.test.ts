@@ -7,6 +7,7 @@ import { terrainLoadOptions } from '../packages/deck-gl/shared/geo-layers-terrai
 import { mvtLoadOptions, terrainTileLoadOptions } from '../packages/deck-gl/shared/tile-loaders.ts';
 import { tileLoadOptions, tileServer } from '../packages/deck-gl/shared/tile-server.ts';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 /**
  * Why a parse and not a mount: deck.gl only reaches its loaders once a WebGL device draws,
@@ -135,7 +136,7 @@ describe('tile examples and their shared modules make no network requests', () =
   it('there are files to check', () => expect(files.length).toBeGreaterThan(15));
 
   it.each(files)('%s', (name, src) => {
-    const code = src.replace(/^\s*(\/\/|\*).*$/gm, '').replace(/xmlns(:\w+)?="[^"]*"/g, '');
+    const code = stripComments(src).replace(/xmlns(:\w+)?="[^"]*"/g, '');
     // The server itself is the one fetch-shaped thing allowed: it answers, it never calls out.
     if (name !== 'shared/tile-server.ts') expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code, 'workers come from the loaders via their bundled workerUrl').not.toMatch(/new\s+Worker\s*\(|importScripts\s*\(/);

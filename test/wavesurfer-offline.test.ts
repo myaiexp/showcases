@@ -4,27 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { metaFileOf } from './meta-file.ts';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-/** Empties quoted strings, so a caption such as 'ws.load(url)' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g, "''");
-
-/** The argument text of every `name(...)` call, matched to its closing parenthesis. */
-function callArgs(code: string, name: string): string[] {
-  const out: string[] = [];
-  const re = new RegExp(`\\b${name}\\(`, 'g');
-  for (const m of code.matchAll(re)) {
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < code.length && depth > 0; i++) {
-      if (code[i] === '(') depth++;
-      else if (code[i] === ')') depth--;
-    }
-    out.push(code.slice(start, i - 1));
-  }
-  return out;
-}
+import { callArgs, emptyStrings, stripComments } from './source-text.ts';
 
 const root = join(import.meta.dirname, '../packages/wavesurfer');
 const shared: [string, string][] = readdirSync(join(root, 'shared'))
@@ -45,14 +25,14 @@ describe('wavesurfer.js examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|SharedWorker)\b|\bsendBeacon\b/);
     expect(code.replace(/['"`]http:\/\/www\.w3\.org\/2000\/svg['"`]/g, "''")).not.toMatch(/https?:\/\//i);
     expect(code).not.toMatch(/['"`]\/\/[a-z0-9-]+\./i);
     expect(code, 'url options come from stage.audio() or stage.url()').not.toMatch(/\burl\s*:\s*['"`](?!data:|blob:)/);
     expect(code).not.toMatch(/\.src\s*=\s*['"`](?!data:|blob:)/);
-    for (const args of callArgs(code, 'load')) {
+    for (const { args } of callArgs(code, 'load')) {
       expect(args, 'ws.load takes a blob: URL made in code').not.toMatch(/^\s*['"`](?!data:|blob:)/);
     }
   });
@@ -60,11 +40,11 @@ describe('wavesurfer.js examples make no network requests', () => {
 
 describe('wavesurfer.js examples clean up through the stage', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     expect(code, 'animate with stage.frame, not requestAnimationFrame').not.toMatch(/\brequestAnimationFrame\s*\(/);
     expect(code, 'time with stage.every/after/wait, not bare timers').not.toMatch(/(?<![.\w])set(Interval|Timeout)\s*\(/);
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);
-    for (const args of callArgs(code, 'addEventListener')) {
+    for (const { args } of callArgs(code, 'addEventListener')) {
       expect(args, 'DOM listeners pass { signal: stage.signal }').toMatch(/\bsignal\b/);
     }
     // An instance left alive keeps its media element, ResizeObserver and decoded audio.
@@ -86,7 +66,7 @@ describe('wavesurfer.js examples clean up through the stage', () => {
 
 describe('wavesurfer.js cards stay silent and ask for nothing', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     const slug = name.split('/')[0]!;
     const audioOnly = /\baudio:\s*true\b/.test(metas.get(slug) ?? '');
     expect(code, 'autoplay would start sound on mount: play from a button instead').not.toMatch(/\bautoplay\s*:\s*true\b/);

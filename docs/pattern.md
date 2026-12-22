@@ -64,9 +64,8 @@ files when it would bury them. Every file stays ≤300 lines with a one-line hea
 basemap, a sample dataset) and is not shown as source, so the feature an example is
 about never lives there.
 
-A package's shared stage is built on library-agnostic modules in `src/`. A new
-package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from
-`pnpm new-package`.
+A package's shared stage is built on library-agnostic modules in `src/`. A new package gets
+a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm new-package`.
 
 - `src/stage/lifecycle.ts`: `createLifecycle({ label, parent: ctx.signal, onError })` owns
   the parts that have nothing to do with the library.
@@ -77,13 +76,24 @@ package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`
   - `onDispose` callbacks run last-registered first, and immediately if registered late.
   - `dispose()` is idempotent.
 
-  The package adds only its own parts (`own`, `say`, ghosts, loop wrappers) and re-exports
-  `STOPPED`. Owned things are freed in one `onDispose` callback registered first, so it runs
-  last.
+  The package re-exports `STOPPED` and adds its own parts (ghosts, loop wrappers, engine setup).
+- `src/stage/ownership.ts`: `createOwnership(life, free, after)` is the stage's `own`, with
+  `forget`, `release` and `has`. On dispose it frees newest first, then runs `after` (remove the
+  DOM). Create it before any other `onDispose`, so it runs last. A thing owned after dispose is
+  freed on the next microtask, once the mount's synchronous setup has run.
+- `src/stage/chrome.ts`: `createScene` makes the sized scene box; `createChrome(el, scene, …)` puts
+  it in a column with the caption (`say`), readout panel (`info`), hint and control bar, and in a
+  card overlays the caption. Set what is particular to the package on the returned elements.
+- `src/stage/pane.ts` and `src/stage/pane-row.ts`: tagged cells sharing one scene, and a row of
+  captioned panes.
+- `src/stage/fill.ts`: a showcase root that fills the mount element and follows its resizes.
 - `src/ui/controls.ts`: `button`/`slider`/`toggle`/`select`/`color`/`text`, with options
   objects. One DOM shape, `label.ctl > span.ctl-name + input (+ output)`, is styled by
   `controls.css` at zero specificity. A package's `controls.ts` adapts it to the argument
   order its examples use.
+- `src/ui/bound-controls.ts`: `boundControls(bar, signal)` is those builders with the stage's bar
+  and signal filled in, each returning null in a card. The integrity test fails a package that
+  pastes its own copy of these wrappers or of the chrome's control bar.
 - `src/random.ts`: `seeded(seed)` returns a repeatable stand-in for `Math.random`, for sample
   data and drawings that must look the same on every mount. Examples import it straight from
   `@/random.ts`, under that name. `seededLcg` and `seededParkMiller` are older generators kept for
@@ -91,6 +101,9 @@ package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`
   package that pastes its own copy of `seeded` (mulberry32), aliases one of these, or names a
   function of its own `seeded` or `rng`. A page the example loads in an iframe cannot import it
   and keeps its own.
+
+Some older stages still style their own column with a `shared/stage.css`; they use the lifecycle,
+and ownership where their teardown fits it.
 
 Files made in code (examples never download) go through `src/assets/`, which knows no library:
 `wav.ts` (`wavBytes`, `wavBlob`), `data-url.ts` (`dataUrl`, `toBase64`) and `gltf/`, with `Glb`

@@ -1,9 +1,15 @@
 // Vendoring network calls: git sparse checkout, tfish fetch, raw HTML for links
-import { execFileSync } from 'node:child_process';
 import { cpSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, normalize, relative, sep } from 'node:path';
 import { withoutExcluded } from './pathspec.ts';
+import { request } from './request.ts';
+import { run } from './run.ts';
+
+/** Generous: a large repo's checkout takes minutes. It only has to end a stalled connection. */
+const GIT_TIMEOUT_MS = 15 * 60_000;
+/** For one batch of 10 pages. */
+const TFISH_TIMEOUT_MS = 5 * 60_000;
 
 export interface FetchedPage {
   url: string;
@@ -19,7 +25,7 @@ export function vendorGit(repo: string, ref: string, paths: readonly string[], d
   const tmp = mkdtempSync(join(tmpdir(), 'vendor-docs-'));
   try {
     const git = (...args: string[]): string =>
-      execFileSync('git', args, { cwd: tmp, env: cleanGitEnv(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+      run('git', args, { cwd: tmp, env: cleanGitEnv(), stdio: ['ignore', 'pipe', 'inherit'], timeoutMs: GIT_TIMEOUT_MS });
     const includes = paths.filter((p) => !p.startsWith('!'));
     const excludes = paths.filter((p) => p.startsWith('!')).map((p) => p.slice(1));
     for (const p of [...includes, ...excludes]) {
@@ -154,15 +160,18 @@ function readThroughTfish(
   return { pages, failed };
 }
 
-/** One text page as served, or null when it fails or turns out to be HTML (then tfish reads it). */
+/** One text page as served, or null when it fails to load or turns out to be HTML (then tfish reads it). */
 async function fetchText(url: string): Promise<FetchedPage | null> {
-  const res = await fetch(url, { headers: { 'user-agent': 'showcases-vendor-docs' } });
-  const type = res.headers.get('content-type') ?? '';
-  if (!res.ok || /html/i.test(type)) {
-    console.warn(`  ! ${url}: ${res.ok ? `served as ${type}` : `HTTP ${res.status}`}, falling back to tfish`);
-    return null;
+  let problem: string;
+  try {
+    const page = await request(url);
+    if (page.ok && !/html/i.test(page.type)) return { url, markdown: page.body.trimEnd() };
+    problem = `${url}: ${page.ok ? `served as ${page.type}` : `HTTP ${page.status}`}`;
+  } catch (err) {
+    problem = (err as Error).message;
   }
-  return { url, markdown: (await res.text()).trimEnd() };
+  console.warn(`  ! ${problem}, falling back to tfish`);
+  return null;
 }
 
 const RATE_LIMITED = /\b429\b|RATE_LIMIT/;
@@ -188,8 +197,8 @@ export function tfishFailure(stderr: string): TfishFailure {
 function tfishFetch(batch: readonly string[]): string {
   for (let attempt = 1; ; attempt++) {
     try {
-      return execFileSync('tfish', ['fetch', ...batch, '--json', '--full'], {
-        encoding: 'utf8',
+      return run('tfish', ['fetch', ...batch, '--json', '--full'], {
+        timeoutMs: TFISH_TIMEOUT_MS,
         maxBuffer: 256 * 1024 * 1024,
         stdio: ['ignore', 'pipe', 'pipe'],
       });
@@ -218,17 +227,17 @@ const TEMPORARY_4XX = new Set([408, 425, 429]);
  * Raw HTML of one official docs page and the URL it resolved to after redirects, used
  * only to discover links for a crawl: tfish returns extracted content with navigation
  * stripped, so it cannot see the links. Null when the site says there is no such public
- * page (a dead link). A temporary failure throws: skipping it would drop the page and
- * every page only it links to.
+ * page (a dead link). A failure that outlasts request()'s retries throws: skipping it would
+ * drop the page and every page only it links to.
  */
 export async function fetchHtml(url: string): Promise<{ url: string; html: string } | null> {
-  const res = await fetch(url, { headers: { 'user-agent': 'showcases-vendor-docs' } });
-  if (!res.ok) {
-    if (res.status >= 500 || TEMPORARY_4XX.has(res.status)) throw new Error(`${url}: HTTP ${res.status}`);
-    console.warn(`  ! ${url}: HTTP ${res.status}`);
+  const page = await request(url);
+  if (!page.ok) {
+    if (page.status >= 500 || TEMPORARY_4XX.has(page.status)) throw new Error(`${url}: HTTP ${page.status}`);
+    console.warn(`  ! ${url}: HTTP ${page.status}`);
     return null;
   }
-  return { url: res.url || url, html: await res.text() };
+  return { url: page.url, html: page.body };
 }
 
 /** Env without inherited GIT_* repo pointers, so the clone can never touch this repo. */

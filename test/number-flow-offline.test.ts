@@ -3,26 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-/** Empties quoted strings, so a caption such as 'fetch(url)' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g, "''");
-
-/** The argument text of every `name(...)` call, matched to its closing parenthesis. */
-function callArgs(code: string, name: string): string[] {
-  const out: string[] = [];
-  for (const m of code.matchAll(new RegExp(`\\b${name}\\(`, 'g'))) {
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < code.length && depth > 0; i++) {
-      if (code[i] === '(') depth++;
-      else if (code[i] === ')') depth--;
-    }
-    out.push(code.slice(start, i - 1));
-  }
-  return out;
-}
+import { callArgs, emptyStrings, stripComments } from './source-text.ts';
 
 const pkgDir = join(import.meta.dirname, '../packages/number-flow');
 const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'))
@@ -43,7 +24,7 @@ describe('number-flow examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker|SharedWorker)\b|\bsendBeacon\b/);
     // The docs' "import 'https://esm.sh/number-flow'" line is for pages without a bundler.
@@ -62,11 +43,11 @@ describe('number-flow examples make no network requests', () => {
 
 describe('number-flow examples free what they start', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     expect(code, 'animate with stage.frame, not requestAnimationFrame').not.toMatch(/\brequestAnimationFrame\s*\(/);
     expect(code, 'time with stage.every/after/wait, not bare timers').not.toMatch(/(?<![.\w])set(Interval|Timeout)\s*\(/);
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);
-    for (const args of callArgs(code, 'addEventListener')) {
+    for (const { args } of callArgs(code, 'addEventListener')) {
       expect(args, 'listeners pass { signal: stage.signal }').toMatch(/\bsignal\b/);
     }
     expect(code, 'elements go in stage.root, which the stage removes').not.toMatch(
@@ -80,7 +61,7 @@ describe('number-flow examples free what they start', () => {
 
 describe('number-flow examples leave page-wide state alone', () => {
   it.each(examples)('%s', (_name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     expect(code, 'defaultProps is shared by every card: set props per element').not.toMatch(/\.defaultProps\b/);
     expect(code, 'define elements with number-flow’s define(), which skips taken names').not.toMatch(
       /customElements\.define\s*\(/,
@@ -90,7 +71,7 @@ describe('number-flow examples leave page-wide state alone', () => {
   it('every element an example defines has a unique nf- name', () => {
     const seen = new Map<string, string>();
     for (const [name, src] of examples) {
-      for (const args of callArgs(strip(src), 'define')) {
+      for (const { args } of callArgs(stripComments(src), 'define')) {
         const m = /^\s*['"`]([^'"`]+)['"`]/.exec(args);
         expect(m, `${name}: define() needs a literal element name`).not.toBeNull();
         const tag = m![1]!;
@@ -103,7 +84,7 @@ describe('number-flow examples leave page-wide state alone', () => {
 
   it.each(examples)('%s imports the elements it creates', (_name, src) => {
     // Without its own import an example would lean on another card having defined the element.
-    const code = strip(src);
+    const code = stripComments(src);
     if (/createElement\(\s*['"]number-flow['"]/.test(code)) expect(code).toMatch(/from\s+['"]number-flow['"]|import\s+['"]number-flow['"]/);
     if (/createElement\(\s*['"]number-flow-group['"]/.test(code)) expect(code).toMatch(/import\s+['"]number-flow\/group['"]/);
   });
