@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 import { avatar, icon, landscape, tile } from '../packages/vstory/shared/images.ts';
 
 const pkgDir = join(import.meta.dirname, '../packages/vstory');
@@ -30,9 +31,7 @@ describe('vstory makes no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = src
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/^\s*\/\/.*$/gm, '')
+    const code = stripComments(src)
       .replaceAll('http://www.w3.org/2000/svg', '');
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\b/);

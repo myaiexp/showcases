@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-import { stripComments } from './source-text.ts';
+import { callArgs, stripComments } from './source-text.ts';
 
 /** Every rule one source file (comments stripped) breaks. */
 export function fileProblems(code: string): string[] {
@@ -14,18 +14,8 @@ export function fileProblems(code: string): string[] {
   if (/\b(?:document|window)\.addEventListener\(/.test(code)) {
     problems.push('listener on document/window: listen on stage.root');
   }
-  for (const m of code.matchAll(/\.addEventListener\(/g)) {
-    const call = code.slice(m.index, m.index + 400);
-    let depth = 0;
-    let end = call.length;
-    for (let i = call.indexOf('('); i < call.length; i++) {
-      if (call[i] === '(') depth++;
-      else if (call[i] === ')' && --depth === 0) {
-        end = i;
-        break;
-      }
-    }
-    if (!/\bsignal\b/.test(call.slice(0, end))) problems.push(`listener without a signal: ${call.slice(0, 50)}`);
+  for (const { args } of callArgs(code, '.addEventListener')) {
+    if (!/\bsignal\b/.test(args)) problems.push(`listener without a signal: .addEventListener(${args.slice(0, 32)}`);
   }
   if (/\bfetch\s*\(|\bXMLHttpRequest\b/.test(code)) problems.push('network request');
   if (/@google-font|url\(\s*['"]?https?:/i.test(code)) problems.push('remote font or image');
@@ -58,7 +48,7 @@ describe('the guard rules', () => {
     expect(fileProblems("root.addEventListener('pointerdown', f, { signal: stage.signal })")).toEqual([]);
     expect(fileProblems("root.addEventListener('pointerdown', f)")).toHaveLength(1);
     expect(fileProblems("document.addEventListener('keydown', f, { signal })")).toHaveLength(1);
-    expect(fileProblems('background: @google-font(Lobster);')).toHaveLength(1);
+    expect(fileProblems('const code = `background: @google-font(Lobster);`')).toHaveLength(1);
     expect(fileProblems('const ns = "http://www.w3.org/2000/svg"')).toEqual([]);
   });
 

@@ -3,26 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-/** Empties quoted strings, so a caption such as 'fetch(url)' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g, "''");
-
-/** The argument text of every `name(...)` call, matched to its closing parenthesis. */
-function callArgs(code: string, name: string): string[] {
-  const out: string[] = [];
-  for (const m of code.matchAll(new RegExp(`\\b${name.replace('.', '\\.')}\\(`, 'g'))) {
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < code.length && depth > 0; i++) {
-      if (code[i] === '(') depth++;
-      else if (code[i] === ')') depth--;
-    }
-    out.push(code.slice(start, i - 1));
-  }
-  return out;
-}
+import { callArgs, emptyStrings, stripComments } from './source-text.ts';
 
 const pkgDir = join(import.meta.dirname, '../packages/ag-charts');
 const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'))
@@ -44,7 +25,7 @@ describe('ag-charts examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker|SharedWorker)\b|\bsendBeacon\b/);
     // The SVG namespace is a URL that is never fetched; example.com links are never followed.
@@ -65,11 +46,11 @@ describe('ag-charts examples make no network requests', () => {
 
 describe('ag-charts examples free what they start', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     expect(code, 'animate with stage.frame, not requestAnimationFrame').not.toMatch(/\brequestAnimationFrame\s*\(/);
     expect(code, 'time with stage.every/after/wait, not bare timers').not.toMatch(/(?<![.\w])set(Interval|Timeout)\s*\(/);
     expect(code, 'window timers outlive the card').not.toMatch(/window\.set(Interval|Timeout)\s*\(/);
-    for (const args of callArgs(code, 'addEventListener')) {
+    for (const { args } of callArgs(code, 'addEventListener')) {
       expect(args, 'listeners pass { signal: stage.signal }').toMatch(/\bsignal\b/);
     }
     expect(code, 'elements go in the stage, which removes them').not.toMatch(
@@ -84,8 +65,8 @@ describe('ag-charts examples free what they start', () => {
   });
 
   it.each(mains)('%s spreads stage.options into every chart', (_name, src) => {
-    const code = noStrings(strip(src));
-    for (const args of callArgs(code, 'AgCharts.create')) {
+    const code = emptyStrings(stripComments(src));
+    for (const { args } of callArgs(code, 'AgCharts.create')) {
       expect(args, 'AgCharts.create({ ...stage.options, … }): the stage container and dark theme').toMatch(
         /\.\.\.stage\.options\b/,
       );
@@ -95,7 +76,7 @@ describe('ag-charts examples free what they start', () => {
 
 describe('ag-charts examples leave page-wide state alone', () => {
   it.each(examples)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code, 'shared/setup.ts registers modules once; pass `modules` to AgCharts.create instead').not.toMatch(
       /ModuleRegistry\.(registerModules|register|reset)\b/,
     );

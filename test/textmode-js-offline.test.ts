@@ -3,10 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
-/** Empties quoted strings, so a caption such as 'textmode.create()' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"/g, "''");
+import { emptyStrings, stripComments } from './source-text.ts';
 
 const sharedDir = join(import.meta.dirname, '../packages/textmode-js/shared');
 const shared: [string, string][] = readdirSync(sharedDir)
@@ -23,7 +20,7 @@ describe('textmode.js examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/\bnew\s+(WebSocket|EventSource)\b/);
@@ -57,7 +54,7 @@ const OWN_FONT = /\b(loadFont|loadTileset|fontSource|loadFigFont|parseFigFont)\b
 
 describe('textmode.js examples draw only glyphs the default font has', () => {
   it.each(examples)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     if (OWN_FONT.test(code)) return;
     for (const m of code.matchAll(GLYPH_LITERAL)) {
       const text = (m[2] ?? m[4] ?? '').replace(/\[\/?[a-z]+(=[^\]]*)?\]/g, '');
@@ -73,7 +70,7 @@ describe('textmode.js examples draw only glyphs the default font has', () => {
  */
 describe('textmode.js examples clean up', () => {
   it.each(examples)('%s', (name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     for (const m of code.matchAll(/\btextmode\.create\s*\(/g)) {
       const before = code.slice(Math.max(0, m.index - 30), m.index);
       expect(before, `textmode.create() at ${m.index} is stage.own()'d`).toMatch(/stage\.own\(\s*$/);

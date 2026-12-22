@@ -6,35 +6,15 @@ import { motionValue, scopeMotion } from 'motion';
 import { describe, expect, it, vi } from 'vitest';
 import { createLive, type Controls } from '../packages/motion/shared/live.ts';
 import { exampleSources } from './example-sources.ts';
-import { blankLiterals, stripComments } from './source-text.ts';
-
-/** Index of the `)` that closes the `(` at `open` in `blank` (blankLiterals output); null if unclosed. */
-function closingParen(blank: string, open: number): number | null {
-  let depth = 0;
-  for (let i = open; i < blank.length; i++) {
-    if (blank[i] === '(') depth++;
-    else if (blank[i] === ')' && --depth === 0) return i;
-  }
-  return null;
-}
-
-/** Finds each bare call of a name (not a method, not part of a longer identifier) as [index, args]. */
-function callFinder(code: string): (name: string) => [number, string | null][] {
-  const blank = blankLiterals(code);
-  return (name) =>
-    [...code.matchAll(new RegExp(`(?<![\\w$.])${name}\\s*\\(`, 'g'))].map((m) => {
-      const open = m.index + m[0].length - 1;
-      const close = closingParen(blank, open);
-      return [m.index, close === null ? null : code.slice(open + 1, close)];
-    });
-}
+import { callArgs, stripComments, type Call } from './source-text.ts';
 
 const BANNED_IMPORTS = ['animate', 'animateLayout', 'animateView', 'delay'];
 
 /** Every rule of the design doc's guard that `code` (comments stripped) breaks. */
 export function guardProblems(code: string): string[] {
   const problems: string[] = [];
-  const calls = callFinder(code);
+  /** Bare calls of a name, not of a method that shares it. */
+  const calls = (name: string): Call[] => callArgs(code, name).filter(({ index }) => code[index - 1] !== '.');
   for (const m of code.matchAll(/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*['"]motion['"]/g)) {
     const names = m[1]!.split(',').map((n) => n.trim().split(/\s+as\s+/)[0]!.replace(/^type\s+/, ''));
     for (const n of names) if (BANNED_IMPORTS.includes(n)) problems.push(`'${n}' imported from motion: use live.slot(key)`);
@@ -47,15 +27,15 @@ export function guardProblems(code: string): string[] {
     problems.push('scripted pointer gestures: a card calls the piece actions instead');
   }
   if (/\bmatchMedia\b/.test(code)) problems.push('matchMedia reads the window');
-  for (const [at, args] of calls('scroll')) {
-    if (args === null || !/\bcontainer\b/.test(args)) problems.push(`scroll() without container at ${at}`);
+  for (const { args, index } of calls('scroll')) {
+    if (!/\bcontainer\b/.test(args)) problems.push(`scroll() without container at ${index}`);
   }
-  for (const [at, args] of calls('resize')) {
-    if (args !== null && /^\s*(?:\(|function\b|async\b)/.test(args)) problems.push(`window-level resize() at ${at}`);
+  for (const { args, index } of calls('resize')) {
+    if (/^\s*(?:\(|function\b|async\b)/.test(args)) problems.push(`window-level resize() at ${index}`);
   }
   const loops = ['read', 'update', 'render', 'preRender', 'postRender']
-    .flatMap((n) => calls(`frame\\.${n}`).concat(calls(n)))
-    .filter(([, args]) => args !== null && /,\s*true\s*$/.test(args)).length;
+    .flatMap((n) => calls(`frame.${n}`).concat(calls(n)))
+    .filter(({ args }) => /,\s*true\s*$/.test(args)).length;
   const cancels = code.match(/\bcancelFrame\(/g)?.length ?? 0;
   if (loops > cancels) problems.push(`frame loops ×${loops} but cancelFrame ×${cancels}`);
   if (/\bfetch\s*\(/.test(code) || /\bXMLHttpRequest\b/.test(code)) problems.push('network request');

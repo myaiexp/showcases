@@ -3,11 +3,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 const root = join(import.meta.dirname, '../packages/pretext/examples');
 const slugOf = (name: string): string => name.split('/')[0] ?? name;
 const isShowcase = (name: string): boolean => existsSync(join(root, slugOf(name), 'showcase.ts'));
-const strip = (src: string): string => src.replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
 
 describe('pretext showcases make no network requests', () => {
   const files = exampleSources('pretext').filter(([name]) => isShowcase(name));
@@ -17,7 +17,7 @@ describe('pretext showcases make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src).replace(/['"`]http:\/\/www\.w3\.org\/(?:2000\/svg|1999\/xhtml|1999\/xlink)['"`]/g, "''");
+    const code = stripComments(src).replace(/['"`]http:\/\/www\.w3\.org\/(?:2000\/svg|1999\/xhtml|1999\/xlink)['"`]/g, "''");
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/https?:\/\//i);
@@ -30,7 +30,7 @@ describe('pretext showcases restore the locale', () => {
   for (const [name, src] of exampleSources('pretext')) {
     if (!isShowcase(name)) continue;
     const slug = slugOf(name);
-    bySlug.set(slug, (bySlug.get(slug) ?? '') + strip(src));
+    bySlug.set(slug, (bySlug.get(slug) ?? '') + stripComments(src));
   }
   const entries = [...bySlug].filter(([, src]) => /\bsetLocale\(\s*[^)\s]/.test(src));
 

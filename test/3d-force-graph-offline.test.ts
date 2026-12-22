@@ -1,6 +1,7 @@
 // 3d-force-graph examples stay offline: no fetch, no URLs, images drawn in code
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 /**
  * Cards must never touch the network. Image nodes and textures are drawn in code, and
@@ -14,7 +15,7 @@ describe('3d-force-graph examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = src.replace(/^\s*\/\/.*$/gm, '');
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/\bnew\s+(?:THREE\.)?(?:TextureLoader|FontLoader|GLTFLoader|FileLoader|ImageLoader)\b/);

@@ -1,6 +1,7 @@
 // Leafer UI examples stay offline: no fetch, no URLs, image urls from shared/images.ts only
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 /**
  * Cards must never touch the network. The docs load images, videos and films from their own
@@ -16,7 +17,7 @@ describe('leafer-ui examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = src.replace(/^\s*\/\/.*$/gm, '');
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/\burl\s*:\s*['"`](?!data:)/);

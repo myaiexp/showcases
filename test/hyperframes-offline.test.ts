@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CDN_URL, LIB_KEYS } from '../packages/hyperframes/shared/libs.ts';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 const root = join(import.meta.dirname, '../packages/hyperframes/examples');
 
@@ -23,7 +24,6 @@ function installed(pkg: string): string {
   return (JSON.parse(json) as { version: string }).version;
 }
 
-const stripTs = (src: string): string => src.replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
 const stripHtml = (src: string): string => src.replace(/<!--[\s\S]*?-->/g, '');
 /** Any absolute http(s) URL other than a jsDelivr npm one or an XML namespace. */
 const REMOTE = /https?:\/\/(?!www\.w3\.org\/)(?!cdn\.jsdelivr\.net\/npm\/)[^\s"'`)<>]+/;
@@ -51,7 +51,7 @@ describe('hyperframes example code stays offline and plays through the stage', (
   const files = exampleSources('hyperframes');
 
   it.each(files)('%s', (_name, src) => {
-    const code = stripTs(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/https?:\/\/(?!www\.w3\.org\/)/i);

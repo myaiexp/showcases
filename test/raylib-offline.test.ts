@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { embeddedPaths, exampleSlugs, inputFiles, readConfig } from '../scripts/raylib/inputs.ts';
-import { stripCComments } from './source-text.ts';
+import { stripCComments, stripComments } from './source-text.ts';
 
 /**
  * A card must not touch the network. A raylib program reads files through Emscripten's
@@ -57,7 +57,7 @@ describe('raylib examples make no network requests', () => {
         expect(embedded.has(path), `${file} loads "${name}", which is not embedded (only root .glsl files and assets/ are)`).toBe(true);
       }
     }
-    const main = readFileSync(join(dir, 'main.ts'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    const main = stripComments(readFileSync(join(dir, 'main.ts'), 'utf8'));
     expect(main).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|https?:\/\//);
     const glue = join(dir, 'build', 'program.js');
     if (existsSync(glue)) expect(readFileSync(glue, 'utf8'), 'a preload package fetches a .data file').not.toContain('REMOTE_PACKAGE_BASE');

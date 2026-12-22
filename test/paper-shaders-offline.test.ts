@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments, stripCssComments } from './source-text.ts';
 import { loadImage } from '../packages/paper-shaders/shared/images.ts';
 
 const pkgDir = join(import.meta.dirname, '../packages/paper-shaders');
@@ -37,7 +38,7 @@ describe('paper-shaders makes no network requests', () => {
   });
 
   it.each(files)('%s', (name, src) => {
-    const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    const code = name.endsWith('.css') ? stripCssComments(src) : stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\b/);
     expect(code).not.toMatch(/https?:\/\//i);

@@ -40,6 +40,9 @@ Purity rule).
   `max` pages. Links come from each page's raw HTML, because tfish's extracted markdown
   drops navigation. Content comes from tfish. A dead link (404, 403) is skipped; a
   temporary failure (429, 5xx), or a page tfish can't read, fails the run.
+- **Failures**: a direct request gets 30s and is tried three times on a dropped connection, a
+  timeout or a 5xx. A `git` or `tfish` command that hangs is killed after a limit
+  (`scripts/vendor/fetchers.ts`) and fails the run by name.
 - Prefer `git` when the docs are in a repo. It is versioned and exact.
 
 **Official only.** Every URL must be on the host of the package's `homepage`, `docsUrl`

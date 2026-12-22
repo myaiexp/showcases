@@ -4,27 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { metaFileOf } from './meta-file.ts';
 import { exampleSources } from './example-sources.ts';
-
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-/** Empties quoted strings, so a caption such as 'fetch(url)' is not taken for a call. */
-const noStrings = (src: string): string => src.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`/g, "''");
-
-/** The argument text of every `name(...)` call, matched to its closing parenthesis. */
-function callArgs(code: string, name: string): string[] {
-  const out: string[] = [];
-  const re = new RegExp(`\\b${name}\\(`, 'g');
-  for (const m of code.matchAll(re)) {
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < code.length && depth > 0; i++) {
-      if (code[i] === '(') depth++;
-      else if (code[i] === ')') depth--;
-    }
-    out.push(code.slice(start, i - 1));
-  }
-  return out;
-}
+import { callArgs, emptyStrings, stripComments } from './source-text.ts';
 
 const pkgDir = join(import.meta.dirname, '../packages/melonjs');
 const shared: [string, string][] = readdirSync(join(pkgDir, 'shared'))
@@ -37,7 +17,7 @@ const meta = (slug: string): string => readFileSync(metaFileOf(join(pkgDir, 'exa
 const exampleCode = (slug: string): string =>
   examples
     .filter(([name]) => name.startsWith(`${slug}/`))
-    .map(([, src]) => strip(src))
+    .map(([, src]) => stripComments(src))
     .join('\n');
 
 /** Art, maps, shaders and sound are made in code: assets are inline data or data:/blob: URLs. */
@@ -47,7 +27,7 @@ describe('melonJS examples make no network requests', () => {
   });
 
   it.each([...examples, ...shared])('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/(?<![\w$.])fetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource|Worker|SharedWorker)\b|\bsendBeacon\b/);
     expect(code).not.toMatch(/https?:\/\//i);
@@ -61,10 +41,10 @@ describe('melonJS examples make no network requests', () => {
 
 describe('melonJS examples run in their own iframe', () => {
   it.each(slugs)('%s', (slug) => {
-    const main = strip(readFileSync(join(pkgDir, 'examples', slug, 'main.ts'), 'utf8'));
+    const main = stripComments(readFileSync(join(pkgDir, 'examples', slug, 'main.ts'), 'utf8'));
     expect(main, 'export default melonExample(import.meta.url, …)').toMatch(/export default melonExample\(\s*import\.meta\.url\s*,/);
-    const code = noStrings(exampleCode(slug));
-    for (const args of callArgs(code, 'new Application')) {
+    const code = emptyStrings(exampleCode(slug));
+    for (const { args } of callArgs(code, 'new Application')) {
       // The pinned WebGL 2 backend (software GPUs allowed), #screen and fit scaling.
       expect(args, 'new Application(w, h, { ...stage.settings, … })').toMatch(/\.\.\.stage\.settings\b/);
     }
@@ -75,7 +55,7 @@ describe('melonJS examples run in their own iframe', () => {
 
 describe('melonJS examples use the engine clock', () => {
   it.each(examples)('%s', (_name, src) => {
-    const code = noStrings(strip(src));
+    const code = emptyStrings(stripComments(src));
     // Engine timers are pause-aware and die with the app (melonjs-scenes-and-state § Timers).
     expect(code, 'timer.setTimeout/setInterval, not window timers').not.toMatch(/(?<![.\w])set(Interval|Timeout)\s*\(/);
     expect(code, 'timer.setTimeout/setInterval, not window timers').not.toMatch(/\b(window|globalThis)\.set(Interval|Timeout)\s*\(/);
@@ -85,7 +65,7 @@ describe('melonJS examples use the engine clock', () => {
 
 describe('melonJS cards stay silent', () => {
   it.each(slugs)('%s', (slug) => {
-    const code = noStrings(exampleCode(slug));
+    const code = emptyStrings(exampleCode(slug));
     const sound = /\baudio\.(play|playTrack|tone|noise|fade|resumeTrack)\s*\(/.test(code);
     if (sound) {
       // The host never mounts an audio card, so a sound example needs no preview branch.

@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 /**
  * The docs load data from their site (`data/athletes.parquet`), DuckDB extensions from
@@ -13,7 +14,6 @@ import { exampleSources } from './example-sources.ts';
  */
 const dataDir = join(import.meta.dirname, '../packages/mosaic-vgplot/docs/repo/data');
 const bundled = new Set(readdirSync(dataDir));
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
 describe('mosaic-vgplot examples make no network requests', () => {
   const files = exampleSources('mosaic-vgplot');
@@ -23,7 +23,7 @@ describe('mosaic-vgplot examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+WebSocket\b|\bEventSource\b/);
     expect(code).not.toMatch(/https?:\/\//i);
@@ -42,7 +42,7 @@ describe('mosaic-vgplot examples stay on the stage coordinator', () => {
   const files = exampleSources('mosaic-vgplot');
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/\b(?:wasmConnector|restConnector|socketConnector)\s*\(/);
     expect(code).not.toMatch(/\bnew\s+(?:vg\.)?(?:Coordinator|DuckDBWASMConnector|RestConnector)\b/);
     // Destructuring vg drops the API context, so calls reach the global coordinator.

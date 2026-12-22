@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isMetaFile } from './meta-file.ts';
+import { stripComments } from './source-text.ts';
 
 const ROOT = join(import.meta.dirname, '../packages/aframe/examples');
 
@@ -36,7 +37,7 @@ describe('A-Frame examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = src.replace(/^\s*\/\/.*$/gm, '');
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b/);
     expect(code).not.toMatch(/\bimport\s*\(\s*['"`]aframe['"`]|from\s+['"`]aframe['"`]/);

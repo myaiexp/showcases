@@ -1,6 +1,7 @@
 // dotLottie examples stay offline: bundled data only, bundled WASM, every player owned
 import { describe, expect, it } from 'vitest';
 import { exampleSources } from './example-sources.ts';
+import { stripComments } from './source-text.ts';
 
 /**
  * The docs load animations with `src: "https://lottie.host/…"`, and the player fetches its WASM
@@ -9,7 +10,6 @@ import { exampleSources } from './example-sources.ts';
  * bundled WASM, and each player goes through `stage.own()`, which destroys it on unmount even
  * when the WASM was still loading.
  */
-const strip = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
 describe('dotlottie examples make no network requests', () => {
   const files = exampleSources('dotlottie');
@@ -19,7 +19,7 @@ describe('dotlottie examples make no network requests', () => {
   });
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     expect(code).not.toMatch(/\bfetch\s*\(/);
     expect(code).not.toMatch(/\bXMLHttpRequest\b|\bnew\s+WebSocket\b|\bEventSource\b|\bnew\s+Worker\s*\(/);
     // The only web addresses allowed are reserved *.example hosts (RFC 2606), which never
@@ -40,7 +40,7 @@ describe('dotlottie examples own their players', () => {
   const files = exampleSources('dotlottie');
 
   it.each(files)('%s', (_name, src) => {
-    const code = strip(src);
+    const code = stripComments(src);
     for (const m of code.matchAll(/new\s+(DotLottie\w*)\s*\(/g)) {
       const before = code.slice(Math.max(0, m.index - 40), m.index);
       expect(before, `${m[1]} not passed straight to own()`).toMatch(/\bown\(\s*$/);
