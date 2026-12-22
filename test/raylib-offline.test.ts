@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { embeddedPaths, exampleSlugs, inputFiles, readConfig } from '../scripts/raylib/inputs.ts';
+import { stripCComments } from './source-text.ts';
 
 /**
  * A card must not touch the network. A raylib program reads files through Emscripten's
@@ -13,9 +14,6 @@ import { embeddedPaths, exampleSlugs, inputFiles, readConfig } from '../scripts/
 const root = join(import.meta.dirname, '..');
 const pkg = join(root, 'packages', 'raylib');
 const slugs = exampleSlugs(root);
-
-/** C source with comments removed, so prose about URLs or files is not a false hit. */
-const stripComments = (src: string): string => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
 
 /**
  * File names in string literals passed to raylib's Load*() calls that read a file by name.
@@ -50,7 +48,7 @@ describe('raylib examples make no network requests', () => {
     const dir = join(pkg, 'examples', slug);
     const embedded = embeddedPaths(root, slug);
     for (const file of inputFiles(root, slug).filter((f) => /\.(c|h|glsl)$/.test(f))) {
-      const code = stripComments(readFileSync(file, 'utf8'));
+      const code = stripCComments(readFileSync(file, 'utf8'));
       expect(code, file).not.toMatch(/https?:\/\//i);
       expect(code, file).not.toMatch(/\bemscripten_(fetch|async_wget|wget)\w*/);
       expect(code, file).not.toMatch(/\bEM_(ASM|JS|ASYNC_JS)\b/);

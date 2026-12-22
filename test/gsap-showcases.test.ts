@@ -5,21 +5,14 @@ import { gsap } from 'gsap';
 import { describe, expect, it } from 'vitest';
 import { createLive } from '../packages/gsap/shared/live.ts';
 import { exampleSources } from './example-sources.ts';
-import { stringEnd, stripComments } from './source-text.ts';
+import { blankLiterals, stripComments } from './source-text.ts';
 
-/** The `{ … }` object literal that opens at `start`, braces inside strings ignored. */
-function objectAt(src: string, start: number): string | null {
+/** The end of the `{ … }` object literal that opens at `start` in `blank` (blankLiterals output). */
+function objectEnd(blank: string, start: number): number | null {
   let depth = 0;
-  let i = start;
-  while (i < src.length) {
-    const c = src[i]!;
-    if (c === "'" || c === '"' || c === '`') {
-      i = stringEnd(src, i);
-      continue;
-    }
-    if (c === '{') depth++;
-    else if (c === '}' && --depth === 0) return src.slice(start, i + 1);
-    i++;
+  for (let i = start; i < blank.length; i++) {
+    if (blank[i] === '{') depth++;
+    else if (blank[i] === '}' && --depth === 0) return i + 1;
   }
   return null;
 }
@@ -27,13 +20,14 @@ function objectAt(src: string, start: number): string | null {
 /** Every ScrollTrigger config in `code` that lacks a `scroller`, or isn't an inline object. */
 export function scrollerProblems(code: string): string[] {
   const problems: string[] = [];
+  const blank = blankLiterals(code);
   for (const m of code.matchAll(/\bScrollTrigger\.create\(|\bscrollTrigger\s*:/g)) {
     let at = m.index + m[0].length;
     while (/\s/.test(code[at] ?? '')) at++;
-    const obj = code[at] === '{' ? objectAt(code, at) : null;
+    const end = code[at] === '{' ? objectEnd(blank, at) : null;
     const where = code.slice(m.index, m.index + 40).replace(/\s+/g, ' ');
-    if (!obj) problems.push(`not an inline config object: ${where}`);
-    else if (!/\bscroller\b/.test(obj)) problems.push(`no scroller: ${where}`);
+    if (end === null) problems.push(`not an inline config object: ${where}`);
+    else if (!/\bscroller\b/.test(code.slice(at, end))) problems.push(`no scroller: ${where}`);
   }
   return problems;
 }
@@ -74,6 +68,7 @@ describe('the guard rules', () => {
     ).toEqual([]);
     expect(scrollerProblems('ScrollTrigger.create({ snap: { snapTo: "labels" } }); const scroller = 1;')).toHaveLength(1);
     expect(scrollerProblems("gsap.to(a, { scrollTrigger: '.box' })")).toHaveLength(1);
+    expect(scrollerProblems("ScrollTrigger.create({ id: n.replace(/['}]/, ''), scroller })")).toEqual([]);
   });
 
   it('reads code, not comments', () => {

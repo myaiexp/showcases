@@ -6,29 +6,27 @@ import { motionValue, scopeMotion } from 'motion';
 import { describe, expect, it } from 'vitest';
 import { createLive, type Controls } from '../packages/motion/shared/live.ts';
 import { exampleSources } from './example-sources.ts';
-import { stringEnd, stripComments } from './source-text.ts';
+import { blankLiterals, stripComments } from './source-text.ts';
 
-/** The text between the `(` at `open` and its matching `)`, strings skipped; null if unclosed. */
-export function callArgs(code: string, open: number): string | null {
+/** Index of the `)` that closes the `(` at `open` in `blank` (blankLiterals output); null if unclosed. */
+function closingParen(blank: string, open: number): number | null {
   let depth = 0;
-  let i = open;
-  while (i < code.length) {
-    const c = code[i]!;
-    if (c === "'" || c === '"' || c === '`') {
-      i = stringEnd(code, i);
-      continue;
-    }
-    if (c === '(') depth++;
-    else if (c === ')' && --depth === 0) return code.slice(open + 1, i);
-    i++;
+  for (let i = open; i < blank.length; i++) {
+    if (blank[i] === '(') depth++;
+    else if (blank[i] === ')' && --depth === 0) return i;
   }
   return null;
 }
 
-/** Each bare call of `name` (not a method, not part of a longer identifier) as [index, args]. */
-function calls(code: string, name: string): [number, string | null][] {
-  const re = new RegExp(`(?<![\\w$.])${name}\\s*\\(`, 'g');
-  return [...code.matchAll(re)].map((m) => [m.index, callArgs(code, m.index + m[0].length - 1)]);
+/** Finds each bare call of a name (not a method, not part of a longer identifier) as [index, args]. */
+function callFinder(code: string): (name: string) => [number, string | null][] {
+  const blank = blankLiterals(code);
+  return (name) =>
+    [...code.matchAll(new RegExp(`(?<![\\w$.])${name}\\s*\\(`, 'g'))].map((m) => {
+      const open = m.index + m[0].length - 1;
+      const close = closingParen(blank, open);
+      return [m.index, close === null ? null : code.slice(open + 1, close)];
+    });
 }
 
 const BANNED_IMPORTS = ['animate', 'animateLayout', 'animateView', 'delay'];
@@ -36,6 +34,7 @@ const BANNED_IMPORTS = ['animate', 'animateLayout', 'animateView', 'delay'];
 /** Every rule of the design doc's guard that `code` (comments stripped) breaks. */
 export function guardProblems(code: string): string[] {
   const problems: string[] = [];
+  const calls = callFinder(code);
   for (const m of code.matchAll(/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*['"]motion['"]/g)) {
     const names = m[1]!.split(',').map((n) => n.trim().split(/\s+as\s+/)[0]!.replace(/^type\s+/, ''));
     for (const n of names) if (BANNED_IMPORTS.includes(n)) problems.push(`'${n}' imported from motion: use live.slot(key)`);
@@ -43,19 +42,19 @@ export function guardProblems(code: string): string[] {
   if (/import\s*\*\s*as\s+\w+\s+from\s*['"]motion['"]/.test(code) && !/import\s+type\s*\*/.test(code)) {
     problems.push("namespace import of 'motion': import gestures by name, animate through live");
   }
-  if (calls(code, 'delay').length) problems.push('delay(): use live.after / live.every');
+  if (calls('delay').length) problems.push('delay(): use live.after / live.every');
   if (/\b(?:loopGesture|gesture)\b[^;]*from\s*['"][^'"]*shared\/pointer/.test(code)) {
     problems.push('scripted pointer gestures: a card calls the piece actions instead');
   }
   if (/\bmatchMedia\b/.test(code)) problems.push('matchMedia reads the window');
-  for (const [at, args] of calls(code, 'scroll')) {
+  for (const [at, args] of calls('scroll')) {
     if (args === null || !/\bcontainer\b/.test(args)) problems.push(`scroll() without container at ${at}`);
   }
-  for (const [at, args] of calls(code, 'resize')) {
+  for (const [at, args] of calls('resize')) {
     if (args !== null && /^\s*(?:\(|function\b|async\b)/.test(args)) problems.push(`window-level resize() at ${at}`);
   }
   const loops = ['read', 'update', 'render', 'preRender', 'postRender']
-    .flatMap((n) => calls(code, `frame\\.${n}`).concat(calls(code, n)))
+    .flatMap((n) => calls(`frame\\.${n}`).concat(calls(n)))
     .filter(([, args]) => args !== null && /,\s*true\s*$/.test(args)).length;
   const cancels = code.match(/\bcancelFrame\(/g)?.length ?? 0;
   if (loops > cancels) problems.push(`frame loops ×${loops} but cancelFrame ×${cancels}`);
@@ -92,6 +91,7 @@ describe('the guard rules', () => {
     expect(bad('frame.update(f, true)')).toBe(1);
     expect(bad('frame.update(f, true); cancelFrame(f)')).toBe(0);
     expect(bad('frame.render(() => draw(a, b))')).toBe(0);
+    expect(bad("frame.update(() => f(s.replace(/['(]/, '')), true)")).toBe(1);
   });
   it('stays offline, keeps keys on the root, reads code not comments', () => {
     expect(bad("window.addEventListener('keydown', f)")).toBe(1);
