@@ -1,5 +1,6 @@
 // NVImage.loadFromBase64: turn a base64 string holding a NIfTI file into an image and add it
 import { Niivue, NVImage, SHOW_RENDER } from '@niivue/niivue';
+import { toBase64 } from '@/assets/data-url.ts';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { ballBytes } from './ball.ts';
@@ -16,9 +17,7 @@ const mount: Mount = async (el, ctx) => {
   await nv.attachToCanvas(stage.canvas);
 
   // A base64 string, as it would arrive from JSON or a data attribute.
-  let binary = '';
-  for (const byte of ballBytes()) binary += String.fromCharCode(byte);
-  const base64 = btoa(binary);
+  const base64 = toBase64(ballBytes());
 
   const image = await NVImage.loadFromBase64({ base64, name: 'ball.nii', colormap: 'plasma' });
   nv.addVolume(image);

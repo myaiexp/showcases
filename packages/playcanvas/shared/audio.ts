@@ -1,28 +1,8 @@
 // Synthesised sounds as in-memory WAV blobs, loaded as audio assets offline
 import * as pc from 'playcanvas';
+import { wavBlob } from '@/assets/wav.ts';
 
 const RATE = 22050;
-
-/** Mono 16-bit PCM WAV from samples in -1..1. */
-function encodeWav(samples: Float32Array): Blob {
-  const buf = new ArrayBuffer(44 + samples.length * 2);
-  const v = new DataView(buf);
-  const str = (o: number, s: string): void => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-  str(0, 'RIFF');
-  v.setUint32(4, 36 + samples.length * 2, true);
-  str(8, 'WAVEfmt ');
-  v.setUint32(16, 16, true);
-  v.setUint16(20, 1, true);
-  v.setUint16(22, 1, true);
-  v.setUint32(24, RATE, true);
-  v.setUint32(28, RATE * 2, true);
-  v.setUint16(32, 2, true);
-  v.setUint16(34, 16, true);
-  str(36, 'data');
-  v.setUint32(40, samples.length * 2, true);
-  samples.forEach((s, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 32767, true));
-  return new Blob([buf], { type: 'audio/wav' });
-}
 
 /** One soft note: a sine with a short attack and a decay. */
 export function note(freq: number, seconds: number, volume = 0.5): Float32Array {
@@ -54,7 +34,7 @@ export interface SoundAssets {
 
 /** Loads samples as an 'audio' asset on the app. Resolves once the engine decoded it. */
 export function loadAudio(app: pc.AppBase, name: string, samples: Float32Array, owner: SoundAssets): Promise<pc.Asset> {
-  const url = URL.createObjectURL(encodeWav(samples));
+  const url = URL.createObjectURL(wavBlob([samples], RATE));
   owner.urls.push(url);
   const asset = new pc.Asset(name, 'audio', { url });
   return new Promise((resolve, reject) => {

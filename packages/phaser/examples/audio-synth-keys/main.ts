@@ -2,7 +2,7 @@
 import * as Phaser from 'phaser';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
-import { pluckWav } from './wav.ts';
+import { pluckWav } from '../../shared/pluck-wav.ts';
 
 const SEMITONES = [0, 2, 4, 5, 7, 9, 11, 12];
 const NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'];

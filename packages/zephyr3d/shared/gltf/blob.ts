@@ -1,6 +1,6 @@
 // A green blob with four morph targets and a looping pulse clip
-import { Glb, type PrimitiveDef } from './glb.ts';
-import { finish, sphere, smoothNormals } from './geo.ts';
+import { Glb, type PrimitiveDef } from '@/assets/gltf/glb.ts';
+import { finish, sphere, smoothNormals } from '@/assets/gltf/geo.ts';
 import { smoothstep } from './rig.ts';
 
 const R = 0.5;

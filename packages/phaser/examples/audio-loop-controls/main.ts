@@ -2,7 +2,7 @@
 import * as Phaser from 'phaser';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
-import { ARP, loopWav } from './wav.ts';
+import { ARP, loopWav } from '../../shared/pluck-wav.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Press Play, then move the sliders. Sound starts after the first click on the page.' });

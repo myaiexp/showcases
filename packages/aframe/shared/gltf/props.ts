@@ -1,6 +1,6 @@
 // Static PBR props: a toy duck, a tree and a lantern
-import { Glb, type MaterialDef, type Vec3 } from './glb.ts';
-import { box, ellipsoid, type Geo, lathe, merge, sampleProfile, staticPrim } from './geo.ts';
+import { Glb, type MaterialDef, type Vec3 } from '@/assets/gltf/glb.ts';
+import { box, ellipsoid, type Geo, lathe, merge, sampleProfile, staticPrim } from '@/assets/gltf/geo.ts';
 
 /** A cylinder along Y with hard edges, closed at both ends. */
 function cylinder(y0: number, y1: number, r: number, c: [number, number] = [0, 0], seg = 16): Geo {

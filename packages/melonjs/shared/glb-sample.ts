@@ -1,4 +1,6 @@
 // A tiny binary glTF (GLB) written in code: two coloured cubes, one spinning (sample data)
+import { dataUrl } from '@/assets/data-url.ts';
+import { packGlb, padding } from '@/assets/gltf/pack.ts';
 
 /** Which parts the file holds. */
 export interface GlbOptions {
@@ -32,19 +34,17 @@ function cube(): { positions: number[]; normals: number[]; indices: number[] } {
   return { positions, normals, indices };
 }
 
-/** Builds the GLB bytes: a JSON chunk and a BIN chunk, each padded to 4 bytes. */
-export function buildGlb({ animated = false }: GlbOptions = {}): Uint8Array {
+function buildGlb({ animated = false }: GlbOptions = {}): Uint8Array {
   const { positions, normals, indices } = cube();
   const times = [0, 1, 2, 3];
   // Rotation about Y at 0, 120, 240 and 360 degrees as quaternions (x, y, z, w).
   const rotations = [0, 0, 0, 1, 0, 0.866, 0, 0.5, 0, 0.866, 0, -0.5, 0, 0, 0, -1];
   const parts = [new Float32Array(positions), new Float32Array(normals), new Uint16Array(indices), new Float32Array(times), new Float32Array(rotations)];
-  const pad = (n: number) => (n + 3) & ~3;
   const offsets: number[] = [];
   let total = 0;
   for (const p of parts) {
     offsets.push(total);
-    total += pad(p.byteLength);
+    total += p.byteLength + padding(p.byteLength);
   }
   const bin = new Uint8Array(total);
   parts.forEach((p, i) => bin.set(new Uint8Array(p.buffer), offsets[i]));
@@ -75,7 +75,6 @@ export function buildGlb({ animated = false }: GlbOptions = {}): Uint8Array {
     ],
     accessors,
     bufferViews: views,
-    buffers: [{ byteLength: bin.byteLength }],
   };
   if (animated) {
     json.animations = [
@@ -86,29 +85,10 @@ export function buildGlb({ animated = false }: GlbOptions = {}): Uint8Array {
       },
     ];
   }
-  const jsonBytes = new TextEncoder().encode(JSON.stringify(json));
-  const jsonPadded = new Uint8Array(pad(jsonBytes.length)).fill(0x20);
-  jsonPadded.set(jsonBytes);
-
-  const out = new Uint8Array(12 + 8 + jsonPadded.length + 8 + bin.length);
-  const view = new DataView(out.buffer);
-  view.setUint32(0, 0x46546c67, true); // "glTF"
-  view.setUint32(4, 2, true);
-  view.setUint32(8, out.length, true);
-  view.setUint32(12, jsonPadded.length, true);
-  view.setUint32(16, 0x4e4f534a, true); // "JSON"
-  out.set(jsonPadded, 20);
-  const at = 20 + jsonPadded.length;
-  view.setUint32(at, bin.length, true);
-  view.setUint32(at + 4, 0x004e4942, true); // "BIN"
-  out.set(bin, at + 8);
-  return out;
+  return packGlb(json, bin);
 }
 
 /** The GLB as a data: URI, the form a loader descriptor takes in place of a file. */
 export function glbDataUri(options?: GlbOptions): string {
-  const bytes = buildGlb(options);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return `data:model/gltf-binary;base64,${btoa(bin)}`;
+  return dataUrl(buildGlb(options), 'model/gltf-binary');
 }

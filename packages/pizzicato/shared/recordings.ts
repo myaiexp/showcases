@@ -1,4 +1,5 @@
 // Stand-in recordings rendered in code, as WAV blob URLs that file sounds can load
+import { wavBlob } from '@/assets/wav.ts';
 import { recipe, type RecordingName } from './recipes.ts';
 
 /**
@@ -13,34 +14,6 @@ export type { RecordingName } from './recipes.ts';
 const RATE = 32000;
 const cache = new Map<RecordingName, Promise<{ url: string; samples: Float32Array; seconds: number }>>();
 
-function wav(channels: Float32Array[], rate: number): Blob {
-  const frames = channels[0]!.length;
-  const n = channels.length;
-  const data = new DataView(new ArrayBuffer(44 + frames * n * 2));
-  const text = (at: number, s: string): void => [...s].forEach((c, i) => data.setUint8(at + i, c.charCodeAt(0)));
-  text(0, 'RIFF');
-  data.setUint32(4, 36 + frames * n * 2, true);
-  text(8, 'WAVEfmt ');
-  data.setUint32(16, 16, true);
-  data.setUint16(20, 1, true);
-  data.setUint16(22, n, true);
-  data.setUint32(24, rate, true);
-  data.setUint32(28, rate * n * 2, true);
-  data.setUint16(32, n * 2, true);
-  data.setUint16(34, 16, true);
-  text(36, 'data');
-  data.setUint32(40, frames * n * 2, true);
-  let at = 44;
-  for (let i = 0; i < frames; i++) {
-    for (const ch of channels) {
-      const v = Math.max(-1, Math.min(1, ch[i]!));
-      data.setInt16(at, v < 0 ? v * 0x8000 : v * 0x7fff, true);
-      at += 2;
-    }
-  }
-  return new Blob([data.buffer], { type: 'audio/wav' });
-}
-
 function load(name: RecordingName): Promise<{ url: string; samples: Float32Array; seconds: number }> {
   let job = cache.get(name);
   if (!job) {
@@ -54,7 +27,7 @@ function load(name: RecordingName): Promise<{ url: string; samples: Float32Array
       let peak = 0.001;
       for (const ch of channels) for (const s of ch) peak = Math.max(peak, Math.abs(s));
       for (const ch of channels) for (let i = 0; i < ch.length; i++) ch[i]! *= 0.8 / peak;
-      return { url: URL.createObjectURL(wav(channels, RATE)), samples: channels[0]!.slice(), seconds: r.seconds };
+      return { url: URL.createObjectURL(wavBlob(channels, RATE)), samples: channels[0]!.slice(), seconds: r.seconds };
     })();
     cache.set(name, job);
   }

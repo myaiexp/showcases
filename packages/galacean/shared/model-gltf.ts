@@ -1,4 +1,5 @@
 // Generated .glb files for the model chapter: scenes, variants, lights, more
+import { dataUrl } from '@/assets/data-url.ts';
 import { GltfBuilder, quat } from './gltf-builder.ts';
 import { box, sphere } from './gltf-models.ts';
 
@@ -203,8 +204,6 @@ export function gltfJsonText(glb: ArrayBuffer): string {
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(glb, 20, jsonLength))) as { buffers: { byteLength: number; uri?: string }[] };
   const binLength = dv.getUint32(20 + jsonLength, true);
   const bin = new Uint8Array(glb, 28 + jsonLength, binLength);
-  let text = '';
-  for (let i = 0; i < bin.length; i += 0x8000) text += String.fromCharCode(...bin.subarray(i, i + 0x8000));
-  json.buffers[0]!.uri = `data:application/octet-stream;base64,${btoa(text)}`;
+  json.buffers[0]!.uri = dataUrl(bin, 'application/octet-stream');
   return JSON.stringify(json);
 }

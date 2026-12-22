@@ -1,5 +1,5 @@
 // Joint hierarchies and keyframe clips sampled from pose functions
-import { type AnimationDef, type ChannelDef, type Glb, translationIbm, type Vec3, type Vec4 } from './glb.ts';
+import { type AnimationDef, type ChannelDef, type Glb, translationIbm, type Vec3, type Vec4 } from '@/assets/gltf/glb.ts';
 
 /** A joint at rest: only a position, no rotation. `parent` is an index into the list, or -1. */
 export interface JointDef {

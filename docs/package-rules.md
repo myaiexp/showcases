@@ -23,6 +23,7 @@ caxi with SwiftShader**).
   iframe that re-imports its module; `setup(AFRAME)` registers, `scene` is the docs' markup, `run(stage)`
   drives it. The iframe's CDN root is a pretend host serving fonts made in code (`fonts.ts`); any other
   remote URL throws (`test/aframe-offline.test.ts`, `test/aframe-fonts.test.ts`).
+  `test/aframe-gltf.test.ts` checks the glTF props built in code.
 - **AG Charts** (`ag-charts`, `ag-charts-community` 14, Community only: no Enterprise page, block or
   `ag-charts-enterprise` import): build on `shared/stage.ts` (`createStage`), which holds no chart options.
   Each example writes `stage.own(AgCharts.create({ ...stage.options, … }))` and spreads `stage.options` into

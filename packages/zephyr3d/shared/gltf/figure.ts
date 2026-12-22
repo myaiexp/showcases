@@ -1,5 +1,5 @@
 // A skinned low-poly humanoid with a Mixamo-named rig, facing +Z, feet at y = 0
-import { Glb, type MaterialDef, type PrimitiveDef, type Vec3 } from './glb.ts';
+import { Glb, type MaterialDef, type PrimitiveDef, type Vec3 } from '@/assets/gltf/glb.ts';
 import {
   blendByY,
   box,
@@ -11,7 +11,7 @@ import {
   rigid,
   sampleProfile,
   skinned,
-} from './geo.ts';
+} from '@/assets/gltf/geo.ts';
 import { addRig, type JointDef } from './rig.ts';
 import { figureClips } from './figure-clips.ts';
 

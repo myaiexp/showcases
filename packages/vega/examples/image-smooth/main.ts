@@ -1,5 +1,6 @@
 // smooth false scales individual pixels of a tiny image instead of blending them
 import type { Spec } from 'vega';
+import { dataUrl } from '@/assets/data-url.ts';
 import type { Mount } from '@/types.ts';
 import { cycle } from '../../shared/cards.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -27,9 +28,7 @@ function pixels(): string {
       bytes[o + 2] = ring ? 245 : 230 - x * 10; // red
     }
   }
-  let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return 'data:image/bmp;base64,' + btoa(bin);
+  return dataUrl(bytes, 'image/bmp');
 }
 
 const mount: Mount = async (el, ctx) => {

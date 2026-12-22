@@ -1,13 +1,14 @@
 // Height, Normalize and maxPeak: barHeight, normalize and maxPeak on a quiet clip, against the same clip untouched
 import WaveSurfer from 'wavesurfer.js';
+import { wavBlob } from '@/assets/wav.ts';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
-import { encodeWav, RATE, samplePcm } from '../../shared/samples.ts';
+import { RATE, samplePcm } from '../../shared/samples.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The clip peaks at a quarter of full scale. maxPeak only matters while normalize is on.' });
   // The shared sample is normalised to 0.9; scale a copy down to make a quiet recording.
-  const quiet = stage.url(encodeWav(samplePcm('beat').map((ch) => ch.map((v) => v * 0.25)), RATE));
+  const quiet = stage.url(wavBlob(samplePcm('beat').map((ch) => ch.map((v) => v * 0.25)), RATE));
   const base = { url: quiet, height: stage.px(60), waveColor: '#8aa0c8', progressColor: '#e07a5f', barWidth: 3, barGap: 1 };
 
   const plain = stage.own(WaveSurfer.create({ ...base, container: stage.pane({ label: 'as is' }) }));

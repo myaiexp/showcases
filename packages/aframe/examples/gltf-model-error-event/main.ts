@@ -1,16 +1,10 @@
 // model-loaded and model-error from gltf-model
+import { toBase64 } from '@/assets/data-url.ts';
 import { q } from '../../shared/comp-dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { toyGlb } from '../../shared/gltf/props.ts';
 import { logger } from '../../shared/comp-log.ts';
-
-function toBase64(buffer: ArrayBuffer): string {
-  const bytes = new Uint8Array(buffer);
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(s);
-}
 
 export default aframeExample(import.meta.url, {
   scene: () => `

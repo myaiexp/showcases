@@ -3,6 +3,9 @@
 // `wav('pad', 6)` returns a mono 22.05 kHz 16-bit WAV as a data: URL, ready for `files`
 // (`'assets/bed.wav': wav('pad', 6)`). The sounds are deterministic sums of sines.
 
+import { dataUrl } from '@/assets/data-url.ts';
+import { wavBytes } from '@/assets/wav.ts';
+
 export type Sound =
   /** A slow A-minor-seventh chord with a swell. */
   | 'pad'
@@ -41,27 +44,6 @@ function sample(kind: Sound, t: number, len: number): number {
 
 /** A WAV of `seconds`, as a data: URL. */
 export function wav(kind: Sound, seconds: number): string {
-  const n = Math.round(seconds * RATE);
-  const bytes = new Uint8Array(44 + n * 2);
-  const dv = new DataView(bytes.buffer);
-  const text = (at: number, s: string): void => [...s].forEach((c, i) => dv.setUint8(at + i, c.charCodeAt(0)));
-  text(0, 'RIFF');
-  dv.setUint32(4, 36 + n * 2, true);
-  text(8, 'WAVEfmt ');
-  dv.setUint32(16, 16, true);
-  dv.setUint16(20, 1, true);
-  dv.setUint16(22, 1, true);
-  dv.setUint32(24, RATE, true);
-  dv.setUint32(28, RATE * 2, true);
-  dv.setUint16(32, 2, true);
-  dv.setUint16(34, 16, true);
-  text(36, 'data');
-  dv.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) {
-    const v = Math.max(-1, Math.min(1, sample(kind, i / RATE, seconds)));
-    dv.setInt16(44 + i * 2, Math.round(v * 32767), true);
-  }
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return `data:audio/wav;base64,${btoa(bin)}`;
+  const samples = Float32Array.from({ length: Math.round(seconds * RATE) }, (_, i) => sample(kind, i / RATE, seconds));
+  return dataUrl(wavBytes([samples], RATE), 'audio/wav');
 }

@@ -1,4 +1,6 @@
 // Sample cell values for column renderers: image, audio, JSON, links
+import { dataUrl } from '@/assets/data-url.ts';
+import { wavBytes } from '@/assets/wav.ts';
 import type { Columns } from './db.ts';
 import { TOPICS } from './data.ts';
 
@@ -27,28 +29,11 @@ export function pngDataUrl(i: number): string {
 export function wavDataUrl(freq: number): string {
   const rate = 8000;
   const n = Math.floor(rate * 0.4);
-  const buf = new ArrayBuffer(44 + n * 2);
-  const v = new DataView(buf);
-  const str = (o: number, s: string): void => [...s].forEach((ch, k) => v.setUint8(o + k, ch.charCodeAt(0)));
-  str(0, 'RIFF');
-  v.setUint32(4, 36 + n * 2, true);
-  str(8, 'WAVEfmt ');
-  v.setUint32(16, 16, true);
-  v.setUint16(20, 1, true);
-  v.setUint16(22, 1, true);
-  v.setUint32(24, rate, true);
-  v.setUint32(28, rate * 2, true);
-  v.setUint16(32, 2, true);
-  v.setUint16(34, 16, true);
-  str(36, 'data');
-  v.setUint32(40, n * 2, true);
-  for (let k = 0; k < n; k++) {
+  const samples = Float32Array.from({ length: n }, (_, k) => {
     const env = Math.min(1, k / 200, (n - k) / 400);
-    v.setInt16(44 + k * 2, Math.sin((k / rate) * freq * Math.PI * 2) * 9000 * env, true);
-  }
-  let bin = '';
-  for (const b of new Uint8Array(buf)) bin += String.fromCharCode(b);
-  return `data:audio/wav;base64,${btoa(bin)}`;
+    return Math.sin((k / rate) * freq * Math.PI * 2) * (9000 / 32767) * env;
+  });
+  return dataUrl(wavBytes([samples], rate), 'audio/wav');
 }
 
 const TOPIC_NAMES = TOPICS.map((t) => t.name);

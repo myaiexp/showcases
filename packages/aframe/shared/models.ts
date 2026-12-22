@@ -1,6 +1,6 @@
 // Models made in code as blob: URLs: glTF props, a windmill, OBJ + MTL
-import { Glb, type Vec4 } from './gltf/glb.ts';
-import { box, lathe, merge, staticPrim } from './gltf/geo.ts';
+import { Glb, type Vec4 } from '@/assets/gltf/glb.ts';
+import { box, lathe, merge, staticPrim } from '@/assets/gltf/geo.ts';
 import { lanternGlb, toyGlb, treeGlb } from './gltf/props.ts';
 
 /**

@@ -12,6 +12,8 @@ import { docsProblems, trackedFiles } from './vendored-docs.ts';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** What a hand-written header starts with: the GLB magic number, or RIFF as a string or a number. */
+const FORMAT_MAGIC = /0x46546[cC]67|(['"`])RIFF(?:\1|\S{4}WAVE)|0x52494646|0x46464952/;
 const hostOf = (url: string): string => new URL(url).host.replace(/^www\./, '');
 
 describe.each(packageSlugs())('package %s', async (slug) => {
@@ -59,6 +61,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   it('gives each state change its own statement, never two in one comma expression', () => {
     const found = packageSources(slug).flatMap(([file, text]) => packedWrites(file, text).map((line) => `${file}:${line}`));
     expect(found, 'use a block body, one statement per line; return a last call whose promise the caller awaits').toEqual([]);
+  });
+
+  it('leaves GLB and WAV headers to src/assets, so each format has one writer', () => {
+    const writers = packageSources(slug).filter(([, text]) => FORMAT_MAGIC.test(text)).map(([file]) => file);
+    expect(writers, 'use packGlb or Glb (src/assets/gltf/) and wavBytes or wavBlob (src/assets/wav.ts)').toEqual([]);
   });
 
   it.each(pkg.examples.map((e) => [e.slug, e] as const))('example %s', (exSlug, ex) => {

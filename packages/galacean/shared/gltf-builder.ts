@@ -5,6 +5,8 @@
 // generated models need is covered: float/uint accessors, PBR materials, node trees, skins,
 // morph targets and animation channels.
 
+import { packGlb, padding } from '@/assets/gltf/pack.ts';
+
 type Typed = Float32Array | Uint16Array | Uint32Array | Uint8Array;
 type AccessorType = 'SCALAR' | 'VEC2' | 'VEC3' | 'VEC4' | 'MAT4';
 const SIZE: Record<AccessorType, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
@@ -91,7 +93,7 @@ export class GltfBuilder {
   private length = 0;
 
   private view(data: ArrayBufferView, target?: number): number {
-    const pad = (4 - (this.length % 4)) % 4;
+    const pad = padding(this.length);
     if (pad) this.push(new Uint8Array(pad));
     const byteOffset = this.length;
     this.push(new Uint8Array(data.buffer, data.byteOffset, data.byteLength));
@@ -187,29 +189,7 @@ export class GltfBuilder {
     for (const [key, value] of Object.entries(this.json)) {
       if (!Array.isArray(value) || value.length) json[key] = value;
     }
-    json.buffers = [{ byteLength: this.length }];
-    const text = new TextEncoder().encode(JSON.stringify(json));
-    const jsonLength = Math.ceil(text.byteLength / 4) * 4;
-    const binLength = Math.ceil(this.length / 4) * 4;
-    const total = 12 + 8 + jsonLength + 8 + binLength;
-    const out = new Uint8Array(total);
-    const dv = new DataView(out.buffer);
-    dv.setUint32(0, 0x46546c67, true);
-    dv.setUint32(4, 2, true);
-    dv.setUint32(8, total, true);
-    dv.setUint32(12, jsonLength, true);
-    dv.setUint32(16, 0x4e4f534a, true);
-    out.fill(0x20, 20, 20 + jsonLength);
-    out.set(text, 20);
-    let at = 20 + jsonLength;
-    dv.setUint32(at, binLength, true);
-    dv.setUint32(at + 4, 0x004e4942, true);
-    at += 8;
-    for (const chunk of this.chunks) {
-      out.set(chunk, at);
-      at += chunk.byteLength;
-    }
-    return out.buffer;
+    return packGlb(json, this.chunks).buffer;
   }
 
   /** A blob URL of the .glb; revoke it when the example is done with it. */

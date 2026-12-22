@@ -1,5 +1,6 @@
 // Generated assets for loading examples: PNG and JSON blobs, a cube .gltf
 import { type Engine, type Entity, PrimitiveMesh, type Texture2D, UnlitMaterial } from '@galacean/engine';
+import { dataUrl } from '@/assets/data-url.ts';
 import { solid } from './core-kit.ts';
 import { paint } from './textures.ts';
 
@@ -56,12 +57,6 @@ const CUBE_FACES: [number[], number[]][] = [
   [[0, -1, 0], [-1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1]],
 ];
 
-function base64(bytes: Uint8Array): string {
-  let s = '';
-  for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s);
-}
-
 /** A .gltf (JSON with an embedded base64 buffer) of one cube, as a blob URL. Load it with `type: AssetType.GLTF`. */
 export function cubeGltfUrl(color: [number, number, number], half = 0.5): string {
   const positions: number[] = [];
@@ -85,7 +80,7 @@ export function cubeGltfUrl(color: [number, number, number], half = 0.5): string
     nodes: [{ name: 'generated cube', mesh: 0 }],
     meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1 }, indices: 2, material: 0 }] }],
     materials: [{ pbrMetallicRoughness: { baseColorFactor: [...color, 1], metallicFactor: 0.1, roughnessFactor: 0.6 } }],
-    buffers: [{ byteLength: buffer.byteLength, uri: `data:application/octet-stream;base64,${base64(new Uint8Array(buffer))}` }],
+    buffers: [{ byteLength: buffer.byteLength, uri: dataUrl(buffer, 'application/octet-stream') }],
     bufferViews: [
       { buffer: 0, byteOffset: 0, byteLength: positions.length * 4, target: 34962 },
       { buffer: 0, byteOffset: positions.length * 4, byteLength: normals.length * 4, target: 34962 },

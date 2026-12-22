@@ -1,4 +1,5 @@
-// 3D Tiles building blocks: ENU frames, b3dm and pnts containers, a small glb writer
+// 3D Tiles building blocks: ENU frames, b3dm and pnts containers, a glb of boxes
+import { packGlb, padding } from '@/assets/gltf/pack.ts';
 
 const A = 6378137;
 const E2 = 0.00669437999014;
@@ -101,7 +102,7 @@ export function buildGlb(prims: Primitive[]): Uint8Array<ArrayBuffer> {
   let offset = 0;
   const push = (data: Float32Array | Uint16Array, target: number): number => {
     const bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
-    const padded = new Uint8Array(Math.ceil(bytes.length / 4) * 4);
+    const padded = new Uint8Array(bytes.length + padding(bytes.length));
     padded.set(bytes);
     chunks.push(padded);
     bufferViews.push({ buffer: 0, byteOffset: offset, byteLength: bytes.length, target });
@@ -132,26 +133,6 @@ export function buildGlb(prims: Primitive[]): Uint8Array<ArrayBuffer> {
     materials: used.map((p) => ({ pbrMetallicRoughness: { baseColorFactor: [p.color[0] / 255, p.color[1] / 255, p.color[2] / 255, 1], metallicFactor: 0, roughnessFactor: 0.85 } })),
     accessors,
     bufferViews,
-    buffers: [{ byteLength: offset }],
   };
-  let json = JSON.stringify(gltf);
-  while (json.length % 4 !== 0) json += ' ';
-  const jsonBytes = new TextEncoder().encode(json);
-  const total = 12 + 8 + jsonBytes.length + 8 + offset;
-  const glb = new Uint8Array(total);
-  const view = new DataView(glb.buffer);
-  view.setUint32(0, 0x46546c67, true);
-  view.setUint32(4, 2, true);
-  view.setUint32(8, total, true);
-  view.setUint32(12, jsonBytes.length, true);
-  view.setUint32(16, 0x4e4f534a, true);
-  glb.set(jsonBytes, 20);
-  view.setUint32(20 + jsonBytes.length, offset, true);
-  view.setUint32(24 + jsonBytes.length, 0x004e4942, true);
-  let at = 28 + jsonBytes.length;
-  for (const c of chunks) {
-    glb.set(c, at);
-    at += c.length;
-  }
-  return glb;
+  return packGlb(gltf, chunks);
 }

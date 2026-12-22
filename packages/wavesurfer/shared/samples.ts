@@ -4,6 +4,8 @@
 // for it (revoked on cleanup), and `samplePcm(name)` gives the raw channels for examples that
 // compute peaks themselves.
 
+import { wavBlob } from '@/assets/wav.ts';
+
 export type SampleName = 'beat' | 'melody' | 'voice' | 'stereo' | 'sweep' | 'song';
 
 export const RATE = 22050;
@@ -224,39 +226,8 @@ export function samplePcm(name: SampleName): Float32Array[] {
 export function sampleBlob(name: SampleName): Blob {
   let blob = wavCache.get(name);
   if (!blob) {
-    blob = encodeWav(samplePcm(name), RATE);
+    blob = wavBlob(samplePcm(name), RATE);
     wavCache.set(name, blob);
   }
   return blob;
-}
-
-/** Packs float channels into a 16-bit PCM WAV Blob. */
-export function encodeWav(channels: Float32Array[], rate: number): Blob {
-  const n = channels[0]!.length;
-  const ch = channels.length;
-  const bytes = new ArrayBuffer(44 + n * ch * 2);
-  const dv = new DataView(bytes);
-  const text = (at: number, s: string): void => [...s].forEach((c, i) => dv.setUint8(at + i, c.charCodeAt(0)));
-  text(0, 'RIFF');
-  dv.setUint32(4, 36 + n * ch * 2, true);
-  text(8, 'WAVE');
-  text(12, 'fmt ');
-  dv.setUint32(16, 16, true);
-  dv.setUint16(20, 1, true);
-  dv.setUint16(22, ch, true);
-  dv.setUint32(24, rate, true);
-  dv.setUint32(28, rate * ch * 2, true);
-  dv.setUint16(32, ch * 2, true);
-  dv.setUint16(34, 16, true);
-  text(36, 'data');
-  dv.setUint32(40, n * ch * 2, true);
-  let at = 44;
-  for (let i = 0; i < n; i++) {
-    for (let c = 0; c < ch; c++) {
-      const v = Math.max(-1, Math.min(1, channels[c]![i]!));
-      dv.setInt16(at, Math.round(v * 32767), true);
-      at += 2;
-    }
-  }
-  return new Blob([bytes], { type: 'audio/wav' });
 }

@@ -1,4 +1,6 @@
 // A small glTF 2.0 binary (GLB) writer for models generated in code
+import { packGlb, padding } from './pack.ts';
+
 export type Vec3 = [number, number, number];
 export type Vec4 = [number, number, number, number];
 export type AccessorType = 'SCALAR' | 'VEC2' | 'VEC3' | 'VEC4' | 'MAT4';
@@ -106,7 +108,7 @@ export class Glb {
     const count = data.length / size;
     if (!Number.isInteger(count)) throw new Error(`accessor data (${data.length}) is not a multiple of ${size}`);
     const bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
-    const padded = new Uint8Array(Math.ceil(bytes.length / 4) * 4);
+    const padded = new Uint8Array(bytes.length + padding(bytes.length));
     padded.set(bytes);
     const view: Json = { buffer: 0, byteOffset: this.byteLength, byteLength: bytes.length };
     if (target) view.target = target === 'array' ? 34962 : 34963;
@@ -221,11 +223,10 @@ export class Glb {
       return out;
     });
     const gltf: Json = {
-      asset: { version: '2.0', generator: 'showcases zephyr3d gltf writer' },
+      asset: { version: '2.0', generator: 'showcases src/assets/gltf/glb.ts' },
       scene: 0,
       scenes: [{ nodes: roots }],
       nodes,
-      buffers: [{ byteLength: this.byteLength }],
       bufferViews: this.bufferViews,
       accessors: this.accessors,
     };
@@ -234,28 +235,7 @@ export class Glb {
     if (this.skins.length) gltf.skins = this.skins;
     if (this.animations.length) gltf.animations = this.animations;
 
-    const json = new TextEncoder().encode(JSON.stringify(gltf));
-    const jsonLength = Math.ceil(json.length / 4) * 4;
-    const total = 12 + 8 + jsonLength + 8 + this.byteLength;
-    const out = new ArrayBuffer(total);
-    const dv = new DataView(out);
-    const bytes = new Uint8Array(out);
-    dv.setUint32(0, 0x46546c67, true);
-    dv.setUint32(4, 2, true);
-    dv.setUint32(8, total, true);
-    dv.setUint32(12, jsonLength, true);
-    dv.setUint32(16, 0x4e4f534a, true);
-    bytes.set(json, 20);
-    bytes.fill(0x20, 20 + json.length, 20 + jsonLength);
-    const binStart = 20 + jsonLength;
-    dv.setUint32(binStart, this.byteLength, true);
-    dv.setUint32(binStart + 4, 0x004e4942, true);
-    let at = binStart + 8;
-    for (const chunk of this.chunks) {
-      bytes.set(chunk, at);
-      at += chunk.length;
-    }
-    return out;
+    return packGlb(gltf, this.chunks).buffer;
   }
 }
 

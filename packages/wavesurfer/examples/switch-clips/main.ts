@@ -1,8 +1,9 @@
 // Switch Clips: load(url) and loadBlob(blob) swap the audio on one live instance
 import WaveSurfer from 'wavesurfer.js';
+import { wavBlob } from '@/assets/wav.ts';
 import type { Mount } from '@/types.ts';
 import { createStage, SAMPLES, type SampleName } from '../../shared/stage.ts';
-import { encodeWav, RATE } from '../../shared/samples.ts';
+import { RATE } from '../../shared/samples.ts';
 
 const NAMES = Object.keys(SAMPLES) as SampleName[];
 
@@ -13,7 +14,7 @@ function tone(): Blob {
     const t = i / RATE;
     pcm[i] = Math.sin(2 * Math.PI * (660 - 220 * t) * t) * Math.exp(-t * 1.2) * 0.8;
   }
-  return encodeWav([pcm], RATE);
+  return wavBlob([pcm], RATE);
 }
 
 const mount: Mount = (el, ctx) => {

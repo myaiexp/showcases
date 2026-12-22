@@ -1,4 +1,7 @@
 // Packs triangles made in code into a GLB, returned as a data: URL
+import { dataUrl } from '@/assets/data-url.ts';
+import { packGlb, padding } from '@/assets/gltf/pack.ts';
+
 /**
  * The gallery loads no model files: every model is triangles built in ./models.ts and packed
  * here into one GLB (JSON chunk + one binary buffer), then handed to Cesium as a
@@ -57,7 +60,7 @@ export function glbUrl(parts: Part[]): string {
     bufferViews.push({ buffer: 0, byteOffset: length, byteLength: bytes.byteLength, ...(target ? { target } : {}) });
     chunks.push(bytes);
     length += bytes.byteLength;
-    const pad = (4 - (length % 4)) % 4;
+    const pad = padding(length);
     if (pad) {
       chunks.push(new Uint8Array(pad));
       length += pad;
@@ -118,31 +121,8 @@ export function glbUrl(parts: Part[]): string {
     materials,
     accessors,
     bufferViews,
-    buffers: [{ byteLength: length }],
     ...(animations.length ? { animations } : {}),
   };
 
-  let json = new TextEncoder().encode(JSON.stringify(gltf));
-  const jsonPad = (4 - (json.byteLength % 4)) % 4;
-  if (jsonPad) json = new Uint8Array([...json, ...new Array<number>(jsonPad).fill(0x20)]);
-  const total = 12 + 8 + json.byteLength + 8 + length;
-  const out = new Uint8Array(total);
-  const view = new DataView(out.buffer);
-  view.setUint32(0, 0x46546c67, true); // 'glTF'
-  view.setUint32(4, 2, true);
-  view.setUint32(8, total, true);
-  view.setUint32(12, json.byteLength, true);
-  view.setUint32(16, 0x4e4f534a, true); // 'JSON'
-  out.set(json, 20);
-  let at = 20 + json.byteLength;
-  view.setUint32(at, length, true);
-  view.setUint32(at + 4, 0x004e4942, true); // 'BIN\0'
-  at += 8;
-  for (const c of chunks) {
-    out.set(c, at);
-    at += c.byteLength;
-  }
-  let binary = '';
-  for (let i = 0; i < out.length; i += 0x8000) binary += String.fromCharCode(...out.subarray(i, i + 0x8000));
-  return `data:model/gltf-binary;base64,${btoa(binary)}`;
+  return dataUrl(packGlb(gltf, chunks), 'model/gltf-binary');
 }

@@ -1,12 +1,13 @@
 // What is inside a WAV file, and which audio formats this browser can decode
+import { wavBytes } from '@/assets/wav.ts';
 import type { Mount } from '@/types.ts';
 import { panel } from '../../shared/core-ui.ts';
-import { audioWorld, loadClip, melody, RATE, wavBytes } from '../../shared/audio-kit.ts';
+import { audioWorld, loadClip, melody, RATE } from '../../shared/audio-kit.ts';
 
 const mount: Mount = async (el, ctx) => {
   const w = await audioWorld(el, ctx, { hint: 'The loader decodes the file with the browser, so its formats are the browser\'s formats.' });
   const samples = melody([440, 554, 659], 0.3, 1.2);
-  const bytes = wavBytes(samples);
+  const bytes = wavBytes([samples], RATE);
   const loaded = await loadClip(w.stage, samples);
   if (w.stage.engine.destroyed) return w.stage.dispose;
   w.scope(loaded);

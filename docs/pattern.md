@@ -89,7 +89,13 @@ package gets a starter `shared/stage.ts` on them, and an empty `shared/traps.md`
   `@/random.ts`. The integrity test fails a package that pastes its own copy of the generator
   (mulberry32). A page the example loads in an iframe cannot import it and keeps its own.
 
-It uses the same two names for cleanup in every gallery: `own(thing)` destroys or
+Files made in code (examples never download) go through `src/assets/`, which knows no library:
+`wav.ts` (`wavBytes`, `wavBlob`), `data-url.ts` (`dataUrl`, `toBase64`) and `gltf/`, with `Glb`
+(a model builder), `geo.ts` (low-poly shapes and skin weights) and `packGlb` for a package that
+builds its own glTF JSON. A package keeps only what its library needs around them, such as a
+blob: URL it revokes. The integrity test fails a package that writes a GLB or WAV header itself.
+
+A stage uses the same two names for cleanup in every gallery: `own(thing)` destroys or
 disposes that object on cleanup and returns it, and `onDispose(fn)` runs a callback on
 cleanup. Never call a callback registration `own`: builders copy stage idioms between
 galleries.
@@ -195,8 +201,9 @@ The pattern takes only these changes:
    checks the package (slug, category, sections, no "Showcase(s)" section, exactly one of
    `npm`/`install`, docs only from official hosts, vendored files matching their sha256 in
    MANIFEST or, with `redistribute: false`, untracked and gitignored, `lead` slugs that exist,
-   no network use, no comma expression with two or more assignments: write a block body, one
-   statement per line, and `return` a last call whose promise the caller awaits), each example (section, `added` date, each docs ref in MANIFEST,
+   no network use, no hand-written GLB or WAV header, no comma expression with two or more
+   assignments: write a block body, one statement per line, and `return` a last call whose
+   promise the caller awaits), each example (section, `added` date, each docs ref in MANIFEST,
    docs refs on every pure example and showcase, unique titles) and each CSS file (one block
    under the example's `[data-example]`, no `@keyframes`, at most 300 lines, opening with a
    `/* header */` comment), plus comparisons' `sourceUrl` and `ours` slugs.

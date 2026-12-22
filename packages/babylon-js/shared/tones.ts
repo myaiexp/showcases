@@ -3,6 +3,7 @@
 // Each function returns an AudioBuffer, which CreateSoundAsync and CreateSoundBufferAsync
 // accept as their `source` in place of a URL. The samples are computed directly; no
 // AudioContext is needed to build them.
+import { wavBlob as encode } from '@/assets/wav.ts';
 
 const RATE = 44100;
 
@@ -55,21 +56,5 @@ export function groove(bpm = 112): AudioBuffer {
 
 /** Encodes a buffer's first channel as a 16-bit mono WAV file, for APIs that take a URL. */
 export function wavBlob(audio: AudioBuffer): Blob {
-  const samples = audio.getChannelData(0);
-  const bytes = new DataView(new ArrayBuffer(44 + samples.length * 2));
-  const text = (at: number, s: string): void => [...s].forEach((c, i) => bytes.setUint8(at + i, c.charCodeAt(0)));
-  text(0, 'RIFF');
-  bytes.setUint32(4, 36 + samples.length * 2, true);
-  text(8, 'WAVEfmt ');
-  bytes.setUint32(16, 16, true);
-  bytes.setUint16(20, 1, true); // PCM
-  bytes.setUint16(22, 1, true); // mono
-  bytes.setUint32(24, audio.sampleRate, true);
-  bytes.setUint32(28, audio.sampleRate * 2, true);
-  bytes.setUint16(32, 2, true);
-  bytes.setUint16(34, 16, true);
-  text(36, 'data');
-  bytes.setUint32(40, samples.length * 2, true);
-  samples.forEach((v, i) => bytes.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 0x7fff, true));
-  return new Blob([bytes.buffer], { type: 'audio/wav' });
+  return encode([audio.getChannelData(0)], audio.sampleRate);
 }

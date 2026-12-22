@@ -1,5 +1,5 @@
 // The figure's looping clips (idle, walk, run, wave, jump) as pose functions
-import type { AnimationDef, Vec3 } from './glb.ts';
+import type { AnimationDef, Vec3 } from '@/assets/gltf/glb.ts';
 import { clip, curve, type Pose, smoothstep } from './rig.ts';
 
 type Rot = Record<string, Vec3>;

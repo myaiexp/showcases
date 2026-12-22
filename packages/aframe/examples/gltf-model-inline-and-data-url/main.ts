@@ -1,18 +1,12 @@
 // A url() path and a data: URL as the value of gltf-model
+import { toBase64 } from '@/assets/data-url.ts';
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { glb } from '../../shared/models.ts';
 import { toyGlb } from '../../shared/gltf/props.ts';
 import { logger } from '../../shared/comp-log.ts';
 
-/** The glb's bytes as base64, the result of the docs' `base64 -w 0 model.glb`. */
-function toBase64(buffer: ArrayBuffer): string {
-  const bytes = new Uint8Array(buffer);
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(s);
-}
-
+// toBase64 gives the text the docs get from `base64 -w 0 model.glb`.
 export default aframeExample(import.meta.url, {
   scene: () => `
     <a-scene background="color: #10151c">

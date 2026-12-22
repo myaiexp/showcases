@@ -1,4 +1,6 @@
 // Sounds generated in code as WAV blob: URLs, for the sound component and <a-sound>
+import { wavBlob } from '@/assets/wav.ts';
+
 /**
  * The docs play `river.mp3` and `ticklelaugh.mp3`. Examples have no sound files, so each helper
  * here renders a short mono 16-bit WAV in memory and returns a `blob:` URL (made in the calling
@@ -10,29 +12,9 @@
 const RATE = 22050;
 
 /** Renders `render(t)` (t in seconds, return -1..1) for `seconds` and wraps it as a WAV blob: URL. */
-export function wavUrl(seconds: number, render: (t: number, i: number) => number, rate = RATE): string {
-  const n = Math.floor(seconds * rate);
-  const buf = new ArrayBuffer(44 + n * 2);
-  const v = new DataView(buf);
-  const str = (o: number, s: string): void => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-  str(0, 'RIFF');
-  v.setUint32(4, 36 + n * 2, true);
-  str(8, 'WAVE');
-  str(12, 'fmt ');
-  v.setUint32(16, 16, true);
-  v.setUint16(20, 1, true);
-  v.setUint16(22, 1, true);
-  v.setUint32(24, rate, true);
-  v.setUint32(28, rate * 2, true);
-  v.setUint16(32, 2, true);
-  v.setUint16(34, 16, true);
-  str(36, 'data');
-  v.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) {
-    const s = Math.max(-1, Math.min(1, render(i / rate, i)));
-    v.setInt16(44 + i * 2, s * 32767, true);
-  }
-  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+export function wavUrl(seconds: number, render: (t: number) => number, rate = RATE): string {
+  const samples = Float32Array.from({ length: Math.floor(seconds * rate) }, (_, i) => render(i / rate));
+  return URL.createObjectURL(wavBlob([samples], rate));
 }
 
 const TAU = Math.PI * 2;

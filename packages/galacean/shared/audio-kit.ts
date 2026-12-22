@@ -1,34 +1,12 @@
 // Audio kit: WAV files made in code, loaded clips and a waveform scene
 import { AssetType, type AudioClip, AudioSource, type Camera, type Engine, type Entity, Texture2D, UnlitMaterial } from '@galacean/engine';
+import { wavBlob } from '@/assets/wav.ts';
 import type { MountContext } from '@/types.ts';
 import { add, quadMesh } from './gfx-kit.ts';
 import { addCamera, createStage, type Stage, type StageOptions } from './stage.ts';
 import { paint } from './textures.ts';
 
 export const RATE = 22050;
-
-/** 16-bit mono PCM samples (-1..1) as the bytes of a RIFF/WAVE file. */
-export function wavBytes(samples: Float32Array, rate = RATE): Uint8Array {
-  const data = samples.length * 2;
-  const bytes = new Uint8Array(44 + data);
-  const view = new DataView(bytes.buffer);
-  const text = (at: number, s: string): void => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
-  text(0, 'RIFF');
-  view.setUint32(4, 36 + data, true);
-  text(8, 'WAVE');
-  text(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true); // PCM
-  view.setUint16(22, 1, true); // mono
-  view.setUint32(24, rate, true);
-  view.setUint32(28, rate * 2, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  text(36, 'data');
-  view.setUint32(40, data, true);
-  samples.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
-  return bytes;
-}
 
 /** A plucked note: a decaying triangle-ish tone with a soft attack. */
 export function pluck(freq: number, seconds: number, gain = 0.5, rate = RATE): Float32Array {
@@ -64,7 +42,7 @@ export interface Loaded {
 
 /** WAV bytes -> blob URL -> `AssetType.Audio`, the way the docs load audio; the URL is revoked afterwards. */
 export async function loadClip(stage: Stage, samples: Float32Array, rate = RATE): Promise<Loaded> {
-  const url = URL.createObjectURL(new Blob([wavBytes(samples, rate) as BlobPart], { type: 'audio/wav' }));
+  const url = URL.createObjectURL(wavBlob([samples], rate));
   stage.onDispose(() => URL.revokeObjectURL(url));
   const clip = await stage.engine.resourceManager.load<AudioClip>({ url, type: AssetType.Audio });
   return { clip, samples };

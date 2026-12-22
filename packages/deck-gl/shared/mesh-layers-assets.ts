@@ -1,4 +1,6 @@
 // Mesh layers sample assets: a crystal mesh, a canvas texture, a code-built glTF
+import { dataUrl } from '@/assets/data-url.ts';
+import { packGlb } from '@/assets/gltf/pack.ts';
 import type { LngLat } from './data.ts';
 
 /** A vertex attribute the way SimpleMeshLayer reads a mesh object: values plus components. */
@@ -110,17 +112,11 @@ export interface GltfOptions {
   animated?: boolean;
 }
 
-const b64 = (bytes: Uint8Array): string => {
-  let s = '';
-  for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s);
-};
-
 /**
- * A complete glTF 2.0 document built in code: a bipyramid (glTF is y-up) with a PBR
- * material, and optionally a looping rotation animation. The buffer is embedded as base64.
+ * A glTF 2.0 document built in code, without its buffer: a bipyramid (glTF is y-up) with a PBR
+ * material, and optionally a looping rotation animation.
  */
-export function buildGltf(opts: GltfOptions = {}, binary?: { bin?: Uint8Array }): object {
+function crystalGltf(opts: GltfOptions): { gltf: object; bin: Uint8Array } {
   const { color = [0.95, 0.55, 0.2, 1], metallic = 0.6, roughness = 0.35, animated = false } = opts;
   const sides = 6;
   const crystal = crystalMesh(sides, 1.4);
@@ -159,7 +155,6 @@ export function buildGltf(opts: GltfOptions = {}, binary?: { bin?: Uint8Array })
     min[i % 3] = Math.min(min[i % 3]!, positions[i]!);
     max[i % 3] = Math.max(max[i % 3]!, positions[i]!);
   }
-  if (binary) binary.bin = bytes;
   const accessors: object[] = [
     { bufferView: 0, componentType: 5126, count, type: 'VEC3', min, max },
     { bufferView: 1, componentType: 5126, count, type: 'VEC3' },
@@ -170,14 +165,13 @@ export function buildGltf(opts: GltfOptions = {}, binary?: { bin?: Uint8Array })
       { bufferView: 3, componentType: 5126, count: 5, type: 'VEC4' },
     );
   }
-  return {
+  const gltf = {
     asset: { version: '2.0', generator: 'deck.gl showcase' },
     scene: 0,
     scenes: [{ nodes: [0] }],
     nodes: [{ name: 'crystal', mesh: 0 }],
     meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1 }, material: 0, mode: 4 }] }],
     materials: [{ pbrMetallicRoughness: { baseColorFactor: color, metallicFactor: metallic, roughnessFactor: roughness } }],
-    buffers: [binary ? { byteLength: total } : { byteLength: total, uri: `data:application/octet-stream;base64,${b64(bytes)}` }],
     bufferViews: views.map((v) => ({ buffer: 0, ...v })),
     accessors,
     ...(animated
@@ -192,32 +186,17 @@ export function buildGltf(opts: GltfOptions = {}, binary?: { bin?: Uint8Array })
         }
       : {}),
   };
+  return { gltf, bin: bytes };
 }
 
-/** The same glTF as a binary .glb (JSON chunk, then the buffer in a BIN chunk). */
-export function buildGlb(opts?: GltfOptions): Uint8Array {
-  const out: { bin?: Uint8Array } = {};
-  const json = new TextEncoder().encode(JSON.stringify(buildGltf(opts, out)));
-  const bin = out.bin ?? new Uint8Array(0);
-  const pad = (n: number): number => (4 - (n % 4)) % 4;
-  const jsonLen = json.length + pad(json.length);
-  const binLen = bin.length + pad(bin.length);
-  const glb = new Uint8Array(12 + 8 + jsonLen + 8 + binLen);
-  const view = new DataView(glb.buffer);
-  view.setUint32(0, 0x46546c67, true); // 'glTF'
-  view.setUint32(4, 2, true);
-  view.setUint32(8, glb.length, true);
-  view.setUint32(12, jsonLen, true);
-  view.setUint32(16, 0x4e4f534a, true); // 'JSON'
-  glb.fill(0x20, 20, 20 + jsonLen);
-  glb.set(json, 20);
-  view.setUint32(20 + jsonLen, binLen, true);
-  view.setUint32(24 + jsonLen, 0x004e4942, true); // 'BIN\0'
-  glb.set(bin, 28 + jsonLen);
-  return glb;
+/** The complete document as JSON, with its buffer embedded as base64. */
+export function buildGltf(opts: GltfOptions = {}): object {
+  const { gltf, bin } = crystalGltf(opts);
+  return { ...gltf, buffers: [{ byteLength: bin.length, uri: dataUrl(bin, 'application/octet-stream') }] };
 }
 
 /** The glTF as a data: URL of a .glb, which a ScenegraphLayer fetches and parses like any URL. */
-export function gltfDataUrl(opts?: GltfOptions): string {
-  return `data:model/gltf-binary;base64,${b64(buildGlb(opts))}`;
+export function gltfDataUrl(opts: GltfOptions = {}): string {
+  const { gltf, bin } = crystalGltf(opts);
+  return dataUrl(packGlb(gltf, bin), 'model/gltf-binary');
 }

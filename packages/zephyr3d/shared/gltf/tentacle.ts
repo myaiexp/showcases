@@ -1,6 +1,6 @@
 // A skinned tube on eight joints (Bone0..Bone7) with sway and curl clips
-import { Glb, type Vec3 } from './glb.ts';
-import { blendByY, ellipsoid, lathe, mergePrims, rigid, sampleProfile, skinned } from './geo.ts';
+import { Glb, type Vec3 } from '@/assets/gltf/glb.ts';
+import { blendByY, ellipsoid, lathe, mergePrims, rigid, sampleProfile, skinned } from '@/assets/gltf/geo.ts';
 import { addRig, clip, type Pose } from './rig.ts';
 
 const BONES = 8;
