@@ -34,10 +34,12 @@ Purity rule).
   `docs/pages/<host>/<path>.md`. The first line of each file is its source URL. A URL
   ending in `.md`, `.markdown` or `.txt` (a site's raw-markdown copy, or `llms.txt`) is
   stored as served instead: tfish reads it as HTML and drops whatever an HTML snippet in a
-  code fence swallows. Prefer those copies when a site offers them.
+  code fence swallows. Prefer those copies when a site offers them. A page that still
+  fails after one retry fails the run, so take a URL that no longer exists out of the list.
 - **`crawl`**: starts at `start` and follows links under `prefix`, breadth-first, up to
   `max` pages. Links come from each page's raw HTML, because tfish's extracted markdown
-  drops navigation. Content comes from tfish.
+  drops navigation. Content comes from tfish. A dead link (404, 403) is skipped; a
+  temporary failure (429, 5xx), or a page tfish can't read, fails the run.
 - Prefer `git` when the docs are in a repo. It is versioned and exact.
 
 **Official only.** Every URL must be on the host of the package's `homepage`, `docsUrl`
@@ -66,7 +68,8 @@ or if `.gitignore` holds other rules than the script wrote.
 
 The script fetches every source into a staging folder (`packages/<pkg>/.vendor-*`). Once all
 of them have succeeded it replaces everything in `docs/` except `SOURCE.json`, so a failed
-run keeps the previous docs and MANIFEST. MANIFEST stores a sha256 per file, so `git diff
+run keeps the previous docs and MANIFEST. Two different pages whose URLs map to one file
+(`/Foo` and `/Foo.html`) fail the run too. MANIFEST stores a sha256 per file, so `git diff
 MANIFEST.json` shows which pages changed upstream. Never edit a vendored page by hand: the
 integrity test compares each committed page with its sha256 and fails on a difference, and on a
 committed page MANIFEST does not list. After a bump, check that examples

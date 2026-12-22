@@ -66,15 +66,25 @@ export function step(label: string, cmd: string, args: readonly string[], opts: 
   return { label, ok: res.status === 0, seconds };
 }
 
-/** Repo-relative paths changed on this branch since it left master: commits, edits, new files. */
+/**
+ * Repo-relative paths changed on this branch since it left master: commits, edits, new files.
+ * Throws when git cannot list them, because a short list would narrow the check silently.
+ */
 export function changedPaths(root: string): string[] {
-  const git = (...args: string[]): string | null => {
-    const res = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
-    return res.status === 0 ? res.stdout : null;
+  const git = (...args: string[]) => spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  // -z: without it git quotes and escapes a non-ASCII path, which then matches no package.
+  const list = (...args: string[]): string[] => {
+    const res = git(...args);
+    if (res.status !== 0) throw new Error(`git ${args.join(' ')} failed: ${res.error?.message ?? res.stderr.trim()}`);
+    return res.stdout.split('\0').filter(Boolean);
   };
-  const base = ['master', 'origin/master'].map((ref) => git('merge-base', 'HEAD', ref)?.trim()).find(Boolean);
+  const mergeBase = (ref: string): string => {
+    const res = git('merge-base', 'HEAD', ref);
+    return res.status === 0 ? res.stdout.trim() : '';
+  };
+  const base = mergeBase('master') || mergeBase('origin/master');
   if (!base) throw new Error('no master branch to compare with: name the packages, e.g. pnpm check:pkg vizzu');
-  const diff = git('diff', '--name-only', '--no-renames', base) ?? '';
-  const untracked = git('ls-files', '--others', '--exclude-standard') ?? '';
-  return [...new Set(`${diff}\n${untracked}`.split('\n').filter(Boolean))];
+  const changed = list('diff', '-z', '--name-only', '--no-renames', base);
+  const untracked = list('ls-files', '-z', '--others', '--exclude-standard');
+  return [...new Set([...changed, ...untracked])];
 }

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import type { DocsManifest, DocsSourceFile } from '../src/types.ts';
 
 const METADATA = ['SOURCE.json', 'MANIFEST.json', '.gitignore'];
-/** The rules scripts/vendor-docs.ts writes. A negation beyond these would let pages back in. */
+/** The rules scripts/vendor/vendor-package.ts writes. A negation beyond these would let pages back in. */
 const IGNORE_RULES = ['*', ...METADATA.map((file) => `!${file}`)];
 
 /** The files git tracks under `dir`, relative to it. */

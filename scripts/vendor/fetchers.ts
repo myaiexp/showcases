@@ -103,9 +103,14 @@ export const isTextUrl = (url: string): boolean => /\.(md|markdown|txt)$/i.test(
  * Fetches pages as markdown. Text URLs (`.md`, `.txt`) are stored as served: tfish treats
  * them as HTML and loses whatever an HTML snippet in a code fence swallows (a page's whole
  * first half, on fullcalendar.io). A text URL answered with HTML falls back to tfish. The
- * rest go through tfish, 10 per call (its per-call limit).
+ * rest go through tfish, 10 per call (its per-call limit). Pages tfish could not read are
+ * asked for once more, then the call throws naming every one still missing: a page left out
+ * here would be deleted from the vendored docs.
  */
-export async function fetchPages(urls: readonly string[]): Promise<FetchedPage[]> {
+export async function fetchPages(
+  urls: readonly string[],
+  callTfish: (batch: readonly string[]) => string = tfishFetch,
+): Promise<FetchedPage[]> {
   for (const url of urls) if (!/^https?:\/\//.test(url)) throw new Error(`not an http(s) URL: ${url}`);
   const pages: FetchedPage[] = [];
   const viaTfish: string[] = [];
@@ -115,14 +120,38 @@ export async function fetchPages(urls: readonly string[]): Promise<FetchedPage[]
     else viaTfish.push(url);
   }
   if (pages.length) console.log(`  fetched ${pages.length} text pages as served`);
-  for (let i = 0; i < viaTfish.length; i += 10) {
-    const batch = viaTfish.slice(i, i + 10);
-    const env = JSON.parse(tfishFetch(batch)) as TfishEnvelope;
-    for (const err of env.errors ?? []) console.warn(`  ! ${err.url}: ${err.error}`);
-    for (const r of env.results) pages.push({ url: r.url, markdown: r.text });
-    console.log(`  fetched ${Math.min(i + 10, viaTfish.length)}/${viaTfish.length} through tfish`);
+  const first = readThroughTfish(viaTfish, callTfish);
+  pages.push(...first.pages);
+  if (first.failed.size > 0) {
+    console.log(`  retrying ${first.failed.size} failed pages`);
+    const retry = readThroughTfish([...first.failed.keys()], callTfish);
+    pages.push(...retry.pages);
+    if (retry.failed.size > 0) {
+      const list = [...retry.failed].map(([url, error]) => `  ${url}: ${error}`).join('\n');
+      throw new Error(`${retry.failed.size} of ${urls.length} pages could not be fetched:\n${list}`);
+    }
   }
   return pages;
+}
+
+/** Reads `urls` in batches: the pages that came back, and why each of the others did not. */
+function readThroughTfish(
+  urls: readonly string[],
+  callTfish: (batch: readonly string[]) => string,
+): { pages: FetchedPage[]; failed: Map<string, string> } {
+  const pages: FetchedPage[] = [];
+  const failed = new Map<string, string>();
+  for (let i = 0; i < urls.length; i += 10) {
+    const batch = urls.slice(i, i + 10);
+    const env = JSON.parse(callTfish(batch)) as TfishEnvelope;
+    const errors = new Map((env.errors ?? []).map((e) => [e.url, e.error]));
+    const returned = new Set(env.results.map((r) => r.url));
+    for (const r of env.results) pages.push({ url: r.url, markdown: r.text });
+    // Checked against what was asked for, so a page tfish says nothing about counts as failed.
+    for (const url of batch) if (!returned.has(url)) failed.set(url, errors.get(url) ?? 'not in the tfish response');
+    console.log(`  fetched ${Math.min(i + 10, urls.length)}/${urls.length} through tfish`);
+  }
+  return { pages, failed };
 }
 
 /** One text page as served, or null when it fails or turns out to be HTML (then tfish reads it). */
@@ -182,14 +211,20 @@ function tfishFetch(batch: readonly string[]): string {
   }
 }
 
+/** Request timeout, too early, too many requests: the same URL may load on the next run. */
+const TEMPORARY_4XX = new Set([408, 425, 429]);
+
 /**
  * Raw HTML of one official docs page and the URL it resolved to after redirects, used
  * only to discover links for a crawl: tfish returns extracted content with navigation
- * stripped, so it cannot see the links. Null when the page fails to load.
+ * stripped, so it cannot see the links. Null when the site says there is no such public
+ * page (a dead link). A temporary failure throws: skipping it would drop the page and
+ * every page only it links to.
  */
 export async function fetchHtml(url: string): Promise<{ url: string; html: string } | null> {
   const res = await fetch(url, { headers: { 'user-agent': 'showcases-vendor-docs' } });
   if (!res.ok) {
+    if (res.status >= 500 || TEMPORARY_4XX.has(res.status)) throw new Error(`${url}: HTTP ${res.status}`);
     console.warn(`  ! ${url}: HTTP ${res.status}`);
     return null;
   }
