@@ -8,8 +8,15 @@ import type { MountContext } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { at } from '../../shared/dates.ts';
 
-type Mode = 'none' | 'businessHours' | 'group' | 'window';
-const MODES: Mode[] = ['none', 'businessHours', 'group', 'window'];
+/** The eventConstraint value behind each option. */
+const CONSTRAINTS = {
+  none: undefined,
+  businessHours: 'businessHours',
+  group: 'open',
+  window: { startTime: '10:00', endTime: '14:00', daysOfWeek: [1, 2, 3] },
+};
+type Mode = keyof typeof CONSTRAINTS;
+const MODES = Object.keys(CONSTRAINTS) as Mode[];
 
 export default function mount(el: HTMLElement, ctx: MountContext) {
   const stage = createStage(el, ctx, { hint: 'The task is draggable; choose where it may go.' });
@@ -35,14 +42,7 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   calendar.render();
 
   const apply = (mode: Mode) => {
-    const value =
-      mode === 'none'
-        ? undefined
-        : mode === 'businessHours'
-          ? 'businessHours'
-          : mode === 'group'
-            ? 'open'
-            : { startTime: '10:00', endTime: '14:00', daysOfWeek: [1, 2, 3] };
+    const value = CONSTRAINTS[mode];
     calendar.setOption('eventConstraint', value);
     stage.say(`eventConstraint: ${mode === 'none' ? 'unset' : JSON.stringify(value)}`);
   };

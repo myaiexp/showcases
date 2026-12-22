@@ -9,6 +9,9 @@ import { particleCount, type Stage } from './stage.ts';
 
 gsap.registerPlugin(CustomEase, Physics2DPlugin);
 
+/** Where in the word each style's stagger begins. */
+const STAGGER_FROM: Record<StyleId, 'start' | 'center' | 'random' | 'edges'> = { sweep: 'start', bloom: 'center', rain: 'random', shatter: 'edges' };
+
 // PixiPlugin resolves function values per sprite at run time; its typings only list plain values
 const px = (v: object): gsap.TweenVars['pixi'] => v as gsap.TweenVars['pixi'];
 
@@ -86,7 +89,7 @@ export function createMotion(stage: Stage, live: Live, size: () => { w: number; 
     ease: style === 'bloom' ? ease.bloom : style === 'rain' ? ease.rain : ease.sweep,
     stagger: {
       amount: fast ? 0.25 : style === 'bloom' ? 0.8 : style === 'rain' ? 0.9 : 1,
-      from: fast ? 'start' : style === 'bloom' ? 'center' : style === 'rain' ? 'random' : style === 'shatter' ? 'edges' : 'start',
+      from: fast ? 'start' : STAGGER_FROM[style],
       grid,
     },
   });

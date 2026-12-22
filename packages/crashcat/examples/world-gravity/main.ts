@@ -7,6 +7,10 @@ import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { quickWorld } from '../../shared/world.ts';
 
+type Mode = 'turning' | 'down' | 'sideways' | 'up' | 'off';
+/** Gravity in the modes that hold it still. With gravity off, the world ignores the vector. */
+const FIXED: Record<Exclude<Mode, 'turning'>, Vec3> = { down: [0, -9.81, 0], sideways: [9.81, 0, 0], up: [0, 9.81, 0], off: [0, -9.81, 0] };
+
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { camera: [6, 4.5, 8], target: [0, 0, 0], spin: 0, hint: 'Pick a gravity, or let it turn; drag to orbit.' });
   const { world, MOVING, STATIC } = quickWorld();
@@ -40,8 +44,8 @@ const mount: Mount = (el, ctx) => {
   }
 
   const arrow = stage.add(new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 0), 1.6, 0xffe066, 0.4, 0.25));
-  let mode = 'turning';
-  stage.select('Gravity', {
+  let mode: Mode = 'turning';
+  stage.select<Mode>('Gravity', {
     options: [
       { value: 'turning', label: 'turning round' },
       { value: 'down', label: 'down' },
@@ -54,11 +58,7 @@ const mount: Mount = (el, ctx) => {
   });
 
   stage.tick((dt, t) => {
-    const g: Vec3 =
-      mode === 'turning' ? [Math.sin(t * 0.7) * 9.81, -Math.cos(t * 0.7) * 9.81, 0]
-      : mode === 'sideways' ? [9.81, 0, 0]
-      : mode === 'up' ? [0, 9.81, 0]
-      : [0, -9.81, 0];
+    const g: Vec3 = mode === 'turning' ? [Math.sin(t * 0.7) * 9.81, -Math.cos(t * 0.7) * 9.81, 0] : FIXED[mode];
     world.settings.gravity = g;
     world.settings.gravityEnabled = mode !== 'off';
     arrow.visible = mode !== 'off';

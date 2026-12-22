@@ -18,18 +18,21 @@ export const EMOTES: { name: EmoteName; label: string; key: string }[] = [
 const GIGGLES = ['Hee hee!', 'Ha! Stop it!', 'That tickles!', 'Hehehe!'];
 let giggleAt = 0;
 
+const MOVES: Record<EmoteName, (kit: Kit) => gsap.core.Timeline> = {
+  wave,
+  jump,
+  dance,
+  sleep,
+  think,
+  tickle: (kit) => tickle(kit, GIGGLES[giggleAt++ % GIGGLES.length] ?? 'Hee hee!'),
+};
+
 /**
  * The master timeline for one emote: ease to neutral, play the move, ease to neutral again. Built in an
  * input handler or a preview callback (no context active), so the caller tracks it with live.
  */
 export function buildEmote(name: EmoteName, kit: Kit): gsap.core.Timeline {
-  const move =
-    name === 'wave' ? wave(kit)
-    : name === 'jump' ? jump(kit)
-    : name === 'dance' ? dance(kit)
-    : name === 'sleep' ? sleep(kit)
-    : name === 'think' ? think(kit)
-    : tickle(kit, GIGGLES[giggleAt++ % GIGGLES.length] ?? 'Hee hee!');
+  const move = MOVES[name](kit);
   // A tickle answers a tap at once, so its lead-in is shorter than the others'
   const lead = name === 'tickle' ? 0.12 : 0.35;
   return gsap.timeline().add(toNeutral(kit, lead)).add(move).add(toNeutral(kit, 0.45));

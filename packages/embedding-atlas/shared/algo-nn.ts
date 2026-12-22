@@ -101,11 +101,11 @@ export function recallBoard(stage: Stage, title: string): Board {
  * Runs `measure` for each label in turn, filling the board. Cards repeat the sweep forever;
  * the full view runs it once and again on `rerun()`.
  */
-export function sweep(
+export function sweep<T extends string>(
   stage: Stage,
   board: Board,
-  labels: readonly string[],
-  measure: (label: string) => Promise<{ value: number; note: string }>,
+  labels: readonly T[],
+  measure: (label: T) => Promise<{ value: number; note: string }>,
 ): () => void {
   let token = 0;
   const run = async (): Promise<void> => {

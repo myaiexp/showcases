@@ -7,6 +7,12 @@ import { pushRolledTorus } from './torus.ts';
 
 const AXES = ['gsplatNormal', 'gsplatXAxis', 'gsplatYAxis', 'gsplatZAxis'] as const;
 type Axis = (typeof AXES)[number];
+const DIRECTIONS = {
+  gsplatNormal: dyno.gsplatNormal, // whichever local axis is thinnest
+  gsplatXAxis: dyno.gsplatXAxis,
+  gsplatYAxis: dyno.gsplatYAxis,
+  gsplatZAxis: dyno.gsplatZAxis,
+} satisfies Record<Axis, unknown>;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { position: [0, 1, 2.8], orbit: 0.2 });
@@ -20,14 +26,7 @@ const mount: Mount = (el, ctx) => {
     dyno.dynoBlock({ gsplat: dyno.Gsplat }, { gsplat: dyno.Gsplat }, ({ gsplat }) => {
       if (!gsplat) throw new Error('no gsplat');
       // Each helper returns a unit vec3 in the splat's object space.
-      const dir =
-        axis === 'gsplatNormal'
-          ? dyno.gsplatNormal(gsplat) // whichever local axis is thinnest
-          : axis === 'gsplatXAxis'
-            ? dyno.gsplatXAxis(gsplat)
-            : axis === 'gsplatYAxis'
-              ? dyno.gsplatYAxis(gsplat)
-              : dyno.gsplatZAxis(gsplat);
+      const dir = DIRECTIONS[axis](gsplat);
       // An axis and its opposite describe the same splat, so abs() folds the sign away.
       const signed = absolute ? dyno.abs(dir) : dyno.add(dyno.mul(dir, dyno.dynoConst('float', 0.5)), dyno.dynoConst('float', 0.5));
       return { gsplat: dyno.combineGsplat({ gsplat, rgb: signed }) };

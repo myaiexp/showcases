@@ -7,6 +7,12 @@ import { mountPlot } from '../../shared/plot.ts';
 
 const ORDERS = ['input order', 'sort: weight', 'sort + reverse', 'sort: {channel: x}'] as const;
 type Order = (typeof ORDERS)[number];
+const SORTS = {
+  'input order': {},
+  'sort: weight': { sort: 'weight (lb)' },
+  'sort + reverse': { sort: 'weight (lb)', reverse: true },
+  'sort: {channel: x}': { sort: { channel: 'x' } },
+} satisfies Record<Order, object>;
 
 const mount: Mount = async (el, ctx) => {
   const cars = await csv('cars.csv');
@@ -14,14 +20,7 @@ const mount: Mount = async (el, ctx) => {
     initial: { order: 'sort: weight' },
     render: ({ order }, { width, height, preview }) => {
       const base = { x: 'weight (lb)', title: 'name', fill: 'currentColor', r: preview ? 2 : undefined };
-      const options =
-        order === 'input order'
-          ? base
-          : order === 'sort: weight'
-            ? { ...base, sort: 'weight (lb)' }
-            : order === 'sort + reverse'
-              ? { ...base, sort: 'weight (lb)', reverse: true }
-              : { ...base, sort: { channel: 'x' } };
+      const options = { ...base, ...SORTS[order] };
       return Plot.plot({ width, height: height ?? 180, marks: [Plot.dotX(cars, Plot.dodgeY(options))] });
     },
     step: ({ order }) => ({ order: ORDERS[(ORDERS.indexOf(order) + 1) % ORDERS.length] ?? 'input order' }),

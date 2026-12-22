@@ -78,15 +78,14 @@ export function addBody(app: pc.AppBase, o: BodyOptions = {}): pc.Entity {
   const e = new pc.Entity(o.name ?? shape, app);
   e.addComponent('render', { type: shape, material: material(o.colour ?? PALETTE[0]), castShadows: o.castShadows ?? true });
   const k = dims[0];
-  const collision: Record<string, unknown> =
-    shape === 'box'
-      ? { type: 'box', halfExtents: new pc.Vec3(dims[0] / 2, dims[1] / 2, dims[2] / 2) }
-      : shape === 'sphere'
-        ? { type: 'sphere', radius: k / 2 }
-        : shape === 'capsule'
-          ? { type: 'capsule', radius: k * 0.5, height: k * 2 }
-          : { type: shape, radius: k * 0.5, height: k };
-  e.addComponent('collision', collision);
+  const sizes: Record<ShapeKind, Record<string, unknown>> = {
+    box: { halfExtents: new pc.Vec3(dims[0] / 2, dims[1] / 2, dims[2] / 2) },
+    sphere: { radius: k / 2 },
+    capsule: { radius: k * 0.5, height: k * 2 },
+    cylinder: { radius: k * 0.5, height: k },
+    cone: { radius: k * 0.5, height: k },
+  };
+  e.addComponent('collision', { type: shape, ...sizes[shape] });
   e.addComponent('rigidbody', { type: o.type ?? 'dynamic', ...o.body });
   e.setLocalScale(...(shape === 'box' ? dims : ([k, k, k] as [number, number, number])));
   if (o.rotation) e.setEulerAngles(...o.rotation);

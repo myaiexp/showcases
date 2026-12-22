@@ -3,6 +3,16 @@ import * as Phaser from 'phaser';
 import type { Arena } from './arena.ts';
 import { Bolt, Enemy, Pickup, arcade } from './entities.ts';
 import type { Mover, View } from './types.ts';
+import type { Kind } from './waves.ts';
+
+/** How hard the autopilot steers away from each kind. */
+const DANGER: Record<Kind, number> = { drifter: 1, splitter: 1.2, dasher: 1.2, turret: 0.6 };
+
+function dangerOf(e: Enemy): number {
+  if (e.kind === 'dasher' && e.charging) return 2.4;
+  if (e.kind === 'drifter' && e.mini) return 0.8;
+  return DANGER[e.kind];
+}
 
 /** Fills the autopilot's preallocated view from the live pools. */
 export function fillView(v: View, movers: Mover[], player: Phaser.Physics.Arcade.Image, arena: Arena): View {
@@ -21,7 +31,7 @@ export function fillView(v: View, movers: Mover[], player: Phaser.Physics.Arcade
     m.vx = eb.velocity.x;
     m.vy = eb.velocity.y;
     m.foe = true;
-    m.w = e.kind === 'dasher' ? (e.charging ? 2.4 : 1.2) : e.kind === 'splitter' ? 1.2 : e.kind === 'turret' ? 0.6 : e.mini ? 0.8 : 1;
+    m.w = dangerOf(e);
   }
   for (const b of arena.ebolts.getChildren() as Bolt[]) {
     if (!b.active) continue;

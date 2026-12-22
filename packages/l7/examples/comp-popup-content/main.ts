@@ -31,14 +31,13 @@ const mount: Mount = async (el, ctx) => {
     strong.textContent = 'Paris';
     const em = document.createElement('i');
     em.textContent = '11 million, as a DOM element';
-    const opts =
-      mode === 'title + html string'
-        ? { title: 'Popup Title', html: 'Popup <b>Content</b> as an HTML string' }
-        : mode === 'title + html element'
-          ? { title: strong, html: em }
-          : mode === 'text'
-            ? { text: 'Just text: markup like <b>this</b> is shown literally' }
-            : { html: [strong, document.createElement('br'), em] };
+    const contents = {
+      'title + html string': { title: 'Popup Title', html: 'Popup <b>Content</b> as an HTML string' },
+      'title + html element': { title: strong, html: em },
+      text: { text: 'Just text: markup like <b>this</b> is shown literally' },
+      'html array': { html: [strong, document.createElement('br'), em] },
+    } satisfies Record<Mode, object>;
+    const opts = contents[mode];
     popup = addPopup(stage, scene, new Popup({ lngLat: paris, closeOnClick: false, maxWidth: ctx.preview ? '150px' : '240px', ...opts }));
     const out = stage.readout();
     if (out) out.textContent = `new Popup({ lngLat, ${Object.keys(opts).join(', ')} }) -> ${mode}`;

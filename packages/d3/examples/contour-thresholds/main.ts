@@ -5,8 +5,19 @@ import { select } from '../../shared/controls.ts';
 import { volcano } from '../../shared/data.ts';
 import { createStage } from '../../shared/stage.ts';
 
-const modes = ['count 5', 'ticks array', 'thresholdSturges', 'thresholdScott', 'thresholdFreedmanDiaconis', 'every 5 m'] as const;
-type Mode = (typeof modes)[number];
+type Thresholds = number | number[] | d3.ThresholdCountGenerator<number>;
+/** What each mode hands to contours.thresholds(), for heights from lo to hi. */
+const MODES = {
+  'count 5': () => 5,
+  'ticks array': (lo, hi) => d3.ticks(lo, hi, 12),
+  thresholdSturges: () => d3.thresholdSturges,
+  // The contour layout calls a threshold function with the values only: Scott and Freedman-Diaconis also want min and max.
+  thresholdScott: (lo, hi) => (v) => d3.thresholdScott(v, lo, hi),
+  thresholdFreedmanDiaconis: (lo, hi) => (v) => d3.thresholdFreedmanDiaconis(v, lo, hi),
+  'every 5 m': (_lo, hi) => d3.range(95, hi, 5),
+} satisfies Record<string, (lo: number, hi: number) => Thresholds>;
+type Mode = keyof typeof MODES;
+const modes = Object.keys(MODES) as Mode[];
 
 const mount: Mount = (el, ctx) =>
   createStage(
@@ -24,19 +35,14 @@ const mount: Mount = (el, ctx) =>
       const g = svg.append('g').attr('fill', 'none').attr('stroke-linejoin', 'round');
       const label = svg.append('text').attr('x', 8).attr('y', 17).attr('fill', '#fff').attr('font-size', stage.preview ? 10 : 13).attr('font-family', 'ui-monospace, monospace');
 
-      // The contour layout calls a threshold function with the values only: Scott and Freedman-Diaconis also want min and max.
-      const scott = (v: ArrayLike<number>): number => d3.thresholdScott(v, d3.min(Array.from(v))!, d3.max(Array.from(v))!);
-      const freedman = (v: ArrayLike<number>): number => d3.thresholdFreedmanDiaconis(v, d3.min(Array.from(v))!, d3.max(Array.from(v))!);
-
       function draw(mode: Mode): void {
-        const t: number | number[] | d3.ThresholdCountGenerator<number> =
-          mode === 'count 5' ? 5 : mode === 'ticks array' ? d3.ticks(lo, hi, 12) : mode === 'every 5 m' ? d3.range(95, hi, 5) : mode === 'thresholdSturges' ? d3.thresholdSturges : mode === 'thresholdScott' ? scott : freedman;
+        const t: Thresholds = MODES[mode](lo, hi);
         const data = d3.contours().size([gw, gh]).thresholds(t as number)(values);
         label.text(stage.preview ? `${mode} → ${data.length} levels` : `thresholds(${mode}) → ${data.length} levels`);
         g.selectAll<SVGPathElement, d3.ContourMultiPolygon>('path').data(data, (d) => d.value).join('path').attr('d', path).attr('stroke', (d) => color(d.value)).attr('stroke-width', 1.2);
       }
-      draw(modes[0]);
-      if (stage.bar) select(stage.bar, 'thresholds', modes, modes[0], draw);
+      draw('count 5');
+      if (stage.bar) select(stage.bar, 'thresholds', modes, 'count 5', draw);
       else stage.every(1400, (i) => draw(modes[i % modes.length]!));
     },
     { height: 460 },

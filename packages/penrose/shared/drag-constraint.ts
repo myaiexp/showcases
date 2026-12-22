@@ -8,13 +8,16 @@ type Node =
   | { k: 'num'; v: number }
   | { k: 'var'; name: 'x' | 'y' }
   | { k: 'neg'; a: Node }
-  | { k: 'bin'; op: string; a: Node; b: Node }
+  | { k: 'bin'; fn: (a: number, b: number) => number; a: Node; b: Node }
   | { k: 'call'; fn: (...args: number[]) => number; args: Node[] };
 
 const FUNCTIONS: Readonly<Record<string, (...args: number[]) => number>> = {
   abs: Math.abs, min: Math.min, max: Math.max, sqrt: Math.sqrt, hypot: Math.hypot,
   sin: Math.sin, cos: Math.cos, tan: Math.tan, atan2: Math.atan2, floor: Math.floor,
   ceil: Math.ceil, round: Math.round, sign: Math.sign, pow: Math.pow, exp: Math.exp, log: Math.log,
+};
+const OPERATORS: Readonly<Record<string, (a: number, b: number) => number>> = {
+  '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b, '%': (a, b) => a % b,
 };
 const CONSTANTS: Readonly<Record<string, number>> = { PI: Math.PI, E: Math.E };
 
@@ -64,12 +67,12 @@ export function parseDragConstraint(body: string): (x: number, y: number) => [nu
   };
   const product = (): Node => {
     let a = primary();
-    while (peek() === '*' || peek() === '/' || peek() === '%') a = { k: 'bin', op: take(), a, b: primary() };
+    while (peek() === '*' || peek() === '/' || peek() === '%') a = { k: 'bin', fn: OPERATORS[take()]!, a, b: primary() };
     return a;
   };
   const sum = (): Node => {
     let a = product();
-    while (peek() === '+' || peek() === '-') a = { k: 'bin', op: take(), a, b: product() };
+    while (peek() === '+' || peek() === '-') a = { k: 'bin', fn: OPERATORS[take()]!, a, b: product() };
     return a;
   };
 
@@ -92,10 +95,8 @@ export function parseDragConstraint(body: string): (x: number, y: number) => [nu
         return -run(n.a, x, y);
       case 'call':
         return n.fn(...n.args.map((a) => run(a, x, y)));
-      case 'bin': {
-        const [a, b] = [run(n.a, x, y), run(n.b, x, y)];
-        return n.op === '+' ? a + b : n.op === '-' ? a - b : n.op === '*' ? a * b : n.op === '/' ? a / b : a % b;
-      }
+      case 'bin':
+        return n.fn(run(n.a, x, y), run(n.b, x, y));
     }
   };
   return (x, y) => [run(ex, x, y), run(ey, x, y)];

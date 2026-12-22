@@ -27,6 +27,15 @@ interface Blade {
   bar: Phaser.GameObjects.Image;
 }
 
+/** The zones drawn with one character each: sand, water and the two chimney mouths. */
+const ZONE_KIND: Record<string, string> = { ',': 'sand', '~': 'water', a: 'a', b: 'b' };
+
+function zoneKind(ch: string): string | null {
+  if (ch in SLOPE_DIR) return 'slope';
+  if (ch in FAN_DIR) return 'fan';
+  return ZONE_KIND[ch] ?? null;
+}
+
 const rectOf = (q: TileRect): { x: number; y: number; w: number; h: number } => ({
   x: (q.c + q.w / 2) * TILE,
   y: (q.r + q.h / 2) * TILE,
@@ -133,12 +142,10 @@ export class Course {
   }
 
   private buildZones(l: Layout): void {
-    const kinds = (ch: string): string | null =>
-      ch === ',' ? 'sand' : ch === '~' ? 'water' : ch in SLOPE_DIR ? 'slope' : ch in FAN_DIR ? 'fan' : ch === 'a' || ch === 'b' ? ch : null;
-    for (const q of mergeRects(l, (ch) => kinds(ch) !== null)) {
+    for (const q of mergeRects(l, (ch) => zoneKind(ch) !== null)) {
       const r = rectOf(q);
       const dir = SLOPE_DIR[q.ch] ?? FAN_DIR[q.ch];
-      this.zone(r.x, r.y, r.w, r.h, this.zones, kinds(q.ch)!, dir);
+      this.zone(r.x, r.y, r.w, r.h, this.zones, zoneKind(q.ch)!, dir);
       if (FAN_DIR[q.ch]) this.addFan({ x: r.x, y: r.y, w: r.w, h: r.h, dir: dir! });
     }
   }

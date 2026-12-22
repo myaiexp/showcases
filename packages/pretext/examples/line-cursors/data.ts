@@ -13,6 +13,8 @@ export const CASES: Case[] = [
   { name: 'pre-wrap text ending in a newline', text: 'first line\nsecond line\n', width: 200, preWrap: true },
 ];
 
+const MARKS: Record<string, string> = { ' ': '·', '\n': '↵', '\t': '⇥' };
+
 export function visible(text: string): string {
-  return Array.from(text, (ch) => (ch === ' ' ? '·' : ch === '\n' ? '↵' : ch === '\t' ? '⇥' : ch)).join('') || '(empty)';
+  return Array.from(text, (ch) => MARKS[ch] ?? ch).join('') || '(empty)';
 }

@@ -8,6 +8,7 @@ import { NETWORK_ALLOWLIST, networkProblems } from './network-allowlist.ts';
 import { networkUses } from './network-use.ts';
 import { packedWrites } from './packed-writes.ts';
 import { sameBranches } from './same-branches.ts';
+import { ternaryTables } from './ternary-tables.ts';
 import { isScopedCss, loadPackage, packageSlugs, sourceUrls } from './tree.ts';
 import { docsProblems, trackedFiles } from './vendored-docs.ts';
 
@@ -94,6 +95,11 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   it('has no ternary whose two branches are the same', () => {
     const found = packageSources(slug).flatMap(([file, text]) => sameBranches(file, text).map((line) => `${file}:${line}`));
     expect(found, 'write the value once, or give the case the value it was meant to have').toEqual([]);
+  });
+
+  it('has no ternary chain that looks a string up in a table', () => {
+    const found = packageSources(slug).flatMap(([file, text]) => ternaryTables(file, text).map((line) => `${file}:${line}`));
+    expect(found, 'use a Record keyed by the type, or a switch where the cases narrow a union').toEqual([]);
   });
 
   it.each(pkg.examples.map((e) => [e.slug, e] as const))('example %s', (exSlug, ex) => {

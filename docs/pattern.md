@@ -227,7 +227,8 @@ The pattern takes only these changes:
    MANIFEST or, with `redistribute: false`, untracked and gitignored, `lead` slugs that exist,
    no network use, no hand-written GLB or WAV header, no comma expression with two or more
    assignments: write a block body, one statement per line, and `return` a last call whose
-   promise the caller awaits; no ternary whose two branches are the same), each example (section,
+   promise the caller awaits; no ternary whose two branches are the same, and no ternary chain that compares one value with
+   three or more strings: use a `Record` keyed by the type, or a `switch` where the cases narrow a union), each example (section,
    `added` date, each docs ref in MANIFEST,
    docs refs on every pure example and showcase, unique titles) and each CSS file (one block
    under the example's `[data-example]`, no `@keyframes`, at most 300 lines, opening with a

@@ -25,7 +25,7 @@ const build = (mode: Mode): ISpec => {
     area: { style: { fill: '#a3e635', fillOpacity: 0.2, stroke: '#a3e635', lineWidth: 1 } },
     label: { position: 'middle' as const, text: 'weekend', style: { fill: '#a3e635' } },
   };
-  const markArea = mode === 'x band' ? [xBand] : mode === 'y band' ? [yBand] : mode === 'both' ? [xBand, yBand] : [box];
+  const areas = { 'x band': [xBand], 'y band': [yBand], both: [xBand, yBand], coordinates: [box] } satisfies Record<Mode, object[]>;
   return {
     type: 'bar',
     data: [{ id: 'bars', values: rows }],
@@ -33,7 +33,7 @@ const build = (mode: Mode): ISpec => {
     yField: 'y',
     bar: { style: { fill: '#94a3b8', fillOpacity: 0.7 } },
     axes: [{ orient: 'left', max: 100 }, { orient: 'bottom' }],
-    markArea,
+    markArea: areas[mode],
   };
 };
 

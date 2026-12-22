@@ -137,14 +137,13 @@ export function bulbHealth(killedAt: number | undefined, now: number): number {
   return hash3(frame, 3, 5) < 1 - age * 0.9 ? 1 - age * 0.5 : 0;
 }
 
+/** The bulb colour of each one-colour set. */
+const SET_RGB: Record<Exclude<ColorSet, 'redwhite'>, Rgb> = { warm: [255, 205, 130], gold: [255, 168, 28], pink: [255, 50, 160] };
+
 /** The colour of a bulb at a brightness: the set's colour scaled down, shading to white above 1. */
 export function bulbColor(set: ColorSet, cell: BulbCell, pitch: number, level: number): Rgb {
   const parity = (Math.floor(cell.subCol / pitch) + cell.subRow) & 1;
-  const base: Rgb =
-    set === 'warm' ? [255, 205, 130]
-    : set === 'gold' ? [255, 168, 28]
-    : set === 'pink' ? [255, 50, 160]
-    : parity ? [255, 238, 222] : [255, 36, 40];
+  const base: Rgb = set === 'redwhite' ? (parity ? [255, 238, 222] : [255, 36, 40]) : SET_RGB[set];
   const dim = Math.max(0, Math.min(level, 1));
   const white = Math.max(0, Math.min((level - 1) / 0.5, 1));
   const k = dim ** 1.2;

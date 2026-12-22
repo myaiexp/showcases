@@ -134,6 +134,15 @@ function wms(url: URL): string {
   return render({ w, h, scale: 1, zoom, project, bounds, style, parts, note: `WMS ${crs}` });
 }
 
+function answer(url: URL): string {
+  const host = url.hostname;
+  if (host === 'down.tiles.example') return NOT_FOUND;
+  if (host === 'tiles.example' || host.endsWith('.tiles.example')) return xyz(url, false);
+  if (host === 'tms.example') return xyz(url, true);
+  if (host === 'wms.example') return wms(url);
+  return NOT_FOUND;
+}
+
 /**
  * Answers one tile request. Hosts: `tiles.example` and any subdomain of it (XYZ),
  * `tms.example` (TMS), `wms.example` (WMS GetMap). `down.tiles.example` is a subdomain that is
@@ -153,17 +162,7 @@ export function serveTile(requestUrl: string): string {
   } catch {
     return NOT_FOUND;
   }
-  const host = url.hostname;
-  const out =
-    host === 'down.tiles.example'
-      ? NOT_FOUND
-      : host === 'tiles.example' || host.endsWith('.tiles.example')
-        ? xyz(url, false)
-        : host === 'tms.example'
-          ? xyz(url, true)
-          : host === 'wms.example'
-            ? wms(url)
-            : NOT_FOUND;
+  const out = answer(url);
   if (out !== NOT_FOUND) {
     cache.set(requestUrl, out);
     if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
