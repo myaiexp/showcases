@@ -18,7 +18,7 @@ function drawStates(g: CanvasRenderingContext2D): void {
     g.fill();
     g.fillStyle = fill;
     g.beginPath();
-    g.roundRect(6, y + (i === 2 ? 10 : 6), 244, i === 2 ? 48 : 48, 12);
+    g.roundRect(6, y + (i === 2 ? 10 : 6), 244, 48, 12);
     g.fill();
     g.fillStyle = 'rgba(255,255,255,0.25)';
     g.fillRect(14, y + (i === 2 ? 14 : 10), 228, 6);

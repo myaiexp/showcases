@@ -1,7 +1,7 @@
 // event-set: declarative setAttribute calls on events, on the entity or another entity
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { registerEventSet } from '../../shared/core-event-set.ts';
+import { registerEventSet } from '../../shared/event-set.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {

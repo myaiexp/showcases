@@ -1,12 +1,9 @@
 // A third argument of true to setAttribute resets every property not passed
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
-
-// The shared Entity type has no clobber overload yet, so type it here.
-type Clobber = { setAttribute(name: string, value: object, clobber: boolean): void };
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -22,14 +19,14 @@ export default aframeExample(import.meta.url, {
     const el = stage.scene.querySelector('#e') as Entity;
     const g = (): string => `height ${el.getAttribute('geometry').height}, radius ${el.getAttribute('geometry').radius}`;
     const reset = (): void => {
-      (el as unknown as Clobber).setAttribute('geometry', { primitive: 'cylinder', height: 2, radius: 0.6 }, true);
+      el.setAttribute('geometry', { primitive: 'cylinder', height: 2, radius: 0.6 }, true);
     };
     const merge = (): void => {
       el.setAttribute('geometry', { radius: 0.3 });
       log(`{radius: 0.3}: ${g()}  (height kept)`);
     };
     const clobber = (): void => {
-      (el as unknown as Clobber).setAttribute('geometry', { primitive: 'cylinder', radius: 0.3 }, true);
+      el.setAttribute('geometry', { primitive: 'cylinder', radius: 0.3 }, true);
       log(`{radius: 0.3}, true: ${g()}  (height back to default)`);
     };
     if (stage.preview) {

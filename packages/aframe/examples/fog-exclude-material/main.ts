@@ -1,5 +1,5 @@
 // material="fog: false" excludes an entity from the scene's fog
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';

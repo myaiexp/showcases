@@ -1,6 +1,6 @@
 // objects picks what is tested; after a class change, refreshObjects() updates the list
 import { sway } from '../../shared/card.ts';
-import { q, qa } from '../../shared/comp-dom.ts';
+import { q, qa } from '../../shared/dom.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

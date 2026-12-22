@@ -1,6 +1,6 @@
 // sound="src: …; on: click": click the box and it plays
 import { aframeExample } from '../../shared/frame.ts';
-import { sounds } from '../../shared/comp-audio.ts';
+import { sounds } from '../../shared/audio.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `

@@ -1,9 +1,9 @@
 // sound on / stopOn / pauseOn: three events decide when the sound plays, stops and pauses
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
-import { sounds } from '../../shared/comp-audio.ts';
+import { createLog } from '../../shared/log.ts';
+import { sounds } from '../../shared/audio.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const zone = q(stage, '#zone');
-    const log = logger(stage, 5);
+    const log = createLog(stage, { max: 5 });
     const send = (name: string) => () => {
       zone.emit(name, null, false);
       log(`emit('${name}')`);

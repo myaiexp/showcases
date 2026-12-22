@@ -1,7 +1,7 @@
 // updateSchema extends the schema when a property changes, as geometry does for primitive
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { board, clobber, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -25,7 +25,7 @@ export default aframeExample(import.meta.url, {
       update() {
         const d = this.data;
         const geometry = d.kind === 'ring' ? { primitive: 'ring', radiusInner: d.inner, radiusOuter: 0.8 } : { primitive: 'cone', segmentsRadial: d.edges, radiusBottom: 0.7 };
-        clobber(this.el, 'geometry', geometry);
+        this.el.setAttribute('geometry', geometry, true);
         this.el.emit('step', `schema keys: ${Object.keys(this.schema).join(', ')}`);
       },
     });

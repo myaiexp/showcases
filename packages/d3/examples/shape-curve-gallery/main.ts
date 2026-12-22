@@ -23,7 +23,7 @@ const mount: Mount = (el, ctx) =>
         ['CatmullRomClosed', d3.curveCatmullRomClosed], ['CatmullRomOpen', d3.curveCatmullRomOpen], ['Linear', d3.curveLinear], ['LinearClosed', d3.curveLinearClosed], ['MonotoneX', d3.curveMonotoneX],
         ['MonotoneY', d3.curveMonotoneY], ['Natural', d3.curveNatural], ['Step', d3.curveStep], ['StepAfter', d3.curveStepAfter], ['StepBefore', d3.curveStepBefore],
       ];
-      const cols = width < 500 ? 5 : 5;
+      const cols = 5;
       const rows = 4;
       const cw = width / cols;
       const ch = height / rows;

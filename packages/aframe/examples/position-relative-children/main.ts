@@ -1,6 +1,6 @@
 // Local and world positions of the docs' parent and two children
-import { fmt } from '../../shared/comp-log.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { fmt } from '../../shared/format.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
 

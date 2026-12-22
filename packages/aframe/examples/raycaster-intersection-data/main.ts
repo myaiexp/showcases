@@ -1,7 +1,7 @@
 // Per-frame intersection data from raycaster.getIntersection(el), shown as a marker and numbers
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { fmt } from '../../shared/comp-log.ts';
+import { fmt } from '../../shared/format.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {

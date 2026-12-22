@@ -1,6 +1,6 @@
 // The AFRAME global: registries, prototypes, registration functions, THREE, utils and version
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

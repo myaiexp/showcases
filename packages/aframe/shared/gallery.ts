@@ -4,7 +4,7 @@ import type { AFrame, Entity } from './types.ts';
 
 /**
  * The guide uses three photos (city, cubes, sechelt) and four community components:
- * event-set (see core-event-set.ts), layout, proxy-event and template. This file paints
+ * event-set (see event-set.ts), layout, proxy-event and template. This file paints
  * stand-in panoramas and thumbnails, and writes small versions of the other three from
  * the guide's prose: `template` stamps a `<script type="text/html">` into an entity with
  * `${name}` filled from `data-name`; `layout` lines its children up; `proxy-event` re-emits

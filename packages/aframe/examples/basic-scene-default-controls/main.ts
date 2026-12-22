@@ -1,4 +1,5 @@
 // The default controls: drag to look and WASD to move, read from the camera entity
+import { fmt } from '../../shared/format.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
 
@@ -18,7 +19,7 @@ export default aframeExample(import.meta.url, {
     stage.every(200, () => {
       const p = cam.object3D.position;
       const r = cam.object3D.rotation;
-      const text = `camera position ${p.x.toFixed(2)} ${p.y.toFixed(2)} ${p.z.toFixed(2)}   rotation ${deg(r.x)} ${deg(r.y)} ${deg(r.z)}`;
+      const text = `camera position ${fmt(p)}   rotation ${deg(r.x)} ${deg(r.y)} ${deg(r.z)}`;
       if (out) out.textContent = text;
     });
     stage.caption('drag the mouse to look, W A S D or the arrow keys to move');

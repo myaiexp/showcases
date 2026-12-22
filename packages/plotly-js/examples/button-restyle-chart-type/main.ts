@@ -33,7 +33,7 @@ const mount: Mount = async (el, ctx) => {
     [{ z, type: 'surface', colorscale: 'Viridis', showscale: !stage.preview }],
     {
       template: stage.template,
-      margin: stage.preview ? { l: 0, r: 0, t: 0, b: 0 } : { l: 0, r: 0, t: 0, b: 0 },
+      margin: { l: 0, r: 0, t: 0, b: 0 },
       updatemenus: stage.preview ? [] : [menu(types, 0.02, 'buttons'), menu(reverse, 0.4, 'dropdown'), menu(lines, 0.55, 'dropdown'), menu(scales, 0.72, 'dropdown')],
       scene: { aspectratio: { x: 1, y: 1, z: 0.7 }, aspectmode: 'manual', camera: { eye: { x: 1.5, y: 1.5, z: 0.9 } } },
     } as unknown as Partial<Layout>,

@@ -1,7 +1,8 @@
 // World and local coordinates: getWorldPosition, getWorldQuaternion, localToWorld and back
+import { fmt } from '../../shared/format.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -28,7 +29,6 @@ export default aframeExample(import.meta.url, {
     const probe = new THREE.Vector3(0, 0, -4); // a point given in world space
     const asLocal = new THREE.Vector3();
     const worldToLocal = new THREE.Matrix4();
-    const f = (v: { x: number; y: number; z: number }): string => `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.z.toFixed(2)}`;
 
     stage.every(100, () => {
       foo.object3D.updateMatrixWorld(true);
@@ -40,11 +40,11 @@ export default aframeExample(import.meta.url, {
       marker.object3D.position.copy(worldPosition);
       log.show(
         [
-          `bar local position:        ${f(bar.object3D.position)}`,
-          `bar.getWorldPosition():    ${f(worldPosition)}   (the red wire ball)`,
+          `bar local position:        ${fmt(bar.object3D.position)}`,
+          `bar.getWorldPosition():    ${fmt(worldPosition)}   (the red wire ball)`,
           `bar.getWorldQuaternion():  y ${worldQuaternion.y.toFixed(2)}, w ${worldQuaternion.w.toFixed(2)}`,
-          `foo.localToWorld(bar local): ${f(foo.object3D.localToWorld(bar.object3D.position.clone()))}`,
-          `world point ${f(probe)} in foo's space: ${f(asLocal)}`,
+          `foo.localToWorld(bar local): ${fmt(foo.object3D.localToWorld(bar.object3D.position.clone()))}`,
+          `world point ${fmt(probe)} in foo's space: ${fmt(asLocal)}`,
         ].join('\n'),
       );
     });

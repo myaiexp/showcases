@@ -1,7 +1,7 @@
 // animationcomplete__<id> chains animations: each finished leg emits the start event of the next
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const walker = q(stage, '#walker');
-    const log = logger(stage, 5);
+    const log = createLog(stage, { max: 5 });
     const next: Record<string, string> = { east: 'up', up: 'west', west: 'down', down: 'east' };
     for (const id of Object.keys(next)) {
       walker.addEventListener(`animationcomplete__${id}`, (e) => {

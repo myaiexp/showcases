@@ -1,7 +1,7 @@
 // A sweeping ray that shows its line and reports what it starts and stops hitting
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -25,7 +25,7 @@ export default aframeExample(import.meta.url, {
       <a-sphere id="ignored" position="1 1.5 -4" radius="0.4" color="#888888"></a-sphere>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 6);
+    const log = createLog(stage, { max: 6 });
     stage.scene.addEventListener('note', (e) => log((e as CustomEvent<string>).detail));
     if (stage.preview) sway(stage, { yaw: 4 });
   },

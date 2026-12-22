@@ -1,6 +1,6 @@
 // width, wrapCount and whiteSpace decide where a long text breaks
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { select, slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

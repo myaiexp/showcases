@@ -1,9 +1,9 @@
 // The sound component's methods and events
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
-import { sounds } from '../../shared/comp-audio.ts';
+import { createLog } from '../../shared/log.ts';
+import { sounds } from '../../shared/audio.ts';
 
 type SoundComponent = { playSound(): void; pauseSound(): void; stopSound(): void };
 
@@ -16,7 +16,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const el = q(stage, '#source');
-    const log = logger(stage, 5);
+    const log = createLog(stage, { max: 5 });
     const sound = (): SoundComponent => el.components.sound as unknown as SoundComponent;
     el.addEventListener('sound-loaded', (e) => log(`sound-loaded ${JSON.stringify(e.detail)}`));
     el.addEventListener('sound-ended', (e) => log(`sound-ended ${JSON.stringify(e.detail)}`));

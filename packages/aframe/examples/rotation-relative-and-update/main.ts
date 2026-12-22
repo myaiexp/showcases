@@ -1,6 +1,6 @@
 // rotation: degrees through the attribute, radians through object3D.rotation, children inherit
-import { fmt } from '../../shared/comp-log.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { fmt } from '../../shared/format.ts';
+import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 

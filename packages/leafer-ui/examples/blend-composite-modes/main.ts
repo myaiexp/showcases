@@ -13,7 +13,7 @@ const mount: Mount = (el, ctx) => {
     'source-over', 'source-in', 'source-out', 'source-atop', 'destination-over',
     'destination-in', 'destination-out', 'destination-atop', 'xor', 'copy',
   ];
-  const grid = cells(stage, modes.length, stage.preview ? 5 : 5, 6, 0);
+  const grid = cells(stage, modes.length, 5, 6, 0);
   const dots = grid.map((c, i) => {
     const s = Math.min(c.w, c.h - (stage.preview ? 10 : 16));
     const group = new Group({ x: c.x + (c.w - s) / 2, y: c.y, blendMode: 'normal' }); // isolates the pair from the stripes

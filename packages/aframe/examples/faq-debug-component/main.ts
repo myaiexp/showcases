@@ -1,7 +1,7 @@
 // The debug component keeps the DOM attributes in sync with component data
 import { aframeExample } from '../../shared/frame.ts';
 import { button, toggle } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

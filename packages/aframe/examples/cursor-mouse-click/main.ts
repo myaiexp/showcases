@@ -1,4 +1,5 @@
 // cursor with rayOrigin: mouse turns mouse clicks on the canvas into click events on entities
+import { fmt } from '../../shared/format.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
 
@@ -13,7 +14,7 @@ export default aframeExample(import.meta.url, {
           lastIndex = (lastIndex + 1) % COLORS.length;
           this.el.setAttribute('material', 'color', COLORS[lastIndex]);
           const p = evt.detail.intersection.point;
-          this.el.sceneEl.emit('clicked-at', `${this.el.id} clicked at ${p.x.toFixed(2)} ${p.y.toFixed(2)} ${p.z.toFixed(2)}`);
+          this.el.sceneEl.emit('clicked-at', `${this.el.id} clicked at ${fmt(p)}`);
         });
       },
     });

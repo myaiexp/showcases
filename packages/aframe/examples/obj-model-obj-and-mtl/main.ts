@@ -2,7 +2,7 @@
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { obj } from '../../shared/models.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -15,7 +15,7 @@ export default aframeExample(import.meta.url, {
                 animation="property: rotation; to: 0 360 0; dur: 8000; easing: linear; loop: true"></a-entity>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 3);
+    const log = createLog(stage, { max: 3 });
     stage.scene.querySelector('#gem')!.addEventListener('model-loaded', () => log('model-loaded: the OBJ and its MTL are in the scene'));
     if (stage.preview) sway(stage, { yaw: 6 });
   },

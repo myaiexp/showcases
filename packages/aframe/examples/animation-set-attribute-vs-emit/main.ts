@@ -1,5 +1,5 @@
 // Re-sending identical animation data through setAttribute is ignored; emitting a startEvent is not
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 

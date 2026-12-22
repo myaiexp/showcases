@@ -1,7 +1,7 @@
 // A box component builds a three.js mesh in init, updates it in update and removes it in remove
 import { aframeExample } from '../../shared/frame.ts';
 import { button, select, slider } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 

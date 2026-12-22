@@ -52,7 +52,7 @@ const mount: Mount = (el, ctx) => {
   let chunk = CHUNK;
   const fit = (): { size: number; chunk: number } => {
     const w = Math.max(120, board.clientWidth - (preview ? 48 : 40)) * 0.93;
-    const h = Math.max(100, board.clientHeight - (preview ? 44 : 44));
+    const h = Math.max(100, board.clientHeight - 44);
     return bestFit(state.line, w, h, preview ? 130 : 200);
   };
   const size = (): void => {

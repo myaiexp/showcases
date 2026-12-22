@@ -1,6 +1,6 @@
 // envMap: #cubemap makes the sphere reflect six labelled faces; roughness blurs them
 import { sway } from '../../shared/card.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { cubeFaces } from '../../shared/images.ts';

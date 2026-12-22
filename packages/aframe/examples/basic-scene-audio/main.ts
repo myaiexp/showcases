@@ -3,14 +3,14 @@ import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import type { Entity } from '../../shared/types.ts';
 
-import { rumbleUrl } from '../../shared/core-audio.ts';
+import { sounds } from '../../shared/audio.ts';
 import * as images from '../../shared/images.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
     <a-scene>
       <a-assets>
-        <audio id="noise" src="${rumbleUrl()}" autoplay preload></audio>
+        <audio id="noise" src="${sounds.rumble()}" autoplay preload></audio>
         <img id="boxTexture" src="${images.bricks()}">
       </a-assets>
       <a-box src="#boxTexture" position="0 2 -5" rotation="0 45 45" scale="2 2 2"></a-box>

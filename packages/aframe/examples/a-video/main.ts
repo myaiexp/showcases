@@ -1,5 +1,5 @@
 // <a-video>: a video texture on a plane sized to the video's aspect ratio
-import { canvasVideo } from '../../shared/comp-video.ts';
+import { canvasVideo } from '../../shared/video.ts';
 import { aframeExample } from '../../shared/frame.ts';
 
 export default aframeExample(import.meta.url, {

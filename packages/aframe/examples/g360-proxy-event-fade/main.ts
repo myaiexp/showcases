@@ -1,8 +1,8 @@
 // proxy-event forwards a link's click to the sky as fade, which animates to black and back
 import { aframeExample } from '../../shared/frame.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { photos, registerProxyEvent } from '../../shared/core-gallery.ts';
+import { photos, registerProxyEvent } from '../../shared/gallery.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {

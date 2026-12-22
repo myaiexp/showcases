@@ -1,9 +1,9 @@
 // material src: #video, with a canvas.captureStream() video standing in for a file
 import { sway } from '../../shared/card.ts';
-import { canvasVideo } from '../../shared/comp-video.ts';
+import { canvasVideo } from '../../shared/video.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { logger } from '../../shared/comp-log.ts';
-import { q } from '../../shared/comp-dom.ts';
+import { createLog } from '../../shared/log.ts';
+import { q } from '../../shared/dom.ts';
 
 export default aframeExample(import.meta.url, {
   setup() {
@@ -17,7 +17,7 @@ export default aframeExample(import.meta.url, {
                 animation="property: rotation; to: 0 360 0; dur: 12000; easing: linear; loop: true"></a-sphere>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage);
+    const log = createLog(stage, { max: 6 });
     q(stage, '#screen').addEventListener('materialvideoloadeddata', () => log('materialvideoloadeddata: video frames reach the texture'));
     if (stage.preview) sway(stage, { yaw: 6 });
   },

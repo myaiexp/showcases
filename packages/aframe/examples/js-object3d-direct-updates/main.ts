@@ -1,7 +1,8 @@
 // Position, rotation, scale and visible can be set on object3D directly; getAttribute still agrees
+import { fmt } from '../../shared/format.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import { board, createLog } from '../../shared/core-log.ts';
+import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -38,7 +39,7 @@ export default aframeExample(import.meta.url, {
       const [text, fn] = steps[i % steps.length]!;
       fn();
       const p = el.getAttribute('position');
-      log(`${text}  ->  getAttribute('position') ${p.x.toFixed(1)} ${p.y.toFixed(1)} ${p.z.toFixed(1)}, visible ${el.getAttribute('visible')}`);
+      log(`${text}  ->  getAttribute('position') ${fmt(p, 1)}, visible ${el.getAttribute('visible')}`);
     };
     if (stage.preview) {
       sway(stage);

@@ -1,7 +1,7 @@
 // cursor raycaster="far: …; interval: …; objects: .clickable" limits what a click reaches
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { logger } from '../../shared/comp-log.ts';
+import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -22,7 +22,7 @@ export default aframeExample(import.meta.url, {
       <a-box id="far-clickable" class="clickable" flash-on-click position="1.8 1.6 -9" scale="2 2 2" color="#4CC3D9"></a-box>
     </a-scene>`,
   run(stage) {
-    const log = logger(stage, 4);
+    const log = createLog(stage, { max: 4 });
     stage.scene.addEventListener('note', (e) => log((e as CustomEvent<string>).detail));
     stage.caption('Click each box: only the near .clickable one answers');
     if (!stage.preview) return;

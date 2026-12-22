@@ -98,9 +98,8 @@ function gust(c: Ctx, level: number): void {
   oval(c, 51, 50, 8, 3, '#4a9d44', 0.5);
   const petals = [4, 6, 8][level]!;
   for (const layer of level === 2 ? [1, 0] : [0]) {
-    const n = layer ? petals : petals;
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + (layer ? Math.PI / n : 0);
+    for (let i = 0; i < petals; i++) {
+      const a = (i / petals) * Math.PI * 2 + (layer ? Math.PI / petals : 0);
       const l = layer ? 17 : 21;
       oval(c, 42 + Math.cos(a) * l * 0.62, 34 + Math.sin(a) * l * 0.62, l * 0.55, 6, layer ? '#d9ecff' : level ? '#b8a8ff' : '#bfe3ff', a);
     }
