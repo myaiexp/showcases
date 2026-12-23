@@ -47,6 +47,17 @@ function blockInspector(win: Window): void {
   );
 }
 
+/**
+ * The message of an error from enterVR() or enterAR() (core/scene/a-scene.js), or null for any other.
+ * A-Frame's own buttons, the 'f' key and its session offers drop the promise, so a dismissed prompt
+ * or a busy headset arrives here as an uncaught error of a scene that is still running.
+ */
+function xrRefusal(err: unknown): string | null {
+  // Not instanceof: the iframe's Error is another class than this page's.
+  const message = (err as { message?: unknown } | null | undefined)?.message;
+  return typeof message === 'string' && /^Failed to enter (?:VR|AR)\b/.test(message) ? message : null;
+}
+
 /** Focus inside a card's iframe would pull focus from the gallery and scroll it. */
 function tameFocus(win: Window, preview: boolean): void {
   const proto = (win as unknown as { HTMLElement: typeof HTMLElement }).HTMLElement.prototype;
@@ -143,6 +154,16 @@ export async function mountFrame(el: HTMLElement, ctx: MountContext, moduleUrl: 
     console.error('aframe example failed', err);
   };
 
+  /** An uncaught error or rejection in the iframe: fatal, unless it only says that XR was refused. */
+  const onUncaught = (e: Event, err: unknown): void => {
+    const refusal = xrRefusal(err);
+    if (refusal === null) return fail(err);
+    e.preventDefault();
+    if (failed || done) return;
+    captionEl.textContent = refusal;
+    console.warn('aframe example: the scene goes on without XR', err);
+  };
+
   try {
     const [, files] = await race(
       Promise.all([new Promise<void>((resolve) => iframe.addEventListener('load', () => resolve(), { once: true })), cdnFonts()]),
@@ -157,8 +178,8 @@ export async function mountFrame(el: HTMLElement, ctx: MountContext, moduleUrl: 
     guardWindow(win, rewrite);
     blockInspector(win);
     tameFocus(win, preview);
-    win.addEventListener('error', (e) => fail(e.error ?? e.message));
-    win.addEventListener('unhandledrejection', (e) => fail(e.reason));
+    win.addEventListener('error', (e) => onUncaught(e, e.error ?? e.message));
+    win.addEventListener('unhandledrejection', (e) => onUncaught(e, e.reason));
 
     const started = new Promise<FrameEntry>((resolve, reject) => {
       win.__aframeHost = { start: resolve };

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-// A-Frame examples read their GLB models as binary: what each <a-asset-item> asks for, and who shares its URL
+// A-Frame examples read their GLB models as binary: what each <a-asset-item> asks for, who shares its URL, and what the cache keeps
+import { Cache } from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Example, FrameEntry } from '../packages/aframe/shared/frame.ts';
 import { exampleSources } from './example-sources.ts';
@@ -60,5 +61,21 @@ describe('A-Frame examples never request a glTF model as text', () => {
       .filter((item) => models.includes(item.getAttribute('src')) && responseType(item) !== 'arraybuffer')
       .map((item) => `#${item.id}`);
     expect(asText, 'give the item response-type="arraybuffer", or a URL of its own').toEqual([]);
+  });
+});
+
+/** The example shows a cache hit, and three keeps no blob: URL in its Cache. */
+describe('assets-file-loader-cache', () => {
+  afterEach(() => {
+    Cache.clear();
+    Cache.enabled = false;
+  });
+
+  it('gives its model a URL that THREE.Cache keeps', async () => {
+    const url = (await markup('assets-file-loader-cache')).querySelector('a-asset-item')!.getAttribute('src')!;
+    const bytes = new ArrayBuffer(4);
+    Cache.enabled = true;
+    Cache.add(`file:${url}`, bytes);
+    expect(Cache.get(`file:${url}`)).toBe(bytes);
   });
 });

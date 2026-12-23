@@ -1,16 +1,18 @@
 // Assets are fetched once: a-assets.fileLoader and THREE.Cache hold the responses
+import { dataUrl } from '@/assets/data-url.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { itemsLoaded, q } from '../../shared/dom.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 
-import { glb } from '../../shared/models.ts';
+import { lanternGlb } from '../../shared/gltf/props.ts';
 
 let url = '';
 
 export default aframeExample(import.meta.url, {
   scene: () => {
-    url = glb.lantern();
+    // A data: URL, because THREE.Cache never keeps a blob: one.
+    url = dataUrl(lanternGlb(), 'model/gltf-binary');
     return `
     <a-scene background="color: #0d1420">
       <a-assets>

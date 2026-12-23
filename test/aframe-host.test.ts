@@ -1,103 +1,17 @@
 // @vitest-environment happy-dom
 // The A-Frame iframe host: the handshake, aborts during mount, teardown, and errors that stop the scene
-import { Window as FrameWindow } from 'happy-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Example, Stage } from '../packages/aframe/shared/frame.ts';
-import { mountFrame } from '../packages/aframe/shared/host.ts';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { OfflineError } from '../packages/aframe/shared/net.ts';
-import type { AFrame, Scene } from '../packages/aframe/shared/types.ts';
+import { mountAll, startMount, useFakeFrames } from './aframe-mount.ts';
 
 vi.mock('../packages/aframe/shared/fonts.ts', () => ({ cdnFonts: () => Promise.resolve(new Map()) }));
 
-const SCENE = '<a-scene><a-box id="box"></a-box></a-scene>';
-const settle = (): Promise<unknown> => vi.advanceTimersByTimeAsync(0);
+useFakeFrames();
 
-/** What the fake A-Frame and its scene were told to do. */
-function fakeEngine() {
-  const setAnimationLoop = vi.fn();
-  const forceContextLoss = vi.fn();
-  const close = vi.fn(() => Promise.resolve());
-  const AFRAME = { THREE: { DefaultLoadingManager: { setURLModifier: vi.fn() } } } as unknown as AFrame;
-  return { AFRAME, setAnimationLoop, forceContextLoss, close };
-}
-
-let frames: FrameWindow[] = [];
 let errors: ReturnType<typeof vi.spyOn>;
-
 beforeEach(() => {
-  vi.useFakeTimers();
   errors = vi.spyOn(console, 'error').mockImplementation(() => {});
-  // happy-dom would try to load the iframe's page. A plain element with a window of its own stands
-  // in for it: another realm's document, as in a browser, that never loads until the test says so.
-  const create = document.createElement.bind(document);
-  vi.spyOn(document, 'createElement').mockImplementation(((tag: string) => {
-    if (tag !== 'iframe') return create(tag);
-    const win = new FrameWindow({ url: 'https://gallery.test/frame.html' });
-    // Its own timers would be real ones; the faked ones let a test step through every() and count leaks.
-    Object.assign(win, { setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval });
-    frames.push(win);
-    return Object.assign(create('div'), { contentWindow: win, contentDocument: win.document });
-  }) as typeof document.createElement);
 });
-
-afterEach(async () => {
-  vi.restoreAllMocks();
-  vi.useRealTimers();
-  document.body.replaceChildren();
-  await Promise.all(frames.splice(0).map((win) => win.happyDOM.close()));
-});
-
-/** Starts a mount and offers each later step of it, so a test can stop at any point. */
-function startMount(example: Partial<Example> = {}, { preview = false, boot }: { preview?: boolean; boot?: () => Promise<AFrame> } = {}) {
-  const el = document.createElement('div');
-  document.body.append(el);
-  const abort = new AbortController();
-  const engine = fakeEngine();
-  const mounted = mountFrame(el, { preview, signal: abort.signal } as Parameters<typeof mountFrame>[1], 'https://gallery.test/main.ts', 300);
-  const settled = vi.fn();
-  mounted.then(settled, settled);
-  const win = frames.at(-1)! as unknown as Window;
-  const steps = {
-    /** The iframe's page has loaded. */
-    async load() {
-      el.querySelector('.afs-view > div')!.dispatchEvent(new Event('load'));
-      await settle();
-    },
-    /** The example's module has run in the iframe and hands itself over. */
-    async handshake() {
-      win.__aframeHost!.start({ example: { scene: SCENE, ...example }, boot: boot ?? (() => Promise.resolve(engine.AFRAME)) });
-      await settle();
-    },
-    /** A-Frame has built the renderer and says the scene is ready. */
-    async sceneLoaded() {
-      const scene = win.document.querySelector('a-scene') as unknown as Scene;
-      const { setAnimationLoop, forceContextLoss, close } = engine;
-      Object.assign(scene, { renderer: { setAnimationLoop, forceContextLoss }, audioListener: { context: { close } } });
-      scene.dispatchEvent(new (win as unknown as { Event: typeof Event }).Event('loaded'));
-      await settle();
-    },
-  };
-  return { el, abort, engine, mounted, settled, win, ...steps };
-}
-
-/** A mount taken all the way, with the stage its run() got. */
-async function mountAll(example: Partial<Example> = {}, opts?: { preview?: boolean }) {
-  let stage!: Stage;
-  const m = startMount(
-    {
-      ...example,
-      run: (s) => {
-        stage = s;
-        return example.run?.(s);
-      },
-    },
-    opts,
-  );
-  await m.load();
-  await m.handshake();
-  await m.sceneLoaded();
-  return { ...m, stage, cleanup: await m.mounted };
-}
 
 describe('mounting', () => {
   it('runs setup before the markup is attached, and run once the scene has loaded', async () => {
@@ -274,5 +188,42 @@ describe('errors after the scene has started', () => {
     win.dispatchEvent(new FrameErrorEvent('error', { error: new Error('second'), message: 'second' }));
     expect(engine.setAnimationLoop.mock.calls).toEqual([[null]]);
     expect([...el.querySelectorAll('.afs-error')].map((box) => box.textContent)).toEqual(['A-Frame stopped: first']);
+  });
+
+  /** An unhandled rejection or uncaught error as the iframe's window reports it; returns the event. */
+  function report(win: Window, type: 'unhandledrejection' | 'error', err: unknown): Event {
+    const event = new (win as unknown as { Event: typeof Event }).Event(type, { cancelable: true });
+    win.dispatchEvent(Object.assign(event, type === 'error' ? { error: err } : { reason: err }));
+    return event;
+  }
+
+  it('an unhandled rejection in the iframe stops the loop', async () => {
+    const { el, engine, win } = await mountAll();
+    report(win, 'unhandledrejection', new Error('no such model'));
+    expect(engine.setAnimationLoop.mock.calls).toEqual([[null]]);
+    expect(el.querySelector('.afs-error')!.textContent).toBe('A-Frame stopped: no such model');
+  });
+
+  // The messages of a-scene.js: enterVR() rejects with the first two and throws the others.
+  it.each([
+    ['unhandledrejection', 'Failed to enter VR mode (`requestSession`)'],
+    ['unhandledrejection', 'Failed to enter AR mode (`requestSession`)'],
+    ['error', 'Failed to enter VR no WebXR'],
+    ['error', 'Failed to enter AR mode, WebXR not supported.'],
+    ['error', 'Failed to enter AR, WebXR immersive-ar mode not supported in your browser or device.'],
+  ] as const)('a refused XR session keeps the scene running and says so (%s: %s)', async (type, message) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const tick = vi.fn();
+    const { el, engine, win } = await mountAll({ run: (stage) => stage.every(100, tick) });
+    const err = new Error(message, { cause: new Error('the user said no') });
+    const event = report(win, type, err);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(engine.setAnimationLoop).not.toHaveBeenCalled();
+    expect(engine.close).not.toHaveBeenCalled();
+    expect(tick).toHaveBeenCalledOnce();
+    expect(el.querySelector('.afs-error')).toBeNull();
+    expect(el.querySelector('.afs-caption')!.textContent).toBe(message);
+    expect(event.defaultPrevented).toBe(true);
+    expect(warn).toHaveBeenCalledWith(expect.any(String), err);
   });
 });

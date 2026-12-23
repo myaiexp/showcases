@@ -70,6 +70,8 @@ Found while building this gallery. Read before building an example; add to it.
 - **Requests for one URL are merged while the first is pending, and all get its response type** (three's
   FileLoader). A text item on a model's URL hands the glTF loader a string, and only `model-error` tells: call
   `glb.toy()` once per item. `test/aframe-assets.test.ts` checks every example for both mistakes.
+- **THREE.Cache never keeps a blob: URL** (`Cache.add` and `Cache.get` return early): use `dataUrl()`
+  (`@/assets/data-url.ts`) where the cache matters.
 - **glTF animations need aframe-extras' animation-mixer** (`gltf-model.md`), which is not installed.
 
 ## Typing
