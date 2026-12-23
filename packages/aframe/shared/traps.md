@@ -75,6 +75,8 @@ Found while building this gallery. Read before building an example; add to it.
   the link component needs `visualAspectEnabled: true` to draw a portal (`<a-link>` sets it).
 - **`laser-controls` draws its ray only after `controllerconnected` with `detail.name`**; pass `model: false`
   so no controller model is fetched.
+- **`sound` reads `poolSize` and `positional` only when `src` changes**: setting them later does nothing. Use
+  `rebuildSound(el, { poolSize: 3 })` (`shared/audio.ts`).
 - **`pool` hands back paused entities**: call `el.play()` before their animations run.
 - **An `<img>` with no src in `<a-assets>` does not delay loading**; an `<audio preload="auto">` with no source
   holds the scene until the assets `timeout`, which is how a loading screen stays up long enough to see.

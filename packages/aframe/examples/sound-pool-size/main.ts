@@ -2,7 +2,7 @@
 import { q } from '../../shared/dom.ts';
 import { button, slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { sounds } from '../../shared/audio.ts';
+import { rebuildSound, sounds } from '../../shared/audio.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -19,7 +19,8 @@ export default aframeExample(import.meta.url, {
     };
     stage.caption(`poolSize: 1 (press play twice quickly)`);
     slider(stage.bar!, 'poolSize', [1, 6, 1], 1, (v) => {
-      bell.setAttribute('sound', 'poolSize', v);
+      // The pool is built when src is set, so a new size needs a new pool.
+      rebuildSound(bell, { poolSize: v });
       stage.caption(`poolSize: ${v}`);
     });
     button(stage.bar!, 'playSound()', play);

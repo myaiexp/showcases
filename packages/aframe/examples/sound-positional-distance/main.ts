@@ -2,7 +2,7 @@
 import { q } from '../../shared/dom.ts';
 import { select, slider, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { sounds } from '../../shared/audio.ts';
+import { rebuildSound, sounds } from '../../shared/audio.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -22,6 +22,7 @@ export default aframeExample(import.meta.url, {
     slider(stage.bar!, 'refDistance', [0.5, 10, 0.5], 1, set('refDistance'));
     slider(stage.bar!, 'rolloffFactor', [0, 5, 0.1], 1, set('rolloffFactor'));
     slider(stage.bar!, 'maxDistance', [2, 30, 1], 30, set('maxDistance'));
-    toggle(stage.bar!, 'positional', true, set('positional'));
+    // positional picks the kind of audio node when the pool is built, so changing it needs a new pool.
+    toggle(stage.bar!, 'positional', true, (v) => rebuildSound(src, { positional: v }));
   },
 });

@@ -48,7 +48,8 @@ export function rewriter(win: Window, files: ReadonlyMap<string, string>): Rewri
 export function guardWindow(win: Window, rewrite: Rewrite): void {
   const realFetch = win.fetch.bind(win);
   win.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
-    const href = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    // Not instanceof: the iframe's URL and Request are other classes than this page's.
+    const href = typeof input === 'object' && 'url' in input ? input.url : String(input);
     let target: string;
     try {
       target = rewrite(href);

@@ -1,5 +1,6 @@
-// Sounds generated in code as WAV blob: URLs, for the sound component and <a-sound>
+// Sounds for the sound component and <a-sound>: WAV blob: URLs made in code, and rebuilding a sound's pool
 import { wavBlob } from '@/assets/wav.ts';
+import type { Entity } from './types.ts';
 
 /**
  * The docs play `river.mp3` and `ticklelaugh.mp3`. Examples have no sound files, so each helper
@@ -58,3 +59,16 @@ export const sounds = {
     });
   },
 };
+
+/**
+ * Changes `poolSize` or `positional` on an entity's sound. A-Frame reads both only while it builds the
+ * pool, which it does when `src` changes (components/sound.js `update`), so setting them alone does
+ * nothing. Clearing `src` and setting it again builds a new pool; sounds still ringing are cut.
+ * Removing and re-adding the component would rebuild it too, but a sound still loading then calls back
+ * into the destroyed component and throws.
+ */
+export function rebuildSound(el: Entity, change: { poolSize?: number; positional?: boolean }): void {
+  const { src } = el.getAttribute('sound') as { src: string };
+  el.setAttribute('sound', { ...change, src: '' });
+  el.setAttribute('sound', 'src', src);
+}
