@@ -3,6 +3,7 @@ import { sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
 import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,10 +16,12 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const el = q(stage, '#lines');
-    stage.caption(`object3DMap: ${Object.keys(el.object3DMap).join(', ')}`);
+    showStatus(
+      stage,
+      `el.getObject3D('line') is a ${el.getObject3D('line')!.type}; el.getObject3D('line__2') is a ${el.getObject3D('line__2')!.type}`,
+      `object3DMap: ${Object.keys(el.object3DMap).join(', ')}`,
+    );
     if (stage.preview) return sway(stage, { yaw: 12 });
-    const out = stage.readout();
-    if (out) out.textContent = `el.getObject3D('line') is a ${el.getObject3D('line')!.type}; el.getObject3D('line__2') is a ${el.getObject3D('line__2')!.type}`;
     toggle(stage.bar!, 'line__2 visible', true, (v) => el.setAttribute('line__2', 'visible', v));
   },
 });

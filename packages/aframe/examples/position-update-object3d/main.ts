@@ -3,6 +3,7 @@ import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -22,9 +23,7 @@ export default aframeExample(import.meta.url, {
     const show = (label: string): void => {
       const live = el.getAttribute('position');
       const text = `${label}\ngetAttribute('position') = ${fmt(live)}   same object as object3D.position: ${live === el.object3D.position}`;
-      stage.caption(label);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text, label);
     };
     steps.forEach(([label, fn]) => stage.bar && button(stage.bar, label, () => (fn(), show(label))));
     if (stage.preview) stage.every(1200, (i) => (steps[(i - 1) % 4]![1](), show(steps[(i - 1) % 4]![0])));

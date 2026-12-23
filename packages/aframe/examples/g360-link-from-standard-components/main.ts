@@ -3,6 +3,7 @@ import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { photos } from '../../shared/gallery.ts';
+import { showStatus } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
 
 const STEPS = [
@@ -33,9 +34,7 @@ export default aframeExample(import.meta.url, {
       else link.removeAttribute('geometry');
       if (i >= 2) link.setAttribute('material', 'shader: flat; src: #cubes-thumb');
       else link.removeAttribute('material');
-      stage.caption(STEPS[i]!);
-      const out = stage.readout();
-      if (out) out.textContent = STEPS.join('\n') + `\n\nshowing step ${i + 1}`;
+      showStatus(stage, STEPS.join('\n') + `\n\nshowing step ${i + 1}`, STEPS[i]!);
     };
     apply(0);
     if (stage.preview) {

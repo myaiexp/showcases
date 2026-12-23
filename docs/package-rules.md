@@ -22,7 +22,8 @@ caxi with SwiftShader**).
 - **A-Frame** (`aframe`): build on `shared/frame.ts` (`aframeExample(import.meta.url, { setup, scene, run })`).
   Custom elements, registries and leaked window listeners are page-wide, so each example runs in its own
   iframe that re-imports its module; `setup(AFRAME)` registers, `scene` is the docs' markup, `run(stage)`
-  drives it. The iframe's CDN root is a pretend host serving fonts made in code (`fonts.ts`); any other
+  drives it. Show a live value with `showStatus` and a history with `createLog` (`shared/log.ts`).
+  The iframe's CDN root is a pretend host serving fonts made in code (`fonts.ts`); any other
   remote URL throws (`test/aframe-offline.test.ts`, `test/aframe-fonts.test.ts`).
   `test/aframe-gltf.test.ts` checks the glTF props built in code.
 - **AG Charts** (`ag-charts`, `ag-charts-community` 14, Community only: no Enterprise page, block or

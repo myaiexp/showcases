@@ -3,6 +3,7 @@ import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -18,9 +19,7 @@ export default aframeExample(import.meta.url, {
     const world = (id: string): string => fmt(q(stage, id).object3D.getWorldPosition(new stage.AFRAME.THREE.Vector3()));
     const report = (): void => {
       const text = `parent local ${fmt(q(stage, '#parent').object3D.position)}\nchild1 local ${fmt(q(stage, '#child1').object3D.position)}  world ${world('#child1')}\nchild2 local ${fmt(q(stage, '#child2').object3D.position)}  world ${world('#child2')}`;
-      stage.caption(`child2 world ${world('#child2')} = parent + (2 1 0)`);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text, `child2 world ${world('#child2')} = parent + (2 1 0)`);
     };
     stage.every(150, report);
     if (stage.preview) sway(stage, { yaw: 8 });

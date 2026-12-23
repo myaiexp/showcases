@@ -2,6 +2,7 @@
 import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -13,9 +14,7 @@ export default aframeExample(import.meta.url, {
     const report = (): void => {
       const hover = stage.scene.canvas.classList.contains('a-mouse-cursor-hover');
       const text = `canvas class a-mouse-cursor-hover (pointer cursor): ${hover ? 'on' : 'off'}   mouseCursorStylesEnabled: ${stage.scene.getAttribute('cursor').mouseCursorStylesEnabled}`;
-      stage.caption(text);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text);
     };
     stage.every(150, report);
     if (stage.bar) toggle(stage.bar, 'mouseCursorStylesEnabled', true, (v) => stage.scene.setAttribute('cursor', 'mouseCursorStylesEnabled', v));

@@ -3,6 +3,7 @@ import { sway } from '../../shared/card.ts';
 import { q, qa } from '../../shared/dom.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -20,9 +21,7 @@ export default aframeExample(import.meta.url, {
       const rc = shooter.components.raycaster as unknown as { intersectedEls: HTMLElement[] };
       const classes = qa(stage, 'a-sphere').map((e) => `${e.id}${e.classList.contains('clickable') ? '*' : ''}`).join(' ');
       const text = `clickable (*): ${classes}   intersected: ${rc.intersectedEls.map((e) => e.id).join(', ') || 'none'}`;
-      stage.caption(text);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text);
     };
     stage.every(200, report);
     if (stage.preview) {

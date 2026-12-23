@@ -2,6 +2,7 @@
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,12 +16,10 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const set = q(stage, '#viaSet');
     const emit = q(stage, '#viaEmit');
-    const out = stage.readout();
     const counts = { setAttribute: 0, emit: 0 };
     const show = (): void => {
       const text = `animationcomplete  via setAttribute: ${counts.setAttribute}   via emit: ${counts.emit}`;
-      stage.caption(text);
-      if (out) out.textContent = text;
+      showStatus(stage, text);
     };
     set.addEventListener('animationcomplete', () => (counts.setAttribute++, show()));
     emit.addEventListener('animationcomplete__slide', () => (counts.emit++, show()));

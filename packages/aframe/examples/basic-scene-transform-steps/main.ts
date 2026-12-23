@@ -2,6 +2,7 @@
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
+import { showStatus } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
 
 const STEPS: { label: string; attrs: Record<string, string> }[] = [
@@ -24,9 +25,7 @@ export default aframeExample(import.meta.url, {
       step = i;
       const { label, attrs } = STEPS[i]!;
       for (const [k, v] of Object.entries(attrs)) box.setAttribute(k, v);
-      stage.caption(label);
-      const out = stage.readout();
-      if (out) out.textContent = label;
+      showStatus(stage, label);
     };
     apply(0);
     if (stage.preview) {

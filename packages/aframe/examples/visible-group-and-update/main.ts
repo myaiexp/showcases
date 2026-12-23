@@ -2,6 +2,7 @@
 import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -17,9 +18,7 @@ export default aframeExample(import.meta.url, {
     const group = q(stage, '#group');
     const show = (via: string): void => {
       const text = `${via}\ngetAttribute('visible') = ${group.getAttribute('visible')}   object3D.visible = ${group.object3D.visible}`;
-      stage.caption(`${via}: visible = ${group.object3D.visible}`);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text, `${via}: visible = ${group.object3D.visible}`);
     };
     const viaAttribute = (): void => (group.setAttribute('visible', !group.object3D.visible), show("setAttribute('visible', …)"));
     const viaThree = (): void => ((group.object3D.visible = !group.object3D.visible), show('object3D.visible = …'));

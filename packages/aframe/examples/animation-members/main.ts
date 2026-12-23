@@ -2,6 +2,7 @@
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -11,12 +12,10 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const ball = q(stage, '#ball');
-    const out = stage.readout();
     stage.every(120, () => {
       const anim = ball.components.animation as unknown as { animation: { progress: number; currentTime: number }; config: Record<string, unknown> };
       const text = `animation.progress = ${anim.animation.progress.toFixed(1)}%   currentTime = ${Math.round(anim.animation.currentTime)} ms`;
-      stage.caption(text);
-      if (out) out.textContent = `${text}\nconfig keys: ${Object.keys(anim.config).join(', ')}\nconfig.duration = ${String(anim.config.duration)}   config.easing = ${String(anim.config.easing)}`;
+      showStatus(stage, `${text}\nconfig keys: ${Object.keys(anim.config).join(', ')}\nconfig.duration = ${String(anim.config.duration)}   config.easing = ${String(anim.config.easing)}`, text);
     });
     if (stage.preview) sway(stage, { yaw: 6 });
   },

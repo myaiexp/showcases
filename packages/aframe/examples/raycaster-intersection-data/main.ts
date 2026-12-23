@@ -2,6 +2,7 @@
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { fmt } from '../../shared/format.ts';
+import { showStatus } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -31,11 +32,9 @@ export default aframeExample(import.meta.url, {
       <a-sphere id="marker" radius="0.08" material="shader: flat; color: #FFC65D" position="0 -5 0"></a-sphere>
     </a-scene>`,
   run(stage) {
-    const out = stage.readout();
     stage.scene.addEventListener('hit', (e) => {
       const line = (e as CustomEvent<string>).detail;
-      stage.caption(line);
-      if (out) out.textContent = line;
+      showStatus(stage, line);
     });
     if (stage.preview) sway(stage, { yaw: 4 });
   },

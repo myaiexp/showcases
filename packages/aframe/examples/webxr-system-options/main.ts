@@ -1,6 +1,7 @@
 // The webxr system's configuration, read back from sceneEl.systems.webxr
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -19,9 +20,7 @@ export default aframeExample(import.meta.url, {
       `overlayElement: ${sys.data.overlayElement ? `<${(sys.data.overlayElement as HTMLElement).tagName.toLowerCase()} id="${(sys.data.overlayElement as HTMLElement).id}">` : 'null'}`,
       `sessionReferenceSpaceType: ${String(sys.sessionReferenceSpaceType)}`,
     ].join('\n');
-    stage.caption('requiredFeatures: hit-test, local-floor   optionalFeatures: dom-overlay, unbounded');
-    const out = stage.readout();
-    if (out) out.textContent = text;
+    showStatus(stage, text, 'requiredFeatures: hit-test, local-floor   optionalFeatures: dom-overlay, unbounded');
     if (stage.preview) sway(stage, { yaw: 8 });
   },
 });

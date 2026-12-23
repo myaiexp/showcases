@@ -3,6 +3,7 @@ import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -21,9 +22,7 @@ export default aframeExample(import.meta.url, {
     const s = inner.object3D.scale;
     const show = (label: string): void => {
       const text = `${label}\ninner getAttribute('scale') = ${fmt(inner.getAttribute('scale'))}   box world scale = ${fmt(q(stage, '#box').object3D.getWorldScale(new stage.AFRAME.THREE.Vector3()))}`;
-      stage.caption(label);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text, label);
     };
     const steps: [string, () => void][] = [
       ['object3D.scale.set(1, 2, 3)', () => s.set(1, 2, 3)],

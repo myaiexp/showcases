@@ -1,6 +1,7 @@
 // Local versus world position of a camera that rides on a moving rig
 import { aframeExample } from '../../shared/frame.ts';
 import { fmt } from '../../shared/format.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -29,11 +30,9 @@ export default aframeExample(import.meta.url, {
       <a-plane rotation="-90 0 0" width="14" height="14" color="#39475a"></a-plane>
     </a-scene>`,
   run(stage) {
-    const out = stage.readout();
     stage.scene.addEventListener('reading', (e) => {
       const line = (e as CustomEvent<string>).detail;
-      stage.caption(line);
-      if (out) out.textContent = line;
+      showStatus(stage, line);
     });
   },
 });
