@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// PreviewHost: settle delay, one mount at a time, mount timeout, delayed unmount, benching, scoped clear
+// PreviewHost: settle delay, one mount at a time, mount timeout, delayed unmount, benching, hidden tabs, scoped clear
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Cleanup, Mount } from '../types.ts';
@@ -187,6 +187,22 @@ describe('PreviewHost', () => {
     view(a.stage, true);
     await frames(70);
     expect(a.mounts).toBe(1);
+  });
+
+  it('does not read the frame gap of a hidden tab as a hang, so no card is benched for it', async () => {
+    const a = card();
+    host.observe(a.stage, 'p/a', a.load);
+    await frames(70); // the governor has judged the page healthy, so a hang would be blamed
+    view(a.stage, true);
+    await frames(20);
+    expect(a.mounts).toBe(1);
+
+    document.dispatchEvent(new Event('visibilitychange'));
+    await wait(30_000); // hidden: the browser draws no frames
+    document.dispatchEvent(new Event('visibilitychange'));
+    await frames(70);
+    expect(a.stage.dataset['preview']).toBeUndefined();
+    expect(a.cleanups).toBe(0);
   });
 
   it('blames no card when the page was already slow before it mounted', async () => {
