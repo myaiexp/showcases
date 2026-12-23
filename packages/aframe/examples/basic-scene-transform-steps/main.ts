@@ -1,4 +1,4 @@
-// The guide's box: at the origin it hides inside the camera, then it is rotated, scaled and moved in front
+// The guide's box: out of view below the camera at the origin, then rotated, scaled and moved in front
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
@@ -6,7 +6,7 @@ import { sway } from '../../shared/card.ts';
 import { showStatus } from '../../shared/log.ts';
 
 const STEPS: { label: string; attrs: Record<string, string> }[] = [
-  { label: '<a-box color="red"> at the origin: the camera is inside it', attrs: { position: '0 0 0', rotation: '0 0 0', scale: '1 1 1' } },
+  { label: '<a-box color="red"> at the origin: below the camera, out of view', attrs: { position: '0 0 0', rotation: '0 0 0', scale: '1 1 1' } },
   { label: 'rotation="0 45 45" scale="2 2 2" (still at the origin)', attrs: { position: '0 0 0', rotation: '0 45 45', scale: '2 2 2' } },
   { label: 'position="0 2 -5": five metres in front, two up', attrs: { position: '0 2 -5', rotation: '0 45 45', scale: '2 2 2' } },
 ];
