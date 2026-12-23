@@ -1,9 +1,9 @@
 // Single-property components read like an attribute; multi-property ones read like inline CSS
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -16,9 +16,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const single = stage.scene.querySelector('#single') as Entity;
-    const multi = stage.scene.querySelector('#multi') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const single = q(stage, '#single');
+    const multi = q(stage, '#multi');
     const show = (): void => {
       const p = single.getAttribute('position');
       const l = multi.getAttribute('light');

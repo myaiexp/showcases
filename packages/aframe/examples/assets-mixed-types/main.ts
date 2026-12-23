@@ -1,7 +1,7 @@
 // The docs' asset example: model files, a mixin, an image and a video texture in one a-assets
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import * as images from '../../shared/images.ts';
 import { obj } from '../../shared/models.ts';
@@ -41,7 +41,7 @@ export default aframeExample(import.meta.url, {
       g.fill();
     });
     void video.play().catch(() => undefined);
-    (stage.scene.querySelector('#tv') as Entity).setAttribute('material', 'src', '#screen');
+    q(stage, '#tv').setAttribute('material', 'src', '#screen');
     stage.caption('img, a-asset-item, a-mixin and video in <a-assets>');
     if (stage.preview) sway(stage);
   },

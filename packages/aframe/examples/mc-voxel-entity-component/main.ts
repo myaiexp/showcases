@@ -1,10 +1,10 @@
 // A voxel is an entity with geometry and material components; shader standard or flat
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import * as images from '../../shared/images.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -17,9 +17,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const prim = stage.scene.querySelector('#prim') as Entity;
-    const ent = stage.scene.querySelector('#ent') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const prim = q(stage, '#prim');
+    const ent = q(stage, '#ent');
     const show = (): void => log.show(`<a-box ... shader="flat">: material.shader ${prim.getAttribute('material').shader}\n<a-entity ... shader: standard>: material.shader ${ent.getAttribute('material').shader}`);
     show();
     stage.caption('flat ignores lights, standard is lit');

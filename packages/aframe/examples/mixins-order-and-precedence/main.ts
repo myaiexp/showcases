@@ -1,8 +1,8 @@
 // The right-most mixin wins a clash, and a property set on the entity beats every mixin
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -20,8 +20,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const els = ['a', 'b', 'c'].map((id) => stage.scene.querySelector('#' + id) as Entity);
+    const log = createLog(stage, { board: '#board', caption: false });
+    const els = ['a', 'b', 'c'].map((id) => q(stage, '#' + id));
     log.show(
       els
         .map((e) => `#${e.id} mixin="${e.getAttribute('mixin')}"${e.getDOMAttribute('material') ? ' material="color: green"' : ''} -> ${e.getAttribute('material').color}`)

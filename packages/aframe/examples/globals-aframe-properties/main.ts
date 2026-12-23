@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const A = stage.AFRAME as unknown as Record<string, unknown> & { version: string };
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const size = (name: string): string => `${Object.keys(A[name] as object).length} registered`;
     const box = document.querySelector('a-box') as Entity;
     const rows: [string, string][] = [

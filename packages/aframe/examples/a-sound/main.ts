@@ -1,6 +1,7 @@
 // <a-sound>: a positional sound circling the listener
 import { sounds } from '../../shared/audio.ts';
 import { button } from '../../shared/controls.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 
 export default aframeExample(import.meta.url, {
@@ -19,7 +20,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const voice = stage.scene.querySelector('#voice')!;
+    const voice = q(stage, '#voice');
     // The sound component's methods; browsers only start audio after a click in the page.
     const sound = (): { playSound(): void; stopSound(): void } => voice.components.sound as never;
     if (stage.bar) {

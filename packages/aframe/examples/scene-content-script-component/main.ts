@@ -25,7 +25,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
+    const log = createLog(stage, { board: '#board', max: 3 });
     log("<a-scene do-something>: its init() turned the box red");
     log(`do-something attached: ${'do-something' in stage.scene.components}`);
     if (stage.preview) sway(stage);

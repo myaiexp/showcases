@@ -1,9 +1,9 @@
 // emit() with no detail triggers an animation's startEvents; with detail it carries data to listeners
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -16,9 +16,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const entity = stage.scene.querySelector('#spinner') as Entity;
-    const other = stage.scene.querySelector('#other') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const entity = q(stage, '#spinner');
+    const other = q(stage, '#other');
 
     entity.addEventListener('collide', (evt) => log(`collide: target is #${evt.detail.target.id}`));
     const rotate = (): void => {

@@ -1,9 +1,9 @@
 // multiple lets one entity hold several instances, told apart by this.id and this.attrName
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -33,9 +33,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 5 });
+    const log = createLog(stage, { board: '#board', max: 5 });
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
-    const e = stage.scene.querySelector('#e') as Entity;
+    const e = q(stage, '#e');
     const keys = (): void => log(`object3DMap: ${Object.keys(e.object3DMap).join(', ')}`);
     stage.every(2000, (i) => {
       e.setAttribute('mark__blue', 'height', 0.6 + (i % 3) * 0.5);

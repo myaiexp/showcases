@@ -1,5 +1,6 @@
 // <a-scene stats>: the metrics panel, with counts that follow what the scene holds
 import { button } from '../../shared/controls.ts';
+import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 
 export default aframeExample(import.meta.url, {
@@ -20,7 +21,7 @@ export default aframeExample(import.meta.url, {
       n++;
     };
     const remove = (): void => {
-      const spheres = stage.scene.querySelectorAll('a-sphere[data-extra]');
+      const spheres = qa(stage, 'a-sphere[data-extra]');
       spheres[spheres.length - 1]?.remove();
     };
     const addTagged = (): void => (add(), stage.scene.lastElementChild!.setAttribute('data-extra', ''));

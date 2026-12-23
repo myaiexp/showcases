@@ -1,8 +1,12 @@
 // What the cursor emits and which states it adds, with the event detail
+import { q, qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { ghost } from '../../shared/ghost.ts';
 import { createLog } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
+
+/** MouseEvent.button, by name; any other button shows its number. */
+const BUTTON_NAMES: Record<number, string> = { 0: 'left', 2: 'right' };
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -14,16 +18,16 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const log = createLog(stage, { max: 7 });
-    const cursor = stage.scene.querySelector('#cursor') as Entity;
+    const cursor = q(stage, '#cursor');
     for (const name of ['mouseenter', 'mouseleave', 'mousedown', 'mouseup', 'click']) {
       cursor.addEventListener(name, (evt) => {
         const d = evt.detail as { intersectedEl?: Entity; mouseEvent?: MouseEvent; intersection?: { point: { x: number; y: number; z: number } } };
-        const button = d.mouseEvent ? ` button ${d.mouseEvent.button === 2 ? 'right' : d.mouseEvent.button === 0 ? 'left' : d.mouseEvent.button}` : '';
+        const button = d.mouseEvent ? ` button ${BUTTON_NAMES[d.mouseEvent.button] ?? d.mouseEvent.button}` : '';
         const point = name === 'click' && d.intersection ? ` at ${d.intersection.point.x.toFixed(1)} ${d.intersection.point.y.toFixed(1)}` : '';
         log(`${name}: ${d.intersectedEl?.id ?? '-'}${button}${point}   cursor [${cursor.states.join(', ')}]  target [${(d.intersectedEl as Entity | undefined)?.states.join(', ') ?? ''}]`);
       });
     }
-    for (const el of Array.from(stage.scene.querySelectorAll('.hit')) as Entity[]) {
+    for (const el of qa(stage, '.hit')) {
       el.addEventListener('mouseenter', () => el.setAttribute('material', 'emissive', '#555555'));
       el.addEventListener('mouseleave', () => el.setAttribute('material', 'emissive', '#000000'));
     }

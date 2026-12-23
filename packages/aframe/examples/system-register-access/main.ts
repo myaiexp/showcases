@@ -29,7 +29,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const box = document.querySelector('a-box') as Entity;
     log.show(
       [

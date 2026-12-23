@@ -1,10 +1,10 @@
 // Building a link from standard components: an empty entity, then geometry, then a flat material
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { photos } from '../../shared/gallery.ts';
 import { showStatus } from '../../shared/log.ts';
-import type { Entity } from '../../shared/types.ts';
 
 const STEPS = [
   '<a-entity class="link"></a-entity>   (renders nothing)',
@@ -26,7 +26,7 @@ export default aframeExample(import.meta.url, {
   },
 
   run(stage) {
-    const link = stage.scene.querySelector('#link') as Entity;
+    const link = q(stage, '#link');
     let step = 0;
     const apply = (i: number): void => {
       step = i;

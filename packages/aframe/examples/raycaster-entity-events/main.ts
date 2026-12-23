@@ -1,8 +1,8 @@
 // Events on the hit entities and the closest-entity event on the raycaster
 import { sway } from '../../shared/card.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { createLog } from '../../shared/log.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -30,7 +30,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const log = createLog(stage, { max: 7 });
     stage.scene.addEventListener('note', (e) => log((e as CustomEvent<string>).detail));
-    const ray = stage.scene.querySelector('#ray') as Entity;
+    const ray = q(stage, '#ray');
     ray.addEventListener('raycaster-closest-entity-changed', (e) => log(`ray: closest-entity-changed (${e.detail?.el?.id ?? 'none'})`));
     if (stage.preview) sway(stage, { yaw: 4 });
   },

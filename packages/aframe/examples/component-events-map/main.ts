@@ -1,4 +1,5 @@
 // The events object attaches handlers on play and detaches them on pause and remove
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -25,9 +26,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
-    const e = stage.scene.querySelector('#e') as Entity;
+    const e = q(stage, '#e');
     const click = (): void => {
       e.emit('click');
       if (!e.isPlaying) log('click ignored: paused, so the handler is detached');

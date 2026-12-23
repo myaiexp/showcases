@@ -1,9 +1,9 @@
 // A third argument of true to setAttribute resets every property not passed
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,8 +15,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 3 });
+    const el = q(stage, '#e');
     const g = (): string => `height ${el.getAttribute('geometry').height}, radius ${el.getAttribute('geometry').radius}`;
     const reset = (): void => {
       el.setAttribute('geometry', { primitive: 'cylinder', height: 2, radius: 0.6 }, true);

@@ -1,9 +1,9 @@
 // A system does the heavy lifting; its component only manages data through its lifecycle
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -45,8 +45,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const el = q(stage, '#e');
     const show = (): void => log.show(`component.update() -> system.createComplexObject(data): ${el.getObject3D('tower')!.children.length} floors built`);
     show();
     stage.caption('system.createComplexObject(this.data)');

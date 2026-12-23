@@ -1,5 +1,6 @@
 // <a-camera> in a rig: the rig moves the view, the camera keeps its controls
 import { slider, toggle } from '../../shared/controls.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 
 export default aframeExample(import.meta.url, {
@@ -17,14 +18,14 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const camera = stage.scene.querySelector('#camera')!;
+    const camera = q(stage, '#camera');
     if (!stage.bar) {
       stage.caption('The rig turns; the camera rides along');
       return;
     }
     // Each attribute maps to a component property: fov → camera.fov, and so on.
     slider(stage.bar, 'fov', [30, 120, 1], 80, (v) => camera.setAttribute('fov', v));
-    slider(stage.bar, 'rig y', [0, 6, 0.1], 0, (v) => stage.scene.querySelector('#rig')!.setAttribute('position', `0 ${v} 0`));
+    slider(stage.bar, 'rig y', [0, 6, 0.1], 0, (v) => q(stage, '#rig').setAttribute('position', `0 ${v} 0`));
     toggle(stage.bar, 'look-controls-enabled', true, (v) => camera.setAttribute('look-controls-enabled', v));
     toggle(stage.bar, 'wasd-controls-enabled', true, (v) => camera.setAttribute('wasd-controls-enabled', v));
     toggle(stage.bar, 'reverse-mouse-drag', false, (v) => camera.setAttribute('reverse-mouse-drag', v));

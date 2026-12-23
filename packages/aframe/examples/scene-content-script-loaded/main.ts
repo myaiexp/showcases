@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
+    const log = createLog(stage, { board: '#board', max: 3 });
     // The docs' pattern. By the time run() is called the scene has loaded, so the first branch is taken.
     const scene = document.querySelector('a-scene') as Entity;
 

@@ -1,4 +1,5 @@
 // A component sets a THREE.PointLight with setObject3D and removes it in remove
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -30,8 +31,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const lamp = stage.scene.querySelector('#lamp') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const lamp = q(stage, '#lamp');
     const show = (): void => {
       const light = lamp.getObject3D('light');
       log.show(light ? `getObject3D('light') -> ${light.type}\nlight.el === entity: ${(light as unknown as { el: Entity }).el === lamp}` : "getObject3D('light') -> undefined (removed)");

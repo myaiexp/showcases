@@ -1,9 +1,9 @@
 // A schema names a component's properties; each parses the markup into this.data
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select, slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -30,8 +30,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 3 });
+    const el = q(stage, '#e');
     el.addEventListener('bar-updated', (evt) => log(`this.data: ${JSON.stringify(evt.detail)}`));
     const set = (value: string): void => el.setAttribute('bar', value);
     if (stage.preview) {

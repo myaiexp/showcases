@@ -1,9 +1,9 @@
 // Properties of one component merge when several mixins and the entity each set some of them
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -19,8 +19,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const e = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const e = q(stage, '#e');
     const show = (): void => {
       const g = e.getAttribute('geometry');
       log.show(`mixin="${e.getAttribute('mixin')}" geometry="depth: 0.5"\n-> primitive ${g.primitive}, height ${g.height}, depth ${g.depth}, width ${g.width}`);

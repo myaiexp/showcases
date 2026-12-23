@@ -2,7 +2,6 @@
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -19,7 +18,7 @@ export default aframeExample(import.meta.url, {
       extend(t: object, ...s: object[]): object;
       extendDeep(t: object, ...s: object[]): object;
     };
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const show = (v: unknown): string => JSON.stringify(v, (_k, x) => (x === undefined ? '(undefined)' : x));
     const d = diff({ a: 1, b: 2, c: 3 }, { b: 2, c: 4 });
     const target = { a: { x: 1, y: 2 }, keep: true };

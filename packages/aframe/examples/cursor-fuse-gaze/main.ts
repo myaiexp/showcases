@@ -1,6 +1,6 @@
 // A gaze cursor on the camera: dwell on a box for fuseTimeout and it clicks
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import type { Entity } from '../../shared/types.ts';
 import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
@@ -36,7 +36,7 @@ export default aframeExample(import.meta.url, {
     stage.caption('Look at a box and hold still');
     if (!stage.preview) return;
     // Cards have no mouse to turn the camera: the gaze moves between the boxes on a timer.
-    const look = (stage.scene.querySelector('#cam') as Entity).components['look-controls'] as unknown as { yawObject: { rotation: { y: number } } };
+    const look = q(stage, '#cam').components['look-controls'] as unknown as { yawObject: { rotation: { y: number } } };
     stage.every(2600, (i) => (look.yawObject.rotation.y = i % 2 ? 0.52 : -0.52));
   },
 });

@@ -2,6 +2,7 @@
 import { sway } from '../../shared/card.ts';
 import { canvasVideo, type VideoPainter } from '../../shared/video.ts';
 import { button } from '../../shared/controls.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 
 /** A 2:1 equirectangular frame: a sky whose sun circles the horizon, over a striped ground. */
@@ -42,7 +43,7 @@ export default aframeExample(import.meta.url, {
     if (stage.preview) sway(stage, { yaw: 50, seconds: 16 });
     if (!stage.bar) return;
     // The docs' methods: reach the <video> through the material component.
-    const sphere = stage.scene.querySelector('#sphere')!;
+    const sphere = q(stage, '#sphere');
     const video = (): HTMLVideoElement => sphere.components.material!.material.map.image as HTMLVideoElement;
     button(stage.bar, 'Pause', () => video().pause());
     button(stage.bar, 'Play', () => void video().play());

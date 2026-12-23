@@ -1,8 +1,8 @@
 // a-sky as a flat colour or a 360-degree image around the scene
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import * as images from '../../shared/images.ts';
 
@@ -18,7 +18,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const sky = stage.scene.querySelector('#sky') as Entity;
+    const sky = q(stage, '#sky');
     const set = (kind: string): void => {
       if (kind === 'src: #skyTexture') {
         sky.removeAttribute('color');

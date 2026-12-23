@@ -1,5 +1,6 @@
 // gltf-model="#id" with the model in <a-assets>
 import { sway } from '../../shared/card.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { glb } from '../../shared/models.ts';
 import { createLog } from '../../shared/log.ts';
@@ -20,7 +21,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const log = createLog(stage, { max: 4 });
     for (const id of ['toy', 'tree', 'lantern']) {
-      stage.scene.querySelector(`#m-${id}`)!.addEventListener('model-loaded', () => log(`model-loaded: #m-${id}`));
+      q(stage, `#m-${id}`).addEventListener('model-loaded', () => log(`model-loaded: #m-${id}`));
     }
     if (stage.preview) sway(stage, { yaw: 6 });
   },

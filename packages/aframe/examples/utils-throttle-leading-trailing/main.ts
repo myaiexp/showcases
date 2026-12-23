@@ -1,9 +1,9 @@
 // throttleLeadingAndTrailing runs at once and again at the end of a burst of calls
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,8 +15,8 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const { throttleLeadingAndTrailing } = stage.AFRAME.utils as unknown as { throttleLeadingAndTrailing<F extends (...a: never[]) => void>(f: F, ms: number): F };
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 6 });
-    const dot = stage.scene.querySelector('#dot') as Entity;
+    const log = createLog(stage, { board: '#board', max: 6 });
+    const dot = q(stage, '#dot');
     const t0 = performance.now();
     let calls = 0;
     // Each call syncs the dot to the latest x; the final call of a burst is deferred, not lost.

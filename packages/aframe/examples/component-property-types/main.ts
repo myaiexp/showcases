@@ -1,9 +1,9 @@
 // Each built-in property type parses a string from the markup into a different value
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import * as images from '../../shared/images.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -38,17 +38,18 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const el = q(stage, '#e');
     const d = el.getAttribute('types');
     const show = (v: unknown): string => {
       if (v instanceof HTMLElement) return `<${v.tagName.toLowerCase()} id=${v.id}>`;
       if (Array.isArray(v)) return `[${v.map(show).join(', ')}]${typeof v[0] === 'string' ? ' (strings)' : ''}`;
       return typeof v === 'string' ? JSON.stringify(v.length > 28 ? v.slice(0, 22) + '...' : v) : JSON.stringify(v);
     };
+    const typeName = (v: unknown): string => (Array.isArray(v) ? 'array' : typeof v);
     log.show(
       Object.keys(d)
-        .map((k) => `${k.padEnd(6)} ${typeof d[k] === 'object' && !Array.isArray(d[k]) && !(d[k] instanceof HTMLElement) ? 'object' : Array.isArray(d[k]) ? 'array' : typeof d[k]}: ${show(d[k])}`)
+        .map((k) => `${k.padEnd(6)} ${typeName(d[k])}: ${show(d[k])}`)
         .join('\n'),
     );
     stage.caption('int 124.5 -> ' + d.count + ', number 124.5 -> ' + d.ratio);

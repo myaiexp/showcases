@@ -1,10 +1,10 @@
 // random-color sets a random colour in init; dependencies makes sure material exists first
+import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { registerRandomColor } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -21,7 +21,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const els = [...stage.scene.querySelectorAll('[random-color]')] as Entity[];
+    const els = qa(stage, '[random-color]');
     const reroll = (): void => {
       for (const e of els) {
         e.removeAttribute('random-color');

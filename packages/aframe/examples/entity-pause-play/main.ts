@@ -1,9 +1,9 @@
 // pause() stops animations and calls pause on every component, children included; play() resumes
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -29,8 +29,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const el = stage.scene.querySelector('#ball') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const el = q(stage, '#ball');
     stage.scene.addEventListener('chat', (evt) => log((evt as CustomEvent<string>).detail));
     if (stage.preview) {
       sway(stage);

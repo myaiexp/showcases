@@ -1,10 +1,10 @@
 // World and local coordinates: getWorldPosition, getWorldQuaternion, localToWorld and back
 import { fmt } from '../../shared/format.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -20,10 +20,10 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const { THREE } = stage.AFRAME;
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const foo = stage.scene.querySelector('#foo') as Entity;
-    const bar = stage.scene.querySelector('#bar') as Entity;
-    const marker = stage.scene.querySelector('#world') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const foo = q(stage, '#foo');
+    const bar = q(stage, '#bar');
+    const marker = q(stage, '#world');
     const worldPosition = new THREE.Vector3();
     const worldQuaternion = new THREE.Quaternion();
     const probe = new THREE.Vector3(0, 0, -4); // a point given in world space

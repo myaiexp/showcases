@@ -1,4 +1,5 @@
 // destroy() frees a detached entity's components; on an attached entity it only warns
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -15,8 +16,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const holder = stage.scene.querySelector('#holder') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const holder = q(stage, '#holder');
     const make = (): Entity => {
       const el = document.createElement('a-box') as Entity;
       el.setAttribute('color', '#4CC3D9');

@@ -1,9 +1,9 @@
 // setObject3D, getObject3D and removeObject3D manage the three.js objects under an entity
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,8 +15,8 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const { THREE } = stage.AFRAME;
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 5 });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 5 });
+    const el = q(stage, '#e');
     el.addEventListener('object3dset', (evt) => log(`object3dset, detail.type: ${evt.detail.type}`));
     el.addEventListener('object3dremove', (evt) => log(`object3dremove, detail.type: ${evt.detail.type}`));
 

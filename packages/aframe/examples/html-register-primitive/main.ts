@@ -1,9 +1,9 @@
 // registerPrimitive makes a new element from default components and attribute mappings
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -34,8 +34,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const p = stage.scene.querySelector('#p') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const p = q(stage, '#p');
     const show = (): void => {
       const reg = stage.AFRAME.primitives.primitives['a-pyramid'];
       log.show(`registered a-pyramid mappings: ${JSON.stringify(reg.mappings)}\n<a-pyramid> geometry: ${JSON.stringify(p.getAttribute('geometry')).slice(0, 90)}`);

@@ -1,9 +1,9 @@
 // A schema with type and default at its top level is a single-property component
+import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -27,8 +27,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const els = [...stage.scene.querySelectorAll('[foo]')] as Entity[];
+    const log = createLog(stage, { board: '#board', caption: false });
+    const els = qa(stage, '[foo]');
     const show = (): void => {
       log.show(els.map((e) => `foo=${JSON.stringify(e.getDOMAttribute('foo'))} -> data ${JSON.stringify(e.getAttribute('foo'))}`).join('\n'));
     };

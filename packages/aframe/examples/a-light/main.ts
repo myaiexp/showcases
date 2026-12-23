@@ -1,5 +1,6 @@
 // <a-light>: the docs' directional, point, ambient and probe lights
 import { toggle } from '../../shared/controls.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { cubeFaces } from '../../shared/images.ts';
 
@@ -33,7 +34,7 @@ export default aframeExample(import.meta.url, {
     if (!stage.bar) return;
     // Hiding a light entity's object turns that light off.
     for (const id of ['directional', 'point', 'ambient', 'probe']) {
-      const light = stage.scene.querySelector(`#${id}`)!;
+      const light = q(stage, `#${id}`);
       toggle(stage.bar, id, true, (v) => light.setAttribute('visible', v));
     }
     stage.caption('Adding any light removes A-Frame\'s default lights');

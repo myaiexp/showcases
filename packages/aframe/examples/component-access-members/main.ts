@@ -28,7 +28,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     const fooComponent = (document.querySelector('[foo]') as Entity).components.foo!;
     log(`fooComponent.bar -> ${fooComponent.bar}`);
     const call = (): void => {

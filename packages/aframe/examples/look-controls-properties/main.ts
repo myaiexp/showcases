@@ -1,9 +1,9 @@
 // Toggle look-controls properties and watch the camera's rotation respond to dragging
 import { sway } from '../../shared/card.ts';
 import { toggle } from '../../shared/controls.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -16,7 +16,7 @@ export default aframeExample(import.meta.url, {
       <a-plane rotation="-90 0 0" width="20" height="20" color="#39475a"></a-plane>
     </a-scene>`,
   run(stage) {
-    const cam = stage.scene.querySelector('#cam') as Entity;
+    const cam = q(stage, '#cam');
     const report = (): void => {
       const r = cam.getAttribute('rotation') as unknown as { x: number; y: number };
       const lc = cam.getAttribute('look-controls') as unknown as { enabled: boolean; reverseMouseDrag: boolean; mouseEnabled: boolean };

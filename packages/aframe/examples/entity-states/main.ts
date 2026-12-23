@@ -1,4 +1,5 @@
 // addState and removeState push and pop entity states, with stateadded and stateremoved events
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -14,8 +15,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const entity = stage.scene.querySelector('#card') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const entity = q(stage, '#card');
 
     entity.addEventListener('stateadded', (evt) => {
       if (evt.detail === 'selected') {

@@ -3,7 +3,6 @@ import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 // Events that fire before run() starts are caught from setup.
 const early: string[] = [];
@@ -26,7 +25,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 7 });
+    const log = createLog(stage, { board: '#board', max: 7 });
     const s = stage.scene;
     for (const line of early) log(`scene ${line}`);
     for (const name of ['enter-vr', 'exit-vr']) s.addEventListener(name, () => log(`${name} event`));

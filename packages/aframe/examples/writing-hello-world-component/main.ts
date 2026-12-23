@@ -1,9 +1,9 @@
 // The most basic component: init logs a message once when its entity is attached
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -24,10 +24,10 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     stage.scene.addEventListener('note', (evt) => log((evt as CustomEvent<string>).detail));
     log('<a-entity hello-world> in the HTML ran its init');
-    const sphere = stage.scene.querySelector('#plain') as Entity;
+    const sphere = q(stage, '#plain');
     const attach = (): void => {
       sphere.removeAttribute('hello-world');
       sphere.setAttribute('hello-world', '');

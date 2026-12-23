@@ -1,10 +1,10 @@
 // A snap component pulls an entity onto a grid: one box glides, its twin steps in half-metre jumps
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { registerSnap } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -22,7 +22,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const snapped = stage.scene.querySelector('#snapped') as Entity;
+    const snapped = q(stage, '#snapped');
     stage.caption('top: free movement; bottom: snap="offset: 0.25 0.25 0.25; snap: 0.5 0.5 0.5"');
     if (stage.preview) sway(stage);
     else if (stage.bar) {

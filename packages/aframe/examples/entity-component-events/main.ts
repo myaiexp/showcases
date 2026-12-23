@@ -1,9 +1,9 @@
 // componentinitialized and componentremoved report each component the entity gains or loses
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,8 +15,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const entity = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const entity = q(stage, '#e');
     entity.addEventListener('componentinitialized', (evt) => log(`componentinitialized: ${evt.detail.name}`));
     entity.addEventListener('componentremoved', (evt) => log(`componentremoved: ${evt.detail.name}`));
     const add = (): void => entity.setAttribute('light', 'type: point; intensity: 1.5');

@@ -1,9 +1,9 @@
 // updateSchema extends the schema when a property changes, as geometry does for primitive
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 // schemaChange marks the property whose changes call updateSchema (geometry does this for primitive).
 const KIND = { default: 'ring', oneOf: ['ring', 'cone'], schemaChange: true };
@@ -40,8 +40,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 3 });
+    const el = q(stage, '#e');
     el.addEventListener('step', (evt) => log(evt.detail));
     log(`schema keys: ${Object.keys(el.components.shape!.schema).join(', ')}`);
     if (stage.preview) {

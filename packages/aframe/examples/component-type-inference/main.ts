@@ -1,8 +1,8 @@
 // A schema infers a property's type from its default, and a default from its type
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -27,8 +27,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const el = q(stage, '#e');
     // No attributes set: every value is the default the schema worked out.
     const schema = stage.AFRAME.components.infer!.schema as Record<string, { type: string; default: unknown }>;
     log.show(

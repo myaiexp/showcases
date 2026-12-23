@@ -1,9 +1,9 @@
 // removeAttribute detaches a component, or with a property name resets that property to its default
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,8 +15,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 3 });
+    const el = q(stage, '#e');
     const restore = (): void => {
       el.setAttribute('geometry', 'primitive: box');
       el.setAttribute('material', 'color', 'blue');

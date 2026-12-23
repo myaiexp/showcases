@@ -3,7 +3,6 @@ import { aframeExample } from '../../shared/frame.ts';
 import { itemsLoaded } from '../../shared/dom.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import { glb } from '../../shared/models.ts';
 
@@ -40,7 +39,7 @@ export default aframeExample(import.meta.url, {
 
   async run(stage) {
     await itemsLoaded(stage.scene);
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 6 });
+    const log = createLog(stage, { board: '#board', max: 6 });
     for (const l of lines) log(l);
     log(`#tree data: ${(document.querySelector('#tree') as unknown as { data: ArrayBuffer }).data.byteLength} bytes`);
     stage.caption('<a-asset-item> events: progress, loaded, error');

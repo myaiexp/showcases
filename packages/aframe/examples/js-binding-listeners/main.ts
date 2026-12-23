@@ -1,4 +1,5 @@
 // Three ways to reach the component's this from an event listener
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -40,9 +41,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 5 });
+    const log = createLog(stage, { board: '#board', max: 5 });
     stage.scene.addEventListener('note', (evt) => log((evt as CustomEvent<string>).detail));
-    const target = stage.scene.querySelector('#target') as Entity;
+    const target = q(stage, '#target');
     if (stage.preview) {
       sway(stage);
       stage.every(1800, () => target.emit('click'));

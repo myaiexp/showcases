@@ -15,7 +15,7 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const { entity: utils } = stage.AFRAME.utils;
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 6 });
+    const log = createLog(stage, { board: '#board', max: 6 });
     const entity = document.querySelector('#box') as Entity;
     const steps: [string, () => void][] = [
       ["getComponentProperty(entity, 'geometry.primitive')", () => log(`-> ${utils.getComponentProperty(entity, 'geometry.primitive')}`)],

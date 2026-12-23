@@ -1,9 +1,9 @@
 // Transparent objects render in DOM order unless sortTransparentObjects sorts them far to near
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { toggle } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -17,7 +17,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const scene = stage.scene;
     const set = (on: boolean): void => {
       scene.setAttribute('renderer', { sortTransparentObjects: on });
@@ -28,7 +28,7 @@ export default aframeExample(import.meta.url, {
     const order = (on: boolean): void => {
       renderOrderOn = on;
       // Object3D.renderOrder wins over everything: the lowest value draws first.
-      (['#p3', '#p2', '#p1'] as const).forEach((id, i) => ((scene.querySelector(id) as Entity).getObject3D('mesh')!.renderOrder = on ? i : 0));
+      (['#p3', '#p2', '#p1'] as const).forEach((id, i) => (q(stage, id).getObject3D('mesh')!.renderOrder = on ? i : 0));
       log.show(`renderer sortTransparentObjects: ${scene.getAttribute('renderer').sortTransparentObjects}\nrenderOrder ${on ? 'set: 0 far, 1 middle, 2 near' : 'all 0'}`);
     };
     if (stage.preview) {

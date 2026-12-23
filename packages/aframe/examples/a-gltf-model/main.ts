@@ -1,5 +1,6 @@
 // <a-gltf-model>: glTF models from the asset system and inline URLs
 import { sway } from '../../shared/card.ts';
+import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { glb } from '../../shared/models.ts';
 
@@ -22,9 +23,9 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     if (stage.preview) sway(stage, { yaw: 12, pitch: -8 });
     // model-loaded fires on each entity once its glTF is in the scene.
-    const names = Array.from(stage.scene.querySelectorAll('a-gltf-model'), (el) => el.getAttribute('src') as string);
+    const names = qa(stage, 'a-gltf-model').map((el) => el.getAttribute('src') as string);
     let loaded = 0;
-    stage.scene.querySelectorAll('a-gltf-model').forEach((el) => {
+    qa(stage, 'a-gltf-model').forEach((el) => {
       const done = (): void => stage.caption(`model-loaded: ${++loaded} of ${names.length}`);
       if (el.getObject3D('mesh')) done();
       else el.addEventListener('model-loaded', done);

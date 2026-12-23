@@ -1,9 +1,9 @@
 // An intersection-spawn component on the camera's cursor builds voxels from any event and mixin
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
 import { registerIntersectionSpawn, registerRandomColor, registerSnap } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -32,7 +32,7 @@ export default aframeExample(import.meta.url, {
     stage.caption('drag to aim the cursor at the ground, click to spawn');
     if (stage.preview) {
       // No pointer in a card: make the cursor fuse-based and let the camera nod over the ground.
-      const cursor = stage.scene.querySelector('#cursor') as Entity;
+      const cursor = q(stage, '#cursor');
       cursor.setAttribute('cursor', 'fuse: true; fuseTimeout: 600');
       sway(stage, { yaw: 24, pitch: 18, seconds: 8 });
     }

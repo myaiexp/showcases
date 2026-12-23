@@ -1,5 +1,6 @@
 // obj-model="obj: #gem-obj; mtl: #gem-mtl"
 import { sway } from '../../shared/card.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { obj } from '../../shared/models.ts';
 import { createLog } from '../../shared/log.ts';
@@ -16,7 +17,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const log = createLog(stage, { max: 3 });
-    stage.scene.querySelector('#gem')!.addEventListener('model-loaded', () => log('model-loaded: the OBJ and its MTL are in the scene'));
+    q(stage, '#gem').addEventListener('model-loaded', () => log('model-loaded: the OBJ and its MTL are in the scene'));
     if (stage.preview) sway(stage, { yaw: 6 });
   },
 });

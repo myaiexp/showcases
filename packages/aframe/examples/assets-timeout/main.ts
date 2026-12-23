@@ -1,8 +1,8 @@
 // The scene waits for blocking assets until a-assets' timeout, then starts without them
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 const seen: string[] = [];
 
@@ -29,8 +29,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const assets = stage.scene.querySelector('a-assets') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const assets = q(stage, 'a-assets');
     log.show([...seen, `assets.hasLoaded: ${assets.hasLoaded}, scene.hasLoaded: ${stage.scene.hasLoaded}`, 'The scene began after 1500 ms though #slow never loaded.'].join('\n'));
     stage.caption('<a-assets timeout="1500">');
     if (stage.preview) sway(stage);

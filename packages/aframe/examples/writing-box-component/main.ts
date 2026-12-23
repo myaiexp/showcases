@@ -1,9 +1,9 @@
 // A box component builds a three.js mesh in init, updates it in update and removes it in remove
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button, select, slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -55,8 +55,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const el = q(stage, '#e');
     const show = (): void => log.show(el.components.box ? `box data: ${JSON.stringify(el.getAttribute('box'))}\nobject3DMap: ${Object.keys(el.object3DMap)}` : 'component removed\nobject3DMap: ' + JSON.stringify(Object.keys(el.object3DMap)));
     show();
     stage.caption('box="width: 0.5; height: 0.25; depth: 1; color: orange"');

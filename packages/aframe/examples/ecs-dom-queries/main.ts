@@ -44,7 +44,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const count = (sel: string): number => document.querySelectorAll(sel).length;
     const show = (): void =>
       log.show(`querySelectorAll('[enemy]'): ${count('[enemy]')}\nquerySelectorAll('[enemy]:not([alive])'): ${count('[enemy]:not([alive])')}\nscoreboard heard 'died' ${stage.scene.components.scoreboard!.score} times`);

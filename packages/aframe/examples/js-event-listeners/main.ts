@@ -1,4 +1,5 @@
 // emit, addEventListener and removeEventListener between entities
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -15,9 +16,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 5 });
-    const entityEl = stage.scene.querySelector('#a') as Entity;
-    const anotherEntityEl = stage.scene.querySelector('#b') as Entity;
+    const log = createLog(stage, { board: '#board', max: 5 });
+    const entityEl = q(stage, '#a');
+    const anotherEntityEl = q(stage, '#b');
     // A named function, so it can be removed later.
     function collisionHandler(event: CustomEvent<{ collidingEntity: Entity }>): void {
       log(`Entity collided with <${event.detail.collidingEntity.tagName.toLowerCase()}>`);

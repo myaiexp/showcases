@@ -1,6 +1,7 @@
 // A url() path and a data: URL as the value of gltf-model
 import { toBase64 } from '@/assets/data-url.ts';
 import { sway } from '../../shared/card.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { glb } from '../../shared/models.ts';
 import { toyGlb } from '../../shared/gltf/props.ts';
@@ -17,7 +18,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const log = createLog(stage, { max: 4 });
-    for (const id of ['inline', 'data']) stage.scene.querySelector(`#${id}`)!.addEventListener('model-loaded', () => log(`model-loaded: #${id}`));
+    for (const id of ['inline', 'data']) q(stage, `#${id}`).addEventListener('model-loaded', () => log(`model-loaded: #${id}`));
     if (stage.preview) sway(stage, { yaw: 6 });
   },
 });

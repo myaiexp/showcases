@@ -1,5 +1,6 @@
 // componentchanged tells a listener which component of an entity was modified
 import { fmt } from '../../shared/format.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -16,8 +17,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
-    const entity = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 3 });
+    const entity = q(stage, '#e');
     // The event is throttled, and the docs advise a tick handler for reading position.
     entity.addEventListener('componentchanged', (evt) => {
       if (evt.detail.name === 'position') {

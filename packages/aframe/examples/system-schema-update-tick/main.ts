@@ -3,7 +3,6 @@ import { aframeExample } from '../../shared/frame.ts';
 import { button, slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -39,7 +38,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
     const speeds = [1.5, 4, -2, 0.5];
     if (stage.preview) {

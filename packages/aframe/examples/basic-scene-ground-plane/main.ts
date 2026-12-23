@@ -1,8 +1,8 @@
 // A ground from a-plane rotated -90 degrees, made large, textured and tiled with repeat
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import * as images from '../../shared/images.ts';
 
@@ -19,7 +19,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const ground = stage.scene.querySelector('#ground') as Entity;
+    const ground = q(stage, '#ground');
     const set = (n: number): void => {
       ground.setAttribute('repeat', `${n} ${n}`);
       stage.caption(`rotation="-90 0 0" width="30" height="30" repeat="${n} ${n}"`);

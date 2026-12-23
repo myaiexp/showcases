@@ -1,4 +1,5 @@
 // Entity properties hasLoaded, isPlaying, object3D, object3DMap and sceneEl, read live
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -16,8 +17,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const el = stage.scene.querySelector('#lamp') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const el = q(stage, '#lamp');
     const read = (): void => {
       log.show(
         [

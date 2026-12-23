@@ -1,9 +1,9 @@
 // Updating position at the three.js level skips setAttribute's overhead
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,9 +15,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const a = stage.scene.querySelector('#a') as Entity;
-    const b = stage.scene.querySelector('#b') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const a = q(stage, '#a');
+    const b = q(stage, '#b');
     const N = 20000;
     const bench = (): void => {
       const pos = { x: 0, y: 0, z: 0 };

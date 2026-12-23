@@ -1,9 +1,9 @@
 // proxy-event forwards a link's click to the sky as fade, which animates to black and back
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { ghost } from '../../shared/ghost.ts';
 import { photos, registerProxyEvent } from '../../shared/gallery.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -28,8 +28,8 @@ export default aframeExample(import.meta.url, {
   },
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 3 });
-    const sky = stage.scene.querySelector('#image-360') as Entity;
+    const log = createLog(stage, { board: '#board', max: 3 });
+    const sky = q(stage, '#image-360');
     for (const name of ['fade', 'animationcomplete__fade']) sky.addEventListener(name, () => log(`sky got ${name}`));
     stage.caption('click the link: the sky fades to black and back');
     if (stage.preview) {

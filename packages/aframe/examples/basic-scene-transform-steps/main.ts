@@ -1,9 +1,9 @@
 // The guide's box: at the origin it hides inside the camera, then it is rotated, scaled and moved in front
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { showStatus } from '../../shared/log.ts';
-import type { Entity } from '../../shared/types.ts';
 
 const STEPS: { label: string; attrs: Record<string, string> }[] = [
   { label: '<a-box color="red"> at the origin: the camera is inside it', attrs: { position: '0 0 0', rotation: '0 0 0', scale: '1 1 1' } },
@@ -19,7 +19,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const box = stage.scene.querySelector('#box') as Entity;
+    const box = q(stage, '#box');
     let step = 0;
     const apply = (i: number): void => {
       step = i;

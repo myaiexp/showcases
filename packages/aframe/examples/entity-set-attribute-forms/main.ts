@@ -1,9 +1,9 @@
 // setAttribute with an object, a single property and a plain attribute, as the docs list them
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -14,8 +14,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const el = q(stage, '#e');
     const forms: [string, () => void][] = [
       ["setAttribute('position', {x: 1, y: 2, z: -3})", () => el.setAttribute('position', { x: 1, y: 2, z: -3 })],
       ["setAttribute('geometry', {width: 2, height: 0.5})", () => el.setAttribute('geometry', { width: 2, height: 0.5 })],

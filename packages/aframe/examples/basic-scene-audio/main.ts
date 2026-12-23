@@ -1,7 +1,7 @@
 // Background noise with an audio element and a positional a-sound, both generated in code
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import { sounds } from '../../shared/audio.ts';
 import * as images from '../../shared/images.ts';
@@ -22,7 +22,7 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     stage.caption('click the page, then walk toward the red sphere: the sound gets louder');
-    const sound = (stage.scene.querySelector('#source') as Entity).components.sound;
+    const sound = q(stage, '#source').components.sound;
     if (stage.bar) {
       button(stage.bar, 'Play the positional sound', () => sound?.playSound());
       button(stage.bar, 'Stop it', () => sound?.stopSound());

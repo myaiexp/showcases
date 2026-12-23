@@ -40,7 +40,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     let last = '';
     stage.scene.addEventListener('order', (evt) => (last = (evt as CustomEvent<string>).detail));
     stage.every(300, () => log.show(`Last frame's tick order across all entities:\n${last}`));

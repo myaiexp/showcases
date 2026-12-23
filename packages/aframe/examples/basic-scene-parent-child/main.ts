@@ -1,10 +1,10 @@
 // Child entities inherit their parent's position, rotation and scale
 import { fmt } from '../../shared/format.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -18,9 +18,9 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const { THREE } = stage.AFRAME;
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const parent = stage.scene.querySelector('#parent') as Entity;
-    const child = stage.scene.querySelector('#child') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const parent = q(stage, '#parent');
+    const child = q(stage, '#child');
     const w = new THREE.Vector3();
     const show = (): void => {
       child.object3D.getWorldPosition(w);

@@ -1,9 +1,8 @@
 // Assets are fetched once: a-assets.fileLoader and THREE.Cache hold the responses
 import { aframeExample } from '../../shared/frame.ts';
-import { itemsLoaded } from '../../shared/dom.ts';
+import { itemsLoaded, q } from '../../shared/dom.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import { glb } from '../../shared/models.ts';
 
@@ -26,8 +25,8 @@ export default aframeExample(import.meta.url, {
   async run(stage) {
     await itemsLoaded(stage.scene);
     const { THREE } = stage.AFRAME;
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const assets = stage.scene.querySelector('a-assets') as unknown as { fileLoader: unknown };
+    const log = createLog(stage, { board: '#board', caption: false });
+    const assets = q(stage, 'a-assets') as unknown as { fileLoader: unknown };
     const cache = THREE.Cache as unknown as { enabled: boolean; files: Record<string, unknown>; get(k: string): unknown };
     const show = (): void =>
       log.show(

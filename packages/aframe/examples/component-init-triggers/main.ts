@@ -1,4 +1,5 @@
 // init runs for markup, for setAttribute on an attached entity, and when an entity gets attached
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -24,10 +25,10 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
     log('init() on #static: set in the HTML');
-    const plain = stage.scene.querySelector('#plain') as Entity;
+    const plain = q(stage, '#plain');
     let extra: Entity | null = null;
 
     const onAttached = (): void => {

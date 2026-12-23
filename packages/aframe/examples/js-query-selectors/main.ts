@@ -18,7 +18,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const sceneEl = document.querySelector('a-scene') as Entity;
     const queries = ['#redBox', 'a-box', '.clickable', '[light]', 'a-box:not(.clickable)'];
     const run = (i: number): void => {

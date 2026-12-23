@@ -1,4 +1,5 @@
 // sound="src: …; on: click": click the box and it plays
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sounds } from '../../shared/audio.ts';
 
@@ -13,7 +14,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     stage.caption('Click the box');
-    stage.scene.querySelector('#elmo')!.addEventListener('sound-ended', () => stage.caption('sound-ended'));
-    stage.scene.querySelector('#elmo')!.addEventListener('click', () => stage.caption('click: playing'));
+    q(stage, '#elmo').addEventListener('sound-ended', () => stage.caption('sound-ended'));
+    q(stage, '#elmo').addEventListener('click', () => stage.caption('click: playing'));
   },
 });

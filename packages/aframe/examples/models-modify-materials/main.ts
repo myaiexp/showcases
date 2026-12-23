@@ -1,9 +1,9 @@
 // Wait for model-loaded, then traverse the loaded mesh to change its materials
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import { glb } from '../../shared/models.ts';
 
@@ -45,7 +45,7 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { max: 2 });
     stage.scene.addEventListener('note', (evt) => log((evt as CustomEvent<string>).detail));
     stage.caption('model-loaded, then getObject3D("mesh").traverse(...)');
-    const m = stage.scene.querySelector('#m') as Entity;
+    const m = q(stage, '#m');
     if (m.getObject3D('mesh')) log('model loaded already');
     if (stage.preview) sway(stage);
     else if (stage.bar) {

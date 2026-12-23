@@ -1,8 +1,8 @@
 // The animation component bobbing a box: property, to, dir, dur and loop
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import * as images from '../../shared/images.ts';
 
@@ -17,7 +17,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const box = stage.scene.querySelector('#box') as Entity;
+    const box = q(stage, '#box');
     stage.caption('animation="property: object3D.position.y; to: 2.2; dir: alternate; dur: 2000; loop: true"');
     if (stage.preview) sway(stage);
     else if (stage.bar) {

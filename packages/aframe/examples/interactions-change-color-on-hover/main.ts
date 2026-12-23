@@ -33,7 +33,12 @@ export default aframeExample(import.meta.url, {
     stage.caption('mouseenter / mouseleave from the cursor component');
     if (stage.preview) {
       const mouse = ghost(stage);
-      stage.every(1200, (i) => mouse.glide(i % 3 === 0 ? 0.3 : i % 3 === 1 ? 0.7 : 0.5, i % 3 === 2 ? 0.05 : 0.5, 500));
+      // The left box, the right box, then the sky above both, so each box is left again.
+      const stops: [number, number][] = [[0.3, 0.5], [0.7, 0.5], [0.5, 0.05]];
+      stage.every(1200, (i) => {
+        const [x, y] = stops[i % stops.length]!;
+        void mouse.glide(x, y, 500);
+      });
     }
   },
 });

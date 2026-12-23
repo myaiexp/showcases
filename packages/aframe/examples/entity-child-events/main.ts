@@ -1,4 +1,5 @@
 // child-attached and child-detached fire on the parent when children are appended or removed
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -14,8 +15,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const parent = stage.scene.querySelector('#parent') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const parent = q(stage, '#parent');
     parent.addEventListener('child-attached', (evt) => {
       if (evt.detail.el.tagName.toLowerCase() === 'a-box') log('child-attached: a box element has been attached');
     });

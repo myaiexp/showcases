@@ -1,9 +1,9 @@
 // emit() sends a DOM event that bubbles to parents by default; pass false to keep it on the entity
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -16,9 +16,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const parent = stage.scene.querySelector('#parent') as Entity;
-    const child = stage.scene.querySelector('#child') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const parent = q(stage, '#parent');
+    const child = q(stage, '#child');
 
     child.addEventListener('sink', () => log('child heard sink'));
     parent.addEventListener('sink', (evt) => log(`parent heard sink (detail: ${JSON.stringify(evt.detail)})`));

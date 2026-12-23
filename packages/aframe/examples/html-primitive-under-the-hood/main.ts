@@ -1,4 +1,5 @@
 // A primitive is an entity with preset components and attribute mappings, so a-box equals geometry plus material
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -15,9 +16,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const prim = stage.scene.querySelector('#prim') as Entity;
-    const ent = stage.scene.querySelector('#ent') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const prim = q(stage, '#prim');
+    const ent = q(stage, '#ent');
     const show = (): void => {
       const f = (e: Entity): string => `geometry ${e.getAttribute('geometry').primitive} w${e.getAttribute('geometry').width}, material ${e.getAttribute('material').color}`;
       log.show(`<a-box color="red" width="3">                    ${f(prim)}\n<a-entity geometry="primitive: box; width: 3" ...>  ${f(ent)}`);

@@ -1,9 +1,9 @@
 // Composition over inheritance: a car, boat, motorcycle and airplane from a few reusable components
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 const KINDS: Record<string, { wheels?: string; wing?: string }> = {
   car: { wheels: 'count: 4' },
@@ -57,8 +57,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const el = stage.scene.querySelector('#vehicle') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const el = q(stage, '#vehicle');
     const make = (kind: string): void => {
       const spec = KINDS[kind]!;
       for (const c of ['wheels', 'wing']) el.removeAttribute(c);

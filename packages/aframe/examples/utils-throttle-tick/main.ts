@@ -1,8 +1,8 @@
 // utils.throttleTick wraps a tick handler so it runs at most once per interval
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -27,8 +27,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const c = (stage.scene.querySelector('#e') as Entity).components.steps!;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const c = q(stage, '#e').components.steps!;
     stage.every(250, () => log.show(`tick body ran ${c.calls} times\n(about 2 a second, not 60)`));
     stage.caption('this.tick = AFRAME.utils.throttleTick(this.tick, 500, this)');
     if (stage.preview) sway(stage);

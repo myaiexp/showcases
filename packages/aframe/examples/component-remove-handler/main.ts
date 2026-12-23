@@ -1,9 +1,9 @@
 // remove runs on removeAttribute and when the entity is detached, to undo what the component added
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -29,10 +29,10 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
-    const a = stage.scene.querySelector('#a') as Entity;
-    const b = stage.scene.querySelector('#b') as Entity;
+    const a = q(stage, '#a');
+    const b = q(stage, '#b');
     const drop = (): void => a.removeAttribute('halo');
     const regrow = (): void => a.setAttribute('halo', '');
     const detach = (): void => {

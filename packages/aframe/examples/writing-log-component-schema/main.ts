@@ -1,9 +1,9 @@
 // A log component with a message property from its schema, read in init as this.data.message
+import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -27,9 +27,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     stage.scene.addEventListener('note', (evt) => log((evt as CustomEvent<string>).detail));
-    const els = [...stage.scene.querySelectorAll('[log]')] as Entity[];
+    const els = qa(stage, '[log]');
     log(`message property: ${els.map((e) => JSON.stringify(e.getAttribute('log').message)).join(', ')}`);
     const again = (i: number): void => {
       const e = els[i % els.length]!;

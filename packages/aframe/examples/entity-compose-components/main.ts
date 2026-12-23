@@ -1,8 +1,8 @@
 // An entity does nothing until components are attached: geometry and material, then light
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 const STEPS = [
   '<a-entity>  (no appearance, no behaviour)',
@@ -19,7 +19,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const el = stage.scene.querySelector('#thing') as Entity;
+    const el = q(stage, '#thing');
     let step = 0;
 
     // Each step plugs components into the same entity with setAttribute.

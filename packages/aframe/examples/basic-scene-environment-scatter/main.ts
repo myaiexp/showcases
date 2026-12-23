@@ -1,8 +1,8 @@
 // Dressing a scene with a component, here a scatter written from scratch in place of the environment component
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -50,7 +50,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const world = stage.scene.querySelector('#world') as Entity;
+    const world = q(stage, '#world');
     stage.caption('<a-entity scatter="count: 150; seed: 3">: one attribute, a whole forest');
     if (stage.preview) {
       sway(stage, { yaw: 60, seconds: 14 });

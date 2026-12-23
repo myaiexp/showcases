@@ -3,7 +3,6 @@ import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,7 +14,7 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const { getUrlParameter } = stage.AFRAME.utils;
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const show = (): void => {
       log.show(
         [

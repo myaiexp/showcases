@@ -1,9 +1,9 @@
 // The debug component keeps the DOM attributes in sync with component data
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,8 +15,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const el = q(stage, '#e');
     const attr = (): string => Element.prototype.getAttribute.call(el, 'material') as string;
     const show = (): void => log.show(`scene has debug: ${'debug' in stage.scene.components}\nthe DOM says material="${attr()}"\ngetAttribute('material').color is ${el.getAttribute('material').color}`);
     const recolor = (c: string): void => {

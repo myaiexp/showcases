@@ -1,8 +1,8 @@
 // tick runs every frame before rendering and tock after, each with time and timeDelta
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -36,8 +36,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const c = (stage.scene.querySelector('#e') as Entity).components.clock!;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const c = q(stage, '#e').components.clock!;
     stage.every(250, () =>
       log.show(
         [

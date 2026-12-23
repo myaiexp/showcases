@@ -16,7 +16,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const tree = (o: import('three').Object3D, depth = 0, out: string[] = []): string[] => {
       const el = (o as unknown as { el?: Entity }).el;
       out.push(`${'  '.repeat(depth)}${o.type}${el?.id ? `  (el: #${el.id})` : ''}`);

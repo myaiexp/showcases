@@ -1,8 +1,8 @@
 // utils.throttle limits a function to once per interval while tick runs every frame
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -32,8 +32,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const foo = (stage.scene.querySelector('#e') as Entity).components.foo!;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const foo = q(stage, '#e').components.foo!;
     stage.every(250, () => log.show(`frames (tick calls): ${foo.frames}\nthrottled everySecond() calls: ${foo.seconds}`));
     stage.caption('throttle(this.everySecond, 1000, this)');
     if (stage.preview) sway(stage);

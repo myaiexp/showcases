@@ -1,6 +1,7 @@
 // <a-sky>: an equirectangular image around the camera, or a plain colour
 import { sway } from '../../shared/card.ts';
 import { button } from '../../shared/controls.ts';
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { panorama } from '../../shared/images.ts';
 
@@ -17,7 +18,7 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     if (stage.preview) sway(stage, { yaw: 60, pitch: 6, seconds: 14 });
-    const sky = stage.scene.querySelector('a-sky')!;
+    const sky = q(stage, 'a-sky');
     if (!stage.bar) return;
     let plain = false;
     const toggle = button(stage.bar, 'Plain colour', () => {

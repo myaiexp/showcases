@@ -1,8 +1,8 @@
 // Images preloaded in a-assets, referenced by id from several entities
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 import * as images from '../../shared/images.ts';
 
@@ -22,14 +22,14 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const assets = stage.scene.querySelector('a-assets') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const assets = q(stage, 'a-assets');
     const imgs = [...assets.querySelectorAll('img')] as unknown as HTMLImageElement[];
     log.show(`a-assets hasLoaded: ${assets.hasLoaded}\n` + imgs.map((i) => `#${i.id}: ${i.naturalWidth}x${i.naturalHeight}, complete ${i.complete}`).join('\n') + '\nchecker is used by two entities, loaded once');
     stage.caption('<img id="bricks"> in <a-assets>, then src="#bricks"');
     if (stage.preview) {
       sway(stage);
-      stage.every(1000, (i) => (stage.scene.querySelector('a-box') as Entity).object3D.rotation.set(0, i * 0.5, 0));
+      stage.every(1000, (i) => q(stage, 'a-box').object3D.rotation.set(0, i * 0.5, 0));
     }
   },
 });

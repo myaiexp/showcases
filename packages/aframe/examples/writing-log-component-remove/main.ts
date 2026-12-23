@@ -1,9 +1,9 @@
 // The remove handler takes the component's event listener away with the component
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -40,13 +40,13 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
+    const log = createLog(stage, { board: '#board', max: 4 });
     let heard = 0;
     stage.scene.addEventListener('note', (evt) => {
       heard++;
       log('log says: ' + (evt as CustomEvent<string>).detail);
     });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const el = q(stage, '#e');
     const emit = (): void => {
       const before = heard;
       el.emit('anEvent');

@@ -30,7 +30,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 5 });
+    const log = createLog(stage, { board: '#board', max: 5 });
     const el = document.querySelector('#lamp') as Entity;
 
     const inspect = (): void => {

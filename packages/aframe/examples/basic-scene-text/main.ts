@@ -1,8 +1,8 @@
 // The text component: value, color, width and anchor on a plain entity
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select, slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const label = stage.scene.querySelector('#label') as Entity;
+    const label = q(stage, '#label');
     stage.caption('text="value: Hello, A-Frame; color: #FAFAFA; width: 5; anchor: align"');
     const words = ['Hello, A-Frame', 'Text is SDF', 'Sharp at any size'];
     if (stage.preview) {

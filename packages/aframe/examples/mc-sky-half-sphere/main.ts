@@ -1,9 +1,9 @@
 // a-sky with theta-length 90 and radius 30 chops the sphere in half to match the ground
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import * as images from '../../shared/images.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -17,7 +17,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const sky = stage.scene.querySelector('#background') as Entity;
+    const sky = q(stage, '#background');
     stage.caption('<a-sky src="#skyTexture" theta-length="90" radius="30">');
     if (stage.preview) sway(stage, { yaw: 60, seconds: 12 });
     else if (stage.bar) slider(stage.bar, 'theta-length', [30, 180, 5], 90, (v) => sky.setAttribute('theta-length', v));

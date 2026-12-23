@@ -1,9 +1,9 @@
 // sceneOnly: the component attaches to <a-scene> and is refused on any other entity
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -24,8 +24,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 4 });
-    const box = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 4 });
+    const box = q(stage, '#e');
     log(`scene has mood: ${'mood' in stage.scene.components}`);
     const tryBox = (): void => {
       try {

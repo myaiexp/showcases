@@ -1,9 +1,9 @@
 // getAttribute returns component data with defaults; getDOMAttribute only what the markup or setAttribute set
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -14,8 +14,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const entity = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const entity = q(stage, '#e');
     const short = (v: unknown): string => JSON.stringify(v)?.slice(0, 56) ?? 'undefined';
     const read = (): void => {
       log.show(

@@ -1,4 +1,5 @@
 // Components register themselves with their system, which then manages all of them
+import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -46,9 +47,9 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const system = stage.scene.systems.bobber;
-    const spheres = [...stage.scene.querySelectorAll('a-sphere')] as Entity[];
+    const spheres = qa(stage, 'a-sphere');
     const show = (): void => log.show(`system.entities.length: ${system.entities.length}\nids: ${system.entities.map((e: Entity) => e.id).join(', ')}`);
     show();
     stage.caption('registerMe() in init, unregisterMe() in remove');

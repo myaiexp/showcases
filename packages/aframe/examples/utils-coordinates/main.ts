@@ -1,9 +1,9 @@
 // utils.coordinates parses and stringifies vec3 and vec4 strings and tests whether a string is one
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,8 +15,8 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const { coordinates } = stage.AFRAME.utils;
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
-    const dot = stage.scene.querySelector('#dot') as Entity;
+    const log = createLog(stage, { board: '#board', caption: false });
+    const dot = q(stage, '#dot');
     const samples = ['1 2 -3', '-1 1.5 -2', '2 1 -4 0.5', 'not coordinates'];
     const apply = (text: string): void => {
       const ok = coordinates.isCoordinates(text);

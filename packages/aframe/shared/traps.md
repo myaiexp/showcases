@@ -18,7 +18,7 @@ Found while building this gallery. Read before building an example; add to it.
   example per iframe this is harmless, but never register the same name twice in one example.
 - **Controls live in the gallery page.** `stage.bar` belongs to the parent document; build inputs
   with `shared/controls.ts`, which uses `bar.ownerDocument`. Their handlers can still call into the
-  scene (`stage.scene.querySelector(...)`).
+  scene (`q(stage, '#box')`).
 - **Cards** (`stage.preview`): the host adds `xr-mode-ui="enabled: false"`, `loading-screen="enabled: false"`,
   `device-orientation-permission-ui="enabled: false"` and `keyboard-shortcuts="enterVR: false"` to the
   `<a-scene>` unless the markup sets them, and devicePixelRatio is 1. A card has no pointer: keep it alive
@@ -58,8 +58,10 @@ Found while building this gallery. Read before building an example; add to it.
 
 ## Typing
 
-- `stage.scene.querySelector(...)` returns an `Entity` (types.ts overrides it); `document.querySelector`
-  does not, so pass the type: `document.querySelector<Entity>('#box')`.
+- In `run`, look entities up with `q(stage, '#box')` and `qa(stage, '.hit')` (`shared/dom.ts`): `q` throws,
+  naming the selector, when nothing matches. `test/aframe-lookups.test.ts` fails a direct
+  `stage.scene.querySelector`. An example teaching the DOM call writes `document.querySelector`, which
+  needs the type: `document.querySelector<Entity>('#box')`.
 - Under `noUncheckedIndexedAccess`, `el.components.foo` needs a `!`.
 
 ## Found building Components

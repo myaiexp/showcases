@@ -1,9 +1,9 @@
 // An a-sky with a 360 image from a-assets, switched between three panoramas
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { photos } from '../../shared/gallery.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => {
@@ -20,7 +20,7 @@ export default aframeExample(import.meta.url, {
   },
 
   run(stage) {
-    const sky = stage.scene.querySelector('#image-360') as Entity;
+    const sky = q(stage, '#image-360');
     const set = (id: string): void => {
       sky.setAttribute('src', '#' + id);
       stage.caption(`<a-sky id="image-360" radius="10" src="#${id}">`);

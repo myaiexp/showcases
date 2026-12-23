@@ -1,9 +1,9 @@
 // Every lifecycle handler writes to a log: init, update, play, tick, pause and remove
+import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
-import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -41,8 +41,8 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, max: 6 });
-    const el = stage.scene.querySelector('#e') as Entity;
+    const log = createLog(stage, { board: '#board', max: 6 });
+    const el = q(stage, '#e');
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
     const attach = (): void => el.setAttribute('lifecycle', 'speed: 1');
     attach();

@@ -1,5 +1,6 @@
 // <a-link>: portals with a 360° preview, a title and a highlight
 import { toggle } from '../../shared/controls.ts';
+import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { panorama } from '../../shared/images.ts';
 
@@ -18,7 +19,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const links = Array.from(stage.scene.querySelectorAll('a-link'));
+    const links = qa(stage, 'a-link');
     // highlighted swaps the border to highlightedColor; it cycles across the portals.
     stage.every(1200, (i) => links.forEach((link, k) => link.setAttribute('link', { highlighted: k === i % links.length })));
     // peekMode expands the middle portal's 360° image around the camera.

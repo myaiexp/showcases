@@ -25,7 +25,7 @@ export default aframeExample(import.meta.url, {
 
   async run(stage) {
     await itemsLoaded(stage.scene);
-    const log = createLog(stage, { board: stage.scene.querySelector('#board') as Entity, caption: false });
+    const log = createLog(stage, { board: '#board', caption: false });
     const data = (id: string): unknown => (document.querySelector('#' + id) as unknown as { data: unknown }).data;
     const describe = (id: string, note: string): string => {
       const d = data(id);
