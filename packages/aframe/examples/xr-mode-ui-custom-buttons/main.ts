@@ -1,6 +1,7 @@
 // xr-mode-ui: what the component builds or adopts for the Enter VR / Enter AR buttons
 import { select, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -20,9 +21,7 @@ export default aframeExample(import.meta.url, {
         return el ? (getComputedStyle(el).display === 'none' ? 'in the page, hidden (mode unsupported here)' : 'visible') : 'not present';
       };
       const text = `XRMode: ${d.XRMode}   enabled: ${d.enabled}\nmy VR button: ${state('#myEnterVRButton')}\nmy AR button: ${state('#myEnterARButton')}\ndefault buttons built: ${doc.querySelectorAll('.a-enter-vr, .a-enter-ar').length}`;
-      stage.caption(`XRMode: ${d.XRMode}, enabled: ${d.enabled}`);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text, `XRMode: ${d.XRMode}, enabled: ${d.enabled}`);
     };
     stage.every(300, report);
     if (stage.bar) {

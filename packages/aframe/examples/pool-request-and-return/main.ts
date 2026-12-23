@@ -1,6 +1,7 @@
 // pool__enemy="mixin: enemy; size: 6": request, play, return
 import { button, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
 
 type Pool = { requestEntity(): Entity | undefined; returnEntity(el: Entity): void; data: { size: number; dynamic: boolean } };
@@ -20,9 +21,7 @@ export default aframeExample(import.meta.url, {
     let seq = 0;
     const report = (note: string): void => {
       const text = `${note}   out: ${out.length}   pool size: ${pool().data.size}   dynamic: ${pool().data.dynamic}`;
-      stage.caption(text);
-      const r = stage.readout();
-      if (r) r.textContent = text;
+      showStatus(stage, text);
     };
     const spawn = (): void => {
       const el = pool().requestEntity();

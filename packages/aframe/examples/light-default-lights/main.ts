@@ -3,6 +3,7 @@ import { sway } from '../../shared/card.ts';
 import { qa } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -13,9 +14,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const report = (): void => {
       const text = `default lights in the DOM: ${qa(stage, '[data-aframe-default-light]').length}   (light elements: ${qa(stage, '[light]').length})`;
-      stage.caption(text);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text);
     };
     stage.every(300, report);
     // Any light the page adds registers with the light system, which removes the defaults.

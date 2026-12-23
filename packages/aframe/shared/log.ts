@@ -1,4 +1,4 @@
-// An example's log: lines shown in the readout, the caption and an in-scene text board
+// What an example tells the reader: a log of lines, or a live status, in the readout and caption
 import type { Stage } from './frame.ts';
 import type { Entity } from './types.ts';
 
@@ -15,6 +15,16 @@ export interface Log {
   show(text: string): void;
   clear(): void;
   readonly lines: readonly string[];
+}
+
+/**
+ * Shows a live value: `text` in the readout (full view only) and `caption` over the view.
+ * Pass a one-line `caption` when `text` runs to several lines.
+ */
+export function showStatus(stage: Stage, text: string, caption = text): void {
+  stage.caption(caption);
+  const out = stage.readout();
+  if (out) out.textContent = text;
 }
 
 /** Markup for a dark board that shows text: give it an id and `createLog` fills it. */

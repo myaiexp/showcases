@@ -3,6 +3,7 @@ import { sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
 import { slider, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => `
@@ -16,9 +17,7 @@ export default aframeExample(import.meta.url, {
       const rc = ray.components.raycaster as unknown as { intersectedEls: HTMLElement[] };
       const d = ray.getAttribute('raycaster');
       const text = `near ${d.near}  far ${d.far}  interval ${d.interval}  hits: ${rc.intersectedEls.length}`;
-      stage.caption(text);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text);
     };
     stage.every(200, report);
     if (stage.preview) {

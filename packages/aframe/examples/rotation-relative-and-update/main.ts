@@ -3,6 +3,7 @@ import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -18,9 +19,7 @@ export default aframeExample(import.meta.url, {
     const child = q(stage, '#child2');
     const show = (label: string): void => {
       const text = `${label}\nparent getAttribute('rotation') = ${fmt(parent.getAttribute('rotation'))} (degrees)   object3D.rotation.y = ${parent.object3D.rotation.y.toFixed(3)} rad\nchild2 local ${fmt(child.getAttribute('rotation'))}   world yaw = ${THREE.MathUtils.radToDeg(child.object3D.getWorldQuaternion(new THREE.Quaternion()).y * 2).toFixed(0)} (approx.)`;
-      stage.caption(label);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text, label);
     };
     const steps: [string, () => void][] = [
       ['object3D.rotation.set(degToRad(15), degToRad(30), degToRad(90))', () => parent.object3D.rotation.set(THREE.MathUtils.degToRad(15), THREE.MathUtils.degToRad(30), THREE.MathUtils.degToRad(90))],

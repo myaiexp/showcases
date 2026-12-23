@@ -20,12 +20,13 @@ interface FontFile {
   /** Name under fonts/, without extension. */
   name: string;
   face: keyof typeof FACES;
-  json?: boolean;
+  /** The font A-Frame draws with its msdf shader: an msdf-encoded atlas, described in JSON. The rest are sdf, described in .fnt text. */
+  msdf?: boolean;
 }
 
 /** The nine fonts of text.js `FONTS`, in the file names it asks for. The .png sits beside each. */
 const FILES: FontFile[] = [
-  { name: 'Roboto-msdf', face: 'regular', json: true },
+  { name: 'Roboto-msdf', face: 'regular', msdf: true },
   { name: 'DejaVu-sdf', face: 'regular' },
   { name: 'KelsonSans', face: 'regular' },
   { name: 'mozillavr', face: 'regular' },
@@ -43,7 +44,7 @@ async function build(): Promise<ReadonlyMap<string, string>> {
   const face = new FontFace(INTER, `url(${inter})`, { weight: '100 900' });
   document.fonts.add(await face.load());
   const atlases = new Map(await Promise.all(Object.entries(FACES).map(async ([key, f]) =>
-    [key, await buildAtlas(f, key === 'regular')] as const)));
+    [key, await buildAtlas(f, FILES.some((file) => file.msdf && file.face === key))] as const)));
 
   const blobs = new Map<string, string>();
   const pngUrls = new Map<string, string>();
@@ -51,13 +52,13 @@ async function build(): Promise<ReadonlyMap<string, string>> {
   for (const file of FILES) {
     const atlas = atlases.get(file.face)!;
     const { font } = atlas;
-    const png = file.json ? atlas.pngMsdf! : atlas.png;
+    const png = file.msdf ? atlas.pngMsdf! : atlas.png;
     const page = `${file.name}.png`;
-    const key = `${file.face}${file.json ? '/msdf' : ''}`;
+    const key = `${file.face}${file.msdf ? '/msdf' : ''}`;
     let pngUrl = pngUrls.get(key);
     if (!pngUrl) pngUrls.set(key, (pngUrl = URL.createObjectURL(png)));
     blobs.set(`fonts/${page}`, pngUrl);
-    blobs.set(file.json ? `fonts/${file.name}.json` : `fonts/${file.name}.fnt`, file.json
+    blobs.set(file.msdf ? `fonts/${file.name}.json` : `fonts/${file.name}.fnt`, file.msdf
       ? blobUrl(bmfontJson(font, page, -ROBOTO_Y_HACK), 'application/json')
       : blobUrl(bmfontText(font, page), 'text/plain'));
   }

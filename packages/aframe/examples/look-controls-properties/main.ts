@@ -2,6 +2,7 @@
 import { sway } from '../../shared/card.ts';
 import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { showStatus } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -20,9 +21,7 @@ export default aframeExample(import.meta.url, {
       const r = cam.getAttribute('rotation') as unknown as { x: number; y: number };
       const lc = cam.getAttribute('look-controls') as unknown as { enabled: boolean; reverseMouseDrag: boolean; mouseEnabled: boolean };
       const text = `yaw ${r.y.toFixed(0)}  pitch ${r.x.toFixed(0)}   enabled ${lc.enabled}  reverseMouseDrag ${lc.reverseMouseDrag}  mouseEnabled ${lc.mouseEnabled}`;
-      stage.caption(text);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text);
     };
     stage.every(150, report);
     if (stage.preview) return sway(stage, { yaw: 50, pitch: 10, seconds: 8 });

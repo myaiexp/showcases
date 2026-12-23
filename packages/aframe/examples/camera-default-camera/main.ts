@@ -3,6 +3,7 @@ import { sway } from '../../shared/card.ts';
 import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { fmt } from '../../shared/format.ts';
+import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -15,9 +16,7 @@ export default aframeExample(import.meta.url, {
     const report = (): void => {
       const el = stage.scene.camera.el;
       const text = `active camera: ${el.hasAttribute('data-aframe-default-camera') ? 'the default one' : 'our own'}   components: ${Object.keys(el.components).filter((n) => /camera|controls/.test(n)).join(', ')}   position ${fmt(el.object3D.position)}`;
-      stage.caption(text);
-      const out = stage.readout();
-      if (out) out.textContent = text;
+      showStatus(stage, text);
     };
     stage.every(250, report);
     if (stage.preview) return sway(stage, { yaw: 12 });
