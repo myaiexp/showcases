@@ -70,6 +70,8 @@ const mount: Mount = (el, ctx) => {
   const container = stage.pane();
   let board: QuickdrawInstance | undefined;
   let timer: (() => void) | null = null;
+  /** The board holds changes that storage does not. */
+  let unsaved = false;
   let saves = 0;
   let note = '';
 
@@ -91,6 +93,7 @@ const mount: Mount = (el, ctx) => {
     timer = null;
     if (!board) return;
     if (write(JSON.stringify(board.editor.store.getSnapshot()))) {
+      unsaved = false;
       saves++;
       note = `saved ${board.editor.store.size} records`;
     } else {
@@ -111,12 +114,27 @@ const mount: Mount = (el, ctx) => {
       editor.setCamera(cameraFor(editor, { x: 0, y: 0, w: 640, h: 360 }));
       note = raw ? 'stored copy was unreadable' : 'nothing stored yet';
     }
+    unsaved = false;
     // save: debounced, so a stroke's many writes become one setItem
     editor.store.listen(() => {
+      unsaved = true;
       timer?.();
       timer = stage.after(400, save);
     });
     report();
+  };
+  /** Rebuilds the board from storage, unless that would lose changes the browser will not store. */
+  const reload = () => {
+    if (unsaved) {
+      timer?.();
+      save(); // flush the pending debounce, or retry a save that was refused
+    }
+    if (unsaved) {
+      note = 'not reloaded: the latest changes could not be saved (storage is full or blocked), so the board stays as it is';
+      report();
+      return;
+    }
+    open();
   };
   stage.onDispose(() => {
     // leaving inside the debounce window must not lose the last stroke
@@ -124,20 +142,14 @@ const mount: Mount = (el, ctx) => {
   });
   open();
 
-  stage.button('Reload board', {
-    onClick: () => {
-      if (timer) {
-        timer();
-        save(); // flush the pending debounce first
-      }
-      open();
-    },
-  });
+  stage.button('Reload board', { onClick: reload });
   stage.button('Forget', {
     onClick: () => {
       timer?.();
       timer = null;
-      note = remove()
+      const removed = remove();
+      if (removed) unsaved = false; // forgotten on purpose: a reload must not save it again
+      note = removed
         ? 'stored copy removed (the board still has it; the next change saves again)'
         : 'could not remove the stored copy: storage is blocked';
       report();
@@ -171,7 +183,7 @@ const mount: Mount = (el, ctx) => {
       await stage.wait(900); // the debounce fires
       stage.say('reload: destroy the board, build a new one, restore');
       await stage.wait(900);
-      open();
+      reload();
       await stage.wait(2400);
     } while (stage.preview);
     if (!stage.preview) board!.editor.setTool('draw');

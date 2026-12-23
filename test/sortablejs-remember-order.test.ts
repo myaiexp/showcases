@@ -65,10 +65,37 @@ describe('Sortable remember-order example', () => {
 
   it('does not claim a saved order on reload when none is stored', () => {
     open();
+    button('Reload list').click();
+    expect(first()).toBe('Blue Hour');
+    expect(note()).toBe('Reloaded: no saved order, back to the original');
+  });
+
+  it('keeps a ranking the browser will not store on reload, and says why', () => {
+    open();
     blockStorage();
     rank();
     button('Reload list').click();
+    expect(first()).toBe('Golden Static');
+    expect(note()).toMatch(/^Not reloaded.*could not be saved/);
+  });
+
+  it('retries a refused save on reload, and rebuilds once it is stored', () => {
+    open();
+    blockStorage();
+    rank();
+    vi.restoreAllMocks();
+    button('Reload list').click();
+    expect(first()).toBe('Golden Static');
+    expect(note()).toBe('Reloaded: rebuilt from the saved order');
+  });
+
+  it('Reset still drops a ranking that was never stored', () => {
+    open();
+    blockStorage();
+    rank();
+    button('Reset').click();
     expect(first()).toBe('Blue Hour');
+    button('Reload list').click();
     expect(note()).toBe('Reloaded: no saved order, back to the original');
   });
 

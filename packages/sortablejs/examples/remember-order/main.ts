@@ -54,9 +54,12 @@ const mount: Mount = (el, { preview, signal }) => {
   el.classList.toggle('compact', preview);
   const note = head.querySelector('.note')!;
   let sortable: Sortable | null = null;
+  /** The list is in an order the browser refused to store. */
+  let unsaved = false;
 
   const build = (): void => {
     if (sortable?.el) sortable.destroy();
+    unsaved = false;
     list.replaceChildren();
     for (const a of ALBUMS) {
       const li = document.createElement('li');
@@ -78,7 +81,8 @@ const mount: Mount = (el, { preview, signal }) => {
         // set runs after every drop, before Sortable ends the drag: a throw here would leave
         // that drag open, and with it every other list on the page.
         set: (s) => {
-          if (!writeOrder(PREFIX + groupName(s), s.toArray().join('|'))) flash('Could not save: storage is full or blocked');
+          unsaved = !writeOrder(PREFIX + groupName(s), s.toArray().join('|'));
+          if (unsaved) flash('Could not save: storage is full or blocked');
         },
       },
     });
@@ -98,7 +102,11 @@ const mount: Mount = (el, { preview, signal }) => {
     flash(readOrder(key) ? 'Reloaded: rebuilt from the saved order' : 'Reloaded: no saved order, back to the original');
   };
   if (!preview) {
-    button(head, 'Reload list', reload);
+    button(head, 'Reload list', () => {
+      if (unsaved) sortable?.save(); // storage may have room again
+      if (unsaved) flash('Not reloaded: your order could not be saved (storage is full or blocked), so the list stays as it is');
+      else reload();
+    });
     button(head, 'Reset', () => {
       const cleared = clearOrder(key);
       build();
