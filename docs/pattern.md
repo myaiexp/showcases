@@ -289,11 +289,13 @@ pushed the VPS into an out-of-memory kill. So the work is split:
 - **`pnpm check:pkg [<pkg>...]`** (`scripts/check.ts`) is the builder's check. Each
   package gets its own tsconfig, written to `node_modules/.cache/showcases-check/`. That
   tsconfig extends the root one and includes only `packages/<pkg>`, `src/**/*.d.ts` and the
-  package's `test/<pkg>-*.test.ts` files (vitest never type-checks, so tsc is what catches
-  their strict-index errors), so the compiler options are the same and only the file set is
-  smaller (about 0.5 GB at most). It never builds. The integrity test then runs for those
-  packages only (`SHOWCASES_PACKAGES`), with any `test/<pkg>-*.test.ts`. With no args, the scope comes from the branch's diff against
-  master plus untracked files. A `packages/<pkg>/` path adds that package. A path under
+  tests that cover the package: `test/<pkg>-*.test.ts`, plus any `test/*.test.ts` whose own
+  source names `packages/<pkg>/`, such as `gallery-controls.test.ts` (vitest never
+  type-checks, so tsc is what catches their strict-index errors), so the compiler options are
+  the same and only the file set is smaller (about 0.5 GB at most). It never builds. The
+  integrity test then runs for those packages only (`SHOWCASES_PACKAGES`), with those same
+  test files. With no args, the scope comes from the branch's diff against master plus
+  untracked files. A `packages/<pkg>/` path adds that package. A path under
   any other root tsconfig `include` entry adds the app-shell type-check and every test.
   `tsconfig.json`, or anything under a directory the tsconfig `paths` point into (`src`,
   through `@/*`), brings in the whole-repo tsc, because every package imports it. An

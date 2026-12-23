@@ -52,18 +52,26 @@ export function scopeOf(
 }
 
 /**
- * The test files that belong to the given packages: `test/<pkg>-*.test.ts`. A file belongs
- * to the longest slug it starts with, so `three-js-x.test.ts` is three-js's even when a
- * package named `three` exists.
+ * The test files that cover the given packages, from a map of test path to source text.
+ * Two ways in: the name `test/<pkg>-*.test.ts`, or a source that names `packages/<pkg>/`
+ * (a test named after a topic, importing from several galleries). A name belongs to the
+ * longest slug it starts with, so `three-js-x.test.ts` is three-js's even when a package
+ * named `three` exists. Only the test's own text is read, not the helpers it imports.
  */
-export function packageTestFiles(testFiles: readonly string[], inScope: readonly string[], packages: readonly string[]): string[] {
+export function packageTestFiles(
+  tests: ReadonlyMap<string, string>,
+  inScope: readonly string[],
+  packages: readonly string[],
+): string[] {
   const bySlugLength = [...packages].sort((a, b) => b.length - a.length);
   const wanted = new Set(inScope);
-  return testFiles.filter((file) => {
+  const covers = (file: string, source: string): boolean => {
     const name = file.slice(file.lastIndexOf('/') + 1);
     const owner = bySlugLength.find((slug) => name.startsWith(`${slug}-`));
-    return owner !== undefined && wanted.has(owner);
-  });
+    if (owner !== undefined && wanted.has(owner)) return true;
+    return inScope.some((slug) => source.includes(`packages/${slug}/`));
+  };
+  return [...tests].filter(([file, source]) => covers(file, source)).map(([file]) => file);
 }
 
 /** The root tsconfig's include entries other than `packages`: what the core check covers. */
