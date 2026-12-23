@@ -1,0 +1,24 @@
+# Weekly check of the locked dependencies against published security advisories
+# Separate from pages.yml so an advisory in a demo library never blocks a deploy.
+name: advisories
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Same pin as pages.yml: update both together.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Reads the lockfile only; nothing is installed. Triage a failure per docs/advisories.md.
+      - run: pnpm check:advisories

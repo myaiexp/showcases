@@ -1,6 +1,7 @@
 // Scaffolds packages/<slug>/ from npm registry metadata
 // Usage: pnpm new-package <slug> <npm-name> <Category>
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { packageFile } from './new-package/package-file.ts';
 import { starterStage, starterTraps } from './new-package/starter.ts';
 import { join } from 'node:path';
 import { CATEGORIES, type Category } from '../src/types.ts';
@@ -40,22 +41,7 @@ async function main(): Promise<void> {
   for (const sub of ['docs', 'examples', 'comparisons', 'shared']) mkdirSync(join(dir, sub), { recursive: true });
   writeFileSync(
     join(dir, 'package.ts'),
-    `// ${npm}: ${(meta.description ?? '').slice(0, 70)}
-import { definePackage } from '@/types.ts';
-
-export default definePackage({
-  name: ${JSON.stringify(npm)},
-  npm: ${JSON.stringify(npm)},
-  tagline: ${JSON.stringify(meta.description ?? '')},
-  category: ${JSON.stringify(category as Category)},
-  homepage: ${JSON.stringify(homepage)},
-  docsUrl: ${JSON.stringify(homepage)},
-  repo: ${JSON.stringify(repo)},
-  added: '${today}',
-  // The official docs' own chapter order, filled in after vendoring.
-  sections: ['Basics'],
-});
-`,
+    packageFile({ npm, description: meta.description ?? '', category: category as Category, homepage, repo, today }),
   );
   writeFileSync(
     join(dir, 'docs', 'SOURCE.json'),

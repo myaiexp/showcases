@@ -42,7 +42,9 @@ export interface Stage extends Lifecycle, BoundControls {
 
 /** Parses Shiki's HTML into nodes, keeping its inline styles, classes and data attributes. */
 export function htmlToFragment(html: string): DocumentFragment {
-  return DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true });
+  const fragment = DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true });
+  if (!fragment) throw new Error('DOMPurify could not parse the highlighted HTML');
+  return fragment;
 }
 
 export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptions = {}): Stage {

@@ -55,6 +55,8 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   config; CI checks the whole repo on every land (same section).
   Never `vite build` on the VPS: `build-lock --check --no-local vite build` (same section).
 - `pnpm test:coverage`: app shell and tooling tests with a coverage floor (same section); CI enforces it.
+- `pnpm check:advisories`: security advisories in the locked dependencies, also a weekly workflow.
+  Triage and the ignore list: [docs/advisories.md](docs/advisories.md).
 - `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`
   for a reference example or `pnpm new-showcase <pkg> <slug> "<Title>"` for a showcase.
 - `pnpm vendor-docs <pkg>`: (re)fetch a package's docs from its `docs/SOURCE.json`.
