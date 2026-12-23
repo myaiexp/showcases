@@ -15,7 +15,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const report = (): void => {
       const el = stage.scene.camera.el;
-      const text = `active camera: ${el.hasAttribute('data-aframe-default-camera') ? 'the default one' : 'our own'}   components: ${Object.keys(el.components).filter((n) => /camera|controls/.test(n)).join(', ')}   position ${fmt(el.object3D.position)}`;
+      const text = `active camera: ${el.hasAttribute('aframe-injected') ? 'the default one' : 'our own'}   components: ${Object.keys(el.components).filter((n) => /camera|controls/.test(n)).join(', ')}   position ${fmt(el.object3D.position)}`;
       showStatus(stage, text);
     };
     stage.every(250, report);
