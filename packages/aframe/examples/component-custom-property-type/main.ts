@@ -1,5 +1,5 @@
 // A custom property type: parse turns the string into data, stringify turns it back for the DOM
-import { q } from '../../shared/dom.ts';
+import { attributeText, q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -38,7 +38,7 @@ export default aframeExample(import.meta.url, {
       log.show(
         [
           `data.myProperty: ${JSON.stringify(el.getAttribute('foo').myProperty)}`,
-          `after flushToDOM(), attribute text: foo="${el.getAttribute('foo').myProperty.join('/') && el.attributes.getNamedItem('foo')?.value}"`,
+          `after flushToDOM(), attribute text: foo="${attributeText(el, 'foo')}"`,
         ].join('\n'),
       );
     };

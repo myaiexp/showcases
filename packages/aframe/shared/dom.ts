@@ -1,4 +1,4 @@
-// The scene's DOM: typed element lookups and waiting for asset items
+// The scene's DOM: typed element lookups, raw attribute text, and waiting for asset items
 import type { Stage } from './frame.ts';
 import type { Entity } from './types.ts';
 
@@ -7,6 +7,14 @@ export function q(stage: Stage, selector: string): Entity {
   const el = stage.scene.querySelector(selector);
   if (!el) throw new Error(`No entity matches ${selector}`);
   return el as Entity;
+}
+
+/**
+ * The text of an attribute as the DOM holds it, or null when it is not set. A-Frame overrides
+ * getAttribute on its elements to return a component's parsed data, so this calls the original.
+ */
+export function attributeText(el: Element, name: string): string | null {
+  return Element.prototype.getAttribute.call(el, name);
 }
 
 /** Every entity in the scene matching `selector`. */

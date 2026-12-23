@@ -14,8 +14,12 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const show = (): void => stage.caption(`sortTransparentObjects: ${stage.scene.getAttribute('renderer').sortTransparentObjects}`);
+    const setSort = (on: boolean): void => {
+      stage.scene.setAttribute('renderer', { sortTransparentObjects: on });
+      show();
+    };
     show();
-    if (stage.bar) toggle(stage.bar, 'sortTransparentObjects', false, (v) => (stage.scene.setAttribute('renderer', { sortTransparentObjects: v }), show()));
-    if (stage.preview) stage.every(2200, (i) => (stage.scene.setAttribute('renderer', { sortTransparentObjects: i % 2 === 1 }), show()));
+    if (stage.bar) toggle(stage.bar, 'sortTransparentObjects', false, setSort);
+    if (stage.preview) stage.every(2200, (i) => setSort(i % 2 === 1));
   },
 });

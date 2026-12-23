@@ -1,5 +1,5 @@
 // A-Frame keeps component data in memory; flushToDOM writes it back to the element's attributes
-import { q } from '../../shared/dom.ts';
+import { attributeText, q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -20,7 +20,7 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { board: '#board', caption: false });
     const entity = q(stage, '#e');
     const kid = q(stage, '#kid');
-    const dom = (el: Entity): string => `${el.id}: material="${el.getAttribute('material') && (el as HTMLElement).attributes.getNamedItem('material')?.value}"`;
+    const dom = (el: Entity): string => `${el.id}: material="${attributeText(el, 'material')}"`;
     const read = (title: string): void => {
       log.show(`${title}\nDOM now -> ${dom(entity)}\nDOM now -> ${dom(kid)}`);
       stage.caption(title);

@@ -1,5 +1,5 @@
 // The raw DOM attribute versus component data, with and without the debug component
-import { q } from '../../shared/dom.ts';
+import { attributeText, q } from '../../shared/dom.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { fmt } from '../../shared/format.ts';
@@ -13,10 +13,10 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const el = q(stage, '#mover');
-    const raw = (): string => Element.prototype.getAttribute.call(el, 'position') as string;
     stage.every(200, () => {
-      const text = `debug on: ${stage.scene.hasAttribute('debug')}\nDOM attribute  position="${raw()}"\ncomponent data  ${fmt(el.object3D.position)}`;
-      showStatus(stage, text, `DOM position="${raw()}"`);
+      const raw = attributeText(el, 'position');
+      const text = `debug on: ${stage.scene.hasAttribute('debug')}\nDOM attribute  position="${raw}"\ncomponent data  ${fmt(el.object3D.position)}`;
+      showStatus(stage, text, `DOM position="${raw}"`);
     });
     if (stage.bar) {
       toggle(stage.bar, 'debug', false, (v) => (v ? stage.scene.setAttribute('debug', '') : stage.scene.removeAttribute('debug')));

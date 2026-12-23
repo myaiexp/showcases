@@ -22,7 +22,12 @@ export default aframeExample(import.meta.url, {
       stage.caption(text);
     };
     show();
-    if (stage.bar) toggle(stage.bar, 'scale z = -1 (reflected)', true, (v) => (dome.setAttribute('scale', `1 1 ${v ? -1 : 1}`), show()));
+    if (stage.bar) {
+      toggle(stage.bar, 'scale z = -1 (reflected)', true, (v) => {
+        dome.setAttribute('scale', `1 1 ${v ? -1 : 1}`);
+        show();
+      });
+    }
     if (stage.preview) sway(stage, { yaw: 40, seconds: 12 });
   },
 });

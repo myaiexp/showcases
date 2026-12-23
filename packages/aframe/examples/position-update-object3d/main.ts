@@ -25,8 +25,15 @@ export default aframeExample(import.meta.url, {
       const text = `${label}\ngetAttribute('position') = ${fmt(live)}   same object as object3D.position: ${live === el.object3D.position}`;
       showStatus(stage, text, label);
     };
-    steps.forEach(([label, fn]) => stage.bar && button(stage.bar, label, () => (fn(), show(label))));
-    if (stage.preview) stage.every(1200, (i) => (steps[(i - 1) % 4]![1](), show(steps[(i - 1) % 4]![0])));
+    const runStep = (i: number): void => {
+      const [label, apply] = steps[i % steps.length]!;
+      apply();
+      show(label);
+    };
+    if (stage.bar) {
+      for (const [i, [label]] of steps.entries()) button(stage.bar, label, () => runStep(i));
+    }
+    if (stage.preview) stage.every(1200, (i) => runStep(i - 1));
     else show('press a button');
   },
 });

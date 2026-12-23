@@ -21,8 +21,14 @@ export default aframeExample(import.meta.url, {
       const text = `animationcomplete  via setAttribute: ${counts.setAttribute}   via emit: ${counts.emit}`;
       showStatus(stage, text);
     };
-    set.addEventListener('animationcomplete', () => (counts.setAttribute++, show()));
-    emit.addEventListener('animationcomplete__slide', () => (counts.emit++, show()));
+    set.addEventListener('animationcomplete', () => {
+      counts.setAttribute++;
+      show();
+    });
+    emit.addEventListener('animationcomplete__slide', () => {
+      counts.emit++;
+      show();
+    });
     show();
 
     const fireSet = (): void => {
@@ -34,6 +40,11 @@ export default aframeExample(import.meta.url, {
       button(stage.bar, 'setAttribute (same data)', fireSet);
       button(stage.bar, 'emit startEvent', fireEmit);
     }
-    if (stage.preview) stage.every(1800, () => (fireSet(), fireEmit()));
+    if (stage.preview) {
+      stage.every(1800, () => {
+        fireSet();
+        fireEmit();
+      });
+    }
   },
 });

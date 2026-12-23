@@ -24,7 +24,10 @@ export default aframeExample(import.meta.url, {
       const spheres = qa(stage, 'a-sphere[data-extra]');
       spheres[spheres.length - 1]?.remove();
     };
-    const addTagged = (): void => (add(), stage.scene.lastElementChild!.setAttribute('data-extra', ''));
+    const addTagged = (): void => {
+      add();
+      stage.scene.lastElementChild!.setAttribute('data-extra', '');
+    };
     if (stage.bar) {
       button(stage.bar, 'add 20 spheres', () => Array.from({ length: 20 }, addTagged));
       button(stage.bar, 'remove 20', () => Array.from({ length: 20 }, remove));

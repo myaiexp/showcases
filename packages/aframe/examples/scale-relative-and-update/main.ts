@@ -30,8 +30,15 @@ export default aframeExample(import.meta.url, {
       ['object3D.scale.multiplyScalar(0.5)', () => void s.multiplyScalar(0.5)],
       ["setAttribute('scale', {x: 1.5, y: 1.5, z: 1.5})", () => inner.setAttribute('scale', { x: 1.5, y: 1.5, z: 1.5 })],
     ];
-    steps.forEach(([label, fn]) => stage.bar && button(stage.bar, label, () => (fn(), show(label))));
-    if (stage.preview) stage.every(1300, (i) => (steps[(i - 1) % 4]![1](), show(steps[(i - 1) % 4]![0])));
+    const runStep = (i: number): void => {
+      const [label, apply] = steps[i % steps.length]!;
+      apply();
+      show(label);
+    };
+    if (stage.bar) {
+      for (const [i, [label]] of steps.entries()) button(stage.bar, label, () => runStep(i));
+    }
+    if (stage.preview) stage.every(1300, (i) => runStep(i - 1));
     else show('press a button');
   },
 });

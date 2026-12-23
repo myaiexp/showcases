@@ -23,7 +23,13 @@ export default aframeExample(import.meta.url, {
       floor.setAttribute('material', 'repeat', `${r.x} ${r.y}`);
       stage.caption(`repeat: ${r.x} ${r.y}`);
     };
-    slider(stage.bar!, 'repeat x', [1, 20, 1], r.x, (v) => ((r.x = v), apply()));
-    slider(stage.bar!, 'repeat y', [1, 20, 1], r.y, (v) => ((r.y = v), apply()));
+    slider(stage.bar!, 'repeat x', [1, 20, 1], r.x, (v) => {
+      r.x = v;
+      apply();
+    });
+    slider(stage.bar!, 'repeat y', [1, 20, 1], r.y, (v) => {
+      r.y = v;
+      apply();
+    });
   },
 });

@@ -18,6 +18,9 @@ export default aframeExample(import.meta.url, {
       return;
     }
     // 10^-3.6 (the default, 0.00025) up to 10^-0.8.
-    slider(stage.bar!, 'log10(density)', [-3.6, -0.8, 0.1], Math.log10(0.08), (v) => (stage.scene.setAttribute('fog', 'density', 10 ** v), show()));
+    slider(stage.bar!, 'log10(density)', [-3.6, -0.8, 0.1], Math.log10(0.08), (v) => {
+      stage.scene.setAttribute('fog', 'density', 10 ** v);
+      show();
+    });
   },
 });

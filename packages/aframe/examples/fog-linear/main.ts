@@ -21,7 +21,10 @@ export default aframeExample(import.meta.url, {
       stage.every(150, show);
       return;
     }
-    const set = (k: string) => (v: number) => (stage.scene.setAttribute('fog', k, v), show());
+    const set = (k: string) => (v: number): void => {
+      stage.scene.setAttribute('fog', k, v);
+      show();
+    };
     slider(stage.bar!, 'near', [0, 30, 1], 2, set('near'));
     slider(stage.bar!, 'far', [3, 80, 1], 20, set('far'));
   },

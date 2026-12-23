@@ -1,4 +1,5 @@
 // An event-set stand-in written from the guides' prose: setAttribute calls fired by events
+import { attributeText } from './dom.ts';
 import type { AFrame, Entity } from './types.ts';
 
 /**
@@ -38,7 +39,7 @@ export function registerEventSet(AFRAME: AFrame): void {
       this.listening = event;
       this.sets = {};
       // The schema drops unknown properties, so read the attribute text the markup gave.
-      const raw = Element.prototype.getAttribute.call(this.el, this.attrName) as string | null;
+      const raw = attributeText(this.el, this.attrName);
       const given = raw ? (AFRAME.utils.styleParser.parse(raw) as Record<string, unknown>) : (this.attrValue as Record<string, unknown>);
       for (const [key, value] of Object.entries(given)) {
         if (!key.startsWith('_') && value !== undefined) (this.sets as Record<string, unknown>)[key] = value;

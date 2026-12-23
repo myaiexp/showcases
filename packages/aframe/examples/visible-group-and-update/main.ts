@@ -20,8 +20,14 @@ export default aframeExample(import.meta.url, {
       const text = `${via}\ngetAttribute('visible') = ${group.getAttribute('visible')}   object3D.visible = ${group.object3D.visible}`;
       showStatus(stage, text, `${via}: visible = ${group.object3D.visible}`);
     };
-    const viaAttribute = (): void => (group.setAttribute('visible', !group.object3D.visible), show("setAttribute('visible', …)"));
-    const viaThree = (): void => ((group.object3D.visible = !group.object3D.visible), show('object3D.visible = …'));
+    const viaAttribute = (): void => {
+      group.setAttribute('visible', !group.object3D.visible);
+      show("setAttribute('visible', …)");
+    };
+    const viaThree = (): void => {
+      group.object3D.visible = !group.object3D.visible;
+      show('object3D.visible = …');
+    };
     if (stage.bar) {
       button(stage.bar, "setAttribute('visible', !visible)", viaAttribute);
       button(stage.bar, 'object3D.visible = !visible', viaThree);

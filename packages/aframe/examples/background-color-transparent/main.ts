@@ -17,6 +17,10 @@ export default aframeExample(import.meta.url, {
       const b = stage.scene.getAttribute('background');
       stage.caption(`background: color ${b.color}, transparent ${b.transparent}`);
     };
+    const setTransparent = (on: boolean): void => {
+      stage.scene.setAttribute('background', 'transparent', on);
+      show();
+    };
     show();
     if (stage.bar) {
       color(stage.bar, 'color', '#223344', (r, g, b) => {
@@ -24,8 +28,8 @@ export default aframeExample(import.meta.url, {
         stage.scene.setAttribute('background', 'color', hex);
         show();
       });
-      toggle(stage.bar, 'transparent', false, (v) => (stage.scene.setAttribute('background', 'transparent', v), show()));
+      toggle(stage.bar, 'transparent', false, setTransparent);
     }
-    if (stage.preview) stage.every(1800, (i) => (stage.scene.setAttribute('background', 'transparent', i % 2 === 1), show()));
+    if (stage.preview) stage.every(1800, (i) => setTransparent(i % 2 === 1));
   },
 });

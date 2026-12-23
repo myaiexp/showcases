@@ -21,9 +21,18 @@ export default aframeExample(import.meta.url, {
     el.addEventListener('sound-loaded', (e) => log(`sound-loaded ${JSON.stringify(e.detail)}`));
     el.addEventListener('sound-ended', (e) => log(`sound-ended ${JSON.stringify(e.detail)}`));
     stage.caption('Press play (browsers need a click before audio starts)');
-    button(stage.bar!, 'playSound()', () => (sound().playSound(), log('playSound()')));
-    button(stage.bar!, 'pauseSound()', () => (sound().pauseSound(), log('pauseSound()')));
-    button(stage.bar!, 'stopSound()', () => (sound().stopSound(), log('stopSound()')));
+    button(stage.bar!, 'playSound()', () => {
+      sound().playSound();
+      log('playSound()');
+    });
+    button(stage.bar!, 'pauseSound()', () => {
+      sound().pauseSound();
+      log('pauseSound()');
+    });
+    button(stage.bar!, 'stopSound()', () => {
+      sound().stopSound();
+      log('stopSound()');
+    });
     toggle(stage.bar!, 'loop', false, (v) => el.setAttribute('sound', 'loop', v));
   },
 });

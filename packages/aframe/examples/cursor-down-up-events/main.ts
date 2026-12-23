@@ -17,8 +17,14 @@ export default aframeExample(import.meta.url, {
     const target = q(stage, '#target');
     const cursor = q(stage, '#cursor');
     const log = createLog(stage, { max: 5 });
-    target.addEventListener('mousedown', () => (target.setAttribute('scale', '0.8 0.8 0.8'), log('mousedown on the box (from pressbutton)')));
-    target.addEventListener('mouseup', () => (target.setAttribute('scale', '1 1 1'), log('mouseup on the box (from releasebutton)')));
+    target.addEventListener('mousedown', () => {
+      target.setAttribute('scale', '0.8 0.8 0.8');
+      log('mousedown on the box (from pressbutton)');
+    });
+    target.addEventListener('mouseup', () => {
+      target.setAttribute('scale', '1 1 1');
+      log('mouseup on the box (from releasebutton)');
+    });
     target.addEventListener('click', () => {
       target.setAttribute('color', `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`);
       log('click');

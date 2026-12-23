@@ -28,8 +28,15 @@ export default aframeExample(import.meta.url, {
       ["setAttribute('rotation', {x: 0, y: 45, z: 0})", () => parent.setAttribute('rotation', { x: 0, y: 45, z: 0 })],
     ];
     const names = ['rotation.set(degToRad…)', 'rotation.x += Math.PI', 'setAttribute 15 30 90', 'setAttribute 0 45 0'];
-    steps.forEach(([label, fn], n) => stage.bar && button(stage.bar, names[n]!, () => (fn(), show(label))));
-    if (stage.preview) stage.every(1500, (i) => (steps[(i - 1) % 4]![1](), show(steps[(i - 1) % 4]![0])));
+    const runStep = (i: number): void => {
+      const [label, apply] = steps[i % steps.length]!;
+      apply();
+      show(label);
+    };
+    if (stage.bar) {
+      for (const [i, name] of names.entries()) button(stage.bar, name, () => runStep(i));
+    }
+    if (stage.preview) stage.every(1500, (i) => runStep(i - 1));
     else show('press a button');
   },
 });

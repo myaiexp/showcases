@@ -15,6 +15,6 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     stage.caption('left: fogged   right: material fog: false');
     if (stage.preview) return sway(stage, { yaw: 10 });
-    toggle(stage.bar!, 'first right-hand sphere: fog', false, (v) => (q(stage, '#clear-first').setAttribute('material', 'fog', v), void 0));
+    toggle(stage.bar!, 'first right-hand sphere: fog', false, (v) => q(stage, '#clear-first').setAttribute('material', 'fog', v));
   },
 });
