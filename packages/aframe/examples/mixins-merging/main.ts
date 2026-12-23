@@ -25,17 +25,18 @@ export default aframeExample(import.meta.url, {
       const g = e.getAttribute('geometry');
       log.show(`mixin="${e.getAttribute('mixin')}" geometry="depth: 0.5"\n-> primitive ${g.primitive}, height ${g.height}, depth ${g.depth}, width ${g.width}`);
     };
+    const applyMixins = (v: string): void => {
+      e.setAttribute('mixin', v);
+      show();
+    };
     show();
     stage.caption('wide + tall + box + the entity own depth, merged into one geometry');
     const sets = ['wide tall box', 'tall box', 'wide box', 'box'];
     if (stage.preview) {
       sway(stage);
-      stage.every(1500, (i) => e.setAttribute('mixin', sets[i % 4]!));
+      stage.every(1500, (i) => applyMixins(sets[i % sets.length]!));
     } else if (stage.bar) {
-      select(stage.bar, 'mixin attribute', sets, 'wide tall box', (v) => {
-        e.setAttribute('mixin', v);
-        show();
-      });
+      select(stage.bar, 'mixin attribute', sets, 'wide tall box', applyMixins);
     }
   },
 });

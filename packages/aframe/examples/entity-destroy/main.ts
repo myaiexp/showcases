@@ -29,13 +29,13 @@ export default aframeExample(import.meta.url, {
     let el = holder.querySelector('#e') as Entity;
     const attachedDestroy = (): void => {
       if (!el.parentNode) return;
-      (el as Entity & { destroy(): void }).destroy();
+      el.destroy();
       log('destroy() while attached: ignored, still in the scene');
     };
     const detachedDestroy = (): void => {
       if (!el.parentNode) return;
       holder.removeChild(el);
-      (el as Entity & { destroy(): void }).destroy();
+      el.destroy();
       log('removeChild, then destroy(): detached and cleaned up');
       setTimeout(() => (el = make()), 700);
     };

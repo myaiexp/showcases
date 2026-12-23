@@ -37,6 +37,7 @@ SwiftShader**).
   `test/aframe-gltf.test.ts` checks the glTF props built in code.
   `test/aframe-assets.test.ts` fails an `<a-asset-item>` that reads a glTF model as text.
   `test/aframe-net.test.ts` and `test/aframe-host.test.ts` cover the runtime guard and the iframe host.
+  `test/aframe-boards.test.ts` checks that a text board follows the entity it reports.
 - **AG Charts** (`ag-charts`, `ag-charts-community` 14, Community only: no Enterprise page, block or
   `ag-charts-enterprise` import): build on `shared/stage.ts` (`createStage`), which holds no chart options.
   Each example writes `stage.own(AgCharts.create({ ...stage.options, … }))` and spreads `stage.options` into

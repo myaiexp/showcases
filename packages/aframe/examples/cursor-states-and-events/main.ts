@@ -24,7 +24,7 @@ export default aframeExample(import.meta.url, {
         const d = evt.detail as { intersectedEl?: Entity; mouseEvent?: MouseEvent; intersection?: { point: { x: number; y: number; z: number } } };
         const button = d.mouseEvent ? ` button ${BUTTON_NAMES[d.mouseEvent.button] ?? d.mouseEvent.button}` : '';
         const point = name === 'click' && d.intersection ? ` at ${d.intersection.point.x.toFixed(1)} ${d.intersection.point.y.toFixed(1)}` : '';
-        log(`${name}: ${d.intersectedEl?.id ?? '-'}${button}${point}   cursor [${cursor.states.join(', ')}]  target [${(d.intersectedEl as Entity | undefined)?.states.join(', ') ?? ''}]`);
+        log(`${name}: ${d.intersectedEl?.id ?? '-'}${button}${point}   cursor [${cursor.states.join(', ')}]  target [${d.intersectedEl?.states.join(', ') ?? ''}]`);
       });
     }
     for (const el of qa(stage, '.hit')) {

@@ -14,16 +14,18 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const log = createLog(stage, { board: '#board', caption: false });
     const s = stage.scene;
-    const behaviors = (s as unknown as { behaviors: unknown }).behaviors;
-    const count = (b: unknown): string =>
-      Array.isArray(b) ? String(b.length) : Object.entries(b as Record<string, unknown[]>).map(([k, v]) => `${k} ${v.length}`).join(', ');
+    /** Instances per component name; one with both handlers is in both arrays. */
+    const countBehaviors = (): string =>
+      Object.entries(s.behaviors)
+        .map(([name, { tick, tock }]) => `${name} ${new Set([...tick.array, ...tock.array]).size}`)
+        .join(', ');
     stage.every(300, () =>
       log.show(
         [
-          `behaviors (components with tick/tock): ${count(behaviors)}`,
+          `behaviors (components with tick/tock): ${countBehaviors()}`,
           `camera: ${s.camera.type}, fov ${s.camera.fov}`,
           `canvas: ${s.canvas.tagName.toLowerCase()} ${s.canvas.width}x${s.canvas.height}`,
-          `isMobile: ${(s as unknown as { isMobile: boolean }).isMobile}`,
+          `isMobile: ${s.isMobile}`,
           `object3D: ${s.object3D.type} with ${s.object3D.children.length} children`,
           `renderer: ${s.renderer.constructor.name}`,
           `renderStarted: ${s.renderStarted}`,

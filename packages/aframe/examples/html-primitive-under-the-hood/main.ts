@@ -23,21 +23,19 @@ export default aframeExample(import.meta.url, {
       const f = (e: Entity): string => `geometry ${e.getAttribute('geometry').primitive} w${e.getAttribute('geometry').width}, material ${e.getAttribute('material').color}`;
       log.show(`<a-box color="red" width="3">                    ${f(prim)}\n<a-entity geometry="primitive: box; width: 3" ...>  ${f(ent)}`);
     };
+    const setColor = (color: string): void => {
+      prim.setAttribute('color', color);
+      ent.setAttribute('material', 'color', color);
+      // The primitive applies its mapped attribute in a microtask, after setAttribute returns.
+      queueMicrotask(show);
+    };
     show();
     stage.caption('<a-box color="red" width="3"> = geometry + material');
     if (stage.preview) {
       sway(stage);
-      stage.every(1500, (i) => {
-        prim.setAttribute('color', i % 2 ? 'blue' : 'red');
-        ent.setAttribute('material', 'color', i % 2 ? 'blue' : 'red');
-        show();
-      });
+      stage.every(1500, (i) => setColor(i % 2 ? 'blue' : 'red'));
     } else if (stage.bar) {
-      button(stage.bar, 'Set color on both', () => {
-        prim.setAttribute('color', 'crimson');
-        ent.setAttribute('material', 'color', 'crimson');
-        show();
-      });
+      button(stage.bar, 'Set color on both', () => setColor('crimson'));
     }
   },
 });

@@ -50,6 +50,13 @@ Found while building this gallery. Read before building an example; add to it.
 
 - **`a-link.md` lists a `src` attribute; 1.8.0 maps `image`** (`<a-link image="#thumb">`).
 - **`stateremoved` passes the state name itself as `evt.detail`**; `entity.md` reads `evt.detail.state`, which is undefined.
+- **`scene.behaviors` is an object, not an array** as `scene.md` says: `{ [component name]: { tick: { array }, tock: { array } } }`.
+- **`extendDeep` copies nested objects by reference** when the target lacks the key (deep-assign). Call
+  `getMeshMixin()` once per `registerPrimitive`: two primitives built from one mixin share `defaultComponents`
+  and `mappings`, and the last registration's defaults win for both.
+- **A primitive applies a mapped attribute (`sides`, `color`) after `setAttribute` returns**: a
+  MutationObserver delivers it in a microtask. To read the component's new data, use `queueMicrotask(read)`.
+  Component attributes (`setAttribute('material', …)`) and `mixin` apply at once.
 - **`removeObject3D` deletes the key from `object3DMap`**; the docs say it sets it to null.
 - **`developing-with-threejs.md` uses `Matrix4.getInverse` and `applyMatrix`**, both gone from three.js: use
   `.copy(m).invert()` and `applyMatrix4`.

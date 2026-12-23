@@ -32,19 +32,20 @@ export default aframeExample(import.meta.url, {
       );
       stage.caption('position="1 2 3"   light="type: point; color: crimson"');
     };
+    const setLightColor = (color: string): void => {
+      multi.setAttribute('light', 'color', color);
+      show();
+    };
     show();
     if (stage.preview) {
       sway(stage);
-      stage.every(1500, (i) => multi.setAttribute('light', 'color', i % 2 ? '#4CC3D9' : 'crimson'));
+      stage.every(1500, (i) => setLightColor(i % 2 ? '#4CC3D9' : 'crimson'));
     } else if (stage.bar) {
       button(stage.bar, "setAttribute('position', '-1.6 2 -3')", () => {
         single.setAttribute('position', '-1.6 2 -3');
         show();
       });
-      button(stage.bar, "setAttribute('light', 'color', 'lime')", () => {
-        multi.setAttribute('light', 'color', 'lime');
-        show();
-      });
+      button(stage.bar, "setAttribute('light', 'color', 'lime')", () => setLightColor('lime'));
     }
   },
 });

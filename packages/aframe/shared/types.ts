@@ -131,7 +131,8 @@ export interface Scene extends Entity {
   delta: number;
   renderStarted: boolean;
   isMobile: boolean;
-  behaviors: Record<string, any>;
+  /** Component instances with a tick or tock handler, by component name (a-scene.js addBehavior). */
+  behaviors: Record<string, Record<'tick' | 'tock', { array: Component[] }>>;
   audioListener?: THREE_NS.AudioListener;
   enterVR(useAR?: boolean): Promise<void>;
   exitVR(): Promise<void>;

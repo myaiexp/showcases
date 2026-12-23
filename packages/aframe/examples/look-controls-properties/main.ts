@@ -18,8 +18,8 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const cam = q(stage, '#cam');
     const report = (): void => {
-      const r = cam.getAttribute('rotation') as unknown as { x: number; y: number };
-      const lc = cam.getAttribute('look-controls') as unknown as { enabled: boolean; reverseMouseDrag: boolean; mouseEnabled: boolean };
+      const r = cam.getAttribute('rotation');
+      const lc = cam.getAttribute('look-controls');
       const text = `yaw ${r.y.toFixed(0)}  pitch ${r.x.toFixed(0)}   enabled ${lc.enabled}  reverseMouseDrag ${lc.reverseMouseDrag}  mouseEnabled ${lc.mouseEnabled}`;
       showStatus(stage, text);
     };

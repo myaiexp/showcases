@@ -24,7 +24,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const log = createLog(stage, { board: '#board', caption: false });
     const assets = q(stage, 'a-assets');
-    const imgs = [...assets.querySelectorAll('img')] as unknown as HTMLImageElement[];
+    const imgs = [...assets.querySelectorAll<HTMLImageElement>('img')];
     log.show(`a-assets hasLoaded: ${assets.hasLoaded}\n` + imgs.map((i) => `#${i.id}: ${i.naturalWidth}x${i.naturalHeight}, complete ${i.complete}`).join('\n') + '\nchecker is used by two entities, loaded once');
     stage.caption('<img id="bricks"> in <a-assets>, then src="#bricks"');
     if (stage.preview) {
