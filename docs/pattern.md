@@ -357,8 +357,8 @@ bundler's memory is not handed back. So the dev server never bundles:
   a subagent reuses the session's server. `pnpm dev --replace` stops it and starts afresh (a
   bigger heap, a wedged server). Raw `pnpm exec vite` prints the running one's URL and exits 1.
   A claim names its holder by pid and start time, so a crashed server never blocks a restart.
-  Each server holds about 20,000 inotify watches (measured 2026-12-23) and aino allows 65,536
-  per user, so three fit at once and a fourth does not.
+  Each server holds about 20,000 inotify watches (measured 2026-12-23) and aino allows 524,288
+  per user, room for about 26 servers, so memory is the limit on how many run at once.
 - **Vendored docs are not watched** (`scripts/dev/package-watcher.ts`), so restart the server
   with `--replace` after `pnpm vendor-docs`.
 
