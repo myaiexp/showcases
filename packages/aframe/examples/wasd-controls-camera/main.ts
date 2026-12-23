@@ -1,5 +1,4 @@
 // wasd-controls on the camera: acceleration, fly and enabled
-import { sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
 import { slider, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
@@ -16,13 +15,18 @@ export default aframeExample(import.meta.url, {
     const cam = q(stage, '#cam');
     stage.every(150, () => stage.caption(`camera position ${fmt(cam.object3D.position)}`));
     if (stage.preview) {
-      // No keyboard in a card: send W and D key events to the window, as a hand on the keys would.
-      sway(stage, { yaw: 10 });
+      // No keyboard in a card: send W and S key events to the window, as a hand on the keys would.
+      // The camera's position picks the key, so it stays between the boxes at any frame rate.
       const key = (type: string, code: string): void => void window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
-      key('keydown', 'KeyW');
-      stage.every(3200, (i) => {
-        key('keyup', 'KeyW');
-        key('keydown', i % 2 ? 'KeyS' : 'KeyW');
+      let held = 'KeyW';
+      key('keydown', held);
+      stage.every(100, () => {
+        const { z } = cam.object3D.position;
+        const next = z < -24 ? 'KeyS' : z > -1 ? 'KeyW' : held;
+        if (next !== held) key('keyup', held);
+        held = next;
+        // Repeated, as a held key repeats: the component forgets its keys when the page is hidden.
+        key('keydown', held);
       });
       return;
     }

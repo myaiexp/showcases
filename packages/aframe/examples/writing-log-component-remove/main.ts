@@ -1,7 +1,7 @@
 // The remove handler takes the component's event listener away with the component
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button, toggle } from '../../shared/controls.ts';
+import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 
@@ -52,7 +52,7 @@ export default aframeExample(import.meta.url, {
       el.emit('anEvent');
       if (heard === before) log("emit('anEvent'): nothing logged, the component is gone");
     };
-    const toggle = (): void => {
+    const toggleLogComponent = (): void => {
       if (el.components.log) {
         el.removeAttribute('log');
         log("removeAttribute('log')");
@@ -63,10 +63,10 @@ export default aframeExample(import.meta.url, {
     };
     if (stage.preview) {
       sway(stage);
-      stage.every(1400, (i) => (i % 3 === 0 ? toggle() : emit()));
+      stage.every(1400, (i) => (i % 3 === 0 ? toggleLogComponent() : emit()));
     } else if (stage.bar) {
       button(stage.bar, "emit('anEvent')", emit);
-      button(stage.bar, 'removeAttribute / setAttribute log', toggle);
+      button(stage.bar, 'removeAttribute / setAttribute log', toggleLogComponent);
     }
   },
 });

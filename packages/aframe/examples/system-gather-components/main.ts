@@ -1,7 +1,7 @@
 // Components register themselves with their system, which then manages all of them
 import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button, toggle } from '../../shared/controls.ts';
+import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import type { Entity } from '../../shared/types.ts';
@@ -53,7 +53,7 @@ export default aframeExample(import.meta.url, {
     const show = (): void => log.show(`system.entities.length: ${system.entities.length}\nids: ${system.entities.map((e: Entity) => e.id).join(', ')}`);
     show();
     stage.caption('registerMe() in init, unregisterMe() in remove');
-    const toggle1 = (i: number): void => {
+    const toggleBobber = (i: number): void => {
       const s = spheres[i % spheres.length]!;
       if (s.hasAttribute('bobber')) s.removeAttribute('bobber');
       else s.setAttribute('bobber', '');
@@ -61,9 +61,9 @@ export default aframeExample(import.meta.url, {
     };
     if (stage.preview) {
       sway(stage);
-      stage.every(1300, toggle1);
+      stage.every(1300, toggleBobber);
     } else if (stage.bar) {
-      spheres.forEach((s, i) => button(stage.bar!, `toggle bobber on #${s.id}`, () => toggle1(i)));
+      spheres.forEach((s, i) => button(stage.bar!, `toggle bobber on #${s.id}`, () => toggleBobber(i)));
     }
   },
 });

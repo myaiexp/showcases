@@ -2,7 +2,7 @@
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
 import { ghost } from '../../shared/ghost.ts';
-import { registerRandomColor, registerSnap } from '../../shared/voxel.ts';
+import { registerRandomColor, registerSnap, spawnLimit } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -26,9 +26,12 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const scene = stage.scene;
-    // The guide's handler, on the scene's cursor: it listens for click on the clicked entity,
-    // so here it listens on the scene, where click events bubble.
+    const limit = spawnLimit();
+    // The guide's handler listens for click on the clicked entity; here it listens on the scene,
+    // where those events bubble. The cursor is on the scene too, and emits each click on its own
+    // element as well as on the entity hit, so the scene's own copy is skipped.
     scene.addEventListener('click', (evt) => {
+      if (evt.target === scene) return;
       const hit = (evt as CustomEvent<{ intersection?: { point: import('three').Vector3; face: { normal: import('three').Vector3 } } }>).detail.intersection;
       if (!hit) return;
       // Create a blank entity.
@@ -44,12 +47,13 @@ export default aframeExample(import.meta.url, {
       newVoxelEl.setAttribute('position', position);
       // Add to the scene with appendChild.
       scene.appendChild(newVoxelEl);
+      limit(newVoxelEl, stage.preview ? 12 : 0);
       stage.caption(`voxels: ${scene.querySelectorAll('[mixin]').length}`);
     });
     stage.caption('click the ground or a voxel to stack another voxel');
     if (stage.preview) {
       const mouse = ghost(stage);
-      const spots: [number, number][] = [[0.5, 0.75], [0.4, 0.8], [0.6, 0.85], [0.5, 0.62]];
+      const spots: [number, number][] = [[0.5, 0.75], [0.35, 0.7], [0.65, 0.78], [0.5, 0.65], [0.25, 0.76], [0.75, 0.7]];
       stage.every(1000, async (i) => {
         const [x, y] = spots[i % spots.length]!;
         await mouse.glide(x, y, 300);

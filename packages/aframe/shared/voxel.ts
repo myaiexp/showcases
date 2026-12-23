@@ -27,6 +27,22 @@ export function getRandomColor(): string {
   return color;
 }
 
+/**
+ * Returns a function that takes each voxel as it is added to the scene; the one past `max` removes
+ * all the earlier ones, so the build starts over. A card spawns for as long as it is on screen, so
+ * it needs a limit. Removing only the oldest is not enough: each voxel stacks on the one before,
+ * towards the camera, and the newest would end up around it. A `max` of 0 keeps them all.
+ */
+export function spawnLimit(): (voxel: Element, max: number) => void {
+  let voxels: Element[] = [];
+  return (voxel, max) => {
+    if (max > 0 && voxels.length >= max) {
+      for (const old of voxels) old.remove();
+      voxels = [];
+    }
+    voxels.push(voxel);
+  };
+}
 
 export function registerSnap(AFRAME: AFrame): void {
   AFRAME.registerComponent('snap', {
@@ -53,8 +69,14 @@ export function registerSnap(AFRAME: AFrame): void {
 
 export function registerIntersectionSpawn(AFRAME: AFrame): void {
   AFRAME.registerComponent('intersection-spawn', {
-    schema: { event: { default: 'click' }, mixin: { default: '' } },
+    schema: {
+      event: { default: 'click' },
+      mixin: { default: '' },
+      // Not in the guide: how many voxels to spawn before starting over, for cards. 0 is no limit.
+      max: { default: 0 },
+    },
     init() {
+      const limit = spawnLimit();
       this.handler = (evt: CustomEvent<{ intersection?: { point: import('three').Vector3; face?: { normal: import('three').Vector3 } } }>) => {
         const hit = evt.detail.intersection;
         if (!hit?.face) return;
@@ -66,6 +88,7 @@ export function registerIntersectionSpawn(AFRAME: AFrame): void {
         const normal = hit.face.normal.clone().multiplyScalar(0.25);
         el.setAttribute('position', hit.point.clone().add(normal));
         this.el.sceneEl.appendChild(el);
+        limit(el, this.data.max);
         this.el.sceneEl.emit('spawned', { count: this.el.sceneEl.querySelectorAll('[mixin]').length });
       };
       this.el.addEventListener(this.data.event, this.handler);

@@ -40,6 +40,9 @@ Found while building this gallery. Read before building an example; add to it.
   and draws with Inter or the system monospace, so glyph shapes and widths differ from the real fonts.
 - **Headless Chrome (SwiftShader) draws hairlines inside thin `roboto` (msdf) glyphs** where the shader
   divides by fwidth = 0. Real GPUs do not; the sdf fonts (all the others) are clean everywhere.
+- **Headless Chrome (SwiftShader) draws the ground as vertical stripes over everything** when the camera is
+  level and exactly above the centre of a cylinder or circle (the default camera at 0 1.6 0): that vertex
+  projects with w = 0. Nudge the camera (`object3D.position.z = 0.05`) before judging a screenshot.
 
 ## Docs vs 1.8.0
 
@@ -77,6 +80,10 @@ Found while building this gallery. Read before building an example; add to it.
   so no controller model is fetched.
 - **`sound` reads `poolSize` and `positional` only when `src` changes**: setting them later does nothing. Use
   `rebuildSound(el, { poolSize: 3 })` (`shared/audio.ts`).
+- **A cursor emits each event twice**, on its own element and on the entity hit, and both bubble: with
+  `cursor` on `<a-scene>`, a scene listener hears both. Skip one with `if (evt.target === scene) return`.
+- **A card that spawns entities needs a limit** (`spawnLimit` in `voxel.ts`), and one that sends key events must
+  release the key it pressed; let the position pick the key so the mover stays in view.
 - **`pool` hands back paused entities**: call `el.play()` before their animations run.
 - **An `<img>` with no src in `<a-assets>` does not delay loading**; an `<audio preload="auto">` with no source
   holds the scene until the assets `timeout`, which is how a loading screen stays up long enough to see.

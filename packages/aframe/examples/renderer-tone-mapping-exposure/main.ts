@@ -17,8 +17,11 @@ export default aframeExample(import.meta.url, {
       <a-box position="0 0.4 -3" width="5" height="0.3" depth="0.4" color="#ffffff"></a-box>
     </a-scene>`,
   run(stage) {
-    const set = (k: string) => (v: string | number): void => {
-      stage.scene.setAttribute('renderer', k, v);
+    // renderer is a system: setAttribute replaces all its data and takes no property name.
+    let settings = { toneMapping: 'ACESFilmic', exposure: 1.4 };
+    const set = (k: keyof typeof settings) => (v: string | number): void => {
+      settings = { ...settings, [k]: v };
+      stage.scene.setAttribute('renderer', settings);
       const r = stage.scene.getAttribute('renderer');
       stage.caption(`renderer: toneMapping ${r.toneMapping}, exposure ${r.exposure}`);
     };

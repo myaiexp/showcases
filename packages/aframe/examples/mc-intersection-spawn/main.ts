@@ -34,6 +34,7 @@ export default aframeExample(import.meta.url, {
       // No pointer in a card: make the cursor fuse-based and let the camera nod over the ground.
       const cursor = q(stage, '#cursor');
       cursor.setAttribute('cursor', 'fuse: true; fuseTimeout: 600');
+      cursor.setAttribute('intersection-spawn', 'max', 12);
       sway(stage, { yaw: 24, pitch: 18, seconds: 8 });
     }
   },

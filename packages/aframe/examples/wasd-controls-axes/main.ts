@@ -17,9 +17,10 @@ export default aframeExample(import.meta.url, {
     if (stage.preview) {
       sway(stage, { yaw: 12 });
       const key = (type: string, code: string): void => void window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
-      const keys = ['KeyW', 'KeyD', 'KeyS', 'KeyA'];
+      // Up, away, down, back: a short press each, so the box stays above the ground and in view.
+      const keys = ['KeyS', 'KeyD', 'KeyW', 'KeyA'];
       key('keydown', keys[0]!);
-      stage.every(1500, (i) => {
+      stage.every(350, (i) => {
         key('keyup', keys[(i - 1) % 4]!);
         key('keydown', keys[i % 4]!);
       });
