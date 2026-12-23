@@ -45,15 +45,39 @@ describe('scopeOf', () => {
 });
 
 describe('packageTestFiles', () => {
-  const files = ['test/mermaid-definitions.test.ts', 'test/three-js-x.test.ts', 'test/three-y.test.ts', 'test/integrity.test.ts'];
+  const files = new Map([
+    ['test/mermaid-definitions.test.ts', "import { x } from '../packages/mermaid/shared/x.ts';"],
+    ['test/three-js-x.test.ts', ''],
+    ['test/three-y.test.ts', ''],
+    ['test/integrity.test.ts', "import { packageSlugs } from './tree.ts'; // reads packages/"],
+    [
+      'test/gallery-controls.test.ts',
+      "import * as echarts from '../packages/echarts/shared/controls.ts';\nconst load = () => import('../packages/three-js/shared/controls.ts');",
+    ],
+  ]);
 
   it('picks the files named after a package in scope', () => {
     expect(packageTestFiles(files, ['mermaid'], PACKAGES)).toEqual(['test/mermaid-definitions.test.ts']);
   });
 
-  it('gives a file to the longest matching slug', () => {
+  it('gives a file name to the longest matching slug', () => {
     expect(packageTestFiles(files, ['three'], PACKAGES)).toEqual(['test/three-y.test.ts']);
-    expect(packageTestFiles(files, ['three-js'], PACKAGES)).toEqual(['test/three-js-x.test.ts']);
+  });
+
+  it('picks a topic-named file for every package whose files its source names', () => {
+    expect(packageTestFiles(files, ['echarts'], PACKAGES)).toEqual(['test/gallery-controls.test.ts']);
+    expect(packageTestFiles(files, ['three-js'], PACKAGES)).toEqual(['test/three-js-x.test.ts', 'test/gallery-controls.test.ts']);
+  });
+
+  it('lists a file once when several packages in scope share it', () => {
+    expect(packageTestFiles(files, ['echarts', 'three-js'], PACKAGES)).toEqual([
+      'test/three-js-x.test.ts',
+      'test/gallery-controls.test.ts',
+    ]);
+  });
+
+  it('leaves out a topic-named file that names no package in scope', () => {
+    expect(packageTestFiles(files, ['vizzu'], PACKAGES)).toEqual([]);
   });
 });
 

@@ -1,7 +1,7 @@
 // Scoped per-package check, or the full check run one worktree at a time
 // Usage: pnpm check:pkg [<pkg>...]   (no packages: the scope this branch's changes need)
 //        pnpm check                  (whole repo: types, every test, the build)
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildCommand, buildLockHelp } from './check/build.ts';
 import { changedPaths, onPath, sharedLock, step, type StepResult } from './check/run.ts';
@@ -23,10 +23,13 @@ const packageSlugs = (): string[] =>
 /** Changed paths no step here reads: dependencies reach their importers only in the full check. */
 const DEPENDENCY_FILES = new Set(['package.json', 'pnpm-lock.yaml']);
 
-const testFiles = (): string[] =>
-  readdirSync(join(ROOT, 'test'))
-    .filter((f) => f.endsWith('.test.ts'))
-    .map((f) => `test/${f}`);
+/** Every test/*.test.ts with its source text, which names the packages it covers. */
+const testSources = (): Map<string, string> =>
+  new Map(
+    readdirSync(join(ROOT, 'test'))
+      .filter((f) => f.endsWith('.test.ts'))
+      .map((f) => [`test/${f}`, readFileSync(join(ROOT, 'test', f), 'utf8')]),
+  );
 
 /**
  * The whole-repo type-check. It peaks around 4 GB, so it goes through helm's build-lock
@@ -50,13 +53,14 @@ function fullCheck(lock: string | null): StepResult[] {
 function scopedCheck(scope: Scope, lock: string | null): StepResult[] {
   const results: StepResult[] = [];
   const all = packageSlugs();
+  const sources = testSources();
   if (scope.full) {
     results.push(fullTypeCheck(lock));
   } else {
     for (const slug of scope.packages) {
-      // The package's own tests too: they run under vitest, which never type-checks, so only tsc
-      // catches their strict-index errors before the full check on deploy does.
-      const tests = packageTestFiles(testFiles(), [slug], all);
+      // The tests that cover the package too: they run under vitest, which never type-checks,
+      // so only tsc catches their strict-index errors before the full check on deploy does.
+      const tests = packageTestFiles(sources, [slug], all);
       const config = writeScopedTsconfig(ROOT, slug, [...packageInclude(slug), ...tests]);
       results.push(step(`types: ${slug}`, tsc, ['--noEmit', '-p', config]));
     }
@@ -69,7 +73,7 @@ function scopedCheck(scope: Scope, lock: string | null): StepResult[] {
     // A change to the shell, the tests or the tsconfig can break any package's integrity check.
     results.push(step('tests: every test', vitest, ['run'], { lock }));
   } else if (scope.packages.length > 0) {
-    const files = ['test/integrity.test.ts', ...packageTestFiles(testFiles(), scope.packages, all)];
+    const files = ['test/integrity.test.ts', ...packageTestFiles(sources, scope.packages, all)];
     results.push(
       step(`tests: ${scope.packages.join(', ')}`, vitest, ['run', ...files], {
         env: { SHOWCASES_PACKAGES: scope.packages.join(',') },
