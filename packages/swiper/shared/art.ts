@@ -28,8 +28,8 @@ export const SCENES: readonly Scene[] = [
   { title: 'Deep Space', place: 'No signal', tint: '#4b5bd6' },
 ];
 
-/** Deterministic pseudo-random numbers in [0, 1) from a seed. */
-function seededXorshift(seed: number): () => number {
+/** Repeatable numbers in [0, 1) for one slide's art: a xorshift from a scrambled seed, cut to five decimals. */
+function seededArt(seed: number): () => number {
   let s = (seed * 2654435761) >>> 0 || 1;
   return () => {
     s ^= s << 13;
@@ -259,7 +259,7 @@ export function picture(i: number, w = 640, h = 400): string {
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
-    PAINTERS[n]!(c.getContext('2d')!, w, h, seededXorshift(n + 1));
+    PAINTERS[n]!(c.getContext('2d')!, w, h, seededArt(n + 1));
     url = c.toDataURL('image/jpeg', 0.86);
     cache.set(key, url);
   }

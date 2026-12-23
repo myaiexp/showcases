@@ -1,4 +1,4 @@
-// A pretend mouse for cards: moves and clicks on the scene canvas
+// A pretend mouse for cards: moves and clicks on the scene canvas, one step at a time or on a repeating tour
 import type { Stage } from './frame.ts';
 
 /**
@@ -58,4 +58,31 @@ export function ghost(stage: Stage): Ghost {
       send('mouseup');
     },
   };
+}
+
+/** A place on the canvas, in the ghost's fractions. The pointer clicks there unless the spot says 'hover'. */
+export type Spot = readonly [fx: number, fy: number, only?: 'hover'];
+
+export interface TourOptions {
+  /** Time between departures, ms. Longer than `glide`, or the pointer sets off again before it arrives. */
+  every: number;
+  /** Time the pointer takes to reach each spot, ms. */
+  glide: number;
+  /** Where the pointer waits before the first departure. Without it the first glide starts at the centre. */
+  from?: readonly [fx: number, fy: number];
+}
+
+/**
+ * Sends a card's pretend mouse round `spots` until the card unmounts: glide to a spot, click it, wait
+ * for the next beat. The first departure is one beat after mounting and goes to the second spot
+ * (`stage.every` counts from 1); the first spot comes at the end of the round.
+ */
+export function tour(stage: Stage, spots: readonly Spot[], { every, glide, from }: TourOptions): void {
+  const mouse = ghost(stage);
+  if (from) mouse.move(...from);
+  stage.every(every, async (i) => {
+    const [fx, fy, only] = spots[i % spots.length]!;
+    await mouse.glide(fx, fy, glide);
+    if (only !== 'hover') mouse.click();
+  });
 }

@@ -2,7 +2,7 @@
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { photos, registerProxyEvent } from '../../shared/gallery.ts';
 
 export default aframeExample(import.meta.url, {
@@ -33,11 +33,7 @@ export default aframeExample(import.meta.url, {
     for (const name of ['fade', 'animationcomplete__fade']) sky.addEventListener(name, () => log(`sky got ${name}`));
     stage.caption('click the link: the sky fades to black and back');
     if (stage.preview) {
-      const mouse = ghost(stage);
-      stage.every(2600, async () => {
-        await mouse.glide(0.5, 0.58, 500);
-        mouse.click();
-      });
+      tour(stage, [[0.5, 0.58]], { every: 2600, glide: 500 });
     }
   },
 });

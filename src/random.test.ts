@@ -1,6 +1,6 @@
 // Tests the shared seeded generators: pinned output, repeatability, and the seeds galleries pass
 import { describe, expect, it } from 'vitest';
-import { seeded, seededLcg, seededParkMiller } from './random.ts';
+import { seeded, seededLcg, seededParkMiller, seededXorshift } from './random.ts';
 
 const take = (next: () => number, n: number): number[] => Array.from({ length: n }, next);
 
@@ -67,6 +67,21 @@ describe('seededParkMiller', () => {
       let s = seed;
       const pasted = (): number => (s = (s * 16807) % 2147483647) / 2147483647;
       expect(take(seededParkMiller(seed), 50), `seed ${seed}`).toEqual(take(pasted, 50));
+    }
+  });
+});
+
+describe('seededXorshift', () => {
+  it('is the 13/17/5 xorshift the A-Frame textures were painted with, seed 0 counting as 1', () => {
+    for (const seed of [0, 1, 3, 7, 11, 2 ** 32 - 1]) {
+      let s = seed || 1;
+      const pasted = (): number => {
+        s ^= s << 13;
+        s ^= s >>> 17;
+        s ^= s << 5;
+        return (s >>> 0) / 4294967296;
+      };
+      expect(take(seededXorshift(seed), 50), `seed ${seed}`).toEqual(take(pasted, 50));
     }
   });
 });

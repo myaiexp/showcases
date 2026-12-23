@@ -1,9 +1,10 @@
 // magFilter nearest vs linear on a magnified texture; minFilter on the minified far edge
+import { seededXorshift } from '@/random.ts';
 import { sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
 import { select } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { paint, seededXorshift } from '../../shared/images.ts';
+import { paint } from '../../shared/images.ts';
 
 export default aframeExample(import.meta.url, {
   scene: () => {

@@ -15,7 +15,7 @@ export function seeded(seed = 1): () => number {
 }
 
 /*
- * Two older generators that existing pictures were drawn from. New examples use seeded().
+ * Older generators that existing pictures were drawn from. New examples use seeded().
  */
 
 /** The 32-bit linear congruential generator (x1664525 + 1013904223), in [0, 1), from an integer seed. */
@@ -33,5 +33,16 @@ export function seededParkMiller(seed: number): () => number {
   return () => {
     state = (state * 16807) % 2147483647;
     return state / 2147483647;
+  };
+}
+
+/** The 32-bit xorshift generator (shifts 13, 17, 5), in (0, 1), from an integer seed. Seed 0 counts as 1. */
+export function seededXorshift(seed: number): () => number {
+  let state = seed >>> 0 || 1;
+  return () => {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    return (state >>> 0) / 4294967296;
   };
 }

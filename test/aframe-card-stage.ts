@@ -1,9 +1,9 @@
-// Loads an A-Frame example's module and stands in for its card's stage, for tests without WebGL
+// Loads A-Frame examples outside their iframe and gives them a card's stage on a stand-in scene
 import { vi } from 'vitest';
 import type { Example, FrameEntry, Stage } from '../packages/aframe/shared/frame.ts';
 import type { Scene } from '../packages/aframe/shared/types.ts';
 
-/** The example a main.ts hands its host, as it does inside its iframe. */
+/** The example a main.ts hands its host, as it does inside its iframe. Delete `window.__aframeHost` afterwards. */
 export async function loadExample(slug: string): Promise<Example> {
   vi.resetModules();
   let entry: FrameEntry | undefined;
@@ -13,9 +13,9 @@ export async function loadExample(slug: string): Promise<Example> {
   return entry.example;
 }
 
-/** A card's stage on `scene`; tick() runs every timer the example set once. */
+/** A card's stage on `scene`; tick() runs every timer the example set once, whatever its `ms`. */
 export function cardStage(scene: HTMLElement) {
-  const timers: { fn: (i: number) => unknown; i: number }[] = [];
+  const timers: { ms: number; fn: (i: number) => unknown; i: number }[] = [];
   const disposers: (() => void)[] = [];
   const stage = {
     preview: true,
@@ -23,11 +23,12 @@ export function cardStage(scene: HTMLElement) {
     bar: null,
     readout: () => null,
     caption: () => {},
-    every: (_ms: number, fn: (i: number) => void) => void timers.push({ fn, i: 0 }),
+    every: (ms: number, fn: (i: number) => void) => void timers.push({ ms, fn, i: 0 }),
     onDispose: (fn: () => void) => void disposers.push(fn),
   } as unknown as Stage;
   return {
     stage,
+    timers: timers as readonly { readonly ms: number }[],
     tick: () => timers.forEach((t) => void t.fn(++t.i)),
     dispose: () => disposers.forEach((fn) => fn()),
   };

@@ -1,5 +1,6 @@
 // Sounds for the sound component and <a-sound>: WAV blob: URLs made in code, and rebuilding a sound's pool
 import { wavBlob } from '@/assets/wav.ts';
+import { seededParkMiller } from '@/random.ts';
 import type { Entity } from './types.ts';
 
 /**
@@ -41,10 +42,9 @@ export const sounds = {
   river: () => {
     let a = 0;
     let b = 0;
-    let seed = 7;
+    const rnd = seededParkMiller(7);
     return wavUrl(1.5, () => {
-      seed = (seed * 16807) % 2147483647;
-      const white = (seed / 2147483647) * 2 - 1;
+      const white = rnd() * 2 - 1;
       a += (white - a) * 0.12;
       b += (a - b) * 0.3;
       return b * 1.6;

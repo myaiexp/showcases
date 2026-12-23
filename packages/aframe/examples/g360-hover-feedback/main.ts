@@ -1,6 +1,6 @@
 // Links scale up on mouseenter, back on mouseleave and down while clicked, with event-set instances
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { registerEventSet } from '../../shared/event-set.ts';
 import { photos, registerLayout, registerTemplate } from '../../shared/gallery.ts';
 
@@ -37,14 +37,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     stage.caption('hover and press the links');
     if (stage.preview) {
-      const mouse = ghost(stage);
-      const xs = [0.3, 0.5, 0.7];
-      stage.every(1200, async (i) => {
-        await mouse.glide(xs[i % 3]!, 0.46, 500);
-        if (i % 3 === 1) {
-          mouse.click();
-        }
-      });
+      tour(stage, [[0.3, 0.46, 'hover'], [0.5, 0.46], [0.7, 0.46, 'hover']], { every: 1200, glide: 500 });
     }
   },
 });

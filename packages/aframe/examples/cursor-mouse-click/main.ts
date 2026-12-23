@@ -1,7 +1,7 @@
 // cursor with rayOrigin: mouse turns mouse clicks on the canvas into click events on entities
 import { fmt } from '../../shared/format.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -38,13 +38,7 @@ export default aframeExample(import.meta.url, {
 
     if (stage.preview) {
       // Cards: a pretend mouse visits each shape and clicks it.
-      const mouse = ghost(stage);
-      const spots: [number, number][] = [[0.3, 0.5], [0.5, 0.5], [0.7, 0.5]];
-      stage.every(1400, async (i) => {
-        const [x, y] = spots[i % spots.length]!;
-        await mouse.glide(x, y, 700);
-        mouse.click();
-      });
+      tour(stage, [[0.3, 0.5], [0.5, 0.5], [0.7, 0.5]], { every: 1400, glide: 700 });
     }
   },
 });

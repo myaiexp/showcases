@@ -1,4 +1,5 @@
 // Dressing a scene with a component, here a scatter written from scratch in place of the environment component
+import { seeded } from '@/random.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
@@ -12,8 +13,7 @@ export default aframeExample(import.meta.url, {
     AFRAME.registerComponent<{ count: number; seed: number; radius: number }>('scatter', {
       schema: { count: { default: 100 }, seed: { default: 1 }, radius: { default: 22 } },
       update() {
-        let s = this.data.seed * 9301 + 49297;
-        const rnd = (): number => ((s = (s * 9301 + 49297) % 233280) / 233280);
+        const rnd = seeded(this.data.seed);
         const forest = new THREE.Group();
         const trunkGeometry = new THREE.CylinderGeometry(0.12, 0.16, 1, 6);
         const crownGeometry = new THREE.ConeGeometry(0.7, 1.8, 7);
@@ -44,19 +44,19 @@ export default aframeExample(import.meta.url, {
   scene: `
     <a-scene>
       <a-box color="red" position="0 2 -5" rotation="0 45 45" scale="2 2 2"></a-box>
-      <a-entity id="world" scatter="count: 150; seed: 3"></a-entity>
+      <a-entity id="world" scatter="count: 150; seed: 5"></a-entity>
       <a-plane rotation="-90 0 0" width="60" height="60" color="#3f5a40"></a-plane>
       <a-sky color="#9ec3d6"></a-sky>
     </a-scene>`,
 
   run(stage) {
     const world = q(stage, '#world');
-    stage.caption('<a-entity scatter="count: 150; seed: 3">: one attribute, a whole forest');
+    stage.caption('<a-entity scatter="count: 150; seed: 5">: one attribute, a whole forest');
     if (stage.preview) {
       sway(stage, { yaw: 60, seconds: 14 });
     } else if (stage.bar) {
       slider(stage.bar, 'count', [0, 400, 10], 150, (v) => world.setAttribute('scatter', 'count', v));
-      slider(stage.bar, 'seed', [1, 20, 1], 3, (v) => world.setAttribute('scatter', 'seed', v));
+      slider(stage.bar, 'seed', [1, 20, 1], 5, (v) => world.setAttribute('scatter', 'seed', v));
     }
   },
 });

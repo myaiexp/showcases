@@ -1,7 +1,7 @@
 // What the cursor emits and which states it adds, with the event detail
 import { q, qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { createLog } from '../../shared/log.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -32,13 +32,8 @@ export default aframeExample(import.meta.url, {
       el.addEventListener('mouseleave', () => el.setAttribute('material', 'emissive', '#000000'));
     }
     stage.caption('Move over the shapes; click with either button');
-    if (!stage.preview) return;
-    const mouse = ghost(stage);
-    mouse.move(0.1, 0.5);
-    const stops = [0.3, 0.5, 0.7, 0.9];
-    stage.every(1200, async (i) => {
-      await mouse.glide(stops[i % stops.length]!, 0.45, 500);
-      mouse.click();
-    });
+    if (stage.preview) {
+      tour(stage, [[0.3, 0.45], [0.5, 0.45], [0.7, 0.45], [0.9, 0.45]], { every: 1200, glide: 500, from: [0.1, 0.5] });
+    }
   },
 });

@@ -1,7 +1,7 @@
 // Spawn a voxel where the mouse clicks, from evt.detail.intersection's point and face normal
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { registerRandomColor, registerSnap, spawnLimit } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
 import type { Entity } from '../../shared/types.ts';
@@ -52,13 +52,7 @@ export default aframeExample(import.meta.url, {
     });
     stage.caption('click the ground or a voxel to stack another voxel');
     if (stage.preview) {
-      const mouse = ghost(stage);
-      const spots: [number, number][] = [[0.5, 0.75], [0.35, 0.7], [0.65, 0.78], [0.5, 0.65], [0.25, 0.76], [0.75, 0.7]];
-      stage.every(1000, async (i) => {
-        const [x, y] = spots[i % spots.length]!;
-        await mouse.glide(x, y, 300);
-        mouse.click();
-      });
+      tour(stage, [[0.5, 0.75], [0.35, 0.7], [0.65, 0.78], [0.5, 0.65], [0.25, 0.76], [0.75, 0.7]], { every: 1000, glide: 300 });
       sway(stage, { yaw: 10 });
     }
   },

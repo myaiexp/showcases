@@ -1,6 +1,6 @@
 // event-set: declarative setAttribute calls on events, on the entity or another entity
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { registerEventSet } from '../../shared/event-set.ts';
 
 export default aframeExample(import.meta.url, {
@@ -29,16 +29,8 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     stage.caption('hover the box and cylinder, press the plane');
     if (stage.preview) {
-      const mouse = ghost(stage);
-      const spots: [number, number][] = [[0.24, 0.55], [0.5, 0.55], [0.76, 0.55], [0.5, 0.9]];
-      stage.every(1300, async (i) => {
-        const [x, y] = spots[i % spots.length]!;
-        await mouse.glide(x, y, 600);
-        if (i % 4 === 3) return;
-        if (x > 0.7) {
-          mouse.click();
-        }
-      });
+      // Hover the box and the cylinder, press the plane, then leave all three.
+      tour(stage, [[0.24, 0.55, 'hover'], [0.5, 0.55, 'hover'], [0.76, 0.55], [0.5, 0.9, 'hover']], { every: 1300, glide: 600 });
     }
   },
 });

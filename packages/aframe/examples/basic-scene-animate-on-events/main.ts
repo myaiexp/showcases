@@ -1,6 +1,6 @@
 // animation with startEvents: scale on mouseenter and mouseleave, a spin on click
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 
 import * as images from '../../shared/images.ts';
 
@@ -20,13 +20,8 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     stage.caption('hover to grow, click to spin');
     if (stage.preview) {
-      const mouse = ghost(stage);
-      const steps: [number, number, boolean][] = [[0.5, 0.45, false], [0.5, 0.45, true], [0.1, 0.1, false]];
-      stage.every(1500, async (i) => {
-        const [x, y, click] = steps[i % steps.length]!;
-        await mouse.glide(x, y, 500);
-        if (click) mouse.click();
-      });
+      // Hover the box, click it, then leave it.
+      tour(stage, [[0.5, 0.45, 'hover'], [0.5, 0.45], [0.1, 0.1, 'hover']], { every: 1500, glide: 500 });
     }
   },
 });

@@ -1,6 +1,6 @@
 // The finished 360 gallery: click a link, the sky fades to black, swaps its image and fades back
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { registerEventSet } from '../../shared/event-set.ts';
 import { photos, registerLayout, registerProxyEvent, registerTemplate } from '../../shared/gallery.ts';
 
@@ -42,12 +42,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     stage.caption('click a thumbnail to change the 360 image');
     if (stage.preview) {
-      const mouse = ghost(stage);
-      const xs = [0.62, 0.5, 0.38];
-      stage.every(2400, async (i) => {
-        await mouse.glide(xs[i % 3]!, 0.62, 500);
-        mouse.click();
-      });
+      tour(stage, [[0.62, 0.62], [0.5, 0.62], [0.38, 0.62]], { every: 2400, glide: 500 });
     }
   },
 });

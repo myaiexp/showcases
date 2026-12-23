@@ -1,4 +1,6 @@
 // Images painted in code as data: URLs: textures, skies, cubemap faces
+import { seededXorshift } from '@/random.ts';
+
 /**
  * Examples never load image files, so every texture the docs show from a URL is painted
  * here with Canvas 2D. Each call returns a data: URL, which A-Frame and three load like any
@@ -21,17 +23,6 @@ export function paint(key: string, w: number, h: number, painter: Painter): stri
   const url = canvas.toDataURL('image/png');
   cache.set(key, url);
   return url;
-}
-
-/** A seeded random in [0, 1), so painted noise is the same on every load. */
-export function seededXorshift(seed: number): () => number {
-  let s = seed >>> 0 || 1;
-  return () => {
-    s ^= s << 13;
-    s ^= s >>> 17;
-    s ^= s << 5;
-    return (s >>> 0) / 4294967296;
-  };
 }
 
 /** A two-colour checkerboard, `cells` squares a side. */

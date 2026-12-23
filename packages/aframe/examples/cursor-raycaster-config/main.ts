@@ -1,6 +1,6 @@
 // cursor raycaster="far: …; interval: …; objects: .clickable" limits what a click reaches
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
@@ -25,12 +25,8 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { max: 4 });
     stage.scene.addEventListener('note', (e) => log((e as CustomEvent<string>).detail));
     stage.caption('Click each box: only the near .clickable one answers');
-    if (!stage.preview) return;
-    const mouse = ghost(stage);
-    const stops = [0.35, 0.5, 0.65];
-    stage.every(1300, async (i) => {
-      await mouse.glide(stops[i % 3]!, 0.5, 500);
-      mouse.click();
-    });
+    if (stage.preview) {
+      tour(stage, [[0.35, 0.5], [0.5, 0.5], [0.65, 0.5]], { every: 1300, glide: 500 });
+    }
   },
 });

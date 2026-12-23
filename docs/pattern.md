@@ -96,9 +96,9 @@ a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm 
   pastes its own copy of these wrappers or of the chrome's control bar.
 - `src/random.ts`: `seeded(seed)` returns a repeatable stand-in for `Math.random`, for sample
   data and drawings that must look the same on every mount. Examples import it straight from
-  `@/random.ts`, under that name. `seededLcg` and `seededParkMiller` are older generators kept for
-  the pictures already drawn from them; new examples use `seeded`. The integrity test fails a
-  package that pastes its own copy of `seeded` (mulberry32), aliases one of these, or names a
+  `@/random.ts`, under that name. `seededLcg`, `seededParkMiller` and `seededXorshift` are older
+  generators kept for the pictures already drawn from them; new examples use `seeded`. The integrity
+  test fails a package that pastes its own copy of `seeded` (mulberry32), aliases one of these, or names a
   function of its own `seeded` or `rng`. A page the example loads in an iframe cannot import it
   and keeps its own.
 - `src/once.ts`: `once(load)` and `onceByKey()` run a load on first use and share its promise with
