@@ -199,7 +199,6 @@ export function createMap(stage: Stage, opts: MapOptions = {}): GeoMap {
     },
     onMove(fn) {
       if (stage.preview) return;
-      const opt = { signal: stage.signal };
       canvas.addEventListener(
         'pointermove',
         (e) => {
@@ -207,9 +206,9 @@ export function createMap(stage: Stage, opts: MapOptions = {}): GeoMap {
           const p = projection.invert?.([e.offsetX, e.offsetY]);
           fn(p && Number.isFinite(p[0]) ? ll(p[0], p[1]) : null);
         },
-        opt,
+        { signal: stage.signal },
       );
-      canvas.addEventListener('pointerleave', () => fn(null), opt);
+      canvas.addEventListener('pointerleave', () => fn(null), { signal: stage.signal });
     },
   };
 
@@ -218,11 +217,14 @@ export function createMap(stage: Stage, opts: MapOptions = {}): GeoMap {
   let dragged = false;
   if (globe && !stage.preview && (opts.drag ?? true)) {
     canvas.style.cursor = 'grab';
-    const o = { signal: stage.signal };
-    canvas.addEventListener('pointerdown', (e) => {
-      down = { x: e.clientX, y: e.clientY, c: center };
-      dragged = false;
-    }, o);
+    canvas.addEventListener(
+      'pointerdown',
+      (e) => {
+        down = { x: e.clientX, y: e.clientY, c: center };
+        dragged = false;
+      },
+      { signal: stage.signal },
+    );
     window.addEventListener(
       'pointermove',
       (e) => {
@@ -235,9 +237,9 @@ export function createMap(stage: Stage, opts: MapOptions = {}): GeoMap {
         const lat = Math.max(-89, Math.min(89, down.c[1] + dy * deg));
         map.view([down.c[0] - dx * deg, lat]);
       },
-      o,
+      { signal: stage.signal },
     );
-    window.addEventListener('pointerup', () => (down = null), o);
+    window.addEventListener('pointerup', () => (down = null), { signal: stage.signal });
   }
   return map;
 }
