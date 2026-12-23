@@ -1,9 +1,9 @@
 // remove runs on removeAttribute and when the entity is detached, to undo what the component added
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -33,22 +33,23 @@ export default aframeExample(import.meta.url, {
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
     const a = q(stage, '#a');
     const b = q(stage, '#b');
-    const drop = (): void => a.removeAttribute('halo');
-    const regrow = (): void => a.setAttribute('halo', '');
     const detach = (): void => {
       if (b.parentNode) stage.scene.removeChild(b);
     };
     const reattach = (): void => {
       if (!b.parentNode) stage.scene.appendChild(b);
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1500, (i) => [drop, regrow, detach, reattach][(i - 1) % 4]!());
-    } else if (stage.bar) {
-      button(stage.bar, "removeAttribute('halo') on the blue sphere", drop);
-      button(stage.bar, "setAttribute('halo', '')", regrow);
-      button(stage.bar, 'removeChild the red sphere', detach);
-      button(stage.bar, 'appendChild it back', reattach);
-    }
+    // No report: the component's own handlers write the log.
+    runSteps(
+      stage,
+      [
+        ["removeAttribute('halo') on the blue sphere", () => a.removeAttribute('halo')],
+        ["setAttribute('halo', '')", () => a.setAttribute('halo', '')],
+        ['removeChild the red sphere', detach],
+        ['appendChild it back', reattach],
+      ],
+      { ms: 1500 },
+    );
+    if (stage.preview) sway(stage);
   },
 });

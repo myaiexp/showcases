@@ -28,7 +28,8 @@ SwiftShader**).
 - **A-Frame** (`aframe`): build on `shared/frame.ts` (`aframeExample(import.meta.url, { setup, scene, run })`).
   Custom elements, registries and leaked window listeners are page-wide, so each example runs in its own
   iframe that re-imports its module; `setup(AFRAME)` registers, `scene` is the docs' markup, `run(stage)`
-  drives it. Show a live value with `showStatus` and a history with `createLog` (`shared/log.ts`); look
+  drives it. Show a live value with `showStatus` and a history with `createLog` (`shared/log.ts`); drive
+  a list of labelled steps with `runSteps` (`shared/steps.ts`: card timer, full-view buttons); look
   entities up with `q`/`qa` and read an attribute's raw text with `attributeText` (`shared/dom.ts`,
   `test/aframe-lookups.test.ts`), not `stage.scene.querySelector` or `Element.prototype.getAttribute`.
   The iframe's CDN root is a pretend host serving fonts made in code (`fonts.ts`); any other

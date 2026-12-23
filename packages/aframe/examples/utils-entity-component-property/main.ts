@@ -1,8 +1,8 @@
 // utils.entity reads and writes one property of a component by a dotted or custom-delimited path
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps, type Step } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -17,7 +17,7 @@ export default aframeExample(import.meta.url, {
     const { entity: utils } = stage.AFRAME.utils;
     const log = createLog(stage, { board: '#board', max: 6 });
     const entity = document.querySelector('#box') as Entity;
-    const steps: [string, () => void][] = [
+    const steps: Step[] = [
       ["getComponentProperty(entity, 'geometry.primitive')", () => log(`-> ${utils.getComponentProperty(entity, 'geometry.primitive')}`)],
       ["getComponentProperty(entity, 'geometry|primitive', '|')", () => log(`-> ${utils.getComponentProperty(entity, 'geometry|primitive', '|')}`)],
       ["setComponentProperty(entity, 'geometry.width', 2)", () => utils.setComponentProperty(entity, 'geometry.width', 2)],
@@ -25,17 +25,8 @@ export default aframeExample(import.meta.url, {
       ["setComponentProperty(entity, 'geometry', {depth: 3})", () => utils.setComponentProperty(entity, 'geometry', { depth: 3 })],
       ["setComponentProperty(entity, 'geometry', {width: 1, height: 1, depth: 1})", () => utils.setComponentProperty(entity, 'geometry', { width: 1, height: 1, depth: 1 })],
     ];
-    const step = (i: number): void => {
-      const [text, fn] = steps[i % steps.length]!;
-      log(text);
-      fn();
-    };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1300, (i) => step(i - 1));
-    } else if (stage.bar) {
-      let i = 0;
-      button(stage.bar, 'Next call', () => step(i++));
-    }
+    // The getters log what they return, so the call is logged first.
+    runSteps(stage, steps, { ms: 1300, before: log, next: 'Next call' });
+    if (stage.preview) sway(stage);
   },
 });

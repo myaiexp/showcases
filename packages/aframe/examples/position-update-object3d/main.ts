@@ -1,9 +1,9 @@
 // Four ways to move an entity, and getAttribute('position') returning the live Vector3
 import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
-import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
+import { runSteps, type Step } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const el = q(stage, '#box');
     const p = el.object3D.position;
-    const steps: [string, () => void][] = [
+    const steps: Step[] = [
       ['object3D.position.set(-2, 2, -4)', () => p.set(-2, 2, -4)],
       ['object3D.position.x += 1', () => void (p.x += 1)],
       ['position.multiplyScalar(0.5)', () => void p.multiplyScalar(0.5)],
@@ -25,15 +25,7 @@ export default aframeExample(import.meta.url, {
       const text = `${label}\ngetAttribute('position') = ${fmt(live)}   same object as object3D.position: ${live === el.object3D.position}`;
       showStatus(stage, text, label);
     };
-    const runStep = (i: number): void => {
-      const [label, apply] = steps[i % steps.length]!;
-      apply();
-      show(label);
-    };
-    if (stage.bar) {
-      for (const [i, [label]] of steps.entries()) button(stage.bar, label, () => runStep(i));
-    }
-    if (stage.preview) stage.every(1200, (i) => runStep(i - 1));
-    else show('press a button');
+    runSteps(stage, steps, { ms: 1200, after: show });
+    if (!stage.preview) show('press a button');
   },
 });

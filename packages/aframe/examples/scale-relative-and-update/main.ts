@@ -1,9 +1,9 @@
 // Nested scales multiply; object3D.scale is updated in place
 import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
-import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
+import { runSteps, type Step } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -24,21 +24,13 @@ export default aframeExample(import.meta.url, {
       const text = `${label}\ninner getAttribute('scale') = ${fmt(inner.getAttribute('scale'))}   box world scale = ${fmt(q(stage, '#box').object3D.getWorldScale(new stage.AFRAME.THREE.Vector3()))}`;
       showStatus(stage, text, label);
     };
-    const steps: [string, () => void][] = [
+    const steps: Step[] = [
       ['object3D.scale.set(1, 2, 3)', () => s.set(1, 2, 3)],
       ['object3D.scale.x += 1', () => void (s.x += 1)],
       ['object3D.scale.multiplyScalar(0.5)', () => void s.multiplyScalar(0.5)],
       ["setAttribute('scale', {x: 1.5, y: 1.5, z: 1.5})", () => inner.setAttribute('scale', { x: 1.5, y: 1.5, z: 1.5 })],
     ];
-    const runStep = (i: number): void => {
-      const [label, apply] = steps[i % steps.length]!;
-      apply();
-      show(label);
-    };
-    if (stage.bar) {
-      for (const [i, [label]] of steps.entries()) button(stage.bar, label, () => runStep(i));
-    }
-    if (stage.preview) stage.every(1300, (i) => runStep(i - 1));
-    else show('press a button');
+    runSteps(stage, steps, { ms: 1300, after: show });
+    if (!stage.preview) show('press a button');
   },
 });

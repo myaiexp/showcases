@@ -1,9 +1,9 @@
 // Every lifecycle handler writes to a log: init, update, play, tick, pause and remove
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -46,16 +46,18 @@ export default aframeExample(import.meta.url, {
     stage.scene.addEventListener('step', (evt) => log((evt as CustomEvent<string>).detail));
     const attach = (): void => el.setAttribute('lifecycle', 'speed: 1');
     attach();
-    const actions = [() => el.setAttribute('lifecycle', 'speed', 3), () => el.pause(), () => el.play(), () => el.removeAttribute('lifecycle'), attach];
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1500, (i) => actions[(i - 1) % actions.length]!());
-    } else if (stage.bar) {
-      button(stage.bar, "setAttribute('lifecycle', 'speed', 3)", actions[0]!);
-      button(stage.bar, 'pause()', actions[1]!);
-      button(stage.bar, 'play()', actions[2]!);
-      button(stage.bar, "removeAttribute('lifecycle')", actions[3]!);
-      button(stage.bar, "setAttribute('lifecycle', ...)", attach);
-    }
+    // No report: the component's own handlers write the log.
+    runSteps(
+      stage,
+      [
+        ["setAttribute('lifecycle', 'speed', 3)", () => el.setAttribute('lifecycle', 'speed', 3)],
+        ['pause()', () => el.pause()],
+        ['play()', () => el.play()],
+        ["removeAttribute('lifecycle')", () => el.removeAttribute('lifecycle')],
+        ["setAttribute('lifecycle', ...)", attach],
+      ],
+      { ms: 1500 },
+    );
+    if (stage.preview) sway(stage);
   },
 });

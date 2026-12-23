@@ -2,9 +2,9 @@
 import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps, type Step } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -18,7 +18,7 @@ export default aframeExample(import.meta.url, {
     const { THREE } = stage.AFRAME;
     const log = createLog(stage, { board: '#board', max: 5 });
     const el = q(stage, '#e');
-    const steps: [string, () => void][] = [
+    const steps: Step[] = [
       ['object3D.position.set(1, 2, -3)', () => el.object3D.position.set(1, 2, -3)],
       ['object3D.position.x += 1.5', () => (el.object3D.position.x += 1.5)],
       ['object3D.position.multiplyScalar(0.5)', () => el.object3D.position.multiplyScalar(0.5)],
@@ -35,18 +35,11 @@ export default aframeExample(import.meta.url, {
         el.object3D.scale.set(1, 1, 1);
       }],
     ];
-    const step = (i: number): void => {
-      const [text, fn] = steps[i % steps.length]!;
-      fn();
+    const report = (text: string): void => {
       const p = el.getAttribute('position');
       log(`${text}  ->  getAttribute('position') ${fmt(p, 1)}, visible ${el.getAttribute('visible')}`);
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1200, (i) => step(i - 1));
-    } else if (stage.bar) {
-      let i = 0;
-      button(stage.bar, 'Next object3D change', () => step(i++));
-    }
+    runSteps(stage, steps, { ms: 1200, after: report, next: 'Next object3D change' });
+    if (stage.preview) sway(stage);
   },
 });

@@ -1,9 +1,9 @@
 // setAttribute with an object, a single property and a plain attribute, as the docs list them
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps, type Step } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -16,7 +16,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const log = createLog(stage, { board: '#board', max: 4 });
     const el = q(stage, '#e');
-    const forms: [string, () => void][] = [
+    const forms: Step[] = [
       ["setAttribute('position', {x: 1, y: 2, z: -3})", () => el.setAttribute('position', { x: 1, y: 2, z: -3 })],
       ["setAttribute('geometry', {width: 2, height: 0.5})", () => el.setAttribute('geometry', { width: 2, height: 0.5 })],
       ["setAttribute('material', 'color', 'crimson')", () => el.setAttribute('material', 'color', 'crimson')],
@@ -26,18 +26,8 @@ export default aframeExample(import.meta.url, {
       ["setAttribute('geometry', 'width: 1; height: 1')", () => el.setAttribute('geometry', 'width: 1; height: 1')],
       ["setAttribute('material', {color: '#4CC3D9'})", () => el.setAttribute('material', { color: '#4CC3D9' })],
     ];
-    const run = (i: number): void => {
-      const [text, fn] = forms[i % forms.length]!;
-      fn();
-      log(text);
-    };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1400, (i) => run(i - 1));
-    } else if (stage.bar) {
-      let i = 0;
-      button(stage.bar, 'Next setAttribute form', () => run(i++));
-      for (const [text] of forms) log(text);
-    }
+    runSteps(stage, forms, { ms: 1400, after: log, next: 'Next setAttribute form' });
+    if (stage.preview) sway(stage);
+    else for (const [text] of forms) log(text);
   },
 });

@@ -14,26 +14,26 @@ export default aframeExample(import.meta.url, {
       update() {
         let s = this.data.seed * 9301 + 49297;
         const rnd = (): number => ((s = (s * 9301 + 49297) % 233280) / 233280);
-        const g = new THREE.Group();
-        const trunk = new THREE.CylinderGeometry(0.12, 0.16, 1, 6);
-        const crown = new THREE.ConeGeometry(0.7, 1.8, 7);
-        const trunkM = new THREE.MeshStandardMaterial({ color: '#6b4a2e' });
-        const crownM = new THREE.MeshStandardMaterial({ color: '#2f7a4a', flatShading: true });
+        const forest = new THREE.Group();
+        const trunkGeometry = new THREE.CylinderGeometry(0.12, 0.16, 1, 6);
+        const crownGeometry = new THREE.ConeGeometry(0.7, 1.8, 7);
+        const trunkMaterial = new THREE.MeshStandardMaterial({ color: '#6b4a2e' });
+        const crownMaterial = new THREE.MeshStandardMaterial({ color: '#2f7a4a', flatShading: true });
         for (let i = 0; i < this.data.count; i++) {
-          const a = rnd() * Math.PI * 2;
-          const r = 4 + rnd() * this.data.radius;
-          const k = 0.7 + rnd() * 1.3;
+          const angle = rnd() * Math.PI * 2;
+          const distance = 4 + rnd() * this.data.radius;
+          const scale = 0.7 + rnd() * 1.3;
+          const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+          trunk.position.y = 0.5;
+          const crown = new THREE.Mesh(crownGeometry, crownMaterial);
+          crown.position.y = 1.9;
           const tree = new THREE.Group();
-          const t = new THREE.Mesh(trunk, trunkM);
-          t.position.y = 0.5;
-          const c = new THREE.Mesh(crown, crownM);
-          c.position.y = 1.9;
-          tree.add(t, c);
-          tree.scale.setScalar(k);
-          tree.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
-          g.add(tree);
+          tree.add(trunk, crown);
+          tree.scale.setScalar(scale);
+          tree.position.set(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
+          forest.add(tree);
         }
-        this.el.setObject3D('scatter', g);
+        this.el.setObject3D('scatter', forest);
       },
       remove() {
         this.el.removeObject3D('scatter');

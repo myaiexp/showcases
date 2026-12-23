@@ -1,9 +1,9 @@
 // rotation: degrees through the attribute, radians through object3D.rotation, children inherit
 import { fmt } from '../../shared/format.ts';
 import { q } from '../../shared/dom.ts';
-import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
+import { runSteps, type Step } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -21,22 +21,13 @@ export default aframeExample(import.meta.url, {
       const text = `${label}\nparent getAttribute('rotation') = ${fmt(parent.getAttribute('rotation'))} (degrees)   object3D.rotation.y = ${parent.object3D.rotation.y.toFixed(3)} rad\nchild2 local ${fmt(child.getAttribute('rotation'))}   world yaw = ${THREE.MathUtils.radToDeg(child.object3D.getWorldQuaternion(new THREE.Quaternion()).y * 2).toFixed(0)} (approx.)`;
       showStatus(stage, text, label);
     };
-    const steps: [string, () => void][] = [
-      ['object3D.rotation.set(degToRad(15), degToRad(30), degToRad(90))', () => parent.object3D.rotation.set(THREE.MathUtils.degToRad(15), THREE.MathUtils.degToRad(30), THREE.MathUtils.degToRad(90))],
-      ['object3D.rotation.x += Math.PI', () => void (parent.object3D.rotation.x += Math.PI)],
-      ["setAttribute('rotation', {x: 15, y: 30, z: 90})", () => parent.setAttribute('rotation', { x: 15, y: 30, z: 90 })],
-      ["setAttribute('rotation', {x: 0, y: 45, z: 0})", () => parent.setAttribute('rotation', { x: 0, y: 45, z: 0 })],
+    const steps: Step[] = [
+      ['object3D.rotation.set(degToRad(15), degToRad(30), degToRad(90))', () => parent.object3D.rotation.set(THREE.MathUtils.degToRad(15), THREE.MathUtils.degToRad(30), THREE.MathUtils.degToRad(90)), 'rotation.set(degToRad…)'],
+      ['object3D.rotation.x += Math.PI', () => void (parent.object3D.rotation.x += Math.PI), 'rotation.x += Math.PI'],
+      ["setAttribute('rotation', {x: 15, y: 30, z: 90})", () => parent.setAttribute('rotation', { x: 15, y: 30, z: 90 }), 'setAttribute 15 30 90'],
+      ["setAttribute('rotation', {x: 0, y: 45, z: 0})", () => parent.setAttribute('rotation', { x: 0, y: 45, z: 0 }), 'setAttribute 0 45 0'],
     ];
-    const names = ['rotation.set(degToRad…)', 'rotation.x += Math.PI', 'setAttribute 15 30 90', 'setAttribute 0 45 0'];
-    const runStep = (i: number): void => {
-      const [label, apply] = steps[i % steps.length]!;
-      apply();
-      show(label);
-    };
-    if (stage.bar) {
-      for (const [i, name] of names.entries()) button(stage.bar, name, () => runStep(i));
-    }
-    if (stage.preview) stage.every(1500, (i) => runStep(i - 1));
-    else show('press a button');
+    runSteps(stage, steps, { ms: 1500, after: show });
+    if (!stage.preview) show('press a button');
   },
 });
