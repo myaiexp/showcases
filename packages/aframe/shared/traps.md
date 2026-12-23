@@ -57,6 +57,9 @@ Found while building this gallery. Read before building an example; add to it.
 - **`<a-asset-item>` reads text unless the URL ends in `.glb`** (a-assets.js `inferResponseType`): a GLB
   from `models.ts` is a blob: URL, so give it `response-type="arraybuffer"`. Inline `gltf-model="url(…)"`
   needs nothing.
+- **Requests for one URL are merged while the first is pending, and all get its response type** (three's
+  FileLoader). A text item on a model's URL hands the glTF loader a string, and only `model-error` tells: call
+  `glb.toy()` once per item. `test/aframe-assets.test.ts` checks every example for both mistakes.
 - **glTF animations need aframe-extras' animation-mixer** (`gltf-model.md`), which is not installed.
 
 ## Typing
@@ -88,6 +91,9 @@ Found while building this gallery. Read before building an example; add to it.
 - **An `<img>` with no src in `<a-assets>` does not delay loading**; an `<audio preload="auto">` with no source
   holds the scene until the assets `timeout`, which is how a loading screen stays up long enough to see.
 - **A `<style>` in `scene` markup** is moved into the iframe's `<head>` by the host; other head elements are dropped.
+- **Setting a property to the value it already has does nothing**: `update` runs only when the parsed data differs.
+  `text` does not follow its plane's `geometry` either, so call the text component's `updateLayout()` after
+  resizing the plane.
 
 ## Found building Core API, Introduction and Guides
 

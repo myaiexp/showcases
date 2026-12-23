@@ -23,10 +23,10 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     if (stage.preview) sway(stage, { yaw: 12, pitch: -8 });
     // model-loaded fires on each entity once its glTF is in the scene.
-    const names = qa(stage, 'a-gltf-model').map((el) => el.getAttribute('src') as string);
+    const models = qa(stage, 'a-gltf-model');
     let loaded = 0;
-    qa(stage, 'a-gltf-model').forEach((el) => {
-      const done = (): void => stage.caption(`model-loaded: ${++loaded} of ${names.length}`);
+    models.forEach((el) => {
+      const done = (): void => stage.caption(`model-loaded: ${++loaded} of ${models.length}`);
       if (el.getObject3D('mesh')) done();
       else el.addEventListener('model-loaded', done);
     });

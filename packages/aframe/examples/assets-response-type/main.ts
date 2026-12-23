@@ -8,20 +8,18 @@ import type { Entity } from '../../shared/types.ts';
 import { glb, obj } from '../../shared/models.ts';
 
 export default aframeExample(import.meta.url, {
-  scene: () => {
-    const toy = glb.toy();
-    return `
+  // One glb.toy() per item: requests for the same URL are merged, and the first one's response type wins.
+  scene: () => `
     <a-scene background="color: #0d1420">
       <a-assets>
         <a-asset-item id="gem" src="${obj.gem()}"></a-asset-item>
-        <a-asset-item id="glb-text" src="${toy}"></a-asset-item>
-        <a-asset-item id="glb-buffer" response-type="arraybuffer" src="${toy}"></a-asset-item>
+        <a-asset-item id="glb-text" src="${glb.toy()}"></a-asset-item>
+        <a-asset-item id="glb-buffer" response-type="arraybuffer" src="${glb.toy()}"></a-asset-item>
       </a-assets>
       <a-entity gltf-model="#glb-buffer" position="0 0 -3" animation="property: rotation; to: 0 360 0; dur: 8000; easing: linear; loop: true"></a-entity>
       ${board('board', '0 3.6 -4', 7, 1.8, 70)}
       <a-plane rotation="-90 0 0" width="12" height="12" position="0 0 -3" color="#33414f"></a-plane>
-    </a-scene>`;
-  },
+    </a-scene>`,
 
   async run(stage) {
     await itemsLoaded(stage.scene);

@@ -196,3 +196,77 @@ describe('renderer-tone-mapping-exposure', () => {
     expect(calls.at(-1)).toEqual(['renderer', { toneMapping: 'linear', exposure: 1.4 }]);
   });
 });
+
+/** A full view's stage on `scene`, with a control bar. */
+function fullStage(scene: HTMLElement) {
+  const bar = document.createElement('div');
+  return { bar, stage: { ...cardStage(scene).stage, preview: false, bar } as Stage };
+}
+
+describe('entity-destroy', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    Reflect.deleteProperty(HTMLElement.prototype, 'destroy');
+  });
+
+  async function mounted() {
+    vi.useFakeTimers();
+    // A-Frame's elements have destroy(); happy-dom's plain ones get a stand-in.
+    const destroy = vi.fn();
+    Object.assign(HTMLElement.prototype, { destroy });
+    const example = await loadExample('entity-destroy');
+    const scene = document.createElement('div');
+    scene.innerHTML = '<div id="holder"><a-box id="e"></a-box></div><div id="board"></div>';
+    const { stage, bar } = fullStage(scene);
+    await example.run!(stage);
+    const click = (label: string): void => [...bar.querySelectorAll('button')].find((b) => b.textContent === label)!.click();
+    return { destroy, click, boxes: () => scene.querySelectorAll('#holder a-box').length };
+  }
+
+  it('puts back one box however often the button is clicked while it is gone', async () => {
+    const { click, boxes } = await mounted();
+    click('removeChild + destroy()');
+    click('removeChild + destroy()');
+    expect(boxes()).toBe(0);
+    vi.runAllTimers();
+    expect(boxes()).toBe(1);
+    click('removeChild + destroy()');
+    expect(boxes()).toBe(0);
+  });
+
+  it('does not call destroy() as "attached" while there is no box', async () => {
+    const { click, destroy } = await mounted();
+    click('removeChild + destroy()');
+    click('destroy() (attached)');
+    expect(destroy).toHaveBeenCalledTimes(1);
+    vi.runAllTimers();
+    click('destroy() (attached)');
+    expect(destroy).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('text-fit-geometry', () => {
+  it('lays the text out again at the width the slider gives the plane', async () => {
+    const example = await loadExample('text-fit-geometry');
+    const data: Record<string, Record<string, unknown>> = { geometry: { width: 2.4 }, text: { value: 'fit' } };
+    let laidOutAt: unknown = 2.4;
+    const updateLayout = (): void => void (laidOutAt = data['geometry']!['width']);
+    const fit = {
+      components: { text: { updateLayout } },
+      getAttribute: (name: string) => data[name],
+      // As A-Frame does: a component updates only when its own data changes.
+      setAttribute: (name: string, prop: string, value: unknown) => {
+        if (data[name]![prop] === value) return;
+        data[name]![prop] = value;
+        if (name === 'text') updateLayout();
+      },
+    };
+    const { stage, bar } = fullStage({ querySelector: () => fit } as unknown as HTMLElement);
+    await example.run!(stage);
+    const input = bar.querySelector('input')!;
+    input.value = '1.2';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(data['geometry']!['width']).toBe(1.2);
+    expect(laidOutAt).toBe(1.2);
+  });
+});

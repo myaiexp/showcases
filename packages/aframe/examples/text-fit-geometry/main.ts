@@ -25,8 +25,8 @@ export default aframeExample(import.meta.url, {
     const fit = q(stage, '#fit');
     slider(stage.bar!, 'geometry width', [1, 3.5, 0.1], 2.4, (v) => {
       fit.setAttribute('geometry', 'width', v);
-      // text lays out only when its own data changes, so touch it after resizing the plane.
-      fit.setAttribute('text', 'value', fit.getAttribute('text').value);
+      // text lays out only when its own data changes, so ask for it after resizing the plane.
+      (fit.components.text as unknown as { updateLayout(): void }).updateLayout();
     });
   },
 });

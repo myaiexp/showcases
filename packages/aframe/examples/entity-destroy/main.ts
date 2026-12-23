@@ -25,13 +25,16 @@ export default aframeExample(import.meta.url, {
       holder.appendChild(el);
       return el;
     };
+    // Out of the scene from a click on removeChild + destroy() until its replacement arrives; both buttons wait for that.
     let el = holder.querySelector('#e') as Entity;
     const attachedDestroy = (): void => {
+      if (!el.parentNode) return;
       (el as Entity & { destroy(): void }).destroy();
-      log(`destroy() while attached: ignored, still ${el.parentNode ? 'in the scene' : 'detached'}`);
+      log('destroy() while attached: ignored, still in the scene');
     };
     const detachedDestroy = (): void => {
-      if (el.parentNode) holder.removeChild(el);
+      if (!el.parentNode) return;
+      holder.removeChild(el);
       (el as Entity & { destroy(): void }).destroy();
       log('removeChild, then destroy(): detached and cleaned up');
       setTimeout(() => (el = make()), 700);

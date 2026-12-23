@@ -24,9 +24,7 @@ export default aframeExample(import.meta.url, {
       log.show(`renderer sortTransparentObjects: ${on}\n${on ? 'transparent objects: furthest to nearest' : 'transparent objects: DOM order (pane 1 first)'}`);
     };
     set(false);
-    let renderOrderOn = false;
     const order = (on: boolean): void => {
-      renderOrderOn = on;
       // Object3D.renderOrder wins over everything: the lowest value draws first.
       (['#p3', '#p2', '#p1'] as const).forEach((id, i) => (q(stage, id).getObject3D('mesh')!.renderOrder = on ? i : 0));
       log.show(`renderer sortTransparentObjects: ${scene.getAttribute('renderer').sortTransparentObjects}\nrenderOrder ${on ? 'set: 0 far, 1 middle, 2 near' : 'all 0'}`);
@@ -36,7 +34,7 @@ export default aframeExample(import.meta.url, {
       stage.every(2000, (i) => set(i % 2 === 1));
     } else if (stage.bar) {
       toggle(stage.bar, 'sortTransparentObjects', false, set);
-      toggle(stage.bar, 'renderOrder far to near', renderOrderOn, order);
+      toggle(stage.bar, 'renderOrder far to near', false, order);
     }
   },
 });

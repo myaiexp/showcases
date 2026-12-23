@@ -9,7 +9,6 @@ export default aframeExample(import.meta.url, {
       schema: { bounce: { default: 0.75 } },
       init() {
         this.vy = 0;
-        this.rest = this.el.object3D.position.y;
       },
       tick(_t, dt) {
         const p = this.el.object3D.position;

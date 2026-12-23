@@ -9,9 +9,10 @@ export default aframeExample(import.meta.url, {
   scene: () => `
     <a-scene background="color: #10151c">
       <a-assets>
-        <a-asset-item id="toy" src="${glb.toy()}"></a-asset-item>
-        <a-asset-item id="tree" src="${glb.tree()}"></a-asset-item>
-        <a-asset-item id="lantern" src="${glb.lantern()}"></a-asset-item>
+        <!-- A .glb file name tells a-asset-item to read binary; these blob: URLs have no extension, so say it. -->
+        <a-asset-item id="toy" response-type="arraybuffer" src="${glb.toy()}"></a-asset-item>
+        <a-asset-item id="tree" response-type="arraybuffer" src="${glb.tree()}"></a-asset-item>
+        <a-asset-item id="lantern" response-type="arraybuffer" src="${glb.lantern()}"></a-asset-item>
       </a-assets>
       <a-entity id="m-toy" gltf-model="#toy" position="-2.4 0.8 -4" scale="1.4 1.4 1.4" animation="property: rotation; to: 0 360 0; dur: 9000; easing: linear; loop: true"></a-entity>
       <a-entity id="m-tree" gltf-model="#tree" position="0 0 -4.5" animation="property: rotation; to: 0 360 0; dur: 12000; easing: linear; loop: true"></a-entity>

@@ -14,28 +14,28 @@ export default aframeExample(import.meta.url, {
       <a-text value="emit" position="2 0.6 -4" align="center" width="4" color="#cfd8e3"></a-text>
     </a-scene>`,
   run(stage) {
-    const set = q(stage, '#viaSet');
-    const emit = q(stage, '#viaEmit');
+    const setAttributeBox = q(stage, '#viaSet');
+    const emitBox = q(stage, '#viaEmit');
     const counts = { setAttribute: 0, emit: 0 };
     const show = (): void => {
       const text = `animationcomplete  via setAttribute: ${counts.setAttribute}   via emit: ${counts.emit}`;
       showStatus(stage, text);
     };
-    set.addEventListener('animationcomplete', () => {
+    setAttributeBox.addEventListener('animationcomplete', () => {
       counts.setAttribute++;
       show();
     });
-    emit.addEventListener('animationcomplete__slide', () => {
+    emitBox.addEventListener('animationcomplete__slide', () => {
       counts.emit++;
       show();
     });
     show();
 
     const fireSet = (): void => {
-      set.object3D.position.set(-2, 1.6, -4);
-      set.setAttribute('animation', { property: 'position', from: '-2 1.6 -4', to: '-2 3 -4', dur: 800, easing: 'easeOutQuad' });
+      setAttributeBox.object3D.position.set(-2, 1.6, -4);
+      setAttributeBox.setAttribute('animation', { property: 'position', from: '-2 1.6 -4', to: '-2 3 -4', dur: 800, easing: 'easeOutQuad' });
     };
-    const fireEmit = (): void => emit.emit('slide', null, false);
+    const fireEmit = (): void => emitBox.emit('slide', null, false);
     if (stage.bar) {
       button(stage.bar, 'setAttribute (same data)', fireSet);
       button(stage.bar, 'emit startEvent', fireEmit);

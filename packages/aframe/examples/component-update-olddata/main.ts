@@ -21,7 +21,6 @@ export default aframeExample(import.meta.url, {
           if (changed.includes('radius')) this.el.setAttribute('geometry', 'radius', this.data.radius);
           if (changed.includes('color')) this.el.setAttribute('material', 'color', this.data.color);
         }
-        this.el.object3D.userData.spin = this.data.spin;
         this.el.emit('changed', `update(): changed ${changed.join(', ') || 'nothing'}`);
       },
       tick(_t, dt) {
