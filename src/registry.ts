@@ -1,9 +1,11 @@
 // Discovers packages and examples from the packages/ tree (no hand-kept list)
 import { type ExampleEntry, toEntry } from './example-entry.ts';
 import { sortExamples } from './example-order.ts';
+import { countByPackage, manifestFrom, mountFrom, slugsOf, sortSources, type SourceFile } from './registry-paths.ts';
 import type { ComparisonDef, DocsManifest, ExampleKind, ExampleMeta, Mount, PackageDef, ShowcaseMeta } from './types.ts';
 
 export type { ExampleEntry } from './example-entry.ts';
+export type { SourceFile } from './registry-paths.ts';
 
 export interface PackageEntry extends PackageDef {
   slug: string;
@@ -11,11 +13,6 @@ export interface PackageEntry extends PackageDef {
   exampleCount: number;
   /** Showcases (showcase.ts), the package's primary content. */
   showcaseCount: number;
-}
-
-export interface SourceFile {
-  name: string;
-  code: string;
 }
 
 // Globs must be literal for Vite. Paths are absolute from the project root.
@@ -53,22 +50,6 @@ const sourceLoaders = import.meta.glob<string>(
   ],
   { query: '?raw', import: 'default' },
 );
-
-/** `/packages/<pkg>/…` → `<pkg>`; `/packages/<pkg>/examples/<ex>/…` → `[pkg, ex]`. */
-export function slugsOf(path: string): { pkg: string; example: string | undefined } {
-  const parts = path.split('/');
-  const pkg = parts[2] ?? '';
-  return { pkg, example: parts[3] === 'examples' ? parts[4] : undefined };
-}
-
-function countByPackage(loaders: Record<string, unknown>): Map<string, number> {
-  const counts = new Map<string, number>();
-  for (const path of Object.keys(loaders)) {
-    const { pkg } = slugsOf(path);
-    counts.set(pkg, (counts.get(pkg) ?? 0) + 1);
-  }
-  return counts;
-}
 
 const counts = countByPackage(metaLoaders);
 const showcaseCounts = countByPackage(showcaseLoaders);
@@ -112,9 +93,7 @@ export async function loadShowcaseTitles(pkg: PackageEntry): Promise<string[]> {
 }
 
 export function loadMount(pkg: string, example: string): Promise<Mount> {
-  const load = mountLoaders[`/packages/${pkg}/examples/${example}/main.ts`];
-  if (!load) return Promise.reject(new Error(`No example ${pkg}/${example}`));
-  return load();
+  return mountFrom(mountLoaders, pkg, example);
 }
 
 const manifestLoaders = import.meta.glob<DocsManifest>('/packages/*/docs/MANIFEST.json', {
@@ -125,9 +104,8 @@ const comparisonLoaders = import.meta.glob<ComparisonDef>('/packages/*/compariso
 });
 
 /** The package's vendored-docs manifest, or an empty one if docs are not vendored yet. */
-export async function loadManifest(pkg: string): Promise<DocsManifest> {
-  const load = manifestLoaders[`/packages/${pkg}/docs/MANIFEST.json`];
-  return load ? load() : { fetched: null, sources: [], files: {} };
+export function loadManifest(pkg: string): Promise<DocsManifest> {
+  return manifestFrom(manifestLoaders, pkg);
 }
 
 export async function loadComparisons(pkg: string): Promise<ComparisonDef[]> {
@@ -140,13 +118,7 @@ export async function loadComparisons(pkg: string): Promise<ComparisonDef[]> {
   return defs.sort((a, b) => a.title.localeCompare(b.title));
 }
 
-/** Where a file comes in the source list; a name not listed comes between main.ts and the metadata. */
-const SOURCE_RANK: Record<string, number> = { 'main.c': 0, 'composition.html': 0, 'main.ts': 1, 'meta.ts': 3, 'showcase.ts': 3 };
-
-/**
- * Every source file of one example, its metadata (meta.ts or showcase.ts) last. First comes what the example is about: main.c
- * (the compiled program) or composition.html (the played composition), then main.ts.
- */
+/** Every source file of one example, in reading order (`sortSources`). */
 export async function loadSources(pkg: string, example: string): Promise<SourceFile[]> {
   const prefix = `/packages/${pkg}/examples/${example}/`;
   const files = await Promise.all(
@@ -154,6 +126,5 @@ export async function loadSources(pkg: string, example: string): Promise<SourceF
       .filter(([path]) => path.startsWith(prefix))
       .map(async ([path, load]) => ({ name: path.slice(prefix.length), code: await load() })),
   );
-  const rank = (name: string): number => SOURCE_RANK[name] ?? 2;
-  return files.sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+  return sortSources(files);
 }

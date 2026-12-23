@@ -7,11 +7,14 @@ interface RootTsconfig {
   compilerOptions?: { paths?: unknown };
 }
 
-/** The root tsconfig. It is JSONC, so comments and trailing commas go first. */
+/**
+ * The root tsconfig. It is JSONC, so comments go first, then trailing commas. Each pass also
+ * matches whole strings and puts them back, so nothing inside one is taken for syntax.
+ */
 function readRoot(root: string): RootTsconfig {
   const text = readFileSync(join(root, 'tsconfig.json'), 'utf8')
-    .replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (match, str: string | undefined) => str ?? '')
-    .replace(/,(\s*[}\]])/g, '$1');
+    .replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (_match, str: string | undefined) => str ?? '')
+    .replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g, (_match, str: string | undefined) => str ?? '');
   return JSON.parse(text) as RootTsconfig;
 }
 
