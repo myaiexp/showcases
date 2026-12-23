@@ -11,9 +11,15 @@ The integrity test scans every package for network use (pattern.md § Adding an 
 offline test is for what that scan cannot see. Most offline tests (`test/<pkg>-offline.test.ts`)
 fail **the common set**: network requests and URLs, bare timers/rAF (use the stage's), and listeners
 without a signal. An entry says "the common set" where its test checks it, then lists what the test
-adds. Scan source with `test/source-text.ts` (`stripComments`, `emptyStrings`, `callArgs`), which parses
-it: a regex of your own takes a `/*` in a string for a comment and hides the code after it. WebGL galleries are checked with caxi as pattern.md § Adding an example says (**WebGL needs
-caxi with SwiftShader**).
+adds. Two more checks are in most of those tests and are not repeated in the entries: elements appended
+to `document.body`, `head` or `documentElement` (put them in the stage), and a `main.ts` without
+`stage.dispose`. Where an example writes its own `mount`, end it with `return stage.dispose`: some tests
+accept a cleanup that calls it, others only that literal return.
+
+Scan source with `test/source-text.ts` (`stripComments`, `emptyStrings`, `callArgs`), which parses
+it: a regex of your own takes a `/*` in a string for a comment and hides the code after it. WebGL
+galleries are checked with caxi as pattern.md § Adding an example says (**WebGL needs caxi with
+SwiftShader**).
 
 - **A5** (`a5`): build on `shared/stage.ts` (`createStage`) and `shared/map.ts` (`createMap`, a d3-geo
   canvas globe). Pass rings from `cellToBoundary` to `map.cell`/`map.cells`, which fix A5's winding for d3;
@@ -206,7 +212,9 @@ caxi with SwiftShader**).
   with that context active, so tweens they start are recorded too: wrap such callbacks in `ctx.ignore(…)` or
   create the looping animation outside the context. ScrollTrigger statics (`refresh`, `getAll`, `killAll`,
   `update`, …) act on other cards' triggers too, so use the instance; every ScrollTrigger config names its
-  `scroller`. `test/gsap-showcases.test.ts` fails these.
+  `scroller`. `test/gsap-showcases.test.ts` fails page-wide GSAP calls, ScrollTrigger statics, a config without
+  a `scroller`, more `ticker.add` than `ticker.remove`, network use, and document/window listeners other than
+  `resize`. It does not check the `gsap.context`, `createLive` and `ctx.ignore` rules: review those by hand.
 - **HyperFrames** (`hyperframes`): each example is a `composition.html` (shown first as source) that
   `main.ts` plays with `await createStage(el, ctx).play(composition, { files })` (`shared/stage.ts`). Write the
   docs' jsDelivr script URLs with the installed version: `shared/libs.ts` swaps them for bundled copies, and

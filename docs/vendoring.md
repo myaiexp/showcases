@@ -57,7 +57,9 @@ The repo is public, so vendored files are republished. Check the licence of the
 - An explicit permissive licence (MIT, Apache-2.0, BSD, ISC, CC-BY) means
   `redistribute: true`, and the files are committed. A CC BY licence also needs
   `credit` in `package.ts` (pattern.md § Contracts), which the gallery displays.
-- No licence found, all rights reserved, or copyleft (AGPL/GPL/LGPL docs) means
+- CC BY-SA means `redistribute: true` as well, with `credit` like CC BY. Its share-alike term
+  covers adapted versions, and vendored files are committed unmodified under their own licence.
+- No licence found, all rights reserved, or software copyleft (AGPL/GPL/LGPL docs) means
   `redistribute: false`. The script writes `docs/.gitignore` so that only `SOURCE.json`,
   `MANIFEST.json` and the `.gitignore` are tracked. Builders re-run `pnpm vendor-docs`
   in their worktree to get the files back.

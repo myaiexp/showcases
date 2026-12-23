@@ -39,8 +39,8 @@ directory names: kebab-case, and permanent once published.
   examples it adds a search (title, summary, slug, section, tags) and a section picker. Within
   a section examples run by title, after any slugs in the optional `lead` list (in its order),
   so a gallery can open on its strongest example. Optional
-  `credit` (text, url, license, licenseUrl) is the attribution a CC BY docs licence asks
-  for; the package page and every example's "Built from" list show it.
+  `credit` (text, url, license, licenseUrl) is the attribution a CC BY or CC BY-SA docs
+  licence asks for; the package page and every example's "Built from" list show it.
 - **`defineMeta`**:
   - `title`, `summary`, `section` (one of the package's sections), `tags` (the API names
     shown, which the package page's search matches), `added`.
@@ -301,10 +301,11 @@ pushed the VPS into an out-of-memory kill. So the work is split:
   through `@/*`), brings in the whole-repo tsc, because every package imports it. An
   empty diff is an error, not a pass. Dependency changes (`package.json`, the lockfile)
   only print a note; the whole-repo check sees their importers.
-- **`pnpm check`** runs the whole-repo tsc, every test and the build. Each step queues on
-  `flock` over `showcases-check.lock` in the git common dir, which every worktree shares.
-  The tsc and build steps go through helm's `build-lock` where it exists, which runs them on
-  another machine. The build never runs on the VPS: with no machine free it fails, so try again.
+- **`pnpm check`** runs the whole-repo tsc, every test and the build. The test and build
+  steps queue on `flock` over `showcases-check.lock` in the git common dir, which every worktree
+  shares. The tsc and build steps go through helm's `build-lock` where it exists, which can run
+  them on another machine; tsc takes the flock only where `build-lock` is missing. The build
+  never runs on the VPS: with no machine free it fails, so try again.
 - **A bare `vite build`** is refused on a machine with under 24 GB of memory
   (`scripts/vite/build-guard.ts`): it peaks near 19 GB. To see whether the site builds, run
   `build-lock --check --no-local vite build`; the output stays on the other machine.

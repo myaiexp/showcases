@@ -16,7 +16,7 @@ export default definePackage({
   repo: 'https://gitlab.com/giro3d/giro3d',
   added: '2026-12-10',
   credit: {
-    text: 'Giro3D contributors: Giro3D API documentation (giro3d.org/apidoc)',
+    text: 'Giro3D contributors: Giro3D website and API documentation (giro3d.org)',
     url: 'https://giro3d.org/apidoc/index.html',
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
