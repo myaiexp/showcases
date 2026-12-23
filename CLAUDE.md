@@ -53,15 +53,15 @@ Details and the reasoning: [docs/pattern.md](docs/pattern.md) § Purity.
   what the branch changed ([docs/pattern.md](docs/pattern.md) § Checking).
 - `pnpm check`: the whole repo, several GB per heavy step. Run it only after changing shared
   config; CI checks the whole repo on every land (same section).
-  Never `vite build` on the VPS: `build-lock --check --no-local vite build` (same section).
+  Never bare `vite build` on the VPS; to try the build alone, same section.
 - `pnpm test:coverage`: app shell and tooling tests with a coverage floor (same section); CI enforces it.
 - `pnpm check:advisories`: security advisories in the locked dependencies, also a weekly workflow.
   Triage and the ignore list: [docs/advisories.md](docs/advisories.md).
 - `pnpm new-package <slug> <npm> <Category>`, then `pnpm new-example <pkg> <slug> "<Title>" "<Section>"`
   for a reference example or `pnpm new-showcase <pkg> <slug> "<Title>"` for a showcase.
 - `pnpm vendor-docs <pkg>`: (re)fetch a package's docs from its `docs/SOURCE.json`.
-- `pnpm raylib-build [--host desktop] [<slug>...]`: compile raylib examples' C to WebAssembly (stale ones
-  when no slugs). The VPS has no emsdk, so pass `--host desktop`. Commit each example's `build/`.
+- `pnpm raylib-build [<slug>...]`: compile raylib examples' C to WebAssembly (stale ones when no
+  slugs). Sessions run on aino, which has `emcc`; on the VPS fallback pass `--host desktop`. Commit `build/`.
 - `/dev/cards.html?pkg=<pkg>` in `pnpm dev`: mounts a page of cards with no frame-rate governor
   and reports OK/EMPTY/THROW per card ([docs/pattern.md](docs/pattern.md) § Adding an example).
   `pnpm cards:snapshot` + `pnpm cards:compare` make it a before/after check for cross-gallery changes.

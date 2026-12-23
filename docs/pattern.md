@@ -206,8 +206,9 @@ The pattern takes only these changes:
   library are one version.
 - **Builds are committed.** Each example's `main.c` compiles to `build/program.js` and
   `build/program.wasm` through `pnpm raylib-build` (`scripts/raylib/`). It runs where
-  `emcc` is; on the VPS pass `--host desktop`, which syncs the sources over ssh, builds
-  there and copies `build/` back. CI and deploy never compile C. `build/stamp.json` holds a
+  `emcc` is: aino has it, so sessions there pass no `--host`. A session on the VPS fallback
+  passes `--host desktop`, which syncs the sources over ssh, builds there and copies
+  `build/` back. CI and deploy never compile C. `build/stamp.json` holds a
   hash of everything the build read and of the two artefacts, and
   `test/raylib-builds.test.ts` fails when the C changed after the last build.
 - **The source the reader sees is the C.** The app's source view lists an example's
@@ -284,7 +285,8 @@ clearly, not a kitchen sink.
 `pnpm check` over the whole repo costs memory in proportion to the number of galleries.
 Measured on 2026-11-15 with 35 galleries, tsc peaked around 4 GB and `vite build` around
 6 GB; there are far more galleries now, so expect more. Two builders running it at once
-pushed the VPS into an out-of-memory kill. So the work is split:
+pushed the VPS into an out-of-memory kill. Sessions now run on aino (32 threads, 30 GB RAM),
+with the VPS copy as the fallback while aino is down. The work is split:
 
 - **`pnpm check:pkg [<pkg>...]`** (`scripts/check.ts`) is the builder's check. Each
   package gets its own tsconfig, written to `node_modules/.cache/showcases-check/`. That
@@ -303,12 +305,18 @@ pushed the VPS into an out-of-memory kill. So the work is split:
   only print a note; the whole-repo check sees their importers.
 - **`pnpm check`** runs the whole-repo tsc, every test and the build. The test and build
   steps queue on `flock` over `showcases-check.lock` in the git common dir, which every worktree
-  shares. The tsc and build steps go through helm's `build-lock` where it exists, which can run
-  them on another machine; tsc takes the flock only where `build-lock` is missing. The build
-  never runs on the VPS: with no machine free it fails, so try again.
+  shares. The tsc and build steps go through helm's `build-lock` where it exists; tsc takes
+  the flock only where `build-lock` is missing. On aino both run on aino itself, the build in
+  one of `offload`'s local slots (`--no-local` is met by a slot there). On the VPS fallback
+  the build goes to another machine or not at all. With no slot or machine free it fails, so
+  try again.
 - **A bare `vite build`** is refused on a machine with under 24 GB of memory
-  (`scripts/vite/build-guard.ts`): it peaks near 19 GB. To see whether the site builds, run
-  `build-lock --check --no-local vite build`; the output stays on the other machine.
+  (`scripts/vite/build-guard.ts`): it peaks near 19 GB. That refuses it on the VPS but not on
+  aino. To see whether the site builds, run
+  `flock "$(git rev-parse --git-common-dir)/showcases-check.lock" build-lock --check --no-local vite build`.
+  The `flock` is the one `pnpm check` holds: aino has slots for four jobs but not memory for
+  two builds. On aino the output lands in `dist/` (gitignored); from the VPS it stays on the
+  other machine.
 - **`pnpm test:coverage`** runs the `src/` and `scripts/` tests with v8 coverage and fails under
   the floor in `vite.config.ts` (`test.coverage.thresholds`). Its table lists untested files too.
   `packages/` is left out: a percentage says nothing about visual examples. CI runs it. Raise
@@ -349,6 +357,8 @@ bundler's memory is not handed back. So the dev server never bundles:
   a subagent reuses the session's server. `pnpm dev --replace` stops it and starts afresh (a
   bigger heap, a wedged server). Raw `pnpm exec vite` prints the running one's URL and exits 1.
   A claim names its holder by pid and start time, so a crashed server never blocks a restart.
+  Each server holds about 20,000 inotify watches (measured 2026-12-23) and aino allows 65,536
+  per user, so three fit at once and a fourth does not.
 - **Vendored docs are not watched** (`scripts/dev/package-watcher.ts`), so restart the server
   with `--replace` after `pnpm vendor-docs`.
 
