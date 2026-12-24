@@ -14,9 +14,8 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const ray = q(stage, '#ray');
     const report = (): void => {
-      const rc = ray.components.raycaster as unknown as { intersectedEls: HTMLElement[] };
       const d = ray.getAttribute('raycaster');
-      const text = `near ${d.near}  far ${d.far}  interval ${d.interval}  hits: ${rc.intersectedEls.length}`;
+      const text = `near ${d.near}  far ${d.far}  interval ${d.interval}  hits: ${ray.components.raycaster!.intersectedEls.length}`;
       showStatus(stage, text);
     };
     stage.every(200, report);

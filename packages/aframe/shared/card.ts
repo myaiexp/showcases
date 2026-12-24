@@ -16,7 +16,7 @@ export function sway(stage: Stage, opts: { yaw?: number; pitch?: number; seconds
   const step = (now: number): void => {
     const camera = opts.camera ?? stage.scene.camera?.el;
     const phase = (((now - t0) / 1000) * 2 * Math.PI) / seconds;
-    const look = camera?.components['look-controls'] as { yawObject?: { rotation: { y: number } }; pitchObject?: { rotation: { x: number } } } | undefined;
+    const look = camera?.components['look-controls'];
     if (look?.yawObject && look.pitchObject) {
       look.yawObject.rotation.y = Math.sin(phase) * yaw * deg;
       look.pitchObject.rotation.x = Math.sin(phase * 0.5) * pitch * deg;

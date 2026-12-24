@@ -36,7 +36,7 @@ export default aframeExample(import.meta.url, {
     stage.caption('Look at a box and hold still');
     if (!stage.preview) return;
     // Cards have no mouse to turn the camera: the gaze moves between the boxes on a timer.
-    const look = q(stage, '#cam').components['look-controls'] as unknown as { yawObject: { rotation: { y: number } } };
+    const look = q(stage, '#cam').components['look-controls']!;
     stage.every(2600, (i) => (look.yawObject.rotation.y = i % 2 ? 0.52 : -0.52));
   },
 });

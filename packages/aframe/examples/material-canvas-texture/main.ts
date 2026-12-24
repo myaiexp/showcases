@@ -1,6 +1,7 @@
 // A canvas texture: draw in tick(), then flag the texture so three uploads it again
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import type { Mesh, BufferGeometry, MeshBasicMaterial } from 'three';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -11,7 +12,7 @@ export default aframeExample(import.meta.url, {
         this.ctx = this.canvas.getContext('2d')!;
       },
       tick(time) {
-        const { ctx, canvas } = this as unknown as { ctx: CanvasRenderingContext2D; canvas: HTMLCanvasElement };
+        const { ctx, canvas } = this;
         const { width: w, height: h } = canvas;
         ctx.fillStyle = '#07210f';
         ctx.fillRect(0, 0, w, h);
@@ -26,8 +27,8 @@ export default aframeExample(import.meta.url, {
         }
         ctx.stroke();
         // The docs: a modified canvas must be refreshed. The material's map is the texture three uploads.
-        const material = (this.el.getObject3D('mesh') as unknown as { material?: { map?: { needsUpdate: boolean } } } | undefined)?.material;
-        if (material?.map) material.map.needsUpdate = true;
+        const mesh = this.el.getObject3D('mesh') as Mesh<BufferGeometry, MeshBasicMaterial> | undefined;
+        if (mesh?.material.map) mesh.material.map.needsUpdate = true;
       },
     });
   },

@@ -3,8 +3,6 @@ import { button, slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
 
-type Screenshot = { getCanvas(projection: 'perspective' | 'equirectangular'): HTMLCanvasElement };
-
 export default aframeExample(import.meta.url, {
   scene: `
     <a-scene background="color: #10151c" screenshot="width: 480; height: 270">
@@ -24,8 +22,7 @@ export default aframeExample(import.meta.url, {
     label.textContent = 'Press capture: the scene as the camera sees it right now.';
     out.replaceChildren(label, img);
     const capture = (): void => {
-      const shot = stage.scene.components.screenshot as unknown as Screenshot;
-      const canvas = shot.getCanvas('perspective');
+      const canvas: HTMLCanvasElement = stage.scene.components.screenshot!.getCanvas('perspective');
       img.src = canvas.toDataURL('image/png');
       label.textContent = `captured ${canvas.width} x ${canvas.height} px`;
     };

@@ -13,9 +13,9 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const ball = q(stage, '#ball');
     stage.every(120, () => {
-      const anim = ball.components.animation as unknown as { animation: { progress: number; currentTime: number }; config: Record<string, unknown> };
-      const text = `animation.progress = ${anim.animation.progress.toFixed(1)}%   currentTime = ${Math.round(anim.animation.currentTime)} ms`;
-      showStatus(stage, `${text}\nconfig keys: ${Object.keys(anim.config).join(', ')}\nconfig.duration = ${String(anim.config.duration)}   config.easing = ${String(anim.config.easing)}`, text);
+      const { animation, config } = ball.components.animation!;
+      const text = `animation.progress = ${animation.progress.toFixed(1)}%   currentTime = ${Math.round(animation.currentTime)} ms`;
+      showStatus(stage, `${text}\nconfig keys: ${Object.keys(config).join(', ')}\nconfig.duration = ${config.duration}   config.easing = ${config.easing}`, text);
     });
     if (stage.preview) sway(stage, { yaw: 6 });
   },

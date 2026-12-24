@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const bell = q(stage, '#bell');
     const play = (): void => {
-      (bell.components.sound as unknown as { playSound(): void }).playSound();
+      bell.components.sound!.playSound();
       bell.emit('hit', null, false);
     };
     stage.caption(`poolSize: 1 (press play twice quickly)`);

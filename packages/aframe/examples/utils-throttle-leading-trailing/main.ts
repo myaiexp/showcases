@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const { throttleLeadingAndTrailing } = stage.AFRAME.utils as unknown as { throttleLeadingAndTrailing<F extends (...a: never[]) => void>(f: F, ms: number): F };
+    const { throttleLeadingAndTrailing } = stage.AFRAME.utils;
     const log = createLog(stage, { board: '#board', max: 6 });
     const dot = q(stage, '#dot');
     const t0 = performance.now();

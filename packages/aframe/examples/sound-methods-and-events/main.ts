@@ -5,8 +5,6 @@ import { aframeExample } from '../../shared/frame.ts';
 import { createLog } from '../../shared/log.ts';
 import { sounds } from '../../shared/audio.ts';
 
-type SoundComponent = { playSound(): void; pauseSound(): void; stopSound(): void };
-
 export default aframeExample(import.meta.url, {
   scene: () => `
     <a-scene background="color: #10151c">
@@ -17,20 +15,19 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const el = q(stage, '#source');
     const log = createLog(stage, { max: 5 });
-    const sound = (): SoundComponent => el.components.sound as unknown as SoundComponent;
     el.addEventListener('sound-loaded', (e) => log(`sound-loaded ${JSON.stringify(e.detail)}`));
     el.addEventListener('sound-ended', (e) => log(`sound-ended ${JSON.stringify(e.detail)}`));
     stage.caption('Press play (browsers need a click before audio starts)');
     button(stage.bar!, 'playSound()', () => {
-      sound().playSound();
+      el.components.sound!.playSound();
       log('playSound()');
     });
     button(stage.bar!, 'pauseSound()', () => {
-      sound().pauseSound();
+      el.components.sound!.pauseSound();
       log('pauseSound()');
     });
     button(stage.bar!, 'stopSound()', () => {
-      sound().stopSound();
+      el.components.sound!.stopSound();
       log('stopSound()');
     });
     toggle(stage.bar!, 'loop', false, (v) => el.setAttribute('sound', 'loop', v));

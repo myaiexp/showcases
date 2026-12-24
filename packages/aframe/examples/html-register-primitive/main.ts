@@ -7,7 +7,7 @@ import { sway } from '../../shared/card.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
-    const { extendDeep } = AFRAME.utils as unknown as { extendDeep(...o: object[]): object };
+    const { extendDeep } = AFRAME.utils;
     // The mesh mixin makes material a default component and maps the base material attributes.
     // extendDeep copies its nested objects by reference, so each primitive needs a mixin of its own.
     const { getMeshMixin } = AFRAME.primitives;

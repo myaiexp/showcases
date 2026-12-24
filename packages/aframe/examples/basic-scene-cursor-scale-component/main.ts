@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
         const data = this.data;
         const el = this.el;
         this.el.addEventListener('mouseenter', () => {
-          el.object3D.scale.copy(data.to as unknown as import('three').Vector3);
+          el.object3D.scale.copy(data.to as import('three').Vector3);
         });
       },
     });

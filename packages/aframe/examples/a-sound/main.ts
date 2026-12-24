@@ -22,10 +22,9 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const voice = q(stage, '#voice');
     // The sound component's methods; browsers only start audio after a click in the page.
-    const sound = (): { playSound(): void; stopSound(): void } => voice.components.sound as never;
     if (stage.bar) {
-      button(stage.bar, 'Play', () => sound().playSound());
-      button(stage.bar, 'Stop', () => sound().stopSound());
+      button(stage.bar, 'Play', () => voice.components.sound!.playSound());
+      button(stage.bar, 'Stop', () => voice.components.sound!.stopSound());
     }
     stage.caption('Press Play: the chord circles your head (headphones help)');
   },

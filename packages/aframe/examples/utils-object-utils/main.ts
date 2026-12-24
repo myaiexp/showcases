@@ -12,12 +12,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
 
   run(stage) {
-    const { deepEqual, diff, extend, extendDeep } = stage.AFRAME.utils as unknown as {
-      deepEqual(a: unknown, b: unknown): boolean;
-      diff(a: object, b: object): object;
-      extend(t: object, ...s: object[]): object;
-      extendDeep(t: object, ...s: object[]): object;
-    };
+    const { deepEqual, diff, extend, extendDeep } = stage.AFRAME.utils;
     const log = createLog(stage, { board: '#board', caption: false });
     const show = (v: unknown): string => JSON.stringify(v, (_k, x) => (x === undefined ? '(undefined)' : x));
     const d = diff({ a: 1, b: 2, c: 3 }, { b: 2, c: 4 });

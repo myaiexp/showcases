@@ -4,6 +4,7 @@ import { q, qa } from '../../shared/dom.ts';
 import { button, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
+import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -16,11 +17,11 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const shooter = q(stage, '#shooter');
-    const refresh = (): void => (shooter.components.raycaster as unknown as { refreshObjects(): void }).refreshObjects();
+    const refresh = (): void => shooter.components.raycaster!.refreshObjects();
     const report = (): void => {
-      const rc = shooter.components.raycaster as unknown as { intersectedEls: HTMLElement[] };
+      const { intersectedEls } = shooter.components.raycaster!;
       const classes = qa(stage, 'a-sphere').map((e) => `${e.id}${e.classList.contains('clickable') ? '*' : ''}`).join(' ');
-      const text = `clickable (*): ${classes}   intersected: ${rc.intersectedEls.map((e) => e.id).join(', ') || 'none'}`;
+      const text = `clickable (*): ${classes}   intersected: ${intersectedEls.map((e: Entity) => e.id).join(', ') || 'none'}`;
       showStatus(stage, text);
     };
     stage.every(200, report);

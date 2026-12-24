@@ -5,8 +5,6 @@ import { showStatus } from '../../shared/log.ts';
 import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
-type Pool = { requestEntity(): Entity | undefined; returnEntity(el: Entity): void; data: { size: number; dynamic: boolean } };
-
 export default aframeExample(import.meta.url, {
   scene: `
     <a-scene pool__enemy="mixin: enemy; size: 6" background="color: #10151c">
@@ -17,15 +15,15 @@ export default aframeExample(import.meta.url, {
       <a-plane rotation="-90 0 0" position="0 0 -4" width="12" height="8" color="#39475a"></a-plane>
     </a-scene>`,
   run(stage) {
-    const pool = (): Pool => stage.scene.components.pool__enemy as unknown as Pool;
+    const pool = stage.scene.components.pool__enemy!;
     const out: Entity[] = [];
     let seq = 0;
     const report = (note: string): void => {
-      const text = `${note}   out: ${out.length}   pool size: ${pool().data.size}   dynamic: ${pool().data.dynamic}`;
+      const text = `${note}   out: ${out.length}   pool size: ${pool.data.size}   dynamic: ${pool.data.dynamic}`;
       showStatus(stage, text);
     };
     const spawn = (): void => {
-      const el = pool().requestEntity();
+      const el: Entity | undefined = pool.requestEntity();
       if (!el) return report('pool exhausted (requestEntity() returned undefined)');
       // Entities from the pool are paused: play() starts their components' ticks and animations.
       el.setAttribute('position', `${(seq % 6) * 1.5 - 3.75} ${1 + (seq % 3) * 0.8} -4`);
@@ -37,7 +35,7 @@ export default aframeExample(import.meta.url, {
     const giveBack = (): void => {
       const el = out.shift();
       if (!el) return report('nothing to return');
-      pool().returnEntity(el);
+      pool.returnEntity(el);
       report('returnEntity()');
     };
     report('ready');

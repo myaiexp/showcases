@@ -22,7 +22,6 @@ export default aframeExample(import.meta.url, {
       <a-entity mixin="giant" obj-model="obj: #gem-obj; mtl: #gem-mtl" position="2 0.8 -3.5"
                 animation="property: rotation; to: 0 360 0; dur: 7000; easing: linear; loop: true"></a-entity>
       <a-plane rotation="-90 0 0" width="12" height="12" position="0 0 -3" color="#33414f"></a-plane>
-      <a-plane rotation="-90 0 0" width="12" height="12" position="0 0 -3" color="#33414f"></a-plane>
     </a-scene>`,
 
   run(stage) {

@@ -10,13 +10,11 @@ export default aframeExample(import.meta.url, {
       schema: { speed: { default: 1 } },
       init() {
         this.angle = 0;
-        this.ticks = 0;
       },
       update(oldData: { speed?: number }) {
         this.sceneEl.emit('step', `update(): speed ${oldData.speed ?? 'unset'} -> ${this.data.speed}`);
       },
       tick(_t: number, dt: number) {
-        this.ticks++;
         this.angle += (dt / 1000) * this.data.speed;
         const el = this.sceneEl.querySelector('#e');
         if (el) el.object3D.rotation.y = this.angle;

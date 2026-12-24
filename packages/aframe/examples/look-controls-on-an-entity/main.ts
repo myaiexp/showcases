@@ -14,7 +14,7 @@ export default aframeExample(import.meta.url, {
     const box = q(stage, '#box');
     if (stage.preview) {
       // Cards have no mouse: turn the box's own yaw and pitch objects the way a drag would.
-      const look = box.components['look-controls'] as unknown as { yawObject: { rotation: { y: number } }; pitchObject: { rotation: { x: number } } };
+      const look = box.components['look-controls']!;
       stage.every(40, (i) => {
         look.yawObject.rotation.y = i * 0.04;
         look.pitchObject.rotation.x = Math.sin(i * 0.03) * 0.5;

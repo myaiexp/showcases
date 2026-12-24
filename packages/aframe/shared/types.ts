@@ -147,7 +147,10 @@ export interface Utils {
   throttleTick<F extends (t: number, dt: number) => void>(fn: F, ms: number, ctx?: unknown): F;
   debug(namespace: string): (...args: unknown[]) => void;
   entity: { getComponentProperty(el: Entity, name: string, delimiter?: string): any; setComponentProperty(el: Entity, name: string, value: unknown, delimiter?: string): void };
+  throttleLeadingAndTrailing<F extends (...args: any[]) => void>(fn: F, ms: number, ctx?: unknown): F;
   extend<T extends object>(target: T, ...sources: object[]): T;
+  extendDeep<T extends object>(target: T, ...sources: object[]): T;
+  deepEqual(a: unknown, b: unknown): boolean;
   diff(a: Data, b: Data): Data;
   splitString(str: string, delimiter?: string): string[];
   getUrlParameter(name: string): string;
