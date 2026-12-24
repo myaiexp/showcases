@@ -35,7 +35,8 @@ SwiftShader**).
   The iframe's CDN root is a pretend host serving fonts made in code (`fonts.ts`); any other
   remote URL throws (`test/aframe-offline.test.ts`, `test/aframe-fonts.test.ts`).
   `test/aframe-gltf.test.ts` checks the glTF props built in code.
-  `test/aframe-assets.test.ts` fails an `<a-asset-item>` that reads a glTF model as text.
+  `test/aframe-assets.test.ts` fails an `<a-asset-item>` that reads a glTF model as text, and media in
+  `<a-assets>` that the scene waits for but that has no source.
   `test/aframe-net.test.ts` and `test/aframe-host.test.ts` cover the runtime guard and the iframe host.
   `test/aframe-boards.test.ts` checks that a text board follows the entity it reports.
 - **AG Charts** (`ag-charts`, `ag-charts-community` 14, Community only: no Enterprise page, block or

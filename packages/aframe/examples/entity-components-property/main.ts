@@ -33,25 +33,26 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { board: '#board', max: 5 });
     const el = document.querySelector('#lamp') as Entity;
 
-    const inspect = (): void => {
+    const pulseAndReport = (): void => {
       // The docs' two examples: a component's three.js object, and a component method.
       const camera = (document.querySelector('a-entity[camera]') as Entity).components.camera!;
+      const pulses = el.components.beacon!.pulse();
       log.show(
         [
           `Object.keys(el.components): ${Object.keys(el.components).join(', ')}`,
           `components.material.material: ${el.components.material!.material.type}`,
           `camera.camera: ${camera.camera.type}, fov ${camera.camera.fov}`,
-          `components.beacon.pulse() -> ${el.components.beacon!.pulse()}`,
+          `components.beacon.pulse() -> ${pulses}`,
         ].join('\n'),
       );
     };
-    inspect();
+    pulseAndReport();
 
     if (stage.preview) {
       sway(stage);
-      stage.every(1800, inspect);
+      stage.every(1800, pulseAndReport);
     } else if (stage.bar) {
-      button(stage.bar, 'Call components.beacon.pulse()', inspect);
+      button(stage.bar, 'Call components.beacon.pulse()', pulseAndReport);
     }
   },
 });

@@ -31,12 +31,12 @@ export default aframeExample(import.meta.url, {
     const plain = q(stage, '#plain');
     let extra: Entity | null = null;
 
-    const onAttached = (): void => {
+    const setProbeOnAttached = (): void => {
       plain.removeAttribute('probe');
       plain.setAttribute('material', 'color', '#6a7a8c');
       plain.setAttribute('probe', '');
     };
-    const onAppend = (): void => {
+    const appendWithProbe = (): void => {
       if (extra) stage.scene.removeChild(extra);
       extra = document.createElement('a-sphere') as Entity;
       extra.id = 'late';
@@ -49,10 +49,10 @@ export default aframeExample(import.meta.url, {
 
     if (stage.preview) {
       sway(stage);
-      stage.every(1800, (i) => (i % 2 ? onAttached() : onAppend()));
+      stage.every(1800, (i) => (i % 2 ? setProbeOnAttached() : appendWithProbe()));
     } else if (stage.bar) {
-      button(stage.bar, "setAttribute('probe') on an attached entity", onAttached);
-      button(stage.bar, 'set on a new entity, then appendChild', onAppend);
+      button(stage.bar, "setAttribute('probe') on an attached entity", setProbeOnAttached);
+      button(stage.bar, 'set on a new entity, then appendChild', appendWithProbe);
     }
   },
 });

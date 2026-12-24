@@ -14,7 +14,8 @@ export default aframeExample(import.meta.url, {
         <a-asset-item id="gem-mtl" src="${obj.gemMtl()}"></a-asset-item>
         <a-mixin id="giant" scale="1.6 1.6 1.6"></a-mixin>
         <img id="advertisement" src="${images.label('SALE', '#b5483a')}">
-        <video id="screen" autoplay muted loop playsinline></video>
+        <!-- No autoplay: the scene would wait for a video that gets its stream only in run(). -->
+        <video id="screen" muted loop playsinline></video>
       </a-assets>
       <a-plane src="#advertisement" width="1.6" height="1.6" position="-2.4 1.4 -3.5"></a-plane>
       <a-entity id="tv" geometry="primitive: plane; width: 2.4; height: 1.5" position="0 2.4 -5"></a-entity>

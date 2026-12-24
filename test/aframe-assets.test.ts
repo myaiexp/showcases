@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// A-Frame examples read their GLB models as binary: what each <a-asset-item> asks for, who shares its URL, and what the cache keeps
+// A-Frame examples read their GLB models as binary: what each <a-asset-item> asks for, who shares its URL, and what the cache keeps. Audio and video assets have a source to load
 import { Cache } from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Example, FrameEntry } from '../packages/aframe/shared/frame.ts';
@@ -15,6 +15,12 @@ afterEach(() => {
   vi.restoreAllMocks();
   delete window.__aframeHost;
 });
+
+/** happy-dom has no canvas. This 2D context takes every call and draws nothing, for textures painted in code. */
+function stubCanvas(): void {
+  const context: unknown = new Proxy(() => context, { get: () => context, set: () => true });
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as never);
+}
 
 /** The example's markup, parsed but never attached, so nothing loads. */
 async function markup(slug: string): Promise<Document> {
@@ -61,6 +67,31 @@ describe('A-Frame examples never request a glTF model as text', () => {
       .filter((item) => models.includes(item.getAttribute('src')) && responseType(item) !== 'arraybuffer')
       .map((item) => `#${item.id}`);
     expect(asText, 'give the item response-type="arraybuffer", or a URL of its own').toEqual([]);
+  });
+});
+
+/**
+ * a-assets waits for media with autoplay or preload="auto" to load, and entities wait for a-assets. With no
+ * source that wait ends only at the a-assets timeout, 3 s by default. run() cannot supply the source in time:
+ * the host calls it once the scene has loaded.
+ */
+describe('A-Frame examples give the media their scene waits for a source', () => {
+  /** These two show the wait itself. */
+  const deliberate = ['assets-timeout #slow', 'loading-screen-colors #never'];
+  const slugs = exampleSources('aframe')
+    .filter(([file, src]) => file.endsWith('/main.ts') && src.includes('<a-assets') && /<(?:audio|video)\b/.test(src))
+    .map(([file]) => file.replace('/main.ts', ''));
+
+  it('holds the scene only where that is the point', async () => {
+    stubCanvas();
+    const held: string[] = [];
+    for (const slug of slugs) {
+      for (const el of (await markup(slug)).querySelectorAll('a-assets audio, a-assets video')) {
+        const waits = el.hasAttribute('autoplay') || el.getAttribute('preload') === 'auto';
+        if (waits && !el.hasAttribute('src') && !el.querySelector('source[src]')) held.push(`${slug} #${el.id}`);
+      }
+    }
+    expect(held.sort(), 'drop autoplay and preload="auto", and call play() in run()').toEqual(deliberate);
   });
 });
 

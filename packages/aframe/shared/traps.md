@@ -100,8 +100,10 @@ Found while building this gallery. Read before building an example; add to it.
 - **A card that spawns entities needs a limit** (`spawnLimit` in `voxel.ts`), and one that sends key events must
   release the key it pressed; let the position pick the key so the mover stays in view.
 - **`pool` hands back paused entities**: call `el.play()` before their animations run.
-- **An `<img>` with no src in `<a-assets>` does not delay loading**; an `<audio preload="auto">` with no source
-  holds the scene until the assets `timeout`, which is how a loading screen stays up long enough to see.
+- **An `<img>` with no src in `<a-assets>` does not delay loading**; an `<audio>` or `<video>` with
+  `autoplay` or `preload="auto"` and no source holds the scene until the assets `timeout` (3 s by default), which
+  is how a loading screen stays up long enough to see. A stream set in `run()` comes too late, since `run()` waits
+  for the scene: leave both attributes off and call `play()` there.
 - **A `<style>` in `scene` markup** is moved into the iframe's `<head>` by the host; other head elements are dropped.
 - **Setting a property to the value it already has does nothing**: `update` runs only when the parsed data differs.
   `text` does not follow its plane's `geometry` either, so call the text component's `updateLayout()` after
