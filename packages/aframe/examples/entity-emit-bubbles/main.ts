@@ -1,9 +1,9 @@
 // emit() sends a DOM event that bubbles to parents by default; pass false to keep it on the entity
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -32,12 +32,10 @@ export default aframeExample(import.meta.url, {
       child.emit('sink', null, false);
     };
 
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => (i % 2 ? bubbling() : quiet()));
-    } else if (stage.bar) {
-      button(stage.bar, 'emit (bubbles)', bubbling);
-      button(stage.bar, 'emit (bubbles: false)', quiet);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ['emit (bubbles)', bubbling],
+      ['emit (bubbles: false)', quiet],
+    ], { ms: 1800 });
   },
 });

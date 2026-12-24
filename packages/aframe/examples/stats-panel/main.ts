@@ -12,26 +12,24 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     stage.caption('stats panel, top left of the view');
     let n = 0;
-    const add = (): void => {
-      const s = document.createElement('a-sphere');
-      s.setAttribute('radius', '0.25');
-      s.setAttribute('color', `hsl(${(n * 47) % 360}, 70%, 60%)`);
-      s.setAttribute('position', `${((n % 7) - 3) * 0.9} ${0.4 + Math.floor(n / 7) * 0.6} -3`);
-      stage.scene.append(s);
-      n++;
+    const add = (count: number): void => {
+      for (let k = 0; k < count; k++, n++) {
+        const s = document.createElement('a-sphere');
+        s.setAttribute('radius', '0.25');
+        s.setAttribute('color', `hsl(${(n * 47) % 360}, 70%, 60%)`);
+        s.setAttribute('position', `${((n % 7) - 3) * 0.9} ${0.4 + Math.floor(n / 7) * 0.6} -3`);
+        s.setAttribute('data-extra', '');
+        stage.scene.append(s);
+      }
     };
-    const remove = (): void => {
+    const remove = (count: number): void => {
       const spheres = qa(stage, 'a-sphere[data-extra]');
-      spheres[spheres.length - 1]?.remove();
-    };
-    const addTagged = (): void => {
-      add();
-      stage.scene.lastElementChild!.setAttribute('data-extra', '');
+      for (let k = 0; k < count; k++) spheres.pop()?.remove();
     };
     if (stage.bar) {
-      button(stage.bar, 'add 20 spheres', () => Array.from({ length: 20 }, addTagged));
-      button(stage.bar, 'remove 20', () => Array.from({ length: 20 }, remove));
+      button(stage.bar, 'add 20 spheres', () => add(20));
+      button(stage.bar, 'remove 20', () => remove(20));
     }
-    if (stage.preview) stage.every(900, (i) => (i % 6 < 3 ? Array.from({ length: 10 }, addTagged) : Array.from({ length: 10 }, remove)));
+    if (stage.preview) stage.every(900, (i) => (i % 6 < 3 ? add(10) : remove(10)));
   },
 });

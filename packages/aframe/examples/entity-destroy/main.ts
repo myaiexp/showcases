@@ -1,9 +1,9 @@
 // destroy() frees a detached entity's components; on an attached entity it only warns
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -39,12 +39,10 @@ export default aframeExample(import.meta.url, {
       log('removeChild, then destroy(): detached and cleaned up');
       setTimeout(() => (el = make()), 700);
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(2000, (i) => (i % 2 ? attachedDestroy() : detachedDestroy()));
-    } else if (stage.bar) {
-      button(stage.bar, 'destroy() (attached)', attachedDestroy);
-      button(stage.bar, 'removeChild + destroy()', detachedDestroy);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ['destroy() (attached)', attachedDestroy],
+      ['removeChild + destroy()', detachedDestroy],
+    ], { ms: 2000 });
   },
 });

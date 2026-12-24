@@ -1,9 +1,9 @@
 // Entity properties hasLoaded, isPlaying, object3D, object3DMap and sceneEl, read live
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -34,13 +34,11 @@ export default aframeExample(import.meta.url, {
     stage.every(300, read);
     stage.caption('Entity properties, read every 300 ms');
 
-    if (stage.preview) {
-      sway(stage);
-      // Pause and play every few seconds so isPlaying flips.
-      stage.every(2500, (i) => (i % 2 ? el.pause() : el.play()));
-    } else if (stage.bar) {
-      button(stage.bar, 'pause()', () => el.pause());
-      button(stage.bar, 'play()', () => el.play());
-    }
+    if (stage.preview) sway(stage);
+    // Pausing and playing flips isPlaying.
+    runSteps(stage, [
+      ['pause()', () => el.pause()],
+      ['play()', () => el.play()],
+    ], { ms: 2500 });
   },
 });

@@ -1,9 +1,9 @@
 // init runs for markup, for setAttribute on an attached entity, and when an entity gets attached
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -47,12 +47,10 @@ export default aframeExample(import.meta.url, {
       stage.scene.appendChild(extra);
     };
 
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => (i % 2 ? setProbeOnAttached() : appendWithProbe()));
-    } else if (stage.bar) {
-      button(stage.bar, "setAttribute('probe') on an attached entity", setProbeOnAttached);
-      button(stage.bar, 'set on a new entity, then appendChild', appendWithProbe);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ["setAttribute('probe') on an attached entity", setProbeOnAttached],
+      ['set on a new entity, then appendChild', appendWithProbe],
+    ], { ms: 1800 });
   },
 });

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// The A-Frame cards' pretend mouse: where each clicking card takes it, how fast, and where it clicks
+// The A-Frame cards' pretend mouse: where each touring card takes it, how fast, and where it clicks
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { tour } from '../packages/aframe/shared/ghost.ts';
 import { cardStage, loadExample } from './aframe-card-stage.ts';
@@ -12,7 +12,8 @@ function mouseScene() {
   scene.innerHTML = '<a-entity id="cursor"></a-entity><a-entity id="board"></a-entity><a-sky id="image-360"></a-sky>';
   const canvas = document.createElement('canvas');
   canvas.getBoundingClientRect = () => new DOMRect(0, 0, 1000, 1000);
-  Object.assign(scene, { canvas });
+  // As A-Frame's: a component's data, here with nothing set.
+  Object.assign(scene, { canvas, getAttribute: (name: string) => (name === 'cursor' ? {} : null) });
   const events: { type: string; x: number; y: number; at: number }[] = [];
   for (const type of ['mousemove', 'mousedown', 'mouseup'])
     canvas.addEventListener(type, (e) => {
@@ -47,8 +48,8 @@ async function nextStop(card: ReturnType<typeof cardStage>, events: ReturnType<t
   return { stop, took: lastMove.at - start };
 }
 
-/** Each clicking card: its beat, its glide, and its stops from the first one on (a tour starts at its list's second spot). */
-const CARDS: Record<string, { every: number; glide: number; stops: Stop[] }> = {
+/** Each touring card: its beat (`timers` when the card runs others too), its glide, and its stops from the first one on (a tour starts at its list's second spot). */
+const CARDS: Record<string, { every: number; timers?: number[]; glide: number; stops: Stop[] }> = {
   'cursor-mouse-click': { every: 1400, glide: 700, stops: [[0.5, 0.5, 'click'], [0.7, 0.5, 'click'], [0.3, 0.5, 'click']] },
   'mc-click-spawn-listener': {
     every: 1000,
@@ -70,16 +71,20 @@ const CARDS: Record<string, { every: number; glide: number; stops: Stop[] }> = {
     stops: [[0.5, 0.55, 'hover'], [0.76, 0.55, 'click'], [0.5, 0.9, 'hover'], [0.24, 0.55, 'hover']],
   },
   'g360-hover-feedback': { every: 1200, glide: 500, stops: [[0.5, 0.46, 'click'], [0.7, 0.46, 'hover'], [0.3, 0.46, 'hover']] },
+  'animation-hover-colour': { every: 1400, glide: 500, stops: [[0.5, 0.5, 'hover'], [0.1, 0.5, 'hover']] },
+  'cursor-mouse-cursor-style': { every: 1500, timers: [150, 1500], glide: 600, stops: [[0.5, 0.5, 'hover'], [0.1, 0.5, 'hover']] },
+  'interactions-change-color-on-hover': { every: 1200, glide: 500, stops: [[0.7, 0.5, 'hover'], [0.5, 0.05, 'hover'], [0.3, 0.5, 'hover']] },
+  'text-needs-geometry-to-raycast': { every: 1300, glide: 600, stops: [[0.72, 0.4, 'hover'], [0.28, 0.4, 'hover']] },
 };
 
-describe('clicking cards', () => {
-  it.each(Object.entries(CARDS))('%s visits its stops in order, round and round', async (slug, { every, glide, stops }) => {
+describe('touring cards', () => {
+  it.each(Object.entries(CARDS))('%s visits its stops in order, round and round', async (slug, { every, timers = [every], glide, stops }) => {
     const example = await loadExample(slug);
     const { scene, events } = mouseScene();
     const card = cardStage(scene);
     dispose = card.dispose;
     await example.run!(card.stage);
-    expect(card.timers.map((t) => t.ms)).toEqual([every]);
+    expect(card.timers.map((t) => t.ms)).toEqual(timers);
     for (const expected of [...stops, ...stops]) {
       const { stop, took } = await nextStop(card, events, every);
       expect(stop).toEqual(expected);

@@ -1,9 +1,9 @@
 // updateSchema extends the schema when a property changes, as geometry does for primitive
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 // schemaChange marks the property whose changes call updateSchema (geometry does this for primitive).
 const KIND = { default: 'ring', oneOf: ['ring', 'cone'], schemaChange: true };
@@ -44,12 +44,10 @@ export default aframeExample(import.meta.url, {
     const el = q(stage, '#e');
     el.addEventListener('step', (evt) => log(evt.detail));
     log(`schema keys: ${Object.keys(el.components.shape!.schema).join(', ')}`);
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => el.setAttribute('shape', i % 2 ? 'kind: cone; edges: 5' : 'kind: ring; inner: 0.3'));
-    } else if (stage.bar) {
-      button(stage.bar, 'kind: ring; inner: 0.3', () => el.setAttribute('shape', 'kind: ring; inner: 0.3'));
-      button(stage.bar, 'kind: cone; edges: 5', () => el.setAttribute('shape', 'kind: cone; edges: 5'));
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ['kind: cone; edges: 5', () => el.setAttribute('shape', 'kind: cone; edges: 5')],
+      ['kind: ring; inner: 0.3', () => el.setAttribute('shape', 'kind: ring; inner: 0.3')],
+    ], { ms: 1800 });
   },
 });

@@ -1,6 +1,6 @@
 // Raycasters ignore text; a plane geometry on the entity gives the cursor something to hit
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { createLog } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
@@ -25,9 +25,6 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { max: 4 });
     stage.scene.addEventListener('hit', (e) => log((e as CustomEvent<string>).detail));
     stage.caption('Hover both labels');
-    if (!stage.preview) return;
-    const mouse = ghost(stage);
-    mouse.move(0.2, 0.4);
-    stage.every(1300, (i) => void mouse.glide(i % 2 ? 0.72 : 0.28, 0.4, 600));
+    if (stage.preview) tour(stage, [[0.28, 0.4, 'hover'], [0.72, 0.4, 'hover']], { every: 1300, glide: 600, from: [0.2, 0.4] });
   },
 });

@@ -1,9 +1,9 @@
 // A-Frame keeps component data in memory; flushToDOM writes it back to the element's attributes
 import { attributeText, q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -28,32 +28,14 @@ export default aframeExample(import.meta.url, {
     const recolor = (): void => {
       entity.setAttribute('material', 'color', 'blue');
       kid.setAttribute('material', 'color', 'green');
-      read("setAttribute('material', 'color', ...) on both");
     };
     read('start');
 
-    if (stage.preview) {
-      sway(stage);
-      stage.every(2000, (i) => {
-        if (i % 3 === 1) recolor();
-        else if (i % 3 === 2) {
-          entity.flushToDOM();
-          read('entity.flushToDOM()');
-        } else {
-          entity.flushToDOM(true);
-          read('entity.flushToDOM(true)');
-        }
-      });
-    } else if (stage.bar) {
-      button(stage.bar, 'Recolour both', recolor);
-      button(stage.bar, 'flushToDOM()', () => {
-        entity.flushToDOM();
-        read('entity.flushToDOM()');
-      });
-      button(stage.bar, 'flushToDOM(true)', () => {
-        entity.flushToDOM(true);
-        read('entity.flushToDOM(true)');
-      });
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ["setAttribute('material', 'color', ...) on both", recolor, 'Recolour both'],
+      ['entity.flushToDOM()', () => entity.flushToDOM(), 'flushToDOM()'],
+      ['entity.flushToDOM(true)', () => entity.flushToDOM(true), 'flushToDOM(true)'],
+    ], { ms: 2000, after: read });
   },
 });

@@ -1,6 +1,6 @@
 // A component handles mouseenter and mouseleave in JavaScript, the by-hand version of event-set
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -31,14 +31,7 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     stage.caption('mouseenter / mouseleave from the cursor component');
-    if (stage.preview) {
-      const mouse = ghost(stage);
-      // The left box, the right box, then the sky above both, so each box is left again.
-      const stops: [number, number][] = [[0.3, 0.5], [0.7, 0.5], [0.5, 0.05]];
-      stage.every(1200, (i) => {
-        const [x, y] = stops[i % stops.length]!;
-        void mouse.glide(x, y, 500);
-      });
-    }
+    // The left box, the right box, then the sky above both, so each box is left again.
+    if (stage.preview) tour(stage, [[0.3, 0.5, 'hover'], [0.7, 0.5, 'hover'], [0.5, 0.05, 'hover']], { every: 1200, glide: 500 });
   },
 });

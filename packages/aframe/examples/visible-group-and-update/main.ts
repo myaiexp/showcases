@@ -1,8 +1,8 @@
 // A container's visible flag hides everything inside it
 import { q } from '../../shared/dom.ts';
-import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -28,11 +28,10 @@ export default aframeExample(import.meta.url, {
       group.object3D.visible = !group.object3D.visible;
       show('object3D.visible = …');
     };
-    if (stage.bar) {
-      button(stage.bar, "setAttribute('visible', !visible)", viaAttribute);
-      button(stage.bar, 'object3D.visible = !visible', viaThree);
-    }
+    runSteps(stage, [
+      ["setAttribute('visible', !visible)", viaAttribute],
+      ['object3D.visible = !visible', viaThree],
+    ], { ms: 1300 });
     show('initial');
-    if (stage.preview) stage.every(1300, (i) => (i % 2 ? viaAttribute() : viaThree()));
   },
 });

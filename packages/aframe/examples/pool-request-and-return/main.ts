@@ -1,7 +1,8 @@
 // pool__enemy="mixin: enemy; size: 6": request, play, return
-import { button, toggle } from '../../shared/controls.ts';
+import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 type Pool = { requestEntity(): Entity | undefined; returnEntity(el: Entity): void; data: { size: number; dynamic: boolean } };
@@ -40,11 +41,10 @@ export default aframeExample(import.meta.url, {
       report('returnEntity()');
     };
     report('ready');
-    if (stage.bar) {
-      button(stage.bar, 'requestEntity()', spawn);
-      button(stage.bar, 'returnEntity() oldest', giveBack);
-      toggle(stage.bar, 'dynamic', false, (v) => stage.scene.setAttribute('pool__enemy', 'dynamic', v));
-    }
-    if (stage.preview) stage.every(500, (i) => (i % 2 ? spawn() : giveBack()));
+    runSteps(stage, [
+      ['requestEntity()', spawn],
+      ['returnEntity() oldest', giveBack],
+    ], { ms: 500 });
+    if (stage.bar) toggle(stage.bar, 'dynamic', false, (v) => stage.scene.setAttribute('pool__enemy', 'dynamic', v));
   },
 });

@@ -24,7 +24,7 @@ Found while building this gallery. Read before building an example; add to it.
   `<a-scene>` unless the markup sets them, and devicePixelRatio is 1. A card has no pointer: keep it alive
   with the `animation` component, `sway(stage)` (turns the camera through look-controls), `ghost(stage)`
   (a pretend mouse on the canvas, for `cursor="rayOrigin: mouse"`), `tour(stage, spots, …)` (that mouse
-  gliding round a list of spots and clicking), `runSteps(stage, steps, { ms })` for a list of labelled
+  gliding round a list of spots and clicking those not marked `'hover'`), `runSteps(stage, steps, { ms })` for a list of labelled
   steps (`steps.ts`, which also builds the full view's buttons), or `stage.every(ms, fn)`, whose `i`
   counts from 1.
 - **look-controls owns the camera's rotation**: it rewrites `object3D.rotation` every tick from its own

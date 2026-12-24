@@ -1,7 +1,7 @@
 // mouseCursorStylesEnabled: a pointer cursor over entities in rayOrigin: mouse mode
 import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { ghost } from '../../shared/ghost.ts';
+import { tour } from '../../shared/ghost.ts';
 import { showStatus } from '../../shared/log.ts';
 
 export default aframeExample(import.meta.url, {
@@ -18,10 +18,6 @@ export default aframeExample(import.meta.url, {
     };
     stage.every(150, report);
     if (stage.bar) toggle(stage.bar, 'mouseCursorStylesEnabled', true, (v) => stage.scene.setAttribute('cursor', 'mouseCursorStylesEnabled', v));
-    if (stage.preview) {
-      const mouse = ghost(stage);
-      mouse.move(0.1, 0.5);
-      stage.every(1500, (i) => void mouse.glide(i % 2 ? 0.5 : 0.1, 0.5, 600));
-    }
+    if (stage.preview) tour(stage, [[0.1, 0.5, 'hover'], [0.5, 0.5, 'hover']], { every: 1500, glide: 600, from: [0.1, 0.5] });
   },
 });

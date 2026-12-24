@@ -1,9 +1,9 @@
 // addState and removeState push and pop entity states, with stateadded and stateremoved events
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -39,12 +39,10 @@ export default aframeExample(import.meta.url, {
       log(`is('selected') -> ${entity.is('selected')}, states: [${entity.states}]`);
     };
 
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1600, (i) => (i % 2 ? select() : deselect()));
-    } else if (stage.bar) {
-      button(stage.bar, "addState('selected')", select);
-      button(stage.bar, "removeState('selected')", deselect);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ["addState('selected')", select],
+      ["removeState('selected')", deselect],
+    ], { ms: 1600 });
   },
 });

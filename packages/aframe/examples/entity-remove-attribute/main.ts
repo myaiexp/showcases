@@ -1,9 +1,9 @@
 // removeAttribute detaches a component, or with a property name resets that property to its default
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -20,6 +20,7 @@ export default aframeExample(import.meta.url, {
     const restore = (): void => {
       el.setAttribute('geometry', 'primitive: box');
       el.setAttribute('material', 'color', 'blue');
+      log('restored: geometry box, material color blue');
     };
     const resetColor = (): void => {
       el.removeAttribute('material', 'color');
@@ -29,20 +30,11 @@ export default aframeExample(import.meta.url, {
       el.removeAttribute('geometry');
       log(`removeAttribute('geometry') -> 'geometry' in components: ${'geometry' in el.components}`);
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1700, (i) => {
-        if (i % 3 === 1) resetColor();
-        else if (i % 3 === 2) detach();
-        else restore();
-      });
-    } else if (stage.bar) {
-      button(stage.bar, "removeAttribute('material', 'color')", resetColor);
-      button(stage.bar, "removeAttribute('geometry')", detach);
-      button(stage.bar, 'Restore', () => {
-        restore();
-        log('restored: geometry box, material color blue');
-      });
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ["removeAttribute('material', 'color')", resetColor],
+      ["removeAttribute('geometry')", detach],
+      ['Restore', restore],
+    ], { ms: 1700 });
   },
 });

@@ -1,9 +1,9 @@
 // A third argument of true to setAttribute resets every property not passed
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -20,6 +20,7 @@ export default aframeExample(import.meta.url, {
     const g = (): string => `height ${el.getAttribute('geometry').height}, radius ${el.getAttribute('geometry').radius}`;
     const reset = (): void => {
       el.setAttribute('geometry', { primitive: 'cylinder', height: 2, radius: 0.6 }, true);
+      log(`reset: ${g()}`);
     };
     const merge = (): void => {
       el.setAttribute('geometry', { radius: 0.3 });
@@ -29,20 +30,11 @@ export default aframeExample(import.meta.url, {
       el.setAttribute('geometry', { primitive: 'cylinder', radius: 0.3 }, true);
       log(`{radius: 0.3}, true: ${g()}  (height back to default)`);
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => {
-        if (i % 3 === 1) merge();
-        else if (i % 3 === 2) clobber();
-        else reset();
-      });
-    } else if (stage.bar) {
-      button(stage.bar, 'Merge {radius: 0.3}', merge);
-      button(stage.bar, 'Clobber {radius: 0.3}, true', clobber);
-      button(stage.bar, 'Reset', () => {
-        reset();
-        log(`reset: ${g()}`);
-      });
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ['Merge {radius: 0.3}', merge],
+      ['Clobber {radius: 0.3}, true', clobber],
+      ['Reset', reset],
+    ], { ms: 1800 });
   },
 });

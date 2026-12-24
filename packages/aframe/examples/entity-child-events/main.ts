@@ -1,9 +1,9 @@
 // child-attached and child-detached fire on the parent when children are appended or removed
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -35,12 +35,10 @@ export default aframeExample(import.meta.url, {
       box = null;
     };
 
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1500, (i) => (i % 2 ? add() : remove()));
-    } else if (stage.bar) {
-      button(stage.bar, 'appendChild(a-box)', add);
-      button(stage.bar, 'removeChild(a-box)', remove);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ['appendChild(a-box)', add],
+      ['removeChild(a-box)', remove],
+    ], { ms: 1500 });
   },
 });

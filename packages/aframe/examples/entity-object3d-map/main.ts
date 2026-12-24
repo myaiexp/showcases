@@ -1,9 +1,9 @@
 // setObject3D, getObject3D and removeObject3D manage the three.js objects under an entity
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -31,12 +31,10 @@ export default aframeExample(import.meta.url, {
     };
 
     add();
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => (i % 2 ? remove() : add()));
-    } else if (stage.bar) {
-      button(stage.bar, "setObject3D('mesh', new THREE.Mesh())", add);
-      button(stage.bar, "removeObject3D('mesh')", remove);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ["removeObject3D('mesh')", remove],
+      ["setObject3D('mesh', new THREE.Mesh())", add],
+    ], { ms: 1800 });
   },
 });

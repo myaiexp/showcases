@@ -1,9 +1,9 @@
 // A component sets a THREE.PointLight with setObject3D and removes it in remove
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -39,22 +39,10 @@ export default aframeExample(import.meta.url, {
     };
     show();
     stage.caption('setObject3D("light", new THREE.PointLight())');
-    if (stage.preview) {
-      sway(stage);
-      stage.every(2200, (i) => {
-        if (i % 2) lamp.removeAttribute('pointlight');
-        else lamp.setAttribute('pointlight', '');
-        show();
-      });
-    } else if (stage.bar) {
-      button(stage.bar, "removeAttribute('pointlight')", () => {
-        lamp.removeAttribute('pointlight');
-        show();
-      });
-      button(stage.bar, "setAttribute('pointlight', '')", () => {
-        lamp.setAttribute('pointlight', '');
-        show();
-      });
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [
+      ["removeAttribute('pointlight')", () => lamp.removeAttribute('pointlight')],
+      ["setAttribute('pointlight', '')", () => lamp.setAttribute('pointlight', '')],
+    ], { ms: 2200, after: show });
   },
 });

@@ -1,8 +1,8 @@
 // Custom events press and release the cursor through downEvents / upEvents
 import { q } from '../../shared/dom.ts';
-import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { createLog } from '../../shared/log.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -32,10 +32,9 @@ export default aframeExample(import.meta.url, {
     const press = (): void => cursor.emit('pressbutton', null, false);
     const release = (): void => cursor.emit('releasebutton', null, false);
     stage.caption('cursor="downEvents: pressbutton; upEvents: releasebutton"');
-    if (stage.bar) {
-      button(stage.bar, 'emit pressbutton', press);
-      button(stage.bar, 'emit releasebutton', release);
-    }
-    if (stage.preview) stage.every(1000, (i) => (i % 2 ? press() : release()));
+    runSteps(stage, [
+      ['emit pressbutton', press],
+      ['emit releasebutton', release],
+    ], { ms: 1000 });
   },
 });
