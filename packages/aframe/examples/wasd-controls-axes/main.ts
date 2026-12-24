@@ -17,12 +17,24 @@ export default aframeExample(import.meta.url, {
     if (stage.preview) {
       sway(stage, { yaw: 12 });
       const key = (type: string, code: string): void => void window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
-      // Up, away, down, back: a short press each, so the box stays above the ground and in view.
-      const keys = ['KeyS', 'KeyD', 'KeyW', 'KeyA'];
-      key('keydown', keys[0]!);
-      stage.every(350, (i) => {
-        key('keyup', keys[(i - 1) % 4]!);
-        key('keydown', keys[i % 4]!);
+      // Up, away, down, back. The box's position ends each leg, so it stays above the ground and in view
+      // at any frame rate. It coasts about a metre past each bound.
+      const { position } = mover.object3D;
+      const legs = [
+        { code: 'KeyS', done: () => position.y > 2.6 },
+        { code: 'KeyD', done: () => position.z < -5.4 },
+        { code: 'KeyW', done: () => position.y < 2.4 },
+        { code: 'KeyA', done: () => position.z > -5 },
+      ];
+      let leg = 0;
+      key('keydown', legs[leg]!.code);
+      stage.every(50, () => {
+        if (legs[leg]!.done()) {
+          key('keyup', legs[leg]!.code);
+          leg = (leg + 1) % legs.length;
+        }
+        // Repeated, as a held key repeats: the component forgets its keys when the page is hidden.
+        key('keydown', legs[leg]!.code);
       });
       return;
     }

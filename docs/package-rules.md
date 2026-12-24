@@ -39,6 +39,8 @@ SwiftShader**).
   `<a-assets>` that the scene waits for but that has no source.
   `test/aframe-net.test.ts` and `test/aframe-host.test.ts` cover the runtime guard and the iframe host.
   `test/aframe-boards.test.ts` checks that a text board follows the entity it reports.
+  Test a component or a key-driven card on the real A-Frame with `entityScene` (`test/aframe-entities.ts`: entities
+  under happy-dom, no renderer), as `test/aframe-components.test.ts` and `test/aframe-wasd-axes.test.ts` do.
 - **AG Charts** (`ag-charts`, `ag-charts-community` 14, Community only: no Enterprise page, block or
   `ag-charts-enterprise` import): build on `shared/stage.ts` (`createStage`), which holds no chart options.
   Each example writes `stage.own(AgCharts.create({ ...stage.options, … }))` and spreads `stage.options` into
