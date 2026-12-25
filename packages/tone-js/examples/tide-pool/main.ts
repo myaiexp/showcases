@@ -71,18 +71,11 @@ const mount: Mount = async (el, { preview, signal }) => {
         signal,
         build,
         perform: (e, show) => perform(e, show, { pulse: view.pulse, ripple: (u, v, m) => view.ripple(u, v, m) }),
+        onLoop: () => view.reset(),
       });
       if (!replay || done) return cleanup;
       ears = replay.ears;
-      let loops = 0;
-      frame = () => {
-        const t = replay.tick();
-        if (replay.loops !== loops) {
-          loops = replay.loops;
-          view.reset();
-        }
-        return t;
-      };
+      frame = () => replay.tick();
       return cleanup;
     }
 

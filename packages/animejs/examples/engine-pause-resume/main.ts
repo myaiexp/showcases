@@ -2,6 +2,7 @@
 import { engine, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
 import { addParticle, buildField } from '../../shared/particles.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -32,32 +33,22 @@ const mount: Mount = (el, { preview }) => {
 
   const buttons = document.createElement('div');
   buttons.className = 'buttons';
-  const cleanups: (() => void)[] = [];
-  const button = (text: string, fn: () => void): HTMLButtonElement => {
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = text;
-    b.addEventListener('click', fn);
-    cleanups.push(() => b.removeEventListener('click', fn));
-    buttons.append(b);
-    return b;
-  };
 
-  button('Add animation', () => {
+  button(buttons, 'Add animation', () => {
     add();
     showState();
   });
-  button('engine.pause()', () => {
+  button(buttons, 'engine.pause()', () => {
     engine.pause();
     showState();
   });
-  button('engine.resume()', () => {
+  button(buttons, 'engine.resume()', () => {
     engine.resume();
     showState();
   });
   let countdown = 0;
   let interval = 0;
-  const timed = button('Pause for 3 seconds', () => {
+  const timed = button(buttons, 'Pause for 3 seconds', () => {
     if (interval) return;
     countdown = 3;
     engine.pause();
@@ -81,7 +72,6 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     window.clearInterval(interval);
-    cleanups.forEach((fn) => fn());
     engine.resume();
     anims.forEach((a) => a.revert());
   };

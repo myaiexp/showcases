@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // anime.js, Sigma, ECharts and VChart controls: built by the shared core, with no per-example copies
-import { readdirSync, readFileSync } from 'node:fs';
+import { globSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import * as animejs from '../packages/animejs/shared/controls.ts';
@@ -99,4 +99,23 @@ it.each(['animejs', 'sigma', 'echarts', 'vchart'])('%s has no source file copied
     else seen.set(text, path);
   }
   expect(copies).toEqual([]);
+});
+
+/** A control made by hand misses every change to src/ui/controls.ts. These are what their example animates, or a showcase's own look. */
+const HAND_MADE = [
+  'animejs/animation-property-kinds/main.ts',
+  'animejs/emblem-morph/controls.ts',
+  'animejs/layout-modal-dialog/main.ts',
+  'animejs/line-landscape/controls.ts',
+  'animejs/pointer-rope/scene.ts',
+  'animejs/scroll-story/story.ts',
+  'animejs/three-choreography/main.ts',
+];
+
+it('anime.js and Sigma examples make no controls of their own', () => {
+  const packages = join(import.meta.dirname, '../packages');
+  const own = globSync('{animejs,sigma}/examples/*/*.ts', { cwd: packages })
+    .filter((f) => /createElement\('(button|select)'\)|type = '(range|checkbox)'/.test(readFileSync(join(packages, f), 'utf8')))
+    .map((f) => f.replace('/examples/', '/'));
+  expect(own.sort()).toEqual(HAND_MADE);
 });

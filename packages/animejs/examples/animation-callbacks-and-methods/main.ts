@@ -2,6 +2,7 @@
 import { animate } from 'animejs';
 import type { JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const CALLBACKS = ['onBegin', 'onBeforeUpdate', 'onUpdate', 'onRender', 'onLoop', 'onPause', 'onComplete'] as const;
@@ -60,61 +61,28 @@ const mount: Mount = (el, { preview }) => {
   const keepAlive = preview ? window.setInterval(() => anim.completed && anim.restart(), 500) : 0;
   el.append(readout);
 
-  const cleanups: (() => void)[] = [];
   if (!preview) {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const button = (text: string, fn: () => void): void => {
-      const btn = document.createElement('button');
-      btn.className = 'btn';
-      btn.textContent = text;
-      btn.addEventListener('click', fn);
-      cleanups.push(() => btn.removeEventListener('click', fn));
-      panel.append(btn);
-    };
-    button('play()', () => void anim.play());
-    button('pause()', () => void anim.pause());
-    button('resume()', () => void anim.resume());
-    button('reverse()', () => void anim.reverse());
-    button('alternate()', () => void anim.alternate());
-    button('restart()', () => void anim.restart());
-    button('complete()', () => void anim.complete());
-    button('reset()', () => void anim.reset());
+    button(panel, 'play()', () => void anim.play());
+    button(panel, 'pause()', () => void anim.pause());
+    button(panel, 'resume()', () => void anim.resume());
+    button(panel, 'reverse()', () => void anim.reverse());
+    button(panel, 'alternate()', () => void anim.alternate());
+    button(panel, 'restart()', () => void anim.restart());
+    button(panel, 'complete()', () => void anim.complete());
+    button(panel, 'reset()', () => void anim.reset());
 
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = '1';
-    slider.step = '0.01';
-    slider.value = '0';
-    const onSeek = (): void => void anim.pause().seek(anim.duration * Number(slider.value));
-    slider.addEventListener('input', onSeek);
-    cleanups.push(() => slider.removeEventListener('input', onSeek));
-    const speed = document.createElement('input');
-    speed.type = 'range';
-    speed.min = '0.25';
-    speed.max = '3';
-    speed.step = '0.25';
-    speed.value = '1';
-    const onSpeed = (): void => {
-      anim.speed = Number(speed.value);
-    };
-    speed.addEventListener('input', onSpeed);
-    cleanups.push(() => speed.removeEventListener('input', onSpeed));
-    const labelled = (text: string, input: HTMLInputElement): HTMLLabelElement => {
-      const l = document.createElement('label');
-      l.className = 'label';
-      l.append(`${text} `, input);
-      return l;
-    };
-    panel.append(labelled('seek()', slider), labelled('speed', speed));
+    slider(panel, 'seek()', { min: 0, max: 1, step: 0.01, value: 0 }, (v) => void anim.pause().seek(anim.duration * v));
+    slider(panel, 'speed', { min: 0.25, max: 3, step: 0.25, value: 1 }, (v) => {
+      anim.speed = v;
+    });
     el.append(panel);
   }
 
   return () => {
     window.clearInterval(timer);
     window.clearInterval(keepAlive);
-    cleanups.forEach((fn) => fn());
     anim.revert();
   };
 };

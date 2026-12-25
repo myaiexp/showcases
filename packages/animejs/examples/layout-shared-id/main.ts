@@ -1,6 +1,7 @@
 // Layout shared id: show/hide twin elements in two containers so the layout morphs between them
 import { createLayout } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -38,11 +39,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const b = document.createElement('button');
-    b.className = 'btn btn-primary';
-    b.textContent = 'Toggle visibility';
-    b.addEventListener('click', swap);
-    panel.append(b);
+    button(panel, 'Toggle visibility', swap, true);
     el.append(panel);
   }
 

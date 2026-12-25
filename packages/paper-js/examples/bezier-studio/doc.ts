@@ -1,5 +1,6 @@
 // The document: artboard, artwork group, selection, tool state, history and SVG export
 import paper from 'paper';
+import type { BooleanOp } from '../../shared/combine.ts';
 import { createHistory, type History } from './history.ts';
 
 /** The page: landscape by default, portrait when the free area is clearly taller than wide. */
@@ -21,7 +22,7 @@ export const PALETTE = [
 ] as const;
 
 export type ToolName = 'select' | 'pen';
-export type BoolOp = 'unite' | 'subtract' | 'intersect' | 'exclude' | 'divide';
+export type BoolOp = BooleanOp;
 
 /** A pen path still being drawn: finished or dropped when anything else acts. */
 export interface Draft {

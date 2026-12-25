@@ -1,6 +1,7 @@
 // Two identical timelines side by side: one plain, one with playbackEase, both stretched by a slider
 import { createTimeline } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const column = (el: HTMLElement, title: string): HTMLElement[] => {
@@ -46,32 +47,15 @@ const mount: Mount = (el, { preview }) => {
   };
   stretch(preview ? 2400 : 3000);
 
-  let input: HTMLInputElement | undefined;
-  let readout: HTMLElement | undefined;
-  const onInput = (): void => {
-    if (!input || !readout) return;
-    readout.textContent = `stretch(${input.value}) total ms per iteration`;
-    stretch(+input.value);
-  };
   if (!preview) {
     const wrap = document.createElement('div');
     wrap.className = 'bar';
-    readout = document.createElement('span');
-    readout.className = 'readout';
-    readout.textContent = 'stretch(3000) total ms per iteration';
-    input = document.createElement('input');
-    input.type = 'range';
-    input.min = '600';
-    input.max = '6000';
-    input.step = '200';
-    input.value = '3000';
-    input.addEventListener('input', onInput);
-    wrap.append(input, readout);
+    const format = (ms: number): string => `stretch(${ms}) total ms per iteration`;
+    slider(wrap, 'duration', { min: 600, max: 6000, step: 200, value: 3000, format }, stretch);
     el.append(wrap);
   }
 
   return () => {
-    input?.removeEventListener('input', onInput);
     plain.revert();
     eased.revert();
   };

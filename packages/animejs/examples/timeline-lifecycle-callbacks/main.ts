@@ -1,6 +1,7 @@
 // Counts onBegin, onUpdate, onLoop, onComplete and onPause calls of a short looping timeline
 import { createTimeline } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const NAMES = ['onBegin', 'onUpdate', 'onLoop', 'onComplete', 'onPause'] as const;
@@ -71,21 +72,12 @@ const mount: Mount = (el, { preview }) => {
     .add(dot, { x: '12rem' })
     .add(dot, { x: '0rem' });
 
-  const cleanups: Array<() => void> = [];
   if (!preview) {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    const mk = (text: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', fn);
-      bar.append(b);
-      cleanups.push(() => b.removeEventListener('click', fn));
-    };
-    mk('Pause', () => void tl.pause());
-    mk('Resume', () => void tl.resume());
-    mk('Restart', () => {
+    button(bar, 'Pause', () => void tl.pause());
+    button(bar, 'Resume', () => void tl.resume());
+    button(bar, 'Restart', () => {
       window.clearTimeout(restartTimer);
       reset();
       tl.restart();
@@ -95,7 +87,6 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     window.clearTimeout(restartTimer);
-    cleanups.forEach((fn) => fn());
     tl.revert();
   };
 };

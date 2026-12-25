@@ -1,6 +1,8 @@
 // A transport panel that calls the animation methods on a looping, staggered pair of squares
 import { animate, stagger, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import * as ui from '@/ui/controls.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -22,7 +24,7 @@ const mount: Mount = (el, { preview }) => {
   el.append(stage, status);
 
   let last = 'animate()';
-  let seek: HTMLInputElement | undefined;
+  let seek: ui.Control<number, HTMLInputElement> | undefined;
   const animation: JSAnimation = animate(squares, {
     x: preview ? '9rem' : '14rem',
     ease: 'inOutSine',
@@ -33,7 +35,7 @@ const mount: Mount = (el, { preview }) => {
       status.textContent = preview
         ? `${last}\npaused ${self.paused}  reversed ${self.reversed}`
         : `${last}\ncurrentTime ${Math.round(self.currentTime)} ms   paused ${self.paused}   reversed ${self.reversed}`;
-      if (seek) seek.value = String(Math.round(self.iterationCurrentTime));
+      seek?.set(Math.round(self.iterationCurrentTime));
     },
   });
 
@@ -64,15 +66,8 @@ const mount: Mount = (el, { preview }) => {
 
   const buttons = document.createElement('div');
   buttons.className = 'buttons';
-  const cleanups: (() => void)[] = [];
   const add = (name: string, fn: () => unknown): void => {
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = name;
-    const handler = (): void => call(name, fn);
-    b.addEventListener('click', handler);
-    cleanups.push(() => b.removeEventListener('click', handler));
-    buttons.append(b);
+    button(buttons, name, () => call(name, fn));
   };
   add('play()', () => animation.play());
   add('pause()', () => animation.pause());
@@ -86,23 +81,20 @@ const mount: Mount = (el, { preview }) => {
   add('reset(true)', () => animation.reset(true));
   add('revert()', () => animation.revert());
 
-  seek = document.createElement('input');
-  seek.type = 'range';
-  seek.min = '0';
-  seek.max = String(animation.iterationDuration);
-  seek.value = '0';
-  seek.className = 'seek';
-  const onSeek = (): void => {
-    last = `seek(${seek!.value})`;
-    animation.seek(+seek!.value);
-  };
-  seek.addEventListener('input', onSeek);
-  cleanups.push(() => seek?.removeEventListener('input', onSeek));
-
-  el.append(buttons, seek);
+  el.append(buttons);
+  seek = ui.slider(el, {
+    label: 'seek()',
+    min: 0,
+    max: animation.iterationDuration,
+    step: 1,
+    value: 0,
+    onInput: (ms) => {
+      last = `seek(${ms})`;
+      animation.seek(ms);
+    },
+  });
 
   return () => {
-    cleanups.forEach((fn) => fn());
     animation.revert();
   };
 };

@@ -1,6 +1,6 @@
 // createUMAP seed (random start): two instances on seed 1, one on 2
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { readout } from '../../shared/controls.ts';
 import { clusteredVectors } from '../../shared/vectors.ts';

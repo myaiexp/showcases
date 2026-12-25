@@ -1,6 +1,6 @@
 // createNNDescent metric euclidean vs cosine: distance or direction
-import { createNNDescent } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createNNDescent } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { readout } from '../../shared/controls.ts';
 import { highlight, planar } from '../../shared/algo-nn.ts';

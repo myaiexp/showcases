@@ -1,6 +1,7 @@
 // morphTo on path `d`: a path morphs between hand-written outlines, cycling or on button click
 import { animate, svg, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -58,13 +59,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    SHAPES.forEach(({ name }, i) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = name;
-      b.addEventListener('click', () => morphTo(i));
-      bar.append(b);
-    });
+    SHAPES.forEach(({ name }, i) => button(bar, name, () => morphTo(i)));
     el.append(bar);
   }
 

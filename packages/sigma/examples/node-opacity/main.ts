@@ -1,6 +1,7 @@
 // Fades nodes and edges through the `opacity` style property, bound to an attribute
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
+import { slider } from '@/ui/controls.ts';
 import { buildGraph } from './data.ts';
 import './style.css';
 
@@ -27,9 +28,6 @@ const mount: Mount = (el, { preview }) => {
   };
 
   let frame = 0;
-  const readout = document.createElement('span');
-  readout.className = 'readout';
-
   if (preview) {
     const start = performance.now();
     const tick = (now: number): void => {
@@ -40,19 +38,16 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0.05';
-    slider.max = '1';
-    slider.step = '0.05';
-    slider.value = '0.5';
-    const update = (): void => {
-      setOpacity(Number(slider.value));
-      readout.textContent = `opacity: ${Number(slider.value).toFixed(2)}`;
-    };
-    slider.addEventListener('input', update);
-    update();
-    controls.append('Opacity ', slider, readout);
+    slider(controls, {
+      label: 'Opacity',
+      min: 0.05,
+      max: 1,
+      step: 0.05,
+      value: 0.5,
+      format: (value) => `opacity: ${value.toFixed(2)}`,
+      onInput: setOpacity,
+    });
+    setOpacity(0.5);
     el.append(controls);
   }
 

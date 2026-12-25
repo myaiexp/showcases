@@ -2,6 +2,7 @@
 import { createLayout, spring } from 'animejs';
 import type { EasingParam } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -32,7 +33,6 @@ const mount: Mount = (el, { preview }) => {
   ];
 
   let timer = 0;
-  const buttons: Array<[HTMLButtonElement, () => void]> = [];
   if (preview) {
     let i = 0;
     timer = window.setInterval(() => {
@@ -42,22 +42,13 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    options.forEach(([label, ease]) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      const fn = (): void => play(label, ease);
-      b.addEventListener('click', fn);
-      buttons.push([b, fn]);
-      panel.append(b);
-    });
+    options.forEach(([label, ease]) => button(panel, label, () => play(label, ease)));
     el.append(panel, readout);
     readout.textContent = 'Pick an ease: each button toggles the layout with it.';
   }
 
   return () => {
     window.clearInterval(timer);
-    buttons.forEach(([b, fn]) => b.removeEventListener('click', fn));
     layout.revert();
   };
 };

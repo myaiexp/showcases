@@ -10,7 +10,7 @@ import { stillPage } from './scripts/dev/still-page.ts';
 import { blocklyMedia } from './scripts/vite/blockly-media.ts';
 import { buildGuard } from './scripts/vite/build-guard.ts';
 import { cesiumAssets } from './scripts/vite/cesium-assets.ts';
-import { packageMetadata } from './scripts/vite/package-metadata.ts';
+import { packageModules } from './scripts/vite/package-modules.ts';
 import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
@@ -33,17 +33,18 @@ const pizzicatoEntry = {
 export default defineConfig({
   // packageWatcher: packages/ is watched per directory and its vendored docs not at all,
   // because chokidar's per-file watches ran the VPS out of inotify watches. globInvalidate:
-  // a file added mid-transform of src/registry.ts no longer leaves it cached stale.
+  // a file added while a glob over it is being transformed no longer leaves it cached stale.
   // stillPage: a page opened with ?still never reloads on an edit (idea #8716).
   // cesiumAssets, blocklyMedia: CesiumJS's workers and imagery and Blockly's sprites, cursors and
   // sounds are loaded at run time, not imported. bundleGuard: under pnpm dev, the server exits
   // rather than bundle dependencies inside itself (scripts/dev/serve.ts). serverRecord: one
   // dev server per worktree, and a second start gets the running one's URL (idea #9011).
-  // packageMetadata: a package's metadata is one module, so one request (idea #8928).
+  // packageModules: a package's metadata, mounts and sources are lazy modules of its own, so the
+  // app does not list 19,000 examples (ideas #8928, #10085).
   // buildGuard: the whole-site build is refused where it cannot fit (idea #8816).
   plugins: [
     buildGuard,
-    packageMetadata,
+    packageModules(),
     threeAddonsOnWebgpu,
     pizzicatoEntry,
     cesiumAssets(),
@@ -84,7 +85,8 @@ export default defineConfig({
     // docs. Some of it imports code that does not resolve here, and one failed import makes
     // Vite skip the whole startup scan. Every dependency is then found one page at a time,
     // and each find re-bundles all of them and reloads every open page.
-    entries: ['**/*.html', '!packages/*/docs/**'],
+    // scan-examples.ts: the app's own way to an example goes through a plugin the scan does not run.
+    entries: ['**/*.html', '!packages/*/docs/**', 'src/dev/scan-examples.ts'],
     // Imports the running server met that the bundle lacked (scripts/dev/extra-deps.ts).
     include: readExtraDeps(ROOT),
   },

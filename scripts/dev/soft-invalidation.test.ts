@@ -49,6 +49,6 @@ it('stamps the edited import and walks the import list a fixed number of times',
   const { code } = (await env.transformRequest('/owner.js'))!;
   expect(code.match(/\?t=\d+/g)).toHaveLength(1);
   expect(code).toMatch(/\/m7\.js\?t=\d+/);
-  // One scan per import would take COUNT * (COUNT + 1) / 2 steps; src/registry.ts has about 80,000 imports.
+  // One scan per import would take COUNT * (COUNT + 1) / 2 steps; src/registry.ts had about 80,000 imports.
   expect(steps).toBeLessThanOrEqual(2 * COUNT);
 });

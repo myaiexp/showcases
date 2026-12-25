@@ -1,6 +1,6 @@
 // setParameters({ minDist, spread }) re-fits the curve while stepping
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { createScatter } from '../../shared/canvas2d.ts';
 import { readout, slider } from '../../shared/controls.ts';

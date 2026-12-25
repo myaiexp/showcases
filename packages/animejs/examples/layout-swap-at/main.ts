@@ -1,6 +1,7 @@
 // Layout swapAt: toggle a row/column layout with a faded-and-blurred or a fully visible swap
 import { createLayout } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -37,15 +38,8 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const add = (label: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', fn);
-      panel.append(b);
-    };
-    add('swapAt: opacity 0 + blur', withFade);
-    add('swapAt: opacity 1', withoutFade);
+    button(panel, 'swapAt: opacity 0 + blur', withFade);
+    button(panel, 'swapAt: opacity 1', withoutFade);
     el.append(panel);
   }
 

@@ -1,6 +1,7 @@
 // WAAPI finished: animation.then() returns a Promise that resolves once the animation completes
 import { waapi } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -47,11 +48,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Replay';
-    btn.addEventListener('click', play);
-    bar.append(btn);
+    button(bar, 'Replay', play);
     el.append(bar);
   }
 

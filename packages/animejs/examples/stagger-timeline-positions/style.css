@@ -35,23 +35,8 @@
     gap: var(--space-2);
     margin-top: var(--space-3);
   }
-  .readout {
-    display: inline-flex;
-    gap: var(--space-2);
-    align-items: baseline;
-    color: var(--fg-2);
-    font-variant-numeric: tabular-nums;
-  }
-  .value {
-    color: var(--accent);
-    min-width: 4ch;
-  }
-  .label {
-    color: var(--fg-2);
-  }
   .shape { background: currentColor; }
   .triangle { color: hsl(20 80% 60%); }
   .square { color: hsl(200 70% 58%); }
   .circle { color: hsl(140 55% 52%); }
-  input[type=range] { accent-color: var(--accent); }
 }

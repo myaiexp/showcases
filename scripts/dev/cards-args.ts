@@ -4,7 +4,7 @@ import type { Snapshot } from './cards-diff.ts';
 
 export const SNAPSHOT_USAGE = `usage: pnpm cards:snapshot <out.json> <pkg>... [options]
 Mounts the packages' cards on /dev/cards.html and writes each card's result to out.json.
-Needs pnpm dev running and caxi on PATH.
+Needs pnpm dev running and a Chrome (caxi's own, or one on PATH).
 
   --base <url>          the dev server (default http://localhost:5173/)
   --limit <n>           cards per package (default 16)
@@ -14,11 +14,12 @@ Needs pnpm dev running and caxi on PATH.
   --settle <ms>         time a card gets to draw (default 600)
   --card-timeout <s>    give a package up when no card finishes for this long (default 90)
 
-The browser renders WebGL in software; CHROME_DEVTOOLS_AXI_CHROME_ARGS replaces its flags.
+The browser renders WebGL in software; CARDS_CHROME_ARGS replaces those flags, and CARDS_CHROME
+names another Chrome.
 
   pnpm cards:snapshot before.json d3 pts
   pnpm cards:snapshot after.json aframe --slugs geometry-box --base http://localhost:5174/
-Exit codes: 0 every package finished, 1 one did not, 2 bad call or no dev server.`;
+Exit codes: 0 every package finished, 1 one did not, 2 bad call or no dev server or usable browser.`;
 
 export const COMPARE_USAGE = `usage: pnpm cards:compare <before.json> <after.json>
 Lists cards that got worse and error lines that are new between two pnpm cards:snapshot files.
@@ -53,7 +54,7 @@ export function snapshotArgs(argv: readonly string[]): SnapshotArgs | Refused {
     base: { type: 'string', default: 'http://localhost:5173/' },
     limit: { type: 'string', default: '16' },
     offset: { type: 'string', default: '0' },
-    // keep=4 holds most galleries well under caxi's memory cap.
+    // keep=4 holds most galleries well under the browser's memory cap (cards-snapshot.ts).
     keep: { type: 'string', default: '4' },
     settle: { type: 'string', default: '600' },
     slugs: { type: 'string' },

@@ -1,6 +1,7 @@
 // Scope keepTime(): the animation is rebuilt with new parameters on refresh but resumes from its current time
 import { createScope, createTimeline, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 type Tl = ReturnType<typeof createTimeline>;
@@ -74,11 +75,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Change range and scope.refresh()';
-    btn.addEventListener('click', change);
-    bar.append(btn);
+    button(bar, 'Change range and scope.refresh()', change);
     el.append(bar);
   }
 

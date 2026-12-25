@@ -2,6 +2,7 @@
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
 import { buildLanes } from '../../shared/drag-lanes.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const SPECS = [0, 0.5, 1, 5].map((velocityMultiplier) => ({
@@ -43,11 +44,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Flick every square (40px in 150ms)';
-    b.addEventListener('click', flick);
-    panel.append(b);
+    button(panel, 'Flick every square (40px in 150ms)', flick);
     el.append(panel, readout);
     flick();
   }

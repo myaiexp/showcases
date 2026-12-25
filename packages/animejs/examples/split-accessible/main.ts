@@ -2,6 +2,7 @@
 import { animate, splitText, stagger } from 'animejs';
 import type { TextSplitter } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const REVEALED = 'position:absolute;left:0;top:0;width:100%;height:100%;color:var(--accent);outline:1px dotted currentColor;';
@@ -46,7 +47,6 @@ const mount: Mount = (el, { preview }) => {
   render();
 
   let timer = 0;
-  const buttons: Array<[HTMLButtonElement, () => void]> = [];
   if (preview) {
     const states: Array<[boolean, boolean]> = [[true, false], [true, true], [false, false]];
     let i = 0;
@@ -57,24 +57,14 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    ([
-      ['Toggle accessible', () => { accessible = !accessible; render(); }],
-      ['Toggle show copy', () => { reveal = !reveal; render(); }],
-    ] as const).forEach(([label, fn]) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', fn);
-      buttons.push([b, fn]);
-      panel.append(b);
-    });
+    button(panel, 'Toggle accessible', () => { accessible = !accessible; render(); });
+    button(panel, 'Toggle show copy', () => { reveal = !reveal; render(); });
     el.append(panel);
   }
   el.append(readout);
 
   return () => {
     window.clearInterval(timer);
-    buttons.forEach(([b, fn]) => b.removeEventListener('click', fn));
     fade?.revert();
     split?.revert();
   };

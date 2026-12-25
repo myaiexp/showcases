@@ -86,17 +86,20 @@ const mount: Mount = async (el, { preview, signal }) => {
     view.setPeaks(peaks(recording, 256));
 
     if (preview) {
-      const replay = await renderPreview({ seconds: CARD_SECONDS, signal, build: () => build(recording), perform: (e) => perform(e) });
-      if (!replay || done) return cleanup;
-      ears = replay.ears;
-      let loops = 0;
-      frame = (dt) => {
-        const t = replay.tick();
-        if (replay.loops !== loops) {
-          loops = replay.loops;
+      const replay = await renderPreview({
+        seconds: CARD_SECONDS,
+        signal,
+        build: () => build(recording),
+        perform: (e) => perform(e),
+        onLoop: () => {
           view.reset();
           for (const s of scanners) s.phase = 0;
-        }
+        },
+      });
+      if (!replay || done) return cleanup;
+      ears = replay.ears;
+      frame = (dt) => {
+        const t = replay.tick();
         const mode = modeAt(t);
         scanners.forEach((s, i) => {
           const f = finger(i, t);

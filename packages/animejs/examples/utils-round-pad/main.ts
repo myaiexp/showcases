@@ -1,6 +1,7 @@
 // utils.roundPad(): fixed decimal length for a tweened number, plus fixed samples
 import { animate, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -35,22 +36,12 @@ const mount: Mount = (el, { preview }) => {
   build();
 
   if (!preview) {
-    const panel = document.createElement('label');
+    const panel = document.createElement('div');
     panel.className = 'panel';
-    const text = document.createElement('span');
-    const range = document.createElement('input');
-    range.type = 'range';
-    range.min = '0';
-    range.max = '6';
-    range.value = String(decimals);
-    const sync = (): void => {
-      decimals = +range.value;
-      text.textContent = `decimalLength ${decimals}`;
+    slider(panel, 'decimalLength', { min: 0, max: 6, step: 1, value: decimals }, (v) => {
+      decimals = v;
       build();
-    };
-    range.addEventListener('input', sync);
-    text.textContent = `decimalLength ${decimals}`;
-    panel.append(text, range);
+    });
     el.append(panel);
   }
 

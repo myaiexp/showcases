@@ -2,6 +2,7 @@
 import { createAnimatable } from 'animejs';
 import type { AnimatableObject, AnimatableProperty } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 interface Row {
@@ -52,22 +53,14 @@ const mount: Mount = (el, { preview }) => {
 
   const timer = window.setInterval(toggle, preview ? 1600 : 2200);
 
-  let btn: HTMLButtonElement | undefined;
   const onClick = (): void => {
     window.clearInterval(timer);
     toggle();
   };
-  if (!preview) {
-    btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Move now (stops the auto loop)';
-    btn.addEventListener('click', onClick);
-    el.append(btn);
-  }
+  if (!preview) button(el, 'Move now (stops the auto loop)', onClick);
 
   return () => {
     window.clearInterval(timer);
-    btn?.removeEventListener('click', onClick);
     a.revert();
     b.revert();
     c.revert();

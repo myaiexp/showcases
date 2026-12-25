@@ -11,8 +11,6 @@ export interface Replay {
   readonly seconds: number;
   /** The rendered sound at the replay clock: waveform, spectrum and level, mono. */
   readonly ears: Ears;
-  /** How many times the loop has wrapped, so a piece can reset its scene when it changes. */
-  readonly loops: number;
   /** Call once per animation frame: advances the clock, fires due cues, returns seconds into the loop. */
   tick(): number;
 }
@@ -32,6 +30,11 @@ export interface PreviewOptions<G> {
   perform(g: G, show: Show): void;
   /** Defaults to disposeAll(g). */
   dispose?(g: G): void;
+  /**
+   * Resets the piece's scene at a loop wrap. Runs after the old pass's last cues and before the
+   * new pass's first, so the reset cannot erase what those first cues drew.
+   */
+  onLoop?(): void;
 }
 
 interface Cue {
@@ -103,22 +106,20 @@ export async function renderPreview<G>(o: PreviewOptions<G>): Promise<Replay | n
   };
 
   const t0 = performance.now();
-  let loops = 0;
+  let pass = 0;
   let next = 0;
   return {
     seconds: o.seconds,
     ears,
-    get loops() {
-      return loops;
-    },
     tick() {
       const elapsed = (performance.now() - t0) / 1000;
       const loop = Math.floor(elapsed / o.seconds);
-      if (loop !== loops) {
-        // Finish the pass that just ended, then start the cues over.
+      if (loop !== pass) {
+        // Finish the pass that just ended, then start the scene and the cues over.
         while (next < cues.length) cues[next++]!.fn();
+        o.onLoop?.();
         next = 0;
-        loops = loop;
+        pass = loop;
       }
       const time = elapsed - loop * o.seconds;
       while (next < cues.length && cues[next]!.time <= time) cues[next++]!.fn();

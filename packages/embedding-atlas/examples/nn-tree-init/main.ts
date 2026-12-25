@@ -1,6 +1,6 @@
 // createNNDescent treeInit on and off: projection trees vs random start
-import { createNNDescent } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createNNDescent } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { button } from '../../shared/controls.ts';
 import { recallBoard, recallByIndex, sweep } from '../../shared/algo-nn.ts';

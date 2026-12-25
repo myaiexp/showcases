@@ -138,18 +138,16 @@ const run = async (el: HTMLElement, { preview, signal }: MountContext, fail: { c
           press: (k) => (held.add(k), ui.setPressed(held)),
           lift: (k) => (held.delete(k), ui.setPressed(held)),
         }),
+      onLoop: () => {
+        held.clear();
+        ui.setPressed(held);
+      },
     });
     if (!replay || closed) return cleanup;
     ears = replay.ears;
-    let loops = 0;
     tick = () => {
       replay.tick();
       level.out = Math.min(1, replay.ears.level() * 4);
-      if (replay.loops !== loops) {
-        loops = replay.loops;
-        held.clear();
-        ui.setPressed(held);
-      }
     };
     return cleanup;
   }

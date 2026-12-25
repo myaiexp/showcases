@@ -1,6 +1,7 @@
 // A timeline mixing an animation, timers and call() functions, each reporting into a readout
 import { createTimeline } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -45,21 +46,14 @@ const mount: Mount = (el, { preview }) => {
     .call(() => ($callA.textContent = 'fired'), 800)
     .call(() => ($callB.textContent = 'fired'), 1500);
 
-  let btn: HTMLButtonElement | undefined;
-  const onClick = (): void => {
-    reset();
-    tl.restart();
-  };
   if (!preview) {
-    btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Restart';
-    btn.addEventListener('click', onClick);
-    el.append(btn);
+    button(el, 'Restart', () => {
+      reset();
+      tl.restart();
+    });
   }
 
   return () => {
-    btn?.removeEventListener('click', onClick);
     tl.revert();
   };
 };

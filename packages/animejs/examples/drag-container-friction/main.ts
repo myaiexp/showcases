@@ -2,6 +2,7 @@
 import { createDraggable } from 'animejs';
 import type { Draggable } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -39,20 +40,13 @@ const mount: Mount = (el, { preview }) => {
     label.className = 'label';
     label.textContent = 'square friction:';
     panel.append(label);
-    const add = (text: string, onClick: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', onClick);
-      panel.append(b);
-    };
     for (const value of [0, 0.5, 0.8, 1]) {
-      add(String(value), () => {
+      button(panel, String(value), () => {
         loose.containerFriction = value;
         loose.releaseContainerFriction = value;
       });
     }
-    add('animateInView()', () => all.forEach((d) => d.animateInView(400, 16)));
+    button(panel, 'animateInView()', () => all.forEach((d) => d.animateInView(400, 16)));
     el.append(panel);
   }
 

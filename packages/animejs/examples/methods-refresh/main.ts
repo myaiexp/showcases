@@ -1,6 +1,7 @@
 // Function-based random values re-rolled by refresh() on every loop and on demand
 import { animate, utils, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -29,19 +30,11 @@ const mount: Mount = (el, { preview }) => {
     onLoop: (self) => self.refresh(),
   });
 
-  const cleanups: (() => void)[] = [];
   if (!preview) {
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Refresh & restart';
-    const handler = (): void => void animation.refresh().restart();
-    btn.addEventListener('click', handler);
-    cleanups.push(() => btn.removeEventListener('click', handler));
-    el.append(btn);
+    button(el, 'Refresh & restart', () => void animation.refresh().restart());
   }
 
   return () => {
-    cleanups.forEach((fn) => fn());
     animation.revert();
   };
 };

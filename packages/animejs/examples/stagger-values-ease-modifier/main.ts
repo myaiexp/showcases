@@ -1,6 +1,7 @@
 // A row of squares: numerical vs range stagger values, with ease and modifier options
 import { animate, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { select, toggle } from '../../shared/controls.ts';
 import './style.css';
 
 interface Opts {
@@ -63,35 +64,28 @@ const mount: Mount = (el, { preview }) => {
 
   const ui = document.createElement('div');
   ui.className = 'controls';
-  const field = (label: string, input: HTMLElement): void => {
-    const l = document.createElement('label');
-    l.textContent = label;
-    l.append(input);
-    ui.append(l);
-  };
-  const mode = document.createElement('select');
-  mode.append(new Option("range: stagger(['2.5rem', '-2.5rem'])", 'range'), new Option("numerical: stagger('-.5rem')", 'num'));
-  mode.addEventListener('change', () => {
-    opts.range = mode.value === 'range';
+  select(
+    ui,
+    'value',
+    [
+      { value: 'range', label: "range: stagger(['2.5rem', '-2.5rem'])" },
+      { value: 'num', label: "numerical: stagger('-.5rem')" },
+    ],
+    'range',
+    (v) => {
+      opts.range = v === 'range';
+      play();
+    },
+  );
+  const eases = ['linear', 'inOut(3)', 'outQuad', 'inExpo', 'outBounce'].map((e) => ({ value: e, label: e }));
+  select(ui, 'ease', eases, opts.ease, (v) => {
+    opts.ease = v;
     play();
   });
-  const ease = document.createElement('select');
-  for (const e of ['linear', 'inOut(3)', 'outQuad', 'inExpo', 'outBounce']) ease.append(new Option(e, e));
-  ease.value = opts.ease;
-  ease.addEventListener('change', () => {
-    opts.ease = ease.value;
+  toggle(ui, 'modifier glow', true, (on) => {
+    opts.glow = on;
     play();
   });
-  const glow = document.createElement('input');
-  glow.type = 'checkbox';
-  glow.checked = true;
-  glow.addEventListener('change', () => {
-    opts.glow = glow.checked;
-    play();
-  });
-  field('value', mode);
-  field('ease', ease);
-  field('modifier glow', glow);
   el.append(ui);
   play();
 

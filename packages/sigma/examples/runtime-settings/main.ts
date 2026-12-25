@@ -3,6 +3,7 @@ import Sigma from 'sigma';
 import type { Settings } from 'sigma/settings';
 import type { Mount } from '@/types.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { button, checkbox } from '../../shared/controls.ts';
 import './style.css';
 
 type BooleanSetting = 'renderLabels' | 'hideEdgesOnMove' | 'enableCameraZooming' | 'enableCameraPanning';
@@ -51,19 +52,11 @@ const mount: Mount = (el, { preview }) => {
   };
 
   for (const { key, hint } of TOGGLES) {
-    const label = document.createElement('label');
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.checked = Boolean(renderer.getSetting(key));
-    box.addEventListener('change', () => {
+    checkbox(controls, `${key} (${hint})`, Boolean(renderer.getSetting(key)), (checked) => {
       // setSetting changes one key and schedules a refresh.
-      renderer.setSetting(key, box.checked);
-      say(`renderer.setSetting('${key}', ${box.checked})`);
+      renderer.setSetting(key, checked);
+      say(`renderer.setSetting('${key}', ${checked})`);
     });
-    label.append(box, ` ${key} (${hint})`);
-    label.style.display = 'flex';
-    label.style.gap = 'var(--space-1)';
-    controls.append(label);
   }
 
   const bounds = (settings: Partial<Settings>, text: string): void => {
@@ -71,15 +64,10 @@ const mount: Mount = (el, { preview }) => {
     renderer.setSettings(settings);
     say(`renderer.setSettings(${text})`);
   };
-  const limit = document.createElement('button');
-  limit.textContent = 'Limit zoom to 0.5 to 3';
-  limit.addEventListener('click', () =>
+  button(controls, 'Limit zoom to 0.5 to 3', () =>
     bounds({ minCameraRatio: 0.5, maxCameraRatio: 3 }, '{ minCameraRatio: 0.5, maxCameraRatio: 3 }'),
   );
-  const free = document.createElement('button');
-  free.textContent = 'Remove zoom limits';
-  free.addEventListener('click', () => bounds({ minCameraRatio: null, maxCameraRatio: null }, '{ minCameraRatio: null, maxCameraRatio: null }'));
-  controls.append(limit, free);
+  button(controls, 'Remove zoom limits', () => bounds({ minCameraRatio: null, maxCameraRatio: null }, '{ minCameraRatio: null, maxCameraRatio: null }'));
   el.append(controls, log);
 
   return () => renderer.kill();

@@ -3,6 +3,7 @@ import Sigma from 'sigma';
 import type { Settings } from 'sigma/settings';
 import type { Mount } from '@/types.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { button, select } from '../../shared/controls.ts';
 import './style.css';
 
 type LabelEvents = Settings['nodeLabelEvents'];
@@ -94,22 +95,18 @@ const mount: Mount = (el, { preview }) => {
 
   const controls = document.createElement('div');
   controls.className = 'controls';
-  const select = document.createElement('select');
-  MODES.forEach((m, i) => select.append(new Option(`nodeLabelEvents: ${m.name}`, String(i), false, m.value === 'extend')));
-  const apply = (): void => {
-    const mode = MODES[Number(select.value)];
+  const optionText = (m: (typeof MODES)[number]): string => `nodeLabelEvents: ${m.name}`;
+  const apply = (text: string): void => {
+    const mode = MODES.find((m) => optionText(m) === text);
     if (!mode) return;
     renderer.setSetting('nodeLabelEvents', mode.value);
     overlay.textContent = `nodeLabelEvents: ${mode.name}`;
   };
-  select.addEventListener('change', apply);
-  const reset = document.createElement('button');
-  reset.textContent = 'Reset counts';
-  reset.addEventListener('click', () => {
+  select(controls, 'event', MODES.map(optionText), 'nodeLabelEvents: "extend"', apply);
+  button(controls, 'Reset counts', () => {
     for (const n of names) counts[n] = 0;
     show('none yet');
   });
-  controls.append(select, reset);
   overlay.textContent = 'nodeLabelEvents: "extend"';
   el.append(controls, readout);
 

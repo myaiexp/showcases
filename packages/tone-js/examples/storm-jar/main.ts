@@ -67,17 +67,13 @@ const mount: Mount = async (el, { preview, signal }) => {
         signal,
         build,
         perform: (e, show) => perform(e, show, view),
+        onLoop: () => view.reset(),
       });
       if (!replay || done) return cleanup;
       ears = replay.ears;
       view.setExternal(true);
-      let loops = 0;
       frame = () => {
         const t = replay.tick();
-        if (replay.loops !== loops) {
-          loops = replay.loops;
-          view.reset();
-        }
         view.setIntensity(cardIntensity(t));
       };
       return cleanup;

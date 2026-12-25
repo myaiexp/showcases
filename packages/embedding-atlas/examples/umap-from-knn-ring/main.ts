@@ -1,6 +1,6 @@
 // createUMAPFromKNN on a hand-made ring graph of neighbouring nodes
-import { createUMAPFromKNN } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAPFromKNN } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { createScatter } from '../../shared/canvas2d.ts';
 import { button, readout } from '../../shared/controls.ts';

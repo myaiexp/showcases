@@ -1,6 +1,6 @@
 // createUMAP with initializeMethod spectral vs random, drawn from epoch 0
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { button } from '../../shared/controls.ts';
 import { clusteredVectors } from '../../shared/vectors.ts';

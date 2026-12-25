@@ -1,6 +1,7 @@
 // Scope addOnce(): a constructor that runs a single time while add() constructors rebuild on every refresh
 import { createScope, createTimeline, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -76,14 +77,11 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'scope.refresh()';
-    btn.addEventListener('click', refresh);
+    button(bar, 'scope.refresh()', refresh);
     const hint = document.createElement('span');
     hint.className = 'label';
     hint.textContent = 'A media query change (window narrower than 700px) refreshes the scope too.';
-    bar.append(btn, hint);
+    bar.append(hint);
     el.append(bar);
   }
 

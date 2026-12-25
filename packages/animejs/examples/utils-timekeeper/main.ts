@@ -1,6 +1,7 @@
 // utils.keepTime(): recreate a spinning animation on another clock without losing its progress
 import { animate, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 type Anim = ReturnType<typeof animate>;
@@ -65,11 +66,7 @@ const mount: Mount = (el, { preview }) => {
   if (preview) {
     timer = window.setInterval(swap, 1500);
   } else {
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Switch target';
-    b.addEventListener('click', swap);
-    el.append(b);
+    button(el, 'Switch target', swap);
   }
 
   return () => {

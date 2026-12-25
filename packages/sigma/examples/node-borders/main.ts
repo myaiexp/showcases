@@ -4,6 +4,7 @@ import Graph from 'graphology';
 import Sigma from 'sigma';
 import { layerFill } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const COLS = 4;
@@ -98,16 +99,10 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = '1';
-    slider.step = '0.05';
-    slider.value = '0.6';
-    const update = (): void => apply(Number(slider.value), (col) => (col + 1) / COLS);
-    slider.addEventListener('input', update);
-    update();
-    controls.append('Border width ', slider, ' (rows: one border, two borders, relative plus fixed-pixel inner border; zoom to compare)');
+    const update = (value: number): void => apply(value, (col) => (col + 1) / COLS);
+    slider(controls, 'Border width', [0, 1, 0.05], 0.6, update);
+    update(0.6);
+    controls.append(' (rows: one border, two borders, relative plus fixed-pixel inner border; zoom to compare)');
     el.append(controls);
   }
 

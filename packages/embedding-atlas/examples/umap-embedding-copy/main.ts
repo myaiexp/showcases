@@ -1,6 +1,6 @@
 // embedding is a reused buffer: a held reference moves, a copy stays
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { clusteredVectors } from '../../shared/vectors.ts';
 import { pace, panels } from '../../shared/algo-umap.ts';

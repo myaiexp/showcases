@@ -1,6 +1,7 @@
 // stretch() re-times a staggered animation to a total duration chosen on a slider
 import { animate, stagger, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -43,19 +44,9 @@ const mount: Mount = (el, { preview }) => {
     };
   }
 
-  const range = document.createElement('input');
-  range.type = 'range';
-  range.min = '100';
-  range.max = '2000';
-  range.step = '100';
-  range.value = '1000';
-  range.className = 'range';
-  const onInput = (): void => stretchTo(+range.value);
-  range.addEventListener('input', onInput);
-  el.append(range);
+  slider(el, 'stretch()', { min: 100, max: 2000, step: 100, value: 1000 }, stretchTo);
 
   return () => {
-    range.removeEventListener('input', onInput);
     animation.revert();
   };
 };

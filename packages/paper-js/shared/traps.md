@@ -86,9 +86,11 @@ Found while building this gallery. Add to it when you hit a new one.
 
 - Boolean results copy the attributes of the first operand, `visible = false` included, and the
   operands stay in the scene: remove them, or pass `insert: false` when building them.
-- About one curved boolean in a thousand returns an empty path, for `intersect()` and `subtract()` alike, though the
-  shapes overlap. The same shape reversed comes out right. To cut an item in two use `split(item, shape)`
-  (`shared/split.ts`), which checks that the two areas add up and tries again (`test/paper-js-papercut.test.ts`).
+- A rare pair of overlapping curved shapes (about one snowflake cut in a thousand) gets an empty path from every
+  boolean, `unite()` included. The same shape reversed comes out right. In a showcase, where shapes move or the reader
+  draws them, use `combine(op, a, b)` (`shared/combine.ts`), which tries again on an empty result
+  (`test/paper-js-booleans.test.ts`); to cut an item in two use `split(item, shape)` (`shared/split.ts`), which
+  checks that the two areas add up (`test/paper-js-papercut.test.ts`).
 - A CompoundPath paints every child with its own one style, so a child's `fillColor` does nothing.
   To colour the pieces (e.g. of `divide()`), clone each child out (`clone({ insert: false })`) into a Group.
 - `offset()`, `outline()` and `dash()` on curved segments are slow (~50 ms per offset of a smoothed

@@ -72,17 +72,16 @@ const mount: Mount = async (el, { preview, signal }) => {
   try {
     if (preview) {
       const hooks: AutoHooks = { chord: (p) => view.setChord(CHORDS[p]!.name), puck: (x, y) => view.setPuck(x, y) };
-      const replay = await renderPreview({ seconds: CARD_SECONDS, signal, build, perform: (e, show) => perform(e, show, hooks) });
+      const replay = await renderPreview({
+        seconds: CARD_SECONDS,
+        signal,
+        build,
+        perform: (e, show) => perform(e, show, hooks),
+        onLoop: () => view.reset(),
+      });
       if (!replay || done) return cleanup;
       ears = replay.ears;
-      let loops = 0;
-      frame = () => {
-        replay.tick();
-        if (replay.loops !== loops) {
-          loops = replay.loops;
-          view.reset();
-        }
-      };
+      frame = () => void replay.tick();
       return cleanup;
     }
 

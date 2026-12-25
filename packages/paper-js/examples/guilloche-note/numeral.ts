@@ -1,5 +1,6 @@
 // The denomination numeral: digit skeletons stroked wide, outlined into areas, united, filled with fine lines
 import paper from 'paper';
+import { combine } from '../../shared/combine.ts';
 import { DIGITS, DIGIT_H, DIGIT_W } from './data.ts';
 
 const GAP = 1.5;
@@ -30,7 +31,7 @@ export function buildNumeral(text: string, unit: number): paper.PathItem {
       line.strokeJoin = 'round';
       line.strokeCap = 'round';
       const area = line.outline({ insert: false });
-      merged = merged ? merged.unite(area, { insert: false }) : area;
+      merged = merged ? combine('unite', merged, area) : area;
     }
   });
   const out = merged ?? new paper.Path({ insert: false });

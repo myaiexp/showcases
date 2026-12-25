@@ -1,6 +1,7 @@
 // Scroll link(): one ScrollObserver, two animations, and only the last linked one follows the scroll
 import { animate, onScroll } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
@@ -40,12 +41,7 @@ const mount: Mount = (el, { preview }) => {
     const bar = document.createElement('div');
     bar.className = 'bar';
     ['link(square 1)', 'link(square 2)'].forEach((text, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'btn';
-      btn.textContent = text;
-      btn.addEventListener('click', () => linkTo(i));
-      buttons.push(btn);
-      bar.append(btn);
+      buttons.push(button(bar, text, () => linkTo(i)));
     });
     el.prepend(bar);
   }

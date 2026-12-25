@@ -25,10 +25,13 @@ packages/<pkg>/
 ```
 
 `meta.ts` and `showcase.ts` stay light because every `meta.ts` of a package ships in one chunk
-and every `showcase.ts` in another, which the home page loads (`scripts/vite/package-metadata.ts`):
+and every `showcase.ts` in another, which the home page loads (`scripts/vite/package-modules.ts`):
 whatever they import ships with that chunk.
 
-The app finds all of it by glob (`src/registry.ts`). Package and example slugs are the
+The app finds packages by glob (`src/registry.ts`) and each package's examples through lazy modules
+of its own: `package.ts?metas`, `?showcases`, `?mounts` and `?sources`, made by the same plugin, which
+also counts the examples for the home page. Nothing that loads with the app may list examples: there
+are 19,000. Package and example slugs are the
 directory names: kebab-case, and permanent once published.
 
 ## Contracts (`src/types.ts`)
@@ -263,8 +266,6 @@ The pattern takes only these changes:
    `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` before
    the `caxi open` that starts the browser (`caxi stop` first if one runs); its Chrome then renders
    WebGL through SwiftShader. Checked 2026-12-20 on a Phaser showcase with caxi's browser on shelly.
-   `pnpm cards:snapshot` sets those flags itself when the variable is unset, and stops if its
-   browser still has no WebGL.
    caxi's Chrome is killed at 1.2 GB. Chrome itself is ~330 MB and the page ~90 MB, but a
    heavy card can cost far more: the first Mosaic (DuckDB) card adds ~330 MB, so 16 live
    cards crash. `&keep=<N>` keeps only the newest N mounted, running older cards'
@@ -277,10 +278,12 @@ The pattern takes only these changes:
    `pnpm cards:snapshot before.json <pkg>... --base <dev url>` on master's code, the same
    into `after.json` on yours, then `pnpm cards:compare before.json after.json`, which
    lists status regressions and new error lines and exits 1 on any (new warning lines are listed
-   but do not fail it). The snapshot drives
-   its own caxi browser and frees the slot at the end, retries a page that never loads,
+   but do not fail it). The snapshot does not use caxi: it starts a headless Chrome per package,
+   with software WebGL and a 4 GB cap, and drives it over DevTools (`scripts/dev/cdp.ts`). It
+   stops if that browser has no WebGL, keeps the finished cards of a page that hangs or crashes,
    and writes `done: true` only once every package finished. Defaults: `--limit 16
-   --keep 4`; cesium and zephyr3d need `--keep 1`.
+   --keep 4`; cesium and zephyr3d need `--keep 1`. `CARDS_CHROME` names another Chrome and
+   `CARDS_CHROME_ARGS` replaces the WebGL flags.
 
 A rich package aims at hundreds of examples. Aim for one example per documented feature
 or option, plus combinations the docs describe. Each example should show one idea
@@ -376,19 +379,22 @@ their source maps (`scripts/dev/prebundle.ts`), and much of that is not handed b
   with `--replace` after `pnpm vendor-docs`.
 
 The startup scan only works because `optimizeDeps.entries` leaves vendored docs out: their
-HTML imports code that does not resolve, and one failure makes Vite skip the whole scan.
+HTML imports code that does not resolve, and one failure makes Vite skip the whole scan. It finds the
+libraries examples import through `src/dev/scan-examples.ts`, because the scan runs no plugin's `load`
+and so cannot follow the app's own way to an example. After changing either, `pnpm dev --force`
+should still report about as many dependencies bundled (623 on 2026-12-25).
 
 `patches/vite@8.3.8.patch` stops the server's heap from growing on each example edit or
 add (idea #8789). Vite 8.3's bundled es-module-lexer read each import specifier with
 `eval`, and V8's compilation cache kept every eval'd source. Each source was a slice of
-the whole module, so each kept a full copy of the module alive. `src/registry.ts` expands
-to about 80k imports and is read again after every edit, so with four browsers reloading
+the whole module, so each kept a full copy of the module alive. `src/registry.ts` then
+expanded to about 80k imports, read again after every edit, so with four browsers reloading
 the heap passed 2 GB within minutes. `scripts/dev/import-lexer.test.ts` fails if any eval
 comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so that part goes when
 upgrading.
 
 The same patch keeps an edit from freezing the server. Re-reading a module after an edit, Vite
-8.3 scanned its whole import list once per import, minutes of work for `src/registry.ts`; the
+8.3 scanned its whole import list once per import, minutes of work for `src/registry.ts` as it was; the
 patch looks each up in a map (0.3 s). `scripts/dev/soft-invalidation.test.ts` counts the steps:
 if it passes without the patch on a newer Vite, that part can go too.
 

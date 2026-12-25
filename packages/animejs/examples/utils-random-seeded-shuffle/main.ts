@@ -1,6 +1,7 @@
 // Two fields scattered by utils.random and createSeededRandom, plus a row reordered with shuffle
 import { animate, stagger, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button, controlRow } from '../../shared/controls.ts';
 import './style.css';
 
 const COUNT = 10;
@@ -79,19 +80,10 @@ const mount: Mount = (el, { preview }) => {
   if (preview) {
     timer = window.setInterval(scatter, 2600);
   } else {
-    const bar = document.createElement('div');
-    bar.className = 'controls';
-    const btn = (label: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', fn);
-      bar.append(b);
-    };
-    btn('Scatter again', scatter);
-    btn('shuffle() the row', reorder);
-    btn('randomPick() colors', paint);
-    el.append(bar);
+    const bar = controlRow(el);
+    button(bar, 'Scatter again', scatter);
+    button(bar, 'shuffle() the row', reorder);
+    button(bar, 'randomPick() colors', paint);
   }
 
   return () => {

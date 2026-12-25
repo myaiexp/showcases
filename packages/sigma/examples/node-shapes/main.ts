@@ -3,6 +3,7 @@ import Graph from 'graphology';
 import Sigma from 'sigma';
 import { sdfCircle, sdfDiamond, sdfRectangle, sdfSquare, sdfTriangle } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
+import { select } from '../../shared/controls.ts';
 import './style.css';
 
 const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'rectangle'] as const;
@@ -53,19 +54,14 @@ const mount: Mount = (el, { preview }) => {
   if (!preview) {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const select = document.createElement('select');
-    for (const value of ['cycle', ...SHAPES]) {
-      const option = document.createElement('option');
-      option.value = value;
-      option.textContent = value === 'cycle' ? 'cycle through shapes' : `all ${value}`;
-      select.append(option);
-    }
-    select.addEventListener('change', () => {
+    const optionText = (value: string): string => (value === 'cycle' ? 'cycle through shapes' : `all ${value}`);
+    const values = ['cycle', ...SHAPES];
+    select(controls, 'Bottom row:', values.map(optionText), optionText('cycle'), (text) => {
+      const value = values.find((v) => optionText(v) === text) ?? 'cycle';
       clearInterval(timer);
-      if (select.value === 'cycle') startCycle();
-      else setCycleShape(select.value);
+      if (value === 'cycle') startCycle();
+      else setCycleShape(value);
     });
-    controls.append('Bottom row: ', select);
     el.append(controls);
   }
 

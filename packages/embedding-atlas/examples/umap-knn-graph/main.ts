@@ -1,6 +1,6 @@
 // knnIndices and knnDistances of a UMAP instance, drawn as a neighbour graph
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { createScatter } from '../../shared/canvas2d.ts';
 import { readout, slider } from '../../shared/controls.ts';

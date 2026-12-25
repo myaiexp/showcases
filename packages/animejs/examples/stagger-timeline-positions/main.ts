@@ -1,6 +1,7 @@
 // Stagger as a timeline position: each target is added at its own staggered time
 import { createTimeline, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import { makeScene } from '../../shared/timeline-scene.ts';
 import './style.css';
 
@@ -27,23 +28,10 @@ const mount: Mount = (el, { preview }) => {
 
   if (!preview) {
     const p = sc.panel();
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = '1000';
-    slider.step = '50';
-    slider.value = String(step);
-    p.append(slider);
-    const setStep = sc.readout(p, 'stagger step (ms)', String(step));
-    slider.addEventListener(
-      'input',
-      () => {
-        step = Number(slider.value);
-        setStep(step);
-        build();
-      },
-      { signal: sc.ac.signal },
-    );
+    slider(p, 'stagger step (ms)', { min: 0, max: 1000, step: 50, value: step }, (v) => {
+      step = v;
+      build();
+    });
   }
 
   return () => {

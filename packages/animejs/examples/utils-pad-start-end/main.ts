@@ -1,6 +1,7 @@
 // utils.padStart() and utils.padEnd() chained after round() as animation modifiers
 import { animate, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -49,28 +50,20 @@ const mount: Mount = (el, { preview }) => {
   if (!preview) {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const len = document.createElement('input');
-    len.type = 'range';
-    len.min = '3';
-    len.max = '10';
-    len.value = String(total);
     const txt = document.createElement('input');
     txt.type = 'text';
     txt.maxLength = 1;
     txt.value = pad;
     txt.className = 'pad-input';
-    const lenLabel = document.createElement('span');
     const sync = (): void => {
       total = +len.value;
       pad = txt.value || '-';
-      lenLabel.textContent = `totalLength ${total}`;
       build();
     };
-    len.addEventListener('input', sync);
+    const len = slider(panel, 'totalLength', { min: 3, max: 10, step: 1, value: total }, sync);
     txt.addEventListener('input', sync);
-    panel.append(lenLabel, len, 'padString', txt);
+    panel.append('padString', txt);
     el.append(panel);
-    lenLabel.textContent = `totalLength ${total}`;
   }
 
   return () => {

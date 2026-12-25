@@ -1,6 +1,7 @@
 // ScrambleText delay: the same scramble started after 0, 500 or 1500 ms, with an elapsed-time readout
 import { animate, scrambleText } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const DELAYS = [0, 500, 1500];
@@ -30,7 +31,6 @@ const mount: Mount = (el, { preview }) => {
   };
 
   let timer = 0;
-  const buttons: Array<[HTMLButtonElement, () => void]> = [];
   if (preview) {
     let i = 0;
     const cycle = (): void => play(DELAYS[i++ % DELAYS.length] ?? 0);
@@ -39,15 +39,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    DELAYS.forEach((d) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = String(d);
-      const fn = (): void => play(d);
-      b.addEventListener('click', fn);
-      buttons.push([b, fn]);
-      panel.append(b);
-    });
+    DELAYS.forEach((d) => button(panel, String(d), () => play(d)));
     el.append(panel, readout);
     readout.textContent = 'Press a delay.';
   }
@@ -55,7 +47,6 @@ const mount: Mount = (el, { preview }) => {
   return () => {
     window.clearInterval(timer);
     cancelAnimationFrame(raf);
-    buttons.forEach(([b, fn]) => b.removeEventListener('click', fn));
     anim?.revert();
   };
 };

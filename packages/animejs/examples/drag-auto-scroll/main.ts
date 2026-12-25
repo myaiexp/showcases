@@ -2,6 +2,7 @@
 import { createDraggable } from 'animejs';
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
+import { button, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -40,30 +41,15 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const slider = (name: 'scrollSpeed' | 'scrollThreshold', max: number, step: number): void => {
-      const label = document.createElement('label');
-      label.className = 'label';
-      label.textContent = `${name} `;
-      const input = document.createElement('input');
-      input.type = 'range';
-      input.min = '0';
-      input.max = String(max);
-      input.step = String(step);
-      input.value = String(d[name]);
-      input.addEventListener('input', () => {
-        d[name] = Number(input.value);
+    const option = (name: 'scrollSpeed' | 'scrollThreshold', max: number, step: number): void => {
+      slider(panel, name, { min: 0, max, step, value: d[name] }, (v) => {
+        d[name] = v;
         show();
       });
-      label.append(input);
-      panel.append(label);
     };
-    slider('scrollSpeed', 5, 0.5);
-    slider('scrollThreshold', 80, 5);
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Drag toward the bottom-right edge';
-    b.addEventListener('click', run);
-    panel.append(b);
+    option('scrollSpeed', 5, 0.5);
+    option('scrollThreshold', 80, 5);
+    button(panel, 'Drag toward the bottom-right edge', run);
     el.append(panel, readout);
     show();
   }

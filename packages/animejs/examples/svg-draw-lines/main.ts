@@ -1,6 +1,7 @@
 // Line drawing: svg.createDrawable proxies animated through `draw`, then driven by hand with sliders
 import { animate, stagger, svg } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button, slider } from '../../shared/controls.ts';
 import { buildSvg } from './shapes.ts';
 import './style.css';
 
@@ -35,37 +36,29 @@ const mount: Mount = (el, { preview }) => {
     readout.textContent = `draw = '${value}'`;
   };
   const addSlider = (name: string, initial: number): void => {
-    const label = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'range';
-    input.min = '0';
-    input.max = '1';
-    input.step = '0.01';
-    input.value = String(initial);
-    input.addEventListener('input', () => {
+    const input = slider(controls, name, { min: 0, max: 1, step: 0.01, value: initial }, () => {
       // Taking over by hand: stop the looping animation first
       animation?.revert();
       animation = undefined;
       apply();
     });
-    label.append(name, input);
     sliders.push(input);
-    controls.append(label);
   };
   addSlider('start', 0);
   addSlider('end', 1);
 
   const buttons = document.createElement('div');
   buttons.className = 'buttons';
-  const play = document.createElement('button');
-  play.className = 'btn btn-primary';
-  play.textContent = 'Animate draw';
-  play.addEventListener('click', () => {
-    animation?.revert();
-    animation = loop();
-    readout.textContent = "animating draw: ['0 0', '0 1', '1 1']";
-  });
-  buttons.append(play);
+  button(
+    buttons,
+    'Animate draw',
+    () => {
+      animation?.revert();
+      animation = loop();
+      readout.textContent = "animating draw: ['0 0', '0 1', '1 1']";
+    },
+    true,
+  );
   controls.append(buttons, readout);
   el.append(controls);
   readout.textContent = "animating draw: ['0 0', '0 1', '1 1']";

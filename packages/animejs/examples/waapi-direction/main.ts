@@ -1,6 +1,7 @@
 // WAAPI direction: the four native direction values expressed as reversed and alternate on waapi.animate()
 import { waapi } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 // Each row is one row of the docs' `direction` table.
@@ -51,11 +52,7 @@ const mount: Mount = (el, { preview }) => {
   if (!preview) {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Replay (loop: 3)';
-    btn.addEventListener('click', play);
-    bar.append(btn);
+    button(bar, 'Replay (loop: 3)', play);
     el.append(bar);
   }
 

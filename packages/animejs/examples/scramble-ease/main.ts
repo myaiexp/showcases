@@ -1,6 +1,7 @@
 // ScrambleText ease: the reveal wave under linear, inOut(3) and outExpo
 import { animate, scrambleText } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const EASES = ['linear', 'inOut(3)', 'outExpo'];
@@ -22,7 +23,6 @@ const mount: Mount = (el, { preview }) => {
   };
 
   let timer = 0;
-  const buttons: Array<[HTMLButtonElement, () => void]> = [];
   if (preview) {
     let i = 0;
     const cycle = (): void => play(EASES[i++ % EASES.length] ?? 'linear');
@@ -32,21 +32,12 @@ const mount: Mount = (el, { preview }) => {
     play('linear');
     const panel = document.createElement('div');
     panel.className = 'panel';
-    EASES.forEach((e) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = e;
-      const fn = (): void => play(e);
-      b.addEventListener('click', fn);
-      buttons.push([b, fn]);
-      panel.append(b);
-    });
+    EASES.forEach((e) => button(panel, e, () => play(e)));
     el.append(panel, readout);
   }
 
   return () => {
     window.clearInterval(timer);
-    buttons.forEach(([b, fn]) => b.removeEventListener('click', fn));
     anim?.revert();
   };
 };

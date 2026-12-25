@@ -1,6 +1,7 @@
 // Tour of waapi.animate conveniences: pick one, see the call and its animation
 import type { WAAPIAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import { DEMOS } from './demos.ts';
 import './style.css';
 
@@ -36,13 +37,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const bar = document.createElement('div');
     bar.className = 'controls';
-    DEMOS.forEach((d, i) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = d.label;
-      b.addEventListener('click', () => run(i));
-      bar.append(b);
-    });
+    DEMOS.forEach((d, i) => button(bar, d.label, () => run(i)));
     el.prepend(bar);
     el.append(code);
     run(0);

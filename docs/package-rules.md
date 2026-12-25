@@ -173,7 +173,9 @@ SwiftShader**).
   through `{{ use: }}` that `meta.docs` leaves out.
 - **Embedding Atlas** (`embedding-atlas`): build on `shared/stage.ts` (`createStage`). Mosaic examples use
   `stage.mosaic()`: the page's one bundled DuckDB (`shared/db.ts`, never Mosaic's CDN loader) and tables per
-  mount.
+  mount. Import `createNNDescent`, `createUMAP` and `createUMAPFromKNN` from `shared/algorithms.ts`: the
+  library's own break each other when two are called before its WebAssembly has loaded
+  (`test/embedding-atlas-wasm.test.ts`).
 - **Fabric.js** (`fabric`): build on `shared/stage.ts` (`createStage`; traps there and in `shared/traps.md`):
   `stage.own(new Canvas(stage.el))`, sized by the element. The guides are v2–v5 and the API pages v6-rc4:
   write v7. Cards drive pointer input with `stage.ghost(canvas)`, which calls fabric's handlers directly, since
@@ -466,7 +468,7 @@ SwiftShader**).
   `shaper: false`). Fonts are the `tegaki/fonts/*` bundles, served by the app; import the CJK ones (klee-one,
   lxgw-wenkai) only where needed. `test/tegaki-offline.test.ts`: the common set, plus unowned engines,
   `registerShaper`, `customElements.define`, and `createPlugin` names that repeat or shadow a built-in.
-- **textmode.js** (`textmode-js`, with the `textmode.filters.js` and `textmode.figlet.js` add-ons): build on
+- **textmode.js** (`textmode-js`, with the `textmode.filters.js`, `textmode.figlet.js` and `textmode.export.js` add-ons): build on
   `shared/stage.ts` (`createStage`). Every sketch is `stage.own(textmode.create({ ...stage.size, fontSize:
   stage.fontSize(px), … }))`, which moves its body-appended canvas into the pane and destroys it (loop,
   listeners, WebGL context) on cleanup. Key listeners are on `window`, so every mounted card hears every
@@ -474,7 +476,8 @@ SwiftShader**).
   `test/textmode-js-offline.test.ts` fails URLs, non-`data:` loader paths, unowned sketches and bare
   rAF/timers. Showcases use `createStage(el, ctx, { fill: true })`, `stage.pointer` (mouse and touch as one
   stream: a touch never reaches textmode's mouse events) and key listeners on `stage.root`;
-  `test/textmode-js-showcases.test.ts` guards them.
+  `test/textmode-js-showcases.test.ts` guards them. Export examples build on `shared/export-kit.ts`, which
+  hides the panel the export plugin adds to `document.body`; a card shows `to…Blob()` output and never saves.
 - **Three.js** (`three-js`): `scripts/vite/three-addons.ts` resolves the bare `three` imported by three's
   addons to `three/webgpu`, so the gallery keeps one core, unless the addon file imports names `three/webgpu`
   lacks (WebGL-only addons such as `UnrealBloomPass`, `LineMaterial`).

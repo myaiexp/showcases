@@ -1,6 +1,7 @@
 // Layout enter animation: added items fly in from enterFrom and push their neighbours aside
 import { createLayout } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const MAX = 15;
@@ -24,9 +25,7 @@ const mount: Mount = (el, { preview }) => {
   let count = 0;
   const readout = document.createElement('div');
   readout.className = 'label';
-  const button = document.createElement('button');
-  button.className = 'btn';
-  button.textContent = 'Add item';
+  let addButton: HTMLButtonElement | undefined;
 
   const addItem = (): void => {
     if (count >= MAX) return;
@@ -38,7 +37,7 @@ const mount: Mount = (el, { preview }) => {
     });
     // entering is repopulated by every update()
     readout.textContent = `items: ${count}, layout.entering.length: ${layout.entering.length}`;
-    button.disabled = count >= MAX;
+    if (addButton) addButton.disabled = count >= MAX;
   };
 
   let timer = 0;
@@ -54,17 +53,16 @@ const mount: Mount = (el, { preview }) => {
     step();
     timer = window.setInterval(step, 650);
   } else {
-    button.addEventListener('click', addItem);
     const panel = document.createElement('div');
     panel.className = 'panel';
-    panel.append(button, readout);
+    addButton = button(panel, 'Add item', addItem);
+    panel.append(readout);
     el.append(panel);
     addItem();
   }
 
   return () => {
     window.clearInterval(timer);
-    button.removeEventListener('click', addItem);
     layout.revert();
   };
 };

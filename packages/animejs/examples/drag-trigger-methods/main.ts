@@ -1,6 +1,7 @@
 // Draggable trigger handle: the card moves, only its handle starts the drag; method buttons in the full view
 import { createDraggable, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -44,14 +45,10 @@ const mount: Mount = (el, { preview }) => {
     const panel = document.createElement('div');
     panel.className = 'panel';
     const add = (label: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', () => {
+      button(panel, label, () => {
         fn();
         showState();
       });
-      panel.append(b);
     };
     add('disable()', () => draggable.disable());
     add('enable()', () => draggable.enable());

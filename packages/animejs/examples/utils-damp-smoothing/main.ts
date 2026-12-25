@@ -1,6 +1,7 @@
 // utils.damp() vs utils.lerp(): smoothing a stepped clock at a low frame rate
 import { animate, createTimer, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -54,22 +55,12 @@ const mount: Mount = (el, { preview }) => {
   });
 
   if (!preview) {
-    const panel = document.createElement('label');
+    const panel = document.createElement('div');
     panel.className = 'panel';
-    const text = document.createElement('span');
-    const range = document.createElement('input');
-    range.type = 'range';
-    range.min = '0.01';
-    range.max = '0.5';
-    range.step = '0.005';
-    range.value = String(amount);
-    const sync = (): void => {
-      amount = +range.value;
-      text.textContent = `amount ${utils.roundPad(amount, 3)}`;
-    };
-    range.addEventListener('input', sync);
-    sync();
-    panel.append(text, range);
+    const format = (v: number): string => utils.roundPad(v, 3);
+    slider(panel, 'amount', { min: 0.01, max: 0.5, step: 0.005, value: amount, format }, (v) => {
+      amount = v;
+    });
     el.append(panel);
   }
 

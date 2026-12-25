@@ -1,6 +1,6 @@
 // reset() and reset('random') restart a running UMAP from epoch 0
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { createScatter } from '../../shared/canvas2d.ts';
 import { button, readout } from '../../shared/controls.ts';

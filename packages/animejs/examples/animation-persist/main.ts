@@ -1,6 +1,7 @@
 // WAAPI persist: a finished animation stays controllable only when persist is true
 import { waapi } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -32,7 +33,6 @@ const mount: Mount = (el, { preview }) => {
 
   let timer = 0;
   let readTimer = 0;
-  const cleanups: (() => void)[] = [];
   if (preview) {
     timer = window.setInterval(alternate, 2200);
   } else {
@@ -44,18 +44,13 @@ const mount: Mount = (el, { preview }) => {
     };
     show();
     readTimer = window.setInterval(show, 100);
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Alternate';
-    btn.addEventListener('click', alternate);
-    cleanups.push(() => btn.removeEventListener('click', alternate));
-    el.append(readout, btn);
+    el.append(readout);
+    button(el, 'Alternate', alternate);
   }
 
   return () => {
     window.clearInterval(timer);
     window.clearInterval(readTimer);
-    cleanups.forEach((fn) => fn());
     a.revert();
     b.revert();
   };

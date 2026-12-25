@@ -1,6 +1,7 @@
 // Wall-clock time beside engine time, with pauseOnDocumentHidden toggled so a tab switch shows the difference
 import { engine, createTimer } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -41,19 +42,15 @@ const mount: Mount = (el, { preview }) => {
     }
   };
   if (!preview) {
-    toggle = document.createElement('button');
-    toggle.className = 'btn btn-primary';
-    toggle.textContent = `pauseOnDocumentHidden: ${engine.pauseOnDocumentHidden}`;
-    toggle.addEventListener('click', onToggle);
+    toggle = button(el, `pauseOnDocumentHidden: ${engine.pauseOnDocumentHidden}`, onToggle, true);
     const hint = document.createElement('p');
     hint.className = 'hint';
     hint.textContent = 'Toggle the setting, switch to another tab for a few seconds, then come back and compare the two clocks.';
-    el.append(toggle, hint);
+    el.append(hint);
   }
 
   return () => {
     window.clearInterval(wall);
-    toggle?.removeEventListener('click', onToggle);
     timer.revert();
     engine.pauseOnDocumentHidden = saved;
   };

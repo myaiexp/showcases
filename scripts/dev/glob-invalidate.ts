@@ -7,7 +7,7 @@ import type { Plugin } from 'vite';
  * That sets lastHMRTimestamp only. The guards that keep a stale transform out of the cache
  * compare against lastInvalidationTimestamp: a request already in flight (its glob expanded
  * before the new file existed) is still cached when it finishes, and new requests are handed
- * that same in-flight result. src/registry.ts then lists the old examples until it is edited.
+ * that same in-flight result. The package's modules then list the old examples until one is edited.
  * Seen with several example folders created at once while a page reloaded (Vite 8.3).
  *
  * An edited file never hits this: Vite's moduleGraph.onFileChange invalidates non-HMR

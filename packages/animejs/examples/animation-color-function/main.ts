@@ -2,6 +2,7 @@
 import { waapi } from 'animejs';
 import type { WAAPIAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const TARGETS = [
@@ -41,22 +42,16 @@ const mount: Mount = (el, { preview }) => {
   run();
 
   const timer = window.setInterval(run, 3600);
-  const cleanups: (() => void)[] = [];
   if (!preview) {
     const note = document.createElement('p');
     note.className = 'note';
     note.textContent = 'Wide-gamut p3 colours only look different from sRGB on a display that supports them.';
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Replay';
-    btn.addEventListener('click', run);
-    cleanups.push(() => btn.removeEventListener('click', run));
-    el.append(note, btn);
+    el.append(note);
+    button(el, 'Replay', run);
   }
 
   return () => {
     window.clearInterval(timer);
-    cleanups.forEach((fn) => fn());
     anims.forEach((a) => a.revert());
   };
 };

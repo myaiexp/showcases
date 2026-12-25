@@ -30,8 +30,4 @@
     gap: var(--space-4);
     margin-top: var(--space-4);
   }
-  .label {
-    color: var(--fg-2);
-    font-size: 12px;
-  }
 }

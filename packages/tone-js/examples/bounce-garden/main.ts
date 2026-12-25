@@ -87,26 +87,24 @@ const mount: Mount = (el, { preview, signal }) => {
   if (preview) {
     let cardAspect = 9 / 16;
     const runCard = async (): Promise<void> => {
+      let next = 0;
+      const restart = (): void => {
+        cardSim(sim, cardAspect);
+        view.reset();
+        next = 0;
+      };
       const replay = await renderPreview({
         seconds: CARD_SECONDS,
         signal,
         build,
         perform: (engine) => perform(engine, (cardAspect = aspect())),
+        onLoop: restart,
       });
       if (!replay || disposed) return;
       const plan = dropPlan(DEFAULT_BPM, CARD_SECONDS - 2.4);
-      let loops = replay.loops;
-      let next = 0;
-      cardSim(sim, cardAspect);
-      view.reset();
+      restart();
       tick = () => {
         const t = replay.tick();
-        if (replay.loops !== loops) {
-          loops = replay.loops;
-          cardSim(sim, cardAspect);
-          view.reset();
-          next = 0;
-        }
         while (next < plan.length && plan[next]!.t <= t) view.release(plan[next++]!.dropper);
         return sim.advanceTo(t);
       };

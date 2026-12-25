@@ -1,6 +1,7 @@
 // createMotionPath followers: several arrows ride one path, each started at a different offset
 import { animate, svg } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -38,23 +39,13 @@ const mount: Mount = (el, { preview }) => {
   let leadAnimation = run(lead, 0.15);
 
   if (!preview) {
-    const label = document.createElement('label');
-    label.className = 'offset';
-    const text = document.createElement('span');
-    text.textContent = 'lead offset: 0.15';
-    const input = document.createElement('input');
-    input.type = 'range';
-    input.min = '0';
-    input.max = '1';
-    input.step = '0.01';
-    input.value = '0.15';
-    input.addEventListener('input', () => {
+    const bar = document.createElement('div');
+    bar.className = 'offset';
+    slider(bar, 'lead offset', { min: 0, max: 1, step: 0.01, value: 0.15, format: String }, (v) => {
       leadAnimation.revert();
-      leadAnimation = run(lead, Number(input.value));
-      text.textContent = `lead offset: ${input.value}`;
+      leadAnimation = run(lead, v);
     });
-    label.append(text, input);
-    el.append(label);
+    el.append(bar);
   }
 
   return () => {

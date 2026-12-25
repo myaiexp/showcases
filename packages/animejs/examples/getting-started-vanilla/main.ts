@@ -1,6 +1,7 @@
 // Getting started in vanilla JS: a bouncing, draggable logo that spins on click, as the docs page does it
 import { animate, utils, createDraggable, spring } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -48,12 +49,10 @@ const mount: Mount = (el, { preview }) => {
   });
 
   let spin: ReturnType<typeof animate> | null = null;
-  const button = document.createElement('button');
-  button.className = 'btn';
-  button.textContent = 'rotations: 0';
+  let counter: HTMLButtonElement | undefined;
   const rotateLogo = (): void => {
     rotations++;
-    button.textContent = `rotations: ${rotations}`;
+    if (counter) counter.textContent = `rotations: ${rotations}`;
     spin = animate($logo, { rotate: rotations * 360, ease: 'out(4)', duration: 1500 });
   };
 
@@ -61,13 +60,11 @@ const mount: Mount = (el, { preview }) => {
   if (preview) {
     timer = window.setInterval(rotateLogo, 2200);
   } else {
-    button.addEventListener('click', rotateLogo);
-    el.append(button);
+    counter = button(el, 'rotations: 0', rotateLogo);
   }
 
   return () => {
     window.clearInterval(timer);
-    button.removeEventListener('click', rotateLogo);
     spin?.revert();
     bounce.revert();
     drag.revert();

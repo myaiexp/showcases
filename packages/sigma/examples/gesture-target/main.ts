@@ -2,6 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildGraph } from '../../shared/ring-graph.ts';
+import { select } from '../../shared/controls.ts';
 import './style.css';
 
 const TARGETS = ['graph', 'shared', 'page'] as const;
@@ -38,19 +39,10 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const select = document.createElement('select');
-    for (const target of TARGETS) {
-      const option = document.createElement('option');
-      option.value = option.textContent = target;
-      select.append(option);
-    }
-    select.value = 'shared';
-    select.addEventListener('change', () => apply(select.value as Target));
-    const label = document.createElement('label');
-    label.append('gestureTarget: ', select);
+    select(controls, 'gestureTarget:', TARGETS, 'shared', (value) => apply(value as Target));
     const note = document.createElement('span');
     note.textContent = 'Scroll over the graph with each mode, with and without Ctrl.';
-    controls.append(label, note);
+    controls.append(note);
     el.append(controls);
 
     const page = document.createElement('div');

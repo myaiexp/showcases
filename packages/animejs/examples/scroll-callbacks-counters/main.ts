@@ -1,6 +1,7 @@
 // ScrollObserver callbacks: counters for onEnter/onLeave per direction, onUpdate and onSyncComplete
 import { animate, onScroll } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
@@ -61,16 +62,9 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const actions = document.createElement('div');
     actions.className = 'actions';
-    const make = (text: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', fn);
-      actions.append(b);
-    };
-    make('Scroll to top', () => scroller.scrollTo({ top: 0, behavior: 'smooth' }));
-    make('Scroll to bottom', () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' }));
-    make('Reset counters', () => {
+    button(actions, 'Scroll to top', () => scroller.scrollTo({ top: 0, behavior: 'smooth' }));
+    button(actions, 'Scroll to bottom', () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' }));
+    button(actions, 'Reset counters', () => {
       for (const n of NAMES) {
         counts[n] = 0;
         values[n].textContent = '0';

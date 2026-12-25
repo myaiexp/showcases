@@ -11,6 +11,7 @@ import {
   pathLine,
 } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 // Names come from the factories; "none" skips the extremity.
@@ -88,11 +89,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const row = document.createElement('div');
     row.className = 'controls';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Shift extremities';
-    button.addEventListener('click', shuffle);
-    row.append(button);
+    button(row, 'Shift extremities', shuffle);
     el.append(row);
   }
 

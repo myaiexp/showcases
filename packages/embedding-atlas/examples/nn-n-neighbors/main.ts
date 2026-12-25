@@ -1,6 +1,6 @@
 // createNNDescent nNeighbors 3, 15 and 60: neighbours kept per point
-import { createNNDescent } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createNNDescent } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { createScatter } from '../../shared/canvas2d.ts';
 import { readout } from '../../shared/controls.ts';

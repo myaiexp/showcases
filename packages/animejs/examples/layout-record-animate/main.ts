@@ -1,6 +1,7 @@
 // Layout methods: record() + animate(), update() shuffle, and revert() mid-flight
 import { createLayout, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -51,16 +52,9 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const add = (label: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', fn);
-      panel.append(b);
-    };
-    add('record() + animate()', rotate);
-    add('update() shuffle', shuffle);
-    add('revert()', () => {
+    button(panel, 'record() + animate()', rotate);
+    button(panel, 'update() shuffle', shuffle);
+    button(panel, 'revert()', () => {
       layout.revert();
       say('revert(): running transitions completed');
     });

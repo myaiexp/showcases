@@ -31,9 +31,6 @@
     gap: var(--space-2);
     margin-top: var(--space-4);
   }
-  .label {
-    color: var(--fg-2);
-  }
   .readout {
     margin-top: var(--space-2);
     font-family: monospace;

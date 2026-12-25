@@ -2,6 +2,7 @@
 import { animate } from 'animejs';
 import type { JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -21,29 +22,9 @@ const mount: Mount = (el, { preview }) => {
   build(500);
   if (preview) return () => anim.revert();
 
-  const label = document.createElement('label');
-  label.className = 'control';
-  const text = document.createElement('span');
-  const slider = document.createElement('input');
-  slider.type = 'range';
-  slider.min = '0';
-  slider.max = '2000';
-  slider.step = '100';
-  slider.value = '500';
-  const show = (): void => {
-    text.textContent = `delay: ${slider.value}`;
-  };
-  show();
-  const onInput = (): void => {
-    show();
-    build(Number(slider.value));
-  };
-  slider.addEventListener('input', onInput);
-  label.append(text, slider);
-  el.append(label);
+  slider(el, 'delay', { min: 0, max: 2000, step: 100, value: 500 }, build);
 
   return () => {
-    slider.removeEventListener('input', onInput);
     anim.revert();
   };
 };

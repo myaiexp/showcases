@@ -1,6 +1,7 @@
 // scrollInView(): scrolls the container just far enough to bring a draggable placed outside the viewport into view
 import { createDraggable } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const SPOTS: Array<[number, number]> = [[120, 200], [420, 90], [240, 380], [560, 330]];
@@ -58,31 +59,10 @@ const mount: Mount = (el, { preview }) => {
     place();
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const slider = (name: string, max: number, step: number, initial: number, set: (v: number) => void): void => {
-      const label = document.createElement('label');
-      label.className = 'label';
-      label.textContent = `${name} `;
-      const input = document.createElement('input');
-      input.type = 'range';
-      input.min = '0';
-      input.max = String(max);
-      input.step = String(step);
-      input.value = String(initial);
-      input.addEventListener('input', () => set(Number(input.value)));
-      label.append(input);
-      panel.append(label);
-    };
-    slider('duration', 1500, 50, duration, (v) => (duration = v));
-    slider('gap', 150, 10, gap, (v) => (gap = v));
-    const add = (text: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', fn);
-      panel.append(b);
-    };
-    add('Place square out of view', place);
-    add('scrollInView()', bringIntoView);
+    slider(panel, 'duration', { min: 0, max: 1500, step: 50, value: duration }, (v) => (duration = v));
+    slider(panel, 'gap', { min: 0, max: 150, step: 10, value: gap }, (v) => (gap = v));
+    button(panel, 'Place square out of view', place);
+    button(panel, 'scrollInView()', bringIntoView);
     el.append(panel, readout);
   }
 

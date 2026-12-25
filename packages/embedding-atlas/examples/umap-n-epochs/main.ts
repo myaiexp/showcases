@@ -1,6 +1,6 @@
 // createUMAP nEpochs 20, 100 and 500, then run() to the horizon end
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { createScatter } from '../../shared/canvas2d.ts';
 import { clusteredVectors } from '../../shared/vectors.ts';

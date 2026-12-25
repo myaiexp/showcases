@@ -2,6 +2,7 @@
 import { createDraggable } from 'animejs';
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
+import { button, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const SIDES = ['top', 'right', 'bottom', 'left'] as const;
@@ -47,29 +48,15 @@ const mount: Mount = (el, { preview }) => {
     const panel = document.createElement('div');
     panel.className = 'panel';
     SIDES.forEach((side, i) => {
-      const label = document.createElement('label');
-      label.className = 'label';
-      label.textContent = `${side} `;
-      const input = document.createElement('input');
-      input.type = 'range';
-      input.min = '-30';
-      input.max = '60';
-      input.value = String(pad[i]);
-      input.addEventListener('input', () => {
-        pad[i] = Number(input.value);
+      slider(panel, side, { min: -30, max: 60, step: 1, value: pad[i]! }, (v) => {
+        pad[i] = v;
         drawBounds();
         d.refresh();
         d.animateInView(300);
         show();
       });
-      label.append(input);
-      panel.append(label);
     });
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Push into the corners';
-    b.addEventListener('click', push);
-    panel.append(b);
+    button(panel, 'Push into the corners', push);
     el.append(panel, readout);
     d.onUpdate = show;
     show();

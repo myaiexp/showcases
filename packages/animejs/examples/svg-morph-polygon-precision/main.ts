@@ -1,6 +1,7 @@
 // morphTo on polygon points: random star shapes morph one into the next, with a selectable precision
 import { animate, svg, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -59,14 +60,10 @@ const mount: Mount = (el, { preview }) => {
     const bar = document.createElement('div');
     bar.className = 'bar';
     for (const p of PRECISIONS) {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = `precision ${p}`;
-      b.addEventListener('click', () => {
+      button(bar, `precision ${p}`, () => {
         precision = p;
         show();
       });
-      bar.append(b);
     }
     show();
     el.append(bar, readout);

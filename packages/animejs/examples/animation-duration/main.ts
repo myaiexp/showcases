@@ -2,6 +2,7 @@
 import { animate } from 'animejs';
 import type { JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const DURATIONS = [0, 500, 2000];
@@ -31,7 +32,6 @@ const mount: Mount = (el, { preview }) => {
   run();
 
   let timer = 0;
-  const cleanups: (() => void)[] = [];
   if (preview) {
     timer = window.setInterval(run, 3200);
   } else {
@@ -42,17 +42,12 @@ const mount: Mount = (el, { preview }) => {
     };
     show();
     timer = window.setInterval(show, 80);
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Run again';
-    btn.addEventListener('click', run);
-    cleanups.push(() => btn.removeEventListener('click', run));
-    el.append(readout, btn);
+    el.append(readout);
+    button(el, 'Run again', run);
   }
 
   return () => {
     window.clearInterval(timer);
-    cleanups.forEach((fn) => fn());
     anims.forEach((a) => a.revert());
   };
 };

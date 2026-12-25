@@ -1,6 +1,7 @@
 // utils.sync(): change an animation's speed from a callback that runs in step with the engine loop
 import { animate, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -44,16 +45,9 @@ const mount: Mount = (el, { preview }) => {
     let i = 0;
     timer = window.setInterval(() => setSpeed(speeds[i++ % speeds.length] ?? 1), 1500);
   } else {
-    const range = document.createElement('input');
-    range.type = 'range';
-    range.min = '0';
-    range.max = '5';
-    range.step = '0.01';
-    range.value = '1';
-    range.addEventListener('input', () => setSpeed(+range.value));
     const panel = document.createElement('div');
     panel.className = 'panel';
-    panel.append('speed', range);
+    slider(panel, 'speed', { min: 0, max: 5, step: 0.01, value: 1 }, setSpeed);
     el.append(panel);
   }
 
