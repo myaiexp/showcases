@@ -19,8 +19,11 @@ docs claims that differ from the installed version. One entry each; add yours.
 - **Cards get no pointer or keys.** `stage.ghost(game)` sends real mouse events to the canvas in game
   pixels (`move`, `down`, `up`, `click`, `drag`), so `pointerdown`, drag and hover handlers run. A
   `KeyboardEvent` dispatched on `stage.root` reaches cursor keys, `JustDown` and `createCombo`.
-- **No sound by default** (`audio.noAudio`). An audio example sets `audio: {}` after the spread
-  and `audio: true` in meta.
+- **No sound by default** (`audio.noAudio`). `createStage(el, ctx, { sound: true })` gives the full
+  view sound and leaves the card live and silent: `this.sound.play` and `add` do nothing there. The
+  silent manager has no `decodeAudio` or `context`, so call those only when `!stage.preview`. An
+  example with nothing to show in a silent card sets `audio: {}` after the spread and `audio: true`
+  in meta, and its card never mounts.
 - **A scrolled page used to emit a same-size scale `resize` twice a second.** Phaser's
   `ScaleManager.getParentBounds` compares the canvas's viewport position with `canvasBounds`, which
   it stores in page coordinates, so on any scrolled page its 500 ms check calls `refresh()` every

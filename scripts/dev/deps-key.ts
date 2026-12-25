@@ -14,7 +14,14 @@ import { readExtraDeps } from './extra-deps.ts';
  * and the bundle imports some CSS (Monaco's) by absolute path into the worktree that made it.
  */
 
-/** Files whose content decides the bundle. Plugins count: the scan resolves through them. */
+/** What pnpm last installed here. Vite's own hash reads this file, not pnpm-lock.yaml. */
+const INSTALLED_LOCKFILE = path.join('node_modules', '.pnpm', 'lock.yaml');
+
+/**
+ * Files whose content decides the bundle. Plugins count: the scan resolves through them. The
+ * root pnpm-lock.yaml does not: until pnpm install has run, a pulled one changes nothing that
+ * could be bundled, and a key that ignored the install after it kept a bundle Vite rejects.
+ */
 export function keyInputs(root: string): string[] {
   const pluginDir = path.join(root, 'scripts', 'vite');
   const plugins = existsSync(pluginDir)
@@ -23,7 +30,7 @@ export function keyInputs(root: string): string[] {
         .sort()
         .map((f) => path.join('scripts', 'vite', f))
     : [];
-  return ['pnpm-lock.yaml', 'vite.config.ts', ...plugins];
+  return [INSTALLED_LOCKFILE, 'vite.config.ts', ...plugins];
 }
 
 /** The key inputs, plus what this worktree's server found at run time. */

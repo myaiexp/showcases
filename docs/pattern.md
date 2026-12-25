@@ -258,7 +258,8 @@ The pattern takes only these changes:
    `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` before
    the `caxi open` that starts the browser (`caxi stop` first if one runs); its Chrome then renders
    WebGL through SwiftShader. Checked 2026-12-20 on a Phaser showcase with caxi's browser on shelly.
-   `pnpm cards:snapshot` passes the environment on to its caxi, so set it there too.
+   `pnpm cards:snapshot` sets those flags itself when the variable is unset, and stops if its
+   browser still has no WebGL.
    caxi's Chrome is killed at 1.2 GB. Chrome itself is ~330 MB and the page ~90 MB, but a
    heavy card can cost far more: the first Mosaic (DuckDB) card adds ~330 MB, so 16 live
    cards crash. `&keep=<N>` keeps only the newest N mounted, running older cards'
@@ -332,18 +333,20 @@ package. That is a hidden dependency, so fix it in the package that relies on it
 
 `pnpm dev` is `scripts/dev/serve.ts`, not bare Vite (`pnpm exec vite` is still there).
 Measured with 92 galleries: serving every module of every gallery peaks near 3 GB, but
-bundling the dependencies (622 of them, one Rolldown run) peaks near 8 GB, and the
-bundler's memory is not handed back. So the dev server never bundles:
+bundling the dependencies (623 of them, one Rolldown run) peaks at 6 to 7 GB even without
+their source maps (`scripts/dev/prebundle.ts`), and much of that is not handed back. So the dev server never bundles:
 
 - **Before it starts**, `scripts/dev/prebundle.ts` brings `node_modules/.vite/deps` up to
   date in a process that then exits, waiting for `showcases-check.lock` like the heavy
-  checks. A worktree bundles once, then again only when its key changes: the lockfile, the
-  Vite config, its plugins and the run-time finds below (`scripts/dev/deps-key.ts`).
+  checks. A worktree bundles once, then again only when its key changes: the installed
+  lockfile (`node_modules/.pnpm/lock.yaml`), the Vite config, its plugins and the run-time finds
+  below (`scripts/dev/deps-key.ts`).
   Worktrees cannot share a bundle: Vite's hash includes the absolute root, and the bundle
   imports Monaco's CSS by absolute path. `pnpm dev --force` bundles afresh.
 - **While it runs**, a changed key stops it, re-bundles outside, and starts it again.
   `scripts/dev/bundle-guard.ts` makes the server exit where Vite would bundle inside it:
-  on its own restart for a config change, and on an import the bundle lacks (a new
+  at startup when Vite's own hashes do not match the bundle, on its own restart for a config
+  change, and on an import the bundle lacks (a new
   example's subpath, a worker's import the scan cannot follow), whose id it records in
   `node_modules/.vite/showcases-extra-deps.json` for `optimizeDeps.include`. Open pages
   reconnect and reload about a minute later. `--mode` and `--config` are refused: they

@@ -67,6 +67,14 @@ describe('phaser stage layouts', () => {
     expect(stage.config.scale).toMatchObject({ mode: 3 });
   });
 
+  it('gives a game sound only in the full view, and only when asked', () => {
+    const audio = (preview: boolean, opts: object): unknown =>
+      createStage(el, { preview, signal: new AbortController().signal }, { fill: true, ...opts }).config.audio;
+    expect(audio(false, { sound: true })).toEqual({});
+    expect(audio(true, { sound: true })).toEqual({ noAudio: true });
+    expect(audio(false, {})).toEqual({ noAudio: true });
+  });
+
   it.each([
     [true, true],
     [false, true],

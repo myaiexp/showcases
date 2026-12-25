@@ -95,7 +95,7 @@ export interface ShowcaseMeta {
   /** Vendored docs files whose APIs it uses, as paths in docs/MANIFEST.json. Never empty. */
   docs: readonly string[];
   added: IsoDate;
-  /** Makes sound and has no silent preview: cards never mount it, only the example view does. */
+  /** Makes sound and has no silent preview: cards never mount it. Leave unset when the card runs silent. */
   audio?: boolean;
 }
 
@@ -110,7 +110,7 @@ export interface ExampleMeta {
   docs: readonly string[];
   provenance: Provenance;
   added: IsoDate;
-  /** Makes sound and has no silent preview: cards never mount it, only the example view does. */
+  /** Makes sound and has no silent preview: cards never mount it. Leave unset when the card runs silent. */
   audio?: boolean;
 }
 

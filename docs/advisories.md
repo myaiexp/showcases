@@ -28,4 +28,4 @@ shown to other visitors.
 | GHSA-5478-66c3-rhxr | @chenglou/pretext 0.0.4, `charmingjs` | Slow on hostile text. The gallery lays out its own text. |
 | GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr | domutils, `linkedom` (`@antv/infographic`, `@hyperframes/sdk`) | Slow on hostile HTML. The galleries parse their own HTML. |
 | GHSA-w3rx-r6r6-pgpr | image-size 0.7.4, `@loaders.gl/textures` (texture-compressor) | A Node command-line tool that the browser code never loads. |
-| GHSA-wp8c-jm64-5g84 | parse5, `blockly` (jsdom) and `@hyperframes/core` (studio-server) | Server-side code. Blockly swaps jsdom out in browsers, and no example imports `@hyperframes/core`. |
+| GHSA-wp8c-jm64-5g84 | parse5, `blockly` (jsdom) and `@hyperframes/core` (studio-server) | No page loads it. Blockly swaps jsdom out in browsers. HyperFrames examples do load parts of `@hyperframes/core`, directly or through the SDK, but not its studio server, the only part that uses parse5. `test/advisory-reasons.test.ts` builds them and fails if parse5 gets in. |

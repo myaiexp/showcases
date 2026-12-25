@@ -1,12 +1,12 @@
 // Pre-bundles dev dependencies in a process that exits, outside the dev server
 // Usage: node scripts/dev/prebundle.ts   (run by scripts/dev/serve.ts, under the repo's heavy-step lock)
 import { fileURLToPath } from 'node:url';
-import { optimizeDeps, resolveConfig } from 'vite';
+import { optimizeDeps, resolveConfig, type Rolldown } from 'vite';
 import { depsKey, writeMarker } from './deps-key.ts';
 
 /**
- * Why this exists: bundling every gallery's dependencies peaks near 8 GB, and the bundler's
- * native memory is not handed back to the OS afterwards. Done inside the dev server, that
+ * Why this exists: bundling every gallery's dependencies takes over 6 GB, and much of the
+ * bundler's native memory is not handed back to the OS afterwards. Done inside the dev server, that
  * stays in the server for its whole life. Done here, it ends with this process, and the dev
  * server finds a valid bundle on disk and never bundles.
  *
@@ -18,7 +18,20 @@ import { depsKey, writeMarker } from './deps-key.ts';
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 
 const key = depsKey(ROOT);
+/**
+ * Vite writes a source map for every bundled dependency and has no option against it. They cost
+ * about 2 GB at the peak and 450 MB on disk, to map library code that is not minified anyway.
+ * The server serves a dependency without one as it is.
+ */
+const noSourceMaps = {
+  name: 'no-dependency-source-maps',
+  outputOptions: (options: Rolldown.OutputOptions): Rolldown.OutputOptions => ({ ...options, sourcemap: false }),
+};
 const config = await resolveConfig({ root: ROOT }, 'serve');
+// Added once the config is resolved: Vite collects optimizer plugin names then, for the hash the
+// server checks the bundle by, and the server's config has no such plugin.
+const { optimizeDeps: clientDeps } = config.environments['client']!;
+clientDeps.rolldownOptions = { ...clientDeps.rolldownOptions, plugins: [clientDeps.rolldownOptions?.plugins, noSourceMaps] };
 const warn = config.logger.warn;
 config.logger.warn = (msg, opts) => {
   if (!msg.includes('manually calling optimizeDeps is deprecated')) warn(msg, opts);

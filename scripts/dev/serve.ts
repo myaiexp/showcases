@@ -5,12 +5,12 @@ import { unwatchFile, watchFile } from 'node:fs';
 import { constants } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOCK_TIMEOUT_STATUS, sharedLock } from '../check/run.ts';
-import { EXIT_NEW_DEPENDENCY, EXIT_RESTART } from './bundle-guard.ts';
+import { sharedLock } from '../check/run.ts';
+import { EXIT_NEW_DEPENDENCY, EXIT_RESTART, EXIT_STALE_BUNDLE } from './bundle-guard.ts';
 import { cappedCommand, detectTools } from './capped.ts';
 import { clearMarker, depsKey, isPrepared, keyInputs } from './deps-key.ts';
 import { extraDepsFile } from './extra-deps.ts';
-import { DEV_CAP, parseArgs, PREBUNDLE_CAP, prebundleArgv } from './serve-plan.ts';
+import { bundleFailure, DEV_CAP, parseArgs, PREBUNDLE_ENV, prebundleArgv } from './serve-plan.ts';
 import { release, self, update } from './server-record.ts';
 import { claimOrReuse } from './server-reuse.ts';
 
@@ -40,6 +40,15 @@ if ('refused' in args) {
   log(args.refused);
   process.exit(2);
 }
+if ('print' in args) {
+  if (args.print !== '--version' && args.print !== '-v') {
+    console.log('pnpm dev [--force] [--replace] [<vite options>...]\n');
+    console.log('  --force    bundle the dependencies afresh, outside the server');
+    console.log("  --replace  stop this worktree's running dev server and start a new one\n");
+    console.log('Vite options (--mode and --config are refused):\n');
+  }
+  process.exit(spawnSync(process.execPath, [VITE, args.print], { stdio: 'inherit' }).status ?? 1);
+}
 const me = self();
 const tools = detectTools();
 const lock = sharedLock(ROOT);
@@ -64,18 +73,9 @@ function prepareOnce(key: string): boolean {
   if (argv[0] === 'flock' && lock && spawnSync('flock', ['-n', lock, 'true']).status !== 0) {
     log(`waiting for another worktree's heavy step to finish before bundling (${lock})`);
   }
-  const res = spawnSync(argv[0]!, argv.slice(1), { stdio: 'inherit' });
-  if (res.status === 0) return true;
-  if (res.status === LOCK_TIMEOUT_STATUS) log(`gave up waiting for ${lock}`);
-  else if (res.signal && res.signal !== 'SIGKILL') {
-    log(`bundling dependencies was stopped (${res.signal})`);
-    return false;
-  } else if (res.signal === 'SIGKILL') {
-    log(
-      `bundling dependencies was killed, most likely for memory (cap ${PREBUNDLE_CAP.memoryMax}, ` +
-        'and it is first in line when the box runs out). Run pnpm dev again once the box is quieter.',
-    );
-  } else log('bundling dependencies failed (the error is above).');
+  const res = spawnSync(argv[0]!, argv.slice(1), { stdio: 'inherit', env: { ...process.env, ...PREBUNDLE_ENV } });
+  if (res.status === 0) return (bundledSinceStart = true);
+  log(bundleFailure(res, lock));
   log('not starting the dev server: it would bundle inside itself instead. Raw Vite: pnpm exec vite');
   return false;
 }
@@ -83,10 +83,14 @@ function prepareOnce(key: string): boolean {
 let child: ChildProcess | null = null;
 let killTimer: NodeJS.Timeout | undefined;
 let runningKey = '';
+/** The bundle the next server starts on was made just now, not found from an earlier run. */
+let bundledSinceStart = false;
 let phase: 'running' | 'restarting' | 'stopping' = 'running';
 
 function startVite(viteArgs: readonly string[]): void {
   runningKey = depsKey(ROOT);
+  const fresh = bundledSinceStart;
+  bundledSinceStart = false;
   const [cmd, ...rest] = cappedCommand([process.execPath, VITE, ...viteArgs], DEV_CAP, tools);
   // SHOWCASES_DEV_LAUNCHER turns on scripts/dev/bundle-guard.ts; the pid lets the server
   // record its URL under this launcher's claim (scripts/dev/server-record-plugin.ts).
@@ -94,7 +98,7 @@ function startVite(viteArgs: readonly string[]): void {
     stdio: 'inherit',
     env: { ...process.env, SHOWCASES_DEV_LAUNCHER: '1', SHOWCASES_DEV_LAUNCHER_PID: String(process.pid) },
   });
-  child.on('exit', onViteExit);
+  child.on('exit', (code, signal) => onViteExit(code, signal, fresh));
 }
 
 /** Asks the server to stop, and kills it if it has not closed in STOP_GRACE_MS. */
@@ -118,13 +122,21 @@ function restart(): void {
   startVite(viteArgs);
 }
 
-function onViteExit(code: number | null, signal: NodeJS.Signals | null): void {
+function onViteExit(code: number | null, signal: NodeJS.Signals | null, fresh: boolean): void {
   child = null;
   // Its URL is gone with it; a second pnpm dev waits for the next server's.
   update(ROOT, me, ({ holder }) => ({ holder }));
   clearTimeout(killTimer);
   if (phase === 'restarting') return restart();
   if (phase === 'running' && code === EXIT_RESTART) return restart();
+  if (phase === 'running' && code === EXIT_STALE_BUNDLE) {
+    // A bundle made just now and still rejected would be rejected again after another one.
+    if (!fresh) {
+      clearMarker(ROOT);
+      return restart();
+    }
+    log('Vite rejects even the bundle just made for it. Raw Vite bundles inside itself: pnpm exec vite');
+  }
   if (phase === 'running' && code === EXIT_NEW_DEPENDENCY) {
     // The guard records the id first, which changes the key. An unchanged key means Vite
     // asked again for an id it was already told to bundle: restarting would only repeat it.
