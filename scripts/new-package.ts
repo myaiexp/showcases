@@ -1,7 +1,7 @@
 // Scaffolds packages/<slug>/ from npm registry metadata
 // Usage: pnpm new-package <slug> <npm-name> <Category>
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { packageFile } from './new-package/package-file.ts';
+import { packageFile, repoUrl, type Repository } from './new-package/package-file.ts';
 import { starterStage, starterTraps } from './new-package/starter.ts';
 import { join } from 'node:path';
 import { CATEGORIES, type Category } from '../src/types.ts';
@@ -9,17 +9,8 @@ import { CATEGORIES, type Category } from '../src/types.ts';
 interface Registry {
   description?: string;
   homepage?: string;
-  repository?: { url?: string } | string;
+  repository?: Repository;
 }
-
-const repoUrl = (r: Registry['repository']): string => {
-  const raw = typeof r === 'string' ? r : (r?.url ?? '');
-  return raw
-    .replace(/^git\+/, '')
-    .replace(/^git:\/\//, 'https://')
-    .replace(/^git@github\.com:/, 'https://github.com/')
-    .replace(/\.git$/, '');
-};
 
 async function main(): Promise<void> {
   const [slug, npm, category] = process.argv.slice(2);
