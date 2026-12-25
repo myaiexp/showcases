@@ -1,0 +1,60 @@
+/* Shared Ky timeline: attempts, gaps, marks, axis */
+.ky-track {
+  position: relative;
+  height: 22px;
+}
+.ky-card .ky-track {
+  height: 16px;
+}
+.ky-attempt,
+.ky-gap,
+.ky-mark {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  font-size: 0.85em;
+  white-space: nowrap;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ky-attempt {
+  min-width: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tone) 35%, var(--bg-surface));
+  border: 1px solid var(--tone);
+  color: var(--fg-1);
+}
+.ky-gap {
+  color: var(--fg-3);
+  border-bottom: 1px dotted var(--fg-3);
+  top: auto;
+  bottom: 0;
+  height: 100%;
+}
+.ky-mark {
+  width: 0;
+  border-left: 2px solid var(--tone);
+  overflow: visible;
+  justify-content: flex-start;
+  padding-left: 3px;
+  color: var(--tone);
+}
+.ky-axis {
+  position: relative;
+  height: 1.2em;
+  color: var(--fg-3);
+  font-size: 0.8em;
+  border-top: 1px solid var(--border);
+}
+.ky-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.ky-axis span:first-child {
+  transform: none;
+}
+.ky-axis span:last-child {
+  transform: translateX(-100%);
+}

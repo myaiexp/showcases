@@ -1,0 +1,62 @@
+/* Shared Ky panels: titled boxes, request lines, badges, log lines */
+.ky-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.ky-panel-title {
+  padding: 2px 8px;
+  color: var(--fg-3);
+  font-size: 0.85em;
+  border-bottom: 1px solid var(--border);
+}
+.ky-card .ky-panel-title {
+  padding: 0 4px;
+}
+.ky-panel-body {
+  padding: 4px 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+.ky-card .ky-panel-body {
+  padding: 2px 4px;
+}
+.ky-dim {
+  color: var(--fg-3);
+}
+.ky-req-line {
+  color: var(--fg-1);
+  word-break: break-all;
+}
+.ky-header {
+  color: var(--tone, var(--fg-2));
+  word-break: break-all;
+}
+.ky-body {
+  margin-top: 2px;
+  color: var(--accent);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.ky-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 15%, transparent);
+}
+.ky-value {
+  color: var(--fg-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ky-log-line {
+  color: var(--tone, var(--fg-2));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -2,6 +2,8 @@
 import DOMPurify from 'dompurify';
 import type { Stage } from './stage.ts';
 import './marked.css';
+import './document.css';
+import './tokens.css';
 
 export interface SourcePane {
   el: HTMLElement;

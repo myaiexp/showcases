@@ -1,0 +1,76 @@
+/* Shared Fuse.js widgets: pills, call line, columns, text box */
+.fz-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  flex-shrink: 0;
+}
+.fz-pill {
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--fg-2);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.fz-pill b {
+  color: var(--fg-1);
+}
+.fz-pill.fz-ok b {
+  color: var(--green);
+}
+.fz-pill.fz-warn b {
+  color: var(--orange);
+}
+.fz-pill.fz-bad b {
+  color: var(--red);
+}
+.fz-call {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--accent-text, var(--accent));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.fz-cols {
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+}
+.fz-card .fz-cols {
+  gap: 6px;
+}
+.fz-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+}
+.fz-col-head {
+  color: var(--fg-3);
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fz-col-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+.fz-textbox {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--fg-2);
+}
