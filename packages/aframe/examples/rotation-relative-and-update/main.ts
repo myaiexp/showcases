@@ -4,6 +4,7 @@ import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { showStatus } from '../../shared/log.ts';
 import { runSteps, type Step } from '../../shared/steps.ts';
+import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -17,8 +18,17 @@ export default aframeExample(import.meta.url, {
     const { THREE } = stage.AFRAME;
     const parent = q(stage, '#parent');
     const child = q(stage, '#child2');
+    /** Degrees about y in the world, read in A-Frame's rotation order. */
+    const worldYaw = (el: Entity): number => {
+      const world = el.object3D.getWorldQuaternion(new THREE.Quaternion());
+      return THREE.MathUtils.radToDeg(new THREE.Euler().setFromQuaternion(world, 'YXZ').y);
+    };
     const show = (label: string): void => {
-      const text = `${label}\nparent getAttribute('rotation') = ${fmt(parent.getAttribute('rotation'))} (degrees)   object3D.rotation.y = ${parent.object3D.rotation.y.toFixed(3)} rad\nchild2 local ${fmt(child.getAttribute('rotation'))}   world yaw = ${THREE.MathUtils.radToDeg(child.object3D.getWorldQuaternion(new THREE.Quaternion()).y * 2).toFixed(0)} (approx.)`;
+      const text = [
+        label,
+        `parent getAttribute('rotation') = ${fmt(parent.getAttribute('rotation'))} (degrees)   object3D.rotation.y = ${parent.object3D.rotation.y.toFixed(3)} rad`,
+        `child2 local ${fmt(child.getAttribute('rotation'))}   world yaw = ${worldYaw(child).toFixed(0)}`,
+      ].join('\n');
       showStatus(stage, text, label);
     };
     const steps: Step[] = [

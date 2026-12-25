@@ -16,7 +16,7 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     const pool = stage.scene.components.pool__enemy!;
-    const out: Entity[] = [];
+    const out: { el: Entity; place: number }[] = [];
     let seq = 0;
     const report = (note: string): void => {
       const text = `${note}   out: ${out.length}   pool size: ${pool.data.size}   dynamic: ${pool.data.dynamic}`;
@@ -25,17 +25,19 @@ export default aframeExample(import.meta.url, {
     const spawn = (): void => {
       const el: Entity | undefined = pool.requestEntity();
       if (!el) return report('pool exhausted (requestEntity() returned undefined)');
+      // Six places to a row. One still taken (dynamic: more than six out) sends the entity to the row behind.
+      let place = seq++ % 6;
+      while (out.some((o) => o.place === place)) place += 6;
       // Entities from the pool are paused: play() starts their components' ticks and animations.
-      el.setAttribute('position', `${(seq % 6) * 1.5 - 3.75} ${1 + (seq % 3) * 0.8} -4`);
+      el.setAttribute('position', `${(place % 6) * 1.5 - 3.75} ${1 + (place % 3) * 0.8} ${-4 - Math.floor(place / 6)}`);
       el.play();
-      seq++;
-      out.push(el);
+      out.push({ el, place });
       report('requestEntity() + play()');
     };
     const giveBack = (): void => {
-      const el = out.shift();
-      if (!el) return report('nothing to return');
-      pool.returnEntity(el);
+      const oldest = out.shift();
+      if (!oldest) return report('nothing to return');
+      pool.returnEntity(oldest.el);
       report('returnEntity()');
     };
     report('ready');

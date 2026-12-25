@@ -1,8 +1,8 @@
 // a-sky as a flat colour or a 360-degree image around the scene
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { select } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 import * as images from '../../shared/images.ts';
 
@@ -30,11 +30,7 @@ export default aframeExample(import.meta.url, {
       stage.caption(kind === 'src: #skyTexture' ? '<a-sky src="#skyTexture">' : '<a-sky color="#222">');
     };
     set('color');
-    if (stage.preview) {
-      sway(stage, { yaw: 40 });
-      stage.every(2500, (i) => set(i % 2 ? 'src: #skyTexture' : 'color'));
-    } else if (stage.bar) {
-      select(stage.bar, 'a-sky', ['color', 'src: #skyTexture'], 'color', set);
-    }
+    if (stage.preview) sway(stage, { yaw: 40 });
+    cycleValues(stage, 'a-sky', ['color', 'src: #skyTexture'], set, { ms: 2500 });
   },
 });

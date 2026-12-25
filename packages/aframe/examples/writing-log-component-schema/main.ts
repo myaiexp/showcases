@@ -1,9 +1,9 @@
 // A log component with a message property from its schema, read in init as this.data.message
 import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -31,17 +31,14 @@ export default aframeExample(import.meta.url, {
     stage.scene.addEventListener('note', (evt) => log((evt as CustomEvent<string>).detail));
     const els = qa(stage, '[log]');
     log(`message property: ${els.map((e) => JSON.stringify(e.getAttribute('log').message)).join(', ')}`);
-    const again = (i: number): void => {
+    let next = 0;
+    const again = (): void => {
+      const i = next++;
       const e = els[i % els.length]!;
       e.removeAttribute('log');
       e.setAttribute('log', i % 2 ? 'message: Hello again' : '');
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1700, again);
-    } else if (stage.bar) {
-      let i = 0;
-      button(stage.bar, 're-attach log on the next entity', () => again(i++));
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [['re-attach log on the next entity', again]], { ms: 1700 });
   },
 });

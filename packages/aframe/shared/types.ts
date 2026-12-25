@@ -59,7 +59,8 @@ export interface ComponentHandlers<D> {
   update?(oldData: D): void;
   updateSchema?(data: D): void;
   tick?(time: number, timeDelta: number): void;
-  tock?(time: number, timeDelta: number, camera: THREE_NS.Camera): void;
+  /** component.md documents `camera`, but 1.8.0 passes it to systems only. */
+  tock?(time: number, timeDelta: number, camera?: THREE_NS.Camera): void;
   remove?(): void;
   pause?(): void;
   play?(): void;
@@ -77,7 +78,7 @@ export interface SystemHandlers {
   schema?: Schema;
   init?(): void;
   tick?(time: number, timeDelta: number): void;
-  tock?(time: number, timeDelta: number): void;
+  tock?(time: number, timeDelta: number, camera: THREE_NS.Camera): void;
   pause?(): void;
   play?(): void;
 }

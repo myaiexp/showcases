@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
-// Tests the A-Frame gallery's runSteps: a card's timer and the full view's buttons over one step list
+// Tests the A-Frame gallery's card drivers: a card's timer and the full view's controls over one list
 import { describe, expect, it } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
-import { runSteps, type Step } from '../packages/aframe/shared/steps.ts';
+import { cycleValues, runSteps, type Step } from '../packages/aframe/shared/steps.ts';
 
-/** A stage with only what runSteps uses. every() counts from 1, as the host's does. */
+/** A stage with only what runSteps and cycleValues use. every() counts from 1, as the host's does. */
 function fakeStage(preview: boolean) {
   const timers: { ms: number; tick: () => void }[] = [];
   const bar = preview ? null : document.createElement('div');
@@ -70,5 +70,33 @@ describe('runSteps in the full view', () => {
     expect(buttons().map((b) => b.textContent)).toEqual(['Next call']);
     for (let n = 0; n < 3; n++) buttons()[0]!.click();
     expect(calls).toEqual(['run 1', 'run 2', 'run 1']);
+  });
+});
+
+describe('cycleValues', () => {
+  const values = ['a', 'b', 'c'] as const;
+
+  it('shows the second value on a card\'s first beat, since the first is already up, and starts over after the last', () => {
+    const { stage, timers } = fakeStage(true);
+    const shown: string[] = [];
+    cycleValues(stage, 'value', values, (v) => shown.push(v), { ms: 1500 });
+    expect(timers.map((t) => t.ms)).toEqual([1500]);
+    expect(shown).toEqual([]);
+    for (let n = 0; n < 4; n++) timers[0]!.tick();
+    expect(shown).toEqual(['b', 'c', 'a', 'b']);
+  });
+
+  it('has a select of the values in the full view, on the first, and no timer', () => {
+    const { stage, timers } = fakeStage(false);
+    const shown: string[] = [];
+    cycleValues(stage, 'value', values, (v) => shown.push(v), { ms: 1500 });
+    expect(timers).toEqual([]);
+    const select = stage.bar!.querySelector('select')!;
+    expect([...select.options].map((o) => o.textContent)).toEqual(['a', 'b', 'c']);
+    expect(select.selectedIndex).toBe(0);
+    expect(shown).toEqual([]);
+    select.selectedIndex = 2;
+    select.dispatchEvent(new Event('change'));
+    expect(shown).toEqual(['c']);
   });
 });

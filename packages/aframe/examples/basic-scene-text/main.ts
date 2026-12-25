@@ -1,8 +1,9 @@
 // The text component: value, color, width and anchor on a plain entity
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { select, slider } from '../../shared/controls.ts';
+import { slider } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -17,12 +18,8 @@ export default aframeExample(import.meta.url, {
     const label = q(stage, '#label');
     stage.caption('text="value: Hello, A-Frame; color: #FAFAFA; width: 5; anchor: align"');
     const words = ['Hello, A-Frame', 'Text is SDF', 'Sharp at any size'];
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => label.setAttribute('text', 'value', words[i % words.length]));
-    } else if (stage.bar) {
-      select(stage.bar, 'value', words, words[0]!, (v) => label.setAttribute('text', 'value', v));
-      slider(stage.bar, 'width', [2, 8, 0.5], 5, (v) => label.setAttribute('text', 'width', v));
-    }
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'value', words, (v) => label.setAttribute('text', 'value', v), { ms: 1800 });
+    if (stage.bar) slider(stage.bar, 'width', [2, 8, 0.5], 5, (v) => label.setAttribute('text', 'width', v));
   },
 });

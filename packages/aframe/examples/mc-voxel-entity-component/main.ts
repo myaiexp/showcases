@@ -1,9 +1,9 @@
 // A voxel is an entity with geometry and material components; shader standard or flat
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import * as images from '../../shared/images.ts';
 
 export default aframeExample(import.meta.url, {
@@ -23,18 +23,17 @@ export default aframeExample(import.meta.url, {
     const show = (): void => log.show(`<a-box ... shader="flat">: material.shader ${prim.getAttribute('material').shader}\n<a-entity ... shader: standard>: material.shader ${ent.getAttribute('material').shader}`);
     show();
     stage.caption('flat ignores lights, standard is lit');
-    const swap = (i: number): void => {
-      prim.setAttribute('material', 'shader', i % 2 ? 'standard' : 'flat');
-      ent.setAttribute('material', 'shader', i % 2 ? 'flat' : 'standard');
+    let swapped = false;
+    const swap = (): void => {
+      swapped = !swapped;
+      prim.setAttribute('material', 'shader', swapped ? 'standard' : 'flat');
+      ent.setAttribute('material', 'shader', swapped ? 'flat' : 'standard');
       show();
     };
     if (stage.preview) {
       sway(stage);
-      stage.every(1800, swap);
       for (const e of [prim, ent]) e.setAttribute('animation', 'property: rotation; to: 0 360 0; dur: 7000; easing: linear; loop: true');
-    } else if (stage.bar) {
-      let i = 0;
-      button(stage.bar, 'Swap the shaders', () => swap(++i));
     }
+    runSteps(stage, [['Swap the shaders', swap]], { ms: 1800 });
   },
 });

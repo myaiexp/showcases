@@ -1,8 +1,8 @@
 // querySelector and querySelectorAll find entities by id, class, tag or component attribute
 import { aframeExample } from '../../shared/frame.ts';
-import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -21,8 +21,7 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { board: '#board', caption: false });
     const sceneEl = document.querySelector('a-scene') as Entity;
     const queries = ['#redBox', 'a-box', '.clickable', '[light]', 'a-box:not(.clickable)'];
-    const run = (i: number): void => {
-      const sel = queries[i % queries.length]!;
+    const run = (sel: string): void => {
       const found = [...sceneEl.querySelectorAll(sel)] as Entity[];
       log.show(`sceneEl.querySelectorAll('${sel}') -> ${found.length}\n${found.map((e) => `  <${e.tagName.toLowerCase()}${e.id ? ` id=${e.id}` : ''}>`).join('\n')}`);
       // Pulse what the query found.
@@ -31,13 +30,9 @@ export default aframeExample(import.meta.url, {
         setTimeout(() => e.object3D.scale.setScalar(1), 500);
       }
     };
-    run(0);
+    run(queries[0]!);
     stage.caption('sceneEl.querySelectorAll(...)');
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1500, run);
-    } else if (stage.bar) {
-      select(stage.bar, 'selector', queries, queries[0]!, (v) => run(queries.indexOf(v)));
-    }
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'selector', queries, run, { ms: 1500 });
   },
 });

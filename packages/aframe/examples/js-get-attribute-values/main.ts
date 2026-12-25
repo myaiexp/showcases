@@ -1,9 +1,9 @@
 // getAttribute returns values, and position and scale are the live three.js vectors
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -35,11 +35,7 @@ export default aframeExample(import.meta.url, {
       el.getAttribute('position').x = (Math.random() - 0.5) * 3;
       show();
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1700, turn);
-    } else if (stage.bar) {
-      button(stage.bar, 'setAttribute rotation, then change position.x directly', turn);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [['setAttribute rotation, then change position.x directly', turn]], { ms: 1700 });
   },
 });

@@ -1,9 +1,10 @@
 // renderer="toneMapping: …; exposure: …" changes how bright colours are compressed
 import { sway } from '../../shared/card.ts';
-import { select, slider } from '../../shared/controls.ts';
+import { slider } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
-const mappings = ['no', 'ACESFilmic', 'linear', 'reinhard', 'cineon', 'AgX', 'neutral'] as const;
+const mappings = ['ACESFilmic', 'no', 'linear', 'reinhard', 'cineon', 'AgX', 'neutral'] as const;
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -26,12 +27,8 @@ export default aframeExample(import.meta.url, {
       stage.caption(`renderer: toneMapping ${r.toneMapping}, exposure ${r.exposure}`);
     };
     stage.caption('renderer: toneMapping ACESFilmic, exposure 1.4');
-    if (stage.preview) {
-      sway(stage, { yaw: 5 });
-      stage.every(1200, (i) => set('toneMapping')(mappings[i % mappings.length]!));
-      return;
-    }
-    select(stage.bar!, 'toneMapping', mappings, 'ACESFilmic', set('toneMapping'));
-    slider(stage.bar!, 'exposure', [0.2, 3, 0.1], 1.4, set('exposure'));
+    if (stage.preview) sway(stage, { yaw: 5 });
+    cycleValues(stage, 'toneMapping', mappings, set('toneMapping'), { ms: 1200 });
+    if (stage.bar) slider(stage.bar, 'exposure', [0.2, 3, 0.1], 1.4, set('exposure'));
   },
 });

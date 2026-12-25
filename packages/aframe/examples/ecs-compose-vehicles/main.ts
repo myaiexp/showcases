@@ -1,9 +1,9 @@
 // Composition over inheritance: a car, boat, motorcycle and airplane from a few reusable components
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 const KINDS: Record<string, { wheels?: string; wing?: string }> = {
   car: { wheels: 'count: 4' },
@@ -69,11 +69,7 @@ export default aframeExample(import.meta.url, {
     make('car');
     stage.caption('mix and match components');
     const kinds = Object.keys(KINDS);
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => make(kinds[i % kinds.length]!));
-    } else if (stage.bar) {
-      select(stage.bar, 'vehicle', kinds, 'car', make);
-    }
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'vehicle', kinds, make, { ms: 1800 });
   },
 });

@@ -1,9 +1,9 @@
 // Updating position at the three.js level skips setAttribute's overhead
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -34,11 +34,7 @@ export default aframeExample(import.meta.url, {
     };
     bench();
     stage.caption('setAttribute vs object3D.position');
-    if (stage.preview) {
-      sway(stage);
-      stage.every(2500, bench);
-    } else if (stage.bar) {
-      button(stage.bar, 'Run the comparison again', bench);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [['Run the comparison again', bench]], { ms: 2500 });
   },
 });

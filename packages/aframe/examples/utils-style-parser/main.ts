@@ -1,9 +1,9 @@
 // utils.styleParser turns a CSS-like string into an object and back
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -26,11 +26,7 @@ export default aframeExample(import.meta.url, {
     };
     apply(samples[0]!);
     stage.caption('AFRAME.utils.styleParser.parse / stringify');
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => apply(samples[i % samples.length]!));
-    } else if (stage.bar) {
-      select(stage.bar, 'string', samples, samples[0]!, apply);
-    }
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'string', samples, apply, { ms: 1800 });
   },
 });

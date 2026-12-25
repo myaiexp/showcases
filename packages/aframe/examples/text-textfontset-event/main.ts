@@ -1,8 +1,8 @@
 // Switching text.font and listening for textfontset
 import { q } from '../../shared/dom.ts';
-import { select } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { createLog } from '../../shared/log.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 const fonts = ['roboto', 'aileronsemibold', 'dejavu', 'exo2bold', 'exo2semibold', 'kelsonsans', 'monoid', 'mozillavr', 'sourcecodepro'] as const;
 
@@ -16,7 +16,6 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { max: 4 });
     t.addEventListener('textfontset', () => log(`textfontset: font is now ${t.getAttribute('text').font}`));
     const set = (font: string): void => t.setAttribute('text', 'font', font);
-    if (stage.bar) select(stage.bar, 'font', fonts, 'roboto', set);
-    if (stage.preview) stage.every(1500, (i) => set(fonts[i % fonts.length]!));
+    cycleValues(stage, 'font', fonts, set, { ms: 1500 });
   },
 });

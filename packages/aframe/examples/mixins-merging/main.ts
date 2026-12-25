@@ -1,9 +1,9 @@
 // Properties of one component merge when several mixins and the entity each set some of them
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -32,11 +32,7 @@ export default aframeExample(import.meta.url, {
     show();
     stage.caption('wide + tall + box + the entity own depth, merged into one geometry');
     const sets = ['wide tall box', 'tall box', 'wide box', 'box'];
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1500, (i) => applyMixins(sets[i % sets.length]!));
-    } else if (stage.bar) {
-      select(stage.bar, 'mixin attribute', sets, 'wide tall box', applyMixins);
-    }
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'mixin attribute', sets, applyMixins, { ms: 1500 });
   },
 });

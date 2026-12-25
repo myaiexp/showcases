@@ -1,9 +1,9 @@
 // A custom property type: parse turns the string into data, stringify turns it back for the DOM
 import { attributeText, q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { select } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   setup(AFRAME) {
@@ -44,17 +44,11 @@ export default aframeExample(import.meta.url, {
     };
     show();
     const values = ['a/b', 'x/y/z', 'one/two/three/four'];
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => {
-        el.setAttribute('foo', 'myProperty', values[i % 3]);
-        show();
-      });
-    } else if (stage.bar) {
-      select(stage.bar, 'myProperty', values, 'a/b', (v) => {
-        el.setAttribute('foo', 'myProperty', v);
-        show();
-      });
-    }
+    const set = (value: string): void => {
+      el.setAttribute('foo', 'myProperty', value);
+      show();
+    };
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'myProperty', values, set, { ms: 1800 });
   },
 });

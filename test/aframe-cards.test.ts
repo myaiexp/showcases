@@ -162,7 +162,7 @@ describe('renderer-tone-mapping-exposure', () => {
     dispose = card.dispose;
     await example.run!(card.stage);
     card.tick();
-    expect(calls).toEqual([['renderer', { toneMapping: 'ACESFilmic', exposure: 1.4 }]]);
+    expect(calls).toEqual([['renderer', { toneMapping: 'no', exposure: 1.4 }]]);
     card.tick();
     expect(calls.at(-1)).toEqual(['renderer', { toneMapping: 'linear', exposure: 1.4 }]);
   });

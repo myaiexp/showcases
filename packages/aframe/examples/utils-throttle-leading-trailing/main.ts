@@ -1,9 +1,9 @@
 // throttleLeadingAndTrailing runs at once and again at the end of a burst of calls
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -33,11 +33,7 @@ export default aframeExample(import.meta.url, {
       }
     };
     stage.caption('10 calls in 600 ms, throttled to 500 ms');
-    if (stage.preview) {
-      sway(stage);
-      stage.every(2500, burst);
-    } else if (stage.bar) {
-      button(stage.bar, 'Send a burst of 10 calls', burst);
-    }
+    if (stage.preview) sway(stage);
+    runSteps(stage, [['Send a burst of 10 calls', burst]], { ms: 2500 });
   },
 });

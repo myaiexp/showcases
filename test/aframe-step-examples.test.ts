@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Step-driven A-Frame examples: a card's round does what pressing the full view's buttons in order does
+// Step-driven A-Frame examples: a card's round does what using the full view's controls in order does
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
 import { cardStage, loadExample } from './aframe-card-stage.ts';
@@ -25,6 +25,19 @@ const SLUGS = [
   'pool-request-and-return',
   'three-set-object3d-light',
   'visible-group-and-update',
+];
+
+/** Examples with one action: the card's timer and the full view's one button (those the stand-in entities can run). */
+const ONE_ACTION = ['js-binding-listeners', 'writing-log-component-schema'];
+
+/** Examples that show one of a list of values: the card walks the full view's select from its second option (those the stand-in entities can run). */
+const VALUES = [
+  'basic-scene-text',
+  'basic-scene-transform-steps',
+  'ecs-compose-vehicles',
+  'mixins-merging',
+  'renderer-tone-mapping-exposure',
+  'text-textfontset-event',
 ];
 
 const AFRAME = {
@@ -72,7 +85,7 @@ async function mounted(slug: string, preview: boolean) {
     await vi.advanceTimersByTimeAsync(1000);
     return { calls: [...calls], scene: scene.innerHTML };
   };
-  return { after, tick: card.tick, buttons: [...(bar?.querySelectorAll('button') ?? [])] };
+  return { after, tick: card.tick, buttons: [...(bar?.querySelectorAll('button') ?? [])], select: bar?.querySelector('select') };
 }
 
 it.each(SLUGS)('%s', async (slug) => {
@@ -84,4 +97,35 @@ it.each(SLUGS)('%s', async (slug) => {
 
   const card = await mounted(slug, true);
   for (const expected of pressed) expect(await card.after(card.tick)).toEqual(expected);
+});
+
+it.each(ONE_ACTION)('%s', async (slug) => {
+  const full = await mounted(slug, false);
+  expect(full.buttons).toHaveLength(1);
+  const pressed = [];
+  for (let n = 0; n < 3; n++) pressed.push(await full.after(() => full.buttons[0]!.click()));
+  dispose();
+
+  const card = await mounted(slug, true);
+  for (const expected of pressed) expect(await card.after(card.tick)).toEqual(expected);
+});
+
+it.each(VALUES)('%s', async (slug) => {
+  const full = await mounted(slug, false);
+  const select = full.select!;
+  expect(select.selectedIndex).toBe(0);
+  const picked = [];
+  // Every value after the first, and round to the first again.
+  for (let n = 1; n <= select.options.length; n++) {
+    picked.push(
+      await full.after(() => {
+        select.selectedIndex = n % select.options.length;
+        select.dispatchEvent(new Event('change'));
+      }),
+    );
+  }
+  dispose();
+
+  const card = await mounted(slug, true);
+  for (const expected of picked) expect(await card.after(card.tick)).toEqual(expected);
 });

@@ -1,8 +1,8 @@
 // random-color sets a random colour in init; dependencies makes sure material exists first
 import { qa } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
+import { runSteps } from '../../shared/steps.ts';
 import { registerRandomColor } from '../../shared/voxel.ts';
 import * as images from '../../shared/images.ts';
 
@@ -30,9 +30,7 @@ export default aframeExample(import.meta.url, {
       stage.caption(els.map((e) => e.getAttribute('material').color).join('  '));
     };
     reroll();
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1500, reroll);
-    } else if (stage.bar) button(stage.bar, 'Re-attach random-color', reroll);
+    if (stage.preview) sway(stage);
+    runSteps(stage, [['Re-attach random-color', reroll]], { ms: 1500 });
   },
 });
