@@ -31,8 +31,9 @@ SwiftShader**).
   drives it. Show a live value with `showStatus` and a history with `createLog` (`shared/log.ts`); drive
   a list of labelled steps with `runSteps` and a list of values with `cycleValues` (`shared/steps.ts`: card
   timer, full-view buttons or select; `test/aframe-step-examples.test.ts` checks a card does what its
-  controls do) and a card's mouse with `tour` (`shared/ghost.ts`, stops listed in `test/aframe-ghost.test.ts`); look
-  entities up with `q`/`qa` and read an attribute's raw text with `attributeText` (`shared/dom.ts`,
+  controls do) and a card's mouse with `tour` (`shared/ghost.ts`, stops listed in
+  `test/aframe-ghost.test.ts`) and its keys with `holdKey` (`shared/card.ts`); look entities up with
+  `q`/`qa` and read an attribute's raw text with `attributeText` (`shared/dom.ts`,
   `test/aframe-lookups.test.ts`), not `stage.scene.querySelector` or `Element.prototype.getAttribute`.
   The iframe's CDN root is a pretend host serving fonts made in code (`fonts.ts`); any other
   remote URL throws (`test/aframe-offline.test.ts`, `test/aframe-fonts.test.ts`).

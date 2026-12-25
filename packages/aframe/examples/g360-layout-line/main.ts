@@ -35,7 +35,7 @@ export default aframeExample(import.meta.url, {
     stage.caption('<a-entity id="links" layout="type: line; margin: 1.5" position="-1.5 1.6 -4">');
     if (stage.preview) {
       sway(stage);
-      stage.every(1600, (i) => links.setAttribute('layout', 'margin', i % 2 ? 1.5 : 2.3));
+      stage.every(1600, (i) => links.setAttribute('layout', 'margin', i % 2 ? 2.3 : 1.5));
     } else if (stage.bar) {
       slider(stage.bar, 'margin', [1, 3, 0.1], 1.5, (v) => links.setAttribute('layout', 'margin', v));
     }

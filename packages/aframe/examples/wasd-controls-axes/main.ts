@@ -1,5 +1,5 @@
 // wsAxis / adAxis choose which axes the keys move; wsInverted / adInverted flip them
-import { sway } from '../../shared/card.ts';
+import { holdKey, sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
 import { select, toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
@@ -16,26 +16,16 @@ export default aframeExample(import.meta.url, {
     stage.every(150, () => stage.caption(`box position ${fmt(mover.object3D.position)}`));
     if (stage.preview) {
       sway(stage, { yaw: 12 });
-      const key = (type: string, code: string): void => void window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
       // Up, away, down, back. The box's position ends each leg, so it stays above the ground and in view
       // at any frame rate. It coasts about a metre past each bound.
       const { position } = mover.object3D;
-      const legs = [
-        { code: 'KeyS', done: () => position.y > 2.6 },
-        { code: 'KeyD', done: () => position.z < -5.4 },
-        { code: 'KeyW', done: () => position.y < 2.4 },
-        { code: 'KeyA', done: () => position.z > -5 },
-      ];
-      let leg = 0;
-      key('keydown', legs[leg]!.code);
-      stage.every(50, () => {
-        if (legs[leg]!.done()) {
-          key('keyup', legs[leg]!.code);
-          leg = (leg + 1) % legs.length;
-        }
-        // Repeated, as a held key repeats: the component forgets its keys when the page is hidden.
-        key('keydown', legs[leg]!.code);
-      });
+      const legs = {
+        KeyS: { done: () => position.y > 2.6, next: 'KeyD' },
+        KeyD: { done: () => position.z < -5.4, next: 'KeyW' },
+        KeyW: { done: () => position.y < 2.4, next: 'KeyA' },
+        KeyA: { done: () => position.z > -5, next: 'KeyS' },
+      } as const;
+      holdKey<keyof typeof legs>(stage, 'KeyS', (held) => (legs[held].done() ? legs[held].next : held), { ms: 50 });
       return;
     }
     const axes = ['x', 'y', 'z'] as const;

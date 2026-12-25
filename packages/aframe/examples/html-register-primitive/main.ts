@@ -54,7 +54,8 @@ export default aframeExample(import.meta.url, {
     stage.caption('AFRAME.registerPrimitive("a-pyramid", {defaultComponents, mappings})');
     if (stage.preview) {
       sway(stage);
-      stage.every(1500, (i) => setSides(3 + (i % 5)));
+      // From 5: the pyramid starts with 4 sides.
+      stage.every(1500, (i) => setSides(3 + ((i + 1) % 5)));
     } else if (stage.bar) {
       slider(stage.bar, 'sides (mapped to geometry.segmentsRadial)', [3, 10, 1], 4, setSides);
     }

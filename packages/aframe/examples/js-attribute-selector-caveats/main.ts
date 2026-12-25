@@ -35,7 +35,7 @@ export default aframeExample(import.meta.url, {
     };
     if (stage.preview) {
       sway(stage);
-      stage.every(1500, (i) => recolor(['blue', 'red', 'green'][i % 3]!));
+      stage.every(1500, (i) => recolor(['red', 'blue', 'green'][i % 3]!));
     } else if (stage.bar) {
       button(stage.bar, "setAttribute('material', 'color', random)", () => recolor('#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')));
     }

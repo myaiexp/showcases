@@ -31,8 +31,8 @@ export default aframeExample(import.meta.url, {
     if (stage.preview) {
       // An animation with startEvents does not autoplay, so a card sends the events itself.
       const script = ['go', 'freeze', 'thaw', 'freeze', 'thaw'];
-      stage.every(1400, (i) => send(script[(i - 1) % script.length]!));
-      send('go');
+      send(script[0]!);
+      stage.every(1400, (i) => send(script[i % script.length]!));
     }
   },
 });

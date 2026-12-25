@@ -28,3 +28,20 @@ export function sway(stage: Stage, opts: { yaw?: number; pitch?: number; seconds
   raf = requestAnimationFrame(step);
   stage.onDispose(() => cancelAnimationFrame(raf));
 }
+
+/**
+ * A pretend keyboard: holds `first` down, then every `ms` asks `pick` which key to hold next, given the
+ * one that is down. Let the entity's position decide, so it stays in view at any frame rate.
+ */
+export function holdKey<Code extends string>(stage: Stage, first: Code, pick: (held: Code) => Code, { ms }: { ms: number }): void {
+  const send = (type: 'keydown' | 'keyup', code: Code): void => void window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+  let held = first;
+  send('keydown', held);
+  stage.every(ms, () => {
+    const next = pick(held);
+    if (next !== held) send('keyup', held);
+    held = next;
+    // Repeated, as a held key repeats: wasd-controls forgets its keys on blur and when the page is hidden.
+    send('keydown', held);
+  });
+}

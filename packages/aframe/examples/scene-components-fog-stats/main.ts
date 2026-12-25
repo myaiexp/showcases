@@ -18,7 +18,7 @@ export default aframeExample(import.meta.url, {
     const near = (v: number): void => s.setAttribute('fog', { near: v });
     if (stage.preview) {
       sway(stage);
-      stage.every(1200, (i) => near(i % 2 ? 2 : 8));
+      stage.every(1200, (i) => near(i % 2 ? 8 : 2));
       stage.caption('<a-scene fog>');
     } else if (stage.bar) {
       const out = stage.readout();

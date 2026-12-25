@@ -59,10 +59,10 @@ describe('cards whose board reports the entity they change', () => {
     expect(shown.board).not.toContain('material.');
     tick();
     await settled();
-    expect(shown.board).toContain('segmentsRadial 4');
+    expect(shown.board).toContain('segmentsRadial 5');
     tick();
     await settled();
-    expect(shown.board).toContain('segmentsRadial 5');
+    expect(shown.board).toContain('segmentsRadial 6');
   });
 
   it('html-primitive-under-the-hood shows the colour the primitive now has', async () => {

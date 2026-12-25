@@ -27,7 +27,8 @@ Found while building this gallery. Read before building an example; add to it.
   gliding round a list of spots and clicking those not marked `'hover'`), `runSteps(stage, steps, { ms })` for a list of labelled
   steps, one included (`steps.ts`, which also builds the full view's buttons), `cycleValues(stage, label, values, apply, { ms })`
   for a list of values (same file, a select in the full view; show `values[0]` yourself, the card goes on from the
-  second), or `stage.every(ms, fn)`, whose `i` counts from 1.
+  second), `holdKey(stage, first, pick, { ms })` (a pretend keyboard, for `wasd-controls`), or `stage.every(ms, fn)`,
+  whose `i` counts from 1: with the starting state first in the list, `list[i % list.length]` changes on the first beat.
 - **look-controls owns the camera's rotation**: it rewrites `object3D.rotation` every tick from its own
   yaw/pitch objects, so a `rotation` attribute on a camera with look-controls is ignored. Turn a card's
   camera with `sway`, or give the camera `look-controls="enabled: false"` (or none) and set its rotation.
@@ -98,9 +99,9 @@ Found while building this gallery. Read before building an example; add to it.
   `rebuildSound(el, { poolSize: 3 })` (`shared/audio.ts`).
 - **A cursor emits each event twice**, on its own element and on the entity hit, and both bubble: with
   `cursor` on `<a-scene>`, a scene listener hears both. Skip one with `if (evt.target === scene) return`.
-- **A card that spawns entities needs a limit** (`spawnLimit` in `voxel.ts`), and one that sends key events must
-  release the key it pressed; let the position pick the key so the mover stays in view, and send `keydown` again
-  on every beat, because `wasd-controls` forgets its keys on blur and when the page is hidden.
+- **A card that spawns entities needs a limit** (`spawnLimit` in `voxel.ts`), and one that needs keys
+  uses `holdKey` (`card.ts`), which releases the old key and repeats `keydown`: let the entity's position pick the
+  key, so it stays in view.
 - **`pool` hands back paused entities**: call `el.play()` before their animations run.
 - **An `<img>` with no src in `<a-assets>` does not delay loading**; an `<audio>` or `<video>` with
   `autoplay` or `preload="auto"` and no source holds the scene until the assets `timeout` (3 s by default), which
