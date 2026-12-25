@@ -2,9 +2,9 @@
 // Tests the A-Frame gallery's card drivers: a card's timer and the full view's controls over one list
 import { describe, expect, it } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
-import { cycleValues, runSteps, type Step } from '../packages/aframe/shared/steps.ts';
+import { cycleValues, flip, runSteps, type Step } from '../packages/aframe/shared/steps.ts';
 
-/** A stage with only what runSteps and cycleValues use. every() counts from 1, as the host's does. */
+/** A stage with only what the drivers use. every() counts from 1, as the host's does. */
 function fakeStage(preview: boolean) {
   const timers: { ms: number; tick: () => void }[] = [];
   const bar = preview ? null : document.createElement('div');
@@ -98,5 +98,31 @@ describe('cycleValues', () => {
     select.selectedIndex = 2;
     select.dispatchEvent(new Event('change'));
     expect(shown).toEqual(['c']);
+  });
+});
+
+describe.each([false, true])('flip from %s', (initial) => {
+  it('changes the state on a card\'s first beat, since the initial one is already up, and changes it back on the next', () => {
+    const { stage, timers } = fakeStage(true);
+    const shown: boolean[] = [];
+    flip(stage, 'on', initial, (v) => shown.push(v), { ms: 1800 });
+    expect(timers.map((t) => t.ms)).toEqual([1800]);
+    expect(shown).toEqual([]);
+    for (let n = 0; n < 3; n++) timers[0]!.tick();
+    expect(shown).toEqual([!initial, initial, !initial]);
+  });
+
+  it('has a checkbox in the full view, in the initial state, and no timer', () => {
+    const { stage, timers } = fakeStage(false);
+    const shown: boolean[] = [];
+    flip(stage, 'on', initial, (v) => shown.push(v), { ms: 1800 });
+    expect(timers).toEqual([]);
+    document.body.replaceChildren(stage.bar!); // a checkbox reports a click only while it is in the document
+    const box = stage.bar!.querySelector('input')!;
+    expect(box.checked).toBe(initial);
+    expect(shown).toEqual([]);
+    box.click();
+    box.click();
+    expect(shown).toEqual([!initial, initial]);
   });
 });

@@ -1,6 +1,6 @@
 // sortTransparentObjects draws transparent things far to near instead of in DOM order
-import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { flip } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -19,7 +19,6 @@ export default aframeExample(import.meta.url, {
       show();
     };
     show();
-    if (stage.bar) toggle(stage.bar, 'sortTransparentObjects', false, setSort);
-    if (stage.preview) stage.every(2200, (i) => setSort(i % 2 === 1));
+    flip(stage, 'sortTransparentObjects', false, setSort, { ms: 2200 });
   },
 });

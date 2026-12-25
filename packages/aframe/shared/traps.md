@@ -27,8 +27,10 @@ Found while building this gallery. Read before building an example; add to it.
   gliding round a list of spots and clicking those not marked `'hover'`), `runSteps(stage, steps, { ms })` for a list of labelled
   steps, one included (`steps.ts`, which also builds the full view's buttons), `cycleValues(stage, label, values, apply, { ms })`
   for a list of values (same file, a select in the full view; show `values[0]` yourself, the card goes on from the
-  second), `holdKey(stage, first, pick, { ms })` (a pretend keyboard, for `wasd-controls`), or `stage.every(ms, fn)`,
-  whose `i` counts from 1: with the starting state first in the list, `list[i % list.length]` changes on the first beat.
+  second), `flip(stage, label, initial, apply, { ms })` for one thing switched on and off (same file, a checkbox in
+  the full view; show `initial` yourself, the card's first beat shows the opposite), `holdKey(stage, first, pick, { ms })`
+  (a pretend keyboard, for `wasd-controls`), or `stage.every(ms, fn)`, whose `i` counts from 1: with the starting state
+  first in the list, `list[i % list.length]` changes on the first beat.
 - **look-controls owns the camera's rotation**: it rewrites `object3D.rotation` every tick from its own
   yaw/pitch objects, so a `rotation` attribute on a camera with look-controls is ignored. Turn a card's
   camera with `sway`, or give the camera `look-controls="enabled: false"` (or none) and set its rotation.
@@ -88,6 +90,11 @@ Found while building this gallery. Read before building an example; add to it.
 
 - **`AFRAME.ANIME` is anime v3**: only the easings in `animation.md`'s table exist; an unknown name
   (`easeOutBounce`) throws `A.easing is not a function` every frame.
+- **An animation without `from` starts at the current value every time it starts**: on each `startEvents` event and
+  on each change of its data (a slider on `to` or `dur`). A second run to the same `to` stands still, and a loop's
+  range shrinks. Set `from` on any animation that runs more than once, unless it should carry on from where the
+  entity is, as a hover's return does. `test/aframe-start-events.test.ts` checks the events,
+  `test/aframe-animation-updates.test.ts` the data changes.
 - **`sphericalEnvMap` is deprecated in 1.8.0**: it warns and acts as an equirectangular `envMap`.
 - **The ambient-occlusion map reads the first UV set** with three 0.184; the docs' second-UV advice is stale.
 - **`wasd-controls` ignores keys unless `document.activeElement === document.body`**: click the view first.

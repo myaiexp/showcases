@@ -1,9 +1,10 @@
 // The raw DOM attribute versus component data, with and without the debug component
 import { attributeText, q } from '../../shared/dom.ts';
-import { button, toggle } from '../../shared/controls.ts';
+import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { fmt } from '../../shared/format.ts';
 import { showStatus } from '../../shared/log.ts';
+import { flip } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -18,12 +19,11 @@ export default aframeExample(import.meta.url, {
       const text = `debug on: ${stage.scene.hasAttribute('debug')}\nDOM attribute  position="${raw}"\ncomponent data  ${fmt(el.object3D.position)}`;
       showStatus(stage, text, `DOM position="${raw}"`);
     });
-    if (stage.bar) {
-      toggle(stage.bar, 'debug', false, (v) => (v ? stage.scene.setAttribute('debug', '') : stage.scene.removeAttribute('debug')));
-      button(stage.bar, 'el.flushToDOM()', () => el.flushToDOM());
-    }
-    if (stage.preview) {
-      stage.every(2600, (i) => (i % 2 ? stage.scene.setAttribute('debug', '') : stage.scene.removeAttribute('debug')));
-    }
+    const setDebug = (on: boolean): void => {
+      if (on) stage.scene.setAttribute('debug', '');
+      else stage.scene.removeAttribute('debug');
+    };
+    flip(stage, 'debug', false, setDebug, { ms: 2600 });
+    if (stage.bar) button(stage.bar, 'el.flushToDOM()', () => el.flushToDOM());
   },
 });

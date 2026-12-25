@@ -29,9 +29,9 @@ SwiftShader**).
   Custom elements, registries and leaked window listeners are page-wide, so each example runs in its own
   iframe that re-imports its module; `setup(AFRAME)` registers, `scene` is the docs' markup, `run(stage)`
   drives it. Show a live value with `showStatus` and a history with `createLog` (`shared/log.ts`); drive
-  a list of labelled steps with `runSteps` and a list of values with `cycleValues` (`shared/steps.ts`: card
-  timer, full-view buttons or select; `test/aframe-step-examples.test.ts` checks a card does what its
-  controls do) and a card's mouse with `tour` (`shared/ghost.ts`, stops listed in
+  a list of labelled steps with `runSteps`, a list of values with `cycleValues` and an on/off state with `flip`
+  (`shared/steps.ts`: card timer, full-view buttons, select or checkbox; `test/aframe-step-examples.test.ts`
+  checks a card does what its controls do), a card's mouse with `tour` (`shared/ghost.ts`, stops listed in
   `test/aframe-ghost.test.ts`) and its keys with `holdKey` (`shared/card.ts`); look entities up with
   `q`/`qa` and read an attribute's raw text with `attributeText` (`shared/dom.ts`,
   `test/aframe-lookups.test.ts`), not `stage.scene.querySelector` or `Element.prototype.getAttribute`.
@@ -44,6 +44,7 @@ SwiftShader**).
   `test/aframe-boards.test.ts` checks that a text board follows the entity it reports.
   An animation with `startEvents` that ends where its event finds it needs a `from`, or it moves only once:
   `test/aframe-start-events.test.ts` fires each one twice and lists the examples that have one.
+  So does a loop whose data changes while it runs (`test/aframe-animation-updates.test.ts`).
   Test a component or a key-driven card on the real A-Frame with `entityScene` (`test/aframe-entities.ts`: entities
   under happy-dom, no renderer), as `test/aframe-components.test.ts` and `test/aframe-wasd-axes.test.ts` do.
   Call component, `utils` and `this` members directly (`el.components.sound!.playSound()`), or declare the

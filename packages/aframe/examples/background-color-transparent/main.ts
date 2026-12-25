@@ -1,6 +1,7 @@
 // background="color: …" and background="transparent: true"
-import { color, toggle } from '../../shared/controls.ts';
+import { color } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { flip } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   setup() {
@@ -28,8 +29,7 @@ export default aframeExample(import.meta.url, {
         stage.scene.setAttribute('background', 'color', hex);
         show();
       });
-      toggle(stage.bar, 'transparent', false, setTransparent);
     }
-    if (stage.preview) stage.every(1800, (i) => setTransparent(i % 2 === 1));
+    flip(stage, 'transparent', false, setTransparent, { ms: 1800 });
   },
 });

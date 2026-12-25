@@ -11,14 +11,14 @@ export default aframeExample(import.meta.url, {
     <a-scene>
       <a-assets><img id="boxTexture" src="${images.bricks()}"></a-assets>
       <a-box id="box" src="#boxTexture" position="0 2 -5" rotation="0 45 45" scale="2 2 2"
-             animation="property: object3D.position.y; to: 2.2; dir: alternate; dur: 2000; loop: true"></a-box>
+             animation="property: object3D.position.y; from: 2; to: 2.2; dir: alternate; dur: 2000; loop: true"></a-box>
       <a-plane rotation="-90 0 0" width="30" height="30" color="#445566"></a-plane>
       <a-sky color="#222"></a-sky>
     </a-scene>`,
 
   run(stage) {
     const box = q(stage, '#box');
-    stage.caption('animation="property: object3D.position.y; to: 2.2; dir: alternate; dur: 2000; loop: true"');
+    stage.caption('animation="property: object3D.position.y; from: 2; to: 2.2; dir: alternate; dur: 2000; loop: true"');
     if (stage.preview) sway(stage);
     else if (stage.bar) {
       slider(stage.bar, 'to (y)', [2, 4, 0.1], 2.2, (v) => box.setAttribute('animation', 'to', v));

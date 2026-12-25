@@ -1,5 +1,5 @@
-// Drives an example from one list: a card walks its steps or values on a timer, the full view gets buttons or a select
-import { button, select } from './controls.ts';
+// Drives an example from one description: a card walks its steps, values or on/off state on a timer, the full view gets controls
+import { button, select, toggle } from './controls.ts';
 import type { Stage } from './frame.ts';
 
 /** What the step is called, what it does, and a shorter name for its button when the label is long. */
@@ -47,4 +47,13 @@ export function cycleValues<T extends string>(
 ): void {
   if (stage.preview) stage.every(ms, (i) => apply(values[i % values.length]!));
   else if (stage.bar) select(stage.bar, label, values, values[0]!, apply);
+}
+
+/**
+ * Switches one thing on and off: a card flips it every `ms`, the full view gets a checkbox. The example
+ * shows `initial` itself (in its markup or by calling `apply`), so a card's first beat shows the opposite.
+ */
+export function flip(stage: Stage, label: string, initial: boolean, apply: (on: boolean) => void, { ms }: { ms: number }): void {
+  if (stage.preview) stage.every(ms, (i) => apply(i % 2 === 1 ? !initial : initial));
+  else if (stage.bar) toggle(stage.bar, label, initial, apply);
 }

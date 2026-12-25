@@ -4,6 +4,7 @@ import { aframeExample } from '../../shared/frame.ts';
 import { toggle } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { flip } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -29,12 +30,8 @@ export default aframeExample(import.meta.url, {
       (['#p3', '#p2', '#p1'] as const).forEach((id, i) => (q(stage, id).getObject3D('mesh')!.renderOrder = on ? i : 0));
       log.show(`renderer sortTransparentObjects: ${scene.getAttribute('renderer').sortTransparentObjects}\nrenderOrder ${on ? 'set: 0 far, 1 middle, 2 near' : 'all 0'}`);
     };
-    if (stage.preview) {
-      sway(stage, { yaw: 20 });
-      stage.every(2000, (i) => set(i % 2 === 1));
-    } else if (stage.bar) {
-      toggle(stage.bar, 'sortTransparentObjects', false, set);
-      toggle(stage.bar, 'renderOrder far to near', false, order);
-    }
+    if (stage.preview) sway(stage, { yaw: 20 });
+    flip(stage, 'sortTransparentObjects', false, set, { ms: 2000 });
+    if (stage.bar) toggle(stage.bar, 'renderOrder far to near', false, order);
   },
 });

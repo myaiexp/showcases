@@ -1,7 +1,7 @@
 // Default lights are replaced as soon as you add a-light entities of your own
 import { aframeExample } from '../../shared/frame.ts';
-import { toggle } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
+import { flip } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
 export default aframeExample(import.meta.url, {
@@ -29,11 +29,7 @@ export default aframeExample(import.meta.url, {
       stage.caption(on ? '<a-light type="ambient" color="#445451"> and <a-light type="point" intensity="2" position="2 4 4">' : 'no lights in the markup: A-Frame adds an ambient and a directional light');
     };
     set(false);
-    if (stage.preview) {
-      sway(stage);
-      stage.every(2200, (i) => set(i % 2 === 1));
-    } else if (stage.bar) {
-      toggle(stage.bar, 'own lights (ambient + point)', false, set);
-    }
+    if (stage.preview) sway(stage);
+    flip(stage, 'own lights (ambient + point)', false, set, { ms: 2200 });
   },
 });
