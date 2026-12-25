@@ -1,13 +1,16 @@
 # Dependency advisories
 
-`pnpm check:advisories` compares the locked production dependencies with published
-advisories and fails on a high or critical one that nobody has triaged. The
-`advisories` workflow runs it every Monday, apart from the deploy.
+`pnpm check:advisories` compares every locked dependency with published advisories and
+fails on a high or critical one that nobody has triaged. That includes the dev
+dependencies: Vite builds the published site and `pnpm dev` runs it as a server. The
+`advisories` workflow runs the check every Monday, apart from the deploy.
 
 ## When it fails
 
 1. Find which package brings the dependency in (the `Paths` row), and whether the
-   vulnerable code reaches the browser with input the gallery does not write itself.
+   vulnerable code reaches the browser with input the gallery does not write itself. For
+   a build or test tool, ask instead whether it can change the built site, or be reached
+   through the dev server (localhost only by default) or a CI run.
 2. If a fixed version is in range, take it. `pnpm update` moves unrelated packages too,
    so check the lockfile diff.
 3. If it can't be fixed and can't be exploited here, add its GHSA id to

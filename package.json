@@ -16,7 +16,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run src/ scripts/ --coverage",
     "check:types": "tsc --noEmit",
-    "check:advisories": "pnpm audit --prod --audit-level high",
+    "check:advisories": "pnpm audit --audit-level high",
     "check": "node scripts/check.ts --all",
     "check:pkg": "node scripts/check.ts",
     "vendor-docs": "node scripts/vendor-docs.ts",
