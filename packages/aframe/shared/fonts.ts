@@ -1,6 +1,6 @@
 // Offline stand-ins for A-Frame's nine CDN text fonts, as blob: URLs.
 import { once } from '@/once.ts';
-import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { INTER as INTER_FACE, loadFaces } from '@/assets/fonts.ts';
 import { buildAtlas, type FaceSpec } from './atlas.ts';
 import { bmfontJson, bmfontText } from './sdf.ts';
 
@@ -41,8 +41,7 @@ const FILES: FontFile[] = [
 const ROBOTO_Y_HACK = 30;
 
 async function build(): Promise<ReadonlyMap<string, string>> {
-  const face = new FontFace(INTER, `url(${inter})`, { weight: '100 900' });
-  document.fonts.add(await face.load());
+  await loadFaces({ [INTER]: [INTER_FACE] });
   const atlases = new Map(await Promise.all(Object.entries(FACES).map(async ([key, f]) =>
     [key, await buildAtlas(f, FILES.some((file) => file.msdf && file.face === key))] as const)));
 

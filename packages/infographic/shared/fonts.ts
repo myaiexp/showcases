@@ -6,38 +6,17 @@
 // document.fonts from a bundled Latin font that plays the same role:
 //   Alibaba PuHuiTi, Source Han Sans → Inter (sans) · Source Han Serif → Lora (serif)
 //   LXGW WenKai → Kalam (brush) · 851tegakizatsu, the hand-drawn theme's font → Caveat
+import { CAVEAT, type Face, INTER, KALAM, loadFaces, LORA } from '@/assets/fonts.ts';
 import { once } from '@/once.ts';
 import { registerFont } from '@antv/infographic';
-import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import lora400 from '@fontsource/lora/files/lora-latin-400-normal.woff2?url';
-import lora700 from '@fontsource/lora/files/lora-latin-700-normal.woff2?url';
-import kalam400 from '@fontsource/kalam/files/kalam-latin-400-normal.woff2?url';
-import kalam700 from '@fontsource/kalam/files/kalam-latin-700-normal.woff2?url';
-import caveat400 from '@fontsource/caveat/files/caveat-latin-400-normal.woff2?url';
-import caveat700 from '@fontsource/caveat/files/caveat-latin-700-normal.woff2?url';
-
-interface Face {
-  url: string;
-  /** CSS font-weight descriptor: '400', '700' or a range for a variable font. */
-  weight: string;
-}
 
 /** Bundled faces for each family name, keyed by the name an SVG asks for. */
 const STAND_INS: Record<string, Face[]> = {
-  'Alibaba PuHuiTi': [{ url: inter, weight: '100 900' }],
-  'Source Han Sans': [{ url: inter, weight: '100 900' }],
-  'Source Han Serif': [
-    { url: lora400, weight: '400' },
-    { url: lora700, weight: '700' },
-  ],
-  'LXGW WenKai': [
-    { url: kalam400, weight: '400' },
-    { url: kalam700, weight: '700' },
-  ],
-  '851tegakizatsu': [
-    { url: caveat400, weight: '400' },
-    { url: caveat700, weight: '700' },
-  ],
+  'Alibaba PuHuiTi': [INTER],
+  'Source Han Sans': [INTER],
+  'Source Han Serif': [LORA.regular, LORA.bold],
+  'LXGW WenKai': [KALAM.regular, KALAM.bold],
+  '851tegakizatsu': [CAVEAT.regular, CAVEAT.bold],
 };
 
 /** Families the gallery can draw with, for font pickers. */
@@ -69,16 +48,8 @@ export const FACES = {
 
 /** Swaps the CDN fonts for the stand-ins once per page and waits until they can measure text. */
 export const installLocalFonts = once(async () => {
-  const loads: Promise<FontFace>[] = [];
-  for (const [family, faces] of Object.entries(STAND_INS)) {
-    // Same family name, no URLs: getFontURLs() finds nothing, so no <link> is added.
-    registerFont({ fontFamily: family, name: family, baseUrl: '', fontWeight: {} });
-    for (const f of faces) {
-      const face = new FontFace(family, `url('${absolute(f.url)}') format('woff2')`, { weight: f.weight });
-      document.fonts.add(face);
-      loads.push(face.load());
-    }
-  }
+  // Same family name, no URLs: getFontURLs() finds nothing, so no <link> is added.
+  for (const family of LOCAL_FONTS) registerFont({ fontFamily: family, name: family, baseUrl: '', fontWeight: {} });
   // Text is measured once, at render: a font still loading would be measured as the fallback.
-  await Promise.all(loads);
+  await loadFaces(STAND_INS);
 });
