@@ -1,12 +1,41 @@
-// Papercut snowflake, headless: cuts then unfold and refold must finish, with the wedge back and visible
+// Papercut snowflake, headless: every planned cut works, and unfold and refold finish with the wedge back and visible
 import paper from 'paper';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { createFlake } from '../packages/paper-js/examples/papercut-snowflake/flake.ts';
 import { computeLayout } from '../packages/paper-js/examples/papercut-snowflake/layout.ts';
 import { plan } from '../packages/paper-js/examples/papercut-snowflake/script.ts';
 import { createWedge } from '../packages/paper-js/examples/papercut-snowflake/wedge.ts';
+import { seeded } from '../src/random.ts';
+
+afterEach(() => void vi.restoreAllMocks());
+
+/** A planned cut as the lasso hands it to the wedge (cutting.ts). */
+function lasso(pts: readonly (readonly [number, number])[]): paper.Path {
+  const shape = new paper.Path({ segments: pts.map(([x, y]) => new paper.Point(x, y)), insert: false });
+  shape.simplify(2.5);
+  shape.closed = true;
+  return shape;
+}
+
+const areaOf = (item: paper.PathItem): number => Math.abs((item as paper.Path).area);
+
+it('makes every cut of a plan, whatever the draw', () => {
+  new paper.PaperScope().setup(new paper.Size(560, 320));
+  const wedge = createWedge(new paper.Group(), '#ffffff', () => undefined, true, 'arc');
+  const refused: string[] = [];
+  for (let seed = 1; seed <= 1000; seed++) {
+    vi.spyOn(Math, 'random').mockImplementation(seeded(seed));
+    wedge.reset('arc');
+    plan().forEach((pts, i) => {
+      const before = areaOf(wedge.item);
+      if (!wedge.cut(lasso(pts)) || areaOf(wedge.item) >= before) refused.push(`seed ${seed}, cut ${i}`);
+    });
+  }
+  expect(refused).toEqual([]);
+});
 
 it('unfolds and refolds after cuts, loop after loop', () => {
+  vi.spyOn(Math, 'random').mockImplementation(seeded(1));
   const scope = new paper.PaperScope();
   scope.setup(new paper.Size(560, 320));
   let now = 0;
@@ -33,10 +62,7 @@ it('unfolds and refolds after cuts, loop after loop', () => {
   for (let loop = 0; loop < 3; loop++) {
     wedge.reset('arc');
     for (const pts of plan()) {
-      const shape = new paper.Path({ segments: pts.map(([x, y]) => new paper.Point(x, y)), insert: false });
-      shape.simplify(2.5);
-      shape.closed = true;
-      expect(wedge.cut(shape)).toBe(true);
+      expect(wedge.cut(lasso(pts))).toBe(true);
     }
     flake.unfold();
     run(2600);

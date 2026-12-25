@@ -1,9 +1,6 @@
 // Records /dev/cards.html results for packages into a JSON snapshot, through caxi
 //
-// Usage: pnpm cards:snapshot <out.json> <pkg>... [--base <url>] [--limit N] [--offset N]
-//                            [--keep N] [--settle MS] [--slugs a,b] [--card-timeout S]
-// Needs `pnpm dev` running (--base, default http://localhost:5173/) and caxi on PATH.
-// Compare two snapshots with `pnpm cards:compare before.json after.json`.
+// Usage: pnpm cards:snapshot --help (cards-args.ts)
 //
 // Each run drives its own named caxi browser, so two snapshots never share a page, and stops
 // it at the end to free the box-wide Chrome slot. That browser renders WebGL in software;
@@ -11,49 +8,18 @@
 // with `done: false` until the last one lands, so a stalled run leaves what it had.
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-import { parseArgs } from 'node:util';
 import { onPath } from '../check/run.ts';
+import { argsOrExit, SNAPSHOT_USAGE, snapshotArgs } from './cards-args.ts';
 import { browserEnv, noWebglMessage, WEBGL_PROBE } from './cards-browser.ts';
 import type { CardRecord, PackageRecord, Snapshot } from './cards-diff.ts';
 
-const { values: opts, positionals } = parseArgs({
-  allowPositionals: true,
-  options: {
-    base: { type: 'string', default: 'http://localhost:5173/' },
-    limit: { type: 'string', default: '16' },
-    offset: { type: 'string', default: '0' },
-    // keep=4 holds most galleries well under caxi's memory cap; cesium and zephyr3d need 1.
-    keep: { type: 'string', default: '4' },
-    settle: { type: 'string', default: '600' },
-    slugs: { type: 'string' },
-    'card-timeout': { type: 'string', default: '90' },
-  },
-});
+const { out, pkgs, base, query, cardTimeoutMs } = argsOrExit('cards-snapshot', SNAPSHOT_USAGE, snapshotArgs);
 
 const fail = (msg: string): never => {
   console.error(`cards-snapshot: ${msg}`);
   process.exit(2);
 };
-const int = (name: string, raw: string, min: number): number => {
-  const n = Number(raw);
-  if (!Number.isInteger(n) || n < min) fail(`--${name} must be an integer >= ${min}, got "${raw}"`);
-  return n;
-};
-
-const [out, ...pkgs] = positionals;
-if (!out || pkgs.length === 0) {
-  fail('usage: cards-snapshot <out.json> <pkg>... (see the header of scripts/dev/cards-snapshot.ts)');
-}
 if (!onPath('caxi')) fail('caxi is not on PATH');
-const base = opts.base.endsWith('/') ? opts.base : `${opts.base}/`;
-const query: Snapshot['query'] = {
-  limit: int('limit', opts.limit, 1),
-  offset: int('offset', opts.offset, 0),
-  keep: int('keep', opts.keep, 1),
-  settle: int('settle', opts.settle, 0),
-  ...(opts.slugs ? { slugs: opts.slugs.split(',').map((s) => s.trim()).filter(Boolean) } : {}),
-};
-const cardTimeoutMs = int('card-timeout', opts['card-timeout'], 5) * 1000;
 
 const env = browserEnv(process.env, process.pid);
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
@@ -189,7 +155,7 @@ async function main(): Promise<void> {
     done: false,
     packages: {},
   };
-  const save = (): void => writeFileSync(out!, `${JSON.stringify(snapshot, null, 2)}\n`);
+  const save = (): void => writeFileSync(out, `${JSON.stringify(snapshot, null, 2)}\n`);
   const stop = (): void => void caxi('stop');
   process.once('SIGINT', () => {
     stop();

@@ -326,7 +326,8 @@ with the VPS copy as the fallback while aino is down. The work is split:
 - **`pnpm test:coverage`** runs the `src/` and `scripts/` tests with v8 coverage and fails under
   the floor in `vite.config.ts` (`test.coverage.thresholds`). Its table lists untested files too.
   `packages/` is left out: a percentage says nothing about visual examples. CI runs it. Raise
-  the floor when new tests raise the numbers.
+  the floor when new tests raise the numbers. On the VPS fallback run `offload pnpm test:coverage`:
+  there it took 113 s, long enough for a command limit to cut it off (43 s on aino under load).
 - **CI** (`check:types`, `test`, `test:coverage`, `build`) and deploy's type-check gate always check the
   whole repo. A scoped check never replaces them, so anything it misses still fails there.
 

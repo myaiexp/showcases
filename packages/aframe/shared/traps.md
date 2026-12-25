@@ -108,6 +108,10 @@ Found while building this gallery. Read before building an example; add to it.
   `shadow.mapSize`, and three.js sizes `shadow.map` once, so shadows land in the wrong place or are cut off. After
   setting them, call `shadow.dispose()` and set `shadow.map = null` on the light (`el.getObject3D('light').shadow`).
   `test/aframe-shadow-map.test.ts` checks the example that does it.
+- **`shadowCameraVisible` draws the outline in the wrong place** unless the light's entity is at the origin: A-Frame adds
+  three's CameraHelper under the entity, and the helper already has the shadow camera's world matrix, so the entity's
+  position counts twice. Move it: `stage.scene.object3D.add(sun.getObject3D('cameraHelper')!)`. A directional light aims
+  at the world origin until `target` says otherwise, and its shadow frustum with it.
 - **`reflection` frees nothing when removed**: each init makes a new cube target and scene listeners, and disposing the
   target still leaves three's prefiltered copy of it. Switch it with `reflectionSwitch` (`reflection.ts`), which keeps
   one target. `test/aframe-reflection.test.ts` checks it.
