@@ -1,5 +1,6 @@
 // The folded wedge: a 30-degree sector of paper, its cuts, undo history and falling scraps
 import paper from 'paper';
+import { areaOf, split } from '../../shared/split.ts';
 
 /** Length of the wedge in project units; the flake is twice this across. */
 export const RADIUS = 250;
@@ -27,9 +28,6 @@ export interface Wedge {
   toLocal(p: paper.Point): paper.Point;
   toProject(p: paper.Point): paper.Point;
 }
-
-/** Net area of a Path or CompoundPath (both have `area`; PathItem's typings omit it). */
-const area = (item: paper.PathItem): number => Math.abs((item as paper.Path).area);
 
 function sector(color: string, blank: Blank): paper.Path {
   const a = (HALF_ANGLE * Math.PI) / 180;
@@ -104,13 +102,10 @@ export function createWedge(fx: paper.Group, color: string, onChange: () => void
       return history.length > 0;
     },
     cut(shape) {
-      const scrap = item.intersect(shape, { insert: false });
-      const next = item.subtract(shape, { insert: false });
-      if (area(scrap) < MIN_AREA || next.isEmpty() || area(next) < MIN_AREA) {
-        scrap.remove();
-        next.remove();
-        return false;
-      }
+      const parts = split(item, shape);
+      if (!parts) return false;
+      const { inside: scrap, outside: next } = parts;
+      if (areaOf(scrap) < MIN_AREA || areaOf(next) < MIN_AREA) return false;
       history.push(item.exportJSON({ asString: true }));
       if (history.length > MAX_UNDO) history.shift();
       item.remove();
