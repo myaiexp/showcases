@@ -2,6 +2,7 @@
 import { createDraggable, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -83,13 +84,9 @@ const mount: Mount = (el, { preview }) => {
     const panel = document.createElement('div');
     panel.className = 'panel';
     const add = (text: string, fn: () => void, needsActive: boolean): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
+      const b = button(panel, text, fn);
       b.dataset.needsActive = String(needsActive);
-      b.addEventListener('click', fn);
       buttons.push(b);
-      panel.append(b);
     };
     add('refresh()', doRefresh, true);
     add('Replay a 100px drag', replay, true);

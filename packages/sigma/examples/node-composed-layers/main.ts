@@ -6,6 +6,7 @@ import Sigma from 'sigma';
 import { layerFill } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
 import { ICONS, pictogram } from './icons.ts';
+import { checkbox } from '../../shared/controls.ts';
 import './style.css';
 
 const COLORS = ['#e22653', '#277da1', '#2a9d8f', '#f4a261', '#8e5ea2', '#d1495b'];
@@ -91,14 +92,7 @@ const mount: Mount = (el, { preview }) => {
     timer = window.setInterval(next, 1300);
   } else {
     const boxes = (['border', 'image'] as const).map((name) => {
-      const label = document.createElement('label');
-      const box = document.createElement('input');
-      box.type = 'checkbox';
-      box.checked = true;
-      box.addEventListener('change', update);
-      label.append(box, ` ${name} layer`);
-      controls.append(label);
-      return box;
+      return checkbox(controls, `${name} layer`, true, () => update());
     });
     function update(): void {
       const border = boxes[0]?.checked ?? false;

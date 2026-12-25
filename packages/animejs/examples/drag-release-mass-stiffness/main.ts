@@ -2,6 +2,7 @@
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
 import { buildLanes } from '../../shared/drag-lanes.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const SPECS = [
@@ -34,11 +35,8 @@ const mount: Mount = (el, { preview }) => {
     const hint = document.createElement('span');
     hint.className = 'label';
     hint.textContent = 'Lower mass and higher stiffness move faster; high mass and low stiffness are slow and heavy.';
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Flick every square';
-    b.addEventListener('click', flick);
-    panel.append(hint, b);
+    panel.append(hint);
+    button(panel, 'Flick every square', flick);
     el.append(panel);
     flick();
   }

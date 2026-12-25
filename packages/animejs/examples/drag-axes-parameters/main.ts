@@ -2,6 +2,7 @@
 import { createDraggable } from 'animejs';
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const SPECS = [
@@ -54,11 +55,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Replay the same diagonal drag (55px, 70px) on all three';
-    b.addEventListener('click', run);
-    panel.append(b);
+    button(panel, 'Replay the same diagonal drag (55px, 70px) on all three', run);
     el.append(panel, readout);
     show();
   }

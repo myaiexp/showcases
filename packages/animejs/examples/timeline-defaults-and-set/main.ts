@@ -1,6 +1,7 @@
 // timeline defaults shared by all children, plus set() snapping values at chosen times
 import { createTimeline } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -35,18 +36,9 @@ const mount: Mount = (el, { preview }) => {
     .set(d2, { x: '10rem', backgroundColor: '#4da3ff' }, 1400)
     .add(d0, { x: '0rem' }, 1400);
 
-  let btn: HTMLButtonElement | undefined;
-  const onClick = (): void => void tl.restart();
-  if (!preview) {
-    btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Restart';
-    btn.addEventListener('click', onClick);
-    el.append(btn);
-  }
+  if (!preview) button(el, 'Restart', () => void tl.restart());
 
   return () => {
-    btn?.removeEventListener('click', onClick);
     tl.revert();
   };
 };

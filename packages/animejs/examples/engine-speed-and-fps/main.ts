@@ -1,6 +1,7 @@
 // engine.speed and engine.fps sliders acting on every animation in a particle field at once
 import { engine, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import { addParticle, buildField } from '../../shared/particles.ts';
 import './style.css';
 
@@ -17,36 +18,11 @@ const mount: Mount = (el, { preview }) => {
   const saved = { speed: engine.speed, fps: engine.fps };
   const panel = document.createElement('div');
   panel.className = 'panel';
-  const cleanups: (() => void)[] = [];
-  const slider = (name: string, min: number, max: number, step: number, start: number, apply: (v: number) => void): void => {
-    const row = document.createElement('label');
-    row.className = 'field-row';
-    const label = document.createElement('span');
-    label.textContent = name;
-    const input = document.createElement('input');
-    input.type = 'range';
-    input.min = String(min);
-    input.max = String(max);
-    input.step = String(step);
-    input.value = String(start);
-    const value = document.createElement('span');
-    value.className = 'value';
-    value.textContent = String(start);
-    const onInput = (): void => {
-      value.textContent = input.value;
-      apply(+input.value);
-    };
-    input.addEventListener('input', onInput);
-    cleanups.push(() => input.removeEventListener('input', onInput));
-    row.append(label, input, value);
-    panel.append(row);
-  };
-  slider('engine.speed', 0.1, 2, 0.01, 1, (v) => (engine.speed = v));
-  slider('engine.fps', 1, 240, 1, saved.fps, (v) => (engine.fps = v));
+  slider(panel, 'engine.speed', { min: 0.1, max: 2, step: 0.01, value: 1, format: String }, (v) => (engine.speed = v));
+  slider(panel, 'engine.fps', { min: 1, max: 240, step: 1, value: saved.fps, format: String }, (v) => (engine.fps = v));
   el.append(panel);
 
   return () => {
-    cleanups.forEach((fn) => fn());
     engine.speed = saved.speed;
     engine.fps = saved.fps;
     anims.forEach((a) => a.revert());

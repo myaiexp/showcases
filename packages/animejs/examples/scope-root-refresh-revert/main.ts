@@ -2,6 +2,7 @@
 import { animate, createScope, stagger, utils } from 'animejs';
 import type { Scope } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const COUNT = 9;
@@ -80,17 +81,9 @@ const mount: Mount = (el, { preview }) => {
     rows.forEach((r, i) => {
       const controls = document.createElement('div');
       controls.className = 'controls';
-      const make = (text: string, fn: () => void): HTMLButtonElement => {
-        const b = document.createElement('button');
-        b.className = 'btn';
-        b.textContent = text;
-        b.addEventListener('click', fn);
-        controls.append(b);
-        return b;
-      };
-      make(`Refresh scope ${i + 1}`, () => refresh(r));
-      make(`Revert scope ${i + 1}`, () => revert(r));
-      make(`methods.wave() ${i + 1}`, () => {
+      button(controls, `Refresh scope ${i + 1}`, () => refresh(r));
+      button(controls, `Revert scope ${i + 1}`, () => revert(r));
+      button(controls, `methods.wave() ${i + 1}`, () => {
         if (!r.reverted) r.scope.methods.wave?.();
       });
       r.row.parentElement?.append(controls);

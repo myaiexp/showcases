@@ -3,6 +3,7 @@ import Graph from 'graphology';
 import Sigma from 'sigma';
 import { sdfRectangle } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 // Widths over heights, from tall to wide; the long side always spans the node's full size.
@@ -65,15 +66,8 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = '1.4';
-    slider.step = '0.05';
-    slider.value = '1';
-    slider.addEventListener('input', () => apply(Number(slider.value)));
+    slider(controls, 'Stretch', [0, 1.4, 0.05], 1, apply);
     apply(1);
-    controls.append('Stretch ', slider);
     el.append(controls);
   }
 

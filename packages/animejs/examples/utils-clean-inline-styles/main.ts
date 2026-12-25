@@ -1,6 +1,7 @@
 // utils.cleanInlineStyles() as onComplete: animated inline styles vanish, earlier set() styles stay
 import { animate, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -48,13 +49,7 @@ const mount: Mount = (el, { preview }) => {
 
   run();
   const timer = window.setInterval(run, preview ? 3600 : 4200);
-  if (!preview) {
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Replay';
-    b.addEventListener('click', run);
-    el.append(b);
-  }
+  if (!preview) button(el, 'Replay', run);
 
   return () => {
     window.clearInterval(timer);

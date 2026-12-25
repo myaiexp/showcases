@@ -1,6 +1,7 @@
 // Duration-based keyframes with and without a playbackEase applied across all of them
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button, setActive } from '../../shared/controls.ts';
 import './style.css';
 
 const choices = ['inOut(3)', 'inOut', 'in(3)', 'out(3)'];
@@ -50,29 +51,26 @@ const mount: Mount = (el, { preview }) => {
   let a = run(plain.square, plain.bar);
   let b = run(eased.square, eased.bar, choices[0]);
 
-  const cleanups: (() => void)[] = [];
   if (!preview) {
     const picker = document.createElement('div');
     picker.className = 'picker';
-    for (const choice of choices) {
-      const btn = document.createElement('button');
-      btn.className = choice === choices[0] ? 'btn btn-primary' : 'btn';
-      btn.textContent = choice;
-      const onClick = (): void => {
-        b.revert();
-        b = run(eased.square, eased.bar, choice);
-        (eased.lane.firstElementChild as HTMLElement).textContent = `playbackEase: '${choice}'`;
-        picker.querySelectorAll('button').forEach((x) => (x.className = x === btn ? 'btn btn-primary' : 'btn'));
-      };
-      btn.addEventListener('click', onClick);
-      cleanups.push(() => btn.removeEventListener('click', onClick));
-      picker.append(btn);
-    }
+    const buttons: HTMLButtonElement[] = choices.map((choice, i) =>
+      button(
+        picker,
+        choice,
+        () => {
+          b.revert();
+          b = run(eased.square, eased.bar, choice);
+          (eased.lane.firstElementChild as HTMLElement).textContent = `playbackEase: '${choice}'`;
+          setActive(buttons, i);
+        },
+        i === 0,
+      ),
+    );
     el.append(picker);
   }
 
   return () => {
-    cleanups.forEach((fn) => fn());
     a.revert();
     b.revert();
   };

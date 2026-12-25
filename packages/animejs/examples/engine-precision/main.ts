@@ -1,6 +1,7 @@
 // engine.precision slider with a live readout of the rounded transform string on one particle
 import { engine, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import { addParticle, buildField } from '../../shared/particles.ts';
 import './style.css';
 
@@ -32,30 +33,13 @@ const mount: Mount = (el, { preview }) => {
   }
 
   const saved = engine.precision;
-  const panel = document.createElement('label');
-  panel.className = 'panel field-row';
-  const label = document.createElement('span');
-  label.textContent = 'engine.precision';
-  const input = document.createElement('input');
-  input.type = 'range';
-  input.min = '0';
-  input.max = '5';
-  input.step = '1';
-  input.value = String(saved);
-  const value = document.createElement('span');
-  value.className = 'value';
-  value.textContent = input.value;
-  const onInput = (): void => {
-    value.textContent = input.value;
-    engine.precision = +input.value;
-  };
-  input.addEventListener('input', onInput);
-  panel.append(label, input, value);
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  slider(panel, 'engine.precision', { min: 0, max: 5, step: 1, value: saved }, (v) => (engine.precision = v));
   el.append(panel);
 
   return () => {
     window.clearInterval(timer);
-    input.removeEventListener('input', onInput);
     engine.precision = saved;
     anims.forEach((a) => a.revert());
   };

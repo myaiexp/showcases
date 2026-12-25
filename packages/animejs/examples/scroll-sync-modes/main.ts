@@ -1,6 +1,7 @@
 // Scroll sync modes compared: the same animation linked to a scroll container with different `sync` values
 import { animate, onScroll } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
@@ -50,12 +51,7 @@ const mount: Mount = (el, { preview }) => {
     const bar = document.createElement('div');
     bar.className = 'modes';
     MODES.forEach(({ label }, i) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', () => setMode(i));
-      buttons.push(b);
-      bar.append(b);
+      buttons.push(button(bar, label, () => setMode(i)));
     });
     el.prepend(bar);
   }

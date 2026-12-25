@@ -1,6 +1,7 @@
 // engine.timeUnit switches two timers (duration 1 and duration 1000) between seconds and milliseconds
 import { engine, createTimer, utils, type Timer } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -58,33 +59,22 @@ const mount: Mount = (el, { preview }) => {
 
   const buttons = document.createElement('div');
   buttons.className = 'buttons';
-  const msBtn = document.createElement('button');
-  const sBtn = document.createElement('button');
-  msBtn.textContent = "engine.timeUnit = 'ms'";
-  sBtn.textContent = "engine.timeUnit = 's'";
+  const setUnit = (unit: 'ms' | 's'): void => {
+    engine.timeUnit = unit;
+    show();
+  };
+  const msBtn = button(buttons, "engine.timeUnit = 'ms'", () => setUnit('ms'));
+  const sBtn = button(buttons, "engine.timeUnit = 's'", () => setUnit('s'));
   const show = (): void => {
     const inSeconds = engine.timeUnit === 's';
     msBtn.disabled = !inSeconds;
     sBtn.disabled = inSeconds;
-    msBtn.className = 'btn';
-    sBtn.className = 'btn';
     status.textContent = `timeUnit: '${engine.timeUnit}'   defaults.duration: ${engine.defaults.duration}`;
   };
-  const setUnit = (unit: 'ms' | 's') => () => {
-    engine.timeUnit = unit;
-    show();
-  };
-  const toMs = setUnit('ms');
-  const toS = setUnit('s');
-  msBtn.addEventListener('click', toMs);
-  sBtn.addEventListener('click', toS);
-  buttons.append(msBtn, sBtn);
   show();
   el.append(row, buttons, status);
 
   return () => {
-    msBtn.removeEventListener('click', toMs);
-    sBtn.removeEventListener('click', toS);
     timers.forEach((t) => t.revert());
     engine.timeUnit = saved;
   };

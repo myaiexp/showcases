@@ -1,6 +1,7 @@
 // Scroll thresholds: the same linked animation re-declared with each documented enter/leave syntax
 import { animate, onScroll } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
@@ -44,13 +45,9 @@ const mount: Mount = (el, { preview }) => {
     const bar = document.createElement('div');
     bar.className = 'modes';
     PRESETS.forEach(({ label }, i) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label.split(' ')[0] ?? label;
+      const b = button(bar, label.split(' ')[0] ?? label, () => setPreset(i));
       b.title = label;
-      b.addEventListener('click', () => setPreset(i));
       buttons.push(b);
-      bar.append(b);
     });
     el.prepend(bar);
   }

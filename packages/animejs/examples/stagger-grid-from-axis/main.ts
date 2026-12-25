@@ -1,6 +1,7 @@
 // Grid of cells whose wave origin (from) and displacement axis are chosen live
 import { animate, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { select } from '../../shared/controls.ts';
 import './style.css';
 
 type From = number | 'first' | 'center' | 'last' | 'random';
@@ -57,13 +58,7 @@ const mount: Mount = (el, { preview }) => {
     const ui = document.createElement('div');
     ui.className = 'controls';
     const mk = (label: string, opts: string[], onPick: (v: string) => void): void => {
-      const wrap = document.createElement('label');
-      wrap.textContent = label;
-      const sel = document.createElement('select');
-      for (const o of opts) sel.append(new Option(o, o));
-      sel.addEventListener('change', () => onPick(sel.value));
-      wrap.append(sel);
-      ui.append(wrap);
+      select(ui, label, opts.map((o) => ({ value: o, label: o })), opts[0]!, onPick);
     };
     mk('from', ['center', 'first', 'last', 'random'], (v) => {
       from = v as From;

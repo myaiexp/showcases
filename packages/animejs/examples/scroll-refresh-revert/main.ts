@@ -1,6 +1,7 @@
 // Scroll refresh() and revert(): function-based thresholds re-computed on demand, then the observer is switched off
 import { animate, onScroll, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
@@ -72,15 +73,8 @@ const mount: Mount = (el, { preview }) => {
 
   const bar = document.createElement('div');
   bar.className = 'bar';
-  const addButton = (text: string, fn: () => void): void => {
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = text;
-    btn.addEventListener('click', fn);
-    bar.append(btn);
-  };
   if (!preview) {
-    addButton('revert()', () => {
+    button(bar, 'revert()', () => {
       if (!observer) return;
       // Disables the observer, drops its listeners and removes the debug markers.
       observer.revert();
@@ -88,7 +82,7 @@ const mount: Mount = (el, { preview }) => {
       active = false;
       show();
     });
-    addButton('Rebuild', () => {
+    button(bar, 'Rebuild', () => {
       teardown();
       refreshes = 0;
       build();

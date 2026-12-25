@@ -2,6 +2,7 @@
 import { animate, engine } from 'animejs';
 import type { JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 type Mode = 'every frame' | 'every 20th frame' | 'stopped';
@@ -65,23 +66,13 @@ const mount: Mount = (el, { preview }) => {
 
   const panel = document.createElement('div');
   panel.className = 'panel';
-  const cleanups: (() => void)[] = [];
-  const button = (text: string, fn: () => void): void => {
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = text;
-    btn.addEventListener('click', fn);
-    cleanups.push(() => btn.removeEventListener('click', fn));
-    panel.append(btn);
-  };
-  (['every frame', 'every 20th frame', 'stopped'] as Mode[]).forEach((m) => button(m, () => (mode = m)));
-  button('Call engine.update() once', tick);
+  (['every frame', 'every 20th frame', 'stopped'] as Mode[]).forEach((m) => button(panel, m, () => (mode = m)));
+  button(panel, 'Call engine.update() once', tick);
   el.append(readout, panel);
 
   return () => {
     cancelAnimationFrame(raf);
     window.clearInterval(timer);
-    cleanups.forEach((fn) => fn());
     anims.forEach((a) => a.revert());
     // Hand the loop back to the engine for every other example.
     engine.useDefaultMainLoop = true;

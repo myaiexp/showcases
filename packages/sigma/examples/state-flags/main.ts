@@ -2,6 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { checkbox } from '../../shared/controls.ts';
 import './style.css';
 
 // One colour per flag, so each state is recognisable on sight.
@@ -79,12 +80,7 @@ const mount: Mount = (el, { preview }) => {
   readout.className = 'readout';
 
   for (const flag of ['isHighlighted', 'isHidden'] as const) {
-    const label = document.createElement('label');
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.addEventListener('change', () => renderer.setNodeState(selected, { [flag]: box.checked }));
-    label.append(box, ` setNodeState(selected, { ${flag} })`);
-    controls.append(label);
+    checkbox(controls, `setNodeState(selected, { ${flag} })`, false, (checked) => renderer.setNodeState(selected, { [flag]: checked }));
   }
   const select = (node: string): void => {
     renderer.setNodeState(selected, { isSelected: false });

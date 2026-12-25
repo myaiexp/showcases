@@ -1,6 +1,7 @@
 // Two identical motions, one per engine, with a button that hogs the main thread
 import { animate, createTimer, cubicBezier, waapi } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -48,23 +49,22 @@ const mount: Mount = (el, { preview }) => {
   });
 
   if (!preview) {
-    const btn = document.createElement('button');
-    btn.className = 'btn btn-primary';
     let busy = false;
-    const label = (): void => {
-      btn.textContent = busy ? 'Free the CPU' : 'Block the CPU';
-    };
-    label();
-    btn.addEventListener('click', () => {
-      busy = !busy;
-      if (busy) blockCPU.play();
-      else blockCPU.pause();
-      label();
-    });
+    const btn = button(
+      el,
+      'Block the CPU',
+      () => {
+        busy = !busy;
+        if (busy) blockCPU.play();
+        else blockCPU.pause();
+        btn.textContent = busy ? 'Free the CPU' : 'Block the CPU';
+      },
+      true,
+    );
     const note = document.createElement('p');
     note.className = 'note';
     note.textContent = 'opacity, transform, translate, scale and rotate can run off the main thread in WAAPI.';
-    el.append(btn, note);
+    el.append(note);
   }
 
   return () => {

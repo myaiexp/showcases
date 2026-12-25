@@ -2,6 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -60,21 +61,15 @@ const mount: Mount = (el, { preview }) => {
 
   const controls = document.createElement('div');
   controls.className = 'controls';
-  const button = (label: string, onClick: () => void): void => {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.addEventListener('click', onClick);
-    controls.append(b);
-  };
   const spin = (delta: number): void => {
     // updateState gets the current state, so a relative change needs no extra reads.
     camera.updateState((s) => ({ angle: s.angle + delta }));
   };
-  button('Rotate left 15 deg (updateState)', () => spin(-Math.PI / 12));
-  button('Rotate right 15 deg (updateState)', () => spin(Math.PI / 12));
-  button('Spin 90 deg (animate)', () => void camera.animate({ angle: camera.angle + Math.PI / 2 }, { duration: 800 }));
-  button('zoomIn()', () => void camera.zoomIn());
-  button('reset()', () => void camera.reset({ duration: 600 }));
+  button(controls, 'Rotate left 15 deg (updateState)', () => spin(-Math.PI / 12));
+  button(controls, 'Rotate right 15 deg (updateState)', () => spin(Math.PI / 12));
+  button(controls, 'Spin 90 deg (animate)', () => void camera.animate({ angle: camera.angle + Math.PI / 2 }, { duration: 800 }));
+  button(controls, 'zoomIn()', () => void camera.zoomIn());
+  button(controls, 'reset()', () => void camera.reset({ duration: 600 }));
   el.append(controls, log);
 
   return () => {

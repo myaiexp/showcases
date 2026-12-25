@@ -2,6 +2,7 @@
 import { createDraggable } from 'animejs';
 import type { Draggable } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const CELL = 56;
@@ -47,16 +48,8 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const button = (label: string, onClick: () => void): HTMLButtonElement => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', onClick);
-      panel.append(b);
-      return b;
-    };
     for (const size of [14, 28, 56, 112]) {
-      button(`snap ${size}`, () => {
+      button(panel, `snap ${size}`, () => {
         snap = size;
         // snapX / snapY are documented as gettable and settable properties.
         draggable.snapX = size;
@@ -64,12 +57,12 @@ const mount: Mount = (el, { preview }) => {
         stage.style.setProperty('--cell', `${size}px`);
       });
     }
-    const bx = button('x: enabled', () => {
+    const bx = button(panel, 'x: enabled', () => {
       lockX = !lockX;
       bx.textContent = lockX ? 'x: false' : 'x: enabled';
       build();
     });
-    const by = button('y: enabled', () => {
+    const by = button(panel, 'y: enabled', () => {
       lockY = !lockY;
       by.textContent = lockY ? 'y: false' : 'y: enabled';
       build();

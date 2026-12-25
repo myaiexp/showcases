@@ -1,6 +1,7 @@
 // Layout update toggle: flip a class inside update() with a stagger() delay
 import { createLayout, stagger } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -31,25 +32,10 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const button = document.createElement('button');
-    button.className = 'btn btn-primary';
-    button.textContent = 'Toggle layout';
-    button.addEventListener('click', toggle);
-    const label = document.createElement('label');
-    label.className = 'label';
-    const readout = document.createElement('span');
-    readout.textContent = `stagger(${gap})`;
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = '200';
-    slider.value = String(gap);
-    slider.addEventListener('input', () => {
-      gap = Number(slider.value);
-      readout.textContent = `stagger(${gap})`;
+    button(panel, 'Toggle layout', toggle, true);
+    slider(panel, 'delay', { min: 0, max: 200, step: 1, value: gap, format: (v) => `stagger(${v})` }, (v) => {
+      gap = v;
     });
-    label.append(readout, ' ', slider);
-    panel.append(button, label);
     el.append(panel);
   }
 

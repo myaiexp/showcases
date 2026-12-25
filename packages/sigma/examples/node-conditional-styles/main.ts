@@ -2,6 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { COMMUNITIES, PALETTE, buildGraph } from '../../shared/scored-graph.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -52,13 +53,10 @@ const mount: Mount = (el, { preview }) => {
     controls.className = 'controls';
     const entries: [string | null, string][] = [[null, 'Clear'], ...COMMUNITIES.map((c): [string, string] => [c, c])];
     entries.forEach(([key, text]) => {
-      const button = document.createElement('button');
-      button.textContent = text;
-      button.setAttribute('aria-pressed', 'false');
-      if (key) button.style.borderLeft = `4px solid ${PALETTE[COMMUNITIES.indexOf(key as (typeof COMMUNITIES)[number])] ?? '#999'}`;
-      button.addEventListener('click', () => activate(key === active ? null : key));
-      buttons.set(key, button);
-      controls.append(button);
+      const b = button(controls, text, () => activate(key === active ? null : key));
+      b.setAttribute('aria-pressed', 'false');
+      if (key) b.style.borderLeft = `4px solid ${PALETTE[COMMUNITIES.indexOf(key as (typeof COMMUNITIES)[number])] ?? '#999'}`;
+      buttons.set(key, b);
     });
     el.append(controls);
   }

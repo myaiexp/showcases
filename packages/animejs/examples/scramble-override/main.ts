@@ -1,6 +1,7 @@
 // ScrambleText override: the starting appearance of the text for each documented value
 import { animate, scrambleText } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const OVERRIDES: Array<boolean | string> = [true, false, '', ' ', 'uppercase', '_'];
@@ -22,7 +23,6 @@ const mount: Mount = (el, { preview }) => {
   };
 
   let timer = 0;
-  const buttons: Array<[HTMLButtonElement, () => void]> = [];
   if (preview) {
     let i = 0;
     const cycle = (): void => play(OVERRIDES[i++ % OVERRIDES.length] ?? true);
@@ -31,22 +31,13 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    OVERRIDES.forEach((o) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = JSON.stringify(o);
-      const fn = (): void => play(o);
-      b.addEventListener('click', fn);
-      buttons.push([b, fn]);
-      panel.append(b);
-    });
+    OVERRIDES.forEach((o) => button(panel, JSON.stringify(o), () => play(o)));
     el.append(panel, readout);
     readout.textContent = 'Press a value.';
   }
 
   return () => {
     window.clearInterval(timer);
-    buttons.forEach(([b, fn]) => b.removeEventListener('click', fn));
     anim?.revert();
   };
 };

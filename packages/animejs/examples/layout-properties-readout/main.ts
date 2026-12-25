@@ -1,6 +1,7 @@
 // Layout properties: a live table of the AutoLayout instance fields before and after update()
 import { createLayout } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -54,7 +55,6 @@ const mount: Mount = (el, { preview }) => {
 
   show();
   let timer = 0;
-  const controls: Array<[HTMLButtonElement, () => void]> = [];
   if (preview) {
     let n = 0;
     timer = window.setInterval(() => {
@@ -64,14 +64,8 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    ([['Toggle row', toggle], ['Add item', add]] as const).forEach(([label, fn]) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', fn);
-      controls.push([b, fn]);
-      panel.append(b);
-    });
+    button(panel, 'Toggle row', toggle);
+    button(panel, 'Add item', add);
     el.append(panel);
   }
   el.prepend(root);
@@ -79,7 +73,6 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     window.clearInterval(timer);
-    controls.forEach(([b, fn]) => b.removeEventListener('click', fn));
     layout.revert();
   };
 };

@@ -2,6 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -64,10 +65,7 @@ const mount: Mount = (el, { preview }) => {
     ['Reset', { x: 0.5, y: 0.5, ratio: 1 }],
   ];
   for (const [label, target] of requests) {
-    const button = document.createElement('button');
-    button.textContent = label;
-    button.addEventListener('click', () => void camera.animate(target, { duration: 600 }));
-    controls.append(button);
+    button(controls, label, () => void camera.animate(target, { duration: 600 }));
   }
   el.append(controls, readout);
 

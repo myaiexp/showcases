@@ -1,6 +1,7 @@
 // The priority parameter decides which animation runs first inside the engine tick; the order is read back per frame
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const names = ['A', 'B', 'C'];
@@ -69,20 +70,10 @@ const mount: Mount = (el, { preview }) => {
 
   const buttons = document.createElement('div');
   buttons.className = 'buttons';
-  const cleanups: (() => void)[] = [];
-  presets.forEach((p, i) => {
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = p.label;
-    const onClick = (): void => load(i);
-    b.addEventListener('click', onClick);
-    cleanups.push(() => b.removeEventListener('click', onClick));
-    buttons.append(b);
-  });
+  presets.forEach((p, i) => button(buttons, p.label, () => load(i)));
   el.append(buttons);
 
   return () => {
-    cleanups.forEach((fn) => fn());
     anims.forEach((a) => a.revert());
   };
 };

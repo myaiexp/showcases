@@ -2,7 +2,8 @@
 import { animate, cubicBezier, irregular, linear, steps } from 'animejs';
 import type { EasingFunction } from 'animejs';
 import type { Mount } from '@/types.ts';
-import { makeSlider, makeTrack } from './parts.ts';
+import { makeTrack } from './parts.ts';
+import { button, slider, toggle } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -44,28 +45,18 @@ const mount: Mount = (el, { preview }) => {
 
   const ui = document.createElement('div');
   ui.className = 'controls';
-  const fs = document.createElement('label');
-  const box = Object.assign(document.createElement('input'), { type: 'checkbox' });
-  box.addEventListener('change', () => {
-    p.fromStart = box.checked;
+  slider(ui, 'steps n', { min: 1, max: 12, step: 1, value: p.steps, format: String }, (v) => ((p.steps = v), run()));
+  toggle(ui, 'steps fromStart', p.fromStart, (on) => {
+    p.fromStart = on;
     run();
   });
-  fs.append(box, ' steps fromStart');
-  ui.append(
-    makeSlider('steps n', 1, 12, 1, p.steps, (v) => ((p.steps = v), run())),
-    fs,
-    makeSlider('x1', 0, 1, 0.05, p.x1, (v) => ((p.x1 = v), run())),
-    makeSlider('y1', -1, 2, 0.05, p.y1, (v) => ((p.y1 = v), run())),
-    makeSlider('x2', 0, 1, 0.05, p.x2, (v) => ((p.x2 = v), run())),
-    makeSlider('y2', -1, 2, 0.05, p.y2, (v) => ((p.y2 = v), run())),
-    makeSlider('irregular steps', 2, 30, 1, p.pieces, (v) => ((p.pieces = v), run())),
-    makeSlider('randomness', 0, 3, 0.1, p.randomness, (v) => ((p.randomness = v), run())),
-  );
-  const redo = document.createElement('button');
-  redo.className = 'btn';
-  redo.textContent = 'New irregular points';
-  redo.addEventListener('click', run);
-  ui.append(redo);
+  slider(ui, 'x1', { min: 0, max: 1, step: 0.05, value: p.x1, format: String }, (v) => ((p.x1 = v), run()));
+  slider(ui, 'y1', { min: -1, max: 2, step: 0.05, value: p.y1, format: String }, (v) => ((p.y1 = v), run()));
+  slider(ui, 'x2', { min: 0, max: 1, step: 0.05, value: p.x2, format: String }, (v) => ((p.x2 = v), run()));
+  slider(ui, 'y2', { min: -1, max: 2, step: 0.05, value: p.y2, format: String }, (v) => ((p.y2 = v), run()));
+  slider(ui, 'irregular steps', { min: 2, max: 30, step: 1, value: p.pieces, format: String }, (v) => ((p.pieces = v), run()));
+  slider(ui, 'randomness', { min: 0, max: 3, step: 0.1, value: p.randomness, format: String }, (v) => ((p.randomness = v), run()));
+  button(ui, 'New irregular points', run);
   el.append(ui);
 
   return () => anims.forEach((a) => a.revert());

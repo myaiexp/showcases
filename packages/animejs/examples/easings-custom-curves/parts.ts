@@ -1,4 +1,4 @@
-// DOM helpers for the custom-curves example: a plotted track row and a labelled slider
+// DOM helper for the custom-curves example: a plotted track row
 import type { EasingFunction } from 'animejs';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -35,22 +35,4 @@ export function makeTrack(name: string, parent: HTMLElement): Track {
       path.setAttribute('points', pts.join(' '));
     },
   };
-}
-
-export function makeSlider(label: string, min: number, max: number, step: number, value: number, onInput: (v: number) => void): HTMLElement {
-  const l = document.createElement('label');
-  const out = document.createElement('output');
-  out.textContent = `${label} ${value}`;
-  const r = document.createElement('input');
-  r.type = 'range';
-  r.min = String(min);
-  r.max = String(max);
-  r.step = String(step);
-  r.value = String(value);
-  r.addEventListener('input', () => {
-    out.textContent = `${label} ${r.value}`;
-    onInput(Number(r.value));
-  });
-  l.append(out, r);
-  return l;
 }

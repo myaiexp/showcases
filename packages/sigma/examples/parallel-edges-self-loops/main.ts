@@ -3,6 +3,7 @@ import Graph from 'graphology';
 import Sigma, { DEFAULT_STYLES } from 'sigma';
 import { pathCurved, pathLine, pathLoop } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const COLORS = ['#e63946', '#f9a03f', '#2a9d8f', '#277da1', '#6c3e81'];
@@ -70,21 +71,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const row = document.createElement('div');
     row.className = 'controls';
-    const label = document.createElement('label');
-    const readout = document.createElement('span');
-    readout.textContent = '0.25';
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = '0.6';
-    slider.step = '0.01';
-    slider.value = '0.25';
-    slider.addEventListener('input', () => {
-      setSpread(Number(slider.value));
-      readout.textContent = Number(slider.value).toFixed(2);
-    });
-    label.append('parallelSpread ', slider, ' ', readout);
-    row.append(label);
+    slider(row, 'parallelSpread', [0, 0.6, 0.01], 0.25, setSpread);
     el.append(row);
   }
 

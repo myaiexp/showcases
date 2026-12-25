@@ -2,6 +2,7 @@
 import { createAnimatable } from 'animejs';
 import type { AnimatableObject } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -48,20 +49,11 @@ const mount: Mount = (el, { preview }) => {
 
   const panel = document.createElement('div');
   panel.className = 'panel';
-  const cleanups: (() => void)[] = [];
-  const button = (text: string, fn: () => void): void => {
-    const btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = text;
-    btn.addEventListener('click', fn);
-    cleanups.push(() => btn.removeEventListener('click', fn));
-    panel.append(btn);
-  };
-  button('x(120)', () => void live().x!(120));
-  button('x(-120)', () => void live().x!(-120));
-  button("y(50, 500, 'out(2)')", () => void live().y!(50, 500, 'out(2)'));
-  button('x(60).y(-50)', () => void live().x!(60)!.y!(-50));
-  button('revert()', () => {
+  button(panel, 'x(120)', () => void live().x!(120));
+  button(panel, 'x(-120)', () => void live().x!(-120));
+  button(panel, "y(50, 500, 'out(2)')", () => void live().y!(50, 500, 'out(2)'));
+  button(panel, 'x(60).y(-50)', () => void live().x!(60)!.y!(-50));
+  button(panel, 'revert()', () => {
     a.revert();
     reverted = true;
   });
@@ -69,7 +61,6 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     window.clearInterval(timer);
-    cleanups.forEach((fn) => fn());
     a.revert();
   };
 };

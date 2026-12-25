@@ -2,6 +2,7 @@
 import { createDraggable } from 'animejs';
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const SPEEDS = [-1, 0, 0.5, 1, 2];
@@ -54,11 +55,8 @@ const mount: Mount = (el, { preview }) => {
     const hint = document.createElement('span');
     hint.className = 'label';
     hint.textContent = 'Drag any square, or replay the same 120px drag on all five. x per lane (velocityMultiplier 0 removes the throw):';
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Replay a 120px drag on every lane';
-    b.addEventListener('click', run);
-    panel.append(hint, b);
+    panel.append(hint);
+    button(panel, 'Replay a 120px drag on every lane', run);
     el.append(panel, readout);
     show();
   }

@@ -1,6 +1,7 @@
 // utils.remove(): detach a target from all animations, or only one property from one animation
 import { animate, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -63,16 +64,9 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const mk = (text: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', fn);
-      panel.append(b);
-    };
-    mk('Remove all from first', removeFirst);
-    mk('Remove x from second', removeXSecond);
-    mk('Restart', build);
+    button(panel, 'Remove all from first', removeFirst);
+    button(panel, 'Remove x from second', removeXSecond);
+    button(panel, 'Restart', build);
     el.append(panel);
   }
 

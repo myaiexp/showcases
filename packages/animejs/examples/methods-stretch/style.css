@@ -4,6 +4,7 @@
   .stage { width: 100%; max-width: 480px; }
   .row { height: 2.4rem; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
   .square { width: 1.6rem; height: 1.6rem; background: var(--accent); border-radius: 3px; }
-  .range { width: 100%; max-width: 480px; margin-top: var(--space-4); }
+  .ctl { width: 100%; max-width: 480px; margin-top: var(--space-4); }
+  .ctl input { flex: 1; }
   &.is-preview .readout { font-size: 0.65rem; }
 }

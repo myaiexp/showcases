@@ -2,6 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const EVENTS = ['beforeClear', 'afterClear', 'beforeProcess', 'afterProcess', 'beforeRender', 'afterRender', 'resize'] as const;
@@ -63,17 +64,11 @@ const mount: Mount = (el, { preview }) => {
 
   const controls = document.createElement('div');
   controls.className = 'controls';
-  const button = (label: string, onClick: () => void): void => {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.addEventListener('click', onClick);
-    controls.append(b);
-  };
-  button('Add a node (graph change)', addNode);
-  button('zoomIn() (camera change)', () => void camera.zoomIn());
-  button('reset()', () => void camera.reset());
-  button('refresh()', () => renderer.refresh());
-  button('resize(true)', () => renderer.resize(true));
+  button(controls, 'Add a node (graph change)', addNode);
+  button(controls, 'zoomIn() (camera change)', () => void camera.zoomIn());
+  button(controls, 'reset()', () => void camera.reset());
+  button(controls, 'refresh()', () => renderer.refresh());
+  button(controls, 'resize(true)', () => renderer.resize(true));
   const hint = document.createElement('p');
   hint.textContent = 'Each action triggers a different mix of events: watch which counters move.';
   hint.style.color = 'var(--fg-3)';

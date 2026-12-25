@@ -4,6 +4,7 @@ import { splitText } from 'animejs/text';
 import { stagger, random } from 'animejs/utils';
 import * as main from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -24,14 +25,10 @@ const mount: Mount = (el, { preview }) => {
   play();
 
   let timer = 0;
-  let button: HTMLButtonElement | null = null;
   if (preview) {
     timer = window.setInterval(play, 1800);
   } else {
-    button = document.createElement('button');
-    button.className = 'btn';
-    button.textContent = 'Replay random opacities';
-    button.addEventListener('click', play);
+    button(el, 'Replay random opacities', play);
     const code = document.createElement('pre');
     code.className = 'table';
     code.textContent = [
@@ -44,12 +41,11 @@ const mount: Mount = (el, { preview }) => {
       `stagger === main.stagger:     ${stagger === main.stagger}`,
       `random === main.utils.random: ${random === main.utils.random}`,
     ].join('\n');
-    el.append(button, code);
+    el.append(code);
   }
 
   return () => {
     window.clearInterval(timer);
-    button?.removeEventListener('click', play);
     anim?.revert();
     split.revert();
   };

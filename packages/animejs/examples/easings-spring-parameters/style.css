@@ -19,7 +19,8 @@
     margin-top: var(--space-4);
     color: var(--fg-2);
   }
-  .controls label { display: grid; grid-template-columns: 9em 1fr; gap: var(--space-3); align-items: center; }
+  .controls .ctl-name:not(:empty) { min-width: 9em; }
+  .controls input[type='range'], .controls select { flex: 1; min-width: 0; }
   .controls label[hidden] { display: none; }
   .status { margin-top: var(--space-3); min-height: 1.4em; color: var(--fg-3); font-size: 0.85em; font-family: monospace; }
 }

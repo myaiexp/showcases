@@ -1,7 +1,9 @@
 // Drives the camera with animate(), zoomIn/zoomOut/reset and the named easing curves
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
+import { slider } from '@/ui/controls.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { button, select } from '../../shared/controls.ts';
 import './style.css';
 
 const EASINGS = [
@@ -63,12 +65,6 @@ const mount: Mount = (el, { preview }) => {
   status.className = 'readout';
   status.textContent = 'idle';
 
-  const button = (label: string, onClick: () => void): void => {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.addEventListener('click', onClick);
-    controls.append(b);
-  };
   // animate() resolves when the animation stops, completed or interrupted.
   const run = async (name: string, action: Promise<void>): Promise<void> => {
     status.textContent = `${name}: running`;
@@ -76,31 +72,25 @@ const mount: Mount = (el, { preview }) => {
     status.textContent = camera.isAnimating() ? `${name}: interrupted by a newer animation` : `${name}: stopped`;
   };
 
-  button('animate() to a corner', () => {
+  button(controls, 'animate() to a corner', () => {
     const t = TOUR[Math.floor(Math.random() * 4)] ?? TOUR[0];
     void run('animate', camera.animate(t ?? {}, { duration, easing }));
   });
-  button('zoomIn()', () => void run('zoomIn', camera.zoomIn({ duration, easing })));
-  button('zoomOut({ factor: 2 })', () => void run('zoomOut', camera.zoomOut({ factor: 2, duration, easing })));
-  button('reset()', () => void run('reset', camera.reset({ duration, easing })));
-  button('cancelAnimation()', () => camera.cancelAnimation());
+  button(controls, 'zoomIn()', () => void run('zoomIn', camera.zoomIn({ duration, easing })));
+  button(controls, 'zoomOut({ factor: 2 })', () => void run('zoomOut', camera.zoomOut({ factor: 2, duration, easing })));
+  button(controls, 'reset()', () => void run('reset', camera.reset({ duration, easing })));
+  button(controls, 'cancelAnimation()', () => camera.cancelAnimation());
 
-  const select = document.createElement('select');
-  for (const name of EASINGS) select.append(new Option(name, name, false, name === easing));
-  select.addEventListener('change', () => (easing = select.value as EasingName));
-  const slider = document.createElement('input');
-  slider.type = 'range';
-  slider.min = '100';
-  slider.max = '3000';
-  slider.step = '100';
-  slider.value = String(duration);
-  const sliderLabel = document.createElement('span');
-  sliderLabel.textContent = `duration ${duration} ms`;
-  slider.addEventListener('input', () => {
-    duration = Number(slider.value);
-    sliderLabel.textContent = `duration ${duration} ms`;
+  select(controls, 'easing', EASINGS, easing, (name) => (easing = name as EasingName));
+  slider(controls, {
+    label: 'duration',
+    min: 100,
+    max: 3000,
+    step: 100,
+    value: duration,
+    format: (value) => `${value} ms`,
+    onInput: (value) => (duration = value),
   });
-  controls.append(select, slider, sliderLabel);
   el.append(controls, status);
 
   return () => {

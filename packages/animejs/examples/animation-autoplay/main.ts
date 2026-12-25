@@ -1,6 +1,7 @@
 // autoplay: true starts on creation, autoplay: false waits for play()
 import { animate } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -37,7 +38,6 @@ const mount: Mount = (el, { preview }) => {
 
   let cycle = 0;
   let readTimer = 0;
-  const cleanups: (() => void)[] = [];
   if (preview) {
     // Replay both so the reader sees one start by itself and one wait for play().
     const run = (): void => {
@@ -56,16 +56,8 @@ const mount: Mount = (el, { preview }) => {
     readTimer = window.setInterval(show, 80);
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const button = (text: string, fn: () => void): void => {
-      const btn = document.createElement('button');
-      btn.className = 'btn';
-      btn.textContent = text;
-      btn.addEventListener('click', fn);
-      cleanups.push(() => btn.removeEventListener('click', fn));
-      panel.append(btn);
-    };
-    button('Call play() on autoplay: false', () => b.play());
-    button('Restart both', () => {
+    button(panel, 'Call play() on autoplay: false', () => b.play());
+    button(panel, 'Restart both', () => {
       a.restart();
       b.pause().seek(0);
     });
@@ -76,7 +68,6 @@ const mount: Mount = (el, { preview }) => {
     window.clearInterval(cycle);
     window.clearInterval(readTimer);
     timeouts.forEach((id) => window.clearTimeout(id));
-    cleanups.forEach((fn) => fn());
     a.revert();
     b.revert();
   };

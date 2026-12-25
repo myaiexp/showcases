@@ -1,6 +1,7 @@
 // A block flung along a lane by spring(): perceived or physics parameters, adjustable live
 import { animate, spring } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button, select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 type Mode = 'perceived' | 'physics';
@@ -58,13 +59,14 @@ const mount: Mount = (el, { preview }) => {
 
   const ui = document.createElement('div');
   ui.className = 'controls';
-  const mode$ = document.createElement('select');
-  mode$.append(new Option('perceived (bounce, duration)', 'perceived'), new Option('physics (mass, stiffness, damping, velocity)', 'physics'));
-  mode$.addEventListener('change', () => {
-    mode = mode$.value as Mode;
+  const modes: { value: Mode; label: string }[] = [
+    { value: 'perceived', label: 'perceived (bounce, duration)' },
+    { value: 'physics', label: 'physics (mass, stiffness, damping, velocity)' },
+  ];
+  select(ui, 'parameters', modes, mode, (m) => {
+    mode = m;
     show();
   });
-  ui.append(mode$);
   const defs: [keyof typeof P, Mode, number, number, number][] = [
     ['bounce', 'perceived', -0.5, 1, 0.05],
     ['duration', 'perceived', 100, 2000, 50],
@@ -76,30 +78,12 @@ const mount: Mount = (el, { preview }) => {
   const rows: [Mode, HTMLElement][] = [];
   P.bounce = 0.5;
   for (const [key, m, min, max, step] of defs) {
-    const l = document.createElement('label');
-    const out = document.createElement('output');
-    const r = document.createElement('input');
-    r.type = 'range';
-    r.min = String(min);
-    r.max = String(max);
-    r.step = String(step);
-    r.value = String(P[key]);
-    out.textContent = `${key} ${P[key]}`;
-    r.addEventListener('input', () => {
-      P[key] = Number(r.value);
-      out.textContent = `${key} ${P[key]}`;
-    });
-    l.append(out, r);
-    ui.append(l);
-    rows.push([m, l]);
+    const input = slider(ui, key, { min, max, step, value: P[key], format: String }, (v) => (P[key] = v));
+    rows.push([m, input.parentElement!]);
   }
   const show = (): void => rows.forEach(([m, l]) => (l.hidden = m !== mode));
   show();
-  const go = document.createElement('button');
-  go.className = 'btn btn-primary';
-  go.textContent = 'Fling the block';
-  go.addEventListener('click', play);
-  ui.append(go);
+  button(ui, 'Fling the block', play, true);
   el.append(ui, status);
   play();
 

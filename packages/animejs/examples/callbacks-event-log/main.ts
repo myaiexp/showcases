@@ -1,6 +1,7 @@
 // Every animation callback wired to a counter or a timestamped event log
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const counted = ['onBeforeUpdate', 'onUpdate', 'onRender'] as const;
@@ -83,28 +84,18 @@ const mount: Mount = (el, { preview }) => {
   };
   run();
 
-  const cleanups: (() => void)[] = [];
   if (!preview) {
     const bar = document.createElement('div');
     bar.className = 'buttons';
-    const add = (text: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', fn);
-      cleanups.push(() => b.removeEventListener('click', fn));
-      bar.append(b);
-    };
-    add('Run again', run);
-    add('pause()', () => anim?.pause());
-    add('resume()', () => anim?.resume());
+    button(bar, 'Run again', run);
+    button(bar, 'pause()', () => anim?.pause());
+    button(bar, 'resume()', () => anim?.resume());
     el.append(bar);
   }
 
   return () => {
     disposed = true;
     window.clearTimeout(restartTimer);
-    cleanups.forEach((fn) => fn());
     anim?.revert();
   };
 };

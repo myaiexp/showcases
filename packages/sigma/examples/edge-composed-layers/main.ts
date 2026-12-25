@@ -4,6 +4,7 @@ import Sigma from 'sigma';
 import { layerDashed, layerGradient, layerPlain } from 'sigma/rendering';
 import type { Mount } from '@/types.ts';
 import { hueToHex } from '../../shared/hue.ts';
+import { checkbox } from '../../shared/controls.ts';
 import './style.css';
 
 const LAYERS = ['layerPlain', 'layerGradient', 'layerDashed'] as const;
@@ -67,16 +68,10 @@ const mount: Mount = (el, { preview }) => {
     const row = document.createElement('div');
     row.className = 'controls';
     LAYERS.forEach((name, i) => {
-      const label = document.createElement('label');
-      const box = document.createElement('input');
-      box.type = 'checkbox';
-      box.checked = true;
-      box.addEventListener('change', () => {
-        state[i] = box.checked;
+      checkbox(row, `${name}()`, true, (checked) => {
+        state[i] = checked;
         build(state);
       });
-      label.append(box, ` ${name}()`);
-      row.append(label);
     });
     el.append(row);
   }

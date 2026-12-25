@@ -1,6 +1,7 @@
 // Scroll onResize: a counter that ticks whenever the observer's container changes size
 import { animate, onScroll } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import { autoScroll, buildStage } from '../../shared/scroll-stage.ts';
 import './style.css';
 
@@ -53,17 +54,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    const label = document.createElement('label');
-    label.className = 'label';
-    label.textContent = 'container height ';
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '100';
-    slider.max = '320';
-    slider.value = String(baseHeight);
-    slider.addEventListener('input', () => setHeight(Number(slider.value)));
-    label.append(slider);
-    bar.append(label);
+    slider(bar, 'container height', { min: 100, max: 320, step: 1, value: baseHeight }, setHeight);
     el.append(bar);
   }
 

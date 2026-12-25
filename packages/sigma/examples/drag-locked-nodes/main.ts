@@ -2,6 +2,7 @@
 import Sigma, { DEFAULT_STYLES } from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildGraph } from '../../shared/ring-graph.ts';
+import { select } from '../../shared/controls.ts';
 import './style.css';
 
 type Mode = 'getDraggedNodes' | 'preventSigmaDefault';
@@ -45,16 +46,8 @@ const mount: Mount = (el, { preview }) => {
 
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const select = document.createElement('select');
-    for (const m of ['getDraggedNodes', 'preventSigmaDefault'] as const) {
-      const option = document.createElement('option');
-      option.value = option.textContent = m;
-      select.append(option);
-    }
-    select.addEventListener('change', () => (mode = select.value as Mode));
-    const label = document.createElement('label');
-    label.append('Cancel drag with: ', select);
-    controls.append(label, 'Dark nodes are locked. Click a node to lock or unlock it.');
+    select(controls, 'Cancel drag with:', ['getDraggedNodes', 'preventSigmaDefault'], mode, (value) => (mode = value as Mode));
+    controls.append('Dark nodes are locked. Click a node to lock or unlock it.');
     el.append(controls);
   } else {
     // No pointer: shove a free node and a locked node in turn. Only the free one is allowed to go.

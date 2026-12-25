@@ -2,6 +2,7 @@
 import { createDraggable, spring } from 'animejs';
 import type { EasingParam } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -74,14 +75,11 @@ const mount: Mount = (el, { preview }) => {
     const hint = document.createElement('span');
     hint.className = 'label';
     hint.textContent = 'The release settings only act when you throw a square and let go. Throw them at the walls.';
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Demo: push out, then animateInView() with each lane\'s ease';
-    b.addEventListener('click', () => {
+    panel.append(hint);
+    button(panel, 'Demo: push out, then animateInView() with each lane\'s ease', () => {
       fling();
       later(() => bringBack(1100), 400);
     });
-    panel.append(hint, b);
     el.append(panel);
   }
 

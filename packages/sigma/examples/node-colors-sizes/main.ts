@@ -2,6 +2,7 @@
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { COMMUNITIES, PALETTE, buildGraph } from '../../shared/scored-graph.ts';
+import { select } from '../../shared/controls.ts';
 import './style.css';
 
 const MODES = ['stored', 'categorical', 'fixed'] as const;
@@ -45,10 +46,8 @@ const mount: Mount = (el, { preview }) => {
   });
 
   let index = 0;
-  const select = document.createElement('select');
   const setMode = (mode: Mode): void => {
     renderer.setGraphState({ mode });
-    select.value = mode;
   };
 
   let timer = 0;
@@ -57,14 +56,9 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    for (const mode of MODES) {
-      const option = document.createElement('option');
-      option.value = mode;
-      option.textContent = LABELS[mode];
-      select.append(option);
-    }
-    select.addEventListener('change', () => setMode(select.value as Mode));
-    controls.append('Style from: ', select);
+    select(controls, 'Style from:', MODES.map((mode) => LABELS[mode]), LABELS.stored, (text) =>
+      setMode(MODES.find((mode) => LABELS[mode] === text) ?? 'stored'),
+    );
     el.append(controls);
   }
 

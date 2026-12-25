@@ -1,6 +1,7 @@
 // Dots race along tracks, one per ease variant of the chosen built-in family
 import { animate } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { select, slider } from '../../shared/controls.ts';
 import './style.css';
 
 // Families from the docs' list of built-in eases; '' is the Power family that takes a power.
@@ -52,27 +53,16 @@ const mount: Mount = (el, { preview }) => {
 
   const ui = document.createElement('div');
   ui.className = 'controls';
-  const sel = document.createElement('select');
-  for (const f of FAMILIES) sel.append(new Option(f || 'Power (in, out, inOut)', f));
-  sel.addEventListener('change', () => {
-    family = sel.value;
+  const families = FAMILIES.map((f) => ({ value: f, label: f || 'Power (in, out, inOut)' }));
+  select(ui, 'family', families, family, (f) => {
+    family = f;
     pw.disabled = family !== '';
     refresh();
   });
-  const pw = document.createElement('input');
-  pw.type = 'range';
-  pw.min = '1';
-  pw.max = '6';
-  pw.step = '0.025';
-  pw.value = String(power);
-  const pwLabel = document.createElement('span');
-  pwLabel.textContent = `power ${power}`;
-  pw.addEventListener('input', () => {
-    power = Number(pw.value);
-    pwLabel.textContent = `power ${power}`;
+  const pw = slider(ui, 'power', { min: 1, max: 6, step: 0.025, value: power, format: String }, (v) => {
+    power = v;
     refresh();
   });
-  ui.append(sel, pw, pwLabel);
   el.prepend(ui);
   refresh();
 

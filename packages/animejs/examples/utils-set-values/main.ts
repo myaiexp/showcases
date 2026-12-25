@@ -1,6 +1,7 @@
 // utils.set() applying several properties at once, and reverting them through the returned instance
 import { stagger, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -53,15 +54,8 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const mk = (text: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', fn);
-      panel.append(b);
-    };
-    mk('Set styles', setStyles);
-    mk('Revert styles', revertStyles);
+    button(panel, 'Set styles', setStyles);
+    button(panel, 'Revert styles', revertStyles);
     el.append(panel, readout);
     describe();
   }

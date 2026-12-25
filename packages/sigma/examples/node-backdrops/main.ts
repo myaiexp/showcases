@@ -2,6 +2,7 @@
 import Graph from 'graphology';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const NAMES = ['Ada', 'Grace', 'Alan', 'Edsger', 'Barbara', 'Donald'];
@@ -70,17 +71,14 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const buttons = AREAS.map((area) => {
-      const button = document.createElement('button');
-      button.textContent = `backdropArea: ${area}`;
-      button.setAttribute('aria-pressed', String(area === 'both'));
-      button.addEventListener('click', () => {
+    const buttons: HTMLButtonElement[] = AREAS.map((area) => {
+      const b = button(controls, `backdropArea: ${area}`, () => {
         setArea(area);
-        buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(AREAS[i] === area)));
+        buttons.forEach((other, i) => other.setAttribute('aria-pressed', String(AREAS[i] === area)));
       });
-      return button;
+      b.setAttribute('aria-pressed', String(area === 'both'));
+      return b;
     });
-    controls.append(...buttons);
     el.append(controls);
     // Hover highlights a node, as in the docs' hover use case.
     renderer.on('enterNode', ({ node }) => highlight(node));

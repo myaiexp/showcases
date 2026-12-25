@@ -1,6 +1,7 @@
 // Stagger parameters, one at a time: start, reversed, ease, modifier, use and total on a row of squares
 import { animate, stagger, utils } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const COUNT = 12;
@@ -63,12 +64,7 @@ const mount: Mount = (el, { preview }) => {
     const panel = document.createElement('div');
     panel.className = 'panel';
     MODES.forEach((m, i) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = m.name;
-      b.addEventListener('click', () => select(i));
-      buttons.push(b);
-      panel.append(b);
+      buttons.push(button(panel, m.name, () => select(i)));
     });
     el.append(panel);
     select(0);

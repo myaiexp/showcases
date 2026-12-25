@@ -1,6 +1,7 @@
 // Layout swap parent: one item is moved between two containers and glides across
 import { createLayout } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -34,24 +35,19 @@ const mount: Mount = (el, { preview }) => {
   };
 
   let timer = 0;
-  let button: HTMLButtonElement | null = null;
   if (preview) {
     timer = window.setInterval(swap, 1500);
   } else {
-    button = document.createElement('button');
-    button.className = 'btn';
-    button.textContent = 'Swap parent';
-    button.addEventListener('click', swap);
     const panel = document.createElement('div');
     panel.className = 'panel';
-    panel.append(button, readout);
+    button(panel, 'Swap parent', swap);
+    panel.append(readout);
     el.append(panel);
     readout.textContent = 'parent: .box-a';
   }
 
   return () => {
     window.clearInterval(timer);
-    button?.removeEventListener('click', swap);
     layout.revert();
   };
 };

@@ -1,6 +1,7 @@
 // Standalone animation, timer and sub-timeline are synced into one main timeline
 import { animate, createTimeline, createTimer } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const lane = (parent: HTMLElement, name: string): HTMLElement => {
@@ -47,18 +48,9 @@ const mount: Mount = (el, { preview }) => {
     .sync(timer, 0)
     .sync(inner, '-=500');
 
-  let btn: HTMLButtonElement | undefined;
-  const onClick = (): void => void main.restart();
-  if (!preview) {
-    btn = document.createElement('button');
-    btn.className = 'btn';
-    btn.textContent = 'Restart';
-    btn.addEventListener('click', onClick);
-    el.append(btn);
-  }
+  if (!preview) button(el, 'Restart', () => void main.restart());
 
   return () => {
-    btn?.removeEventListener('click', onClick);
     main.revert();
     inner.revert();
     timer.revert();

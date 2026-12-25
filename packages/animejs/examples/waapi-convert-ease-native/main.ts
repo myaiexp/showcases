@@ -1,6 +1,7 @@
 // Springs of rising stiffness converted to linear() easing and run by native element.animate
 import { spring, waapi } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const mount: Mount = (el, { preview }) => {
@@ -44,11 +45,8 @@ const mount: Mount = (el, { preview }) => {
   if (preview) {
     timer = window.setInterval(play, 2800);
   } else {
-    const btn = document.createElement('button');
-    btn.className = 'btn btn-primary';
-    btn.textContent = 'Replay';
-    btn.addEventListener('click', play);
-    el.append(btn, out);
+    button(el, 'Replay', play, true);
+    el.append(out);
   }
 
   return () => {

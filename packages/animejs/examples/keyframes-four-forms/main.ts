@@ -1,6 +1,7 @@
 // Four keyframe syntaxes driving the same out-and-back motion, one lane each
 import { animate, type JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const common = { duration: 3000, ease: 'inOutSine', loop: true, alternate: true };
@@ -73,11 +74,7 @@ const mount: Mount = (el, { preview }) => {
   el.append(lanes);
 
   if (!preview) {
-    const restart = document.createElement('button');
-    restart.className = 'btn';
-    restart.textContent = 'Restart all';
-    restart.addEventListener('click', () => animations.forEach((a) => a.restart()));
-    el.append(restart);
+    button(el, 'Restart all', () => animations.forEach((a) => a.restart()));
   }
 
   return () => animations.forEach((a) => a.revert());

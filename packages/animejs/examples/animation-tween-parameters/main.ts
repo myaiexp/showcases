@@ -2,6 +2,7 @@
 import { animate } from 'animejs';
 import type { AnimationParams, JSAnimation } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 type Param = 'delay' | 'duration' | 'ease';
@@ -49,7 +50,6 @@ const mount: Mount = (el, { preview }) => {
   build();
 
   let timer = 0;
-  const cleanups: (() => void)[] = [];
   if (preview) {
     let step = 0;
     timer = window.setInterval(() => {
@@ -66,15 +66,7 @@ const mount: Mount = (el, { preview }) => {
       label.className = 'label';
       label.textContent = title;
       row.append(label);
-      options.forEach((o) => {
-        const btn = document.createElement('button');
-        btn.className = 'btn';
-        btn.textContent = o;
-        const click = (): void => pick(o);
-        btn.addEventListener('click', click);
-        cleanups.push(() => btn.removeEventListener('click', click));
-        row.append(btn);
-      });
+      options.forEach((o) => button(row, o, () => pick(o)));
       el.append(row);
     };
     group('Tween parameter', PARAMS, (o) => {
@@ -93,7 +85,6 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     window.clearInterval(timer);
-    cleanups.forEach((fn) => fn());
     anim?.revert();
   };
 };

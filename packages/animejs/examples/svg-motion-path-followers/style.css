@@ -24,16 +24,12 @@
   }
   .offset {
     display: flex;
-    align-items: center;
-    gap: var(--space-3);
     margin-top: var(--space-3);
-    font-family: monospace;
-    font-size: 0.85rem;
-    color: var(--fg-2);
     width: 100%;
     max-width: 480px;
   }
-  .offset input {
+  .ctl,
+  .ctl input {
     flex: 1;
   }
 }

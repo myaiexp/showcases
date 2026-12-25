@@ -3,6 +3,7 @@ import { layerPiechart } from '@sigma/node-piechart';
 import Graph from 'graphology';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import './style.css';
 
 const COLS = 4;
@@ -93,16 +94,11 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const controls = document.createElement('div');
     controls.className = 'controls';
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = String(Math.PI * 2);
-    slider.step = '0.05';
-    slider.value = '0';
-    controls.append('Offset (radians) ', slider);
+    let offset = 0;
+    slider(controls, 'Offset (radians)', [0, Math.PI * 2, 0.05], offset, (value) => (offset = value));
     el.append(controls);
     const tick = (now: number): void => {
-      update((now - start) / 1000, Number(slider.value));
+      update((now - start) / 1000, offset);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);

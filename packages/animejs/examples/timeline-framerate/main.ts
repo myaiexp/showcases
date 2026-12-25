@@ -1,6 +1,7 @@
 // Timeline frameRate and fps: change the timeline's fps live and count the real updates per second
 import { createTimeline } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { slider } from '../../shared/controls.ts';
 import { makeScene } from '../../shared/timeline-scene.ts';
 import './style.css';
 
@@ -21,23 +22,10 @@ const mount: Mount = (el, { preview }) => {
     }, 2000);
   } else {
     const p = sc.panel();
-    const range = document.createElement('input');
-    range.type = 'range';
-    range.min = '1';
-    range.max = '120';
-    range.value = '60';
-    range.step = '1';
-    p.append(range);
-    const setFps = sc.readout(p, 'fps', '60');
+    slider(p, 'fps', { min: 1, max: 120, step: 1, value: 60 }, (v) => {
+      tl.fps = v;
+    });
     const setRate = sc.readout(sc.panel(), 'measured onUpdate calls / s', '0');
-    range.addEventListener(
-      'input',
-      () => {
-        tl.fps = Number(range.value);
-        setFps(range.value);
-      },
-      { signal: sc.ac.signal },
-    );
     sc.every(() => {
       setRate(updates * 2);
       updates = 0;

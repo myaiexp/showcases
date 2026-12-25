@@ -1,6 +1,7 @@
 // Layout enter/leave: add items with enterFrom, hide-then-remove them with leaveTo
 import { createLayout } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const MAX = 12;
@@ -61,11 +62,7 @@ const mount: Mount = (el, { preview }) => {
     const panel = document.createElement('div');
     panel.className = 'panel';
     for (const [label, fn] of [['Add item', add], ['Remove item', remove]] as const) {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = label;
-      b.addEventListener('click', fn);
-      panel.append(b);
+      button(panel, label, fn);
     }
     el.append(panel);
   }

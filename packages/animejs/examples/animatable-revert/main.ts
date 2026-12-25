@@ -2,6 +2,7 @@
 import { createAnimatable, stagger } from 'animejs';
 import type { AnimatableObject, AnimatableProperty } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 type Mover = AnimatableObject & { x: AnimatableProperty; y: AnimatableProperty };
@@ -38,24 +39,15 @@ const mount: Mount = (el, { preview }) => {
   }, 600);
   create();
 
-  const cleanups: Array<() => void> = [];
   if (!preview) {
     const bar = document.createElement('div');
     bar.className = 'bar';
-    const mk = (text: string, fn: () => void): void => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = text;
-      b.addEventListener('click', fn);
-      bar.append(b);
-      cleanups.push(() => b.removeEventListener('click', fn));
-    };
-    mk('revert()', () => {
+    button(bar, 'revert()', () => {
       animatable?.revert();
       animatable = undefined;
       status.textContent = 'reverted: values and inline styles are gone';
     });
-    mk('Create again', () => {
+    button(bar, 'Create again', () => {
       animatable?.revert();
       create();
     });
@@ -64,7 +56,6 @@ const mount: Mount = (el, { preview }) => {
 
   return () => {
     window.clearInterval(timer);
-    cleanups.forEach((fn) => fn());
     animatable?.revert();
   };
 };

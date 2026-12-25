@@ -2,6 +2,7 @@
 import { createDraggable } from 'animejs';
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
+import { button, slider } from '../../shared/controls.ts';
 import './style.css';
 
 const LANES = [
@@ -63,23 +64,11 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    const label = document.createElement('label');
-    label.className = 'label';
-    label.textContent = 'pointer distance ';
-    const range = document.createElement('input');
-    range.type = 'range';
-    range.min = '0';
-    range.max = '60';
-    range.value = '14';
-    label.append(range);
-    const b = document.createElement('button');
-    b.className = 'btn';
-    b.textContent = 'Replay drag from the start';
-    b.addEventListener('click', () => {
+    const range = slider(panel, 'pointer distance', { min: 0, max: 60, step: 1, value: 14 }, () => {});
+    button(panel, 'Replay drag from the start', () => {
       lanes.forEach(({ d }) => d.reset());
       drag(Number(range.value));
     });
-    panel.append(label, b);
     el.append(panel, readout);
   }
 

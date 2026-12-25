@@ -3,6 +3,7 @@ import { fitViewportToNodes, getNodesInViewport } from '@sigma/utils';
 import Sigma from 'sigma';
 import type { Mount } from '@/types.ts';
 import { buildClusterGraph } from '../../shared/cluster-graph.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const CLUSTERS = 5;
@@ -49,15 +50,9 @@ const mount: Mount = (el, { preview }) => {
   camera.on('updated', update);
 
   for (let c = 0; c < CLUSTERS; c++) {
-    const b = document.createElement('button');
-    b.textContent = `Fit cluster ${c + 1}`;
-    b.addEventListener('click', () => void fit(clusterNodes(c)));
-    controls.append(b);
+    button(controls, `Fit cluster ${c + 1}`, () => void fit(clusterNodes(c)));
   }
-  const all = document.createElement('button');
-  all.textContent = 'Fit all nodes';
-  all.addEventListener('click', () => void fit(graph.nodes()));
-  controls.append(all);
+  button(controls, 'Fit all nodes', () => void fit(graph.nodes()));
   el.append(controls, readout);
 
   return () => {

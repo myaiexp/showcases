@@ -1,6 +1,7 @@
 // Layout exit animation: hidden items animate to leaveTo, then are removed once the update settles
 import { createLayout } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const COUNT = 10;
@@ -33,14 +34,12 @@ const mount: Mount = (el, { preview }) => {
   let alive = true;
   const readout = document.createElement('div');
   readout.className = 'label';
-  const button = document.createElement('button');
-  button.className = 'btn';
-  button.textContent = 'Remove item';
+  let removeButton: HTMLButtonElement | undefined;
 
   const removeItem = (): void => {
     const items = root.querySelectorAll('.item:not(.is-hidden)');
     if (!items.length) {
-      button.disabled = true;
+      if (removeButton) removeButton.disabled = true;
       return;
     }
     layout.update(() => {
@@ -64,10 +63,10 @@ const mount: Mount = (el, { preview }) => {
       removeItem();
     }, 600);
   } else {
-    button.addEventListener('click', removeItem);
     const panel = document.createElement('div');
     panel.className = 'panel';
-    panel.append(button, readout);
+    removeButton = button(panel, 'Remove item', removeItem);
+    panel.append(readout);
     el.append(panel);
     readout.textContent = `left in the DOM: ${COUNT}`;
   }
@@ -75,7 +74,6 @@ const mount: Mount = (el, { preview }) => {
   return () => {
     alive = false;
     window.clearInterval(timer);
-    button.removeEventListener('click', removeItem);
     layout.revert();
   };
 };

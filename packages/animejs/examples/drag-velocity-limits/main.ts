@@ -2,6 +2,7 @@
 import type { Mount } from '@/types.ts';
 import { fakeDrag } from '../../shared/fakedrag.ts';
 import { buildLanes } from '../../shared/drag-lanes.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const SPECS = [
@@ -47,13 +48,7 @@ const mount: Mount = (el, { preview }) => {
   } else {
     const panel = document.createElement('div');
     panel.className = 'panel';
-    (['slow', 'fast'] as const).forEach((kind) => {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = `Release after a ${kind} drag`;
-      b.addEventListener('click', () => flick(kind));
-      panel.append(b);
-    });
+    (['slow', 'fast'] as const).forEach((kind) => button(panel, `Release after a ${kind} drag`, () => flick(kind)));
     el.append(panel, readout);
     later(() => flick('fast'), 300);
   }

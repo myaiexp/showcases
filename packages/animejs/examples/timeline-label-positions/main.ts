@@ -1,6 +1,7 @@
 // A timeline with three named labels; children are placed at labels and buttons seek to them
 import { createTimeline } from 'animejs';
 import type { Mount } from '@/types.ts';
+import { button } from '../../shared/controls.ts';
 import './style.css';
 
 const NAMES = ['circle', 'square', 'triangle'] as const;
@@ -40,34 +41,20 @@ const mount: Mount = (el, { preview }) => {
     ruler.append(tick);
   }
 
-  const cleanups: Array<() => void> = [];
   if (!preview) {
     const bar = document.createElement('div');
     bar.className = 'bar';
     for (const name of NAMES) {
-      const b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = `Seek to '${name}'`;
-      const fn = (): void => {
+      button(bar, `Seek to '${name}'`, () => {
         tl.pause();
         tl.seek(tl.labels[name] ?? 0);
-      };
-      b.addEventListener('click', fn);
-      bar.append(b);
-      cleanups.push(() => b.removeEventListener('click', fn));
+      });
     }
-    const play = document.createElement('button');
-    play.className = 'btn btn-primary';
-    play.textContent = 'Play';
-    const onPlay = (): void => void tl.play();
-    play.addEventListener('click', onPlay);
-    cleanups.push(() => play.removeEventListener('click', onPlay));
-    bar.append(play);
+    button(bar, 'Play', () => void tl.play(), true);
     el.append(bar);
   }
 
   return () => {
-    cleanups.forEach((fn) => fn());
     tl.revert();
   };
 };
