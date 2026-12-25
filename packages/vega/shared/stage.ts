@@ -29,7 +29,8 @@ import './stage.css';
  *   (none so far) can't have it in cards.
  * - `view.finalize()` removes the listeners a spec added to window or document; the stage
  *   calls it for every view it rendered or adopted.
- * - test/vega-mount.ts mounts every example headlessly and fails on Vega warnings.
+ * - test/vega-mount.ts mounts every example headlessly and fails on Vega warnings
+ *   and on a view that drew no mark within half a second.
  *   Async or signal-driven `url` data is empty on the first pass, so a domain read from it
  *   warns "Infinite extent": give those scales a fixed domain.
  * - x()/y() in event handlers are already relative to the data rectangle (vega-view

@@ -1,4 +1,4 @@
-// Mount harness for the Vega examples: card and full view, failing on throws and Vega warnings
+// Mount harness for the Vega examples: card and full view, failing on throws, Vega warnings and blank views
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -11,7 +11,13 @@ import type { Cleanup, Mount } from '../src/types.ts';
  * missing data file throws or logs here. Vega's own warnings (stage.render sets logLevel
  * Warn) count as failures too: "Infinite extent", "Unrecognized scale" and the like are
  * specs that draw nothing in a browser.
+ *
+ * The context also counts the calls that put a mark on the canvas, so an example that draws
+ * nothing fails even when it logs nothing.
  */
+const PAINTS = new Set<string | symbol>(['fill', 'stroke', 'fillText', 'strokeText', 'drawImage']);
+const paints = new WeakMap<HTMLCanvasElement, number>();
+
 function fakeContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const state: Record<string | symbol, unknown> = { canvas, font: '10px sans-serif' };
   return new Proxy(state, {
@@ -24,6 +30,7 @@ function fakeContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
       if (key === 'isPointInPath' || key === 'isPointInStroke') return () => false;
       if (key === 'getLineDash') return () => [];
       if (key.toString().startsWith('create')) return () => ({ addColorStop() {} });
+      if (PAINTS.has(key)) return () => void paints.set(canvas, (paints.get(canvas) ?? 0) + 1);
       return () => {};
     },
     set(target, key, value) {
@@ -49,6 +56,18 @@ beforeAll(() => {
     return o;
   } as unknown as typeof Option;
 });
+
+/** Vega's SVG groups always hold background and foreground paths, even around no marks. */
+const SVG_MARKS = ['path:not(.background):not(.foreground)', 'text', 'image', 'line'].map((m) => `.vg-view svg ${m}`).join();
+
+/** Whether a Vega view inside `el` has drawn a mark. A canvas alone is no proof: a View adds one before it runs. */
+function drewMarks(el: HTMLElement): boolean {
+  const canvases = [...el.querySelectorAll<HTMLCanvasElement>('.vg-view canvas')];
+  return canvases.some((c) => paints.has(c)) || el.querySelector(SVG_MARKS) !== null;
+}
+
+/** Examples that show no view until a button or a later timed step, by design. */
+const STARTS_WITHOUT_VIEW = new Set(['usage-container-replace']);
 
 const dir = join(import.meta.dirname, '..', 'packages', 'vega', 'examples');
 const allSlugs = readdirSync(dir, { withFileTypes: true })
@@ -87,12 +106,15 @@ export function mountShard(index: number, count: number): void {
       const mounted = await Promise.all(runs);
       // Let loaders and the first fast timers run (the first render is already awaited).
       await new Promise((r) => setTimeout(r, 500));
+      const drew = mounted.map(({ el }) => drewMarks(el));
       for (const { el, ac, cleanup } of mounted) {
         ac.abort();
         cleanup();
         el.remove();
       }
       expect(problems, problems.join('\n')).toEqual([]);
+      const expected = !STARTS_WITHOUT_VIEW.has(slug);
+      expect(drew, 'whether the card and the full view drew a mark').toEqual([expected, expected]);
     }, 20_000);
   });
 }
