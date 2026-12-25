@@ -1,6 +1,7 @@
 // Compares two cards snapshots, failing on regressions and new errors
-// Usage: pnpm cards:compare <before.json> <after.json>
+// Usage: pnpm cards:compare --help (cards-args.ts)
 import { readFileSync } from 'node:fs';
+import { argsOrExit, COMPARE_USAGE, compareArgs } from './cards-args.ts';
 import { compareSnapshots, formatComparison, type Snapshot } from './cards-diff.ts';
 
 function load(path: string): Snapshot {
@@ -18,13 +19,9 @@ function load(path: string): Snapshot {
   return data as Snapshot;
 }
 
-const [beforePath, afterPath] = process.argv.slice(2);
-if (!beforePath || !afterPath) {
-  console.error('usage: cards-compare <before.json> <after.json>');
-  process.exit(2);
-}
-const before = load(beforePath);
-const after = load(afterPath);
+const paths = argsOrExit('cards-compare', COMPARE_USAGE, compareArgs);
+const before = load(paths.before);
+const after = load(paths.after);
 console.log(`before ${before.commit} (${before.createdAt}), after ${after.commit} (${after.createdAt})`);
 const comparison = compareSnapshots(before, after);
 console.log(formatComparison(comparison));
