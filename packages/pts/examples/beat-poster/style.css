@@ -71,6 +71,7 @@
   }
   .bp-bar.narrow .bp-chip {
     flex: 1;
+    min-width: 0; /* seven chips at 44px are wider than a phone */
   }
   .bp-auto {
     padding: 0 12px;

@@ -1,5 +1,6 @@
 // Convolver: an impulse response of decaying noise, made in code, is a room
 import * as Tone from 'tone';
+import { seededLcg } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { slider } from '../../shared/controls.ts';
 import { compactFlow, plot } from '../../shared/curve-plot.ts';
@@ -16,11 +17,7 @@ function impulse(seconds: number): Tone.ToneAudioBuffer {
   const n = Math.max(1, Math.round(seconds * rate));
   const data = new Float32Array(n);
   // A small seeded generator, so every render of the same room is identical.
-  let seed = 1234567;
-  const random = (): number => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 2 ** 32;
-  };
+  const random = seededLcg(1234567);
   for (let i = 0; i < n; i++) data[i] = (random() * 2 - 1) * Math.exp((-7 * i) / n);
   if (n === 1) data[0] = 1;
   return Tone.ToneAudioBuffer.fromArray(data);

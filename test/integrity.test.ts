@@ -2,6 +2,7 @@
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { stripCssComments } from './source-text.ts';
 import { CATEGORIES, SHOWCASES } from '../src/types.ts';
 import { packageSources } from './example-sources.ts';
 import { NETWORK_ALLOWLIST, networkProblems } from './network-allowlist.ts';
@@ -132,7 +133,7 @@ describe.each(packageSlugs())('package %s', async (slug) => {
       // CSS nesting has no @keyframes inside a style rule; the minifier fails the build on it.
       expect(text, `${css}: no @keyframes, animate with the library or element.animate()`).not.toMatch(/@keyframes/);
       // Only the production build parses CSS, and there one dangling selector fails the whole site.
-      expect(text.replace(/\/\*[\s\S]*?\*\//g, ''), `${css}: a selector list ends in a comma, with no rule`).not.toMatch(/,\s*\}/);
+      expect(stripCssComments(text), `${css}: a selector list ends in a comma, with no rule`).not.toMatch(/,\s*\}/);
       expectCssFileRules(css, text);
     }
   });

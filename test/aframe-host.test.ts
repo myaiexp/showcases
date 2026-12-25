@@ -47,8 +47,7 @@ describe('mounting', () => {
     const m = startMount();
     await m.load();
     const err = new Error('main.ts does not parse');
-    Object.assign(m.win, { __aframeImportError: err });
-    m.win.dispatchEvent(new (m.win as unknown as { Event: typeof Event }).Event('aframe-import-error'));
+    m.win.__importFailed!(err);
     await expect(m.mounted).rejects.toBe(err);
     expect(m.el.childElementCount).toBe(0);
   });

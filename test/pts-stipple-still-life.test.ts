@@ -1,6 +1,8 @@
 // Stipple still life: relaxation keeps sites inside the bound without collapsing them, and follows the density
 import { Bound, Group } from 'pts';
 import { describe, expect, it } from 'vitest';
+import type { Img } from 'pts';
+import { paintPlate } from '../packages/pts/examples/stipple-still-life/print.ts';
 import { Density, Relaxer, relaxStep, seedSites, siteBudget } from '../packages/pts/examples/stipple-still-life/relax.ts';
 import { ARRANGEMENTS, clampLight, lightAt } from '../packages/pts/examples/stipple-still-life/scene.ts';
 
@@ -120,4 +122,25 @@ describe('budget, seeding and the scene', () => {
     expect(fast.tick(sites, bound, density, () => 0)).toBe(true);
     expect(fast.tick(sites, bound, density, () => 0)).toBe(true);
   });
+});
+
+it('the plate fills its canvas at any pixel ratio', () => {
+  for (const ratio of [1, 2, 2.625]) {
+    let scale = 1;
+    const reached = { x: 0, y: 0 };
+    const form = {
+      fillOnly: () => form,
+      points: (g: Group) => {
+        for (const p of g) Object.assign(reached, { x: Math.max(reached.x, p.x * scale), y: Math.max(reached.y, p.y * scale) });
+        return form;
+      },
+    };
+    const canvas = { width: Math.floor(400 * ratio), height: Math.floor(240 * ratio) };
+    const ctx = { clearRect() {}, setTransform: (a: number) => (scale = a) };
+    const plate = { canvas, ctx, getForm: () => form } as unknown as Img;
+    paintPlate(plate, seedSites(400, 240, 220, 'plate'), Density.uniform(400, 240), false);
+    expect(reached.x / canvas.width).toBeGreaterThan(0.9);
+    expect(reached.x / canvas.width).toBeLessThanOrEqual(1);
+    expect(reached.y / canvas.height).toBeGreaterThan(0.9);
+  }
 });

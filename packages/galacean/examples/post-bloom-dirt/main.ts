@@ -1,5 +1,6 @@
 // BloomEffect.dirtTexture and dirtIntensity: bloom through a dirty lens
 import { BloomEffect, PostProcess } from '@galacean/engine';
+import { seededParkMiller } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { caption, tick } from '../../shared/gfx-kit.ts';
 import { slider } from '../../shared/controls.ts';
@@ -15,8 +16,7 @@ const mount: Mount = async (el, ctx) => {
   bloom.dirtTexture.value = canvasTexture(engine, (g, size) => {
     g.fillStyle = '#000';
     g.fillRect(0, 0, size, size);
-    let seed = 7;
-    const rand = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const rand = seededParkMiller(7);
     for (let i = 0; i < 90; i++) {
       const x = rand() * size;
       const y = rand() * size;

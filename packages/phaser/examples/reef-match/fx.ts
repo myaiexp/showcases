@@ -2,6 +2,7 @@
 import * as Phaser from 'phaser';
 import { label } from '../../shared/game/text.ts';
 import { BOARD, INK } from './consts.ts';
+import { seededParkMiller } from '@/random.ts';
 
 const POPS = 10;
 
@@ -99,8 +100,7 @@ export class Fx {
 export function drawSurround(scene: Phaser.Scene): void {
   const g = scene.add.graphics().setDepth(0);
   g.fillStyle(0x0b3040).fillRect(-1600, -1600, BOARD + 3200, BOARD + 3200);
-  let s = 7;
-  const rnd = (): number => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const rnd = seededParkMiller(7);
   for (let n = 0; n < 110; n++) {
     const a = rnd() * Math.PI * 2;
     const d = BOARD * 0.62 + rnd() * 1100;

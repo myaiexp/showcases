@@ -1,12 +1,12 @@
 // A dark city skyline along the bottom of the scene, in front of the rockets
+import { seededParkMiller } from '@/random.ts';
 /** Appends a row of building silhouettes with a few lit windows; the stage removes it. */
 export function skyline(scene: HTMLElement, height: number): void {
   const row = document.createElement('div');
   row.style.cssText = `position:absolute;left:0;right:0;bottom:0;height:${height}px;display:flex;
     align-items:flex-end;gap:2px;pointer-events:none;z-index:2`;
   // A fixed pseudo-random sequence, so the skyline is the same on every mount.
-  let seed = 7;
-  const rand = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const rand = seededParkMiller(7);
   for (let i = 0; i < 28; i++) {
     const b = document.createElement('div');
     const h = height * (0.35 + rand() * 0.65);

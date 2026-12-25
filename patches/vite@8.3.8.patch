@@ -1,5 +1,5 @@
 diff --git a/dist/node/chunks/node.js b/dist/node/chunks/node.js
-index a47acb481201378367b65c6fe8705656188068b0..e40848500d7331ec2814b8eec7929c6338020c12 100644
+index a47acb481201378367b65c6fe8705656188068b0..31f1fb97169d246edbbf5430f3b0164e01a5e093 100644
 --- a/dist/node/chunks/node.js
 +++ b/dist/node/chunks/node.js
 @@ -7336,8 +7336,16 @@ function parse$2(C, g = "@") {
@@ -20,3 +20,33 @@ index a47acb481201378367b65c6fe8705656188068b0..e40848500d7331ec2814b8eec7929c63
  		} catch (A) {}
  	}
  	function s(A) {
+@@ -20170,6 +20178,10 @@ async function handleModuleSoftInvalidation(environment, mod, timestamp) {
+ 		const source = transformResult.code;
+ 		const s = new MagicString(source);
+ 		const [imports] = parse$2(source, mod.id || void 0);
++		// Patched by showcases (patches/vite@8.3.8.patch). Vite scans mod.importedModules once per
++		// import, so re-reading a module with 80k imports after an edit blocked the server for minutes.
++		const importedByUrl = /* @__PURE__ */ new Map();
++		for (const m of mod.importedModules) if (!importedByUrl.has(m.url)) importedByUrl.set(m.url, m);
+ 		for (const imp of imports) {
+ 			let rawUrl = source.slice(imp.s, imp.e);
+ 			if (rawUrl === "import.meta") continue;
+@@ -20177,8 +20189,8 @@ async function handleModuleSoftInvalidation(environment, mod, timestamp) {
+ 			if (hasQuotes) rawUrl = rawUrl.slice(1, -1);
+ 			const urlWithoutTimestamp = removeTimestampQuery(rawUrl);
+ 			const moduleUrl = unwrapId(stripBase(removeImportQuery(urlWithoutTimestamp), environment.config.base));
+-			for (const importedMod of mod.importedModules) {
+-				if (importedMod.url !== moduleUrl) continue;
++			const importedMod = importedByUrl.get(moduleUrl);
++			if (importedMod) {
+ 				if (importedMod.lastHMRTimestamp > 0) {
+ 					const replacedUrl = injectQuery(urlWithoutTimestamp, `t=${importedMod.lastHMRTimestamp}`);
+ 					const start = hasQuotes ? imp.s + 1 : imp.s;
+@@ -20186,7 +20198,6 @@ async function handleModuleSoftInvalidation(environment, mod, timestamp) {
+ 					s.overwrite(start, end, replacedUrl);
+ 				}
+ 				if (imp.d === -1 && environment.config.dev.preTransformRequests) environment.warmupRequest(moduleUrl);
+-				break;
+ 			}
+ 		}
+ 		const code = s.toString();

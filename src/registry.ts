@@ -20,19 +20,17 @@ const packageModules = import.meta.glob<PackageDef>('/packages/*/package.ts', {
   eager: true,
   import: 'default',
 });
-// Lazy: home only needs the keys (counts); vite.config groups each package's metas
-// into one chunk so opening a package is one request. The kind is the file name, so a
-// showcase is found from the keys alone, without loading any meta.
-const metaLoaders = import.meta.glob<ExampleMeta>('/packages/*/examples/*/meta.ts', {
+// One lazy module per package holding all its metadata, './examples/<ex>/meta.ts' → meta
+// (scripts/vite/package-metadata.ts), so opening a package is two requests whatever its size.
+// Showcases are apart because the home page lists their titles and needs no reference metas.
+const metaLoaders = import.meta.glob<Record<string, ExampleMeta>>('/packages/*/package.ts', {
+  query: '?metas',
   import: 'default',
 });
-const showcaseLoaders = import.meta.glob<ShowcaseMeta>('/packages/*/examples/*/showcase.ts', {
+const showcaseLoaders = import.meta.glob<Record<string, ShowcaseMeta>>('/packages/*/package.ts', {
+  query: '?showcases',
   import: 'default',
 });
-const loadersByKind: readonly [ExampleKind, Record<string, () => Promise<ExampleMeta | ShowcaseMeta>>][] = [
-  ['showcase', showcaseLoaders],
-  ['reference', metaLoaders],
-];
 const mountLoaders = import.meta.glob<Mount>('/packages/*/examples/*/main.ts', {
   import: 'default',
 });
@@ -51,8 +49,9 @@ const sourceLoaders = import.meta.glob<string>(
   { query: '?raw', import: 'default' },
 );
 
-const counts = countByPackage(metaLoaders);
-const showcaseCounts = countByPackage(showcaseLoaders);
+// The kind is the file name, so counting takes the source paths alone and loads no metadata.
+const counts = countByPackage(sourceLoaders, 'meta.ts');
+const showcaseCounts = countByPackage(sourceLoaders, 'showcase.ts');
 
 export const packages: readonly PackageEntry[] = Object.entries(packageModules).map(
   ([path, def]) => {
@@ -65,31 +64,32 @@ export function findPackage(slug: string): PackageEntry | undefined {
   return packages.find((p) => p.slug === slug);
 }
 
-/** Loads every showcase's and reference example's metadata for one package, in gallery order (`sortExamples`). */
-export async function loadExamples(pkg: PackageEntry): Promise<ExampleEntry[]> {
-  const prefix = `/packages/${pkg.slug}/examples/`;
-  const entries = await Promise.all(
-    loadersByKind.flatMap(([kind, loaders]) =>
-      Object.entries(loaders)
-        .filter(([path]) => path.startsWith(prefix))
-        .map(async ([path, load]) => toEntry(pkg.slug, slugsOf(path).example ?? '', await load(), kind)),
-    ),
-  );
-  return sortExamples(pkg, entries);
+/** One package's metadata of one kind, unsorted. */
+async function loadKind(
+  pkg: string,
+  kind: ExampleKind,
+  loaders: Record<string, () => Promise<Record<string, ExampleMeta | ShowcaseMeta>>>,
+): Promise<ExampleEntry[]> {
+  const metas = (await loaders[`/packages/${pkg}/package.ts`]?.()) ?? {};
+  // './examples/<ex>/meta.ts'
+  return Object.entries(metas).map(([path, meta]) => toEntry(pkg, path.split('/')[2] ?? '', meta, kind));
 }
 
+/** Loads every showcase's and reference example's metadata for one package, in gallery order (`sortExamples`). */
+export async function loadExamples(pkg: PackageEntry): Promise<ExampleEntry[]> {
+  const kinds = await Promise.all([loadShowcases(pkg), loadKind(pkg.slug, 'reference', metaLoaders)]);
+  return sortExamples(pkg, kinds.flat());
+}
+
+const loadShowcases = async (pkg: PackageEntry): Promise<ExampleEntry[]> =>
+  pkg.showcaseCount > 0 ? loadKind(pkg.slug, 'showcase', showcaseLoaders) : [];
+
 /**
- * One package's showcase titles in gallery order. Loads only its showcase metadata (the
- * `showcases-<pkg>` chunk), never the reference metas, so the home page can list them cheaply.
+ * One package's showcase titles in gallery order. Loads only its showcase metadata, never the
+ * reference metas, so the home page can list them cheaply.
  */
 export async function loadShowcaseTitles(pkg: PackageEntry): Promise<string[]> {
-  const prefix = `/packages/${pkg.slug}/examples/`;
-  const entries = await Promise.all(
-    Object.entries(showcaseLoaders)
-      .filter(([path]) => path.startsWith(prefix))
-      .map(async ([path, load]) => toEntry(pkg.slug, slugsOf(path).example ?? '', await load(), 'showcase')),
-  );
-  return sortExamples(pkg, entries).map((e) => e.title);
+  return sortExamples(pkg, await loadShowcases(pkg)).map((e) => e.title);
 }
 
 export function loadMount(pkg: string, example: string): Promise<Mount> {

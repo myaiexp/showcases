@@ -1,5 +1,6 @@
 // Add and Remove Nodes: edit a loaded connectome with addConnectomeNode, addConnectomeEdge and their delete twins
 import { Niivue, SLICE_TYPE, type NVMesh } from '@niivue/niivue';
+import { seededParkMiller } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { REGIONS } from '../../shared/meshes.ts';
@@ -24,8 +25,7 @@ const mount: Mount = async (el, ctx) => {
   nv.setRenderAzimuthElevation(30, 20);
 
   const mesh = nv.meshes[0] as NVMesh & Editable;
-  let seed = 1;
-  const rand = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rand = seededParkMiller(1);
   const add = (): void => {
     const i = mesh.nodes.length;
     mesh.addConnectomeNode({ name: `new ${i}`, x: (rand() - 0.5) * 100, y: (rand() - 0.5) * 120, z: rand() * 70 - 10, colorValue: 2, sizeValue: 1 });

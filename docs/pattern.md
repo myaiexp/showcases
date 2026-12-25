@@ -24,9 +24,9 @@ packages/<pkg>/
   comparisons/<entry>.ts  defineComparison({...}), written in the comparison phase
 ```
 
-`meta.ts` and `showcase.ts` stay light because the build puts every `meta.ts` of a package in
-one `meta-<pkg>` chunk and every `showcase.ts` in a `showcases-<pkg>` chunk, which the home page
-loads (`vite.config.ts` `codeSplitting`): whatever they import ships with that chunk.
+`meta.ts` and `showcase.ts` stay light because every `meta.ts` of a package ships in one chunk
+and every `showcase.ts` in another, which the home page loads (`scripts/vite/package-metadata.ts`):
+whatever they import ships with that chunk.
 
 The app finds all of it by glob (`src/registry.ts`). Package and example slugs are the
 directory names: kebab-case, and permanent once published.
@@ -87,6 +87,11 @@ a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm 
 - `src/stage/pane.ts` and `src/stage/pane-row.ts`: tagged cells sharing one scene, and a row of
   captioned panes.
 - `src/stage/fill.ts`: a showcase root that fills the mount element and follows its resizes.
+- `src/stage/framed-example.ts`: `framedExample(import.meta.url, mountHere, frame)` runs an example in
+  an iframe with its own copy of the library, for one that keeps state once per window (themes,
+  registries). It forwards the iframe's errors, links the page's stylesheets into it and sizes it to
+  its content. A gallery whose iframe has its own page and lifecycle (melonJS, Zephyr3D, A-Frame,
+  raylib) uses the parts in `src/stage/frame.ts`: `frameLoaded`, `importInFrame`, `race`.
 - `src/ui/controls.ts`: `button`/`slider`/`toggle`/`select`/`color`/`text`, with options
   objects. One DOM shape, `label.ctl > span.ctl-name + input (+ output)`, is styled by
   `controls.css` at zero specificity. A package's `controls.ts` adapts it to the argument
@@ -96,7 +101,7 @@ a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm 
   pastes its own copy of these wrappers or of the chrome's control bar.
 - `src/random.ts`: `seeded(seed)` returns a repeatable stand-in for `Math.random`, for sample
   data and drawings that must look the same on every mount. Examples import it straight from
-  `@/random.ts`, under that name. `seededLcg`, `seededParkMiller` and `seededXorshift` are older
+  `@/random.ts`, under that name. `seededLcg`, `seededParkMiller`, `seededMinstd` and `seededXorshift` are older
   generators kept for the pictures already drawn from them; new examples use `seeded`. The integrity
   test fails a package that pastes its own copy of `seeded` (mulberry32), aliases one of these, or names a
   function of its own `seeded` or `rng`. A page the example loads in an iframe cannot import it
@@ -363,6 +368,10 @@ their source maps (`scripts/dev/prebundle.ts`), and much of that is not handed b
   A claim names its holder by pid and start time, so a crashed server never blocks a restart.
   Each server holds about 20,000 inotify watches (measured 2026-12-23) and aino allows 524,288
   per user, room for about 26 servers, so memory is the limit on how many run at once.
+- **`?still` keeps a page from reloading** (`scripts/dev/still-page.ts`): with several builders on
+  one server, an edit by one reloads every open page and blanks another's screenshot. Open
+  `http://localhost:5173/?still#/d3/daylight` for a capture or a long check; the page hears of no
+  edit, and opening the URL again shows the current files. `pnpm cards:snapshot` does this itself.
 - **Vendored docs are not watched** (`scripts/dev/package-watcher.ts`), so restart the server
   with `--replace` after `pnpm vendor-docs`.
 
@@ -375,8 +384,13 @@ add (idea #8789). Vite 8.3's bundled es-module-lexer read each import specifier 
 the whole module, so each kept a full copy of the module alive. `src/registry.ts` expands
 to about 80k imports and is read again after every edit, so with four browsers reloading
 the heap passed 2 GB within minutes. `scripts/dev/import-lexer.test.ts` fails if any eval
-comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so drop the patch when
+comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so that part goes when
 upgrading.
+
+The same patch keeps an edit from freezing the server. Re-reading a module after an edit, Vite
+8.3 scanned its whole import list once per import, minutes of work for `src/registry.ts`; the
+patch looks each up in a map (0.3 s). `scripts/dev/soft-invalidation.test.ts` counts the steps:
+if it passes without the patch on a newer Vite, that part can go too.
 
 ## Purity
 

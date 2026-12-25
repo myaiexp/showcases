@@ -1,23 +1,10 @@
 // Gallery side of the frame: builds the iframe, imports the example, tears it down
+import { frameLoaded, importInFrame, race } from '@/stage/frame.ts';
 import type { MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';
 import type { FrameEntry, FrameOptions, Stage } from './frame.ts';
 import frameUrl from './frame.html?url';
 import './stage.css';
-
-function aborted(): DOMException {
-  return new DOMException('unmounted', 'AbortError');
-}
-
-/** Waits for p, or rejects as soon as the signal aborts. */
-function race<T>(p: Promise<T>, signal: AbortSignal): Promise<T> {
-  if (signal.aborted) return Promise.reject(aborted());
-  return new Promise<T>((resolve, reject) => {
-    const onAbort = (): void => reject(aborted());
-    signal.addEventListener('abort', onAbort, { once: true });
-    p.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
-  });
-}
 
 /**
  * Application.ready() focuses its canvas. Inside a card's iframe that would pull focus
@@ -99,25 +86,17 @@ export async function mountFrame(el: HTMLElement, ctx: MountContext, moduleUrl: 
   };
 
   try {
-    await race(new Promise<void>((resolve) => iframe.addEventListener('load', () => resolve(), { once: true })), signal);
-    const win = iframe.contentWindow;
-    const doc = iframe.contentDocument;
-    const canvas = doc?.querySelector<HTMLCanvasElement>('canvas');
-    if (!win || !doc || !canvas) throw new Error('the example iframe has no document');
+    const { win, doc } = await frameLoaded(iframe, signal);
+    const canvas = doc.querySelector<HTMLCanvasElement>('canvas');
+    if (!canvas) throw new Error('the example iframe has no canvas');
     tameFocus(win, preview);
     Object.assign(win, opts.globals);
     win.addEventListener('error', (e) => fail(e.error ?? e.message));
     win.addEventListener('unhandledrejection', (e) => fail(e.reason));
 
-    const started = new Promise<FrameEntry>((resolve, reject) => {
-      win.__zephyrHost = { start: resolve };
-      const script = doc.createElement('script');
-      script.type = 'module';
-      script.textContent = `import(${JSON.stringify(moduleUrl)}).catch((e) => { window.__zephyrImportError = e; dispatchEvent(new Event('zephyr-import-error')); });`;
-      win.addEventListener('zephyr-import-error', () => reject((win as unknown as { __zephyrImportError: unknown }).__zephyrImportError), { once: true });
-      doc.head.append(script);
+    entry = await importInFrame<FrameEntry>(win, moduleUrl, signal, (start) => {
+      win.__zephyrHost = { start };
     });
-    entry = await race(started, signal);
 
     const stage: Stage = {
       canvas,

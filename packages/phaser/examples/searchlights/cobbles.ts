@@ -1,4 +1,5 @@
 // Cobblestones drawn in code: a colour canvas and its matching normal map
+import { seededMinstd } from '@/random.ts';
 //
 // Stones are cells around jittered seed points. A pixel's height rises with its distance from
 // the nearest cell edge (second-nearest seed minus nearest), and the normal is the slope of that
@@ -12,8 +13,7 @@ export interface Cobbles {
 export function drawCobbles(width: number, height: number, cell = 46): Cobbles {
   const cols = Math.ceil(width / cell) + 2;
   const rows = Math.ceil(height / cell) + 2;
-  let seed = 7;
-  const rand = (): number => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const rand = seededMinstd(7);
   const seeds: { x: number; y: number; tone: number }[] = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {

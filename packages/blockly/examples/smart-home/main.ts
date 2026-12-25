@@ -1,5 +1,6 @@
 // Smart Home Rules: event hats run a simulated house via a custom generator
 import * as Blockly from 'blockly';
+import { seededMinstd } from '@/random.ts';
 import type { MountContext } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 import { rulesGenerator, theme, toolbox } from './blocks.ts';
@@ -63,8 +64,7 @@ export default function mount(el: HTMLElement, ctx: MountContext) {
   }
 
   // Half an hour per tick; the resident sometimes walks to another room.
-  let seed = 3;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const rand = seededMinstd(3);
   stage.every(stage.preview ? 600 : 900, () => {
     workspace.highlightBlock(null);
     house.minute += 30;

@@ -64,6 +64,13 @@ function paper(form: SVGForm, lay: Layout): void {
   form.line([[b.x, b.y], [b.x + b.w, b.y]]);
 }
 
+/** Three dots for the narrow title block, centred between the plate number and the stroke count (a dot's x each). */
+export function inkDots(width: number, size: number, count: string): number[] {
+  const char = size * 0.6; // MONO's advance
+  const mid = ('PLATE 0000'.length * char + width - count.length * char) / 2;
+  return INKS.map((_, i) => mid + (i - 1) * 14);
+}
+
 function titleBlock(form: SVGForm, lay: Layout, poster: Poster, pen: Pen, finished: boolean): void {
   const b = lay.block;
   const plan = poster.plan;
@@ -75,6 +82,8 @@ function titleBlock(form: SVGForm, lay: Layout, poster: Poster, pen: Pen, finish
 
   const active = plan.strokes[Math.min(pen.index, plan.strokes.length - 1)]?.ink ?? 0;
   form.font(small, '500', 'normal', 1, MONO);
+  const shown = finished ? plan.strokes.length : Math.min(plan.strokes.length, pen.done);
+  const count = `${shown} / ${plan.strokes.length} strokes`;
   if (!lay.compact) {
     // The legend: three pens, the one in the carriage underlined.
     const x0 = b.x + b.w * 0.4;
@@ -85,11 +94,12 @@ function titleBlock(form: SVGForm, lay: Layout, poster: Poster, pen: Pen, finish
       if (!finished && i === active) form.strokeOnly(TEXT, 1).line([[x + 24, b.y + 21], [x + 24 + ink.name.length * 6.2, b.y + 21]]);
     });
   } else {
-    INKS.forEach((ink, i) => form.fillOnly(ink.hex).point([b.x + b.w - 36 + i * 14 + 4, b.y + 10], 4, 'circle'));
+    // Placed for the finished count, so they stay put while the number grows.
+    const xs = inkDots(b.w, small, `${plan.strokes.length} / ${plan.strokes.length} strokes`);
+    INKS.forEach((ink, i) => form.fillOnly(ink.hex).point([b.x + xs[i]!, b.y + 10], 4, 'circle'));
   }
   form.fillOnly(TEXT).alignText('right', 'alphabetic');
-  const shown = finished ? plan.strokes.length : Math.min(plan.strokes.length, pen.done);
-  form.text([b.x + b.w, b.y + small + 5], `${shown} / ${plan.strokes.length} strokes`);
+  form.text([b.x + b.w, b.y + small + 5], count);
   form.fillOnly(GREY).text([b.x + b.w, b.y + b.h - 2], finished ? `${metres(plan.drawn)} m of line` : `pen ${active + 1} of 3`);
   form.alignText('left', 'alphabetic');
 }

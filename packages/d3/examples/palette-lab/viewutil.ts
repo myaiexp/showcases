@@ -1,4 +1,6 @@
 // Palette Lab: a pixel-ratio-aware canvas that fills a panel body
+import { fitCanvas } from '../../shared/canvas.ts';
+
 export interface Surface {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
@@ -18,12 +20,7 @@ export function surface(host: HTMLElement): Surface {
     w: 0,
     h: 0,
     resize(w, h) {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fitCanvas(canvas, w, h);
       s.w = w;
       s.h = h;
     },

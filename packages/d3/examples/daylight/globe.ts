@@ -1,6 +1,6 @@
 // The lit globe on canvas: ocean, land, graticule, night with soft twilight, sun and pin; drag turns it, a tap moves the pin
 import * as d3 from 'd3';
-import { fitCanvas } from './fit.ts';
+import { fitCanvas } from '../../shared/canvas.ts';
 import { clamp, wrapLon, type LonLat, type Store } from './state.ts';
 import { dateOf, subsolar } from './sun.ts';
 

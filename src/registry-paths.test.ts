@@ -17,12 +17,17 @@ describe('slugsOf', () => {
 });
 
 describe('countByPackage', () => {
-  it('counts the paths of each package, keeping slugs that share a prefix apart', () => {
-    const counts = countByPackage({
+  it('counts one file name per package, keeping slugs that share a prefix apart', () => {
+    const paths = {
       '/packages/force-graph/examples/a/meta.ts': 0,
+      '/packages/force-graph/examples/a/main.ts': 0,
       '/packages/force-graph/examples/b/meta.ts': 0,
+      '/packages/force-graph/examples/c/showcase.ts': 0,
       '/packages/3d-force-graph/examples/a/meta.ts': 0,
-    });
+      '/packages/3d-force-graph/examples/a/not-meta.ts': 0,
+    };
+    const counts = countByPackage(paths, 'meta.ts');
+    expect([...countByPackage(paths, 'showcase.ts')]).toEqual([['force-graph', 1]]);
     expect([...counts]).toEqual([
       ['force-graph', 2],
       ['3d-force-graph', 1],
@@ -30,7 +35,7 @@ describe('countByPackage', () => {
   });
 
   it('has no entry for a package without paths', () => {
-    expect(countByPackage({}).get('d3')).toBeUndefined();
+    expect(countByPackage({}, 'meta.ts').get('d3')).toBeUndefined();
   });
 });
 

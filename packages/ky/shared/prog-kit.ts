@@ -2,6 +2,7 @@
 import { once } from '@/once.ts';
 import { panel } from './panels.ts';
 import './prog.css';
+import { seededParkMiller } from '@/random.ts';
 
 /** '120 KB', '1.2 MB'. */
 export function size(n: number): string {
@@ -173,8 +174,7 @@ async function draw(): Promise<Uint8Array> {
   hill('#2f3d63', 180, 14, 2);
   hill('#18223f', 205, 8, 4);
   // Grain, so the file is big enough to arrive in visible pieces.
-  let seed = 7;
-  const rnd = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const rnd = seededParkMiller(7);
   for (let i = 0; i < 7000; i++) {
     g.fillStyle = `rgba(255,255,255,${(rnd() * 0.25).toFixed(2)})`;
     g.fillRect(rnd() * w, rnd() * h, 2, 2);

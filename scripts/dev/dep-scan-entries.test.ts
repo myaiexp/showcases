@@ -33,7 +33,7 @@ it('leaves HTML in vendored docs out of the scan', () => {
 });
 
 it('scans the app, the cards page and the packages’ own frames', () => {
-  for (const rel of ['index.html', 'dev/cards.html', 'packages/monaco-editor/shared/frame.html']) {
+  for (const rel of ['index.html', 'dev/cards.html', 'packages/melonjs/shared/frame.html', 'src/stage/frame.html']) {
     expect(isEntry(rel), rel).toBe(true);
   }
 });

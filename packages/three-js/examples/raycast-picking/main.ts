@@ -1,5 +1,6 @@
 // Hover picking: a Raycaster cast from the pointer highlights the nearest cube it hits
 import * as THREE from 'three/webgpu';
+import { seededParkMiller } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { h } from '@/ui/dom.ts';
 import './style.css';
@@ -25,11 +26,8 @@ const mount: Mount = async (el, { preview }) => {
   el.append(renderer.domElement);
 
   // Deterministic pseudo-random layout so the scene looks the same on every mount.
-  let seed = 7;
-  const rand = (min: number, max: number): number => {
-    seed = (seed * 16807) % 2147483647;
-    return min + (max - min) * (seed / 2147483647);
-  };
+  const next = seededParkMiller(7);
+  const rand = (min: number, max: number): number => min + (max - min) * next();
 
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const materials: THREE.MeshStandardMaterial[] = [];

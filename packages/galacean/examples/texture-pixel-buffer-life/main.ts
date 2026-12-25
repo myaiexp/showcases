@@ -1,5 +1,6 @@
 // Texture2D.setPixelBuffer with raw RGBA bytes, one generation at a time
 import { MeshRenderer, Texture2D, TextureFilterMode, TextureFormat, TextureUsage, UnlitMaterial } from '@galacean/engine';
+import { seededLcg } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { caption, demo, quadMesh, tick } from '../../shared/gfx-kit.ts';
 import { planePointer } from '../../shared/gfx-input.ts';
@@ -10,8 +11,7 @@ const mount: Mount = async (el, ctx) => {
   const { stage, engine, root, camera } = await demo(el, ctx, { camera: [0, 0, 6], light: false, hint: 'Press or drag on the grid to spawn cells.' });
   const say = caption(stage);
   let cells = new Uint8Array(N * N);
-  let seed = 12345;
-  const rand = (): number => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const rand = seededLcg(12345);
   for (let i = 0; i < cells.length; i++) cells[i] = rand() < 0.3 ? 1 : 0;
   const pixels = new Uint8Array(N * N * 4);
   const texture = new Texture2D(engine, N, N, TextureFormat.R8G8B8A8, false, true, TextureUsage.Dynamic);

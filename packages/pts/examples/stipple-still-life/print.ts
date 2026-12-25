@@ -12,7 +12,11 @@ const BUCKETS = 5;
 export function paintPlate(plate: Img, sites: Pt[], density: Density, cells: boolean): void {
   const form = plate.getForm()!;
   const ctx = plate.ctx as CanvasRenderingContext2D;
+  // Img.blank sizes its canvas by the pixel ratio but its form draws in canvas pixels; sites are in CSS pixels.
+  const scale = plate.canvas.width / density.width;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, plate.canvas.width, plate.canvas.height);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   const unit = Math.sqrt((density.width * density.height) / sites.length);
   const base = Math.max(0.7, unit * 0.075);
   if (cells) {

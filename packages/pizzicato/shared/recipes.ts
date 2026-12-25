@@ -1,4 +1,5 @@
 // How each stand-in recording is played, in plain Web Audio on an offline context
+import { seededParkMiller } from '@/random.ts';
 export type RecordingName =
   | 'drums'
   | 'bass'
@@ -24,12 +25,11 @@ const hz = (midi: number): number => 440 * 2 ** ((midi - 69) / 12);
 function noise(ctx: BaseAudioContext, seconds: number, channels = 1): AudioBuffer {
   const buffer = ctx.createBuffer(channels, Math.ceil(seconds * ctx.sampleRate), ctx.sampleRate);
   // Seeded, so every page renders the same recording.
-  let seed = 7;
+  const next = seededParkMiller(7);
   for (let c = 0; c < channels; c++) {
     const data = buffer.getChannelData(c);
     for (let i = 0; i < data.length; i++) {
-      seed = (seed * 16807) % 2147483647;
-      data[i] = (seed / 2147483647) * 2 - 1;
+      data[i] = next() * 2 - 1;
     }
   }
   return buffer;

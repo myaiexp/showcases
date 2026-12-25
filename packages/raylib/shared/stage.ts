@@ -1,4 +1,5 @@
 // Runs one compiled raylib program in its own iframe, raylib's web shell
+import { frameLoaded, race } from '@/stage/frame.ts';
 import type { Mount, MountContext } from '@/types.ts';
 import frameUrl from './frame.html?url';
 import './stage.css';
@@ -33,20 +34,6 @@ interface ModuleConfig {
 }
 
 type FrameWindow = Window & typeof globalThis & { Module?: ModuleConfig };
-
-function aborted(): DOMException {
-  return new DOMException('unmounted', 'AbortError');
-}
-
-/** Waits for p, or rejects as soon as the signal aborts. */
-function race<T>(p: Promise<T>, signal: AbortSignal): Promise<T> {
-  if (signal.aborted) return Promise.reject(aborted());
-  return new Promise<T>((resolve, reject) => {
-    const onAbort = (): void => reject(aborted());
-    signal.addEventListener('abort', onAbort, { once: true });
-    p.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
-  });
-}
 
 /**
  * Wraps the frame's AudioContext so the host can close every context the program makes.
@@ -145,11 +132,11 @@ async function mountProgram(el: HTMLElement, ctx: MountContext, program: string,
   };
 
   try {
-    await race(new Promise<void>((resolve) => iframe.addEventListener('load', () => resolve(), { once: true })), signal);
-    const win = iframe.contentWindow as FrameWindow | null;
-    const doc = iframe.contentDocument;
-    canvas = doc?.getElementById('canvas') as HTMLCanvasElement | null;
-    if (!win || !doc || !canvas) throw new Error('the program iframe has no canvas');
+    const loaded = await frameLoaded(iframe, signal);
+    const win = loaded.win as FrameWindow;
+    const { doc } = loaded;
+    canvas = doc.getElementById('canvas') as HTMLCanvasElement | null;
+    if (!canvas) throw new Error('the program iframe has no canvas');
     audio = trackAudio(win, preview);
     win.addEventListener('error', (e) => fail(e.error ?? e.message));
     win.addEventListener('unhandledrejection', (e) => fail(e.reason));

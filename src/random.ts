@@ -36,6 +36,15 @@ export function seededParkMiller(seed: number): () => number {
   };
 }
 
+/** Park-Miller as seededParkMiller, stretched to start at 0: (state - 1) / (2^31 - 2), in [0, 1). */
+export function seededMinstd(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+}
+
 /** The 32-bit xorshift generator (shifts 13, 17, 5), in (0, 1), from an integer seed. Seed 0 counts as 1. */
 export function seededXorshift(seed: number): () => number {
   let state = seed >>> 0 || 1;

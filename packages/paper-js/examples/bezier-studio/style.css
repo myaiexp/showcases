@@ -80,6 +80,8 @@
     position: absolute;
     bottom: 10px;
     left: 50%;
+    width: max-content;
+    box-sizing: border-box;
     max-width: calc(100% - 16px);
     transform: translateX(-50%);
   }
@@ -180,6 +182,7 @@
     position: absolute;
     left: 8px;
     right: 8px;
+    width: auto;
     max-width: none;
     transform: none;
     flex-direction: row;

@@ -2,6 +2,7 @@
 import { dataUrl } from '@/assets/data-url.ts';
 import { packGlb } from '@/assets/gltf/pack.ts';
 import type { LngLat } from './data.ts';
+import { seededLcg } from '@/random.ts';
 
 /** A vertex attribute the way SimpleMeshLayer reads a mesh object: values plus components. */
 export type MeshAttr = {
@@ -91,11 +92,7 @@ export interface Site {
 }
 
 export function sites(count = 24, seed = 5): Site[] {
-  let a = seed >>> 0;
-  const rand = (): number => {
-    a = (a * 1664525 + 1013904223) >>> 0;
-    return a / 4294967296;
-  };
+  const rand = seededLcg(seed);
   return Array.from({ length: count }, () => ({
     position: [-8 + rand() * 36, 38 + rand() * 20] as LngLat,
     heading: rand() * 360,

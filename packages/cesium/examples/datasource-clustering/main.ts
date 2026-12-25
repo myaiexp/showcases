@@ -1,5 +1,6 @@
 // EntityCluster on a CustomDataSource: nearby points merge into numbered
 import { Cartesian3, CesiumWidget, Color, CustomDataSource, VerticalOrigin } from 'cesium';
+import { seededParkMiller } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -10,8 +11,7 @@ const mount: Mount = (el, ctx) => {
   const widget = stage.own(new CesiumWidget(stage.container, { baseLayer: naturalEarth(), creditContainer: stage.credits, shouldAnimate: true }));
   const ds = new CustomDataSource('cities');
   // Seeded scatter, so the card is the same every time.
-  let seed = 7;
-  const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rnd = seededParkMiller(7);
   for (let i = 0; i < (stage.preview ? 120 : 300); i++) {
     ds.entities.add({ position: Cartesian3.fromDegrees(-6 + rnd() * 24, 38 + rnd() * 14), point: { pixelSize: 6, color: Color.fromHsl(0.55 + rnd() * 0.1, 0.9, 0.6) } });
   }

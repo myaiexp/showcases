@@ -95,6 +95,8 @@ async function snapshotPackage(pkg: string, run: number): Promise<PackageRecord>
     settle: String(query.settle),
     ...(query.slugs ? { slugs: query.slugs.join(',') } : {}),
     run: String(run),
+    // An edit elsewhere in the worktree must not reload the page mid-run (still-page.ts).
+    still: '',
   });
   const url = `${base}dev/cards.html?${params}`;
   if (!(await load(url))) return { done: false, results: [], pageErrors: [], failure: 'cards page never loaded' };

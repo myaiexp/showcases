@@ -1,4 +1,5 @@
 // Generated portrait and backdrop images (data URLs), so image marks never fetch
+import { seededMinstd } from '@/random.ts';
 const skins = ['#f1c9a5', '#e0ac82', '#c68642', '#8d5524', '#f5d6b8'];
 const hairs = ['#2b2118', '#6b4a2b', '#b5b5b5', '#d8d8d8', '#8a5a2b', '#111111'];
 
@@ -32,8 +33,7 @@ export function portrait(name: string): string {
 
 /** A wide pale-blue and white drift of ice floes, for a plot's CSS background. */
 export function iceBackdrop(): string {
-  let s = 7;
-  const rnd = (): number => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const rnd = seededMinstd(7);
   let floes = '';
   for (let i = 0; i < 38; i++) {
     const x = rnd() * 800;

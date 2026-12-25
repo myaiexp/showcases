@@ -1,14 +1,14 @@
 // Clear and Rebuild Regions: getRegions lists them, clearRegions removes every one at once
 import WaveSurfer from 'wavesurfer.js';
 import RegionsPlugin from 'wavesurfer.js/dist/plugins/regions.esm.js';
+import { seededMinstd } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Scatter some regions, then clear them all in one call.' });
   const regions = RegionsPlugin.create();
-  let seed = 4;
-  const rand = (): number => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const rand = seededMinstd(4);
 
   const ws = stage.own(
     WaveSurfer.create({
