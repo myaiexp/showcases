@@ -1,6 +1,7 @@
 // componentinitialized and componentremoved report each component the entity gains or loses
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { restoreDefaultLights } from '../../shared/lights.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
 import { runSteps } from '../../shared/steps.ts';
@@ -20,7 +21,10 @@ export default aframeExample(import.meta.url, {
     entity.addEventListener('componentinitialized', (evt) => log(`componentinitialized: ${evt.detail.name}`));
     entity.addEventListener('componentremoved', (evt) => log(`componentremoved: ${evt.detail.name}`));
     const add = (): void => entity.setAttribute('light', 'type: point; intensity: 1.5');
-    const remove = (): void => entity.removeAttribute('light');
+    const remove = (): void => {
+      entity.removeAttribute('light');
+      restoreDefaultLights(stage);
+    };
     if (stage.preview) sway(stage);
     runSteps(stage, [
       ["setAttribute('light', ...)", add],

@@ -1,6 +1,7 @@
 // Default lights are replaced as soon as you add a-light entities of your own, and come back only when asked for
 import { aframeExample } from '../../shared/frame.ts';
 import { sway } from '../../shared/card.ts';
+import { restoreDefaultLights } from '../../shared/lights.ts';
 import { flip } from '../../shared/steps.ts';
 import type { Entity } from '../../shared/types.ts';
 
@@ -25,13 +26,7 @@ export default aframeExample(import.meta.url, {
           scene.appendChild(light);
           own.push(light);
         }
-      } else {
-        // A-Frame adds its default lights once, at load, and leaves the scene dark when the last light goes.
-        // Its light system adds them again once it no longer counts the page's own lights.
-        const lights = scene.systems.light;
-        lights.userDefinedLights = false;
-        lights.setupDefaultLights();
-      }
+      } else restoreDefaultLights(stage);
       stage.caption(on ? '<a-light type="ambient" color="#445451"> and <a-light type="point" intensity="2" position="2 4 4">' : 'no lights in the markup: A-Frame adds an ambient and a directional light');
     };
     set(false);

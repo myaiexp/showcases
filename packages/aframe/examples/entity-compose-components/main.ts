@@ -3,6 +3,7 @@ import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
+import { restoreDefaultLights } from '../../shared/lights.ts';
 
 const STEPS = [
   '<a-entity>  (no appearance, no behaviour)',
@@ -33,7 +34,10 @@ export default aframeExample(import.meta.url, {
         el.removeAttribute('material');
       }
       if (to >= 2) el.setAttribute('light', 'type: point; intensity: 2.0');
-      else el.removeAttribute('light');
+      else {
+        el.removeAttribute('light');
+        restoreDefaultLights(stage);
+      }
       stage.caption(STEPS[to]!);
     };
     apply(0);

@@ -98,9 +98,9 @@ Found while building this gallery. Read before building an example; add to it.
 - **An animation of `position`, `rotation` or `scale` writes `object3D`, not component data**: the attribute text never
   follows it, not with `debug` on the scene nor after `flushToDOM()`. Move the entity with `setAttribute` (in a `tick`)
   where the attribute matters.
-- **The default lights do not come back** when the page's last light is removed: the scene goes dark. Set
-  `scene.systems.light.userDefinedLights = false`, then call its `setupDefaultLights()`.
-  `test/aframe-switch-effects.test.ts` checks both of these.
+- **The default lights do not come back** when the page's last light is removed: the scene goes dark. Call
+  `restoreDefaultLights` (`lights.ts`) after removing it. `test/aframe-switch-effects.test.ts` checks both of
+  these, `test/aframe-default-lights.test.ts` the other examples that remove their last light.
 - **`sphericalEnvMap` is deprecated in 1.8.0**: it warns and acts as an equirectangular `envMap`.
 - **The ambient-occlusion map reads the first UV set** with three 0.184; the docs' second-UV advice is stale.
 - **`wasd-controls` ignores keys unless `document.activeElement === document.body`**: click the view first.

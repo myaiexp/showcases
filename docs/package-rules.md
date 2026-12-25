@@ -42,6 +42,8 @@ SwiftShader**).
   `test/aframe-assets.test.ts` fails an `<a-asset-item>` that reads a glTF model as text, and media in
   `<a-assets>` that the scene waits for but that has no source.
   `test/aframe-net.test.ts` and `test/aframe-host.test.ts` cover the runtime guard and the iframe host.
+  An example that removes its last light calls `restoreDefaultLights` (`shared/lights.ts`,
+  `test/aframe-default-lights.test.ts`), or the scene goes dark.
   `test/aframe-boards.test.ts` checks that a text board follows the entity it reports.
   An animation with `startEvents` that ends where its event finds it needs a `from`, or it moves only once:
   `test/aframe-start-events.test.ts` fires each one twice and lists the examples that have one.
