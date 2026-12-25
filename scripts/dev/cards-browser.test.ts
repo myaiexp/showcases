@@ -47,6 +47,7 @@ it('reads the address Chrome prints, passes the flags, and removes the profile o
   expect(args).toMatch(/^ws:\/\/127\.0\.0\.1:9\//);
   expect(args).toContain('--remote-debugging-port=0');
   expect(args).toContain('--my-flag');
+  expect(args).toContain('--password-store=basic');
   const profile = /--user-data-dir=(\S+)/.exec(args)![1]!;
   expect(existsSync(profile)).toBe(true);
   await browser.close();

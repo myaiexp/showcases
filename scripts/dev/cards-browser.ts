@@ -66,6 +66,8 @@ export async function launchBrowser(command: readonly string[], flags: readonly 
       '--remote-debugging-port=0',
       `--user-data-dir=${profile}`,
       '--no-first-run',
+      // Else the first page waits 25 s for a desktop keyring that no session here has.
+      '--password-store=basic',
       '--window-size=1440,820',
       ...flags,
       'about:blank',
