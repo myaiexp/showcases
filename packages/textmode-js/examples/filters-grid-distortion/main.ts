@@ -6,7 +6,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'widthFactors and heightFactors hold one 0..1 value per column and row (0.5 is normal).' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FiltersPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FiltersPlugin] }));
 
   let strength = 1;
   stage.slider('Variation scale', { min: 0, max: 1.5, step: 0.05, value: strength, onInput: (v) => (strength = v) });

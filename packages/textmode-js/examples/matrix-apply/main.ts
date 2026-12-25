@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Sixteen numbers: a rotation in the upper-left, the translation in the last row. Shear is rejected.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let angle = 30;
   const slider = stage.slider('Angle', { min: 0, max: 360, step: 5, value: angle, format: (v) => `${v}\u00b0`, onInput: (v) => (angle = v) });
 

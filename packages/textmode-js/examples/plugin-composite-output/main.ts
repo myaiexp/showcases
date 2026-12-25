@@ -62,7 +62,7 @@ const mount: Mount = (el, ctx) => {
     },
   };
 
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [MirrorPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [MirrorPlugin] }));
   const dots = t.layers.add({ blendMode: t.BLEND_SCREEN });
 
   t.draw(() => {

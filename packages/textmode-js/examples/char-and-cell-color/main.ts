@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each cell has a glyph colour and a background colour, set independently.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let glyph = '#e8b04a';
   let cell = '#14203a';
   stage.color('Glyph colour', { value: glyph, onInput: (v) => (glyph = v) });

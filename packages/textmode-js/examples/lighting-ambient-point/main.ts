@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Ambient light reaches every cell equally; the point light brightens the cells that face it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
   let ambient = 30;
   let color = '#ffd8a0';
   stage.slider('Ambient light', { min: 0, max: 255, step: 5, value: ambient, onInput: (v) => (ambient = v) });

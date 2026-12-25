@@ -11,7 +11,7 @@ interface Boid {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The flock follows the mouse. Each glyph is rotated with charRotation(heading).' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, seed: 'flock' }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), seed: 'flock' }));
   stage.ghost(t);
 
   const boids: Boid[] = [];

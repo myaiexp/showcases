@@ -7,7 +7,7 @@ const SERVICES = ['relay', 'ingest', 'render', 'archive', 'beacon'];
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Every coloured word comes from markup tags inside the printed strings.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
 
   const levels = t.createGlyphRamp(' .:-=+*#%@');
   const history: number[] = [];

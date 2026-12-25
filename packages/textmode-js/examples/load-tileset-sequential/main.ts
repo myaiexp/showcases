@@ -6,7 +6,7 @@ import { ICON_COLUMNS, ICON_ROWS, makeIconSheet } from '../../shared/core-tilese
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'With no map, tile 0 is a space, tile 1 is "!", tile 2 is a quote mark, and so on.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 16 : 24 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 16 : 24) }));
 
   t.setup(async () => {
     // source can be a URL or any CanvasImageSource; here, a canvas the sketch drew itself.

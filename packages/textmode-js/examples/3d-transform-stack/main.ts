@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each push() saves the current transform; the moon inherits the planet’s spin through it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
   let tilt = 25;
   let orbit = 1;
   stage.slider('Tilt (degrees)', { min: 0, max: 90, step: 1, value: tilt, onInput: (v) => (tilt = v) });

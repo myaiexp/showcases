@@ -13,7 +13,7 @@ interface Star {
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The same seed always lays out the same stars; a new seed makes a new sky.' });
   // seed is a create() option: the instance's random generator starts from it.
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14, seed: 'poster-17' }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14), seed: 'poster-17' }));
   let stars: Star[] = [];
 
   const layout = (): void => {

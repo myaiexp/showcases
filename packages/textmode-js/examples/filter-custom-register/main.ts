@@ -23,7 +23,7 @@ const hex = (h: string): [number, number, number] => [1, 3, 5].map((i) => parseI
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'register() maps each uniform to a public parameter name and a default.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FiltersPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FiltersPlugin] }));
 
   let ready = false;
   let dark = '#1a0a4a';

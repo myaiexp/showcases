@@ -27,7 +27,7 @@ const mount: Mount = (el, ctx) => {
   const boot = (): void => {
     current?.destroy();
     current?.canvas.remove();
-    const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+    const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
     current = t;
     broken = false;
     // The callback gets the error's title and message along with the textmodifier and its grid.

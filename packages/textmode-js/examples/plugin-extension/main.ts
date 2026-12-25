@@ -39,7 +39,7 @@ const mount: Mount = (el, ctx) => {
     },
   };
 
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [PulsePlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [PulsePlugin] }));
   const api = t as unknown as PulseApi;
   const overlay = t.layers.add({ blendMode: t.BLEND_SCREEN });
   (overlay as unknown as TintApi).setTint(255, 120, 60);

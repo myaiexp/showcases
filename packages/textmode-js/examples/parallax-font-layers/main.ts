@@ -8,7 +8,7 @@ const mount: Mount = (el, ctx) => {
     hint: 'Far hills use big cells, the city medium cells, the rain tiny cells: each layer has its own grid.',
   });
   const small = stage.preview ? 0.5 : 1;
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: 24 * small }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(24 * small) }));
 
   // The base layer: big cells, a sky gradient and slow far hills.
   t.draw(() => {
@@ -30,7 +30,7 @@ const mount: Mount = (el, ctx) => {
   });
 
   // A middle layer with half-size cells: a city skyline moving faster, with lit windows.
-  const city = t.layers.add({ fontSize: 12 * small });
+  const city = t.layers.add({ fontSize: stage.fontSize(12 * small) });
   city.draw(() => {
     t.clear();
     const { cols, rows } = t.grid!;
@@ -56,7 +56,7 @@ const mount: Mount = (el, ctx) => {
   });
 
   // The top layer: tiny cells of slanted rain, blended additively so it brightens what it crosses.
-  const rain = t.layers.add({ fontSize: 8 * small, blendMode: t.BLEND_ADDITIVE, opacity: 0.8 });
+  const rain = t.layers.add({ fontSize: stage.fontSize(8 * small), blendMode: t.BLEND_ADDITIVE, opacity: 0.8 });
   rain.draw(() => {
     t.clear();
     const { cols, rows } = t.grid!;

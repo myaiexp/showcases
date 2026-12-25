@@ -7,17 +7,17 @@ import { sunset, toDataUrl } from '../../shared/images.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each layer has its own fontSize, so its grid has its own cell size.' });
   const base = stage.preview ? 12 : 18;
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: base }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(base) }));
 
   // The fine layer uses a smaller fontSize: more, smaller cells over the same canvas.
-  const fine = t.layers.add({ fontSize: Math.round(base / 2), blendMode: t.BLEND_SCREEN, opacity: 0.85 });
+  const fine = t.layers.add({ fontSize: stage.fontSize(Math.round(base / 2)), blendMode: t.BLEND_SCREEN, opacity: 0.85 });
   let image: Awaited<ReturnType<typeof t.loadImage>> | undefined;
 
   t.setup(async () => {
     image = await t.loadImage(toDataUrl(sunset()));
     image.characters(' .:-=+*#%@');
   });
-  stage.slider('Fine layer fontSize', { min: 6, max: 24, step: 1, value: Math.round(base / 2), onInput: (v) => fine.fontSize(v) });
+  stage.slider('Fine layer fontSize', { min: 6, max: 24, step: 1, value: Math.round(base / 2), onInput: (v) => fine.fontSize(stage.fontSize(v)) });
 
   t.draw(() => {
     t.background(4, 6, 16);

@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Change the particle count: positions are re-rolled, but the colours stay put.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14, seed: 'streams' }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14), seed: 'streams' }));
   const palette = ['#80ffb0', '#78d8ff', '#ffd37a', '#ff87c7'];
   let count = 60;
   let dots: { x: number; y: number; color: string }[] = [];

@@ -8,7 +8,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Switching only changes which loaded font the base layer draws with.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 18 : 24 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 18 : 24) }));
   const fonts = new Map<string, TextmodeFont>();
   let current = 'default';
 

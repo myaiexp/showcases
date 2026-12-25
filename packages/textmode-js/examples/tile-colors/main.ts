@@ -6,7 +6,7 @@ import { ICON_COLUMNS, ICON_MAP, ICON_ROWS, makeIconSheet } from '../../shared/c
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Off: glyphs take the current glyph colour. On: each icon keeps its drawn colours.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 16 : 24 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 16 : 24) }));
   let keep = true;
   stage.toggle('useTileColors', { checked: true, onChange: (v) => (keep = v) });
 

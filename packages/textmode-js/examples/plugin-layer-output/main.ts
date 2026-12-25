@@ -66,7 +66,7 @@ const mount: Mount = (el, ctx) => {
     },
   };
 
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [WavePlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [WavePlugin] }));
   const banner = t.layers.add();
 
   t.draw(() => {

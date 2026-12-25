@@ -17,7 +17,7 @@ function hsl(h: number, s: number, l: number): [number, number, number] {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The callback runs for every drawn cell and gets its position, its letter and the part of the letter it belongs to.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FigletPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FigletPlugin] }));
   t.figFont(t.parseFigFont('block', blockFont({ rows: stage.preview ? 5 : 7, cols: stage.preview ? 5 : 8 })));
   t.figTextAlign('center');
   t.figTextBaseline('center');

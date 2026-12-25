@@ -12,7 +12,7 @@ interface Star {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Layout is computed once in setup(), then draw() only animates it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14, seed: 'setup-demo' }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14), seed: 'setup-demo' }));
   const stars: Star[] = [];
 
   // setup() may be async. It runs after the renderer, the base layer and the default font are

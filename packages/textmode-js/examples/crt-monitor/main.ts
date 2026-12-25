@@ -17,7 +17,7 @@ const BOOT = [
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The scene is plain text and a spinning cube; the monitor look is all post-processing filters.' });
   // FiltersPlugin adds t.filter(), layer.filter() and t.filters to the sketch.
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14, plugins: [FiltersPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14), plugins: [FiltersPlugin] }));
 
   let bloom = true;
   let crt = true;

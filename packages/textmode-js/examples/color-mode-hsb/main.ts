@@ -7,7 +7,7 @@ type Mode = 'rgb' | 'hsl' | 'hsb';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The same three numbers per cell mean something different in each mode.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let mode: Mode = 'hsb';
   stage.select<Mode>('Mode', {
     options: [

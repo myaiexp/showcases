@@ -30,7 +30,7 @@ void main() {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Any source can switch to the registered mode with conversionMode("thermal").' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   const art = animatedCanvas({ width: 200, height: 120 });
   let texture: TextmodeTexture | undefined;

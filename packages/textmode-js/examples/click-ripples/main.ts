@@ -12,7 +12,7 @@ interface Ripple {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Click anywhere to drop a ripple. Move the mouse to stir the surface.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
   // Cards have no pointer: the stage moves a scripted mouse and clicks every 1.4 s.
   stage.ghost(t, { clickEvery: 1400 });
 

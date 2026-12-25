@@ -8,7 +8,7 @@ type Name = (typeof names)[number];
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Back, elastic and bounce curves overshoot 0..1 on purpose.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let pick: Name | 'all' = 'all';
   stage.select<Name | 'all'>('Curve', {
     options: [{ value: 'all' as const, label: 'all' }, ...names.map((n) => ({ value: n, label: n }))],

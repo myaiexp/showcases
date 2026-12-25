@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'On a touch screen: tap, double-tap, long-press, swipe, pinch or twist with two fingers. Mouse does nothing here.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   const marks: { x: number; y: number; glyph: string; age: number }[] = [];
   let scale = 1;
   let angle = 0;

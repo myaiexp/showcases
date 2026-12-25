@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'A sine wave runs from -1 to 1; narrowing the range clamps the extremes.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   // Characters run from low intensity to high.
   const ramp = t.createGlyphRamp(' .:-=+*#%@');
   let span = 1;

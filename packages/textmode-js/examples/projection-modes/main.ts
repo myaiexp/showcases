@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Under ortho() the far boxes keep their size; perspective() shrinks them with distance.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
   let ortho = false;
   let fov = 60;
   stage.toggle('Orthographic', { checked: false, onChange: (v) => (ortho = v) });

@@ -36,7 +36,8 @@ newest last, with the version it applies to.
 - **Colour strings are hex only** (0.19.0). `hsl(...)` throws "Invalid hex color" in `charColor`,
   although the docs say "CSS color strings". Use `colorMode('hsl', …)` with numbers.
 - **`TextmodeVector.heading()` returns degrees** (0.19.0), ready for `charRotation()`.
-- **`t.movedX`/`movedY` are CSS pixels, not cells** (0.19.0): divide by `grid.cellWidth`/`cellHeight`.
+- **`t.movedX`/`movedY` are CSS pixels, not cells** (0.19.0): a cell is in device
+  pixels, so multiply by `stage.size.pixelDensity`, then divide by `grid.cellWidth`/`cellHeight`.
 - **Custom fonts draw a black cell background** (0.19.0): set `cellColor` to the scene background.
 - **Fontsource fonts (Caveat, Kalam) render with glyph tops clipped into the row above** (0.19.0);
   KaTeX's bundled `.woff` fonts (`katex/dist/fonts/…?url`) render cleanly, so the font examples use them.
@@ -78,8 +79,8 @@ newest last, with the version it applies to.
   `canvas.captureStream()` and reads it with `createTexture`.
 - **`pixelDensity` at creation also sizes the grid from the backing store** (0.19.0), not only the runtime
   call: with `pixelDensity: 2`, `t.width` is twice the logical width and `fontSize: 16` draws 8-CSS-px cells
-  (145 columns where 72 were meant). Showcases pass `fontSize: stage.fontSize(cssPx)`, which multiplies by the
-  density; input coordinates stay right either way.
+  (145 columns where 72 were meant). Every example passes `fontSize: stage.fontSize(cssPx)`, which
+  multiplies by the density (`test/textmode-js-offline.test.ts`); input coordinates stay right either way.
 
 ## Showcases
 

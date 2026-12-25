@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Weight applies to line() and bezierCurve() from the point it is set.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let weight = 1;
   const slider = stage.slider('Weight', { min: 1, max: 6, step: 1, value: 1, onInput: (v) => (weight = v) });
 

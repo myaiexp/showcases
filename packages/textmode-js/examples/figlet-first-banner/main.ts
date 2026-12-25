@@ -9,7 +9,7 @@ const WORDS = ['TEXTMODE', 'ASCII', 'FIGlet', 'HELLO'];
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The font is FIGfont text built in code from a canvas: the package ships no .flf files.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FigletPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FigletPlugin] }));
 
   // parseFigFont() takes a name and the file's text; installing the plugin makes it available at once.
   const font = t.parseFigFont('block', blockFont({ rows: stage.preview ? 5 : 7, cols: stage.preview ? 5 : 8 }));

@@ -6,7 +6,7 @@ import { sunset, toDataUrl } from '../../shared/images.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'sampled takes the colour from the picture; fixed uses charColor() or cellColor().' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let image: TextmodeImage | undefined;
   const s = { char: 'sampled' as 'sampled' | 'fixed', cell: 'fixed' as 'sampled' | 'fixed', ink: '#ffffff', paper: '#08101c' };

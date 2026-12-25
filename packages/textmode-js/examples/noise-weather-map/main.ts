@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each cell samples noise(x, y, time): its glyph and its colour come from the same value.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, seed: 'front-7' }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), seed: 'front-7' }));
 
   // Low to high intensity: light punctuation first, dense glyphs last.
   const ramp = t.createGlyphRamp(' .,:;irsXA253hMHGS#9B&@');

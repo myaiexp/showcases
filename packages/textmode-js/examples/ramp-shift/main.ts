@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The value field never changes; the ramp underneath it keeps rotating.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   const base = t.createGlyphRamp('0123456789ABCDEF');
   let speed = 0.08;
   stage.slider('Shift per frame', { min: 0, max: 0.4, step: 0.02, value: speed, onInput: (v) => (speed = v) });

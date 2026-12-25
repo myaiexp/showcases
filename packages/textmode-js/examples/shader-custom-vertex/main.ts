@@ -35,7 +35,7 @@ void main() {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'createShader() takes a vertex source and a fragment source; the first draw pass fills the buffer.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let shader: TextmodeShader | undefined;
   let fb: TextmodeFramebuffer | undefined;

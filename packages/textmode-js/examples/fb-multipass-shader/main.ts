@@ -26,7 +26,7 @@ void main() {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Pass 1 draws letters into buffer A. Pass 2 runs a shader over A into buffer B. Then B is shown.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let fbA: TextmodeFramebuffer | undefined;
   let fbB: TextmodeFramebuffer | undefined;

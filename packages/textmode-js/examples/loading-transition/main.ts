@@ -15,7 +15,7 @@ const mount: Mount = (el, ctx) => {
     const t = stage.own(
       textmode.create({
         ...stage.size,
-        fontSize: stage.preview ? 8 : 14,
+        fontSize: stage.fontSize(stage.preview ? 8 : 14),
         loadingScreen: { transition, transitionDuration: duration },
       }),
     );

@@ -8,7 +8,7 @@ const GAP = 16;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The boxes stay put: only the camera moves forward and rolls.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 10 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 10) }));
 
   let speed = 30;
   let travel = 0;

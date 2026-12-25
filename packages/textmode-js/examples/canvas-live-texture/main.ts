@@ -6,7 +6,7 @@ import { animatedCanvas } from '../../shared/images.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The canvas is plain 2D drawing; textmode.js re-reads it every frame.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   // The source canvas lives outside textmode.js: only the texture made from it is owned by t.
   const art = animatedCanvas({ width: 200, height: 120 });

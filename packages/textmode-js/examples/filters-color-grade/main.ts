@@ -17,7 +17,7 @@ const FILTERS = [
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'One call per frame: t.filter(name, amount) after drawing.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FiltersPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FiltersPlugin] }));
 
   let index = 0;
   let amount: number = FILTERS[0].value;

@@ -14,7 +14,7 @@ const GLYPHS = '0123456789ABCDEFXYZ:.=*+-<>|☺♦♠♣►◄↕▲▼αßΓπ�
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The same seed always gives the same rain; a new seed reshuffles it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14, seed: 'rain' }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14), seed: 'rain' }));
 
   // Two independent streams: changing how glyphs flicker never moves where drops fall.
   let layout = t.randomStream('layout');

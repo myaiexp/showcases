@@ -11,7 +11,7 @@ const ramps = {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The noise field is the same; only the ramp decides the glyphs.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let ramp = t.createGlyphRamp(ramps.fine);
   stage.select<keyof typeof ramps>('Ramp', {
     options: (Object.keys(ramps) as (keyof typeof ramps)[]).map((k) => ({ value: k, label: k })),

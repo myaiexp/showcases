@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Assigning t.frameCount restarts or seeks the animation.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   stage.button('Restart (frameCount = 0)', { onClick: () => (t.frameCount = 0) });
   stage.button('Jump +90', { onClick: () => (t.frameCount += 90) });
 
