@@ -10,12 +10,10 @@ import { stillPage } from './scripts/dev/still-page.ts';
 import { blocklyMedia } from './scripts/vite/blockly-media.ts';
 import { buildGuard } from './scripts/vite/build-guard.ts';
 import { cesiumAssets } from './scripts/vite/cesium-assets.ts';
+import { packageMetadata } from './scripts/vite/package-metadata.ts';
 import { threeAddonsOnWebgpu } from './scripts/vite/three-addons.ts';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
-
-/** `/packages/<pkg>/examples/<ex>/meta.ts` (or `showcase.ts`) → `<pkg>` and the file's kind. */
-const META = /\/packages\/([^/]+)\/examples\/[^/]+\/(meta|showcase)\.ts$/;
 
 /**
  * Pizzicato replaces AudioNode.prototype.connect page-wide when it loads, dropping
@@ -41,9 +39,11 @@ export default defineConfig({
   // sounds are loaded at run time, not imported. bundleGuard: under pnpm dev, the server exits
   // rather than bundle dependencies inside itself (scripts/dev/serve.ts). serverRecord: one
   // dev server per worktree, and a second start gets the running one's URL (idea #9011).
+  // packageMetadata: a package's metadata is one module, so one request (idea #8928).
   // buildGuard: the whole-site build is refused where it cannot fit (idea #8816).
   plugins: [
     buildGuard,
+    packageMetadata,
     threeAddonsOnWebgpu,
     pizzicatoEntry,
     cesiumAssets(),
@@ -90,34 +90,6 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
-    rolldownOptions: {
-      output: {
-        codeSplitting: {
-          groups: [
-            {
-              // Every meta imports src/types.ts (its define* helpers), and a group takes its
-              // modules' dependencies with it, so without this group types.ts lands in whichever
-              // meta chunk claims it first: the app entry then loads that package's whole
-              // reference metadata on every page, and every showcases-<pkg> chunk does too.
-              name: 'types',
-              test: /[\\/]src[\\/]types\.ts$/,
-              priority: 1,
-            },
-            {
-              // One chunk per package for its reference metadata and one for its showcase
-              // metadata, so opening a package with hundreds of examples is two requests, not
-              // hundreds. Showcases get their own chunk because the home page loads only them
-              // (each card lists its showcase titles) and should not pull hundreds of metas.
-              name: (id: string) => {
-                const m = META.exec(id);
-                if (!m) return null;
-                return m[2] === 'showcase' ? `showcases-${m[1]}` : `meta-${m[1]}`;
-              },
-            },
-          ],
-        },
-      },
-    },
   },
   test: {
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'test/**/*.test.ts'],

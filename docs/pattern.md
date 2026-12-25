@@ -24,9 +24,9 @@ packages/<pkg>/
   comparisons/<entry>.ts  defineComparison({...}), written in the comparison phase
 ```
 
-`meta.ts` and `showcase.ts` stay light because the build puts every `meta.ts` of a package in
-one `meta-<pkg>` chunk and every `showcase.ts` in a `showcases-<pkg>` chunk, which the home page
-loads (`vite.config.ts` `codeSplitting`): whatever they import ships with that chunk.
+`meta.ts` and `showcase.ts` stay light because every `meta.ts` of a package ships in one chunk
+and every `showcase.ts` in another, which the home page loads (`scripts/vite/package-metadata.ts`):
+whatever they import ships with that chunk.
 
 The app finds all of it by glob (`src/registry.ts`). Package and example slugs are the
 directory names: kebab-case, and permanent once published.

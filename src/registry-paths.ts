@@ -16,9 +16,11 @@ export function slugsOf(path: string): { pkg: string; example: string | undefine
   return { pkg, example: parts[3] === 'examples' ? parts[4] : undefined };
 }
 
-export function countByPackage(loaders: Readonly<Record<string, unknown>>): Map<string, number> {
+/** How many `/packages/<pkg>/examples/<ex>/<file>` each package has among the paths. */
+export function countByPackage(loaders: Readonly<Record<string, unknown>>, file: string): Map<string, number> {
   const counts = new Map<string, number>();
   for (const path of Object.keys(loaders)) {
+    if (!path.endsWith(`/${file}`)) continue;
     const { pkg } = slugsOf(path);
     counts.set(pkg, (counts.get(pkg) ?? 0) + 1);
   }
