@@ -31,14 +31,21 @@ Purity rule).
   is copied as the file it points to; one that leads out of the clone, or to a path that
   `paths` doesn't check out, is skipped with a warning.
 - **`pages`**: a fixed list of docs pages, fetched with `tfish fetch` as markdown into
-  `docs/pages/<host>/<path>.md`. The first line of each file is its source URL. A URL
-  ending in `.md`, `.markdown` or `.txt` (a site's raw-markdown copy, or `llms.txt`) is
-  stored as served instead: tfish reads it as HTML and drops whatever an HTML snippet in a
-  code fence swallows. Prefer those copies when a site offers them. A page that still
+  `docs/pages/<host>/<path>.md`. The first line of each file is its source URL. In the host
+  and path a `.html`, `.php` or `.aspx` ending is dropped and every run of characters other
+  than letters, digits, `_`, `-` and `/` becomes one `-`; a query string is added after a `-`.
+  So `https://animejs.com/documentation` is `pages/animejs-com/documentation.md`, and a URL
+  ending in `.md` gives a file ending in `-md.md`. Copy the paths an example cites from
+  `MANIFEST.json` rather than working them out.
+  A URL ending in `.md`, `.markdown` or `.txt` (a site's raw-markdown copy, or `llms.txt`) is
+  stored as served: tfish reads it as HTML and drops whatever an HTML snippet in a
+  code fence swallows. Prefer those copies when a site offers them. One that fails to load, or
+  is served as HTML, goes through tfish after all and the run still succeeds, so look for
+  `falling back to tfish` in its output. A page that still
   fails after one retry fails the run, so take a URL that no longer exists out of the list.
 - **`crawl`**: starts at `start` and follows links under `prefix`, breadth-first, up to
   `max` pages. Links come from each page's raw HTML, because tfish's extracted markdown
-  drops navigation. Content comes from tfish. A dead link (404, 403) is skipped; a
+  drops navigation. Content is fetched and stored as for `pages`. A dead link (404, 403) is skipped; a
   temporary failure (429, 5xx), or a page tfish can't read, fails the run.
 - **Failures**: a direct request gets 30s and is tried three times on a dropped connection, a
   timeout or a 5xx. A `git` or `tfish` command that hangs is killed after a limit

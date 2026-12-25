@@ -121,7 +121,7 @@ library, fewer for a narrow one).
 | 43 | **AntV L7** (`@antv/l7`) ✅ built | 5 | 2.x 2020 (2.29 2026-07) | repo ✓ MIT | 80 | WebGL geospatial layers: heatmaps, 3D bars, flows. Docs in `site/docs` (prose, en and zh); `site/examples` stays out. Runs without a basemap: `Map` from `@antv/l7-maps` needs no tiles or token (`site/docs/api/map/map.en.md`). Cards set `logoVisible: false`, since the default logo loads from alipayobjects.com, and skip the `water`/`ocean` polygon shapes and raster tile layers, which fetch too |
 | 44 | **A-Frame** (`aframe`) ✅ built | 5 | 1.0 2019-12 (1.8 2026-06) | repo ✓ MIT | 100 | HTML 3D and XR on a bundled three.js; 105 pages in `docs/`. Primitives and shaders need no assets; XR needs a headset |
 | 45 | postprocessing (`postprocessing`) ✅ built | 5 | 6.0 2019-03 (6.39 2026-11) | repo ✓ Zlib | 50 | three.js effects: bloom, god rays, SMAA, SSAO, DoF, LUT. Docs are the JSDoc API (esdoc over `src/`) plus the four prose pages in `manual/content` (getting-started, custom-effects, migration-guide, plugins-tools). `manual/content/demos/` pages are empty stubs that load scripts from `manual/assets/js/src/demos/`, the demo gallery; that and the legacy `demo/` app stay out |
-| 46 | force-graph / 3d-force-graph (`force-graph`, `3d-force-graph`) ✅ built | 5 | 1.x 2018 (1.52 2026-09, 1.80 2026-11) | README MIT | 30 | globe.gl's siblings: canvas 2D and three.js 3D force-directed graphs, built as two galleries (98 and 105 examples). Each README is the whole docs (long API tables); `example/` and the README's demo list stay out. The 3D one runs on three's WebGL build; `vite.config.ts` keeps addons that need WebGL-only names (UnrealBloomPass) on it. 2D panes are light paper because the library's default colours are drawn for a white page |
+| 46 | force-graph / 3d-force-graph (`force-graph`, `3d-force-graph`) ✅ built | 5 | 1.x 2018 (1.52 2026-09, 1.80 2026-11) | README MIT | 30 | globe.gl's siblings: canvas 2D and three.js 3D force-directed graphs, built as two galleries (98 and 105 examples). Each README is the whole docs (long API tables); `example/` and the README's demo list stay out. The 3D one runs on three's WebGL build; `scripts/vite/three-addons.ts` keeps addons that need WebGL-only names (UnrealBloomPass) on it. 2D panes are light paper because the library's default colours are drawn for a white page |
 | 47 | globe.gl (`globe.gl`) ✅ built | 5 | v2 (2026-08) | README MIT | 30 | Data globes on Three.js. Docs are the README alone (its API tables); the `example/` folder shipped in the npm package and the README's demo list stay out. The README's images and tiles are URLs, so the gallery paints its globe skins, bump, clouds, stars and slippy tiles in code from Natural Earth land |
 | 48 | **CesiumJS** (`cesium`) ✅ built | 5 | 1.147 2026-11 | repo ✓ Apache | 100 | 3D globe. Docs are the JSDoc sources of `@cesium/core`, engine and widgets plus the `Documentation/` guides (Custom Shader, Fabric, Offline) at tag 1.147; Sandcastle stays out. Fully offline: Natural Earth II from the package, terrain from `CustomHeightmapTerrainProvider`, glTF made in code, no Cesium ion. 148 examples |
 
@@ -341,8 +341,10 @@ These are better as compact, text-output examples. Build them after the visual t
   first two) or GitHub wiki (the last two) are not. All of these vendor with
   `redistribute: false` (gitignored). That's fine for building; it just means re-vendoring
   per worktree.
-- **Attribution.** Plotly's docs are CC BY 3.0, and MediaPipe's and EmbedPDF's prose is
-  CC BY 4.0: committed docs and the gallery credit them.
+- **Attribution.** Three built galleries commit Creative Commons docs and credit them through
+  `credit` in `package.ts`: Plotly (CC BY 3.0), textmode.js (CC BY 4.0) and Giro3D (its website
+  and API docs, CC BY-SA 4.0). MediaPipe's and EmbedPDF's prose is CC BY 4.0, so each needs
+  `credit` when it is built.
 - **Copyleft.** Hydra (`hydra-synth`, AGPL) and Strudel (`@strudel/web`, AGPL, on
   Codeberg) are both visual-5 and very new-feeling, but AGPL code bundled into a public
   site carries obligations. Ask Mase before building them. Typed.js v3 moved to GPL-3.0.

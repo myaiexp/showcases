@@ -128,6 +128,12 @@ Files made in code (examples never download) go through `src/assets/`, which kno
 builds its own glTF JSON. A package keeps only what its library needs around them, such as a
 blob: URL it revokes. The integrity test fails a package that writes a GLB or WAV header itself.
 
+Bundled fonts come from `src/assets/fonts.ts`: `loadFaces({ Lora: [LORA.regular, LORA.bold] })` adds
+the faces to the page under that family name and resolves when text in them can be measured. It has
+`INTER` (one variable face), `LORA`, `KALAM` and `CAVEAT`, Latin characters only. Each face loads once
+per page, and one that failed is tried again on the next call. Name only the faces the gallery uses:
+each is a download.
+
 A stage uses the same two names for cleanup in every gallery: `own(thing)` destroys or
 disposes that object on cleanup and returns it, and `onDispose(fn)` runs a callback on
 cleanup. Never call a callback registration `own`: builders copy stage idioms between
