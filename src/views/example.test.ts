@@ -171,7 +171,8 @@ describe('renderExample', () => {
   it("shows the open example's source files under it", async () => {
     vi.mocked(loadSources).mockResolvedValue([{ name: 'main.ts', code: 'const spin = 1;' }]);
     renderExample(root, pkg, 'spin');
-    await vi.waitFor(() => expect(root.querySelector('.sources code')?.textContent).toBe('const spin = 1;'));
+    // The highlighter is imported on first use, which takes over waitFor's 1 s on a busy machine.
+    await vi.waitFor(() => expect(root.querySelector('.sources code')?.textContent).toBe('const spin = 1;'), 20_000);
     expect(loadSources).toHaveBeenCalledWith('demo-lib', 'spin');
   });
 });

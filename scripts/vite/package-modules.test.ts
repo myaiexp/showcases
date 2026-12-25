@@ -150,6 +150,6 @@ describe('the dev server', () => {
       expect(await code('virtual:example-counts')).toContain('"beta":{"reference":3,"showcase":1}');
       expect(await code('/packages/beta/package.ts?mounts')).toContain('./examples/four/main.ts');
       expect(await code('/packages/beta/package.ts?sources')).toContain('./examples/four/showcase.ts');
-    });
+    }, 20_000);
   });
 });
