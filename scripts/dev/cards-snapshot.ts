@@ -1,92 +1,33 @@
-// Records /dev/cards.html results for packages into a JSON snapshot, through caxi
+// Records /dev/cards.html results for packages into a JSON snapshot
 //
 // Usage: pnpm cards:snapshot --help (cards-args.ts)
 //
-// Each run drives its own named caxi browser, so two snapshots never share a page, and stops
-// it at the end to free the box-wide Chrome slot. That browser renders WebGL in software;
-// CHROME_DEVTOOLS_AXI_CHROME_ARGS replaces its flags (cards-browser.ts). The file is rewritten after every package
-// with `done: false` until the last one lands, so a stalled run leaves what it had.
+// Each package gets a headless Chrome of its own, so one that runs out of memory costs only its own cards, and
+// two snapshots never share a page. It is driven over one WebSocket (cdp.ts), so a busy box makes
+// a run slower and does not end it. The file is rewritten after every package with `done: false`
+// until the last one lands, so a stalled run leaves what it had.
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { onPath } from '../check/run.ts';
+import { cappedCommand, detectTools } from './capped.ts';
 import { argsOrExit, SNAPSHOT_USAGE, snapshotArgs } from './cards-args.ts';
-import { browserEnv, noWebglMessage, WEBGL_PROBE } from './cards-browser.ts';
-import type { CardRecord, PackageRecord, Snapshot } from './cards-diff.ts';
+import { browserFlags, findBrowser, launchBrowser, noWebglMessage, sandboxedChromes, WEBGL_PROBE, type Browser } from './cards-browser.ts';
+import type { PackageRecord, Snapshot } from './cards-diff.ts';
+import { watchCards } from './cards-watch.ts';
+import { connect, openPage } from './cdp.ts';
 
 const { out, pkgs, base, query, cardTimeoutMs } = argsOrExit('cards-snapshot', SNAPSHOT_USAGE, snapshotArgs);
 
-const fail = (msg: string): never => {
-  console.error(`cards-snapshot: ${msg}`);
-  process.exit(2);
-};
-if (!onPath('caxi')) fail('caxi is not on PATH');
+/** Ends the run with exit code 2: nothing it could record would mean anything. */
+class Refusal extends Error {}
+const messageOf = (err: unknown): string => (err instanceof Error ? err.message : String(err));
 
-const env = browserEnv(process.env, process.pid);
-const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+const chrome = findBrowser(process.env, { onPath, sandboxed: sandboxedChromes });
+const tools = detectTools();
+/** The browser running now, for Ctrl-C to stop. */
+let browser: Browser | null = null;
 
-function caxi(...args: string[]): { ok: boolean; out: string } {
-  const r = spawnSync('caxi', args, { env, encoding: 'utf8', timeout: 150_000 });
-  const text = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim();
-  return { ok: r.status === 0 && !/^error:/m.test(text), out: text };
-}
-
-/** Selects the tab showing `url`. A cold Vite page outlasts caxi open's 10 s navigation
- *  timeout, which leaves the tab loading but no page selected. */
-function select(url: string): boolean {
-  // `caxi pages` rows read `<id>,<url>,<selected>`.
-  for (const row of caxi('pages').out.split('\n')) {
-    const line = row.trim();
-    const first = line.indexOf(',');
-    const last = line.lastIndexOf(',');
-    if (first > 0 && last > first && line.slice(first + 1, last) === url) {
-      return caxi('selectpage', line.slice(0, first)).ok;
-    }
-  }
-  return false;
-}
-
-/** Evaluates `expr` (which must produce a JSON string) on the page showing `url`. */
-function read<T>(url: string, expr: string): T | null {
-  let r = caxi('eval', expr, '--full');
-  if (!r.ok && /No page is currently selected/.test(r.out) && select(url)) r = caxi('eval', expr, '--full');
-  if (!r.ok) return null;
-  try {
-    const first: unknown = JSON.parse(r.out);
-    return (typeof first === 'string' ? JSON.parse(first) : first) as T;
-  } catch {
-    return null;
-  }
-}
-
-interface PageState {
-  href: string;
-  ready: boolean;
-  finished: boolean;
-  failed: string | null;
-  count: number;
-  total: number | null;
-}
-const STATE = `JSON.stringify(window.__cards ? { href: location.href, ready: true, finished: window.__cards.finished,
-  failed: window.__cards.failed, count: window.__cards.results.length, total: window.__cards.total }
-  : { href: location.href, ready: false })`;
-
-/** Opens the cards page; up to 3 tries, since a lost Chrome-slot race also reads as "never loaded". */
-async function load(url: string): Promise<boolean> {
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    caxi('open', url);
-    const until = Date.now() + 90_000;
-    while (Date.now() < until) {
-      const s = read<PageState>(url, STATE);
-      if (s?.ready && s.href === url) return true;
-      await sleep(2000);
-    }
-    console.error(`  page never loaded (try ${attempt} of 3)`);
-    caxi('stop');
-  }
-  return false;
-}
-
-async function snapshotPackage(pkg: string, run: number): Promise<PackageRecord> {
+function cardsUrl(pkg: string): string {
   const params = new URLSearchParams({
     pkg,
     limit: String(query.limit),
@@ -94,46 +35,30 @@ async function snapshotPackage(pkg: string, run: number): Promise<PackageRecord>
     keep: String(query.keep),
     settle: String(query.settle),
     ...(query.slugs ? { slugs: query.slugs.join(',') } : {}),
-    run: String(run),
     // An edit elsewhere in the worktree must not reload the page mid-run (still-page.ts).
     still: '',
   });
-  const url = `${base}dev/cards.html?${params}`;
-  if (!(await load(url))) return { done: false, results: [], pageErrors: [], failure: 'cards page never loaded' };
-  const probe = read<{ webgl: boolean }>(url, WEBGL_PROBE);
-  if (!probe?.webgl) {
-    caxi('stop');
-    fail(probe ? noWebglMessage(env) : 'the browser did not answer whether it has WebGL');
-  }
+  return `${base}dev/cards.html?${params}`;
+}
 
-  let lastCount = -1;
-  let lastProgress = Date.now();
-  for (;;) {
-    const s = read<PageState>(url, STATE);
-    if (s?.failed) return { done: false, results: [], pageErrors: [], failure: s.failed };
-    if (s?.finished) break;
-    if (s && s.count !== lastCount) {
-      lastCount = s.count;
-      lastProgress = Date.now();
-      process.stderr.write(`  ${pkg}: ${s.count}/${s.total ?? '?'}\n`);
-    }
-    // Per card, not per page: one stuck card fails the page, a long gallery does not.
-    if (Date.now() - lastProgress > cardTimeoutMs) {
-      const partial = read<Pick<PackageRecord, 'results' | 'pageErrors' | 'pageWarnings'>>(
-        url,
-        'JSON.stringify({ results: window.__cards.results, pageErrors: window.__cards.pageErrors, pageWarnings: window.__cards.pageWarnings })',
-      );
-      const failure = `no card finished in ${cardTimeoutMs / 1000}s`;
-      return { done: false, ...(partial ?? { results: [], pageErrors: [] }), failure };
-    }
-    await sleep(3000);
+async function snapshotPackage(pkg: string, run: number): Promise<PackageRecord> {
+  if (!chrome) throw new Refusal('no Chrome found: name one in CARDS_CHROME');
+  // 16 heavy cards at once have passed 1.2 GB; past the cap Chrome dies alone, not the box's largest process.
+  const command = cappedCommand([chrome], { unit: `showcases-cards-${run}`, memoryMax: '4G', swapMax: '0' }, tools);
+  browser = await launchBrowser(command, browserFlags(process.env));
+  try {
+    const page = await openPage(await connect(browser.url));
+    if (!(await page.evaluate<boolean>(WEBGL_PROBE))) throw new Refusal(noWebglMessage(process.env));
+    await page.goto(cardsUrl(pkg));
+    return await watchCards(page, {
+      cardTimeoutMs,
+      loadTimeoutMs: Math.max(cardTimeoutMs, 180_000),
+      onProgress: (count, total) => console.error(`  ${pkg}: ${count}/${total ?? '?'}`),
+    });
+  } finally {
+    await browser.close();
+    browser = null;
   }
-  const final = read<Pick<PackageRecord, 'results' | 'pageErrors' | 'pageWarnings'>>(
-    url,
-    'window.__cards.unmount().then((results) => JSON.stringify({ results, pageErrors: window.__cards.pageErrors, pageWarnings: window.__cards.pageWarnings }))',
-  );
-  if (!final) return { done: false, results: [], pageErrors: [], failure: 'could not read the results after unmount' };
-  return { done: true, ...final };
 }
 
 function commit(): string {
@@ -146,7 +71,7 @@ async function main(): Promise<void> {
   try {
     await fetch(`${base}dev/cards.html`);
   } catch {
-    fail(`nothing answers at ${base}: start pnpm dev, or pass --base`);
+    throw new Refusal(`nothing answers at ${base}: start pnpm dev, or pass --base`);
   }
   const snapshot: Snapshot = {
     createdAt: new Date().toISOString(),
@@ -156,20 +81,16 @@ async function main(): Promise<void> {
     packages: {},
   };
   const save = (): void => writeFileSync(out, `${JSON.stringify(snapshot, null, 2)}\n`);
-  const stop = (): void => void caxi('stop');
   process.once('SIGINT', () => {
-    stop();
-    process.exit(130);
+    void Promise.resolve(browser?.close()).finally(() => process.exit(130));
   });
-  try {
-    // One at a time on one page: concurrent loads in one browser corrupt each other's results.
-    for (const pkg of [...new Set(pkgs)].sort()) {
-      console.error(`${pkg}…`);
-      snapshot.packages[pkg] = await snapshotPackage(pkg, Date.now());
-      save();
-    }
-  } finally {
-    stop();
+  for (const [run, pkg] of [...new Set(pkgs)].sort().entries()) {
+    console.error(`${pkg}…`);
+    snapshot.packages[pkg] = await snapshotPackage(pkg, run).catch((err: unknown) => {
+      if (err instanceof Refusal) throw err;
+      return { done: false, results: [], pageErrors: [], failure: messageOf(err) };
+    });
+    save();
   }
   snapshot.done = Object.values(snapshot.packages).every((p) => p.done);
   save();
@@ -185,4 +106,7 @@ async function main(): Promise<void> {
   process.exit(snapshot.done ? 0 : 1);
 }
 
-await main();
+await main().catch((err: unknown) => {
+  console.error(`cards-snapshot: ${messageOf(err)}`);
+  process.exit(2);
+});

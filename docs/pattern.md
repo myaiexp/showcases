@@ -263,8 +263,6 @@ The pattern takes only these changes:
    `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` before
    the `caxi open` that starts the browser (`caxi stop` first if one runs); its Chrome then renders
    WebGL through SwiftShader. Checked 2026-12-20 on a Phaser showcase with caxi's browser on shelly.
-   `pnpm cards:snapshot` sets those flags itself when the variable is unset, and stops if its
-   browser still has no WebGL.
    caxi's Chrome is killed at 1.2 GB. Chrome itself is ~330 MB and the page ~90 MB, but a
    heavy card can cost far more: the first Mosaic (DuckDB) card adds ~330 MB, so 16 live
    cards crash. `&keep=<N>` keeps only the newest N mounted, running older cards'
@@ -277,10 +275,12 @@ The pattern takes only these changes:
    `pnpm cards:snapshot before.json <pkg>... --base <dev url>` on master's code, the same
    into `after.json` on yours, then `pnpm cards:compare before.json after.json`, which
    lists status regressions and new error lines and exits 1 on any (new warning lines are listed
-   but do not fail it). The snapshot drives
-   its own caxi browser and frees the slot at the end, retries a page that never loads,
+   but do not fail it). The snapshot does not use caxi: it starts a headless Chrome per package,
+   with software WebGL and a 4 GB cap, and drives it over DevTools (`scripts/dev/cdp.ts`). It
+   stops if that browser has no WebGL, keeps the finished cards of a page that hangs or crashes,
    and writes `done: true` only once every package finished. Defaults: `--limit 16
-   --keep 4`; cesium and zephyr3d need `--keep 1`.
+   --keep 4`; cesium and zephyr3d need `--keep 1`. `CARDS_CHROME` names another Chrome and
+   `CARDS_CHROME_ARGS` replaces the WebGL flags.
 
 A rich package aims at hundreds of examples. Aim for one example per documented feature
 or option, plus combinations the docs describe. Each example should show one idea

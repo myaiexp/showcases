@@ -12,7 +12,7 @@ export interface CardsQuery {
   /**
    * Most cards mounted at once; older ones are cleaned up before the next mounts. `null`
    * keeps every card live for a screenshot, which a data-heavy page cannot afford: one
-   * DuckDB card costs ~330 MB, so 16 Mosaic cards pass caxi's 1.2 GB cap.
+   * DuckDB card costs ~330 MB, so 16 Mosaic cards pass the 4 GB cards:snapshot allows.
    */
   keep: number | null;
   /** `&warn=fail`: a card that logged console.warn turns WARN instead of OK, for galleries whose library warns on misuse. */
