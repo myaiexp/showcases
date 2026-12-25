@@ -109,6 +109,11 @@ Found while building this gallery. Read before building an example; add to it.
   setting them, call `shadow.dispose()` and set `shadow.map = null` on the light (`el.getObject3D('light').shadow`).
   `test/aframe-shadow-map.test.ts` checks the example that does it.
 - **`sphericalEnvMap` is deprecated in 1.8.0**: it warns and acts as an equirectangular `envMap`.
+- **`refract` counts only when an `envMap` first loads**: A-Frame keeps the texture, its reflection or refraction mode
+  included, per `envMap` value for the whole page. Setting `refract` later does nothing, and `refractionRatio` has no
+  effect without it. Give the refracted look its own `<a-cubemap>` id and set `envMap` and `refract` together.
+  `test/aframe-material-light-controls.test.ts` moves every control of the material and light examples and fails one
+  that changes nothing three.js draws from.
 - **The ambient-occlusion map reads the first UV set** with three 0.184; the docs' second-UV advice is stale.
 - **`wasd-controls` ignores keys unless `document.activeElement === document.body`**: click the view first.
 - **`link` navigates on its `on` event (`click`)**: set `on` to an event nothing emits to keep a portal in place;
