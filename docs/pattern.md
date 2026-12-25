@@ -332,8 +332,8 @@ package. That is a hidden dependency, so fix it in the package that relies on it
 
 `pnpm dev` is `scripts/dev/serve.ts`, not bare Vite (`pnpm exec vite` is still there).
 Measured with 92 galleries: serving every module of every gallery peaks near 3 GB, but
-bundling the dependencies (622 of them, one Rolldown run) peaks near 8 GB, and the
-bundler's memory is not handed back. So the dev server never bundles:
+bundling the dependencies (623 of them, one Rolldown run) peaks at 6 to 7 GB even without
+their source maps (`scripts/dev/prebundle.ts`), and much of that is not handed back. So the dev server never bundles:
 
 - **Before it starts**, `scripts/dev/prebundle.ts` brings `node_modules/.vite/deps` up to
   date in a process that then exits, waiting for `showcases-check.lock` like the heavy

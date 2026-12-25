@@ -5,12 +5,12 @@ import { unwatchFile, watchFile } from 'node:fs';
 import { constants } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOCK_TIMEOUT_STATUS, sharedLock } from '../check/run.ts';
+import { sharedLock } from '../check/run.ts';
 import { EXIT_NEW_DEPENDENCY, EXIT_RESTART, EXIT_STALE_BUNDLE } from './bundle-guard.ts';
 import { cappedCommand, detectTools } from './capped.ts';
 import { clearMarker, depsKey, isPrepared, keyInputs } from './deps-key.ts';
 import { extraDepsFile } from './extra-deps.ts';
-import { DEV_CAP, parseArgs, PREBUNDLE_CAP, prebundleArgv } from './serve-plan.ts';
+import { bundleFailure, DEV_CAP, parseArgs, PREBUNDLE_ENV, prebundleArgv } from './serve-plan.ts';
 import { release, self, update } from './server-record.ts';
 import { claimOrReuse } from './server-reuse.ts';
 
@@ -73,18 +73,9 @@ function prepareOnce(key: string): boolean {
   if (argv[0] === 'flock' && lock && spawnSync('flock', ['-n', lock, 'true']).status !== 0) {
     log(`waiting for another worktree's heavy step to finish before bundling (${lock})`);
   }
-  const res = spawnSync(argv[0]!, argv.slice(1), { stdio: 'inherit' });
+  const res = spawnSync(argv[0]!, argv.slice(1), { stdio: 'inherit', env: { ...process.env, ...PREBUNDLE_ENV } });
   if (res.status === 0) return (bundledSinceStart = true);
-  if (res.status === LOCK_TIMEOUT_STATUS) log(`gave up waiting for ${lock}`);
-  else if (res.signal && res.signal !== 'SIGKILL') {
-    log(`bundling dependencies was stopped (${res.signal})`);
-    return false;
-  } else if (res.signal === 'SIGKILL') {
-    log(
-      `bundling dependencies was killed, most likely for memory (cap ${PREBUNDLE_CAP.memoryMax}, ` +
-        'and it is first in line when the box runs out). Run pnpm dev again once the box is quieter.',
-    );
-  } else log('bundling dependencies failed (the error is above).');
+  log(bundleFailure(res, lock));
   log('not starting the dev server: it would bundle inside itself instead. Raw Vite: pnpm exec vite');
   return false;
 }
