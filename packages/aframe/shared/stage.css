@@ -59,6 +59,12 @@
   padding: 0 0 10px;
   font-size: 13px;
 }
+/* A select is as wide as its longest option, which may be a line of markup: keep it inside a phone's page. */
+.afs-bar label,
+.afs-bar select {
+  min-width: 0;
+  max-width: 100%;
+}
 .afs-readout {
   margin: 8px 0 0;
   font-size: 12px;

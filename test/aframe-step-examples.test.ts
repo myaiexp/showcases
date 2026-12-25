@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
-import { cardStage, loadExample } from './aframe-card-stage.ts';
+import { cardStage, loadExample, stubCanvas } from './aframe-card-stage.ts';
 import { fakeEntities } from './aframe-fake-entity.ts';
 
 /** Examples whose card and full view run one list of steps, a button per step. */
@@ -38,10 +38,14 @@ const ONE_ACTION = ['js-binding-listeners', 'writing-log-component-schema'];
 const VALUES = [
   'basic-scene-text',
   'basic-scene-transform-steps',
+  'camera-switch-active',
   'ecs-compose-vehicles',
+  'entity-compose-components',
+  'g360-link-from-standard-components',
   'mixins-merging',
   'renderer-tone-mapping-exposure',
   'text-textfontset-event',
+  'utils-get-url-parameter',
 ];
 
 /** Examples that switch one thing on and off: the card does what clicking the full view's first checkbox does. */
@@ -54,7 +58,7 @@ const FLIPS = [
   'renderer-sort-transparent-objects',
 ];
 
-const AFRAME = { THREE };
+const AFRAME = { THREE, utils: { getUrlParameter: (name: string) => new URLSearchParams(location.search).get(name) ?? '' } };
 
 let calls: string[] = [];
 let restore = (): void => {};
@@ -62,6 +66,7 @@ let dispose = (): void => {};
 beforeEach(() => {
   vi.useFakeTimers();
   vi.spyOn(Math, 'random').mockReturnValue(0.5);
+  stubCanvas();
   calls = [];
   restore = fakeEntities((call) => calls.push(call));
 });
@@ -78,7 +83,7 @@ afterEach(() => {
 /** Mounts an example; `after(step)` runs a step and says what it called, captioned and left in the scene. */
 async function mounted(slug: string, preview: boolean) {
   const example = await loadExample(slug);
-  document.body.innerHTML = example.scene as string;
+  document.body.innerHTML = typeof example.scene === 'string' ? example.scene : example.scene({ preview });
   const scene = document.querySelector('a-scene') as HTMLElement;
   const card = cardStage(scene);
   dispose = card.dispose;

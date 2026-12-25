@@ -1,9 +1,9 @@
 // An entity does nothing until components are attached: geometry and material, then light
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { restoreDefaultLights } from '../../shared/lights.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 const STEPS = [
   '<a-entity>  (no appearance, no behaviour)',
@@ -21,11 +21,10 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const el = q(stage, '#thing');
-    let step = 0;
 
     // Each step plugs components into the same entity with setAttribute.
-    const apply = (to: number): void => {
-      step = to;
+    const apply = (step: string): void => {
+      const to = STEPS.indexOf(step);
       if (to >= 1) {
         el.setAttribute('geometry', 'primitive: box');
         el.setAttribute('material', 'color: red');
@@ -38,18 +37,13 @@ export default aframeExample(import.meta.url, {
         el.removeAttribute('light');
         restoreDefaultLights(stage);
       }
-      stage.caption(STEPS[to]!);
+      stage.caption(step);
     };
-    apply(0);
+    apply(STEPS[0]!);
 
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1600, () => apply((step + 1) % STEPS.length));
-    } else if (stage.bar) {
-      button(stage.bar, 'Add the next component', () => apply((step + 1) % STEPS.length));
-      button(stage.bar, 'Start over', () => apply(0));
-      const out = stage.readout();
-      if (out) out.textContent = STEPS.join('\n');
-    }
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'step', STEPS, apply, { ms: 1600 });
+    const out = stage.readout();
+    if (out) out.textContent = STEPS.join('\n');
   },
 });

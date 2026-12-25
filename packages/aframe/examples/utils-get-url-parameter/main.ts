@@ -1,8 +1,11 @@
 // utils.getUrlParameter reads a query parameter, or an empty string
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { board, createLog } from '../../shared/log.ts';
 import { sway } from '../../shared/card.ts';
+import { cycleValues } from '../../shared/steps.ts';
+
+/** Query strings the page is given in turn; '?' clears the query. */
+const QUERIES = ['?', '?testing=aframe', '?testing=vr&missing='];
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -24,20 +27,14 @@ export default aframeExample(import.meta.url, {
         ].join('\n'),
       );
     };
-    show();
     stage.caption('?testing=aframe -> getUrlParameter("testing")');
     const visit = (query: string): void => {
       // Pretend the page was opened with this query string.
       history.replaceState(null, '', query);
       show();
     };
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1800, (i) => visit(i % 2 ? '?testing=aframe' : '?'));
-    } else if (stage.bar) {
-      button(stage.bar, '?testing=aframe', () => visit('?testing=aframe'));
-      button(stage.bar, '?testing=vr&missing=', () => visit('?testing=vr&missing='));
-      button(stage.bar, 'no query', () => visit('?'));
-    }
+    visit(QUERIES[0]!);
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'query string', QUERIES, visit, { ms: 1800 });
   },
 });

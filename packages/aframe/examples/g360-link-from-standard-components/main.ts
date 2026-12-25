@@ -1,10 +1,10 @@
 // Building a link from standard components: an empty entity, then geometry, then a flat material
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
-import { button } from '../../shared/controls.ts';
 import { sway } from '../../shared/card.ts';
 import { photos } from '../../shared/gallery.ts';
 import { showStatus } from '../../shared/log.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 const STEPS = [
   '<a-entity class="link"></a-entity>   (renders nothing)',
@@ -27,22 +27,16 @@ export default aframeExample(import.meta.url, {
 
   run(stage) {
     const link = q(stage, '#link');
-    let step = 0;
-    const apply = (i: number): void => {
-      step = i;
+    const apply = (step: string): void => {
+      const i = STEPS.indexOf(step);
       if (i >= 1) link.setAttribute('geometry', 'primitive: plane; height: 1; width: 1');
       else link.removeAttribute('geometry');
       if (i >= 2) link.setAttribute('material', 'shader: flat; src: #cubes-thumb');
       else link.removeAttribute('material');
-      showStatus(stage, STEPS.join('\n') + `\n\nshowing step ${i + 1}`, STEPS[i]!);
+      showStatus(stage, STEPS.join('\n') + `\n\nshowing step ${i + 1}`, step);
     };
-    apply(0);
-    if (stage.preview) {
-      sway(stage);
-      stage.every(1700, () => apply((step + 1) % STEPS.length));
-    } else if (stage.bar) {
-      button(stage.bar, 'Add the next component', () => apply((step + 1) % STEPS.length));
-      button(stage.bar, 'Start over', () => apply(0));
-    }
+    apply(STEPS[0]!);
+    if (stage.preview) sway(stage);
+    cycleValues(stage, 'step', STEPS, apply, { ms: 1700 });
   },
 });

@@ -104,6 +104,10 @@ Found while building this gallery. Read before building an example; add to it.
 - **The default lights do not come back** when the page's last light is removed: the scene goes dark. Call
   `restoreDefaultLights` (`lights.ts`) after removing it. `test/aframe-switch-effects.test.ts` checks both of
   these, `test/aframe-default-lights.test.ts` the other examples that remove their last light.
+- **`shadowMapWidth` and `shadowMapHeight` do not resize a shadow map that has rendered**: A-Frame sets only
+  `shadow.mapSize`, and three.js sizes `shadow.map` once, so shadows land in the wrong place or are cut off. After
+  setting them, call `shadow.dispose()` and set `shadow.map = null` on the light (`el.getObject3D('light').shadow`).
+  `test/aframe-shadow-map.test.ts` checks the example that does it.
 - **`sphericalEnvMap` is deprecated in 1.8.0**: it warns and acts as an equirectangular `envMap`.
 - **The ambient-occlusion map reads the first UV set** with three 0.184; the docs' second-UV advice is stale.
 - **`wasd-controls` ignores keys unless `document.activeElement === document.body`**: click the view first.

@@ -1,4 +1,5 @@
 // Tune a directional light's shadow camera: frustum size and shadow map resolution
+import type { DirectionalLight } from 'three';
 import { sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
 import { slider } from '../../shared/controls.ts';
@@ -26,8 +27,11 @@ export default aframeExample(import.meta.url, {
     };
     slider(stage.bar!, 'frustum ±', [1, 8, 0.5], 3, frustum);
     slider(stage.bar!, 'shadow map size', [64, 2048, 64], 512, (v) => {
-      sun.setAttribute('light', 'shadowMapWidth', v);
-      sun.setAttribute('light', 'shadowMapHeight', v);
+      sun.setAttribute('light', { shadowMapWidth: v, shadowMapHeight: v });
+      // three.js sizes the map once, when there is none: free the old one so that the next frame makes a new one.
+      const { shadow } = sun.getObject3D('light') as DirectionalLight;
+      shadow!.dispose();
+      shadow!.map = null;
     });
     slider(stage.bar!, 'shadowBias', [-0.002, 0.002, 0.0001], 0, (v) => sun.setAttribute('light', 'shadowBias', v));
   },

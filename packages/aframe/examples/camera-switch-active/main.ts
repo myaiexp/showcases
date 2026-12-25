@@ -1,7 +1,7 @@
 // Only the active camera renders; setting active: true on another switches the view
 import { q } from '../../shared/dom.ts';
-import { button } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { cycleValues } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -21,7 +21,6 @@ export default aframeExample(import.meta.url, {
       stage.caption(`camera#${id} is active`);
     };
     use('front');
-    if (stage.bar) for (const id of ids) button(stage.bar, id, () => use(id));
-    if (stage.preview) stage.every(1800, (i) => use(ids[i % ids.length]!));
+    cycleValues(stage, 'camera', ids, use, { ms: 1800 });
   },
 });
