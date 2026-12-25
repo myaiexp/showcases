@@ -1,4 +1,6 @@
 // Shared D3 mount: sized box, control bar, timers, card replays, teardown
+// By name, or the production build drops it and selections have no .transition() (d3 declares no side effects).
+import 'd3-transition';
 import * as d3 from 'd3';
 import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { Cleanup, MountContext } from '@/types.ts';
