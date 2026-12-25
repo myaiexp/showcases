@@ -51,7 +51,10 @@ const mount: Mount = (el, { preview }) => {
     const resize = (large: boolean): void => {
       big = large;
       scroller.classList.toggle('big', large);
-      ScrollTrigger.refresh();
+      // The static refresh() measures every trigger on the page and restarts their scrubs, so a card in
+      // the gallery refreshes its own two.
+      if (preview) st.forEach((t) => t.refresh());
+      else ScrollTrigger.refresh();
     };
     if (preview) {
       gsap.to(scroller, { scrollTo: { y: 'max' }, duration: 4, ease: 'sine.inOut', repeat: -1, yoyo: true });

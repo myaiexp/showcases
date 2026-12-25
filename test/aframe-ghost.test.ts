@@ -59,7 +59,7 @@ const CARDS: Record<string, { every: number; timers?: number[]; glide: number; s
   'cursor-states-and-events': {
     every: 1200,
     glide: 500,
-    stops: [[0.3, 0.45, 'click'], [0.5, 0.45, 'click'], [0.7, 0.45, 'click'], [0.9, 0.45, 'click']],
+    stops: [[0.3, 0.55, 'click'], [0.5, 0.55, 'click'], [0.7, 0.55, 'click'], [0.9, 0.55, 'click']],
   },
   'cursor-raycaster-config': { every: 1300, glide: 500, stops: [[0.35, 0.5, 'click'], [0.5, 0.5, 'click'], [0.65, 0.5, 'click']] },
   'g360-gallery': { every: 2400, glide: 500, stops: [[0.62, 0.62, 'click'], [0.5, 0.62, 'click'], [0.38, 0.62, 'click']] },

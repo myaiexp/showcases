@@ -33,7 +33,7 @@ export default aframeExample(import.meta.url, {
     }
     stage.caption('Move over the shapes; click with either button');
     if (stage.preview) {
-      tour(stage, [[0.3, 0.45], [0.5, 0.45], [0.7, 0.45], [0.9, 0.45]], { every: 1200, glide: 500, from: [0.1, 0.5] });
+      tour(stage, [[0.3, 0.55], [0.5, 0.55], [0.7, 0.55], [0.9, 0.55]], { every: 1200, glide: 500, from: [0.1, 0.5] });
     }
   },
 });

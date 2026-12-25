@@ -141,10 +141,21 @@ export function createChart(el: HTMLElement, { preview }: MountContext, spec: IS
     release() {
       if (released) return;
       released = true;
+      stopProgressive(vchart);
       vchart.release();
       container.remove();
     },
   };
+}
+
+/**
+ * VChart 2.2 paints a progressive (large-data) series one slice per animation frame, and release()
+ * leaves the next frame scheduled while taking the marks' compiler away, so releasing mid-paint throws
+ * "getCompiler is not a function" one frame later. The compiler's own clearProgressive() cancels
+ * that frame. Private in the typings, hence the cast.
+ */
+function stopProgressive(vchart: VChart): void {
+  (vchart as unknown as { _compiler?: { clearProgressive?(): void } })._compiler?.clearProgressive?.();
 }
 
 /** A small text readout under the chart, for event logs and getter results. */
