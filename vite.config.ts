@@ -6,6 +6,7 @@ import { globInvalidate } from './scripts/dev/glob-invalidate.ts';
 import { bundleGuard } from './scripts/dev/bundle-guard.ts';
 import { packageWatcher } from './scripts/dev/package-watcher.ts';
 import { serverRecord } from './scripts/dev/server-record-plugin.ts';
+import { stillPage } from './scripts/dev/still-page.ts';
 import { blocklyMedia } from './scripts/vite/blockly-media.ts';
 import { buildGuard } from './scripts/vite/build-guard.ts';
 import { cesiumAssets } from './scripts/vite/cesium-assets.ts';
@@ -35,6 +36,7 @@ export default defineConfig({
   // packageWatcher: packages/ is watched per directory and its vendored docs not at all,
   // because chokidar's per-file watches ran the VPS out of inotify watches. globInvalidate:
   // a file added mid-transform of src/registry.ts no longer leaves it cached stale.
+  // stillPage: a page opened with ?still never reloads on an edit (idea #8716).
   // cesiumAssets, blocklyMedia: CesiumJS's workers and imagery and Blockly's sprites, cursors and
   // sounds are loaded at run time, not imported. bundleGuard: under pnpm dev, the server exits
   // rather than bundle dependencies inside itself (scripts/dev/serve.ts). serverRecord: one
@@ -48,6 +50,7 @@ export default defineConfig({
     blocklyMedia(),
     packageWatcher(),
     globInvalidate,
+    stillPage,
     bundleGuard({ enabled: process.env['SHOWCASES_DEV_LAUNCHER'] === '1', root: ROOT }),
     serverRecord({
       enabled: !process.env['VITEST'],

@@ -362,6 +362,10 @@ their source maps (`scripts/dev/prebundle.ts`), and much of that is not handed b
   A claim names its holder by pid and start time, so a crashed server never blocks a restart.
   Each server holds about 20,000 inotify watches (measured 2026-12-23) and aino allows 524,288
   per user, room for about 26 servers, so memory is the limit on how many run at once.
+- **`?still` keeps a page from reloading** (`scripts/dev/still-page.ts`): with several builders on
+  one server, an edit by one reloads every open page and blanks another's screenshot. Open
+  `http://localhost:5173/?still#/d3/daylight` for a capture or a long check; the page hears of no
+  edit, and opening the URL again shows the current files. `pnpm cards:snapshot` does this itself.
 - **Vendored docs are not watched** (`scripts/dev/package-watcher.ts`), so restart the server
   with `--replace` after `pnpm vendor-docs`.
 
