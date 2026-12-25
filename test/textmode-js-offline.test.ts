@@ -101,3 +101,16 @@ describe('textmode.js examples size their cells in CSS pixels', () => {
     }
   });
 });
+
+/** textmode.export.js puts its export panel on document.body, where it would float over the gallery. */
+describe('textmode.js export examples', () => {
+  const exporters = [...examples, ...shared].filter(([, src]) => /\bExportPlugin\b/.test(stripComments(src)));
+
+  it('exist', () => {
+    expect(exporters).not.toEqual([]);
+  });
+
+  it.each(exporters)('%s hides the export panel as soon as the sketch exists', (_name, src) => {
+    expect(stripComments(src)).toMatch(/ExportPlugin\][^;]*;\s*t\.exportOverlay\.hide\(\)/);
+  });
+});

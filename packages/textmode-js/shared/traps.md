@@ -81,6 +81,16 @@ newest last, with the version it applies to.
   call: with `pixelDensity: 2`, `t.width` is twice the logical width and `fontSize: 16` draws 8-CSS-px cells
   (145 columns where 72 were meant). Every example passes `fontSize: stage.fontSize(cssPx)`, which
   multiplies by the density (`test/textmode-js-offline.test.ts`); input coordinates stay right either way.
+- **The export plugin's panel goes on `document.body`** (textmode.export.js 1.11.2), over the page and outside the
+  stage. `shared/export-kit.ts` hides it at once; `t.destroy()` removes it.
+- **`toSVG()` exports no glyphs from the default font** (1.11.2), only cell rectangles: it needs a font with
+  outlines, so `export-svg` loads a KaTeX `.woff`.
+- **`toSVG()` can hang the tab** (1.11.2): a glyph with a contour whose last point is a curve control point sends its
+  path loop back to the contour's start for ever, until the tab runs out of memory. Most round glyphs in the KaTeX
+  fonts are like that (`o`, `.`, `@`). In KaTeX_Typewriter these are safe: `+,-4HIJKMNUWXYZ[]_kmrvz|`. The export
+  panel's SVG format runs the same code.
+- **Video export takes `quality`, not `bitrate`** (1.11.2): the guide's `bitrate: 'high'` and `bitrateMode` options
+  are not in the types; the API page has it right.
 
 ## Showcases
 

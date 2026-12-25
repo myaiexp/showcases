@@ -965,6 +965,9 @@ importers:
       temporal-polyfill:
         specifier: ^1.0.9
         version: 1.0.9
+      textmode.export.js:
+        specifier: ^1.11.2
+        version: 1.11.2(textmode.js@0.19.0)
       textmode.figlet.js:
         specifier: ^1.0.7
         version: 1.0.7(textmode.js@0.19.0)
@@ -3028,6 +3031,10 @@ packages:
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
     engines: {node: ^14.21.3 || >=16}
 
+  '@noble/hashes@2.5.0':
+    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+    engines: {node: '>= 20.19.0'}
+
   '@nodable/entities@3.1.0':
     resolution: {integrity: sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ==}
 
@@ -4021,6 +4028,10 @@ packages:
 
   '@terrastruct/d2@0.1.33':
     resolution: {integrity: sha512-eK5hyfGIJFolC7sUsiKvWdY9xGFctTe3d+PSijo09IYDso8psztC+A4SammizXtlwYZpnnW0AtDjfBYauceSeA==}
+
+  '@textmode/document@4.1.0':
+    resolution: {integrity: sha512-fMM3vF51qrdaikKcGHBfwyitY7eVTm1qvIOlrs6ESlYv6jvCGcTIPWGczPXezlcl0QHdTaWHEZnm4Hp1tnkFsw==}
+    engines: {node: '>=24'}
 
   '@tsparticles/all@4.6.0':
     resolution: {integrity: sha512-2+LQFY0rcPDhIpAzxuzqROqKCeGTNX7gY+5C6ygi1F4WwNO6BGsYD9SIpFCH2keQ7o4OrHbD+NTQBL3DBLp7wA==}
@@ -5067,6 +5078,12 @@ packages:
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
+
+  '@types/dom-mediacapture-transform@0.1.12':
+    resolution: {integrity: sha512-d7/QsLRwF864A5mgIM/YrfiglHoYn7zgCcAoJgW404r+2DwnNr7EBbLnCWpmOMgH8y0te73L1AV6H1bmauaWFw==}
+
+  '@types/dom-webcodecs@0.1.13':
+    resolution: {integrity: sha512-O5hkiFIcjjszPIYyUSyvScyvrBoV3NOEEZx/pMlsu44TKzWNkLVBBxnxJz42in5n3QIolYOcBYFCPZZ0h8SkwQ==}
 
   '@types/draco3d@1.4.10':
     resolution: {integrity: sha512-AX22jp8Y7wwaBgAixaSvkoG4M/+PlAcm3Qs4OW8yT9DM4xUpWKeFhLueTAyZF39pviAdcDdeJoACapiAceqNcw==}
@@ -7387,6 +7404,9 @@ packages:
     resolution: {integrity: sha512-Ln0UQDlxH1BapMu3GPtf7CuYNwRZf2gwCuPqbyG6pB8WfmFpzqcy4xtAaAMUhnNqjMKTiCPZG2oMT3YSx8U2NA==}
     engines: {node: '>=0.10.0'}
 
+  gifenc@1.0.3:
+    resolution: {integrity: sha512-xdr6AdrfGBcfzncONUOlXMBuc5wJDtOueE3c5rdG0oNgtINLD+f2iFZltrBRZYzACRbKr+mSVU/x98zv2u3jmw==}
+
   gifuct-js@2.1.2:
     resolution: {integrity: sha512-rI2asw77u0mGgwhV3qA+OEgYqaDn5UNqgs+Bx0FGwSpuqfYn+Ir6RQY5ENNQ8SbIiG/m5gVa7CD5RriO4f4Lsg==}
 
@@ -8111,6 +8131,9 @@ packages:
 
   measury@0.1.5:
     resolution: {integrity: sha512-YS9nhEbFECQzM9V7kyYylASFwpMyajeRvVnpmfRnhZZwbl9AfpBW+C/o7YwmIQLjK8XFzPHt0OGR7GwqoDuWjA==}
+
+  mediabunny@1.66.4:
+    resolution: {integrity: sha512-VIPwwaVpY5mUnf9mAOJlBii4P1nHK05X8//veRjJrddn514BSOuYaMrUy1UReLMVVsm85id6eMu0z5K71Kkf+g==}
 
   melonjs@20.19.0:
     resolution: {integrity: sha512-BTaYNxf6MB/vd1niRuOmzN7knX7aJ/5OqA8gB75D9J22CKHchcUY6Ji/pUWsTHa7+7++tQMKz90HVbR+18vm/g==}
@@ -9183,6 +9206,11 @@ packages:
   text-segmentation@1.0.3:
     resolution: {integrity: sha512-iOiPUo/BGnZ6+54OsWxZidGCsdU8YbE4PSpdPinp7DeMtUJNJBoJ/ouUSTJjHkh1KntHaltHl/gDs2FC4i5+Nw==}
 
+  textmode.export.js@1.11.2:
+    resolution: {integrity: sha512-DlxhV4EMOkigy7sh8jd6BQR4BVkNOO4EgIKAQHq0UCgjw+5VF4pfxFbSVWQCUb8sTBUxZo76ROhq1gum5wb5VA==}
+    peerDependencies:
+      textmode.js: '>=0.19.0 <1.0.0'
+
   textmode.figlet.js@1.0.7:
     resolution: {integrity: sha512-hPBeKQImERSbwmP0EX/WPrzCcN873R5ctwxlkSSFO26/53tW5HuENcMaC7X6iY31U+NwdT/8TYMGBWOr717THg==}
     peerDependencies:
@@ -9405,6 +9433,9 @@ packages:
 
   unicode-properties@1.4.1:
     resolution: {integrity: sha512-CLjCCLQ6UuMxWnbIylkisbRj31qxHPAurvena/0iwSVbQ2G1VY5/HjV0IRabOEbDHlzZlRdCrD4NhB0JtU40Pg==}
+
+  unicode-segmenter@0.17.3:
+    resolution: {integrity: sha512-hKZwqBjJDmqNrq1+LjDxck1qLzJFcLLJM2Xq92ORRHOuau6GSHeELmn+uyk6zNH1CK9mogrUJGP9WJCJUQXMAw==}
 
   unicode-trie@2.0.0:
     resolution: {integrity: sha512-x7bc76x0bm4prf1VLg79uhAzKw8DVboClSN5VxJuQ+LKDOVEW9CdH+VY7SP+vX7xCYQqzzgQpFqz15zeLvAtZQ==}
@@ -12386,6 +12417,8 @@ snapshots:
 
   '@noble/hashes@1.8.0': {}
 
+  '@noble/hashes@2.5.0': {}
+
   '@nodable/entities@3.1.0': {}
 
   '@observablehq/plot@0.6.19':
@@ -13148,6 +13181,11 @@ snapshots:
   '@tanstack/virtual-core@3.19.11': {}
 
   '@terrastruct/d2@0.1.33': {}
+
+  '@textmode/document@4.1.0':
+    dependencies:
+      '@noble/hashes': 2.5.0
+      unicode-segmenter: 0.17.3
 
   '@tsparticles/all@4.6.0(@tsparticles/fractal-noise@4.6.0)(@tsparticles/noise-field@4.6.0(@tsparticles/engine@4.6.0)(@tsparticles/plugin-move@4.6.0(@tsparticles/engine@4.6.0)))(@tsparticles/perlin-noise@4.6.0)(@tsparticles/plugin-emitters@4.6.0(@tsparticles/engine@4.6.0)(@tsparticles/plugin-interactivity@4.6.0(@tsparticles/engine@4.6.0)))(@tsparticles/plugin-interactivity@4.6.0(@tsparticles/engine@4.6.0))(@tsparticles/plugin-move@4.6.0(@tsparticles/engine@4.6.0))(@tsparticles/simplex-noise@4.6.0)':
     dependencies:
@@ -14488,6 +14526,12 @@ snapshots:
       '@types/d3-zoom': 3.0.9
 
   '@types/deep-eql@4.0.2': {}
+
+  '@types/dom-mediacapture-transform@0.1.12':
+    dependencies:
+      '@types/dom-webcodecs': 0.1.13
+
+  '@types/dom-webcodecs@0.1.13': {}
 
   '@types/draco3d@1.4.10': {}
 
@@ -17731,6 +17775,8 @@ snapshots:
 
   get-value@2.0.6: {}
 
+  gifenc@1.0.3: {}
+
   gifuct-js@2.1.2:
     dependencies:
       js-binary-schema-parser: 2.0.3
@@ -18554,6 +18600,11 @@ snapshots:
   mdurl@2.1.0: {}
 
   measury@0.1.5: {}
+
+  mediabunny@1.66.4:
+    dependencies:
+      '@types/dom-mediacapture-transform': 0.1.12
+      '@types/dom-webcodecs': 0.1.13
 
   melonjs@20.19.0: {}
 
@@ -19820,6 +19871,14 @@ snapshots:
     dependencies:
       utrie: 1.0.2
 
+  textmode.export.js@1.11.2(textmode.js@0.19.0):
+    dependencies:
+      '@textmode/document': 4.1.0
+      fflate: 0.8.3
+      gifenc: 1.0.3
+      mediabunny: 1.66.4
+      textmode.js: 0.19.0
+
   textmode.figlet.js@1.0.7(textmode.js@0.19.0):
     dependencies:
       textmode.js: 0.19.0
@@ -20088,6 +20147,8 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
       unicode-trie: 2.0.0
+
+  unicode-segmenter@0.17.3: {}
 
   unicode-trie@2.0.0:
     dependencies:

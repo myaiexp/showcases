@@ -14,7 +14,8 @@
         "!docs/examples.md",
         "api/textmode.js/**/*.md",
         "api/textmode.filters.js/**/*.md",
-        "api/textmode.figlet.js/**/*.md"
+        "api/textmode.figlet.js/**/*.md",
+        "api/textmode.export.js/**/*.md"
       ]
     }
   ]
