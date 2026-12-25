@@ -21,7 +21,7 @@ export default aframeExample(import.meta.url, {
     const apply = (text: string): void => {
       const parsed = styleParser.parse(text);
       log.show([`parse('${text}')`, `-> ${JSON.stringify(parsed)}`, `stringify(parsed) -> "${styleParser.stringify(parsed)}"`].join('\n'));
-      // The parsed string is just data: feed it to a component as an object.
+      // Only dur comes from the parsed object, whose values are strings; a sample without one spins at 2000 ms.
       box.setAttribute('animation', { property: 'rotation', from: '0 0 0', to: '0 360 0', dur: Number(parsed.dur) || 2000, loop: true, easing: 'linear' });
     };
     apply(samples[0]!);

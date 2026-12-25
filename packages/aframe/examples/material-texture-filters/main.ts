@@ -1,4 +1,4 @@
-// magFilter nearest vs linear on a magnified texture; minFilter on the minified far edge
+// magFilter nearest vs linear on a magnified texture
 import { seededXorshift } from '@/random.ts';
 import { sway } from '../../shared/card.ts';
 import { q } from '../../shared/dom.ts';
