@@ -6,12 +6,14 @@
 // Compare two snapshots with `pnpm cards:compare before.json after.json`.
 //
 // Each run drives its own named caxi browser, so two snapshots never share a page, and stops
-// it at the end to free the box-wide Chrome slot. The file is rewritten after every package
+// it at the end to free the box-wide Chrome slot. That browser renders WebGL in software;
+// CHROME_DEVTOOLS_AXI_CHROME_ARGS replaces its flags (cards-browser.ts). The file is rewritten after every package
 // with `done: false` until the last one lands, so a stalled run leaves what it had.
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { onPath } from '../check/run.ts';
+import { browserEnv, noWebglMessage, WEBGL_PROBE } from './cards-browser.ts';
 import type { CardRecord, PackageRecord, Snapshot } from './cards-diff.ts';
 
 const { values: opts, positionals } = parseArgs({
@@ -53,7 +55,7 @@ const query: Snapshot['query'] = {
 };
 const cardTimeoutMs = int('card-timeout', opts['card-timeout'], 5) * 1000;
 
-const env = { ...process.env, CHROME_DEVTOOLS_AXI_SESSION: `cards-snapshot-${process.pid}` };
+const env = browserEnv(process.env, process.pid);
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 function caxi(...args: string[]): { ok: boolean; out: string } {
@@ -130,6 +132,11 @@ async function snapshotPackage(pkg: string, run: number): Promise<PackageRecord>
   });
   const url = `${base}dev/cards.html?${params}`;
   if (!(await load(url))) return { done: false, results: [], pageErrors: [], failure: 'cards page never loaded' };
+  const probe = read<{ webgl: boolean }>(url, WEBGL_PROBE);
+  if (!probe?.webgl) {
+    caxi('stop');
+    fail(probe ? noWebglMessage(env) : 'the browser did not answer whether it has WebGL');
+  }
 
   let lastCount = -1;
   let lastProgress = Date.now();

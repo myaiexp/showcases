@@ -258,7 +258,8 @@ The pattern takes only these changes:
    `CHROME_DEVTOOLS_AXI_CHROME_ARGS='--enable-unsafe-swiftshader --use-angle=swiftshader'` before
    the `caxi open` that starts the browser (`caxi stop` first if one runs); its Chrome then renders
    WebGL through SwiftShader. Checked 2026-12-20 on a Phaser showcase with caxi's browser on shelly.
-   `pnpm cards:snapshot` passes the environment on to its caxi, so set it there too.
+   `pnpm cards:snapshot` sets those flags itself when the variable is unset, and stops if its
+   browser still has no WebGL.
    caxi's Chrome is killed at 1.2 GB. Chrome itself is ~330 MB and the page ~90 MB, but a
    heavy card can cost far more: the first Mosaic (DuckDB) card adds ~330 MB, so 16 live
    cards crash. `&keep=<N>` keeps only the newest N mounted, running older cards'
