@@ -1,8 +1,8 @@
 // HyperFrames examples load nothing remote: CDN scripts are bundled, other URLs are refused
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { CDN_URL, LIB_KEYS } from '../packages/hyperframes/shared/libs.ts';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { CDN_URL, localize } from '../packages/hyperframes/shared/libs.ts';
 import { exampleSources } from './example-sources.ts';
 import { stripComments } from './source-text.ts';
 
@@ -24,9 +24,37 @@ function installed(pkg: string): string {
   return (JSON.parse(json) as { version: string }).version;
 }
 
-const stripHtml = (src: string): string => src.replace(/<!--[\s\S]*?-->/g, '');
-/** Any absolute http(s) URL other than a jsDelivr npm one or an XML namespace. */
-const REMOTE = /https?:\/\/(?!www\.w3\.org\/)(?!cdn\.jsdelivr\.net\/npm\/)[^\s"'`)<>]+/;
+const ORIGIN = 'https://gallery.test';
+// localize() writes the bundled copies as absolute URLs on the page's own origin.
+beforeAll(() => vi.stubGlobal('location', new URL(`${ORIGIN}/showcases/`)));
+afterAll(() => vi.unstubAllGlobals());
+
+describe('localize', () => {
+  const script = (url: string): string => `<script src="${url}"></script>`;
+  const CDN = 'https://cdn.jsdelivr.net/npm';
+
+  it('points a bundled URL at a file this page serves', async () => {
+    const out = await localize(script(`${CDN}/gsap@3.15.1/dist/gsap.min.js`));
+    expect(out).toMatch(/^<script src="https:\/\/gallery\.test\/[^"]*gsap\.min[^"]*\.js[^"]*"><\/script>$/);
+  });
+
+  it('throws on a package file that is not bundled, naming the row to add', async () => {
+    await expect(localize(script(`${CDN}/gsap@3.15.1/dist/Flip.min.js`))).rejects.toThrow('add "gsap/dist/Flip.min.js"');
+  });
+
+  it.each([
+    ['a jsDelivr URL with no version', `${CDN}/gsap/dist/gsap.min.js`],
+    ['a jsDelivr URL with no file', `${CDN}/gsap@3.15.1`],
+    ['another host', 'https://example.com/gsap.min.js'],
+  ])('throws on %s', async (_what, url) => {
+    await expect(localize(script(url))).rejects.toThrow(`load nothing remote, found ${url}`);
+  });
+
+  it('leaves XML namespaces alone', async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
+    expect(await localize(svg)).toBe(svg);
+  });
+});
 
 describe('hyperframes compositions load only bundled scripts', () => {
   const files = compositions();
@@ -35,11 +63,10 @@ describe('hyperframes compositions load only bundled scripts', () => {
     expect(files.length).toBeGreaterThan(0);
   });
 
-  it.each(files)('%s', (_name, src) => {
-    const html = stripHtml(src);
-    expect(html).not.toMatch(REMOTE);
-    for (const [url, pkg, version, file] of html.matchAll(CDN_URL)) {
-      expect(LIB_KEYS, `${url} is bundled in shared/libs.ts`).toContain(`${pkg}/${file}`);
+  it.each(files)('%s', async (_name, html) => {
+    // The stage's own check, so whatever would throw in the browser fails here.
+    await localize(html);
+    for (const [url, pkg, version] of html.matchAll(CDN_URL)) {
       expect(version, `${url} names the installed version`).toBe(installed(pkg!));
     }
     // A fetch inside a composition would reach the network at play time; files come through `files`.

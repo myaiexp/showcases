@@ -31,9 +31,6 @@ const LIBS: Record<string, () => string | Promise<string>> = {
 /** Every jsDelivr npm URL, captured as package (scoped or not), version and file path. */
 export const CDN_URL = /https:\/\/cdn\.jsdelivr\.net\/npm\/((?:@[\w.-]+\/)?[\w.-]+)@([\w.-]+)\/([\w./-]+)/g;
 
-/** The `<package>/<file>` keys `localize()` knows, for the offline test. */
-export const LIB_KEYS: readonly string[] = Object.keys(LIBS);
-
 const threeModuleUrl = once(async () => {
   const [core, mod] = await Promise.all([
     import('/node_modules/three/build/three.core.js?raw'),
