@@ -1,6 +1,7 @@
 // reflection on the scene: metallic spheres with and without the default environment
 import { sway } from '../../shared/card.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { reflectionSwitch } from '../../shared/reflection.ts';
 import { flip } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
@@ -15,9 +16,10 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const show = (): void => stage.caption(`reflection on the scene: ${stage.scene.hasAttribute('reflection')}`);
     show();
+    // setAttribute('reflection', …) and removeAttribute('reflection'), minus what the component leaves behind.
+    const setReflection = reflectionSwitch(stage.scene, 'directionalLight: a-light#dirlight');
     const set = (on: boolean): void => {
-      if (on) stage.scene.setAttribute('reflection', 'directionalLight: a-light#dirlight');
-      else stage.scene.removeAttribute('reflection');
+      setReflection(on);
       show();
     };
     if (stage.preview) sway(stage, { yaw: 8 });

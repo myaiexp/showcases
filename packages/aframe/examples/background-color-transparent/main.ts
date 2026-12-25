@@ -24,8 +24,7 @@ export default aframeExample(import.meta.url, {
     };
     show();
     if (stage.bar) {
-      color(stage.bar, 'color', '#223344', (r, g, b) => {
-        const hex = '#' + [r, g, b].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+      color(stage.bar, 'color', '#223344', (hex) => {
         stage.scene.setAttribute('background', 'color', hex);
         show();
       });

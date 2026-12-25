@@ -49,7 +49,8 @@ SwiftShader**).
   `test/aframe-start-events.test.ts` fires each one twice and lists the examples that have one.
   So does a loop whose data changes while it runs (`test/aframe-animation-updates.test.ts`).
   Free a mesh the example made itself with `disposeObject3D` (`shared/dispose.ts`) before replacing or removing it
-  (`test/aframe-dispose.test.ts`).
+  (`test/aframe-dispose.test.ts`), and switch the scene's `reflection` with `reflectionSwitch`
+  (`shared/reflection.ts`, `test/aframe-reflection.test.ts`).
   Test a component or a key-driven card on the real A-Frame with `entityScene` (`test/aframe-entities.ts`: entities
   under happy-dom, no renderer), as `test/aframe-components.test.ts` and `test/aframe-wasd-axes.test.ts` do.
   Call component, `utils` and `this` members directly (`el.components.sound!.playSound()`), or declare the

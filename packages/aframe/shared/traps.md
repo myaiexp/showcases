@@ -108,6 +108,9 @@ Found while building this gallery. Read before building an example; add to it.
   `shadow.mapSize`, and three.js sizes `shadow.map` once, so shadows land in the wrong place or are cut off. After
   setting them, call `shadow.dispose()` and set `shadow.map = null` on the light (`el.getObject3D('light').shadow`).
   `test/aframe-shadow-map.test.ts` checks the example that does it.
+- **`reflection` frees nothing when removed**: each init makes a new cube target and scene listeners, and disposing the
+  target still leaves three's prefiltered copy of it. Switch it with `reflectionSwitch` (`reflection.ts`), which keeps
+  one target. `test/aframe-reflection.test.ts` checks it.
 - **`sphericalEnvMap` is deprecated in 1.8.0**: it warns and acts as an equirectangular `envMap`.
 - **`refract` counts only when an `envMap` first loads**: A-Frame keeps the texture, its reflection or refraction mode
   included, per `envMap` value for the whole page. Setting `refract` later does nothing, and `refractionRatio` has no

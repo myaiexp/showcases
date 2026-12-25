@@ -68,7 +68,8 @@ export function fakeEntities(report: (call: string) => void): () => void {
     components: {
       get(this: Element) {
         const pool = { requestEntity: () => document.createElement('a-entity'), returnEntity: (el: Element) => said(el, 'returned') };
-        return Object.fromEntries(this.getAttributeNames().map((name) => [name, { data: read(this, name), schema: read(this, name) ?? {}, ...pool }]));
+        const reflection = { cubeCamera: {}, cubeRenderTarget: {} };
+        return Object.fromEntries(this.getAttributeNames().map((name) => [name, { data: read(this, name), schema: read(this, name) ?? {}, ...pool, ...reflection }]));
       },
     },
     object3D: { get(this: Element) { return of(object3Ds, this, () => ({ type: 'Group', visible: true, position: { x: 0, y: 0, z: 0 }, children: [] })); } },

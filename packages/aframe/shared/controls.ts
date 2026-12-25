@@ -42,14 +42,7 @@ export function button(bar: HTMLElement, label: string, onClick: () => void): HT
   return ui.button(bar, { label, onClick });
 }
 
-/** A colour input; onInput gets r, g, b in 0..1. */
-export function color(bar: HTMLElement, label: string, hex: string, onInput: (r: number, g: number, b: number) => void): HTMLInputElement {
-  return ui.color(bar, {
-    label,
-    value: hex,
-    onInput: (h) => {
-      const n = parseInt(h.slice(1), 16);
-      onInput(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
-    },
-  }).input;
+/** A colour input; onInput gets '#rrggbb', which A-Frame's colour properties take as it is. */
+export function color(bar: HTMLElement, label: string, value: string, onInput: (hex: string) => void): HTMLInputElement {
+  return ui.color(bar, { label, value, onInput }).input;
 }
