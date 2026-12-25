@@ -20,7 +20,7 @@ const HOST = String.raw`([a-z0-9-]+(?:\.[a-z0-9-]+)+)`;
 /** An absolute URL anywhere in a string, or a protocol-relative one where a value starts. */
 const ADDRESS = new RegExp(String.raw`(?:\b(?:https?|wss?):|^\s*|["'(=]\s*)\/\/${HOST}`, 'gi');
 const VALUE = new RegExp(String.raw`^\s*(?:https?:)?\/\/${HOST}`, 'i');
-const HTML_LOAD = new RegExp(String.raw`<[a-z][^<>]*\s(?:src|srcset|poster)\s*=\s*["']?(?:https?:)?\/\/${HOST}`, 'gi');
+const HTML_LOAD = new RegExp(String.raw`<(?:[a-z][^<>]*\s(?:src|srcset|poster)|link\s(?:[^<>]*\s)?href)\s*=\s*["']?(?:https?:)?\/\/${HOST}`, 'gi');
 const CSS_LOAD = new RegExp(String.raw`(?:(?<![\w$.-])url\(|@import)\s*["']?(?:https?:)?\/\/${HOST}`, 'gi');
 
 /**
@@ -30,7 +30,23 @@ const CSS_LOAD = new RegExp(String.raw`(?:(?<![\w$.-])url\(|@import)\s*["']?(?:h
 const isPlaceholder = (host: string): boolean =>
   /(?:^|\.)(?:example\.(?:com|net|org)|example|test|invalid|localhost)$/.test(host) || host === 'www.w3.org';
 
-const hostsIn = (text: string, pattern: RegExp): string[] => [...text.matchAll(pattern)].map((m) => m[1]!.toLowerCase());
+/** What HTML, CSS or plain text loads or names, each with its offset. */
+function usesInText(text: string): [use: string, offset: number][] {
+  const loads = [HTML_LOAD, CSS_LOAD].flatMap((pattern) => [...text.matchAll(pattern)]);
+  return [
+    ...loads.map((m): [string, number] => [`load from ${m[1]!.toLowerCase()}`, m.index]),
+    ...[...text.matchAll(ADDRESS)].map((m): [string, number] => [m[1]!.toLowerCase(), m.index]).filter(([host]) => !isPlaceholder(host)),
+  ];
+}
+
+/** `text` with every match blanked, not removed, so the offsets (and lines) stay those of the file. */
+const blank = (text: string, pattern: RegExp): string => text.replace(pattern, (m) => m.replace(/[^\n]/g, ' '));
+const CSS_COMMENT = /\/\*[\s\S]*?\*\//g;
+const HTML_COMMENT = /<!--[\s\S]*?-->/g;
+const STYLE = /<style\b[\s\S]*?<\/style\s*>/gi;
+/** A script that runs. An import map, or other data in a script element, is read as text instead. */
+const SCRIPT =
+  /(<script(?![^>]*\stype\s*=\s*["']?(?!["'\s>]|module\b|text\/javascript\b))(?:\s[^>]*)?>)([\s\S]*?)(<\/script\s*>)/gi;
 
 type Node = { type: string; start: number } & Record<string, unknown>;
 const isNode = (value: unknown): value is Node =>
@@ -83,11 +99,8 @@ function usesOf(node: Node): string[] {
     case 'JSXAttribute':
       return loadOf(nameOf(node['name']), node['value']);
     case 'Literal':
-    case 'TemplateElement': {
-      const text = textOf(node) ?? '';
-      const loads = [...hostsIn(text, HTML_LOAD), ...hostsIn(text, CSS_LOAD)].map((host) => `load from ${host}`);
-      return [...loads, ...hostsIn(text, ADDRESS).filter((host) => !isPlaceholder(host))];
-    }
+    case 'TemplateElement':
+      return usesInText(textOf(node) ?? '').map(([use]) => use);
     default:
       return [];
   }
@@ -100,20 +113,28 @@ function loadOf(attribute: string | null, value: unknown): string[] {
 }
 
 /**
- * Every network use in one .ts, .tsx or .css file, each reported once, on its first line. Code is
- * parsed, so a comment or sample code inside a string is not taken for a call. An address that is
- * put together at run time (`'https://' + host`) is not seen.
+ * Every network use in one .ts, .tsx, .css or .html file, each reported once, on its first line.
+ * Code is parsed, a page's inline scripts too, so a comment or sample code inside a string is not
+ * taken for a call. An address that is put together at run time (`'https://' + host`) is not seen.
  */
 export function networkUses(file: string, source: string): NetworkUse[] {
   const first = new Map<string, number>();
-  const add = (use: string, offset: number): void => {
-    if (!first.has(use)) first.set(use, source.slice(0, offset).split('\n').length);
+  const addAtLine = (use: string, line: number): void => {
+    if (!first.has(use)) first.set(use, line);
   };
+  const lineAt = (offset: number): number => source.slice(0, offset).split('\n').length;
+  const add = (use: string, offset: number): void => addAtLine(use, lineAt(offset));
 
   if (file.endsWith('.css')) {
-    // Blanked, not removed, so the offsets (and lines) stay those of the file.
-    const css = source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
-    for (const m of css.matchAll(CSS_LOAD)) add(`load from ${m[1]!.toLowerCase()}`, m.index);
+    for (const m of blank(source, CSS_COMMENT).matchAll(CSS_LOAD)) add(`load from ${m[1]!.toLowerCase()}`, m.index);
+  } else if (file.endsWith('.html')) {
+    const page = blank(source, HTML_COMMENT).replace(STYLE, (style) => blank(style, CSS_COMMENT));
+    for (const { 1: open, 2: code, index } of page.matchAll(SCRIPT)) {
+      const line = lineAt(index + open!.length);
+      for (const inner of networkUses(`${file}.ts`, code!)) addAtLine(inner.use, line + inner.line - 1);
+    }
+    const markup = page.replace(SCRIPT, (_script, open: string, code: string, close: string) => open + blank(code, /[^]+/) + close);
+    for (const [use, offset] of usesInText(markup)) add(use, offset);
   } else if (CANDIDATE.test(source)) {
     const { program, errors } = parseSync(file, source);
     if (errors.length > 0) throw new Error(`${file} does not parse: ${errors[0]!.message}`);
@@ -126,5 +147,5 @@ export function networkUses(file: string, source: string): NetworkUse[] {
     };
     visit(program);
   }
-  return [...first].map(([use, line]) => ({ use, line }));
+  return [...first].map(([use, line]) => ({ use, line })).sort((a, b) => a.line - b.line);
 }

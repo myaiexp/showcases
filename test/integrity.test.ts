@@ -4,24 +4,19 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stripCssComments } from './source-text.ts';
 import { CATEGORIES, SHOWCASES } from '../src/types.ts';
-import { packageSources } from './example-sources.ts';
+import { packagePages, packageSources } from './example-sources.ts';
+import { keptPromises } from './kept-promises.ts';
 import { NETWORK_ALLOWLIST, networkProblems } from './network-allowlist.ts';
 import { networkUses } from './network-use.ts';
 import { packedWrites } from './packed-writes.ts';
+import { pastesSeeded, pastesStage, renamesSeeded, writesFormatHeader } from './pasted-code.ts';
 import { sameBranches } from './same-branches.ts';
 import { ternaryTables } from './ternary-tables.ts';
-import { isScopedCss, loadPackage, packageSlugs, sourceUrls } from './tree.ts';
+import { isScopedCss, loadPackage, ROOT, packageSlugs, sourceUrls } from './tree.ts';
 import { docsProblems, trackedFiles } from './vendored-docs.ts';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-/** What a hand-written header starts with: the GLB magic number, or RIFF as a string or a number. */
-const FORMAT_MAGIC = /0x46546[cC]67|(['"`])RIFF(?:\1|\S{4}WAVE)|0x52494646|0x46464952/;
-/** The stage chrome's control bar style, or a control wrapper that only fills in label and signal. */
-const PASTED_STAGE = /flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px|\{ \.\.\.\w+, label, signal\b/;
-/** A promise kept in a module's own variable or map, or started as the module loads: a failure stays until reload. */
-const KEPT_PROMISE =
-  /^(?:export )?(?:let \w+: Promise<.*>(?: \| (?:null|undefined)\b|;)|const \w+ = (?:new Map<.*\bPromise<|(?:Promise\.all\(|new Promise\b|import\()))|^\s+let \w+: Promise<.*> \| null = null;[^}]*\?\?=/m;
 /** d2's engine replaces a stuck worker, so it clears its promise from outside the load as well. */
 const KEEPS_ITS_OWN = new Set(['d2/shared/engine.ts']);
 const hostOf = (url: string): string => new URL(url).host.replace(/^www\./, '');
@@ -65,28 +60,30 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   });
 
   it('sends nothing over the network, except the uses test/network-allowlist.ts explains', () => {
-    const found = packageSources(slug).flatMap(([file, text]) => networkUses(file, text).map((use) => ({ file, ...use })));
+    const files = [...packageSources(slug), ...packagePages(slug)];
+    const found = files.flatMap(([file, text]) => networkUses(file, text).map((use) => ({ file, ...use })));
     expect(networkProblems(found, NETWORK_ALLOWLIST[slug] ?? [])).toEqual([]);
   });
 
   it('takes its seeded random numbers from src/random.ts, not a pasted mulberry32', () => {
-    const pasted = packageSources(slug).filter(([, text]) => /0x6d2b79f5|\b1831565813\b/i.test(text));
+    const pasted = packageSources(slug).filter(([, text]) => pastesSeeded(text));
     expect(pasted.map(([file]) => file), "import { seeded } from '@/random.ts'").toEqual([]);
   });
 
   it('calls a seeded generator by its name in src/random.ts, never an alias or a second "seeded" or "rng"', () => {
-    const renamed = packageSources(slug).filter(([, text]) => /\bseeded\w* as \w|\bfunction (?:seeded|p?rng)\b/.test(text));
+    const renamed = packageSources(slug).filter(([, text]) => renamesSeeded(text));
     expect(renamed.map(([file]) => file), "import { seeded } from '@/random.ts'; name a generator of your own for what differs").toEqual([]);
   });
 
   it('builds its stage chrome and control wrappers from src/stage and src/ui, not a pasted copy', () => {
-    const pasted = packageSources(slug).filter(([, text]) => PASTED_STAGE.test(text));
+    const pasted = packageSources(slug).filter(([, text]) => pastesStage(text));
     expect(pasted.map(([file]) => file), 'use createChrome (src/stage/chrome.ts) and boundControls (src/ui/bound-controls.ts)').toEqual([]);
   });
 
   it('loads what a page shares through src/once.ts, which forgets a failed load', () => {
-    const kept = packageSources(slug).filter(([file, text]) => KEPT_PROMISE.test(text) && !KEEPS_ITS_OWN.has(`${slug}/${file}`));
-    expect(kept.map(([file]) => file), "import { once, onceByKey } from '@/once.ts'").toEqual([]);
+    const files = packageSources(slug).filter(([file]) => !KEEPS_ITS_OWN.has(`${slug}/${file}`));
+    const kept = files.flatMap(([file, text]) => keptPromises(file, text).map((line) => `${file}:${line}`));
+    expect(kept, "import { once, onceByKey } from '@/once.ts'").toEqual([]);
   });
 
   it('gives each state change its own statement, never two in one comma expression', () => {
@@ -95,7 +92,7 @@ describe.each(packageSlugs())('package %s', async (slug) => {
   });
 
   it('leaves GLB and WAV headers to src/assets, so each format has one writer', () => {
-    const writers = packageSources(slug).filter(([, text]) => FORMAT_MAGIC.test(text)).map(([file]) => file);
+    const writers = packageSources(slug).filter(([, text]) => writesFormatHeader(text)).map(([file]) => file);
     expect(writers, 'use packGlb or Glb (src/assets/gltf/) and wavBytes or wavBlob (src/assets/wav.ts)').toEqual([]);
   });
 
@@ -163,6 +160,13 @@ describe.each(packageSlugs())('package %s', async (slug) => {
       for (const ours of c.ours) expect(slugs, `${file} → ${ours}`).toContain(ours);
     }
   });
+});
+
+it('sends nothing over the network from the pages src/ puts examples in', () => {
+  const pages = globSync('src/**/*.html', { cwd: ROOT });
+  expect(pages).toContain('src/stage/frame.html');
+  const found = pages.flatMap((file) => networkUses(file, readFileSync(join(ROOT, file), 'utf8')).map((use) => ({ file, ...use })));
+  expect(networkProblems(found, [])).toEqual([]);
 });
 
 it('allows network uses only for packages that exist', () => {

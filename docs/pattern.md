@@ -114,7 +114,8 @@ a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm 
   mount tries again. A library that keeps its own failed init (Perspective, Vizzu) or never reports it
   (DuckDB) needs its files downloaded before it is started: `src/assets/download.ts` returns a file's
   bytes (`download`) or lends a blob: URL of it (`withLocalCopy`). The integrity test fails a module
-  that keeps a promise itself.
+  that keeps a promise itself (`test/kept-promises.ts`). Give such a variable its type: the test takes
+  an untyped `lib.preload()` for a promise only when the same file awaits it.
 - `src/boot-worker.ts`: `bootWorker(url, boot)` starts a page-wide worker. It rejects when the
   worker's script fails, and terminates a worker that did not start.
 
@@ -242,9 +243,10 @@ The pattern takes only these changes:
    docs refs on every pure example and showcase, unique titles) and each CSS file (one block
    under the example's `[data-example]`, no `@keyframes`, at most 300 lines, opening with a
    `/* header */` comment), plus comparisons' `sourceUrl` and `ours` slugs.
-   The network check (`test/network-use.ts`) reads every `.ts`, `.tsx` and `.css` file in
-   `examples/` and `shared/`. It fails request calls (`fetch`, `new WebSocket`, …), any remote
-   `src` or `url()`, and any string naming a real host; name placeholder hosts `*.example`,
+   The network check (`test/network-use.ts`) reads every `.ts`, `.tsx`, `.css` and `.html` file in
+   `examples/` and `shared/` (HyperFrames' compositions have a test of their own), and the pages in
+   `src/`. It fails request calls (`fetch`, `new WebSocket`, …), any remote
+   `src`, `<link href>` or `url()`, and any string naming a real host; name placeholder hosts `*.example`,
    `*.test` or `example.com`. A use that sends nothing from a card (a link target, a `blob:`
    fetch) gets an entry with its reason in `test/network-allowlist.ts`. It cannot see a request
    the library makes by itself, such as a default tile or font URL: that needs the package's own

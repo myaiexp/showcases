@@ -1,12 +1,13 @@
 // ZenUML sequence syntax: sync calls with nested blocks, replies, and if/par/try fragments
 import zenuml from '@mermaid-js/mermaid-zenuml';
+import { once } from '@/once.ts';
 import type { Mount } from '@/types.ts';
 import { playground } from '../../shared/playground.ts';
 import { mermaid } from '../../shared/setup.ts';
 
 // ZenUML is not bundled with mermaid: register the package as an external diagram once
 // for the page (zenuml.md § Integrating with your library/website).
-const registered = mermaid.registerExternalDiagrams([zenuml]);
+const registerZenuml = once(() => mermaid.registerExternalDiagrams([zenuml]));
 
 // Annotators pick a participant's symbol; `as` gives it a short alias; -> is an async message.
 const PARTICIPANTS = `zenuml
@@ -62,7 +63,7 @@ const PAR_TRY = `zenuml
     }`;
 
 const mount: Mount = async (el, ctx) => {
-  await registered;
+  await registerZenuml();
   return playground(el, ctx, {
     variants: [
       { label: 'Participants', code: PARTICIPANTS },

@@ -83,6 +83,53 @@ describe('stylesheets', () => {
   });
 });
 
+describe('pages', () => {
+  const page = (html: string): string[] => uses(html, 'frame.html');
+
+  it.each([
+    ['a script', '<script src="https://cdn.lib.dev/a.js"></script>'],
+    ['a script with no protocol', '<script defer src=//cdn.lib.dev/a.js></script>'],
+    ['a stylesheet', '<link rel="stylesheet" href="https://cdn.lib.dev/a.css" />'],
+    ['a stylesheet over several lines', "<link\n  rel='stylesheet'\n  href='//cdn.lib.dev/a.css'\n/>"],
+    ['an image', '<img alt="" src="https://cdn.lib.dev/a.png">'],
+    ['url() in a style element', '<style>body { background: url(//cdn.lib.dev/a.png) }</style>'],
+    ['@import in a style element', "<style>@import 'https://cdn.lib.dev/a.css';</style>"],
+    ['url() in a style attribute', '<p style="background: url(https://cdn.lib.dev/a.png)"></p>'],
+  ])('%s', (_name, html) => expect(page(html)).toContain('load from cdn.lib.dev'));
+
+  it('a stylesheet from a reserved host, which is still requested', () => {
+    expect(page('<link rel="stylesheet" href="https://example.com/a.css">')).toEqual(['load from example.com']);
+  });
+
+  it.each([
+    ['an import in a module script', "<script type=\"module\">\nimport x from 'https://esm.sh/x';\n</script>", 'esm.sh'],
+    ['an import map', '<script type="importmap">{ "imports": { "x": "https://esm.sh/x" } }</script>', 'esm.sh'],
+    ['a request in a script', '<script>fetch(url)</script>', 'fetch'],
+    ['a link', '<a href="https://lib.dev/docs">docs</a>', 'lib.dev'],
+  ])('%s', (_name, html, use) => expect(page(html)).toEqual([use]));
+
+  it('reports the line in the page, past comments and into scripts', () => {
+    const html = '<!-- one\ntwo -->\n<script>\n  const a = 1;\n  fetch(a);\n</script>\n<img src="//cdn.lib.dev/a.png">';
+    expect(networkUses('frame.html', html)).toEqual([
+      { use: 'fetch', line: 5 },
+      { use: 'load from cdn.lib.dev', line: 7 },
+      { use: 'cdn.lib.dev', line: 7 },
+    ]);
+  });
+
+  it.each([
+    ['an HTML comment', '<!-- <script src="https://cdn.lib.dev/a.js"></script> -->'],
+    ['a CSS comment', '<style>/* url(https://cdn.lib.dev/a.png) */ a { color: red }</style>'],
+    ['a script comment', '<script>\n// see https://lib.dev/docs\nconst a = 1;\n</script>'],
+    ['an SVG namespace', '<svg xmlns="http://www.w3.org/2000/svg"></svg>'],
+    ['data: and local addresses', '<link rel="icon" href="data:," /><script src="./a.js"></script><img src="/b.png">'],
+  ])('leaves %s alone', (_name, html) => expect(page(html)).toEqual([]));
+
+  it('throws on a script it cannot parse', () => {
+    expect(() => page('<script>fetch(url</script>')).toThrow(/frame\.html/);
+  });
+});
+
 it('throws on a source it cannot parse instead of passing it', () => {
   expect(() => networkUses('main.ts', 'fetch(url')).toThrow(/main\.ts/);
 });

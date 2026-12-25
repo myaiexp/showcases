@@ -8,5 +8,7 @@ import wasmUrl from '@lottiefiles/dotlottie-web/dotlottie-player.wasm?url';
 DotLottie.setWasmUrl(new URL(wasmUrl, document.baseURI).href);
 DotLottieWorker.setWasmUrl(new URL(wasmUrl, document.baseURI).href);
 
-/** Resolves once the CPU renderer's WASM is compiled (shared by every DotLottie on the page). */
-export const wasmReady: Promise<void> = DotLottie.preload();
+// Starts compiling the CPU renderer's WASM, which every DotLottie on the page shares, before the first
+// player asks for it. The promise isn't kept: the library logs a failed load and forgets it, so the
+// next player loads again.
+DotLottie.preload().catch(() => undefined);
