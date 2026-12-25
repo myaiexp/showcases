@@ -99,8 +99,9 @@ Found while building this gallery. Read before building an example; add to it.
   entity is, as a hover's return does. `test/aframe-start-events.test.ts` checks the events,
   `test/aframe-animation-updates.test.ts` the data changes.
 - **An animation of `position`, `rotation` or `scale` writes `object3D`, not component data**: the attribute text never
-  follows it, not with `debug` on the scene nor after `flushToDOM()`. Move the entity with `setAttribute` (in a `tick`)
-  where the attribute matters.
+  follows it, not with `debug` on the scene nor after `flushToDOM()`, and `componentchanged` never fires for it. Move
+  the entity with `setAttribute` (in a `tick`) where the attribute or the event matters
+  (`test/aframe-component-changed.test.ts`).
 - **The default lights do not come back** when the page's last light is removed: the scene goes dark. Call
   `restoreDefaultLights` (`lights.ts`) after removing it. `test/aframe-switch-effects.test.ts` checks both of
   these, `test/aframe-default-lights.test.ts` the other examples that remove their last light.
