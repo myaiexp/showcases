@@ -2,12 +2,11 @@
 // A-Frame examples read their GLB models as binary: what each <a-asset-item> asks for, who shares its URL, and what the cache keeps. Audio and video assets have a source to load
 import { Cache } from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Example, FrameEntry } from '../packages/aframe/shared/frame.ts';
+import { loadExample, sceneMarkup, stubCanvas } from './aframe-card-stage.ts';
 import { exampleSources } from './example-sources.ts';
 
 let urls = 0;
 beforeEach(() => {
-  vi.resetModules();
   // Every blob: URL is a new one, as in a browser.
   vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:https://gallery.test/${++urls}`);
 });
@@ -16,21 +15,7 @@ afterEach(() => {
   delete window.__aframeHost;
 });
 
-/** happy-dom has no canvas. This 2D context takes every call and draws nothing, for textures painted in code. */
-function stubCanvas(): void {
-  const context: unknown = new Proxy(() => context, { get: () => context, set: () => true });
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as never);
-}
-
-/** The example's markup, parsed but never attached, so nothing loads. */
-async function markup(slug: string): Promise<Document> {
-  let example: Example | undefined;
-  window.__aframeHost = { start: (entry: FrameEntry) => void (example = entry.example) };
-  await import(`../packages/aframe/examples/${slug}/main.ts`);
-  if (!example) throw new Error(`${slug} did not start`);
-  const { scene } = example;
-  return new DOMParser().parseFromString(typeof scene === 'function' ? scene({ preview: true }) : scene, 'text/html');
-}
+const markup = async (slug: string): Promise<Document> => sceneMarkup(await loadExample(slug));
 
 const responseType = (item: Element): string =>
   item.getAttribute('response-type') ?? (/\.glb(?:[?#]|$)/.test(item.getAttribute('src') ?? '') ? 'arraybuffer' : 'text');

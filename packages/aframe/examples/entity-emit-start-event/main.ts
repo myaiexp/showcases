@@ -9,7 +9,7 @@ export default aframeExample(import.meta.url, {
   scene: `
     <a-scene background="color: #0d1420">
       <a-entity id="spinner" geometry="primitive: box" material="color: #ef2d5e" position="-1.2 1.2 -3"
-                animation="property: rotation; to: 0 360 0; dur: 1200; easing: easeInOutQuad; startEvents: rotate"></a-entity>
+                animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 1200; easing: easeInOutQuad; startEvents: rotate"></a-entity>
       <a-sphere id="other" color="#ffc65d" radius="0.5" position="1.5 1.2 -3"></a-sphere>
       ${board('board', '0 3.1 -4', 5, 1.4, 52)}
       <a-plane rotation="-90 0 0" width="12" height="12" position="0 0 -3" color="#33414f"></a-plane>

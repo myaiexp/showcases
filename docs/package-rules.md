@@ -42,6 +42,8 @@ SwiftShader**).
   `<a-assets>` that the scene waits for but that has no source.
   `test/aframe-net.test.ts` and `test/aframe-host.test.ts` cover the runtime guard and the iframe host.
   `test/aframe-boards.test.ts` checks that a text board follows the entity it reports.
+  An animation with `startEvents` that ends where its event finds it needs a `from`, or it moves only once:
+  `test/aframe-start-events.test.ts` fires each one twice and lists the examples that have one.
   Test a component or a key-driven card on the real A-Frame with `entityScene` (`test/aframe-entities.ts`: entities
   under happy-dom, no renderer), as `test/aframe-components.test.ts` and `test/aframe-wasd-axes.test.ts` do.
   Call component, `utils` and `this` members directly (`el.components.sound!.playSound()`), or declare the

@@ -2,7 +2,7 @@
 // The rotation example's readout on the real A-Frame: the world yaw it prints is where the child points
 import { afterEach, expect, it } from 'vitest';
 import { attributeText } from '../packages/aframe/shared/dom.ts';
-import { cardStage, loadExample } from './aframe-card-stage.ts';
+import { cardStage, loadExample, sceneMarkup } from './aframe-card-stage.ts';
 import { AFRAME, entityScene } from './aframe-entities.ts';
 
 afterEach(() => {
@@ -13,7 +13,7 @@ afterEach(() => {
 it('prints the heading of the child, in the opening pose and after every step', async () => {
   const example = await loadExample('rotation-relative-and-update');
   // Plain entities with the example's rotations: a box needs the geometry system of a real scene.
-  const parent = new DOMParser().parseFromString(example.scene as string, 'text/html').querySelector('#parent')!;
+  const parent = sceneMarkup(example).querySelector('#parent')!;
   const child = parent.querySelector('#child2')!;
   const { scene } = await entityScene(
     `<a-entity id="parent" rotation="${attributeText(parent, 'rotation')}"><a-entity id="child2" rotation="${attributeText(child, 'rotation')}"></a-entity></a-entity>`,

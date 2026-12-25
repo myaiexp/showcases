@@ -10,7 +10,7 @@ export default aframeExample(import.meta.url, {
       <a-assets><audio id="river" src="${sounds.river()}" preload="auto"></audio></a-assets>
       <a-entity position="0 1.6 0" animation="property: rotation; to: 0 360 0; dur: 8000; easing: linear; loop: true">
         <a-sphere id="source" radius="0.3" color="#4CC3D9" position="0 0 -3"
-                  sound="src: #river; loop: true; autoplay: true; distanceModel: inverse; refDistance: 1; rolloffFactor: 1"
+                  sound="src: #river; loop: true; autoplay: true; distanceModel: inverse; refDistance: 1; rolloffFactor: 1; maxDistance: 30"
                   animation="property: position; from: 0 0 -1.5; to: 0 0 -12; dur: 4000; dir: alternate; easing: easeInOutSine; loop: true"></a-sphere>
       </a-entity>
     </a-scene>`,

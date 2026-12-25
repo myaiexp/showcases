@@ -31,7 +31,7 @@ export default aframeExample(import.meta.url, {
     const log = createLog(stage, { max: 7 });
     stage.scene.addEventListener('note', (e) => log((e as CustomEvent<string>).detail));
     const ray = q(stage, '#ray');
-    ray.addEventListener('raycaster-closest-entity-changed', (e) => log(`ray: closest-entity-changed (${e.detail?.el?.id ?? 'none'})`));
+    ray.addEventListener('raycaster-closest-entity-changed', (e) => log(`ray: closest-entity-changed (${e.detail.els[0]?.id ?? 'none'})`));
     if (stage.preview) sway(stage, { yaw: 4 });
   },
 });

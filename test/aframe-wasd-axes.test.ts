@@ -2,7 +2,7 @@
 // The wasd-controls-axes card, driven through A-Frame's own wasd-controls: the box's path, with and without lost keys
 import { afterEach, describe, expect, it } from 'vitest';
 import { attributeText } from '../packages/aframe/shared/dom.ts';
-import { cardStage, loadExample } from './aframe-card-stage.ts';
+import { cardStage, loadExample, sceneMarkup } from './aframe-card-stage.ts';
 import { entityScene } from './aframe-entities.ts';
 
 let dispose = (): void => {};
@@ -17,8 +17,7 @@ afterEach(() => {
 async function mounted(fps: number) {
   const example = await loadExample('wasd-controls-axes');
   // The box's own attributes, on a plain entity: a mesh needs the geometry system of a real scene.
-  const markup = new DOMParser().parseFromString(example.scene as string, 'text/html');
-  const box = markup.querySelector('#mover')!;
+  const box = sceneMarkup(example).querySelector('#mover')!;
   const { scene, frame } = await entityScene(
     `<a-entity id="mover" wasd-controls="${attributeText(box, 'wasd-controls')}" position="${attributeText(box, 'position')}"></a-entity>`,
   );

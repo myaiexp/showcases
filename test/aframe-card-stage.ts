@@ -13,6 +13,17 @@ export async function loadExample(slug: string): Promise<Example> {
   return entry.example;
 }
 
+/** The markup of an example's scene, parsed but never attached, so nothing loads. */
+export function sceneMarkup({ scene }: Example): Document {
+  return new DOMParser().parseFromString(typeof scene === 'function' ? scene({ preview: true }) : scene, 'text/html');
+}
+
+/** happy-dom has no canvas. This 2D context takes every call and draws nothing, for textures painted in code. */
+export function stubCanvas(): void {
+  const context: unknown = new Proxy(() => context, { get: () => context, set: () => true });
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as never);
+}
+
 /** A card's stage on `scene`; tick() runs every timer the example set once, whatever its `ms`. */
 export function cardStage(scene: HTMLElement) {
   const timers: { ms: number; fn: (i: number) => unknown; i: number }[] = [];

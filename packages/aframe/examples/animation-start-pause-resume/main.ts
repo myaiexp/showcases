@@ -8,7 +8,7 @@ export default aframeExample(import.meta.url, {
   scene: `
     <a-scene background="color: #10151c">
       <a-box id="box" position="-2 1.4 -4" color="#FFC65D"
-             animation="property: position; to: 2 1.4 -4; dur: 3000; easing: easeInOutQuad; dir: alternate; loop: true;
+             animation="property: position; from: -2 1.4 -4; to: 2 1.4 -4; dur: 3000; easing: easeInOutQuad; dir: alternate; loop: true;
                         startEvents: go; pauseEvents: freeze; resumeEvents: thaw"></a-box>
       <a-text value="startEvents: go    pauseEvents: freeze    resumeEvents: thaw" position="0 0.4 -4" width="6" align="center" color="#cfd8e3"></a-text>
     </a-scene>`,

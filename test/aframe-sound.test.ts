@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
-// Changing a sound's poolSize or positional rebuilds its pool, on A-Frame's real sound component
+// A-Frame's real sound component: poolSize and positional rebuild a sound's pool, and sound-positional-distance's controls start at its sound's values
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { rebuildSound } from '../packages/aframe/shared/audio.ts';
 import AFRAME from '../packages/aframe/shared/boot.ts';
+import { attributeText } from '../packages/aframe/shared/dom.ts';
 import type { Entity } from '../packages/aframe/shared/types.ts';
+import { cardStage, loadExample, sceneMarkup } from './aframe-card-stage.ts';
 
 interface PoolSound {
   isPlaying: boolean;
@@ -95,5 +97,29 @@ describe('rebuildSound', () => {
     expect(finishLoads).not.toThrow();
     expect(started).toBe(1);
     expect(playing(el)).toBe(1);
+  });
+});
+
+describe('sound-positional-distance', () => {
+  afterEach(() => delete window.__aframeHost);
+
+  it('starts every control at the value its sound has', async () => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:https://gallery.test/river');
+    const example = await loadExample('sound-positional-distance');
+    const markup = attributeText(sceneMarkup(example).querySelector('#source')!, 'sound')!;
+    const el = soundEntity(markup.replace('#river', 'river.wav'));
+    el.id = 'source';
+    const scene = document.createElement('div');
+    scene.append(el);
+    const bar = document.createElement('div');
+    await example.run!({ ...cardStage(scene).stage, preview: false, bar });
+
+    const shown = [...bar.querySelectorAll('label')].map((label) => {
+      const input = label.querySelector<HTMLInputElement | HTMLSelectElement>('input, select')!;
+      const value = input instanceof HTMLSelectElement ? input.selectedOptions[0]!.textContent : input.type === 'checkbox' ? input.checked : Number(input.value);
+      return [label.querySelector('.ctl-name')!.textContent, value];
+    });
+    expect(shown).toHaveLength(5);
+    expect(el.getAttribute('sound')).toMatchObject(Object.fromEntries(shown));
   });
 });

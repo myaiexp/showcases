@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
-// Step-driven A-Frame examples: a card's round does what using the full view's controls in order does
+// Step-driven A-Frame examples: a card's round does what using the full view's controls in order does.
+// Both sides run the same steps on inert stand-ins, so this cannot tell whether a step has any effect:
+// aframe-start-events.test.ts checks that for animations, on the real component.
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
 import { cardStage, loadExample } from './aframe-card-stage.ts';
@@ -92,7 +94,8 @@ it.each(SLUGS)('%s', async (slug) => {
   const full = await mounted(slug, false);
   expect(full.buttons.length).toBeGreaterThan(1);
   const pressed = [];
-  for (const button of full.buttons) pressed.push(await full.after(() => button.click()));
+  // Twice round: a step may leave something behind that changes the next round.
+  for (const button of [...full.buttons, ...full.buttons]) pressed.push(await full.after(() => button.click()));
   dispose();
 
   const card = await mounted(slug, true);
