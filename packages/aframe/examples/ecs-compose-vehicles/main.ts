@@ -1,4 +1,5 @@
 // Composition over inheritance: a car, boat, motorcycle and airplane from a few reusable components
+import { disposeObject3D } from '../../shared/dispose.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -31,18 +32,22 @@ export default aframeExample(import.meta.url, {
           w.position.set(x, -0.35, z);
           g.add(w);
         }
+        disposeObject3D(this.el.getObject3D('wheels'));
         this.el.setObject3D('wheels', g);
       },
       remove() {
+        disposeObject3D(this.el.getObject3D('wheels'));
         this.el.removeObject3D('wheels');
       },
     });
     AFRAME.registerComponent<{ span: number }>('wing', {
       schema: { span: { default: 2 } },
       update() {
+        disposeObject3D(this.el.getObject3D('wing'));
         this.el.setObject3D('wing', new THREE.Mesh(new THREE.BoxGeometry(this.data.span, 0.06, 0.6), new THREE.MeshStandardMaterial({ color: '#e8e8e8' })));
       },
       remove() {
+        disposeObject3D(this.el.getObject3D('wing'));
         this.el.removeObject3D('wing');
       },
     });

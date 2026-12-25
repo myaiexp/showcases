@@ -1,4 +1,5 @@
 // A system does the heavy lifting; its component only manages data through its lifecycle
+import { disposeObject3D } from '../../shared/dispose.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
@@ -29,9 +30,11 @@ export default aframeExample(import.meta.url, {
       update() {
         // The component only hands its data over.
         this.myObject = this.system.createComplexObject(this.data);
+        disposeObject3D(this.el.getObject3D('tower'));
         this.el.setObject3D('tower', this.myObject);
       },
       remove() {
+        disposeObject3D(this.el.getObject3D('tower'));
         this.el.removeObject3D('tower');
       },
     });

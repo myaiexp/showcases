@@ -88,6 +88,40 @@ describe('cards whose board reports the entity they change', () => {
   });
 });
 
+describe('faq-render-order', () => {
+  it('says what decides the order, whichever setting changed last', async () => {
+    const panes = Object.fromEntries(['#p1', '#p2', '#p3'].map((id) => [id, { renderOrder: 0 }]));
+    const renderer = { sortTransparentObjects: false };
+    let text = '';
+    const scene = {
+      querySelector: (sel: string) =>
+        sel === '#board' ? { setAttribute: (_: string, __: string, v: string) => void (text = v) } : { getObject3D: () => panes[sel] },
+      setAttribute: (_: string, data: typeof renderer) => void Object.assign(renderer, data),
+      getAttribute: () => renderer,
+    };
+    const card = cardStage(scene as unknown as HTMLElement);
+    dispose = card.dispose;
+    const bar = document.createElement('div');
+    document.body.append(bar);
+    await (await loadExample('faq-render-order')).run!({ ...card.stage, preview: false, bar });
+    const [sorting, renderOrder] = bar.querySelectorAll<HTMLInputElement>('input[type=checkbox]');
+
+    const expectTrueBoard = (): void => {
+      const ordered = panes['#p1']!.renderOrder !== panes['#p3']!.renderOrder;
+      expect(text).toContain(`sortTransparentObjects: ${renderer.sortTransparentObjects}`);
+      expect(text).toContain(ordered ? 'renderOrder: 0 far, 1 middle, 2 near' : 'renderOrder: all 0');
+      expect(text.includes('DOM order')).toBe(!ordered && !renderer.sortTransparentObjects);
+      expect(text.includes('renderOrder decides')).toBe(ordered);
+    };
+    expectTrueBoard();
+    for (const box of [renderOrder!, sorting!, sorting!, renderOrder!, sorting!, renderOrder!, renderOrder!, sorting!]) {
+      box.click();
+      expectTrueBoard();
+    }
+    bar.remove();
+  });
+});
+
 describe('html-register-primitive', () => {
   it('gives each primitive its own defaults and mappings', async () => {
     type Definition = { defaultComponents: Record<string, { primitive?: string }>; mappings: Record<string, string> };

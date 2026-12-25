@@ -63,6 +63,9 @@ Found while building this gallery. Read before building an example; add to it.
   MutationObserver delivers it in a microtask. To read the component's new data, use `queueMicrotask(read)`.
   Component attributes (`setAttribute('material', …)`) and `mixin` apply at once.
 - **`removeObject3D` deletes the key from `object3DMap`**; the docs say it sets it to null.
+- **`setObject3D` and `removeObject3D` do not dispose** what they replace or remove. For an object the example made
+  itself, call `disposeObject3D(el.getObject3D(name))` (`dispose.ts`) first, in `update` and in `remove`.
+  `test/aframe-dispose.test.ts` checks every example that calls either.
 - **`developing-with-threejs.md` uses `Matrix4.getInverse` and `applyMatrix`**, both gone from three.js: use
   `.copy(m).invert()` and `applyMatrix4`.
 

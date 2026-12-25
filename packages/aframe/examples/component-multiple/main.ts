@@ -1,4 +1,5 @@
 // multiple lets one entity hold several instances, told apart by this.id and this.attrName
+import { disposeObject3D } from '../../shared/dispose.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
@@ -16,10 +17,12 @@ export default aframeExample(import.meta.url, {
         const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), new THREE.MeshStandardMaterial({ color: this.data.color }));
         mesh.position.set(index * 1.2 - 0.6, this.data.height, 0);
         // attrName ("mark__red") gives each instance its own key in object3DMap.
+        disposeObject3D(this.el.getObject3D(this.attrName));
         this.el.setObject3D(this.attrName, mesh);
         this.el.sceneEl.emit('step', `update(): id "${this.id}", attrName "${this.attrName}"`);
       },
       remove() {
+        disposeObject3D(this.el.getObject3D(this.attrName));
         this.el.removeObject3D(this.attrName);
       },
     });

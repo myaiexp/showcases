@@ -20,18 +20,26 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const log = createLog(stage, { board: '#board', caption: false });
     const scene = stage.scene;
-    const set = (on: boolean): void => {
-      scene.setAttribute('renderer', { sortTransparentObjects: on });
-      log.show(`renderer sortTransparentObjects: ${on}\n${on ? 'transparent objects: furthest to nearest' : 'transparent objects: DOM order (pane 1 first)'}`);
+    let renderOrderSet = false;
+    // Both settings are read each time: which one decides does not depend on which changed last.
+    const show = (): void => {
+      const sorted: boolean = scene.getAttribute('renderer').sortTransparentObjects;
+      const order = renderOrderSet ? 'furthest to nearest, renderOrder decides' : sorted ? 'furthest to nearest' : 'DOM order (pane 1 first)';
+      log.show(`sortTransparentObjects: ${sorted}, renderOrder: ${renderOrderSet ? '0 far, 1 middle, 2 near' : 'all 0'}\ntransparent objects: ${order}`);
     };
-    set(false);
-    const order = (on: boolean): void => {
+    const setSorting = (on: boolean): void => {
+      scene.setAttribute('renderer', { sortTransparentObjects: on });
+      show();
+    };
+    const setRenderOrder = (on: boolean): void => {
       // Object3D.renderOrder wins over everything: the lowest value draws first.
       (['#p3', '#p2', '#p1'] as const).forEach((id, i) => (q(stage, id).getObject3D('mesh')!.renderOrder = on ? i : 0));
-      log.show(`renderer sortTransparentObjects: ${scene.getAttribute('renderer').sortTransparentObjects}\nrenderOrder ${on ? 'set: 0 far, 1 middle, 2 near' : 'all 0'}`);
+      renderOrderSet = on;
+      show();
     };
+    show();
     if (stage.preview) sway(stage, { yaw: 20 });
-    flip(stage, 'sortTransparentObjects', false, set, { ms: 2000 });
-    if (stage.bar) toggle(stage.bar, 'renderOrder far to near', false, order);
+    flip(stage, 'sortTransparentObjects', false, setSorting, { ms: 2000 });
+    if (stage.bar) toggle(stage.bar, 'renderOrder far to near', false, setRenderOrder);
   },
 });

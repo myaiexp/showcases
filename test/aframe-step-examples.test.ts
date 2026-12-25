@@ -3,6 +3,7 @@
 // Both sides run the same steps on inert stand-ins, so this cannot tell whether a step has any effect:
 // on the real A-Frame, aframe-start-events.test.ts checks that for animations and aframe-switch-effects.test.ts
 // for debug-flush-to-dom and basic-scene-lighting.
+import * as THREE from 'three';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
 import { cardStage, loadExample } from './aframe-card-stage.ts';
@@ -53,15 +54,7 @@ const FLIPS = [
   'renderer-sort-transparent-objects',
 ];
 
-const AFRAME = {
-  THREE: {
-    Mesh: class {
-      type = 'Mesh';
-    },
-    TorusKnotGeometry: class {},
-    MeshStandardMaterial: class {},
-  },
-};
+const AFRAME = { THREE };
 
 let calls: string[] = [];
 let restore = (): void => {};

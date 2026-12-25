@@ -1,4 +1,5 @@
 // A box component builds a three.js mesh in init, updates it in update and removes it in remove
+import { disposeObject3D } from '../../shared/dispose.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button, select, slider } from '../../shared/controls.ts';
@@ -41,6 +42,7 @@ export default aframeExample(import.meta.url, {
       },
 
       remove() {
+        disposeObject3D(this.el.getObject3D('mesh'));
         this.el.removeObject3D('mesh');
       },
     });

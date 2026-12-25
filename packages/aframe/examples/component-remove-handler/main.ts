@@ -1,4 +1,5 @@
 // remove runs on removeAttribute and when the entity is detached, to undo what the component added
+import { disposeObject3D } from '../../shared/dispose.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -14,6 +15,8 @@ export default aframeExample(import.meta.url, {
         this.el.sceneEl.emit('step', `halo added: object3DMap [${Object.keys(this.el.object3DMap)}]`);
       },
       remove() {
+        // removeObject3D only detaches the torus: its geometry and material need dispose().
+        disposeObject3D(this.el.getObject3D('halo'));
         this.el.removeObject3D('halo');
         this.el.sceneEl.emit('step', `remove(): object3DMap [${Object.keys(this.el.object3DMap)}]`);
       },

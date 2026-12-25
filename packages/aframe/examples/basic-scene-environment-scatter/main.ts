@@ -1,5 +1,6 @@
 // Dressing a scene with a component, here a scatter written from scratch in place of the environment component
 import { seeded } from '@/random.ts';
+import { disposeObject3D } from '../../shared/dispose.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { slider } from '../../shared/controls.ts';
@@ -33,9 +34,11 @@ export default aframeExample(import.meta.url, {
           tree.position.set(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
           forest.add(tree);
         }
+        disposeObject3D(this.el.getObject3D('scatter'));
         this.el.setObject3D('scatter', forest);
       },
       remove() {
+        disposeObject3D(this.el.getObject3D('scatter'));
         this.el.removeObject3D('scatter');
       },
     });

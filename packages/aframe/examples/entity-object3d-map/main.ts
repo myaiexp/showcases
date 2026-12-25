@@ -1,4 +1,5 @@
 // setObject3D, getObject3D and removeObject3D manage the three.js objects under an entity
+import { disposeObject3D } from '../../shared/dispose.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { board, createLog } from '../../shared/log.ts';
@@ -22,10 +23,12 @@ export default aframeExample(import.meta.url, {
 
     const keys = (): string => `object3DMap keys: [${Object.keys(el.object3DMap)}]`;
     const add = (): void => {
+      disposeObject3D(el.getObject3D('mesh'));
       el.setObject3D('mesh', new THREE.Mesh(new THREE.TorusKnotGeometry(0.5, 0.15), new THREE.MeshStandardMaterial({ color: '#7be0c3' })));
       log(`${keys()}, getObject3D('mesh') is a ${el.getObject3D('mesh')?.type}`);
     };
     const remove = (): void => {
+      disposeObject3D(el.getObject3D('mesh'));
       el.removeObject3D('mesh');
       log(`${keys()}, 'mesh' in map: ${'mesh' in el.object3DMap}, value: ${el.object3DMap.mesh}`);
     };
