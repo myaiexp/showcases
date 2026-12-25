@@ -1,6 +1,7 @@
 // A function that draws into any CanvasPath
 import * as d3 from 'd3';
 import type { Mount } from '@/types.ts';
+import { fitCanvas } from '../../shared/canvas.ts';
 import { slider } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
 
@@ -17,13 +18,7 @@ const mount: Mount = (el, ctx) =>
       stage.root.style.display = 'flex';
       stage.root.append(svg.node()!);
       const cv = document.createElement('canvas');
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      cv.width = (width - half) * dpr;
-      cv.height = height * dpr;
-      cv.style.width = `${width - half}px`;
-      cv.style.height = `${height}px`;
-      const context = cv.getContext('2d')!;
-      context.scale(dpr, dpr);
+      const context = fitCanvas(cv, width - half, height);
       stage.root.append(cv);
 
       // A hypotrochoid: one function, any target with moveTo / lineTo / closePath.

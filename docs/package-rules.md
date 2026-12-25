@@ -147,7 +147,8 @@ SwiftShader**).
   `stage.width` × `stage.height`. Own timers and simulations with `stage.own()`; teardown interrupts every
   transition under the root. Data comes from `shared/data.ts` (the docs' RIAA and volcano files, world-atlas)
   and `shared/api.ts`; `test/d3-offline.test.ts` fails any URL. Cards drive drag, zoom and brush with their own
-  API or `stage.ghost()`, whose drags queue page-wide; `test/d3-citations.test.ts` checks tags. Showcases pass
+  API or `stage.ghost()`, whose drags queue page-wide; `test/d3-citations.test.ts` checks tags. A canvas over
+  part of the stage is sized with `fitCanvas` (`shared/canvas.ts`), never by hand. Showcases pass
   `{ fill: true }` (lay out in `stage.onResize`) and load fonts through `shared/fonts.ts`; pure models live
   beside them with a `test/d3-<slug>.test.ts`.
 - **deck.gl** (`deck-gl`): render on `createStage`'s device (`new Deck({device: stage.device})`) and clean up

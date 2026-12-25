@@ -1,5 +1,6 @@
 // The city: 10,000 dots on a canvas, the sampled ones flash 400 ms
 import * as d3 from 'd3';
+import { fitCanvas } from '../../shared/canvas.ts';
 import { FLASH_MS, PALETTE } from './data.ts';
 import type { Rect } from './layout.ts';
 import { citySide } from './poll.ts';
@@ -58,15 +59,11 @@ export function createCityView(parent: HTMLElement): CityView {
 
   return {
     place(r) {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
       box = { w: r.w, h: r.h };
       cell = r.w / side;
-      for (const [c, x] of [[canvas, ctx], [base, bctx]] as const) {
-        c.width = Math.round(r.w * dpr);
-        c.height = Math.round(r.h * dpr);
-        x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      canvas.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+      for (const c of [canvas, base]) fitCanvas(c, r.w, r.h);
+      canvas.style.left = `${r.x}px`;
+      canvas.style.top = `${r.y}px`;
       drawBase();
       blit();
       lit = false;

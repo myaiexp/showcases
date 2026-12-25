@@ -1,6 +1,6 @@
 // Day length over latitude and date as a heat map, with the pin's latitude as a curve beneath and the date marked
 import * as d3 from 'd3';
-import { fitCanvas } from './fit.ts';
+import { fitCanvas } from '../../shared/canvas.ts';
 import { clamp, type Store } from './state.ts';
 import { dateOf, dayLength, dayOfYear } from './sun.ts';
 

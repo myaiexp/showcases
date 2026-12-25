@@ -4,6 +4,7 @@ import 'd3-transition';
 import * as d3 from 'd3';
 import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { Cleanup, MountContext } from '@/types.ts';
+import { fitCanvas } from './canvas.ts';
 import { controlBar } from './controls.ts';
 import { createFillFrame } from '@/stage/fill.ts';
 import { createGhost, type Ghost } from './ghost.ts';
@@ -43,7 +44,8 @@ export interface Stage {
   /** Runs `fn` on unmount, before D3's transitions and timers are stopped. */
   onCleanup(fn: () => void): void;
   /** A canvas at width × height, scaled for the screen's pixel ratio, appended to root. In fill
-   * mode the stage resizes it (which clears it) before the `onResize` functions run. */
+   * mode the stage resizes it (which clears it) before the `onResize` functions run. For a canvas
+   * over part of the stage, use fitCanvas (./canvas.ts). */
   canvas(): { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D };
   /** Fill mode: calls `fn(width, height)` after each change of the mount element's size. */
   onResize(fn: (width: number, height: number) => void): void;
@@ -105,16 +107,8 @@ export async function createStage(
     root.style.height = `${height}px`;
     width = Math.max(240, Math.round(root.clientWidth || (preview ? 280 : 720)));
   }
-  let canvases: { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D }[] = [];
+  let canvases: HTMLCanvasElement[] = [];
   let resizers: ((w: number, h: number) => void)[] = [];
-  const sizeCanvas = (canvas: HTMLCanvasElement, context: CanvasRenderingContext2D): void => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
 
   let owned: Stoppable[] = [];
   let cleanups: (() => void)[] = [];
@@ -177,11 +171,9 @@ export async function createStage(
     },
     canvas() {
       const canvas = document.createElement('canvas');
-      const context = canvas.getContext('2d');
-      if (!context) throw new Error('no 2d canvas context');
-      sizeCanvas(canvas, context);
+      const context = fitCanvas(canvas, width, height);
       root.append(canvas);
-      canvases.push({ canvas, context });
+      canvases.push(canvas);
       return { canvas, context };
     },
     onResize(fn) {
@@ -229,7 +221,7 @@ export async function createStage(
     if (life.disposed) return;
     width = w;
     height = h;
-    for (const c of canvases) sizeCanvas(c.canvas, c.context);
+    for (const c of canvases) fitCanvas(c, width, height);
     for (const fn of resizers) {
       try {
         fn(w, h);
