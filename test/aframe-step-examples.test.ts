@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 // Step-driven A-Frame examples: a card's round does what using the full view's controls in order does.
 // Both sides run the same steps on inert stand-ins, so this cannot tell whether a step has any effect:
-// on the real A-Frame, aframe-start-events.test.ts checks that for animations and aframe-switch-effects.test.ts
-// for debug-flush-to-dom and basic-scene-lighting.
+// on the real A-Frame, aframe-step-effects.test.ts checks that for steps, aframe-start-events.test.ts for
+// animations and aframe-switch-effects.test.ts for debug-flush-to-dom and basic-scene-lighting.
+// visible-group-and-update calls its component's update(), which the stand-ins lack: aframe-step-effects.test.ts only.
 import * as THREE from 'three';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
@@ -28,7 +29,6 @@ const SLUGS = [
   'entity-states',
   'pool-request-and-return',
   'three-set-object3d-light',
-  'visible-group-and-update',
 ];
 
 /** Examples with one action: the card's timer and the full view's one button (those the stand-in entities can run). */

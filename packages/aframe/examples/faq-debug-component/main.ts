@@ -1,4 +1,5 @@
 // The debug component keeps the DOM attributes in sync with component data
+import { getRandomColor } from '../../shared/color.ts';
 import { attributeText, q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button, toggle } from '../../shared/controls.ts';
@@ -37,7 +38,7 @@ export default aframeExample(import.meta.url, {
         else stage.scene.removeAttribute('debug');
         show();
       });
-      button(stage.bar, 'Set a random colour', () => recolor('#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')));
+      button(stage.bar, 'Set a random colour', () => recolor(getRandomColor()));
     }
   },
 });

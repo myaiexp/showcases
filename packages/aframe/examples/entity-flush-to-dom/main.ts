@@ -25,9 +25,13 @@ export default aframeExample(import.meta.url, {
       log.show(`${title}\nDOM now -> ${dom(entity)}\nDOM now -> ${dom(kid)}`);
       stage.caption(title);
     };
+    // Two pairs in turn, so that the DOM is out of date again on every round.
+    const pairs = [['blue', 'green'], ['red', '#ffc65d']] as const;
+    let round = 0;
     const recolor = (): void => {
-      entity.setAttribute('material', 'color', 'blue');
-      kid.setAttribute('material', 'color', 'green');
+      const [parentColor, kidColor] = pairs[round++ % pairs.length]!;
+      entity.setAttribute('material', 'color', parentColor);
+      kid.setAttribute('material', 'color', kidColor);
     };
     read('start');
 

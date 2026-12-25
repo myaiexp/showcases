@@ -31,8 +31,9 @@ SwiftShader**).
   drives it. Show a live value with `showStatus` and a history with `createLog` (`shared/log.ts`); drive
   a list of labelled steps with `runSteps`, a list of values with `cycleValues` and an on/off state with `flip`
   (`shared/steps.ts`: card timer, full-view buttons, select or checkbox; `test/aframe-step-examples.test.ts`
-  checks a card does what its controls do, not that a step has an effect: `test/aframe-switch-effects.test.ts`
-  shows how to check that on the real A-Frame), a card's mouse with `tour` (`shared/ghost.ts`, stops listed in
+  checks a card does what its controls do; `test/aframe-step-effects.test.ts` checks on the real A-Frame that each
+  step has an effect and lists every `runSteps` example, `test/aframe-switch-effects.test.ts` does so for on/off
+  examples), a card's mouse with `tour` (`shared/ghost.ts`, stops listed in
   `test/aframe-ghost.test.ts`) and its keys with `holdKey` (`shared/card.ts`); look entities up with
   `q`/`qa` and read an attribute's raw text with `attributeText` (`shared/dom.ts`,
   `test/aframe-lookups.test.ts`), not `stage.scene.querySelector` or `Element.prototype.getAttribute`.

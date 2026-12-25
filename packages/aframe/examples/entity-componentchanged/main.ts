@@ -1,5 +1,6 @@
 // componentchanged tells a listener which component of an entity was modified
 import { fmt } from '../../shared/format.ts';
+import { getRandomColor } from '../../shared/color.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
@@ -27,6 +28,6 @@ export default aframeExample(import.meta.url, {
       } else log(`componentchanged: ${evt.detail.name}`);
     });
     if (stage.preview) sway(stage);
-    else if (stage.bar) button(stage.bar, "setAttribute('color', random)", () => entity.setAttribute('color', '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')));
+    else if (stage.bar) button(stage.bar, "setAttribute('color', random)", () => entity.setAttribute('color', getRandomColor()));
   },
 });

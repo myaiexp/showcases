@@ -1,4 +1,5 @@
 // The Minecraft guide's components: random-color, snap and intersection-spawn
+import { getRandomColor } from './color.ts';
 import type { AFrame, Entity } from './types.ts';
 
 /**
@@ -16,15 +17,6 @@ export function registerRandomColor(AFRAME: AFrame): void {
       this.el.setAttribute('material', 'color', getRandomColor());
     },
   });
-}
-
-export function getRandomColor(): string {
-  const letters = '0123456789ABCDEF';
-  let color = '#';
-  for (let i = 0; i < 6; i++) {
-    color += letters[Math.floor(Math.random() * 16)];
-  }
-  return color;
 }
 
 /**

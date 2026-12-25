@@ -17,11 +17,15 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const group = q(stage, '#group');
     const show = (via: string): void => {
-      const text = `${via}\ngetAttribute('visible') = ${group.getAttribute('visible')}   object3D.visible = ${group.object3D.visible}`;
+      const text = `${via}\ngetAttribute('visible') = ${group.getAttribute('visible')}   object3D.visible = ${group.object3D.visible}   component data = ${group.components.visible?.data ?? 'none yet'}`;
       showStatus(stage, text, `${via}: visible = ${group.object3D.visible}`);
     };
     const viaAttribute = (): void => {
-      group.setAttribute('visible', !group.object3D.visible);
+      const next = !group.object3D.visible;
+      group.setAttribute('visible', next);
+      // A write to object3D.visible leaves the component's data behind. When that data already equals `next`,
+      // setAttribute sees no change and skips update(), so apply the data here.
+      if (group.object3D.visible !== next) group.components.visible!.update();
       show("setAttribute('visible', …)");
     };
     const viaThree = (): void => {

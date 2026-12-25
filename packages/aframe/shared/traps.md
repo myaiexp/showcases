@@ -137,6 +137,11 @@ Found while building this gallery. Read before building an example; add to it.
   for the scene: leave both attributes off and call `play()` there.
 - **A `<style>` in `scene` markup** is moved into the iframe's `<head>` by the host; other head elements are dropped.
 - **Setting a property to the value it already has does nothing**: `update` runs only when the parsed data differs.
+  The data can be stale: a write to `object3D.visible` does not change the `visible` component's data, so a later
+  `setAttribute('visible', …)` with the value the data still holds is skipped, although `getAttribute('visible')` reads
+  `object3D`. Call `el.components.visible.update()` after it (`visible-group-and-update`). `position`, `rotation` and
+  `scale` always update. `test/aframe-step-effects.test.ts` runs the steps of the `runSteps` examples twice round and
+  fails one that changes nothing.
   `text` does not follow its plane's `geometry` either, so call the text component's `updateLayout()` after
   resizing the plane.
 

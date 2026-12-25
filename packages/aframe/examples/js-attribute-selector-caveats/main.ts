@@ -1,4 +1,5 @@
 // Attribute selectors with values and mutation observers do not see component changes
+import { getRandomColor } from '../../shared/color.ts';
 import { q } from '../../shared/dom.ts';
 import { aframeExample } from '../../shared/frame.ts';
 import { button } from '../../shared/controls.ts';
@@ -37,7 +38,7 @@ export default aframeExample(import.meta.url, {
       sway(stage);
       stage.every(1500, (i) => recolor(['red', 'blue', 'green'][i % 3]!));
     } else if (stage.bar) {
-      button(stage.bar, "setAttribute('material', 'color', random)", () => recolor('#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')));
+      button(stage.bar, "setAttribute('material', 'color', random)", () => recolor(getRandomColor()));
     }
   },
 });
