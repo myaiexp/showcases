@@ -12,6 +12,6 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     stage.caption('Move the mouse over the box');
-    if (stage.preview) tour(stage, [[0.1, 0.5, 'hover'], [0.5, 0.5, 'hover']], { every: 1400, glide: 500, from: [0.1, 0.5] });
+    if (stage.preview) tour(stage, [[0.5, 0.5, 'hover'], [0.1, 0.5, 'hover']], { every: 1400, glide: 500, from: [0.1, 0.5] });
   },
 });

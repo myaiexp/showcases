@@ -11,13 +11,15 @@ export default aframeExample(import.meta.url, {
     </a-scene>`,
   run(stage) {
     stage.caption('stats panel, top left of the view');
-    let n = 0;
+    // Rows of 7, 6 rows to a layer: a seventh row would be cut off by the top of the view, so it starts a layer further back.
     const add = (count: number): void => {
-      for (let k = 0; k < count; k++, n++) {
+      // remove() takes the last spheres, so the number left is the next free place.
+      const present = qa(stage, 'a-sphere[data-extra]').length;
+      for (let n = present; n < present + count; n++) {
         const s = document.createElement('a-sphere');
         s.setAttribute('radius', '0.25');
         s.setAttribute('color', `hsl(${(n * 47) % 360}, 70%, 60%)`);
-        s.setAttribute('position', `${((n % 7) - 3) * 0.9} ${0.4 + Math.floor(n / 7) * 0.6} -3`);
+        s.setAttribute('position', `${((n % 7) - 3) * 0.9} ${0.4 + (Math.floor(n / 7) % 6) * 0.6} ${-3 - Math.floor(n / 42) * 2}`);
         s.setAttribute('data-extra', '');
         stage.scene.append(s);
       }

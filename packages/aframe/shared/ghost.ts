@@ -74,14 +74,13 @@ export interface TourOptions {
 
 /**
  * Sends a card's pretend mouse round `spots` until the card unmounts: glide to a spot, click it, wait
- * for the next beat. The first departure is one beat after mounting and goes to the second spot
- * (`stage.every` counts from 1); the first spot comes at the end of the round.
+ * for the next beat. It leaves for the first spot one beat after mounting.
  */
 export function tour(stage: Stage, spots: readonly Spot[], { every, glide, from }: TourOptions): void {
   const mouse = ghost(stage);
   if (from) mouse.move(...from);
   stage.every(every, async (i) => {
-    const [fx, fy, only] = spots[i % spots.length]!;
+    const [fx, fy, only] = spots[(i - 1) % spots.length]!;
     await mouse.glide(fx, fy, glide);
     if (only !== 'hover') mouse.click();
   });

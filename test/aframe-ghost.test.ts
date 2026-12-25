@@ -48,33 +48,33 @@ async function nextStop(card: ReturnType<typeof cardStage>, events: ReturnType<t
   return { stop, took: lastMove.at - start };
 }
 
-/** Each touring card: its beat (`timers` when the card runs others too), its glide, and its stops from the first one on (a tour starts at its list's second spot). */
+/** Each touring card: its beat (`timers` when the card runs others too), its glide, and its stops from the first one on. */
 const CARDS: Record<string, { every: number; timers?: number[]; glide: number; stops: Stop[] }> = {
-  'cursor-mouse-click': { every: 1400, glide: 700, stops: [[0.5, 0.5, 'click'], [0.7, 0.5, 'click'], [0.3, 0.5, 'click']] },
+  'cursor-mouse-click': { every: 1400, glide: 700, stops: [[0.3, 0.5, 'click'], [0.5, 0.5, 'click'], [0.7, 0.5, 'click']] },
   'mc-click-spawn-listener': {
     every: 1000,
     glide: 300,
-    stops: [[0.35, 0.7, 'click'], [0.65, 0.78, 'click'], [0.5, 0.65, 'click'], [0.25, 0.76, 'click'], [0.75, 0.7, 'click'], [0.5, 0.75, 'click']],
+    stops: [[0.5, 0.75, 'click'], [0.35, 0.7, 'click'], [0.65, 0.78, 'click'], [0.5, 0.65, 'click'], [0.25, 0.76, 'click'], [0.75, 0.7, 'click']],
   },
   'cursor-states-and-events': {
     every: 1200,
     glide: 500,
-    stops: [[0.5, 0.45, 'click'], [0.7, 0.45, 'click'], [0.9, 0.45, 'click'], [0.3, 0.45, 'click']],
+    stops: [[0.3, 0.45, 'click'], [0.5, 0.45, 'click'], [0.7, 0.45, 'click'], [0.9, 0.45, 'click']],
   },
-  'cursor-raycaster-config': { every: 1300, glide: 500, stops: [[0.5, 0.5, 'click'], [0.65, 0.5, 'click'], [0.35, 0.5, 'click']] },
-  'g360-gallery': { every: 2400, glide: 500, stops: [[0.5, 0.62, 'click'], [0.38, 0.62, 'click'], [0.62, 0.62, 'click']] },
+  'cursor-raycaster-config': { every: 1300, glide: 500, stops: [[0.35, 0.5, 'click'], [0.5, 0.5, 'click'], [0.65, 0.5, 'click']] },
+  'g360-gallery': { every: 2400, glide: 500, stops: [[0.62, 0.62, 'click'], [0.5, 0.62, 'click'], [0.38, 0.62, 'click']] },
   'g360-proxy-event-fade': { every: 2600, glide: 500, stops: [[0.5, 0.58, 'click']] },
-  'basic-scene-animate-on-events': { every: 1500, glide: 500, stops: [[0.5, 0.45, 'click'], [0.1, 0.1, 'hover'], [0.5, 0.45, 'hover']] },
+  'basic-scene-animate-on-events': { every: 1500, glide: 500, stops: [[0.5, 0.45, 'hover'], [0.5, 0.45, 'click'], [0.1, 0.1, 'hover']] },
   'interactions-event-set': {
     every: 1300,
     glide: 600,
-    stops: [[0.5, 0.55, 'hover'], [0.76, 0.55, 'click'], [0.5, 0.9, 'hover'], [0.24, 0.55, 'hover']],
+    stops: [[0.24, 0.55, 'hover'], [0.5, 0.55, 'hover'], [0.76, 0.55, 'click'], [0.5, 0.9, 'hover']],
   },
-  'g360-hover-feedback': { every: 1200, glide: 500, stops: [[0.5, 0.46, 'click'], [0.7, 0.46, 'hover'], [0.3, 0.46, 'hover']] },
+  'g360-hover-feedback': { every: 1200, glide: 500, stops: [[0.3, 0.46, 'hover'], [0.5, 0.46, 'click'], [0.7, 0.46, 'hover']] },
   'animation-hover-colour': { every: 1400, glide: 500, stops: [[0.5, 0.5, 'hover'], [0.1, 0.5, 'hover']] },
   'cursor-mouse-cursor-style': { every: 1500, timers: [150, 1500], glide: 600, stops: [[0.5, 0.5, 'hover'], [0.1, 0.5, 'hover']] },
-  'interactions-change-color-on-hover': { every: 1200, glide: 500, stops: [[0.7, 0.5, 'hover'], [0.5, 0.05, 'hover'], [0.3, 0.5, 'hover']] },
-  'text-needs-geometry-to-raycast': { every: 1300, glide: 600, stops: [[0.72, 0.4, 'hover'], [0.28, 0.4, 'hover']] },
+  'interactions-change-color-on-hover': { every: 1200, glide: 500, stops: [[0.3, 0.5, 'hover'], [0.7, 0.5, 'hover'], [0.5, 0.05, 'hover']] },
+  'text-needs-geometry-to-raycast': { every: 1300, glide: 600, stops: [[0.28, 0.4, 'hover'], [0.72, 0.4, 'hover']] },
 };
 
 describe('touring cards', () => {
@@ -103,11 +103,11 @@ describe('tour', () => {
     return { card, events };
   }
 
-  it('cycles through however many spots it is given, clicking all but the hover ones', async () => {
+  it('starts at the first spot and cycles through however many it is given, clicking all but the hover ones', async () => {
     const { card, events } = toured([[0.1, 0.2], [0.3, 0.4, 'hover'], [0.5, 0.6], [0.7, 0.8, 'hover'], [0.9, 1]], { every: 1000, glide: 200 });
     const stops: Stop[] = [];
     for (let i = 0; i < 6; i++) stops.push((await nextStop(card, events, 1000)).stop);
-    expect(stops).toEqual([[0.3, 0.4, 'hover'], [0.5, 0.6, 'click'], [0.7, 0.8, 'hover'], [0.9, 1, 'click'], [0.1, 0.2, 'click'], [0.3, 0.4, 'hover']]);
+    expect(stops).toEqual([[0.1, 0.2, 'click'], [0.3, 0.4, 'hover'], [0.5, 0.6, 'click'], [0.7, 0.8, 'hover'], [0.9, 1, 'click'], [0.1, 0.2, 'click']]);
   });
 
   it('puts the pointer at `from` before the first glide', () => {

@@ -241,3 +241,47 @@ describe('text-fit-geometry', () => {
     expect(laidOutAt).toBe(1.2);
   });
 });
+
+describe('stats-panel', () => {
+  /** Where the added spheres stand. */
+  const added = (scene: HTMLElement) =>
+    [...scene.querySelectorAll('a-sphere[data-extra]')].map((s) => s.getAttribute('position')!.split(' ').map(Number) as [number, number, number]);
+  /** Fails unless every sphere has a place of its own and the default camera (y 1.6, fov 80, facing -z) sees all of it, top to bottom. */
+  function expectInView(spheres: ReturnType<typeof added>, when: string): void {
+    const half = (40 * Math.PI) / 180;
+    // How far the centre is inside the view's top or bottom plane; the spheres' radius is 0.25.
+    for (const [, y, z] of spheres) expect(-z * Math.sin(half) - Math.abs(y - 1.6) * Math.cos(half), `${when}: y ${y} at z ${z}`).toBeGreaterThan(0.25);
+    expect(new Set(spheres.map(String)).size, when).toBe(spheres.length);
+  }
+
+  it('keeps every sphere its card adds in view, round after round', async () => {
+    const example = await loadExample('stats-panel');
+    const scene = document.createElement('div');
+    const card = cardStage(scene);
+    dispose = card.dispose;
+    await example.run!(card.stage);
+    const counts: number[] = [];
+    for (let i = 1; i <= 60; i++) {
+      card.tick();
+      counts.push(added(scene).length);
+      expectInView(added(scene), `tick ${i}`);
+    }
+    expect(Math.max(...counts)).toBe(30);
+    expect(Math.min(...counts)).toBe(0);
+  });
+
+  it('keeps them in view however often the full view adds and removes', async () => {
+    const example = await loadExample('stats-panel');
+    const scene = document.createElement('div');
+    const { stage, bar } = fullStage(scene);
+    await example.run!(stage);
+    const [add, remove] = [...bar.querySelectorAll('button')];
+    for (let i = 0; i < 10; i++) add!.click();
+    expect(added(scene)).toHaveLength(200);
+    expectInView(added(scene), 'after 10 adds');
+    for (let i = 0; i < 7; i++) remove!.click();
+    for (let i = 0; i < 4; i++) add!.click();
+    expect(added(scene)).toHaveLength(140);
+    expectInView(added(scene), 'after removing and adding again');
+  });
+});

@@ -18,6 +18,6 @@ export default aframeExample(import.meta.url, {
     };
     stage.every(150, report);
     if (stage.bar) toggle(stage.bar, 'mouseCursorStylesEnabled', true, (v) => stage.scene.setAttribute('cursor', 'mouseCursorStylesEnabled', v));
-    if (stage.preview) tour(stage, [[0.1, 0.5, 'hover'], [0.5, 0.5, 'hover']], { every: 1500, glide: 600, from: [0.1, 0.5] });
+    if (stage.preview) tour(stage, [[0.5, 0.5, 'hover'], [0.1, 0.5, 'hover']], { every: 1500, glide: 600, from: [0.1, 0.5] });
   },
 });
