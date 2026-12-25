@@ -6,7 +6,7 @@ import { animatedCanvas } from '../../shared/images.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'No video file: a canvas stream plays in a hidden <video>, and textmode.js reads that element.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   // A video needs a source; captureStream() turns a 2D canvas into a live MediaStream.
   const art = animatedCanvas({ width: 200, height: 120 });

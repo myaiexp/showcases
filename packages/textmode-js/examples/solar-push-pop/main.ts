@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each body moves inside its parent: push() saves the state, pop() restores it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
 
   t.draw(() => {
     t.background(4, 4, 12);

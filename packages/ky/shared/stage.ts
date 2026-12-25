@@ -45,6 +45,8 @@ import type { MountContext } from '@/types.ts';
 import { createServer, STOPPED as SERVER_STOPPED, type Handler, type Server, type ServerOptions } from './server.ts';
 import { wire, type Wire, type WireOptions } from './wire.ts';
 import './ky.css';
+import './panels.css';
+import './timeline.css';
 
 export interface StageOptions {
   /** One line under the scene in the full view, such as "Press Send". */

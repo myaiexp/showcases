@@ -6,7 +6,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'time is yours to advance; passing t.secs keeps the scanlines crawling.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FiltersPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FiltersPlugin] }));
 
   let curvature = 0.5;
   let scanSpeed = 1;

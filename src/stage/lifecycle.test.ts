@@ -133,6 +133,7 @@ describe('frame', () => {
       return next++;
     });
     vi.stubGlobal('cancelAnimationFrame', (id: number) => queued.delete(id));
+    vi.spyOn(performance, 'now').mockReturnValue(0);
   });
   afterEach(() => vi.unstubAllGlobals());
   const tick = (t: number): void => {
@@ -167,6 +168,16 @@ describe('frame', () => {
     expect(fn).toHaveBeenCalledTimes(1);
     expect(onError).toHaveBeenCalledTimes(1);
     expect(onError.mock.calls[0]![1]).toBe('frame');
+  });
+
+  it('never passes a time from before frame() was called, though the running frame may have begun earlier', () => {
+    vi.spyOn(performance, 'now').mockReturnValue(100);
+    const life = quiet();
+    const seen: number[][] = [];
+    life.frame((t, dt) => seen.push([t, dt]));
+    tick(90);
+    tick(116);
+    expect(seen).toEqual([[100, 0], [116, 0.016]]);
   });
 
   it('cancel and dispose both stop a loop', () => {

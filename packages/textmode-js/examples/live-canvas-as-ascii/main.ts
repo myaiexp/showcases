@@ -14,7 +14,7 @@ const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, {
     hint: 'Left: nothing but canvas 2D calls. textmode samples that canvas each frame and converts it to cells.',
   });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 6 : 10 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 6 : 10) }));
 
   // The source: a plain 2D canvas with glowing orbs, drawn by hand each frame. Any library that
   // renders to a canvas could stand in here.

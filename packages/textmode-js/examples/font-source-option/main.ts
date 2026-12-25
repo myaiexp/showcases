@@ -7,7 +7,7 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Every glyph on this canvas comes from a blackletter font, not the built-in one.' });
   // fontSource takes a URL. Here it is a file the bundler emits, so nothing is fetched elsewhere.
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 18 : 24, fontSource: frakturUrl }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 18 : 24), fontSource: frakturUrl }));
 
   t.draw(() => {
     t.background(24, 18, 14);

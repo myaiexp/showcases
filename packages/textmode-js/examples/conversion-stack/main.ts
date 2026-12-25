@@ -26,7 +26,7 @@ const VIEWS = [
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each step is one pass over the same picture; later passes draw over earlier ones.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let image: TextmodeImage | undefined;
   const show = (i: number): void => {

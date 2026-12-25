@@ -119,6 +119,11 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'test/**/*.test.ts'],
     environment: 'node',
+    // Many tests import an example or a page loader themselves, so the first one in a file pays for the
+    // transform. With several suites on one machine that passed vitest's 5 s, and the test it cut off
+    // kept running into the next one's mocks.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     // Only `pnpm test:coverage` turns this on. It covers the app shell and the tooling: packages/
     // is thousands of visual examples, which a percentage says nothing about.
     coverage: {

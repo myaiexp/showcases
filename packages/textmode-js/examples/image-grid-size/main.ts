@@ -6,7 +6,7 @@ import { portrait, toDataUrl } from '../../shared/images.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Size is in grid cells, so one cell is about twice as tall as it is wide.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let image: TextmodeImage | undefined;
   let scale = 1;

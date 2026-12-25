@@ -36,7 +36,7 @@ void main() {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'No JavaScript loop over cells: one rect() call, and the shader decides each cell.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let plasma: Awaited<ReturnType<typeof t.createMaterialShader>> | null = null;
   let glyphs: number[] = [];

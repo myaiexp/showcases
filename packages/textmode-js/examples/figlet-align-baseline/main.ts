@@ -10,7 +10,7 @@ const BASELINES = ['top', 'center', 'bottom', 'baseline'] as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The crosshair is the (col, row) given to figText(); the banner is placed relative to it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FigletPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FigletPlugin] }));
   t.figFont(t.parseFigFont('block', blockFont({ rows: stage.preview ? 5 : 7, cols: stage.preview ? 5 : 8 })));
 
   let align: (typeof ALIGNS)[number] = 'center';

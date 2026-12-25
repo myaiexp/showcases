@@ -1,9 +1,21 @@
 // Runs entities on the real A-Frame under happy-dom, in a stand-in scene that has no renderer
+import { afterAll } from 'vitest';
 import AFRAME from '../packages/aframe/shared/boot.ts';
 import { attributeText } from '../packages/aframe/shared/dom.ts';
 import type { Component, Entity, Scene } from '../packages/aframe/shared/types.ts';
 
 export { AFRAME };
+
+/** How long A-Frame's component.js holds back the last componentchanged event of a burst. */
+const THROTTLE_MS = 200;
+const realTimeout = globalThis.setTimeout;
+
+/** Resolves once every componentchanged event held back so far has been emitted. */
+export const throttlesSettled = (): Promise<void> => new Promise((resolve) => void realTimeout(resolve, THROTTLE_MS + 10));
+
+// Every file that runs the real engine imports this one. A held-back event that fires after vitest has
+// removed happy-dom's globals throws "parameter 1 is not of type 'Event'" and fails the run.
+afterAll(throttlesSettled);
 
 /** Resolves when every entity under `root` has loaded, the ones added meanwhile included. */
 export async function entitiesLoaded(root: Element): Promise<void> {

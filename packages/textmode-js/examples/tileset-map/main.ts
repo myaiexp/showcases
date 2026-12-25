@@ -6,7 +6,7 @@ import { ICON_COLUMNS, ICON_MAP, ICON_NAMES, ICON_ROWS, makeIconSheet } from '..
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Top row: by character from the map. Bottom row: by numeric glyph index.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 16 : 24 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 16 : 24) }));
 
   t.setup(async () => {
     // map rows follow the sheet: 'ABCD' for the first row of tiles, 'EFGH' for the second.

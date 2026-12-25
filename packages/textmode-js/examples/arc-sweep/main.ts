@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Two angles pick the slice; the end angle sweeps around.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let start = 0;
   let end = 270;
   stage.slider('Start', { min: 0, max: 360, step: 5, value: 0, format: (v) => `${v}°`, onInput: (v) => (start = v) });

@@ -6,7 +6,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'pixelSize is in screen pixels, independent of the glyph grid.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FiltersPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FiltersPlugin] }));
 
   let pixelSize = 8;
   stage.slider('pixelSize', { min: 1, max: 40, step: 1, value: pixelSize, onInput: (v) => (pixelSize = v) });

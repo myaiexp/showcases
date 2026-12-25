@@ -6,7 +6,7 @@ import { portrait, toDataUrl } from '../../shared/images.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Pixels outside the range are skipped, so the layer behind shows through.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let image: TextmodeImage | undefined;
   let start = 60;

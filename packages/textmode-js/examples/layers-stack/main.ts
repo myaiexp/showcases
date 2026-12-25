@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each layer keeps its own grid and glyph state; the compositor stacks them bottom to top.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   // User layers are composited above the base layer, in the order they were added.
   const glow = t.layers.add({ opacity: 0.8, blendMode: t.BLEND_SCREEN });

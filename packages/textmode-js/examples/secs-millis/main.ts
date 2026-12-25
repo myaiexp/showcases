@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Seek with the slider: setting secs moves millis with it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   stage.slider('Seek (secs)', { min: 0, max: 20, step: 0.5, value: 0, onInput: (v) => (t.secs = v) });
 
   t.draw(() => {

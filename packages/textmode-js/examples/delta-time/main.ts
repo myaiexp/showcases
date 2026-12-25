@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Lower the frame rate: the top dot (deltaTime) keeps its pace, the bottom one (per frame) crawls.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let byTime = 0;
   let byFrame = 0;
   stage.slider('Frame rate', { min: 5, max: 60, step: 5, value: stage.size.frameRate, onInput: (v) => t.frameRate(v) });

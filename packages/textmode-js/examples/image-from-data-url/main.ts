@@ -8,7 +8,7 @@ const RAMPS = [' .:-=+*#%@', ' .oO0@', ' .oO0@#', ' ,-~:;=!*#$@'];
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The picture only exists as a data: URL made in code, so loadImage() needs no file.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let image: TextmodeImage | undefined;
   let ramp = RAMPS[0]!;

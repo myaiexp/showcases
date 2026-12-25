@@ -1,0 +1,42 @@
+/* Shared Marked token trees (shared/token-tree.ts) */
+.mk-tokens {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  overflow: auto;
+  max-height: 420px;
+  font: 12px/1.35 ui-monospace, monospace;
+}
+.mk-card .mk-tokens {
+  flex: 1;
+  max-height: none;
+  padding: 4px;
+  font-size: 9.5px;
+  overflow: hidden;
+}
+.mk-tok {
+  border-left: 3px solid hsl(var(--hue) 60% 55%);
+  background: hsl(var(--hue) 40% 50% / 0.1);
+  border-radius: 3px;
+  padding: 2px 4px 2px 6px;
+  margin: 3px 0 3px 0;
+}
+.mk-tok .mk-tok {
+  margin-left: 8px;
+}
+.mk-tok-head {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mk-tok-type {
+  color: hsl(var(--hue) 70% 70%);
+  font-weight: 600;
+}
+.mk-tok-text {
+  color: var(--fg-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -26,7 +26,7 @@ void main() {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each switch sets one bit of the blue channel; the slider turns every glyph by a different angle.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 10 : 16 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 10 : 16) }));
 
   let shader: TextmodeShader | undefined;
   let glyph = GLYPHS[0]!;

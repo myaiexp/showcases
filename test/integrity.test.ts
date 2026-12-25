@@ -1,5 +1,5 @@
 // Checks every package, example and comparison on disk against the repo's contracts
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, SHOWCASES } from '../src/types.ts';
@@ -24,6 +24,12 @@ const KEPT_PROMISE =
 /** d2's engine replaces a stuck worker, so it clears its promise from outside the load as well. */
 const KEEPS_ITS_OWN = new Set(['d2/shared/engine.ts']);
 const hostOf = (url: string): string => new URL(url).host.replace(/^www\./, '');
+
+/** The 300-line cap and header line hold for CSS too; the repo's edit guard only sees code files. */
+function expectCssFileRules(css: string, text: string): void {
+  expect(text.split('\n').length, `${css}: at most 300 lines, split the file`).toBeLessThanOrEqual(300);
+  expect(text.trimStart().startsWith('/*'), `${css}: open with a /* header */ line saying what it styles`).toBe(true);
+}
 
 describe.each(packageSlugs())('package %s', async (slug) => {
   const pkg = await loadPackage(slug);
@@ -127,9 +133,13 @@ describe.each(packageSlugs())('package %s', async (slug) => {
       expect(text, `${css}: no @keyframes, animate with the library or element.animate()`).not.toMatch(/@keyframes/);
       // Only the production build parses CSS, and there one dangling selector fails the whole site.
       expect(text.replace(/\/\*[\s\S]*?\*\//g, ''), `${css}: a selector list ends in a comma, with no rule`).not.toMatch(/,\s*\}/);
-      // The 300-line cap and header line hold for CSS too; the repo's edit guard only sees code files.
-      expect(text.split('\n').length, `${css}: at most 300 lines, split the file`).toBeLessThanOrEqual(300);
-      expect(text.trimStart().startsWith('/*'), `${css}: open with a /* header */ line saying what it styles`).toBe(true);
+      expectCssFileRules(css, text);
+    }
+  });
+
+  it('keeps its shared stylesheets short, each with a header line', () => {
+    for (const css of globSync('shared/**/*.css', { cwd: pkg.dir })) {
+      expectCssFileRules(css, readFileSync(join(pkg.dir, css), 'utf8'));
     }
   });
 

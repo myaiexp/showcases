@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'One colour object, reused for the glyphs and, with other alphas, for the cells.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   const amber = t.color(255, 190, 90);
   let alpha = 255;
   const slider = stage.slider('Alpha', { min: 0, max: 255, step: 5, value: 255, onInput: (v) => (alpha = v) });

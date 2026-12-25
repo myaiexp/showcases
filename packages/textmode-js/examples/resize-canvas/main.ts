@@ -6,11 +6,16 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Drag the sliders: the canvas is resized in logical pixels and the cell grid recomputes.' });
   const full = stage.size;
-  const t = stage.own(textmode.create({ ...full, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...full, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   t.canvas.style.margin = '0 auto';
 
-  // resizeCanvas takes logical pixels. Called mid-frame it is deferred, so a slider is safe.
-  const resize = (w: number, h: number): void => t.resizeCanvas(Math.round(w), Math.round(h));
+  // resizeCanvas takes logical pixels, while t.width and t.height read back device pixels in 0.19.0,
+  // so the current size is kept here. Called mid-frame it is deferred, so a slider is safe.
+  let [width, height] = [full.width, full.height];
+  const resize = (w: number, h: number): void => {
+    [width, height] = [Math.round(w), Math.round(h)];
+    t.resizeCanvas(width, height);
+  };
 
   // Browser-driven resizing has its own hook. Here the pane is fixed, so it only reports.
   t.windowResized(() => stage.say('the browser window changed size'));
@@ -30,16 +35,16 @@ const mount: Mount = (el, ctx) => {
 
     t.printAlign('center', 'middle');
     t.charColor(255, 220, 140);
-    t.print(`${t.width} x ${t.height} px\n${cols} x ${rows} cells`, 0, 0);
+    t.print(`${width} x ${height} px\n${cols} x ${rows} cells`, 0, 0);
   });
 
-  const wide = stage.slider('Width', {
+  stage.slider('Width', {
     min: 160,
     max: full.width,
     step: 10,
     value: full.width,
     format: (v) => `${v}px`,
-    onInput: (v) => resize(v, t.height),
+    onInput: (v) => resize(v, height),
   });
   stage.slider('Height', {
     min: 120,
@@ -47,7 +52,7 @@ const mount: Mount = (el, ctx) => {
     step: 10,
     value: full.height,
     format: (v) => `${v}px`,
-    onInput: (v) => resize(wide?.input.valueAsNumber ?? t.width, v),
+    onInput: (v) => resize(width, v),
   });
 
   // Cards have no controls, so the size steps through a few shapes on its own.

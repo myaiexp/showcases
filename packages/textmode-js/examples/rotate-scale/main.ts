@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Scale is applied to everything drawn after it, including the size of rect().' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   let sx = 2;
   let sy = 1;
   const sxs = stage.slider('scale x', { min: 0.5, max: 3, step: 0.1, value: sx, onInput: (v) => (sx = v) });

@@ -1,11 +1,5 @@
 // Bundled Inter for the showcase games, loaded before a game boots (canvas text never re-renders)
-import { once } from '@/once.ts';
-import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-
-const load = once(async () => {
-  const face = new FontFace('Inter', `url(${inter})`, { weight: '100 900' });
-  document.fonts.add(await face.load());
-});
+import { INTER, loadFaces } from '@/assets/fonts.ts';
 
 /**
  * Adds Inter (variable, 100–900) to document.fonts once. A Phaser Text rasterises whatever face
@@ -14,4 +8,4 @@ const load = once(async () => {
  * game tries again.
  */
 export const loadFonts = (): Promise<void> =>
-  load().catch((err: unknown) => console.warn('phaser: Inter failed to load, using the system face', err));
+  loadFaces({ Inter: [INTER] }).catch((err: unknown) => console.warn('phaser: Inter failed to load, using the system face', err));

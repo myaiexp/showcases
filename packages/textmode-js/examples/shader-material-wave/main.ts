@@ -25,7 +25,7 @@ void main() {
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The sphere is ordinary geometry; only its fragment shader is custom.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   let shader: TextmodeShader | undefined;
   let ramp: number[][] = [];

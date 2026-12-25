@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The target is what you ask for; the measured rate is what the loop achieves.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   stage.slider('Target fps', { min: 2, max: 60, step: 1, value: stage.size.frameRate, onInput: (v) => t.frameRate(v) });
   if (stage.preview) stage.every(2000, () => t.frameRate(t.targetFrameRate() === 30 ? 6 : 30));
 

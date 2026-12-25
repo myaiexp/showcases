@@ -10,7 +10,7 @@ const DIRS = ['font', 'ltr', 'rtl'] as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'maxCols is the width, in cells, at which wrapping starts.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FigletPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FigletPlugin] }));
   t.figFont(t.parseFigFont('block', blockFont({ rows: stage.preview ? 4 : 6, cols: stage.preview ? 4 : 7 })));
   t.figTextBaseline('top');
 

@@ -2,10 +2,10 @@
 // A-Frame's real sound component: poolSize and positional rebuild a sound's pool, and sound-positional-distance's controls start at its sound's values
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { rebuildSound } from '../packages/aframe/shared/audio.ts';
-import AFRAME from '../packages/aframe/shared/boot.ts';
 import { attributeText } from '../packages/aframe/shared/dom.ts';
 import type { Entity } from '../packages/aframe/shared/types.ts';
 import { cardStage, loadExample, sceneMarkup } from './aframe-card-stage.ts';
+import { AFRAME } from './aframe-entities.ts';
 
 interface PoolSound {
   isPlaying: boolean;

@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Turn markup off to see the tags as literal text.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   const o = { leading: 1, tabSize: 4, letterSpacing: 0, markup: true };
   stage.slider('leading', { min: 1, max: 4, step: 1, value: 1, onInput: (v) => (o.leading = v) });
   stage.slider('tabSize', { min: 1, max: 12, step: 1, value: 4, onInput: (v) => (o.tabSize = v) });

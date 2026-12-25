@@ -29,7 +29,7 @@ const mount: Mount = (el, ctx) => {
     },
   };
 
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [OrderPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [OrderPlugin] }));
   t.setup(() => void setupOrder.push('user setup()'));
 
   t.draw(() => {

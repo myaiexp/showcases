@@ -1,7 +1,7 @@
 // Shared textmode.js stage: sized pane, sketch cleanup, scripted mouse for cards, controls
 //
 // Every example: `const stage = createStage(el, ctx)`, then
-// `const t = stage.own(textmode.create({ ...stage.size, fontSize: 16 }))`, its own setup/draw
+// `const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(16) }))`, its own setup/draw
 // code, and `return stage.dispose`. Showcases pass `fill: true` (shared/fill-stage.ts).
 // Read shared/traps.md first, and add every trap you find to it.
 import type { Textmodifier } from 'textmode.js';

@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Sizes are in cells, so the shapes scale with the grid.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
   let speed = 1;
   stage.slider('Spin speed', { min: 0, max: 3, step: 0.1, value: 1, onInput: (v) => (speed = v) });
 

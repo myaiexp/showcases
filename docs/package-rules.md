@@ -466,13 +466,13 @@ SwiftShader**).
   lxgw-wenkai) only where needed. `test/tegaki-offline.test.ts`: the common set, plus unowned engines,
   `registerShaper`, `customElements.define`, and `createPlugin` names that repeat or shadow a built-in.
 - **textmode.js** (`textmode-js`, with the `textmode.filters.js` and `textmode.figlet.js` add-ons): build on
-  `shared/stage.ts` (`createStage`). Every sketch is `stage.own(textmode.create({ ...stage.size, … }))`, which
-  moves its body-appended canvas into the pane and destroys it (loop, listeners, WebGL context) on cleanup.
-  Key listeners are on `window`, so every mounted card hears every key; cards drive the mouse with
-  `stage.ghost(t)`. Images, video and FIGfonts are made in code. `test/textmode-js-offline.test.ts` fails URLs,
-  non-`data:` loader paths, unowned sketches and bare rAF/timers. Showcases use
-  `createStage(el, ctx, { fill: true })`, `stage.pointer` (mouse and touch as one stream: a touch never reaches
-  textmode's mouse events), `fontSize: stage.fontSize(px)` and key listeners on `stage.root`;
+  `shared/stage.ts` (`createStage`). Every sketch is `stage.own(textmode.create({ ...stage.size, fontSize:
+  stage.fontSize(px), … }))`, which moves its body-appended canvas into the pane and destroys it (loop,
+  listeners, WebGL context) on cleanup. Key listeners are on `window`, so every mounted card hears every
+  key; cards drive the mouse with `stage.ghost(t)`. Images, video and FIGfonts are made in code.
+  `test/textmode-js-offline.test.ts` fails URLs, non-`data:` loader paths, unowned sketches and bare
+  rAF/timers. Showcases use `createStage(el, ctx, { fill: true })`, `stage.pointer` (mouse and touch as one
+  stream: a touch never reaches textmode's mouse events) and key listeners on `stage.root`;
   `test/textmode-js-showcases.test.ts` guards them.
 - **Three.js** (`three-js`): `scripts/vite/three-addons.ts` resolves the bare `three` imported by three's
   addons to `three/webgpu`, so the gallery keeps one core, unless the addon file imports names `three/webgpu`

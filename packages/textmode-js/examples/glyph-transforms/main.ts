@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Each row draws the same arrow with one extra glyph setting.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14) }));
   const on = { rot: true, fx: true, fy: true, inv: true };
   stage.toggle('charRotation', { checked: true, onChange: (v) => (on.rot = v) });
   stage.toggle('flipX', { checked: true, onChange: (v) => (on.fx = v) });

@@ -6,7 +6,7 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'create() makes the canvas, draw() runs once per frame.' });
   // The one required call. frameRate and fontSize are the options this sketch cares about.
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 16 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 16) }));
 
   t.draw(() => {
     // The callback describes the whole frame, so it starts by painting the background.

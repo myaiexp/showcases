@@ -8,7 +8,7 @@ const OPTIONS = ['none', 'grayscale', 'invert', 'sepia', 'pixelate'] as const;
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Swap the two and compare: the order of the passes changes the result.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12, plugins: [FiltersPlugin] }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12), plugins: [FiltersPlugin] }));
 
   let normal: (typeof OPTIONS)[number] = 'grayscale';
   let last: (typeof OPTIONS)[number] = 'invert';

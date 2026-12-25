@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Left: random() spreads evenly. Right: randomGaussian() piles up at the middle.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14, seed: 'gauss' }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14), seed: 'gauss' }));
   let sd = 0.12;
   stage.slider('Standard deviation', { min: 0.04, max: 0.25, step: 0.01, value: sd, onInput: (v) => (sd = v) });
   const pts: { u: number; v: number; g: number; h: number }[] = [];

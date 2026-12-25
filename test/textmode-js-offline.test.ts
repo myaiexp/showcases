@@ -88,3 +88,16 @@ describe('textmode.js examples clean up', () => {
     }
   });
 });
+
+/**
+ * textmode 0.19 sizes the grid from the backing store, so on a 2x screen a bare `fontSize: 14` draws
+ * 7px cells. Fill-mode showcases are left out: they pass `stage.fontSize()` through helpers of their own.
+ */
+describe('textmode.js examples size their cells in CSS pixels', () => {
+  it.each(examples.filter(([name, src]) => name.endsWith('main.ts') && !/\bfill: true\b/.test(src)))('%s', (_name, src) => {
+    const code = emptyStrings(stripComments(src));
+    for (const m of code.matchAll(/(?:\bfontSize:|(?<!\bstage)\.fontSize\()\s*(?!\))(.{0,30})/g)) {
+      expect(m[1], 'pass font sizes through stage.fontSize()').toMatch(/^stage\.fontSize\(/);
+    }
+  });
+});

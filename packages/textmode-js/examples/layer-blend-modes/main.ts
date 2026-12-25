@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'blendMode() decides how the layer is combined with everything below it.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
 
   const modes: [string, LayerBlendMode][] = [
     ['NORMAL', t.BLEND_NORMAL], ['ADDITIVE', t.BLEND_ADDITIVE], ['MULTIPLY', t.BLEND_MULTIPLY],

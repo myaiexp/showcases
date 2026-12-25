@@ -6,8 +6,8 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'The grid below is every glyph the active font offers, in atlas order.' });
   const start = stage.preview ? 16 : 14;
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: start }));
-  stage.slider('Font size', { min: 8, max: 24, step: 1, value: start, onInput: (v) => t.fontSize(v) });
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(start) }));
+  stage.slider('Font size', { min: 8, max: 24, step: 1, value: start, onInput: (v) => t.fontSize(stage.fontSize(v)) });
 
   t.draw(() => {
     t.background(6, 8, 14);

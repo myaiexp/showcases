@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Brightness is 1 / (constant + distance*linear + distance²*quadratic).' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 12 }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 12) }));
   let linear = 0.04;
   let quadratic = 0.002;
   stage.slider('linear', { min: 0, max: 0.2, step: 0.005, value: linear, onInput: (v) => (linear = v) });

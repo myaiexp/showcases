@@ -5,7 +5,7 @@ import { createStage } from '../../shared/stage.ts';
 
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Setup takes three seconds here; the loading screen is drawn by the callback below until it finishes.' });
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.preview ? 8 : 14, loadingScreen: { transition: 'fade', transitionDuration: 600 } }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(stage.preview ? 8 : 14), loadingScreen: { transition: 'fade', transitionDuration: 600 } }));
 
   t.setup(async () => {
     // The loading layer draws while setup() is pending. It has its own render context, so the

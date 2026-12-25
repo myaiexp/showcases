@@ -49,6 +49,8 @@
 import { createLifecycle } from '@/stage/lifecycle.ts';
 import type { MountContext } from '@/types.ts';
 import './fuse.css';
+import './results.css';
+import './widgets.css';
 
 export interface StageOptions {
   /** One line under the scene in the full view, such as "Edit the CSV". */

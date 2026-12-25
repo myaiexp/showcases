@@ -6,7 +6,7 @@ import { createStage } from '../../shared/stage.ts';
 const mount: Mount = (el, ctx) => {
   const stage = createStage(el, ctx, { hint: 'Change the font size: the grid gets more or fewer cells in the same pixels.' });
   const start = stage.preview ? 8 : 16;
-  const t = stage.own(textmode.create({ ...stage.size, fontSize: start }));
+  const t = stage.own(textmode.create({ ...stage.size, fontSize: stage.fontSize(start) }));
 
   t.draw(() => {
     const grid = t.grid!;
@@ -37,12 +37,12 @@ const mount: Mount = (el, ctx) => {
     max: 40,
     step: 1,
     value: start,
-    onInput: (v) => t.fontSize(v),
+    onInput: (v) => t.fontSize(stage.fontSize(v)),
   });
   if (stage.preview) {
     const sizes = [8, 6, 10, 7];
     let i = 0;
-    stage.every(1400, () => t.fontSize(sizes[++i % sizes.length]!));
+    stage.every(1400, () => t.fontSize(stage.fontSize(sizes[++i % sizes.length]!)));
   }
 
   return stage.dispose;
