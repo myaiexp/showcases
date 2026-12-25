@@ -1,4 +1,5 @@
 // Gallery side of the frame: builds the iframe, loads A-Frame and the scene
+import { frameLoaded, importInFrame, race } from '@/stage/frame.ts';
 import type { MountContext } from '@/types.ts';
 import { controlBar } from './controls.ts';
 import { cdnFonts } from './fonts.ts';
@@ -7,20 +8,6 @@ import frameUrl from './frame.html?url';
 import { CDN_ROOT, guardThree, guardWindow, rewriter } from './net.ts';
 import type { Scene } from './types.ts';
 import './stage.css';
-
-function aborted(): DOMException {
-  return new DOMException('unmounted', 'AbortError');
-}
-
-/** Waits for p, or rejects as soon as the signal aborts. */
-function race<T>(p: Promise<T>, signal: AbortSignal): Promise<T> {
-  if (signal.aborted) return Promise.reject(aborted());
-  return new Promise<T>((resolve, reject) => {
-    const onAbort = (): void => reject(aborted());
-    signal.addEventListener('abort', onAbort, { once: true });
-    p.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
-  });
-}
 
 /**
  * Card defaults: no Enter VR button, loading overlay or iOS permission dialog in a 200px
@@ -165,13 +152,7 @@ export async function mountFrame(el: HTMLElement, ctx: MountContext, moduleUrl: 
   };
 
   try {
-    const [, files] = await race(
-      Promise.all([new Promise<void>((resolve) => iframe.addEventListener('load', () => resolve(), { once: true })), cdnFonts()]),
-      signal,
-    );
-    const win = iframe.contentWindow;
-    const doc = iframe.contentDocument;
-    if (!win || !doc) throw new Error('the example iframe has no document');
+    const [{ win, doc }, files] = await race(Promise.all([frameLoaded(iframe, signal), cdnFonts()]), signal);
     const rewrite = rewriter(win, files);
     // Read once by A-Frame when it loads (constants/index.js).
     Object.assign(win, { AFRAME_CDN_ROOT: CDN_ROOT, devicePixelRatio: preview ? 1 : Math.min(window.devicePixelRatio || 1, 2) });
@@ -181,15 +162,9 @@ export async function mountFrame(el: HTMLElement, ctx: MountContext, moduleUrl: 
     win.addEventListener('error', (e) => onUncaught(e, e.error ?? e.message));
     win.addEventListener('unhandledrejection', (e) => onUncaught(e, e.reason));
 
-    const started = new Promise<FrameEntry>((resolve, reject) => {
-      win.__aframeHost = { start: resolve };
-      const script = doc.createElement('script');
-      script.type = 'module';
-      script.textContent = `import(${JSON.stringify(moduleUrl)}).catch((e) => { window.__aframeImportError = e; dispatchEvent(new Event('aframe-import-error')); });`;
-      win.addEventListener('aframe-import-error', () => reject((win as unknown as { __aframeImportError: unknown }).__aframeImportError), { once: true });
-      doc.head.append(script);
+    const { example, boot } = await importInFrame<FrameEntry>(win, moduleUrl, signal, (start) => {
+      win.__aframeHost = { start };
     });
-    const { example, boot } = await race(started, signal);
     const AFRAME = await race(boot(), signal);
     guardThree(AFRAME.THREE.DefaultLoadingManager, rewrite);
     await race(Promise.resolve(example.setup?.(AFRAME, { preview })), signal);

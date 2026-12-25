@@ -85,7 +85,7 @@ SwiftShader**).
   `shared/setup.ts` registers every optional module before any chart. The stage interrupts every d3
   transition under its DOM before destroying charts. Theme stylesheets go through `shared/theme.ts`, scoped to
   `[data-bb-theme]`; never import a `billboard.js/dist/*.css`. Canvas examples, non-dark themes and
-  `bb.defaults` run with `{ frame: true }` in an iframe (`shared/host.ts`): `billboard.js/canvas` resolvers
+  `bb.defaults` run with `{ frame: true }` in an iframe (`src/stage/framed-example.ts`): `billboard.js/canvas` resolvers
   break SVG charts. `test/billboard-js-offline.test.ts`: the common set, plus non-`blob:`/`data:` `url`s, a
   `bb.generate` without `bindto` or outside `stage.own`, missing resolver calls, theme CSS imports, and
   canvas, themed or defaults examples outside a frame.
@@ -287,7 +287,7 @@ SwiftShader**).
   `shared/stage.ts`) and writes its own `stage.own(monaco.editor.create(stage.pane(), {…}))`. `shared/setup.ts`
   sets the Vite workers and keeps the page on `vs-dark`. The theme, language registrations, providers,
   language-service defaults and global commands are one per window, so an example that touches them passes
-  `{ frame: true }` and runs in an iframe (`shared/host.ts`) with its own Monaco. Cards type with `stage.type`
+  `{ frame: true }` and runs in an iframe (`src/stage/framed-example.ts`) with its own Monaco. Cards type with `stage.type`
   and open widgets with `editor.trigger`. `test/monaco-editor-offline.test.ts`: the common set (URLs other
   than `.example`), plus schema requests, unowned editors, models and window events, and window-wide calls in
   an unframed example.
@@ -508,7 +508,7 @@ SwiftShader**).
   `darkMode: true`, `container: stage.pane()` and `disableAutoFocus: true` in the core preset. `shared/setup.ts`
   injects every preset's CSS once, minus its page-wide scrollbar reset. Dark mode (a class on `<html>`) and the
   theme (CSS variables on `:root`) are page-wide, so light mode, `theme`, `setTheme` and `toggleDarkMode` run
-  with `{ frame: true }` in an iframe (`shared/host.ts`). UI calls wait for `stage.rendered(univerAPI)`.
+  with `{ frame: true }` in an iframe (`src/stage/framed-example.ts`). UI calls wait for `stage.rendered(univerAPI)`.
   `test/univer-offline.test.ts`: the common set (URLs other than example.com link targets), plus Workers, Pro
   imports, Univer CSS imports, unowned instances, light or themed instances outside a frame, and presets
   without disableAutoFocus.

@@ -81,7 +81,7 @@ Read before building an example; add every new trap you hit, newest last in its 
 
 - `shikiToMonaco` rewrites `monaco.editor.setTheme` and `create`, defines every loaded theme and replaces the
   tokens provider of every language Monaco has registered AND the highlighter has loaded: page-wide state, so
-  every Monaco example runs in an iframe (`shared/monaco-example.ts`, `monaco-host.ts`, `monaco-frame.html`).
+  every Monaco example runs in an iframe (`shared/monaco-example.ts`, `monaco-frame.html`).
   Monaco keeps one theme per window, so two editors cannot show two themes.
 - A language Monaco lacks (zig, nix, gleam, prisma) needs `monaco.languages.register({ id })` before
   `shikiToMonaco`; Shiki's language names are the ids. Check with `monaco.languages.getLanguages()`.

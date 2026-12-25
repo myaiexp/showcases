@@ -1,9 +1,11 @@
 // Mounts an A-Frame example in a fake iframe with a fake engine, one step at a time, for the host's tests
-import { Window as FrameWindow } from 'happy-dom';
-import { afterEach, beforeEach, vi } from 'vitest';
+import { vi } from 'vitest';
 import type { Example, Stage } from '../packages/aframe/shared/frame.ts';
 import { mountFrame } from '../packages/aframe/shared/host.ts';
 import type { AFrame, Scene } from '../packages/aframe/shared/types.ts';
+import { lastFrame } from './fake-frames.ts';
+
+export { useFakeFrames } from './fake-frames.ts';
 
 const SCENE = '<a-scene><a-box id="box"></a-box></a-scene>';
 const settle = (): Promise<unknown> => vi.advanceTimersByTimeAsync(0);
@@ -17,33 +19,6 @@ function fakeEngine() {
   return { AFRAME, setAnimationLoop, forceContextLoss, close };
 }
 
-let frames: FrameWindow[] = [];
-
-/** Fakes timers and iframes around each test of the calling file. */
-export function useFakeFrames(): void {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    // happy-dom would try to load the iframe's page. A plain element with a window of its own stands
-    // in for it: another realm's document, as in a browser, that never loads until the test says so.
-    const create = document.createElement.bind(document);
-    vi.spyOn(document, 'createElement').mockImplementation(((tag: string) => {
-      if (tag !== 'iframe') return create(tag);
-      const win = new FrameWindow({ url: 'https://gallery.test/frame.html' });
-      // Its own timers would be real ones; the faked ones let a test step through every() and count leaks.
-      Object.assign(win, { setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval });
-      frames.push(win);
-      return Object.assign(create('div'), { contentWindow: win, contentDocument: win.document });
-    }) as typeof document.createElement);
-  });
-
-  afterEach(async () => {
-    vi.restoreAllMocks();
-    vi.useRealTimers();
-    document.body.replaceChildren();
-    await Promise.all(frames.splice(0).map((win) => win.happyDOM.close()));
-  });
-}
-
 /** Starts a mount and offers each later step of it, so a test can stop at any point. */
 export function startMount(example: Partial<Example> = {}, { preview = false, boot }: { preview?: boolean; boot?: () => Promise<AFrame> } = {}) {
   const el = document.createElement('div');
@@ -53,7 +28,7 @@ export function startMount(example: Partial<Example> = {}, { preview = false, bo
   const mounted = mountFrame(el, { preview, signal: abort.signal } as Parameters<typeof mountFrame>[1], 'https://gallery.test/main.ts', 300);
   const settled = vi.fn();
   mounted.then(settled, settled);
-  const win = frames.at(-1)! as unknown as Window;
+  const win = lastFrame();
   const steps = {
     /** The iframe's page has loaded. */
     async load() {

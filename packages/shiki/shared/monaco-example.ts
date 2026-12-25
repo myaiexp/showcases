@@ -1,25 +1,14 @@
 // Wraps a Shiki + Monaco example as a Mount that always runs in an iframe with its own copy of Monaco
 import type * as Monaco from 'monaco-editor';
+import { framedExample, type FrameSettings } from '@/stage/framed-example.ts';
 import type { Mount, MountContext } from '@/types.ts';
-import { mountFrame } from './monaco-host.ts';
+import page from './monaco-frame.html?url';
 import { createStage, type Stage, type StageOptions } from './stage.ts';
 
 /** An example's body: build editors on the stage. `monaco` is this window's own copy. */
 export type Run = (stage: Stage, monaco: typeof Monaco) => void | Promise<void>;
 
-/** What the gallery page leaves on an example iframe's window before importing the module. */
-export interface FrameHost {
-  el: HTMLElement;
-  ctx: MountContext;
-  options: StageOptions;
-  start(mounted: Promise<() => void>): void;
-}
-
-declare global {
-  interface Window {
-    __shikiMonacoHost?: FrameHost;
-  }
-}
+const FRAME: FrameSettings = { name: 'shiki', title: 'Shiki Monaco example', height: 460, page };
 
 async function mountHere(el: HTMLElement, ctx: MountContext, run: Run, opts: StageOptions): Promise<() => void> {
   const stage = createStage(el, ctx, opts);
@@ -43,12 +32,7 @@ async function mountHere(el: HTMLElement, ctx: MountContext, run: Run, opts: Sta
  * handshake and mounts there against that window's own Monaco.
  */
 export function shikiMonacoExample(moduleUrl: string, run: Run, opts: StageOptions = {}): Mount {
-  const host = window.__shikiMonacoHost;
-  if (host) {
-    host.start(mountHere(host.el, host.ctx, run, host.options));
-    return () => () => {};
-  }
-  return (el, ctx) => mountFrame(el, ctx, moduleUrl, opts);
+  return framedExample(moduleUrl, (el, ctx) => mountHere(el, ctx, run, opts), FRAME);
 }
 
 /** A pane for an editor: a fixed height in the full view, the card's share of the 200px box in a card. */

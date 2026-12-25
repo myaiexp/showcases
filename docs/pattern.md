@@ -87,6 +87,11 @@ a starter `shared/stage.ts` on them, and an empty `shared/traps.md`, from `pnpm 
 - `src/stage/pane.ts` and `src/stage/pane-row.ts`: tagged cells sharing one scene, and a row of
   captioned panes.
 - `src/stage/fill.ts`: a showcase root that fills the mount element and follows its resizes.
+- `src/stage/framed-example.ts`: `framedExample(import.meta.url, mountHere, frame)` runs an example in
+  an iframe with its own copy of the library, for one that keeps state once per window (themes,
+  registries). It forwards the iframe's errors, links the page's stylesheets into it and sizes it to
+  its content. A gallery whose iframe has its own page and lifecycle (melonJS, Zephyr3D, A-Frame,
+  raylib) uses the parts in `src/stage/frame.ts`: `frameLoaded`, `importInFrame`, `race`.
 - `src/ui/controls.ts`: `button`/`slider`/`toggle`/`select`/`color`/`text`, with options
   objects. One DOM shape, `label.ctl > span.ctl-name + input (+ output)`, is styled by
   `controls.css` at zero specificity. A package's `controls.ts` adapts it to the argument
