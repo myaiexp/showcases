@@ -378,8 +378,13 @@ add (idea #8789). Vite 8.3's bundled es-module-lexer read each import specifier 
 the whole module, so each kept a full copy of the module alive. `src/registry.ts` expands
 to about 80k imports and is read again after every edit, so with four browsers reloading
 the heap passed 2 GB within minutes. `scripts/dev/import-lexer.test.ts` fails if any eval
-comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so drop the patch when
+comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so that part goes when
 upgrading.
+
+The same patch keeps an edit from freezing the server. Re-reading a module after an edit, Vite
+8.3 scanned its whole import list once per import, minutes of work for `src/registry.ts`; the
+patch looks each up in a map (0.3 s). `scripts/dev/soft-invalidation.test.ts` counts the steps:
+if it passes without the patch on a newer Vite, that part can go too.
 
 ## Purity
 
