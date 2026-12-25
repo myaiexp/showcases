@@ -25,7 +25,8 @@ export function plainEntity(el: Element, keep: (name: string) => boolean): strin
 /**
  * Attaches `markup` to a playing scene and waits for its entities. A real `<a-scene>` needs WebGL, so a
  * plain element carries the parts of one that entities use; `frame(ms)` ticks the components, updates
- * the world matrices and tocks, as its render loop would. Components that need a system (geometry, material, light) do not work here.
+ * the world matrices and tocks, as its render loop would. Its `debug` attribute works as a real scene's does.
+ * Components that need a system (geometry, material, light) do not work here unless a test adds it to `scene.systems`.
  */
 export async function entityScene(markup: string) {
   type Handler = (time: number, delta: number) => void;
@@ -41,6 +42,8 @@ export async function entityScene(markup: string) {
     add: (el: Entity) => void object3D.add(el.object3D),
     remove: (el: Entity) => void object3D.remove(el.object3D),
     emit: () => {},
+    // An entity asks its scene for this component's data, which is true for a bare `debug`.
+    getAttribute: (name: string) => (name === 'debug' && attributeText(scene, name) === '' ? true : attributeText(scene, name)),
     addBehavior: (c: Component) => void ticking.add(c),
     removeBehavior: (c: Component) => void ticking.delete(c),
   });

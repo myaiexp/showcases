@@ -95,6 +95,12 @@ Found while building this gallery. Read before building an example; add to it.
   range shrinks. Set `from` on any animation that runs more than once, unless it should carry on from where the
   entity is, as a hover's return does. `test/aframe-start-events.test.ts` checks the events,
   `test/aframe-animation-updates.test.ts` the data changes.
+- **An animation of `position`, `rotation` or `scale` writes `object3D`, not component data**: the attribute text never
+  follows it, not with `debug` on the scene nor after `flushToDOM()`. Move the entity with `setAttribute` (in a `tick`)
+  where the attribute matters.
+- **The default lights do not come back** when the page's last light is removed: the scene goes dark. Set
+  `scene.systems.light.userDefinedLights = false`, then call its `setupDefaultLights()`.
+  `test/aframe-switch-effects.test.ts` checks both of these.
 - **`sphericalEnvMap` is deprecated in 1.8.0**: it warns and acts as an equirectangular `envMap`.
 - **The ambient-occlusion map reads the first UV set** with three 0.184; the docs' second-UV advice is stale.
 - **`wasd-controls` ignores keys unless `document.activeElement === document.body`**: click the view first.

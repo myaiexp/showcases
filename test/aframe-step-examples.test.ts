@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 // Step-driven A-Frame examples: a card's round does what using the full view's controls in order does.
 // Both sides run the same steps on inert stand-ins, so this cannot tell whether a step has any effect:
-// aframe-start-events.test.ts checks that for animations, on the real component.
+// on the real A-Frame, aframe-start-events.test.ts checks that for animations and aframe-switch-effects.test.ts
+// for debug-flush-to-dom and basic-scene-lighting.
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Stage } from '../packages/aframe/shared/frame.ts';
 import { cardStage, loadExample } from './aframe-card-stage.ts';

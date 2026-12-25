@@ -58,6 +58,7 @@ export function fakeEntities(report: (call: string) => void): () => void {
         setAttribute.call(this, name, JSON.stringify(data));
       },
     },
+    systems: { get(this: Element) { return { light: { setupDefaultLights: () => said(this, 'setupDefaultLights') } }; } },
     emit: {
       value(this: Element, type: string, detail?: unknown, bubbles = true) {
         said(this, 'emit', [type, bubbles]);
