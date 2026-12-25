@@ -25,10 +25,13 @@ packages/<pkg>/
 ```
 
 `meta.ts` and `showcase.ts` stay light because every `meta.ts` of a package ships in one chunk
-and every `showcase.ts` in another, which the home page loads (`scripts/vite/package-metadata.ts`):
+and every `showcase.ts` in another, which the home page loads (`scripts/vite/package-modules.ts`):
 whatever they import ships with that chunk.
 
-The app finds all of it by glob (`src/registry.ts`). Package and example slugs are the
+The app finds packages by glob (`src/registry.ts`) and each package's examples through lazy modules
+of its own: `package.ts?metas`, `?showcases`, `?mounts` and `?sources`, made by the same plugin, which
+also counts the examples for the home page. Nothing that loads with the app may list examples: there
+are 19,000. Package and example slugs are the
 directory names: kebab-case, and permanent once published.
 
 ## Contracts (`src/types.ts`)
@@ -376,19 +379,22 @@ their source maps (`scripts/dev/prebundle.ts`), and much of that is not handed b
   with `--replace` after `pnpm vendor-docs`.
 
 The startup scan only works because `optimizeDeps.entries` leaves vendored docs out: their
-HTML imports code that does not resolve, and one failure makes Vite skip the whole scan.
+HTML imports code that does not resolve, and one failure makes Vite skip the whole scan. It finds the
+libraries examples import through `src/dev/scan-examples.ts`, because the scan runs no plugin's `load`
+and so cannot follow the app's own way to an example. After changing either, `pnpm dev --force`
+should still report about as many dependencies bundled (623 on 2026-12-25).
 
 `patches/vite@8.3.8.patch` stops the server's heap from growing on each example edit or
 add (idea #8789). Vite 8.3's bundled es-module-lexer read each import specifier with
 `eval`, and V8's compilation cache kept every eval'd source. Each source was a slice of
-the whole module, so each kept a full copy of the module alive. `src/registry.ts` expands
-to about 80k imports and is read again after every edit, so with four browsers reloading
+the whole module, so each kept a full copy of the module alive. `src/registry.ts` then
+expanded to about 80k imports, read again after every edit, so with four browsers reloading
 the heap passed 2 GB within minutes. `scripts/dev/import-lexer.test.ts` fails if any eval
 comes back. Vite 8.4 bundles es-module-lexer 3, which has no eval, so that part goes when
 upgrading.
 
 The same patch keeps an edit from freezing the server. Re-reading a module after an edit, Vite
-8.3 scanned its whole import list once per import, minutes of work for `src/registry.ts`; the
+8.3 scanned its whole import list once per import, minutes of work for `src/registry.ts` as it was; the
 patch looks each up in a map (0.3 s). `scripts/dev/soft-invalidation.test.ts` counts the steps:
 if it passes without the patch on a newer Vite, that part can go too.
 

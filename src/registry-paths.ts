@@ -6,32 +6,27 @@ export interface SourceFile {
   code: string;
 }
 
-/** What a lazy `import.meta.glob` returns: a loader per absolute path. */
-type Loaders<T> = Readonly<Record<string, () => Promise<T>>>;
+/** What a lazy `import.meta.glob` returns: a loader per path. */
+export type Loaders<T> = Readonly<Record<string, () => Promise<T>>>;
 
-/** `/packages/<pkg>/…` → `<pkg>`; `/packages/<pkg>/examples/<ex>/…` → `[pkg, ex]`. */
-export function slugsOf(path: string): { pkg: string; example: string | undefined } {
-  const parts = path.split('/');
-  const pkg = parts[2] ?? '';
-  return { pkg, example: parts[3] === 'examples' ? parts[4] : undefined };
-}
+/** `/packages/<pkg>/…` → `<pkg>`. */
+export const packageOf = (path: string): string => path.split('/')[2] ?? '';
 
-/** How many `/packages/<pkg>/examples/<ex>/<file>` each package has among the paths. */
-export function countByPackage(loaders: Readonly<Record<string, unknown>>, file: string): Map<string, number> {
-  const counts = new Map<string, number>();
-  for (const path of Object.keys(loaders)) {
-    if (!path.endsWith(`/${file}`)) continue;
-    const { pkg } = slugsOf(path);
-    counts.set(pkg, (counts.get(pkg) ?? 0) + 1);
-  }
-  return counts;
-}
-
-/** Loads one example's mount; rejects when there is no such example. */
+/** Loads one example's mount from its package's loaders; rejects when there is no such example. */
 export function mountFrom(loaders: Loaders<Mount>, pkg: string, example: string): Promise<Mount> {
-  const load = loaders[`/packages/${pkg}/examples/${example}/main.ts`];
+  const load = loaders[`./examples/${example}/main.ts`];
   if (!load) return Promise.reject(new Error(`No example ${pkg}/${example}`));
   return load();
+}
+
+/** Loads one example's source files from its package's loaders. */
+export function sourcesFrom(loaders: Loaders<string>, example: string): Promise<SourceFile[]> {
+  const prefix = `./examples/${example}/`;
+  return Promise.all(
+    Object.entries(loaders)
+      .filter(([path]) => path.startsWith(prefix))
+      .map(async ([path, load]) => ({ name: path.slice(prefix.length), code: await load() })),
+  );
 }
 
 /** Loads one package's vendored-docs manifest, or an empty one if docs are not vendored yet. */

@@ -11,7 +11,7 @@ import { afterAll, beforeAll, expect, it } from 'vitest';
  * Why this exists: Vite's bundled es-module-lexer (2.x) turned each quoted specifier into a
  * string with `(0, eval)(code.slice(…))`. V8 keeps every eval'd source in its compilation
  * cache, and each was a slice of the whole module, so each kept that module's code alive.
- * src/registry.ts expands to 80k imports and is re-read after every example edit or add,
+ * src/registry.ts expanded to 80k imports and was re-read after every example edit or add,
  * so the dev server kept a copy per re-read until it ran out of heap (idea #8789).
  * patches/vite@8.3.8.patch unescapes plain literals without eval.
  */

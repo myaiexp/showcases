@@ -1,50 +1,18 @@
-// The registry's path logic: slugs, per-package counts, mount and manifest lookup, source order
+// The registry's path logic: package slug, mount, source and manifest lookup, source order
 import { describe, expect, it, vi } from 'vitest';
-import { countByPackage, manifestFrom, mountFrom, slugsOf, sortSources } from './registry-paths.ts';
+import { manifestFrom, mountFrom, packageOf, sortSources, sourcesFrom } from './registry-paths.ts';
 import type { DocsManifest, Mount } from './types.ts';
 
-describe('slugsOf', () => {
-  it('reads the package and example from a path inside an example', () => {
-    expect(slugsOf('/packages/raylib/examples/analog-clock/main.c')).toEqual({ pkg: 'raylib', example: 'analog-clock' });
-  });
-
-  it.each(['/packages/raylib/package.ts', '/packages/raylib/docs/MANIFEST.json', '/packages/raylib/comparisons/clock.ts'])(
-    'names no example for %s',
-    (path) => {
-      expect(slugsOf(path)).toEqual({ pkg: 'raylib', example: undefined });
-    },
-  );
-});
-
-describe('countByPackage', () => {
-  it('counts one file name per package, keeping slugs that share a prefix apart', () => {
-    const paths = {
-      '/packages/force-graph/examples/a/meta.ts': 0,
-      '/packages/force-graph/examples/a/main.ts': 0,
-      '/packages/force-graph/examples/b/meta.ts': 0,
-      '/packages/force-graph/examples/c/showcase.ts': 0,
-      '/packages/3d-force-graph/examples/a/meta.ts': 0,
-      '/packages/3d-force-graph/examples/a/not-meta.ts': 0,
-    };
-    const counts = countByPackage(paths, 'meta.ts');
-    expect([...countByPackage(paths, 'showcase.ts')]).toEqual([['force-graph', 1]]);
-    expect([...counts]).toEqual([
-      ['force-graph', 2],
-      ['3d-force-graph', 1],
-    ]);
-  });
-
-  it('has no entry for a package without paths', () => {
-    expect(countByPackage({}, 'meta.ts').get('d3')).toBeUndefined();
-  });
+it('reads the package from a path', () => {
+  expect(packageOf('/packages/3d-force-graph/package.ts')).toBe('3d-force-graph');
 });
 
 describe('mountFrom', () => {
   const mount: Mount = () => () => {};
   const other = vi.fn(() => Promise.resolve(mount));
   const loaders = {
-    '/packages/d3/examples/arc/main.ts': () => Promise.resolve(mount),
-    '/packages/d3/examples/chord/main.ts': other,
+    './examples/arc/main.ts': () => Promise.resolve(mount),
+    './examples/chord/main.ts': other,
   };
 
   it('loads the named example and no other', async () => {
@@ -55,6 +23,21 @@ describe('mountFrom', () => {
   it('rejects, rather than throwing, for an example that does not exist', async () => {
     const result = mountFrom(loaders, 'd3', 'nope');
     await expect(result).rejects.toThrow('No example d3/nope');
+  });
+});
+
+describe('sourcesFrom', () => {
+  const loaders = {
+    './examples/arc/main.ts': () => Promise.resolve('arc'),
+    './examples/arc/style.css': () => Promise.resolve('css'),
+    './examples/arc-2/main.ts': () => Promise.reject(new Error('not asked for')),
+  };
+
+  it('loads the files of one example, not of one whose slug starts the same', async () => {
+    await expect(sourcesFrom(loaders, 'arc')).resolves.toEqual([
+      { name: 'main.ts', code: 'arc' },
+      { name: 'style.css', code: 'css' },
+    ]);
   });
 });
 

@@ -1,7 +1,8 @@
 // Discovers packages and examples from the packages/ tree (no hand-kept list)
+import counts from 'virtual:example-counts';
 import { type ExampleEntry, toEntry } from './example-entry.ts';
 import { sortExamples } from './example-order.ts';
-import { countByPackage, manifestFrom, mountFrom, slugsOf, sortSources, type SourceFile } from './registry-paths.ts';
+import { type Loaders, manifestFrom, mountFrom, packageOf, sortSources, type SourceFile, sourcesFrom } from './registry-paths.ts';
 import type { ComparisonDef, DocsManifest, ExampleKind, ExampleMeta, Mount, PackageDef, ShowcaseMeta } from './types.ts';
 
 export type { ExampleEntry } from './example-entry.ts';
@@ -20,9 +21,9 @@ const packageModules = import.meta.glob<PackageDef>('/packages/*/package.ts', {
   eager: true,
   import: 'default',
 });
-// One lazy module per package holding all its metadata, './examples/<ex>/meta.ts' → meta
-// (scripts/vite/package-metadata.ts), so opening a package is two requests whatever its size.
-// Showcases are apart because the home page lists their titles and needs no reference metas.
+// Everything below is one lazy module per package (scripts/vite/package-modules.ts), so what loads
+// with the app does not grow with the number of examples. Keys inside are './examples/<ex>/<file>'.
+// Showcases' metadata is apart because the home page lists their titles and needs no reference metas.
 const metaLoaders = import.meta.glob<Record<string, ExampleMeta>>('/packages/*/package.ts', {
   query: '?metas',
   import: 'default',
@@ -31,32 +32,19 @@ const showcaseLoaders = import.meta.glob<Record<string, ShowcaseMeta>>('/package
   query: '?showcases',
   import: 'default',
 });
-const mountLoaders = import.meta.glob<Mount>('/packages/*/examples/*/main.ts', {
+const mountLoaders = import.meta.glob<Loaders<Mount>>('/packages/*/package.ts', {
+  query: '?mounts',
   import: 'default',
 });
-const sourceLoaders = import.meta.glob<string>(
-  [
-    '/packages/*/examples/*/*.ts',
-    '/packages/*/examples/*/*.tsx',
-    '/packages/*/examples/*/*.css',
-    // A package compiled from C to WebAssembly (raylib) shows the C that was compiled.
-    '/packages/*/examples/*/*.c',
-    '/packages/*/examples/*/*.h',
-    '/packages/*/examples/*/*.glsl',
-    // A package whose examples are HTML documents (HyperFrames compositions) shows that HTML.
-    '/packages/*/examples/*/*.html',
-  ],
-  { query: '?raw', import: 'default' },
-);
-
-// The kind is the file name, so counting takes the source paths alone and loads no metadata.
-const counts = countByPackage(sourceLoaders, 'meta.ts');
-const showcaseCounts = countByPackage(sourceLoaders, 'showcase.ts');
+const sourceLoaders = import.meta.glob<Loaders<string>>('/packages/*/package.ts', {
+  query: '?sources',
+  import: 'default',
+});
 
 export const packages: readonly PackageEntry[] = Object.entries(packageModules).map(
   ([path, def]) => {
-    const slug = slugsOf(path).pkg;
-    return { ...def, slug, exampleCount: counts.get(slug) ?? 0, showcaseCount: showcaseCounts.get(slug) ?? 0 };
+    const slug = packageOf(path);
+    return { ...def, slug, exampleCount: counts[slug]?.reference ?? 0, showcaseCount: counts[slug]?.showcase ?? 0 };
   },
 );
 
@@ -92,8 +80,13 @@ export async function loadShowcaseTitles(pkg: PackageEntry): Promise<string[]> {
   return sortExamples(pkg, await loadShowcases(pkg)).map((e) => e.title);
 }
 
-export function loadMount(pkg: string, example: string): Promise<Mount> {
-  return mountFrom(mountLoaders, pkg, example);
+/** What one of the per-package modules holds, or nothing for a package that does not exist. */
+async function ofPackage<T>(loaders: Loaders<Loaders<T>>, pkg: string): Promise<Loaders<T>> {
+  return (await loaders[`/packages/${pkg}/package.ts`]?.()) ?? {};
+}
+
+export async function loadMount(pkg: string, example: string): Promise<Mount> {
+  return mountFrom(await ofPackage(mountLoaders, pkg), pkg, example);
 }
 
 const manifestLoaders = import.meta.glob<DocsManifest>('/packages/*/docs/MANIFEST.json', {
@@ -120,11 +113,5 @@ export async function loadComparisons(pkg: string): Promise<ComparisonDef[]> {
 
 /** Every source file of one example, in reading order (`sortSources`). */
 export async function loadSources(pkg: string, example: string): Promise<SourceFile[]> {
-  const prefix = `/packages/${pkg}/examples/${example}/`;
-  const files = await Promise.all(
-    Object.entries(sourceLoaders)
-      .filter(([path]) => path.startsWith(prefix))
-      .map(async ([path, load]) => ({ name: path.slice(prefix.length), code: await load() })),
-  );
-  return sortSources(files);
+  return sortSources(await sourcesFrom(await ofPackage(sourceLoaders, pkg), example));
 }
