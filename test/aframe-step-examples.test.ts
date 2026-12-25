@@ -42,6 +42,16 @@ const VALUES = [
   'text-textfontset-event',
 ];
 
+/** Examples that switch one thing on and off: the card does what clicking the full view's first checkbox does. */
+const FLIPS = [
+  'background-color-transparent',
+  'basic-scene-lighting',
+  'debug-flush-to-dom',
+  'faq-render-order',
+  'reflection-default-environment',
+  'renderer-sort-transparent-objects',
+];
+
 const AFRAME = {
   THREE: {
     Mesh: class {
@@ -79,15 +89,17 @@ async function mounted(slug: string, preview: boolean) {
   const card = cardStage(scene);
   dispose = card.dispose;
   const bar = preview ? null : document.createElement('div');
+  // A checkbox reports a click only while it is in the document.
+  if (bar) document.body.append(bar);
   await example.run!({ ...card.stage, preview, bar, AFRAME, caption: (text: string) => void calls.push(`caption: ${text}`) } as unknown as Stage);
   const after = async (step: () => void) => {
     calls = [];
     step();
     // Longer than any follow-up a step schedules.
     await vi.advanceTimersByTimeAsync(1000);
-    return { calls: [...calls], scene: scene.innerHTML };
+    return { calls: [...calls], scene: scene.outerHTML };
   };
-  return { after, tick: card.tick, buttons: [...(bar?.querySelectorAll('button') ?? [])], select: bar?.querySelector('select') };
+  return { after, tick: card.tick, buttons: [...(bar?.querySelectorAll('button') ?? [])], select: bar?.querySelector('select'), checkbox: bar?.querySelector<HTMLInputElement>('input[type=checkbox]') };
 }
 
 it.each(SLUGS)('%s', async (slug) => {
@@ -131,4 +143,23 @@ it.each(VALUES)('%s', async (slug) => {
 
   const card = await mounted(slug, true);
   for (const expected of picked) expect(await card.after(card.tick)).toEqual(expected);
+});
+
+it.each(FLIPS)('%s', async (slug) => {
+  const full = await mounted(slug, false);
+  const clicked = [];
+  for (let n = 0; n < 3; n++) {
+    clicked.push(
+      await full.after(() => {
+        // The timers both views run, such as a live read-out, come before the card's own.
+        full.tick();
+        full.checkbox!.click();
+      }),
+    );
+  }
+  expect(clicked[0]).not.toEqual(clicked[1]);
+  dispose();
+
+  const card = await mounted(slug, true);
+  for (const expected of clicked) expect(await card.after(card.tick)).toEqual(expected);
 });

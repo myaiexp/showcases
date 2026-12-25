@@ -1,7 +1,7 @@
 // reflection on the scene: metallic spheres with and without the default environment
 import { sway } from '../../shared/card.ts';
-import { toggle } from '../../shared/controls.ts';
 import { aframeExample } from '../../shared/frame.ts';
+import { flip } from '../../shared/steps.ts';
 
 export default aframeExample(import.meta.url, {
   scene: `
@@ -20,10 +20,7 @@ export default aframeExample(import.meta.url, {
       else stage.scene.removeAttribute('reflection');
       show();
     };
-    if (stage.bar) toggle(stage.bar, 'reflection', true, set);
-    if (stage.preview) {
-      sway(stage, { yaw: 8 });
-      stage.every(2200, (i) => set(i % 2 === 0));
-    }
+    if (stage.preview) sway(stage, { yaw: 8 });
+    flip(stage, 'reflection', true, set, { ms: 2200 });
   },
 });

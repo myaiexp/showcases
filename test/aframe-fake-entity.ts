@@ -70,7 +70,7 @@ export function fakeEntities(report: (call: string) => void): () => void {
         return Object.fromEntries(this.getAttributeNames().map((name) => [name, { data: read(this, name), schema: read(this, name) ?? {}, ...pool }]));
       },
     },
-    object3D: { get(this: Element) { return of(object3Ds, this, () => ({ type: 'Group', visible: true, children: [] })); } },
+    object3D: { get(this: Element) { return of(object3Ds, this, () => ({ type: 'Group', visible: true, position: { x: 0, y: 0, z: 0 }, children: [] })); } },
     object3DMap: { get(this: Element) { return of(maps, this, empty); } },
     getObject3D: { value(this: Element, name: string) { return of(maps, this, empty)[name]; } },
     setObject3D: { value(this: Element, name: string, object: unknown) { said(this, 'setObject3D', [name]); of(maps, this, empty)[name] = object; } },
