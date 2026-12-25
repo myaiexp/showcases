@@ -41,6 +41,8 @@
     left: 50%;
     bottom: 8px;
     transform: translateX(-50%);
+    width: max-content;
+    box-sizing: border-box;
     max-width: calc(100% - 16px);
   }
   [data-shape='wide'] .kd-bar {

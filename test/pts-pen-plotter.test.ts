@@ -3,6 +3,7 @@ import { Group, Polygon, Pt } from 'pts';
 import { describe, expect, it } from 'vitest';
 import { carve, compose, layoutFor, primitives } from '../packages/pts/examples/pen-plotter/compose.ts';
 import { hatch, inside, segLength } from '../packages/pts/examples/pen-plotter/hatch.ts';
+import { inkDots } from '../packages/pts/examples/pen-plotter/sheet.ts';
 import { createPoster, cycleFace, faceAt, penAt, type Poster } from '../packages/pts/examples/pen-plotter/plan.ts';
 
 const square = (a: number, b: number): Group => Group.fromArray([new Pt(a, a), new Pt(b, a), new Pt(b, b), new Pt(a, b)]);
@@ -128,4 +129,17 @@ describe('plot plan', () => {
     expect(rewind).toBeGreaterThan(0);
     expect(rewind).toBeLessThan(p.plan.total);
   });
+});
+
+it('the narrow title block keeps the ink dots clear of the plate number and the stroke count', () => {
+  // The monospaced face is 0.6 em wide per character; a dot has a 4 px radius.
+  const char = 9 * 0.6;
+  for (const width of [220, 252, 278, 400]) {
+    for (const count of ['0 / 7 strokes', '773 / 773 strokes', '1234 / 1234 strokes']) {
+      const xs = inkDots(width, 9, count);
+      expect(xs).toHaveLength(3);
+      expect(xs[0]! - 4).toBeGreaterThan('PLATE 0011'.length * char);
+      expect(xs[2]! + 4).toBeLessThan(width - count.length * char);
+    }
+  }
 });

@@ -9,6 +9,8 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px;
+    width: max-content;
+    box-sizing: border-box;
     max-width: calc(100% - 20px);
     padding: 5px;
     transform: translateX(-50%);

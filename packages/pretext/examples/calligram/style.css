@@ -26,6 +26,8 @@
     align-items: center;
     gap: 2px;
     padding: 4px;
+    width: max-content;
+    box-sizing: border-box;
     max-width: calc(100% - 16px);
     background: rgba(250, 244, 230, 0.9);
     border: 1px solid rgba(90, 60, 30, 0.22);

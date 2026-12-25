@@ -61,6 +61,9 @@ newest last, with the version it applies to.
   pointerdown) and has `touch-action: none`: put key listeners on `stage.root`, never `document`.
 - **`form.ctx` is undefined until the space has made its canvas** (1.0.3). A painter that keeps `form.ctx` from
   mount time throws on its first frame: read it in `start`/`animate`, or create the painter in `start`.
+- **`Img.blank(size, space)` sizes its canvas by the pixel ratio, but `img.getForm()` draws in canvas pixels**
+  (1.0.3), so CSS-pixel drawing fills only a quarter of it on a phone. Scale `img.ctx` by
+  `img.canvas.width / size[0]`, or pass a scale of 1. Check at a device pixel ratio of 2.
 - **`Line.intersectLineWithRay2D` ignores the ray's direction** (1.0.3); it tests only the segment's bounding box.
   Drop hits behind the origin yourself. `Line.intersectRay2D` intersects two infinite lines.
 - **`Create.sampling` wants a real `Bound`** (1.0.3): a plain `Group` of two corners throws "PoissonDisk bound must
