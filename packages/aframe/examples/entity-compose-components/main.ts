@@ -22,7 +22,6 @@ export default aframeExample(import.meta.url, {
   run(stage) {
     const el = q(stage, '#thing');
 
-    // Each step plugs components into the same entity with setAttribute.
     const apply = (step: string): void => {
       const to = STEPS.indexOf(step);
       if (to >= 1) {
