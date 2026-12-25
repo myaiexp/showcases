@@ -1,6 +1,6 @@
 // createUMAP progress callback: stage names and a 0..1 fraction
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { eventLog } from '../../shared/controls.ts';
 import { createScatter } from '../../shared/canvas2d.ts';

@@ -1,6 +1,7 @@
 // data.neighbors: a precomputed { ids, distances } column from createNNDescent
-import { createNNDescent, EmbeddingAtlas } from 'embedding-atlas';
+import { EmbeddingAtlas } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createNNDescent } from '../../shared/algorithms.ts';
 import { atlasSetup, infoPanel, dashboard } from '../../shared/atlas-kit.ts';
 import { select } from '../../shared/controls.ts';
 import { rows } from '../../shared/mosaic-kit.ts';

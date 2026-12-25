@@ -173,7 +173,9 @@ SwiftShader**).
   through `{{ use: }}` that `meta.docs` leaves out.
 - **Embedding Atlas** (`embedding-atlas`): build on `shared/stage.ts` (`createStage`). Mosaic examples use
   `stage.mosaic()`: the page's one bundled DuckDB (`shared/db.ts`, never Mosaic's CDN loader) and tables per
-  mount.
+  mount. Import `createNNDescent`, `createUMAP` and `createUMAPFromKNN` from `shared/algorithms.ts`: the
+  library's own break each other when two are called before its WebAssembly has loaded
+  (`test/embedding-atlas-wasm.test.ts`).
 - **Fabric.js** (`fabric`): build on `shared/stage.ts` (`createStage`; traps there and in `shared/traps.md`):
   `stage.own(new Canvas(stage.el))`, sized by the element. The guides are v2–v5 and the API pages v6-rc4:
   write v7. Cards drive pointer input with `stage.ghost(canvas)`, which calls fabric's handlers directly, since

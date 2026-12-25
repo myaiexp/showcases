@@ -1,6 +1,6 @@
 // createUMAP with nNeighbors 5, 15 and 50: few neighbours fragment, many merge
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { clusteredVectors } from '../../shared/vectors.ts';
 import { follow } from '../../shared/algo-umap.ts';

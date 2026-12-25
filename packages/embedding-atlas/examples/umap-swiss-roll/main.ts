@@ -1,6 +1,6 @@
 // A 10-dimension Swiss roll beside UMAP's unrolled sheet
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { swissRoll } from '../../shared/vectors.ts';
 import { pace, panels } from '../../shared/algo-umap.ts';

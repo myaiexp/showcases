@@ -1,6 +1,6 @@
 // queryByVector with a moving query point that is not in the data
-import { createNNDescent } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createNNDescent } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { createScatter } from '../../shared/canvas2d.ts';
 import { readout, slider } from '../../shared/controls.ts';

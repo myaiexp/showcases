@@ -1,6 +1,6 @@
 // A noisy 30-dimension loop laid out by createUMAP, until noise tears it
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { ringVectors } from '../../shared/vectors.ts';
 import { follow } from '../../shared/algo-umap.ts';

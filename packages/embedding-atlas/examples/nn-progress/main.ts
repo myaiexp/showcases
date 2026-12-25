@@ -1,6 +1,6 @@
 // createNNDescent progress callback: stage names and a 0..1 fraction
-import { createNNDescent } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createNNDescent } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { eventLog } from '../../shared/controls.ts';
 import { bar } from '../../shared/algo-umap.ts';

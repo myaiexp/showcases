@@ -1,6 +1,6 @@
 // createUMAP with mixRatio 0, 0.5 and 1 on overlapping clusters
-import { createUMAP } from 'embedding-atlas';
 import type { Mount } from '@/types.ts';
+import { createUMAP } from '../../shared/algorithms.ts';
 import { createStage } from '../../shared/stage.ts';
 import { clusteredVectors } from '../../shared/vectors.ts';
 import { follow } from '../../shared/algo-umap.ts';
