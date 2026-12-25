@@ -1,4 +1,5 @@
 // A side-scrolling level as a 2D array of tile indexes, plus where its coins go
+import { seededMinstd } from '@/random.ts';
 //
 // Tile 0 is grass, 1 is dirt under it, 2 is a brick ledge, -1 is empty. Columns rise and fall in
 // steps a runner can jump, with gaps and floating ledges between them.
@@ -12,8 +13,7 @@ export interface Level {
 }
 
 export function buildLevel(cols: number, seed = 3): Level {
-  let s = seed;
-  const rand = (): number => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const rand = seededMinstd(seed);
   const data = Array.from({ length: ROWS }, () => new Array<number>(cols).fill(-1));
   const coins: { x: number; y: number }[] = [];
 

@@ -12,6 +12,7 @@ import {
   Math as CesiumMath,
   type CumulusCloud,
 } from 'cesium';
+import { seededMinstd } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { naturalEarth } from '../../shared/setup.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -23,11 +24,6 @@ function ridges(lon: number, lat: number): number {
   const a = Math.abs(Math.sin(lon * 70 + Math.sin(lat * 45) * 1.7));
   const b = Math.abs(Math.sin(lat * 95 + Math.cos(lon * 38) * 2.1));
   return (1 - a) ** 2 * 1000 + (1 - b) ** 2 * 700 + 400;
-}
-
-/** A small seeded generator, so the sky is the same on every visit. */
-function random(seed: number): () => number {
-  return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 }
 
 const mount: Mount = (el, ctx) => {
@@ -76,7 +72,7 @@ const mount: Mount = (el, ctx) => {
   // One collection draws every cloud; each is a billboard shaded from a 3D noise texture.
   const clouds = scene.primitives.add(new CloudCollection({ noiseDetail: 16 }));
   stage.onDispose(() => scene.primitives.remove(clouds));
-  const rand = random(7);
+  const rand = seededMinstd(7);
   const count = stage.preview ? 18 : 45;
   const drifting: { cloud: CumulusCloud; lon: number; lat: number; height: number }[] = [];
   for (let i = 0; i < count; i++) {

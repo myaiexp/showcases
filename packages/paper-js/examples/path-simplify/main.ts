@@ -1,5 +1,6 @@
 // Path#simplify: a noisy hand-drawn line refitted with as few curves as the tolerance allows
 import paper from 'paper';
+import { seededParkMiller } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { readout, slider } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -12,8 +13,8 @@ const mount: Mount = (el, ctx) => {
   const { Path, Segment, Group } = paper;
 
   // Deterministic jitter so the line is the same on every visit.
-  let seed = 3;
-  const rand = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+  const next = seededParkMiller(3);
+  const rand = (): number => next() - 0.5;
   const raw = Array.from({ length: 70 }, (_, i) => [40 + i * 7.4, 200 + Math.sin(i * 0.19) * 100 + Math.sin(i * 0.7) * 14 + rand() * 12] as const);
 
   const dots = new Group(raw.map(([x, y]) => new Path.Circle({ center: [x, y], radius: 3, fillColor: '#ff6fb5' })));

@@ -1,5 +1,6 @@
 // objectCaching on or off for a heavy rotating group, with a frame-time readout
 import { Canvas, Circle, Group } from 'fabric';
+import { seededParkMiller } from '@/random.ts';
 import type { Mount } from '@/types.ts';
 import { slider } from '../../shared/controls.ts';
 import { createStage } from '../../shared/stage.ts';
@@ -7,8 +8,7 @@ import { status } from '../../shared/status.ts';
 
 /** Many small stroked circles on a seeded grid: costly to paint, cheap to describe. */
 function heavy(count: number, cached: boolean): Group {
-  let seed = 7;
-  const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rnd = seededParkMiller(7);
   const circles = Array.from({ length: count }, (_, i) => {
     const hue = (i * 37) % 360;
     return new Circle({

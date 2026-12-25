@@ -1,5 +1,6 @@
 // Silent far-off fireflies, purely visual: a pooled drift of dim lights that gives the meadow depth
 import { project, toHead } from './flight.ts';
+import { seededLcg } from '@/random.ts';
 
 const COUNT = 22;
 const TAU = Math.PI * 2;
@@ -19,11 +20,7 @@ export class Motes {
   private readonly motes: Mote[];
 
   constructor() {
-    let s = 91;
-    const r = (): number => {
-      s = (s * 1664525 + 1013904223) >>> 0;
-      return s / 4294967296;
-    };
+    const r = seededLcg(91);
     this.motes = Array.from({ length: COUNT }, () => ({
       bearing: r() * TAU - Math.PI,
       speed: (r() - 0.5) * 0.05,

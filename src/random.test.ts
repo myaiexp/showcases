@@ -1,6 +1,7 @@
 // Tests the shared seeded generators: pinned output, repeatability, and the seeds galleries pass
 import { describe, expect, it } from 'vitest';
-import { seeded, seededLcg, seededParkMiller, seededXorshift } from './random.ts';
+import { globSync, readFileSync } from 'node:fs';
+import { seeded, seededLcg, seededMinstd, seededParkMiller, seededXorshift } from './random.ts';
 
 const take = (next: () => number, n: number): number[] => Array.from({ length: n }, next);
 
@@ -84,4 +85,22 @@ describe('seededXorshift', () => {
       expect(take(seededXorshift(seed), 50), `seed ${seed}`).toEqual(take(pasted, 50));
     }
   });
+});
+
+describe('seededMinstd', () => {
+  it('is Park-Miller stretched to start at 0: (state - 1) / (2^31 - 2)', () => {
+    let s = 7;
+    const inline = (): number => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+    expect(take(seededMinstd(7), 200)).toEqual(take(inline, 200));
+    expect(seededMinstd(1407677000)()).toBe(0); // the seed whose next state is 1
+  });
+});
+
+it('no example steps one of these generators itself to get a fraction', () => {
+  // The density heatmap and Fair Isle take whole numbers from the state, which nothing here offers.
+  const own = globSync('packages/*/{shared,examples}/**/*.ts').filter((file) => {
+    const code = readFileSync(file, 'utf8');
+    return /\* (16807|1664525)\b/.test(code) && /\/ (214748364[678]|4294967296|2 \*\* 32)\b/.test(code);
+  });
+  expect(own).toEqual([]);
 });

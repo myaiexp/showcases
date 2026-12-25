@@ -1,4 +1,5 @@
 // Deterministic generator for variable-length chat messages
+import { seededLcg } from '@/random.ts';
 const WORDS =
   'the a measure text height layout row list scroll window offset exact browser line width cached prepare pretext message hello thanks sure maybe later quick slow render paint frame pixel font wrap break lines paragraph virtual visible only needed'.split(
     ' ',
@@ -7,11 +8,7 @@ const WORDS =
 export const SAMPLE_TEXT = WORDS.join(' ');
 
 export function makeMessages(count: number): string[] {
-  let seed = 12345;
-  const rand = (): number => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 2 ** 32;
-  };
+  const rand = seededLcg(12345);
   const out: string[] = [];
   for (let i = 0; i < count; i++) {
     // Mostly short, sometimes long: squaring skews the length distribution.

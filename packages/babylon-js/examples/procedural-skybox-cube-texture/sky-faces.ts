@@ -1,4 +1,5 @@
 // Paints six cube faces (as data URLs) for a day, dusk or night sky
+import { seededParkMiller } from '@/random.ts';
 export type SkyName = 'day' | 'dusk' | 'night';
 
 type RGB = [number, number, number];
@@ -32,8 +33,7 @@ function colourAt(p: Palette, elevation: number): RGB {
 export function paintSkyFaces(name: SkyName, size = 256): string[] {
   const p = PALETTES[name];
   const order = ['px', 'py', 'pz', 'nx', 'ny', 'nz'];
-  let seed = 7;
-  const rand = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rand = seededParkMiller(7);
   return order.map((face) => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = size;

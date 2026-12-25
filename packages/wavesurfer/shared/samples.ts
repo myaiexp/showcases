@@ -5,6 +5,7 @@
 // compute peaks themselves.
 
 import { wavBlob } from '@/assets/wav.ts';
+import { seededLcg } from '@/random.ts';
 
 export type SampleName = 'beat' | 'melody' | 'voice' | 'stereo' | 'sweep' | 'song';
 
@@ -29,11 +30,8 @@ export const SAMPLES: Record<SampleName, SampleInfo> = {
 
 /** Deterministic noise, so every visit draws the same waveform. */
 function noise(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 2147483648 - 1;
-  };
+  const next = seededLcg(seed);
+  return () => next() * 2 - 1;
 }
 
 const TAU = Math.PI * 2;

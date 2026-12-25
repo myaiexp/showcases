@@ -1,6 +1,7 @@
 // The night sky: stars, aurora curtains raised by the spectrum, ridge line and note guides
 import { CURTAINS } from './data.ts';
 import type { Guide } from './pitch.ts';
+import { seededMinstd } from '@/random.ts';
 
 const COLUMNS = 40;
 const STARS = 90;
@@ -29,8 +30,7 @@ export class Sky {
     this.ctx = ctx;
     // Deterministic stars, so the card and the full view share a sky.
     this.stars = new Float32Array(STARS * 5);
-    let s = 7;
-    const rnd = (): number => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+    const rnd = seededMinstd(7);
     for (let i = 0; i < STARS; i++) {
       this.stars.set([rnd(), rnd() ** 1.4 * 0.7, 0.5 + rnd() * 1.1, rnd() * 6.28, 0.4 + rnd() * 1.2], i * 5);
     }
