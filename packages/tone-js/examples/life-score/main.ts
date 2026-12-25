@@ -45,7 +45,6 @@ const mount: Mount = async (el, { preview, signal }) => {
   let barShown = 0;
   let raf = 0;
   let closed = false;
-  let loops = 0;
   let last = performance.now();
   let gen = 0; // bumped on every Play and Stop: a cue scheduled in an earlier run is dropped when it fires
   let tempoRaf = 0;
@@ -55,13 +54,7 @@ const mount: Mount = async (el, { preview, signal }) => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.1, (nowMs - last) / 1000);
     last = nowMs;
-    if (replay) {
-      replay.tick();
-      if (replay.loops !== loops) {
-        loops = replay.loops;
-        view.reset(cardGame().board);
-      }
-    }
+    replay?.tick();
     view.draw(nowMs, dt, Math.min(1, level() * 4));
     if (ui) {
       const pop = population(game.board);
@@ -97,6 +90,7 @@ const mount: Mount = async (el, { preview, signal }) => {
         signal,
         build,
         perform: (e, show) => perform(e, show, { step: (f) => view.step(f, performance.now()) }),
+        onLoop: () => view.reset(cardGame().board),
       });
       if (!r || closed) return cleanup;
       replay = r;

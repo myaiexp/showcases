@@ -78,16 +78,12 @@ const run = async (el: HTMLElement, { preview, signal }: MountContext, fail: { c
       signal,
       build,
       perform: (e) => perform(e),
+      onLoop: () => view.reset(),
     });
     if (!replay || done) return cleanup;
     ears = replay.ears;
-    let loops = 0;
     frame = () => {
       const t = replay.tick();
-      if (replay.loops !== loops) {
-        loops = replay.loops;
-        view.reset();
-      }
       for (let i = 0; i < FINGERS; i++) {
         const f = finger(i, t);
         if (f.down) view.pin(i, f.x, f.y, pitchAt(f.x, CARD_SNAP).semis);

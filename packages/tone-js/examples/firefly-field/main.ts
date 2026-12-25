@@ -84,17 +84,13 @@ const run = async (el: HTMLElement, { preview, signal }: MountContext, fail: { c
       signal,
       build,
       perform: (e, show) => perform(e, show, view),
+      onLoop: () => view.reset(),
     });
     if (!replay || done) return cleanup;
     ears = replay.ears;
     calls = CARD_CALLS;
-    let loops = 0;
     frame = () => {
       const t = replay.tick();
-      if (replay.loops !== loops) {
-        loops = replay.loops;
-        view.reset();
-      }
       yaw = yawAt(t);
       return t;
     };

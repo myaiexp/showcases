@@ -95,17 +95,15 @@ const mount: Mount = async (el, { preview, signal }) => {
       signal,
       build: () => build(PRESET),
       perform: (e, show) => perform(e, show, hooks, (ring) => (model.sel = ring)),
+      onLoop: () => {
+        view.reset();
+        model.sel = 0;
+      },
     });
     if (!replay || closed) return;
     ears = Object.assign(replay.ears, { dispose() {} });
-    let loops = 0;
     tick = () => {
       const t = replay.tick();
-      if (replay.loops !== loops) {
-        loops = replay.loops;
-        view.reset();
-        model.sel = 0;
-      }
       scene.phase = (t / CARD_BAR) % 1;
       scene.bar = Math.floor(t / CARD_BAR);
     };

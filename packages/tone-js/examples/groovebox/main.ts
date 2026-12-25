@@ -112,21 +112,15 @@ const mount: Mount = async (el, { preview, signal }) => {
         signal,
         build,
         perform: (e, show) => perform(e, show, createSong(), stepView),
+        onLoop: () => view.reset(),
       });
     } catch {
       return cleanup;
     }
     if (!replay || closed) return cleanup;
     const r = replay;
-    let loops = 0;
     ears = Object.assign(r.ears, { dispose() {} });
-    tick = () => {
-      r.tick();
-      if (r.loops !== loops) {
-        loops = r.loops;
-        view.reset();
-      }
-    };
+    tick = () => void r.tick();
     return cleanup;
   }
 
