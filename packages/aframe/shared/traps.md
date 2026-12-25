@@ -90,6 +90,11 @@ Found while building this gallery. Read before building an example; add to it.
   (`easeOutBounce`) throws `A.easing is not a function` every frame.
 - **`sphericalEnvMap` is deprecated in 1.8.0**: it warns and acts as an equirectangular `envMap`.
 - **The ambient-occlusion map reads the first UV set** with three 0.184; the docs' second-UV advice is stale.
+- **An animation without `from` starts at the current value every time it starts**: on each `startEvents` event and
+  on each change of its data (a slider on `to` or `dur`). A second run to the same `to` stands still, and a loop's
+  range shrinks. Set `from` on any animation that runs more than once, unless it should carry on from where the
+  entity is, as a hover's return does. `test/aframe-start-events.test.ts` checks the events,
+  `test/aframe-animation-updates.test.ts` the data changes.
 - **`wasd-controls` ignores keys unless `document.activeElement === document.body`**: click the view first.
 - **`link` navigates on its `on` event (`click`)**: set `on` to an event nothing emits to keep a portal in place;
   the link component needs `visualAspectEnabled: true` to draw a portal (`<a-link>` sets it).

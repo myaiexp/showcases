@@ -22,7 +22,7 @@ export default aframeExample(import.meta.url, {
       const parsed = styleParser.parse(text);
       log.show([`parse('${text}')`, `-> ${JSON.stringify(parsed)}`, `stringify(parsed) -> "${styleParser.stringify(parsed)}"`].join('\n'));
       // The parsed string is just data: feed it to a component as an object.
-      box.setAttribute('animation', { property: 'rotation', to: '0 360 0', dur: Number(parsed.dur) || 2000, loop: true, easing: 'linear' });
+      box.setAttribute('animation', { property: 'rotation', from: '0 0 0', to: '0 360 0', dur: Number(parsed.dur) || 2000, loop: true, easing: 'linear' });
     };
     apply(samples[0]!);
     stage.caption('AFRAME.utils.styleParser.parse / stringify');
