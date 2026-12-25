@@ -1,11 +1,11 @@
 // A bar centred with left: 50% must set its width, or the browser gives it only the right half to wrap in
 import { globSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { stripCssComments } from './source-text.ts';
 
 /** Each rule's innermost selector and its own declarations (nested rules are rules of their own). */
 function rules(css: string): { selector: string; body: string }[] {
-  const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  return [...text.matchAll(/([^{};]+)\{(?=([^{}]*))/g)].map((m) => ({ selector: m[1]!.trim(), body: m[2]! }));
+  return [...stripCssComments(css).matchAll(/([^{};]+)\{(?=([^{}]*))/g)].map((m) => ({ selector: m[1]!.trim(), body: m[2]! }));
 }
 
 /**
