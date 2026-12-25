@@ -37,6 +37,7 @@ export interface Lifecycle {
   /**
    * Calls `fn(t, dt)` every animation frame: `t` the rAF time in ms, `dt` the seconds since
    * the previous frame (0 on the first). A throw stops this loop. Returns a cancel.
+   * `t` is never earlier than this call, so `t - start` is never negative for a `start` read before it.
    */
   frame(fn: (t: number, dt: number) => void): () => void;
   /** Runs a script that may `await wait()`; STOPPED and errors after dispose are silent. */
@@ -114,8 +115,11 @@ export function createLifecycle(opts: LifecycleOptions): Lifecycle {
       if (life.disposed) return noop;
       const key = {};
       let last: number | undefined;
-      const tick = (t: number): void => {
+      // rAF passes the time its frame began, which can be before this call when the page is busy.
+      const from = performance.now();
+      const tick = (began: number): void => {
         if (life.disposed) return;
+        const t = Math.max(from, began);
         const dt = last === undefined ? 0 : (t - last) / 1000;
         last = t;
         try {

@@ -181,7 +181,8 @@ export function animate(tick: (t: number) => void): () => void {
   let raf = 0;
   const start = performance.now();
   const frame = (now: number): void => {
-    tick((now - start) / 1000);
+    // A frame can have begun before this call; examples index by floor(t / n), so t starts at 0.
+    tick(Math.max(0, now - start) / 1000);
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
