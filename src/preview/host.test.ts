@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// PreviewHost: settle delay, one mount at a time, mount timeout, delayed unmount, benching, hidden tabs, scoped clear
+// PreviewHost: settle delay, one mount at a time, the live cap, mount timeout, delayed unmount, benching, hidden tabs, scoped clear
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Cleanup, Mount } from '../types.ts';
@@ -129,6 +129,44 @@ describe('PreviewHost', () => {
 
     await frames(3);
     expect([a.mounts, b.mounts]).toEqual([1, 1]);
+  });
+
+  /** Observes `n` cards and scrolls them all into view. */
+  function inView(n: number): ReturnType<typeof card>[] {
+    const cards = Array.from({ length: n }, card);
+    cards.forEach((c, i) => host.observe(c.stage, `p/${i}`, c.load));
+    for (const c of cards) view(c.stage, true);
+    return cards;
+  }
+  const running = (cards: ReturnType<typeof card>[]): number => live(...cards.map((c) => c.stage));
+
+  it('keeps six cards live; the seventh mounts as soon as one leaves view', async () => {
+    const cards = inView(7);
+    await frames(100);
+    expect(running(cards)).toBe(6);
+    const waiting = cards.find((c) => c.mounts === 0)!;
+    const leaving = cards.find((c) => c.mounts === 1)!;
+
+    // Its 800 ms grace period has barely begun, but a visible card wants the place.
+    view(leaving.stage, false);
+    await frames(3);
+    expect([leaving.cleanups, waiting.mounts]).toEqual([1, 1]);
+    expect(running(cards)).toBe(6);
+
+    // Past the grace period: cleaned up once, and no other card was stopped.
+    await frames(100);
+    expect(cards.map((c) => c.cleanups)).toEqual(cards.map((c) => (c === leaving ? 1 : 0)));
+    expect(running(cards)).toBe(6);
+  });
+
+  it('stops a visible card when the page turns slow and the cap drops below six', async () => {
+    const cards = inView(6);
+    await frames(300); // the last mount is past blame, so the slowdown is nobody's doing
+    expect(running(cards)).toBe(6);
+
+    await frames(25, 60); // ~17 fps for 1.5 s: one lowering
+    expect(running(cards)).toBe(5);
+    expect(cards.filter((c) => c.stage.dataset['preview'] === 'benched')).toEqual([]);
   });
 
   it('stops waiting on a mount that never resolves after the mount timeout', async () => {

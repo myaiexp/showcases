@@ -402,6 +402,9 @@ SwiftShader**).
   `Plotly.newPlot(stage.div, data, {template: stage.template, …}, stage.config)` call. Data comes from
   `shared/data.ts` (the docs' plotly/datasets files, bundled); geo maps `await loadGeoAssets()`; tile maps use
   `shared/tiles.ts` (`darkMapStyle`, `landLayers`) and never draw map text (no glyphs offline).
+  `test/plotly-js-offline.test.ts` fails what Plotly.js would request by itself: a geo trace or layout drawn
+  before `loadGeoAssets()` is awaited, a map whose style is not an inline `darkMapStyle()`, a map marker symbol
+  other than `circle` (Maki icons come from a CDN), and a draw without `stage.config` ("Share chart…" uploads).
 - **postprocessing** (`postprocessing`): build on `shared/stage.ts` (`createStage`). Each main.ts builds its own
   `stage.own(new EffectComposer(...))`.
 - **Pretext** (`pretext`, `@chenglou/pretext` 1.0.0): `setLocale` and `clearCache` are page-wide. A showcase

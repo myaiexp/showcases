@@ -27,6 +27,8 @@ import './stage.css';
  * - Tile maps (map subplots) fetch styles, tiles and glyphs from the network: use
  *   shared/tiles.ts darkMapStyle() (a style object with no sources), draw land with its
  *   GeoJSON layers, and never ask for text on a map (glyphs need a URL).
+ * - A map marker.symbol other than 'circle', or a map.layers entry of type 'symbol', fetches a
+ *   Maki icon from jsDelivr: test/plotly-js-offline.test.ts fails both.
  * - Cards have no pointer: animate with stage.every() (restyle, react, animate, Fx.hover).
  *   A card that calls none of them gets a periodic wipe so it still looks alive.
  * - v4 shows a "Share chart…" mode bar button that uploads the figure to Plotly Cloud;
