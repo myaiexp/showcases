@@ -337,13 +337,15 @@ bundler's memory is not handed back. So the dev server never bundles:
 
 - **Before it starts**, `scripts/dev/prebundle.ts` brings `node_modules/.vite/deps` up to
   date in a process that then exits, waiting for `showcases-check.lock` like the heavy
-  checks. A worktree bundles once, then again only when its key changes: the lockfile, the
-  Vite config, its plugins and the run-time finds below (`scripts/dev/deps-key.ts`).
+  checks. A worktree bundles once, then again only when its key changes: the installed
+  lockfile (`node_modules/.pnpm/lock.yaml`), the Vite config, its plugins and the run-time finds
+  below (`scripts/dev/deps-key.ts`).
   Worktrees cannot share a bundle: Vite's hash includes the absolute root, and the bundle
   imports Monaco's CSS by absolute path. `pnpm dev --force` bundles afresh.
 - **While it runs**, a changed key stops it, re-bundles outside, and starts it again.
   `scripts/dev/bundle-guard.ts` makes the server exit where Vite would bundle inside it:
-  on its own restart for a config change, and on an import the bundle lacks (a new
+  at startup when Vite's own hashes do not match the bundle, on its own restart for a config
+  change, and on an import the bundle lacks (a new
   example's subpath, a worker's import the scan cannot follow), whose id it records in
   `node_modules/.vite/showcases-extra-deps.json` for `optimizeDeps.include`. Open pages
   reconnect and reload about a minute later. `--mode` and `--config` are refused: they

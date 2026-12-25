@@ -7,6 +7,8 @@ import { clearMarker, depsKey, isPrepared, writeMarker } from './deps-key.ts';
 import { addExtraDep } from './extra-deps.ts';
 
 let root: string;
+/** What pnpm installed: the lockfile Vite's own hash reads. */
+const INSTALLED = 'node_modules/.pnpm/lock.yaml';
 
 function write(rel: string, text: string): void {
   const file = path.join(root, rel);
@@ -17,6 +19,7 @@ function write(rel: string, text: string): void {
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), 'deps-key-'));
   write('pnpm-lock.yaml', 'lockfileVersion: 9\n');
+  write(INSTALLED, 'lockfileVersion: 9\n');
   write('vite.config.ts', 'export default {};\n');
   write('scripts/vite/plugin.ts', 'export const p = 1;\n');
 });
@@ -24,14 +27,18 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 describe('depsKey', () => {
-  it('changes with the lockfile, the config and the vite plugins, not with their tests', () => {
+  it('changes with the installed lockfile, the config and the vite plugins, not with their tests', () => {
     const base = depsKey(root);
     expect(depsKey(root)).toBe(base);
 
     write('scripts/vite/plugin.test.ts', 'test');
     expect(depsKey(root)).toBe(base);
 
+    // A pulled lockfile changes nothing on disk until pnpm install has run.
     write('pnpm-lock.yaml', 'lockfileVersion: 9\nx: 1\n');
+    expect(depsKey(root)).toBe(base);
+
+    write(INSTALLED, 'lockfileVersion: 9\nx: 1\n');
     const lock = depsKey(root);
     expect(lock).not.toBe(base);
 

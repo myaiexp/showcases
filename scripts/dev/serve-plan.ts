@@ -32,7 +32,10 @@ export function prebundleArgv(state: PrebundleState, node: readonly string[], pi
   return ['flock', '-w', String(LOCK_WAIT_SECONDS), '-E', String(LOCK_TIMEOUT_STATUS), state.lock, ...capped];
 }
 
-export type ParsedArgs = { viteArgs: string[]; force: boolean; replace: boolean } | { refused: string };
+/** `print`: an option that makes Vite print something and exit, so nothing is prepared for it. */
+export type ParsedArgs = { print: string } | { viteArgs: string[]; force: boolean; replace: boolean } | { refused: string };
+
+const PRINTS = new Set(['--help', '-h', '--version', '-v']);
 
 /**
  * Vite options that change the config hash (mode, config file) would make the server's
@@ -41,6 +44,8 @@ export type ParsedArgs = { viteArgs: string[]; force: boolean; replace: boolean 
  * the worktree's running dev server and starts this one (scripts/dev/server-reuse.ts).
  */
 export function parseArgs(args: readonly string[]): ParsedArgs {
+  const print = args.find((arg) => PRINTS.has(arg));
+  if (print) return { print };
   const viteArgs: string[] = [];
   let force = false;
   let replace = false;

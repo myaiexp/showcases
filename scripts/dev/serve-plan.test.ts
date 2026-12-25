@@ -37,6 +37,12 @@ it('takes --replace for itself rather than passing it to Vite', () => {
   expect(parseArgs(['--replace', '--port', '5180'])).toEqual({ viteArgs: ['--port', '5180'], force: false, replace: true });
 });
 
+it('only prints for --help and --version, whatever else is given', () => {
+  for (const args of [['--help'], ['-h'], ['--port', '5180', '--help'], ['--version'], ['-v']]) {
+    expect(parseArgs(args), args.join(' ')).toEqual({ print: args.at(-1) });
+  }
+});
+
 it('refuses options that would give the server a different bundle hash than the prebundle', () => {
   for (const args of [['--mode', 'production'], ['--mode=x'], ['-m', 'x'], ['-c', 'other.ts'], ['--config', 'x.ts'], ['--config=x.ts']]) {
     expect(parseArgs(args), args.join(' ')).toHaveProperty('refused');
