@@ -1,5 +1,6 @@
 // Drawing pieces: rounded-corner line paths with casings, station ticks, interchange capsules, chips
 import paper from 'paper';
+import { combine } from '../../shared/combine.ts';
 import type { Line, Node } from './city.ts';
 import { INK } from './names.ts';
 
@@ -105,7 +106,7 @@ export function capsule(at: paper.Point, angle: number, lines: number, w: number
   const b = new paper.Path.Circle({ center: at.subtract(arm), radius: rc, insert: false });
   const bar = new paper.Path.Rectangle({ center: at, size: [2 * d, 2 * rc], insert: false });
   bar.rotate(angle, at);
-  const shape = a.unite(b, { insert: false }).unite(bar, { insert: false });
+  const shape = combine('unite', combine('unite', a, b), bar);
   shape.set({ fillColor: new paper.Color('#ffffff'), strokeColor: new paper.Color(INK), strokeWidth: 3, strokeJoin: 'round' });
   return shape;
 }

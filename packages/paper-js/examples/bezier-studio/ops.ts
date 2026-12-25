@@ -1,5 +1,6 @@
 // Document operations: booleans, smooth, simplify, delete and colour. Buttons, keys and the card share them.
 import paper from 'paper';
+import { combine } from '../../shared/combine.ts';
 import { PALETTE, type BoolOp, type Doc } from './doc.ts';
 
 export const BOOL_PROMPT: Record<BoolOp, string> = {
@@ -42,7 +43,7 @@ export function applyBoolean(doc: Doc, op: BoolOp, a: paper.Item, b: paper.Item)
     doc.say('Booleans need two closed shapes');
     return false;
   }
-  const result = a[op](b, { insert: false });
+  const result = combine(op, a, b);
   if (result.isEmpty()) {
     doc.say(op === 'intersect' ? "Those shapes don't overlap" : 'Nothing was left');
     result.remove();

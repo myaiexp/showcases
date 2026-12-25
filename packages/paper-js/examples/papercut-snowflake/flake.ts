@@ -1,5 +1,6 @@
 // The flake: twelve instances of one symbol, a live small ring and a big ring that unfolds
 import paper from 'paper';
+import { combine } from '../../shared/combine.ts';
 import type { Stage } from '../../shared/stage.ts';
 import { type Layout, placeAt } from './layout.ts';
 import type { Wedge } from './wedge.ts';
@@ -183,7 +184,7 @@ export function createFlake(stage: Stage, wedge: Wedge, onState: () => void): Fl
       });
       let joined: paper.PathItem = copies[0]!;
       for (const next of copies.slice(1)) {
-        const merged = joined.unite(next, { insert: false });
+        const merged = combine('unite', joined, next);
         joined.remove();
         next.remove();
         joined = merged;
