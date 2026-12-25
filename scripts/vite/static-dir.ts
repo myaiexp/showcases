@@ -1,7 +1,7 @@
 // Serves a package folder in the dev server and copies it into the build
 import { createReadStream } from 'node:fs';
 import { cp, stat } from 'node:fs/promises';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import type { Plugin } from 'vite';
 
 const TYPES: Record<string, string> = {
@@ -48,7 +48,7 @@ export function staticDir(dir: StaticDir): Plugin {
   return {
     name: dir.name,
     configResolved(config) {
-      outDir = join(config.root, config.build.outDir);
+      outDir = resolve(config.root, config.build.outDir);
     },
     configureServer(server) {
       const root = dir.root();
