@@ -23,6 +23,11 @@ export interface StageOptions {
    * caption, hint or control bar (the game draws its own HUD). `height` and `hint` are ignored.
    */
   fill?: boolean;
+  /**
+   * Sound in the full view only: a card's game gets Phaser's silent sound manager, so the card
+   * stays live and `meta.audio` stays unset. Phaser holds sound back until the reader's first click.
+   */
+  sound?: boolean;
 }
 
 export interface Stage extends Lifecycle, BoundControls {
@@ -151,7 +156,7 @@ export function createStage(el: HTMLElement, ctx: MountContext, opts: StageOptio
     banner: false,
     autoFocus: false,
     disableContextMenu: true,
-    audio: { noAudio: true },
+    audio: opts.sound && !preview ? {} : { noAudio: true },
     // The default target is window, where captured keys (arrows, space) would stop the page scrolling.
     input: { keyboard: { target: root } },
     // Fill mode: the game is the box's size in device pixels, shown at 1/res so its CSS size is

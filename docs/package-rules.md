@@ -376,12 +376,12 @@ SwiftShader**).
 - **Phaser** (`phaser`, `phaser` 4.2.1, WebGL): every game is `stage.own(new Phaser.Game({ ...stage.config, … }))`
   on `shared/stage.ts` (`createStage`). `stage.own` destroys the game at once (`Game.destroy` only flags it for
   the next step) and loses its WebGL context, which Phaser never does. The config pins WebGL, FIT scaling at
-  800×600 into `stage.root`, no audio and `input.keyboard.target: stage.root`; a `scale` or `input` key spreads
-  the stage's first. Textures are drawn in code. Cards drive pointer handlers with `stage.ghost(game)`.
+  800×600 into `stage.root`, no audio unless `sound: true` and `input.keyboard.target: stage.root`; a `scale`
+  or `input` key spreads the stage's first. Textures are drawn in code. Cards drive pointer handlers with `stage.ghost(game)`.
   `test/phaser-offline.test.ts`: the common set, plus asset file names, games outside `stage.own` or without
-  the config spread, `game.destroy`, `innerHTML`, sound without `audio: true` in meta, and
-  `GameObjectFactory`/`GameObjectCreator.register` without `remove`, `PluginCache` registration or writes into
-  `Phaser.*`. Showcases (small complete games) use `createStage(el, ctx, { fill: true })` and build on
+  the config spread, `game.destroy`, `innerHTML`, sound without `sound: true` on the stage (silent card) or
+  `audio: true` in meta (no card), and `GameObjectFactory`/`GameObjectCreator.register` without `remove`,
+  `PluginCache` registration or writes into `Phaser.*`. Showcases (small complete games) use `createStage(el, ctx, { fill: true })` and build on
   `shared/game/` (CSS-pixel view and HUD cameras, Inter text, a touch `Stick`, the attract/play/over
   `createFlow`, bests for human runs only, normal maps from height canvases), which the offline test holds to
   the examples' cleanup rules.

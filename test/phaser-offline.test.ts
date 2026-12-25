@@ -17,6 +17,17 @@ const mains = examples.filter(([n]) => n.endsWith('/main.ts'));
 const metaOf = (name: string): string =>
   readFileSync(metaFileOf(join(pkgDir, 'examples', name.split('/')[0]!)).path, 'utf8');
 
+/**
+ * Whether a file can sound in a card, so the card must never mount. A game config's own `audio`
+ * can; sound on a stage made with `sound: true` cannot, because that stage's cards have none.
+ */
+function needsAudioMeta(src: string, main: string): boolean {
+  const code = emptyStrings(stripComments(src));
+  if (/\baudio\s*:\s*\{(?!\s*noAudio)/.test(code)) return true;
+  if (!/\bthis\.sound\.|\.sound\.(add|play|decodeAudio)\b/.test(code)) return false;
+  return !callArgs(emptyStrings(stripComments(main)), 'createStage').some(({ args }) => /\bsound:\s*true\b/.test(args));
+}
+
 /** A quoted asset path such as 'hero.png' or "map.json" that is not a data: URL. */
 const ASSET_FILE =
   /['"`](?!data:)[^'"`\s]*\.(png|jpe?g|gif|webp|svg|json|xml|mp3|ogg|wav|m4a|aac|mp4|webm|fnt|glsl|frag|vert|ttf|otf|woff2?|csv|tmx|ktx2?|pvr|basis)['"`]/i;
@@ -100,10 +111,20 @@ describe('Phaser examples free what they start', () => {
   });
 
   it.each(examples)('%s makes sound only as an audio example', (name, src) => {
-    const code = emptyStrings(stripComments(src));
-    if (/\bthis\.sound\.|\.sound\.(add|play|decodeAudio)\b|\baudio\s*:\s*\{(?!\s*noAudio)/.test(code)) {
-      expect(metaOf(name), 'meta.ts sets audio: true (cards never mount)').toMatch(/\baudio:\s*true\b/);
-    }
+    const main = mains.find(([n]) => n.split('/')[0] === name.split('/')[0])?.[1] ?? '';
+    if (!needsAudioMeta(src, main)) return;
+    expect(metaOf(name), 'createStage(…, { sound: true }) for a silent card, or audio: true in meta.ts for none').toMatch(
+      /\baudio:\s*true\b/,
+    );
+  });
+
+  it('takes sound without audio: true only through the stage, which keeps the card silent', () => {
+    const play = "this.sound.play('hit');";
+    const quiet = 'const stage = createStage(el, ctx, { fill: true, sound: true });';
+    expect(needsAudioMeta(play, 'const stage = createStage(el, ctx, { fill: true });')).toBe(true);
+    expect(needsAudioMeta(play, quiet)).toBe(false);
+    expect(needsAudioMeta('new Phaser.Game({ ...stage.config, audio: {} })', quiet)).toBe(true);
+    expect(needsAudioMeta('this.add.text(0, 0, label);', '')).toBe(false);
   });
 });
 
